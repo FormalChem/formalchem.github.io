@@ -1,0 +1,430 @@
+{
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.yStar_denom_pos": {
+    "en": "In constant-relative-volatility McCabe-Thiele binary distillation, whenever the relative volatility α is strictly greater than 1 and the liquid mole fraction x satisfies x ≥ 0, the equilibrium vapor-curve denominator 1 + (α − 1)x is strictly positive.",
+    "zh": "在恒相对挥发度 McCabe-Thiele 二元精馏模型中，只要相对挥发度 α 严格大于 1 且液相摩尔分数 x ≥ 0，气液平衡气相曲线的分母 1 + (α − 1)x 严格大于 0。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.xStar_denom_pos": {
+    "en": "In constant-relative-volatility McCabe-Thiele binary distillation, whenever α is strictly greater than 1 and the vapor mole fraction y satisfies y ≤ 1, the inverse equilibrium liquid-curve denominator α − (α − 1)y is strictly positive.",
+    "zh": "在恒相对挥发度 McCabe-Thiele 二元精馏模型中，只要相对挥发度 α 严格大于 1 且气相摩尔分数 y ≤ 1，逆平衡液相曲线的分母 α − (α − 1)y 严格大于 0。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.yStar_zero": {
+    "en": "In McCabe-Thiele binary distillation, for any real relative volatility α, the constant-volatility equilibrium vapor fraction at pure heavy liquid (x = 0) equals 0.",
+    "zh": "在 McCabe-Thiele 二元精馏模型中，对任意实数相对挥发度 α，纯重组分液相（x = 0）对应的恒挥发度平衡气相摩尔分数等于 0。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.xStar_zero": {
+    "en": "In McCabe-Thiele binary distillation, for any real relative volatility α, the inverse equilibrium liquid fraction corresponding to pure heavy vapor (y = 0) equals 0.",
+    "zh": "在 McCabe-Thiele 二元精馏模型中，对任意实数相对挥发度 α，纯重组分气相（y = 0）对应的逆平衡液相摩尔分数等于 0。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.yStar_one": {
+    "en": "In constant-relative-volatility McCabe-Thiele binary distillation with α strictly greater than 1, the equilibrium vapor mole fraction at pure light liquid (x = 1) equals 1.",
+    "zh": "在相对挥发度 α 严格大于 1 的 McCabe-Thiele 二元精馏模型中，纯轻组分液相（x = 1）对应的平衡气相摩尔分数等于 1。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.xStar_one": {
+    "en": "In McCabe-Thiele binary distillation, for any real relative volatility α, the inverse equilibrium liquid mole fraction corresponding to pure light vapor (y = 1) equals 1.",
+    "zh": "在 McCabe-Thiele 二元精馏模型中，对任意实数相对挥发度 α，纯轻组分气相（y = 1）对应的逆平衡液相摩尔分数等于 1。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.yStar_nonneg": {
+    "en": "In constant-relative-volatility McCabe-Thiele binary distillation with α strictly greater than 1, every nonnegative liquid mole fraction x ≥ 0 yields a nonnegative equilibrium vapor mole fraction yStar α x ≥ 0.",
+    "zh": "在相对挥发度 α 严格大于 1 的 McCabe-Thiele 二元精馏模型中，任意非负液相摩尔分数 x ≥ 0 对应的平衡气相摩尔分数 yStar α x ≥ 0。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.yStar_le_one": {
+    "en": "In constant-relative-volatility McCabe-Thiele binary distillation with α strictly greater than 1, every liquid mole fraction x in the closed interval [0, 1] yields an equilibrium vapor mole fraction yStar α x ≤ 1.",
+    "zh": "在相对挥发度 α 严格大于 1 的 McCabe-Thiele 二元精馏模型中，闭区间 [0, 1] 内任意液相摩尔分数 x 对应的平衡气相摩尔分数满足 yStar α x ≤ 1。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.xStar_nonneg": {
+    "en": "In constant-relative-volatility McCabe-Thiele binary distillation with α strictly greater than 1, every vapor mole fraction y in the closed interval [0, 1] yields a nonnegative inverse equilibrium liquid fraction xStar α y ≥ 0.",
+    "zh": "在相对挥发度 α 严格大于 1 的 McCabe-Thiele 二元精馏模型中，闭区间 [0, 1] 内任意气相摩尔分数 y 对应的逆平衡液相摩尔分数满足 xStar α y ≥ 0。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.xStar_le_one": {
+    "en": "In constant-relative-volatility McCabe-Thiele binary distillation with α strictly greater than 1, every vapor mole fraction y ≤ 1 yields an inverse equilibrium liquid fraction xStar α y ≤ 1.",
+    "zh": "在相对挥发度 α 严格大于 1 的 McCabe-Thiele 二元精馏模型中，任意满足 y ≤ 1 的气相摩尔分数对应的逆平衡液相摩尔分数满足 xStar α y ≤ 1。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.xStar_yStar": {
+    "en": "In constant-relative-volatility McCabe-Thiele binary distillation with α strictly greater than 1, applying the inverse equilibrium map xStar α after the equilibrium map yStar α recovers x for every liquid mole fraction x ≥ 0.",
+    "zh": "在相对挥发度 α 严格大于 1 的 McCabe-Thiele 二元精馏模型中，对任意液相摩尔分数 x ≥ 0，先经气液平衡映射 yStar α 再经逆平衡映射 xStar α 可精确还原为 x。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.yStar_xStar": {
+    "en": "In constant-relative-volatility McCabe-Thiele binary distillation with α strictly greater than 1, applying the equilibrium map yStar α after the inverse equilibrium map xStar α recovers y for every vapor mole fraction y ≤ 1.",
+    "zh": "在相对挥发度 α 严格大于 1 的 McCabe-Thiele 二元精馏模型中，对任意气相摩尔分数 y ≤ 1，先经逆平衡映射 xStar α 再经气液平衡映射 yStar α 可精确还原为 y。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.yStar_strictMonoOn": {
+    "en": "In constant-relative-volatility McCabe-Thiele binary distillation with α strictly greater than 1, the equilibrium vapor curve yStar α is strictly increasing on the closed ray [0, +∞).",
+    "zh": "在相对挥发度 α 严格大于 1 的 McCabe-Thiele 二元精馏模型中，气液平衡气相曲线 yStar α 在闭射线 [0, +∞) 上严格单调递增。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.xStar_strictMonoOn": {
+    "en": "In constant-relative-volatility McCabe-Thiele binary distillation with α strictly greater than 1, the inverse equilibrium liquid curve xStar α is strictly increasing on the closed ray (−∞, 1].",
+    "zh": "在相对挥发度 α 严格大于 1 的 McCabe-Thiele 二元精馏模型中，逆平衡液相曲线 xStar α 在闭射线 (−∞, 1] 上严格单调递增。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.yStar_gt_self": {
+    "en": "In constant-relative-volatility McCabe-Thiele binary distillation with α strictly greater than 1, for every liquid mole fraction x in the open interval (0, 1), the equilibrium vapor is strictly richer in the light component than the liquid (x strictly less than yStar α x).",
+    "zh": "在相对挥发度 α 严格大于 1 的 McCabe-Thiele 二元精馏模型中，对开区间 (0, 1) 内的任意液相摩尔分数 x，平衡气相中轻组分含量严格高于液相（x 严格小于 yStar α x）。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.yStar_mapsTo": {
+    "en": "In constant-relative-volatility McCabe-Thiele binary distillation with α strictly greater than 1, the equilibrium vapor function yStar α maps the closed unit interval [0, 1] into [0, 1].",
+    "zh": "在相对挥发度 α 严格大于 1 的 McCabe-Thiele 二元精馏模型中，平衡气相函数 yStar α 将闭单位区间 [0, 1] 映入 [0, 1]。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.xStar_mapsTo": {
+    "en": "In constant-relative-volatility McCabe-Thiele binary distillation with α strictly greater than 1, the inverse equilibrium liquid function xStar α maps the closed unit interval [0, 1] into [0, 1].",
+    "zh": "在相对挥发度 α 严格大于 1 的 McCabe-Thiele 二元精馏模型中，逆平衡液相函数 xStar α 将闭单位区间 [0, 1] 映入 [0, 1]。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.yStar_bijOn": {
+    "en": "In constant-relative-volatility McCabe-Thiele binary distillation with α strictly greater than 1, the equilibrium vapor function yStar α is a bijection from the closed unit interval [0, 1] onto [0, 1].",
+    "zh": "在相对挥发度 α 严格大于 1 的 McCabe-Thiele 二元精馏模型中，平衡气相函数 yStar α 是从闭单位区间 [0, 1] 到自身的双射。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.oddsRatio_xStar": {
+    "en": "In constant-relative-volatility McCabe-Thiele binary distillation with α strictly greater than 1, for every vapor mole fraction y strictly less than 1, the liquid odds ratio xStar α y / (1 − xStar α y) equals the vapor odds ratio y / (1 − y) divided by α.",
+    "zh": "在相对挥发度 α 严格大于 1 的 McCabe-Thiele 二元精馏模型中，对任意严格小于 1 的气相摩尔分数 y，逆平衡液相的摩尔比坐标 xStar α y / (1 − xStar α y) 等于气相摩尔比 y / (1 − y) 除以 α。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.xStar_sub": {
+    "en": "In constant-relative-volatility McCabe-Thiele binary distillation with α strictly greater than 1, for any vapor fractions a ≤ 1 and b ≤ 1, the inverse equilibrium difference xStar α a − xStar α b equals α(a − b) / ((α − (α − 1)a)(α − (α − 1)b)).",
+    "zh": "在相对挥发度 α 严格大于 1 的 McCabe-Thiele 二元精馏模型中，对任意满足 a ≤ 1 且 b ≤ 1 的气相摩尔分数，逆平衡差值 xStar α a − xStar α b 等于 α(a − b) / ((α − (α − 1)a)(α − (α − 1)b))。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.xStar_sub_ge": {
+    "en": "In constant-relative-volatility McCabe-Thiele binary distillation with α strictly greater than 1, for vapor fractions satisfying 0 ≤ b ≤ a ≤ 1, the inverse equilibrium difference xStar α a − xStar α b is bounded below by (a − b) / α.",
+    "zh": "在相对挥发度 α 严格大于 1 的 McCabe-Thiele 二元精馏模型中，对满足 0 ≤ b ≤ a ≤ 1 的气相摩尔分数，逆平衡差值 xStar α a − xStar α b 至少为 (a − b) / α。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.yStar_strict_chord": {
+    "en": "In constant-relative-volatility McCabe-Thiele binary distillation with α strictly greater than 1, for any three liquid compositions satisfying 0 ≤ a strictly less than x strictly less than b, the weighted chord value (b − x) yStar α a + (x − a) yStar α b is strictly less than (b − a) yStar α x.",
+    "zh": "在相对挥发度 α 严格大于 1 的 McCabe-Thiele 二元精馏模型中，对满足 0 ≤ a、a 严格小于 x 且 x 严格小于 b 的任意三个液相组成，弦插值加权和 (b − x) yStar α a + (x − a) yStar α b 严格小于 (b − a) yStar α x。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.yStar_strictConcaveOn": {
+    "en": "In constant-relative-volatility McCabe-Thiele binary distillation with α strictly greater than 1, the equilibrium vapor curve yStar α is strictly concave on the closed ray [0, +∞).",
+    "zh": "在相对挥发度 α 严格大于 1 的 McCabe-Thiele 二元精馏模型中，气液平衡气相曲线 yStar α 在闭射线 [0, +∞) 上严格凹。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.yStar_concave": {
+    "en": "In constant-relative-volatility McCabe-Thiele binary distillation with α strictly greater than 1, for any liquid compositions satisfying 0 ≤ a ≤ x ≤ b, the chord inequality (b − x) yStar α a + (x − a) yStar α b ≤ (b − a) yStar α x holds.",
+    "zh": "在相对挥发度 α 严格大于 1 的 McCabe-Thiele 二元精馏模型中，对满足 0 ≤ a ≤ x ≤ b 的任意液相组成，成立凹性弦不等式 (b − x) yStar α a + (x − a) yStar α b ≤ (b − a) yStar α x。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.yStar_eq_relativeVolatility_vapor": {
+    "en": "Under the binary ideal Raoult-Dalton bubble-dew model assumptions with light liquid fraction in (0, 1), positive heavy vapor fraction, and saturation-pressure ratio α = P_sat(light)/P_sat(heavy) strictly greater than 1, the light vapor mole fraction equals the McCabe-Thiele constant-volatility curve yStar α evaluated at the light liquid mole fraction.",
+    "zh": "在满足二元理想 Raoult-Dalton 泡露点模型假设（BubbleDewPoint.ModelAssumptions Bool）、轻组分液相摩尔分数位于 (0, 1)、重组分气相摩尔分数为正且饱和蒸气压之比 α 严格大于 1 时，轻组分气相摩尔分数恰好等于 McCabe-Thiele 恒挥发度平衡曲线 yStar α 在轻组分液相摩尔分数处的取值。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.rect_balance": {
+    "en": "For a McCabe-Thiele binary distillation column with reflux ratio R ≥ 0 and any real composition x, the rectifying operating line evaluated at flow weight 1 / (R + 1) equals (R / (R + 1)) x + x_D / (R + 1).",
+    "zh": "在 McCabe-Thiele 二元精馏塔模型中，对任意回流比 R ≥ 0 和任意实数组成 x，精馏段操作线在流量权重 1 / (R + 1) 处的取值等于 (R / (R + 1)) x + x_D / (R + 1)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.rect_of_flow_balances": {
+    "en": "In a McCabe-Thiele binary distillation column, if liquid reflux L ≥ 0, distillate flow D strictly greater than 0, total vapor balance V = L + D, and light-component balance V y = L x + D x_D hold, then y equals the rectifying operating line evaluated at weight (L / D) and x.",
+    "zh": "在 McCabe-Thiele 二元精馏塔模型中，若回流液量 L ≥ 0、馏出液量 D 严格大于 0，且满足总物料衡算 V = L + D 与轻组分衡算 V y = L x + D x_D，则气相组成 y 等于精馏段操作线在回流比 L / D 对应权重与 x 处的取值。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.strip_of_flow_balances": {
+    "en": "In a McCabe-Thiele binary distillation column with saturated liquid feed, if L ≥ 0, D strictly greater than 0, V = L + D, the overall product balance D x_D + W x_W = (D + W) x_F, and the stripping light-component balance V y = (V + W) x − W x_W hold, then y equals the stripping operating line evaluated at weight (L / D) and x.",
+    "zh": "在饱和液体进料的 McCabe-Thiele 二元精馏塔模型中，若 L ≥ 0、D 严格大于 0、V = L + D，且满足全塔产物衡算 D x_D + W x_W = (D + W) x_F 与提馏段轻组分衡算 V y = (V + W) x − W x_W，则气相组成 y 等于提馏段操作线在回流比 L / D 对应权重与 x 处的取值。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.rect_slope": {
+    "en": "In a McCabe-Thiele binary distillation column, for every strictly positive reflux ratio R, the rectifying operating-line slope R / (R + 1) lies in the open unit interval (0, 1).",
+    "zh": "在 McCabe-Thiele 二元精馏塔模型中，对任意严格大于 0 的回流比 R，精馏段操作线斜率 R / (R + 1) 位于开单位区间 (0, 1) 内。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.rect_distillate": {
+    "en": "In a McCabe-Thiele binary distillation column, for every real flow weight t, the rectifying operating line passes through the diagonal at the distillate composition (c.rect t x_D = x_D).",
+    "zh": "在 McCabe-Thiele 二元精馏塔模型中，对任意实数流量权重 t，精馏段操作线在馏出液组成处恒经过对角线（c.rect t x_D = x_D）。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.strip_bottoms": {
+    "en": "In a McCabe-Thiele binary distillation column, for every real flow weight t, the stripping operating line passes through the diagonal at the bottoms composition (c.strip t x_W = x_W).",
+    "zh": "在 McCabe-Thiele 二元精馏塔模型中，对任意实数流量权重 t，提馏段操作线在釜液组成处恒经过对角线（c.strip t x_W = x_W）。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.feed_intersection": {
+    "en": "In a McCabe-Thiele binary distillation column with saturated liquid feed, for every real flow weight t, the stripping and rectifying operating lines agree at the feed composition x_F.",
+    "zh": "在饱和液体进料的 McCabe-Thiele 二元精馏塔模型中，对任意实数流量权重 t，提馏段与精馏段操作线在进料组成 x_F 处相交相等。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.feed_intersection_iff": {
+    "en": "In a McCabe-Thiele binary distillation column with strictly positive flow weight t, the stripping and rectifying operating lines intersect at composition x if and only if x equals the saturated-liquid feed composition x_F.",
+    "zh": "在饱和液体进料的 McCabe-Thiele 二元精馏塔模型中，当流量权重 t 严格大于 0 时，提馏段与精馏段操作线在组成 x 处相等当且仅当 x 等于进料组成 x_F。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.operating_rect": {
+    "en": "In a McCabe-Thiele binary distillation column with nonnegative flow weight t ≥ 0, for every composition x ≥ x_F the composite operating line equals the rectifying operating line.",
+    "zh": "在 McCabe-Thiele 二元精馏塔模型中，当流量权重 t ≥ 0 时，对任意满足 x ≥ x_F 的液相组成，全塔分段操作线等于精馏段操作线。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.operating_strip": {
+    "en": "In a McCabe-Thiele binary distillation column with nonnegative flow weight t ≥ 0, for every composition x ≤ x_F the composite operating line equals the stripping operating line.",
+    "zh": "在 McCabe-Thiele 二元精馏塔模型中，当流量权重 t ≥ 0 时，对任意满足 x ≤ x_F 的液相组成，全塔分段操作线等于提馏段操作线。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.feed_pinch": {
+    "en": "In a McCabe-Thiele binary distillation column, at the minimum reflux ratio c.minReflux, the rectifying operating line meets the equilibrium curve exactly at the feed composition x_F.",
+    "zh": "在 McCabe-Thiele 二元精馏塔模型中，当回流比取最小回流比 c.minReflux 时，精馏段操作线恰好在进料组成 x_F 处与气液平衡曲线相交形成夹点。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.feed_below_iff": {
+    "en": "In a McCabe-Thiele binary distillation column with reflux ratio R ≥ 0, the rectifying operating line lies strictly below the equilibrium curve at the feed composition if and only if R is strictly greater than the minimum reflux ratio c.minReflux.",
+    "zh": "在 McCabe-Thiele 二元精馏塔模型中，对任意回流比 R ≥ 0，精馏段操作线在进料组成处严格位于气液平衡曲线下方，当且仅当 R 严格大于最小回流比 c.minReflux。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.rect_below_iff": {
+    "en": "In a McCabe-Thiele binary distillation column with reflux ratio R ≥ 0, the rectifying operating line lies strictly below the equilibrium curve for every composition x in the half-open interval [x_F, x_D) if and only if R is strictly greater than c.minReflux.",
+    "zh": "在 McCabe-Thiele 二元精馏塔模型中，对任意回流比 R ≥ 0，精馏段操作线在半开区间 [x_F, x_D) 内处处严格位于气液平衡曲线下方，当且仅当 R 严格大于最小回流比 c.minReflux。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.feed_pinch_fixed": {
+    "en": "In a McCabe-Thiele binary distillation column at minimum reflux c.minReflux, the feed composition x_F is a fixed point of the single-stage graphical step map.",
+    "zh": "在最小回流比 c.minReflux 下的 McCabe-Thiele 二元精馏塔模型中，进料组成 x_F 是单级作图迭代映射的不动点。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.first_contact": {
+    "en": "In a McCabe-Thiele binary distillation column with any nonnegative flow weight t ≥ 0, the liquid composition after the first equilibrium contact equals xStar c.vol x_D independently of the reflux ratio.",
+    "zh": "在 McCabe-Thiele 二元精馏塔模型中，对任意非负流量权重 t ≥ 0，第一级平衡接触后的液相组成恒等于 xStar c.vol x_D，与回流比无关。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.reaches_iff": {
+    "en": "In a McCabe-Thiele binary distillation column with reflux ratio R ≥ 0, the graphical stage trajectory reaches or drops below the bottoms composition x_W in finitely many steps if and only if R is strictly greater than c.minReflux.",
+    "zh": "在 McCabe-Thiele 二元精馏塔模型中，对任意回流比 R ≥ 0，作图梯级轨迹能在有限步内达到或低于釜液组成指标 x_W，当且仅当 R 严格大于最小回流比 c.minReflux。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.stageCount_spec": {
+    "en": "In a McCabe-Thiele binary distillation column with reflux ratio R ≥ 0 strictly above c.minReflux, the trajectory is at or below x_W at step stageCount R and strictly above x_W at every earlier step n strictly less than stageCount R.",
+    "zh": "在回流比 R ≥ 0 且严格大于最小回流比 c.minReflux 的 McCabe-Thiele 二元精馏塔模型中，梯级轨迹在 stageCount R 步处不高于釜液组成 x_W，而在此前每一步（n 严格小于 stageCount R）均严格高于 x_W。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.stageCount_le_iff": {
+    "en": "In a McCabe-Thiele binary distillation column with reflux ratio R ≥ 0 strictly above c.minReflux and any natural number n, the required whole-stage count satisfies stageCount R ≤ n if and only if the trajectory at contact n satisfies c.traj (weight R) n ≤ x_W.",
+    "zh": "在回流比 R ≥ 0 且严格大于 c.minReflux 的 McCabe-Thiele 二元精馏塔模型中，对任意自然数 n，所需整数理论板数满足 stageCount R ≤ n 当且仅当第 n 级接触后的轨迹组成满足 c.traj (weight R) n ≤ x_W。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.traj_strictAnti_R": {
+    "en": "In a McCabe-Thiele binary distillation column, if 0 ≤ R, R is strictly less than S, and c.minReflux is strictly less than R, then for every natural number n with n + 1 strictly less than stageCount R, the higher-reflux trajectory at stage n + 2 is strictly below the lower-reflux trajectory.",
+    "zh": "在 McCabe-Thiele 二元精馏塔模型中，若 0 ≤ R、R 严格小于 S 且 c.minReflux 严格小于 R，则对满足 n + 1 严格小于 stageCount R 的任意自然数 n，高回流比 S 在第 n + 2 级接触后的液相组成严格低于低回流比 R 的对应组成。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.stageCount_antitone": {
+    "en": "In a McCabe-Thiele binary distillation column, for feasible reflux ratios satisfying 0 ≤ R, c.minReflux strictly less than R, and R ≤ S, the integer stage count is nonincreasing in reflux (stageCount S ≤ stageCount R).",
+    "zh": "在 McCabe-Thiele 二元精馏塔模型中，对满足 0 ≤ R、c.minReflux 严格小于 R 且 R ≤ S 的可行回流比，整数理论板数随回流比增大单调不增（stageCount S ≤ stageCount R）。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.operating_total": {
+    "en": "In a McCabe-Thiele binary distillation column at total reflux (flow weight t = 0), the composite operating line coincides with the identity diagonal y = x for every real composition x.",
+    "zh": "在全回流（流量权重 t = 0）的 McCabe-Thiele 二元精馏塔模型中，全塔操作线对任意实数组成 x 恒与对角线 y = x 重合。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.total_step": {
+    "en": "In a McCabe-Thiele binary distillation column at total reflux (t = 0), a single graphical stage step maps any composition x directly to the inverse equilibrium value xStar c.vol x.",
+    "zh": "在全回流（t = 0）的 McCabe-Thiele 二元精馏塔模型中，单级作图迭代将任意组成 x 直接映为逆平衡液相组成 xStar c.vol x。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.total_odds": {
+    "en": "In a McCabe-Thiele binary distillation column at total reflux, for every natural number n, the odds ratio of the liquid composition after n contacts equals the distillate odds ratio divided by c.vol^n.",
+    "zh": "在全回流的 McCabe-Thiele 二元精馏塔模型中，对任意自然数 n，第 n 级接触后液相组成的摩尔比等于馏出液摩尔比除以相对挥发度的 n 次幂 c.vol^n。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.fenske_equations": {
+    "en": "In a McCabe-Thiele binary distillation column, the real Fenske minimum-stage value N_min satisfies both the exponential odds-ratio identity c.vol^N_min = oddsRatio(x_D) / oddsRatio(x_W) and the logarithmic Fenske formula ln(x_D(1 − x_W) / ((1 − x_D)x_W)) / ln(c.vol).",
+    "zh": "在 McCabe-Thiele 二元精馏塔模型中，Fenske 实数最少理论板数 N_min 同时满足指数摩尔比恒等式 c.vol^N_min = oddsRatio(x_D) / oddsRatio(x_W) 与对数形式公式 ln(x_D(1 − x_W) / ((1 − x_D)x_W)) / ln(c.vol)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.total_reaches_iff": {
+    "en": "In a McCabe-Thiele binary distillation column at total reflux, for every natural number n, the trajectory reaches or drops below x_W at contact n if and only if the rounded-up Fenske integer stage count is at most n.",
+    "zh": "在全回流的 McCabe-Thiele 二元精馏塔模型中，对任意自然数 n，全回流轨迹在第 n 级接触处不高于釜液组成 x_W 当且仅当向上取整的 Fenske 整数板数不超过 n。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.total_strictly_below_iff": {
+    "en": "In a McCabe-Thiele binary distillation column at total reflux, for every natural number n, the trajectory at contact n lies strictly below x_W if and only if the real Fenske minimum-stage value N_min is strictly less than n.",
+    "zh": "在全回流的 McCabe-Thiele 二元精馏塔模型中，对任意自然数 n，全回流轨迹在第 n 级接触处严格低于釜液组成 x_W 当且仅当 Fenske 实数最少板数 N_min 严格小于 n。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.stageCount_ge_fenske": {
+    "en": "In a McCabe-Thiele binary distillation column, for every feasible finite reflux ratio R ≥ 0 strictly above c.minReflux, the integer stage count is at least the integer Fenske minimum stage count.",
+    "zh": "在 McCabe-Thiele 二元精馏塔模型中，对任意满足 R ≥ 0 且严格大于最小回流比 c.minReflux 的有限回流比，所需整数理论板数不低于 Fenske 整数最少板数。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.traj_continuousAt_reflux": {
+    "en": "In a McCabe-Thiele binary distillation column, for every reflux ratio R ≥ 0 and every stage index n, the stage-n liquid composition depends continuously on the reflux ratio at R.",
+    "zh": "在 McCabe-Thiele 二元精馏塔模型中，对任意回流比 R ≥ 0 与任意板数序号 n，第 n 级液相组成在 R 处关于回流比连续。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.tendsto_traj_total": {
+    "en": "In a McCabe-Thiele binary distillation column, for every fixed stage index n, the finite-reflux liquid composition at contact n converges to the total-reflux Fenske trajectory value c.traj 0 n as R tends to +∞.",
+    "zh": "在 McCabe-Thiele 二元精馏塔模型中，对任意固定级数 n，有限回流比下第 n 级接触后的液相组成在回流比 R 趋于正无穷时收敛到全回流 Fenske 轨迹值 c.traj 0 n。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.eventually_stageCount_eq_fenske": {
+    "en": "In a McCabe-Thiele binary distillation column, if the real Fenske value N_min is strictly less than its rounded-up integer stage count fenskeStages, then for all sufficiently large finite reflux ratios R the integer stage count equals fenskeStages.",
+    "zh": "在 McCabe-Thiele 二元精馏塔模型中，若 Fenske 实数最少板数 N_min 严格小于向上取整的整数板数 fenskeStages，则对所有充分大的有限回流比 R，理论板数恰好等于 fenskeStages。"
+  },
+  "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.integral_total_reflux_boundary": {
+    "en": "In a McCabe-Thiele binary distillation column, if the total-reflux trajectory hits x_W exactly at stage n + 2, then fenskeStages equals n + 2, every feasible finite reflux ratio requires strictly more than n + 2 stages, and all sufficiently large finite reflux ratios require exactly n + 3 stages.",
+    "zh": "在 McCabe-Thiele 二元精馏塔模型中，若全回流轨迹在第 n + 2 级恰好命中釜液组成 x_W，则 Fenske 整数板数等于 n + 2，任意可行有限回流比下所需板数均严格大于 n + 2，且对充分大的有限回流比恰好需要 n + 3 块理论板。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FlashCalculation.mem_poleFreeInterval_iff": {
+    "en": "In the isothermal-isobaric Rachford-Rice flash model, a vapor fraction β lies in the pole-free positive-denominator interval if and only if β is strictly greater than −1 / (K_i − 1) for every component with K_i strictly greater than 1 and strictly less than 1 / (1 − K_i) for every component with K_i strictly less than 1.",
+    "zh": "在等温等压 Rachford-Rice 闪蒸模型中，气化分率 β 属于无极点正分母区间，当且仅当对所有 K_i 严格大于 1 的组分满足 β 严格大于 −1 / (K_i − 1)，且对所有 K_i 严格小于 1 的组分满足 β 严格小于 1 / (1 − K_i)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FlashCalculation.poleFreeInterval_isOpen": {
+    "en": "In the isothermal-isobaric Rachford-Rice flash model over a finite component set, the pole-free positive-denominator interval for vapor fraction β is an open subset of the real line.",
+    "zh": "在有限组分集合的等温等压 Rachford-Rice 闪蒸模型中，气化分率 β 的无极点正分母区间是实数轴上的开集。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FlashCalculation.poleFreeInterval_convex": {
+    "en": "In the isothermal-isobaric Rachford-Rice flash model, the pole-free positive-denominator set for vapor fraction β is convex in ℝ.",
+    "zh": "在等温等压 Rachford-Rice 闪蒸模型中，气化分率 β 的无极点正分母集合是实数集上的凸集。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FlashCalculation.unitInterval_subset_poleFreeInterval": {
+    "en": "In the isothermal-isobaric Rachford-Rice flash model, whenever every component distribution ratio K_i is strictly positive, the entire physical closed interval [0, 1] is contained in the pole-free interval.",
+    "zh": "在等温等压 Rachford-Rice 闪蒸模型中，只要所有组分的相平衡常数 K_i 严格大于 0，物理闭区间 [0, 1] 整体包含在无极点区间内。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FlashCalculation.component_balance_iff": {
+    "en": "In the isothermal-isobaric Rachford-Rice flash model, for any vapor fraction β in the pole-free interval and any component i, a pair (x, y) satisfies the component mass balance z_i = (1 − β)x + β y and phase equilibrium y = K_i x if and only if x and y equal the explicit flash liquid and vapor formulas liquid z K β i and vapor z K β i.",
+    "zh": "在等温等压 Rachford-Rice 闪蒸模型中，对无极点区间内的任意气化分率 β 及任意组分 i，液气相组成对 (x, y) 同时满足组分物料衡算 z_i = (1 − β)x + β y 与相平衡关系 y = K_i x，当且仅当 x 与 y 分别等于显式闪蒸液相和气相组成公式 liquid z K β i 与 vapor z K β i。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FlashCalculation.phase_normalization_iff": {
+    "en": "In the isothermal-isobaric Rachford-Rice flash model with normalized feed ∑ z_i = 1 and β in the pole-free interval, the liquid and vapor mole fractions both sum to 1 if and only if the Rachford-Rice residual vanishes at β.",
+    "zh": "在进料归一化（∑ z_i = 1）且气化分率 β 位于无极点区间的等温等压 Rachford-Rice 闪蒸模型中，液相与气相摩尔分数之和同时等于 1 当且仅当 Rachford-Rice 残差函数在 β 处等于 0。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FlashCalculation.rachfordRice_hasDerivAt": {
+    "en": "In the isothermal-isobaric Rachford-Rice flash model, at every vapor fraction β in the pole-free interval, the Rachford-Rice function is differentiable with derivative −∑_i z_i (K_i − 1)² / (1 + β(K_i − 1))².",
+    "zh": "在等温等压 Rachford-Rice 闪蒸模型中，对无极点区间内的任意气化分率 β，Rachford-Rice 函数可微且其导数等于 −∑_i z_i (K_i − 1)² / (1 + β(K_i − 1))²。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FlashCalculation.rachfordRice_deriv_neg": {
+    "en": "In the isothermal-isobaric Rachford-Rice flash model, if every feed fraction z_i is strictly positive and at least one component has K_i ≠ 1, then the derivative of the Rachford-Rice function is strictly negative at every β in the pole-free interval.",
+    "zh": "在等温等压 Rachford-Rice 闪蒸模型中，若所有进料摩尔分数 z_i 严格大于 0 且至少存在一个组分满足 K_i ≠ 1，则 Rachford-Rice 函数在无极点区间内每一点 β 处的导数均严格小于 0。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FlashCalculation.rachfordRice_strictAntiOn": {
+    "en": "In the isothermal-isobaric Rachford-Rice flash model, if every feed fraction z_i is strictly positive and at least one component has K_i ≠ 1, then the Rachford-Rice function is strictly decreasing on the pole-free interval.",
+    "zh": "在等温等压 Rachford-Rice 闪蒸模型中，若所有进料摩尔分数 z_i 严格大于 0 且至少存在一个组分满足 K_i ≠ 1，则 Rachford-Rice 函数在无极点区间上严格单调递减。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FlashCalculation.rachfordRice_zero": {
+    "en": "In the isothermal-isobaric Rachford-Rice flash model with normalized feed ∑ z_i = 1, the Rachford-Rice residual evaluated at the bubble-point endpoint β = 0 equals (∑_i z_i K_i) − 1.",
+    "zh": "在进料归一化（∑ z_i = 1）的等温等压 Rachford-Rice 闪蒸模型中，泡点端点 β = 0 处的 Rachford-Rice 残差等于 (∑_i z_i K_i) − 1。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FlashCalculation.rachfordRice_one": {
+    "en": "In the isothermal-isobaric Rachford-Rice flash model with normalized feed ∑ z_i = 1 and strictly positive ratios K_i, the Rachford-Rice residual evaluated at the dew-point endpoint β = 1 equals 1 − ∑_i z_i / K_i.",
+    "zh": "在进料归一化（∑ z_i = 1）且所有相平衡常数 K_i 严格为正的等温等压 Rachford-Rice 闪蒸模型中，露点端点 β = 1 处的 Rachford-Rice 残差等于 1 − ∑_i z_i / K_i。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FlashCalculation.bubble_dew_endpoint_roots": {
+    "en": "Under the ideal-mixture BubbleDewPoint model assumptions with K_i = P_sat,i / P, the Rachford-Rice residual vanishes at β = 0 for the bubble-point liquid composition m.x and at β = 1 for the dew-point vapor composition m.y.",
+    "zh": "在满足理想混合物泡露点模型假设（BubbleDewPoint.ModelAssumptions）且取 K_i = P_sat,i / P 时，泡点液相组成 m.x 在 β = 0 处且露点气相组成 m.y 在 β = 1 处分别使 Rachford-Rice 残差恰好为 0。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FlashCalculation.rachfordRice_eq_zero_of_unit_ratios": {
+    "en": "In the isothermal-isobaric Rachford-Rice flash model, if every component has unit distribution ratio K_i = 1, then the Rachford-Rice residual equals 0 for every real vapor fraction β.",
+    "zh": "在等温等压 Rachford-Rice 闪蒸模型中，若所有组分的相平衡常数均满足 K_i = 1，则对任意实数气化分率 β，Rachford-Rice 残差恒等于 0。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FlashCalculation.unique_closed_root_iff": {
+    "en": "Under the isothermal-isobaric flash ModelAssumptions with at least one component having K_i ≠ 1, the Rachford-Rice equation has a unique root in the closed physical interval [0, 1] if and only if both 1 ≤ ∑_i z_i K_i and 1 ≤ ∑_i z_i / K_i hold.",
+    "zh": "在满足等温等压闪蒸 ModelAssumptions 且至少存在一个组分满足 K_i ≠ 1 时，Rachford-Rice 方程在物理闭区间 [0, 1] 内存在唯一实根，当且仅当同时成立 1 ≤ ∑_i z_i K_i 与 1 ≤ ∑_i z_i / K_i。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FlashCalculation.unique_interior_root_iff": {
+    "en": "Under the isothermal-isobaric flash ModelAssumptions with at least one component having K_i ≠ 1, the Rachford-Rice equation has a unique strictly two-phase root in the open interval (0, 1) if and only if both 1 strictly less than ∑_i z_i K_i and 1 strictly less than ∑_i z_i / K_i hold.",
+    "zh": "在满足等温等压闪蒸 ModelAssumptions 且至少存在一个组分满足 K_i ≠ 1 时，Rachford-Rice 方程在开区间 (0, 1) 内存在唯一严格两相根，当且仅当 1 严格小于 ∑_i z_i K_i 且 1 严格小于 ∑_i z_i / K_i。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FlashCalculation.binary_root_iff": {
+    "en": "In a binary isothermal-isobaric Rachford-Rice flash with light K-value strictly above 1, heavy K-value in (0, 1), feed fractions (u, 1 − u), and β in [0, 1], the Rachford-Rice residual vanishes at β if and only if β equals the closed-form linear expression binaryVaporFraction light heavy u.",
+    "zh": "在轻组分 K 值严格大于 1、重组分 K 值位于 (0, 1)、进料组成为 (u, 1 − u) 且 β 位于 [0, 1] 的二元等温等压 Rachford-Rice 闪蒸中，Rachford-Rice 残差在 β 处为 0 当且仅当 β 等于闭式线性表达式 binaryVaporFraction light heavy u。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FlashCalculation.binaryVaporFraction_strictMono": {
+    "en": "In a binary isothermal-isobaric Rachford-Rice flash with light K-value strictly above 1 and heavy K-value strictly below 1, the closed-form vapor fraction binaryVaporFraction light heavy is strictly increasing in the light-component feed mole fraction.",
+    "zh": "在轻组分 K 值严格大于 1 且重组分 K 值严格小于 1 的二元等温等压 Rachford-Rice 闪蒸中，闭式气化分率 binaryVaporFraction light heavy 关于轻组分进料摩尔分数严格单调递增。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FlashCalculation.transferFeed_model": {
+    "en": "In the isothermal-isobaric Rachford-Rice flash model, if (z, K) satisfies ModelAssumptions and a strictly positive amount δ strictly less than z_j is transferred from component j to component i, the resulting feed transferFeed z i j δ still satisfies ModelAssumptions with the same K.",
+    "zh": "在等温等压 Rachford-Rice 闪蒸模型中，若 (z, K) 满足 ModelAssumptions，且从组分 j 向组分 i 转移满足 0 严格小于 δ 且 δ 严格小于 z_j 的进料量，则新进料 transferFeed z i j δ 在相同 K 下仍满足 ModelAssumptions。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FlashCalculation.transfer_residual_change": {
+    "en": "In the isothermal-isobaric Rachford-Rice flash model, for any β in the pole-free interval, transferring amount δ from component j to component i shifts the Rachford-Rice residual by exactly δ(K_i − K_j) / ((1 + β(K_i − 1))(1 + β(K_j − 1))).",
+    "zh": "在等温等压 Rachford-Rice 闪蒸模型中，对无极点区间内任意 β，将进料量 δ 从组分 j 转移至组分 i 所引起的 Rachford-Rice 残差变化量精确等于 δ(K_i − K_j) / ((1 + β(K_i − 1))(1 + β(K_j − 1)))。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FlashCalculation.transfer_residual_pos_at_root": {
+    "en": "In the isothermal-isobaric Rachford-Rice flash model, if β in the pole-free interval is a root for feed z, then transferring a strictly positive amount δ from a less volatile component j to a more volatile component i (K_j strictly less than K_i) makes the Rachford-Rice residual strictly positive at β.",
+    "zh": "在等温等压 Rachford-Rice 闪蒸模型中，若无极点区间内的 β 是原进料 z 的闪蒸根，则将严格正的进料量 δ 从低挥发度组分 j 转移至高挥发度组分 i（K_j 严格小于 K_i）会使新进料在 β 处的 Rachford-Rice 残差严格大于 0。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FlashCalculation.transfer_increases_vapor_fraction": {
+    "en": "Under the isothermal-isobaric flash ModelAssumptions, if β in [0, 1] solves the Rachford-Rice equation for z, transferring δ in (0, z_j) from component j to a more volatile component i (K_j strictly less than K_i) while keeping the dew inequality 1 ≤ ∑_k transferFeed_k / K_k guarantees a unique root b in [0, 1] for the enriched feed and forces β strictly less than b.",
+    "zh": "在满足等温等压闪蒸 ModelAssumptions 时，若 β ∈ [0, 1] 是进料 z 的闪蒸根，将位于 (0, z_j) 内的量 δ 从组分 j 转移至更易挥发组分 i（K_j 严格小于 K_i）且新进料仍满足露点不等式 1 ≤ ∑_k transferFeed_k / K_k，则新进料在 [0, 1] 内存在唯一根 b 且严格满足 β 小于 b。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FlashCalculation.modelAssumptions_nonempty": {
+    "en": "The isothermal-isobaric Rachford-Rice flash ModelAssumptions predicate is satisfiable, witnessed by an equimolar binary feed (1/2, 1/2) with distribution ratios (2, 1/2).",
+    "zh": "等温等压 Rachford-Rice 闪蒸模型的 ModelAssumptions 假设集合非空可实现，具体由进料组成为 (1/2, 1/2)、相平衡常数为 (2, 1/2) 的二元体系给出见证。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.sum_strictMonoOn": {
+    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, for any nonnegative composition x with at least one strictly positive component, the Underwood rational sum is strictly increasing on the open key-volatility interval (α_heavy, α_light).",
+    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，对任意非负且至少含一个严格正分量的组成 x，Underwood 有理和函数在关键组分挥发度开区间 (α_heavy, α_light) 上严格单调递增。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.feed_strictMonoOn": {
+    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, the feed Underwood rational sum is strictly increasing on the open key-volatility interval (α_heavy, α_light).",
+    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，进料 Underwood 有理和函数在关键组分挥发度开区间 (α_heavy, α_light) 上严格单调递增。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.feed_tendsto_atBot": {
+    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, the feed Underwood rational sum diverges to −∞ as the root parameter approaches the heavy-key volatility α_heavy from above.",
+    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，当参数从右侧趋近于重关键组分挥发度 α_heavy 时，进料 Underwood 有理和函数趋于负无穷。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.feed_tendsto_atTop": {
+    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, the feed Underwood rational sum diverges to +∞ as the root parameter approaches the light-key volatility α_light from below.",
+    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，当参数从左侧趋近于轻关键组分挥发度 α_light 时，进料 Underwood 有理和函数趋于正无穷。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.existsUnique_root": {
+    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, for every real feed thermal quality q, there exists a unique root t in the open key-volatility interval (α_heavy, α_light) satisfying the first Underwood equation underwoodSum m.vol m.feed t = 1 − q.",
+    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，对任意实数进料热状况参数 q，开区间 (α_heavy, α_light) 内存在唯一根 t 满足第一 Underwood 进料方程 underwoodSum m.vol m.feed t = 1 − q。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.root_spec": {
+    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, for every real feed quality q, the selected root m q lies strictly inside the open interval (α_heavy, α_light) and satisfies underwoodSum m.vol m.feed (root m q) = 1 − q.",
+    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，对任意实数进料热状况参数 q，所选根 root m q 严格位于开区间 (α_heavy, α_light) 内且满足第一 Underwood 方程 underwoodSum m.vol m.feed (root m q) = 1 − q。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.root_strictAnti": {
+    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, the active Underwood root root m is strictly decreasing as a function of the feed thermal quality q.",
+    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，有效 Underwood 根 root m 关于进料热状况参数 q 严格单调递减。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.polynomial_eq_zero_iff": {
+    "en": "In the multicomponent Underwood minimum-reflux model, for any volatility vector a, feed vector z, feed quality q, and parameter t distinct from every volatility a_i, t is a root of the cleared-denominator feed polynomial if and only if underwoodSum a z t = 1 − q.",
+    "zh": "在多组分 Underwood 最小回流模型中，对任意挥发度向量 a、进料向量 z、热状况参数 q 及与所有挥发度 a_i 均不相等的参数 t，去分母进料多项式在 t 处取零当且仅当 underwoodSum a z t = 1 − q。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.reflux_equation": {
+    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, for any distillate composition x and real feed quality q, the algebraic minimum reflux satisfies the second Underwood equation minReflux m x q + 1 = underwoodSum m.vol x (root m q).",
+    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，对任意馏出液组成 x 和实数进料热状况参数 q，代数最小回流比满足第二 Underwood 方程 minReflux m x q + 1 = underwoodSum m.vol x (root m q)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.root_of_section_balances": {
+    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, if a parameter t in (α_heavy, α_light) is a common characteristic root of the rectifying and stripping section balances with normalized characteristic modes v and w, component split d + b = m.feed, and liquid jump L + q = S, then t equals the unique Underwood root root m q.",
+    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，若开区间 (α_heavy, α_light) 内的参数 t 是精馏段与提馏段在归一化特征模态 v、w，组分分配 d + b = m.feed 及液相流量跃变 L + q = S 下的公共特征根，则 t 必等于唯一 Underwood 根 root m q。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.reflux_of_rectifying_mode": {
+    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, for a normalized distillate composition x and normalized rectifying characteristic mode v satisfying k · root m q = R and k · α_i · v_i = R · v_i + x_i for all i, the reflux ratio R equals minReflux m x q.",
+    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，对归一化馏出液组成 x 与归一化精馏特征模态 v，若满足 k · root m q = R 且对所有组分成立 k · α_i · v_i = R · v_i + x_i，则回流比 R 精确等于 minReflux m x q。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.physical_reflux_bound_iff": {
+    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions with strictly positive distillate rate D and vapor balances V_T = (R + 1)D and V_B = V_T − (1 − q)F, the combined lower bound max(max(minReflux m x q, (1 − q)F/D − 1), 0) ≤ R holds if and only if underwoodSum m.vol x (root m q) · D ≤ V_T, V_B ≥ 0, and R ≥ 0.",
+    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions、馏出液流量 D 严格为正且满足两段气相衡算 V_T = (R + 1)D 与 V_B = V_T − (1 − q)F 时，综合下界 max(max(minReflux m x q, (1 − q)F/D − 1), 0) ≤ R 成立，当且仅当同时满足有效根最小气相需求 underwoodSum m.vol x (root m q) · D ≤ V_T、提馏段气相流量 V_B ≥ 0 及回流比 R ≥ 0。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.active_root_feasible": {
+    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions with D strictly positive, if minReflux m x q ≥ 0 and (1 − q)F ≤ (minReflux m x q + 1)D, then at R = minReflux m x q both rectifying vapor V_T and stripping vapor V_T − (1 − q)F are nonnegative and the combined physical reflux lower bound equals minReflux m x q.",
+    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 且 D 严格为正时，若 minReflux m x q ≥ 0 且 (1 − q)F ≤ (minReflux m x q + 1)D，则取 R = minReflux m x q 时精馏段与提馏段气相流量均非负，且综合回流比物理下界恰好等于 minReflux m x q。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.stripping_vapor_nonneg_of_liquid_feed": {
+    "en": "In the multicomponent Underwood minimum-reflux column balance, whenever the feed is a saturated or subcooled liquid (q ≥ 1) and the feed flow F, distillate flow D, and reflux ratio R are all nonnegative, the stripping-section vapor rate (R + 1)D − (1 − q)F is nonnegative.",
+    "zh": "在多组分 Underwood 最小回流塔气相衡算中，只要进料为饱和液体或过冷液体（q ≥ 1）且进料流量 F、馏出液流量 D 与回流比 R 均非负，提馏段气相流量 (R + 1)D − (1 − q)F 恒非负。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.minReflux_nonneg_iff": {
+    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions for a normalized distillate composition ∑_i x_i = 1 and real feed quality q, the algebraic minimum reflux satisfies minReflux m x q ≥ 0 if and only if ∑_i x_i / (α_i − root m q) ≥ 0.",
+    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 且馏出液组成归一化（∑_i x_i = 1）时，对任意实数进料热状况参数 q，代数最小回流比满足 minReflux m x q ≥ 0 当且仅当 ∑_i x_i / (α_i − root m q) ≥ 0。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.sharp_split_nonneg": {
+    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, for any normalized nonnegative distillate composition x that vanishes on all components with volatility α_i ≤ α_heavy (a sharp split above the heavy key), the algebraic minimum reflux minReflux m x q is nonnegative for every real q.",
+    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，对任意归一化非负且在所有满足 α_i ≤ α_heavy 的重组分上为零的清晰分割馏出液组成 x，对任意实数 q 代数最小回流比 minReflux m x q 均非负。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.minReflux_strictAnti_quality": {
+    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, for any normalized nonnegative distillate composition x, the algebraic minimum reflux minReflux m x is strictly decreasing in the feed thermal quality q.",
+    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，对任意归一化非负馏出液组成 x，代数最小回流比 minReflux m x 关于进料热状况参数 q 严格单调递减。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.minReflux_enrich": {
+    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, transferring an amount p of distillate mole fraction from the heavy key to the light key shifts minReflux linearly by (α_light / (α_light − root m q) − α_heavy / (α_heavy − root m q)) · p.",
+    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，将馏出液中重关键组分的摩尔分数向轻关键组分转移量 p，会使最小回流比线性增加 (α_light / (α_light − root m q) − α_heavy / (α_heavy − root m q)) · p。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.minReflux_strictMono_purity": {
+    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, for any fixed distillate composition x and feed quality q, transferring distillate fraction p from the heavy key to the light key makes minReflux m (enrich m x p) q strictly increasing in p.",
+    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，对任意固定馏出液组成 x 与进料热状况参数 q，从重关键组分向轻关键组分转移份额 p 使最小回流比 minReflux m (enrich m x p) q 关于 p 严格单调递增。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.tendsto_minReflux_feed": {
+    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, for every real feed quality q, as the distillate composition x approaches the feed composition m.feed, the algebraic minimum reflux minReflux m x q converges to −q.",
+    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，对任意实数进料热状况参数 q，当馏出液组成 x 趋近于进料组成 m.feed 时，代数最小回流比 minReflux m x q 收敛到 −q。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.tendsto_physicalReflux_zero": {
+    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions with nonnegative feed quality q ≥ 0, as the distillate composition x approaches the feed composition m.feed, the zero-clipped pinch reflux max(0, minReflux m x q) converges to 0.",
+    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 且进料热状况参数 q ≥ 0 时，当馏出液组成 x 趋近于进料组成 m.feed 时，非负截断的夹点最小回流比 max(0, minReflux m x q) 收敛到 0。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.binary_root_liquid": {
+    "en": "In the binary Underwood minimum-reflux model with relative volatility a strictly greater than 1 and light feed fraction z in (0, 1) at saturated liquid feed (q = 1), the unique Underwood root equals a / (1 + (a − 1)z).",
+    "zh": "在相对挥发度 a 严格大于 1、轻组分进料摩尔分数 z ∈ (0, 1) 且饱和液体进料（q = 1）的二元 Underwood 最小回流模型中，唯一 Underwood 根等于 a / (1 + (a − 1)z)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.binary_reflux_liquid": {
+    "en": "In the binary Underwood minimum-reflux model with relative volatility a strictly greater than 1 and light feed fraction z in (0, 1) at saturated liquid feed (q = 1), for any light distillate fraction x the algebraic minimum reflux equals (x − yStar a z) / (yStar a z − z).",
+    "zh": "在相对挥发度 a 严格大于 1、轻组分进料摩尔分数 z ∈ (0, 1) 且饱和液体进料（q = 1）的二元 Underwood 最小回流模型中，对任意轻组分馏出液组成 x，代数最小回流比等于 (x − yStar a z) / (yStar a z − z)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.binary_eq_mccabeThiele": {
+    "en": "For any saturated-liquid McCabe-Thiele binary distillation column c, the binary Underwood minimum reflux at q = 1 and distillate composition c.distillate equals the column's McCabe-Thiele feed-pinch minimum reflux c.minReflux.",
+    "zh": "对任意饱和液体进料的 McCabe-Thiele 二元精馏塔 c，其在 q = 1 且馏出液组成为 c.distillate 时的二元 Underwood 最小回流比与该塔的 McCabe-Thiele 夹点最小回流比 c.minReflux 完全相等。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.binary_pure_reflux": {
+    "en": "In the binary Underwood minimum-reflux model with relative volatility a strictly greater than 1 and light feed fraction z in (0, 1) at saturated liquid feed (q = 1), producing pure light distillate (x = 1) requires exact minimum reflux 1 / ((a − 1)z).",
+    "zh": "在相对挥发度 a 严格大于 1、轻组分进料摩尔分数 z ∈ (0, 1) 且饱和液体进料（q = 1）的二元 Underwood 最小回流模型中，获得纯轻组分馏出液（x = 1）的精确最小回流比等于 1 / ((a − 1)z)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.tendsto_binary_pure_reflux": {
+    "en": "In the binary Underwood minimum-reflux model with fixed light feed fraction z in (0, 1) at saturated liquid feed (q = 1) and pure light distillate (x = 1), the minimum reflux converges to 0 as the relative volatility a in (1, +∞) tends to +∞.",
+    "zh": "在轻组分进料摩尔分数 z ∈ (0, 1) 固定、饱和液体进料（q = 1）且馏出液为纯轻组分（x = 1）的二元 Underwood 最小回流模型中，当相对挥发度 a ∈ (1, +∞) 趋于正无穷时，最小回流比收敛到 0。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.binary_example": {
+    "en": "In the worked binary Underwood minimum-reflux example with relative volatility 2, equimolar feed (1/2, 1/2), and pure light distillate, the root is 3/2 and minimum reflux is 3 for saturated vapor feed (q = 0), while the root is 4/3 and minimum reflux is 2 for saturated liquid feed (q = 1).",
+    "zh": "在相对挥发度为 2、等摩尔进料 (1/2, 1/2) 且纯轻组分馏出液的二元 Underwood 最小回流算例中，饱和气相进料（q = 0）下根为 3/2、最小回流比为 3，而饱和液相进料（q = 1）下根为 4/3、最小回流比为 2。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.ternary_example": {
+    "en": "In the worked ternary Underwood minimum-reflux example with volatilities (1, 2, 4), feed (16/27, 6/27, 5/27), saturated liquid feed (q = 1), and normalized nonnegative distributed distillate (0, 2/7, 5/7), the lower and upper active roots are 3/2 and 3 respectively, and both give the same positive minimum reflux 9/7.",
+    "zh": "在挥发度为 (1, 2, 4)、进料为 (16/27, 6/27, 5/27)、饱和液体进料（q = 1）且归一化非负分布馏出液为 (0, 2/7, 5/7) 的三元 Underwood 最小回流算例中，下、上两个有效根分别为 3/2 与 3，且二者给出的最小回流比均为 9/7。"
+  },
+  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.modelAssumptions_nonempty": {
+    "en": "The multicomponent Underwood minimum-reflux ModelAssumptions structure is satisfiable for three components, witnessing that the assumptions are nonvacuous.",
+    "zh": "三组分多组分 Underwood 最小回流模型的 ModelAssumptions 结构非空可实现，证明模型假设体系无矛盾且非空。"
+  }
+}

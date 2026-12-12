@@ -1,0 +1,322 @@
+{
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.kineticCoefficient_pos": {
+    "en": "In the spin-unpolarized atomic Thomas-Fermi model, the local kinetic-energy coefficient (3/10)·(3π²)^(2/3) is strictly positive.",
+    "zh": "在自旋非极化原子 Thomas-Fermi 模型中，局域动能系数 (3/10)·(3π²)^(2/3) 严格为正。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.fermiSphere_density": {
+    "en": "In the atomic Thomas-Fermi model, for every nonnegative local density r ≥ 0, integrating the spin-unpolarized radial density of states k²/π² from 0 to the Fermi momentum k_F(r) recovers r exactly.",
+    "zh": "在原子 Thomas-Fermi 模型中，对任意非负局域电子密度 r ≥ 0，将自旋非极化径向态密度 k²/π² 从 0 积分至费米动量 k_F(r) 恰好得到 r。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.fermiSphere_kinetic": {
+    "en": "In the atomic Thomas-Fermi model, for every nonnegative local density r ≥ 0, integrating the free-particle kinetic energy k²/2 against the radial density of states k²/π² from 0 to the Fermi momentum yields the local kinetic energy density c_TF·r^(5/3).",
+    "zh": "在原子 Thomas-Fermi 模型中，对任意非负局域电子密度 r ≥ 0，将自由粒子动能 k²/2 乘以径向态密度 k²/π² 从 0 积分至费米动量，得到局域动能密度 c_TF·r^(5/3)。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.kinetic_nonneg": {
+    "en": "In the atomic Thomas-Fermi model, every everywhere-nonnegative electron density ρ ≥ 0 has nonnegative total Thomas-Fermi kinetic energy T(ρ) ≥ 0.",
+    "zh": "在原子 Thomas-Fermi 模型中，任意处处非负的电子密度 ρ ≥ 0 都具有非负的总 Thomas-Fermi 动能 T(ρ) ≥ 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.kinetic_scale": {
+    "en": "In the atomic Thomas-Fermi model, under mass-preserving coordinate dilation by any strictly positive factor a, the Thomas-Fermi kinetic energy of a nonnegative density ρ ≥ 0 scales quadratically as a²·T(ρ).",
+    "zh": "在原子 Thomas-Fermi 模型中，对任意非负电子密度 ρ ≥ 0 施加保质量坐标伸缩（伸缩因子 a 严格为正），其 Thomas-Fermi 动能按平方律缩放为 a²·T(ρ)。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.potential_scale": {
+    "en": "In the atomic Thomas-Fermi model, for any nuclear charge Z and any strictly positive dilation factor a, the combined nuclear-attraction and Hartree Coulomb potential energy scales linearly as a·V_Z(ρ).",
+    "zh": "在原子 Thomas-Fermi 模型中，对任意核电荷 Z 与任意严格为正的伸缩因子 a，核吸引能与 Hartree 库仑排斥能之和按线性律缩放为 a·V_Z(ρ)。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.energy_scale": {
+    "en": "In the atomic Thomas-Fermi model, for any nuclear charge Z, nonnegative density ρ ≥ 0, and strictly positive dilation factor a, the scaled total energy equals a²·T(ρ) + a·V_Z(ρ).",
+    "zh": "在原子 Thomas-Fermi 模型中，对任意核电荷 Z、非负密度 ρ ≥ 0 与严格为正的伸缩因子 a，保质量坐标伸缩后的总能量等于 a²·T(ρ) + a·V_Z(ρ)。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.stationary_virial": {
+    "en": "In the atomic Thomas-Fermi model, any nonnegative density ρ ≥ 0 whose scaled energy has zero derivative at dilation factor 1 satisfies the virial identities 2T(ρ) + V_Z(ρ) = 0, E_Z(ρ) = −T(ρ), E_Z(ρ) = V_Z(ρ)/2, and E_Z(ρ) ≤ 0.",
+    "zh": "在原子 Thomas-Fermi 模型中，若非负电子密度 ρ ≥ 0 沿坐标伸缩轨道在伸缩因子为 1 处的能量导数为 0，则满足位力关系 2T(ρ) + V_Z(ρ) = 0、E_Z(ρ) = −T(ρ)、E_Z(ρ) = V_Z(ρ)/2 且 E_Z(ρ) ≤ 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.minimizer_stationary": {
+    "en": "In the atomic Thomas-Fermi model, any nonnegative density ρ ≥ 0 that minimizes the total energy at fixed particle number N over a class A closed under all positive dilations of ρ has zero scale-orbit energy derivative at dilation factor 1.",
+    "zh": "在原子 Thomas-Fermi 模型中，若非负电子密度 ρ ≥ 0 在对其所有正伸缩封闭的密度类 A 中使固定电子数 N 下的总能量取最小值，则其沿伸缩轨道在因子 1 处的能量导数为 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.optimal_scale": {
+    "en": "In the atomic Thomas-Fermi model, for any nonnegative density ρ ≥ 0 with strictly positive kinetic energy T(ρ) and strictly negative potential energy V_Z(ρ), the unique optimal dilation factor a = −V_Z(ρ)/(2T(ρ)) is strictly positive, minimizes the scaled energy over all positive scales, achieves −V_Z(ρ)²/(4T(ρ)), and satisfies the virial balance 2T + V_Z = 0.",
+    "zh": "在原子 Thomas-Fermi 模型中，对任意满足动能 T(ρ) 严格为正且势能 V_Z(ρ) 严格为负的非负密度 ρ ≥ 0，最优伸缩因子 a = −V_Z(ρ)/(2T(ρ)) 严格为正、在所有正伸缩中使总能量最小、取得极小值 −V_Z(ρ)²/(4T(ρ))，并满足位力平衡 2T + V_Z = 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.power_strictConvex": {
+    "en": "In the atomic Thomas-Fermi model, the local kinetic-energy power law r ↦ r^(5/3) is strictly convex on the closed nonnegative half-line [0, +∞).",
+    "zh": "在原子 Thomas-Fermi 模型中，局域动能幂律函数 r ↦ r^(5/3) 在非负闭半轴 [0, +∞) 上严格凸。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.kinetic_strictConvex": {
+    "en": "In the atomic Thomas-Fermi model, for any two nonnegative densities r and s with integrable 5/3-powers that are not equal almost everywhere, and any strictly positive weights a and b summing to 1 with measurable mixture power, the kinetic energy of the convex combination a·r + b·s is strictly less than a·T(r) + b·T(s).",
+    "zh": "在原子 Thomas-Fermi 模型中，对任意两个 5/3 次幂可积且并非几乎处处相等的非负密度 r 与 s，以及任意满足 a + b = 1 且混合密度 5/3 次幂可测的严格正权重 a 与 b，凸组合 a·r + b·s 的动能严格小于 a·T(r) + b·T(s)。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.hartree_line": {
+    "en": "In the atomic Thomas-Fermi model, whenever the self, cross, and direction Coulomb pair kernels for densities r and d are integrable, the Hartree repulsion energy along the affine line r + t·d expands quadratically as J(r) + t·∫ d(x)·φ_r(x) dx + t²·J(d) for all real t.",
+    "zh": "在原子 Thomas-Fermi 模型中，只要密度 r 与方向 d 对应的自作用、交叉项及方向项库仑对核均可积，Hartree 排斥能沿仿射直线 r + t·d 对任意实数 t 精确展开为二次式 J(r) + t·∫ d(x)·φ_r(x) dx + t²·J(d)。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.gaussian_mass": {
+    "en": "In the atomic Thomas-Fermi model, for every strictly positive exponent parameter b, the three-dimensional integral of the isotropic Gaussian exp(−b·‖x‖²) equals (π/b)^(3/2).",
+    "zh": "在原子 Thomas-Fermi 模型中，对任意严格为正的指数参数 b，三维各向同性高斯函数 exp(−b·‖x‖²) 的全空间积分等于 (π/b)^(3/2)。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.hartree_nonneg": {
+    "en": "In the atomic Thomas-Fermi model, for every integrable (possibly signed) charge density d with integrable Coulomb self-interaction kernel, the Hartree Coulomb energy is nonnegative (J(d) ≥ 0).",
+    "zh": "在原子 Thomas-Fermi 模型中，对任意可积（允许带符号）且库仑自作用核可积的电荷密度 d，其 Hartree 库仑能非负（J(d) ≥ 0）。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.energy_strictConvex": {
+    "en": "In the atomic Thomas-Fermi model, for any nuclear charge Z and any two nonnegative densities r and s with integrable 5/3-powers, integrable difference s − r, CoulombLine Z r (s − r) integrability, measurable mixture power, and r ≠ s on a set of positive measure, the total energy of any strict convex combination a·r + b·s (a and b strictly positive with a + b = 1) is strictly less than a·E_Z(r) + b·E_Z(s).",
+    "zh": "在原子 Thomas-Fermi 模型中，对任意核电荷 Z 及满足 5/3 次幂可积、差值 s − r 可积、满足 CoulombLine 核可积条件、混合幂次可测且并非几乎处处相等的非负密度 r 与 s，任意严格凸组合 a·r + b·s（a、b 严格为正且 a + b = 1）的总能量严格小于 a·E_Z(r) + b·E_Z(s)。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.minimizer_unique_on": {
+    "en": "In the atomic Thomas-Fermi model, any two nonnegative integrable minimizers r and s of the total energy at fixed particle number N inside a set A containing r and the midpoint (r + s)/2, with integrable 5/3-powers and CoulombLine Z r (s − r) premises, must agree almost everywhere.",
+    "zh": "在原子 Thomas-Fermi 模型中，在包含 r 及其与 s 的中点 (r + s)/2 的密度集合 A 中，若两个具有相同电子数 N、5/3 次幂可积且满足 CoulombLine 条件的非负可积密度 r 与 s 均使总能量取最小值，则二者几乎处处相等。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.atomic_mass": {
+    "en": "In the atomic Thomas-Fermi model, applying the atomic rescaling transform atomicDensity Z to any density r for a strictly positive nuclear charge Z multiplies its total integrated electron number by Z.",
+    "zh": "在原子 Thomas-Fermi 模型中，对任意密度 r 施加正核电荷 Z 对应的原子缩放变换 atomicDensity Z，其总积分电子数变为原来的 Z 倍。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.atomic_energy": {
+    "en": "In the atomic Thomas-Fermi model, for every strictly positive nuclear charge Z and nonnegative reference density r ≥ 0, the total energy at nuclear charge Z of the rescaled density atomicDensity Z r equals Z^(7/3) times the unit-charge energy E_1(r).",
+    "zh": "在原子 Thomas-Fermi 模型中，对任意严格为正的核电荷 Z 与非负参考密度 r ≥ 0，缩放密度 atomicDensity Z r 在核电荷 Z 下的总能量等于 Z^(7/3) 乘以单位核电荷总能量 E_1(r)。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.atomic_groundEnergy": {
+    "en": "In the atomic Thomas-Fermi model, for any class A of nonnegative densities closed under all positive atomicDensity rescalings, whenever the mass-(N/Z) feasible set is nonempty and its unit-charge energies are bounded below, the ground-state energy at strictly positive Z and mass N satisfies E_0(A, Z, N) = Z^(7/3)·E_0(A, 1, N/Z).",
+    "zh": "在原子 Thomas-Fermi 模型中，对任意由非负密度构成且对所有正核电荷原子缩放封闭的密度类 A，只要归一化电子数 N/Z 对应的可行集非空且单位核电荷能量有下界，正核电荷 Z 与电子数 N 下的基态能量满足 E_0(A, Z, N) = Z^(7/3)·E_0(A, 1, N/Z)。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.firstVariation": {
+    "en": "In the atomic Thomas-Fermi model, along any perturbation direction d satisfying the RegularLine Z r d integrability and majorant premises, the total energy along r + t·d is differentiable at t = 0 with derivative equal to ∫ marginal_Z(r, x)·d(x) dx.",
+    "zh": "在原子 Thomas-Fermi 模型中，沿满足 RegularLine 可积性与控制函数前提的任意微扰方向 d，总能量沿直线 r + t·d 在 t = 0 处可微，其导数等于变分导数 marginal_Z(r, x) 与 d(x) 乘积的全空间积分。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.variational_inequality": {
+    "en": "In the atomic Thomas-Fermi model, if d satisfies the RegularLine Z r d premises and the energy does not decrease for all sufficiently small strictly positive t along r + t·d, then the first variation integral ∫ marginal_Z(r, x)·d(x) dx is nonnegative (≥ 0).",
+    "zh": "在原子 Thomas-Fermi 模型中，若方向 d 满足 RegularLine 前提且沿 r + t·d 对充分小的正数 t 总能量不减，则一阶变分积分 ∫ marginal_Z(r, x)·d(x) dx 非负（≥ 0）。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.eulerLagrange": {
+    "en": "In the atomic Thomas-Fermi model, under integrability, local integrability, and RegularLine feasibility hypotheses for mass-transfer perturbations of a constrained minimizer r ≥ 0 with strictly positive mass N, there exists a chemical potential μ such that almost everywhere marginal_Z(r, x) = μ where r(x) is strictly positive and μ ≤ effective_Z(r, x) where r(x) = 0.",
+    "zh": "在原子 Thomas-Fermi 模型中，在可积性、局部可积性以及质量转移微扰满足 RegularLine 与可行域前提下，任意正电子数 N 的非负约束极小化密度 r 必存在化学势 μ，使得几乎处处满足：在 r(x) 严格为正处有 marginal_Z(r, x) = μ，在 r(x) = 0 处有 μ ≤ effective_Z(r, x)。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.density_formula_iff": {
+    "en": "In the atomic Thomas-Fermi model, for any nonnegative density value r ≥ 0, effective potential v, and chemical potential μ, the Euler-Lagrange optimality conditions (equality when r is strictly positive and μ ≤ v when r = 0) hold if and only if r = ((3/(5·c_TF))·max(μ − v, 0))^(3/2).",
+    "zh": "在原子 Thomas-Fermi 模型中，对任意非负密度值 r ≥ 0、有效势 v 与化学势 μ，欧拉-拉格朗日最优性条件（r 严格为正时取等式、r = 0 时满足 μ ≤ v）成立当且仅当 r = ((3/(5·c_TF))·max(μ − v, 0))^(3/2)。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.gaussian_kinetic": {
+    "en": "In the atomic Thomas-Fermi model, the unit-exponent isotropic Gaussian density exp(−‖x‖²) has exact kinetic energy c_TF·(3π/5)^(3/2).",
+    "zh": "在原子 Thomas-Fermi 模型中，单位指数各向同性高斯试探密度 exp(−‖x‖²) 的 Thomas-Fermi 动能精确等于 c_TF·(3π/5)^(3/2)。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.gaussian_nuclear": {
+    "en": "In the atomic Thomas-Fermi model, for any nuclear charge Z, the nuclear-electron attraction energy of the unit-exponent Gaussian density exp(−‖x‖²) equals −2πZ.",
+    "zh": "在原子 Thomas-Fermi 模型中，对任意核电荷 Z，单位指数高斯试探密度 exp(−‖x‖²) 的核电子吸引能精确等于 −2πZ。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.gaussian_hartree": {
+    "en": "In the atomic Thomas-Fermi model, the Hartree electron-electron Coulomb repulsion energy of the unit-exponent Gaussian density exp(−‖x‖²) equals 2π·(π/2)^(3/2).",
+    "zh": "在原子 Thomas-Fermi 模型中，单位指数高斯试探密度 exp(−‖x‖²) 的 Hartree 电子间库仑排斥能精确等于 2π·(π/2)^(3/2)。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.gaussian_trial": {
+    "en": "In the atomic Thomas-Fermi model, for the unit Gaussian trial density r = exp(−‖x‖²) at nuclear charge Z = (π/2)^(3/2) + 1, r is integrable with mass π^(3/2), kinetic energy T = c_TF·(3π/5)^(3/2), and net potential −2π, so the strictly positive dilation a = π/T minimizes the scaled energy over all positive scales with value −π²/T and satisfies the virial balance 2T + V_Z = 0.",
+    "zh": "在原子 Thomas-Fermi 模型中，取单位高斯试探密度 r = exp(−‖x‖²) 与核电荷 Z = (π/2)^(3/2) + 1 时，r 可积且总电子数为 π^(3/2)、动能为 T = c_TF·(3π/5)^(3/2)、净势能为 −2π，此时严格为正的伸缩因子 a = π/T 在所有正伸缩中使能量最小，最小值为 −π²/T 且满足位力平衡 2T + V_Z = 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.atomic_mem_finiteDensities": {
+    "en": "In the atomic Thomas-Fermi model, the admissible space finiteDensities of nonnegative finite-energy densities is closed under the atomic rescaling transform atomicDensity Z for every strictly positive nuclear charge Z.",
+    "zh": "在原子 Thomas-Fermi 模型中，有限能量非负密度空间 finiteDensities 对任意严格为正核电荷 Z 的原子缩放变换 atomicDensity Z 保持封闭。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.gaussian_mem_finiteDensities": {
+    "en": "In the atomic Thomas-Fermi model, the unit-exponent isotropic Gaussian density exp(−‖x‖²) belongs to the admissible space finiteDensities of finite-energy densities.",
+    "zh": "在原子 Thomas-Fermi 模型中，单位指数各向同性高斯密度 exp(−‖x‖²) 属于有限能量容许密度空间 finiteDensities。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.atomic_scaling": {
+    "en": "In the atomic Thomas-Fermi model, for every strictly positive nuclear charge Z and strictly positive electron number N, the ground-state energy over finiteDensities satisfies the exact scaling law E_0(Z, N) = Z^(7/3)·E_0(1, N/Z).",
+    "zh": "在原子 Thomas-Fermi 模型中，对任意严格为正的核电荷 Z 与电子数 N，有限能量密度空间上的基态能量精确满足标度律 E_0(Z, N) = Z^(7/3)·E_0(1, N/Z)。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.minimizer_equation": {
+    "en": "In the atomic Thomas-Fermi model, any minimizer r in finiteDensities at strictly positive electron number N admits a single chemical potential μ such that almost everywhere marginal_Z(r, x) = μ on the occupied region, μ ≤ effective_Z(r, x) on the vacuum, and r(x) = ((3/(5·c_TF))·max(μ − effective_Z(r, x), 0))^(3/2).",
+    "zh": "在原子 Thomas-Fermi 模型中，在有限能量密度空间 finiteDensities 中使正电子数 N 下总能量最小的任意密度 r 都存在统一化学势 μ，使其几乎处处在占据区满足 marginal_Z(r, x) = μ、在真空区满足 μ ≤ effective_Z(r, x)，并服从显式方程 r(x) = ((3/(5·c_TF))·max(μ − effective_Z(r, x), 0))^(3/2)。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.minimizer_unique": {
+    "en": "In the atomic Thomas-Fermi model, any two minimizers r and s of the total energy over finiteDensities with the same electron number N agree almost everywhere.",
+    "zh": "在原子 Thomas-Fermi 模型中，有限能量密度空间 finiteDensities 上具有相同电子数 N 的任意两个总能量极小化密度 r 与 s 几乎处处相等。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.minimizer_virial": {
+    "en": "In the atomic Thomas-Fermi model, any minimizer r in finiteDensities at fixed electron number N satisfies the virial theorem 2T(r) + V_Z(r) = 0, E_Z(r) = −T(r), E_Z(r) = V_Z(r)/2, and E_Z(r) ≤ 0.",
+    "zh": "在原子 Thomas-Fermi 模型中，有限能量密度空间 finiteDensities 上固定电子数 N 下的任意能量极小化密度 r 都满足位力定理 2T(r) + V_Z(r) = 0、E_Z(r) = −T(r)、E_Z(r) = V_Z(r)/2 且 E_Z(r) ≤ 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.ThomasFermi.occupied_variation": {
+    "en": "In the atomic Thomas-Fermi model, at any minimizer r in finiteDensities with strictly positive electron number N, every integrable and L^(5/3)-integrable zero-mass perturbation d supported almost everywhere on the occupied set of r has zero first directional energy derivative at t = 0.",
+    "zh": "在原子 Thomas-Fermi 模型中，在有限能量密度空间 finiteDensities 上正电子数 N 的任意能量极小化密度 r 处，任意可积、属于 L^(5/3)、总积分为 0 且几乎处处支撑于 r 占据区的微扰方向 d 在 t = 0 处的一阶方向能量导数为 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.exchangeCoefficient_pos": {
+    "en": "In the spin-unpolarized uniform electron gas and Dirac exchange model, the Dirac exchange coefficient c_x = (3/4)·(3/π)^(1/3) is strictly positive.",
+    "zh": "在自旋非极化均匀电子气与 Dirac 交换模型中，Dirac 交换系数 c_x = (3/4)·(3/π)^(1/3) 严格为正。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.energyDensity_derivative": {
+    "en": "In the uniform electron gas and Dirac exchange model, the local Dirac exchange energy density ε_x(r) = −c_x·r^(4/3) is differentiable at every real r with derivative equal to the local exchange potential v_x(r).",
+    "zh": "在均匀电子气与 Dirac 交换模型中，局域 Dirac 交换能密度 ε_x(r) = −c_x·r^(4/3) 在任意实数 r 处可微，其导数等于局域交换势 v_x(r)。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.exchangePotential_derivative": {
+    "en": "In the uniform electron gas and Dirac exchange model, at every strictly positive density r, the local Dirac exchange potential v_x(r) is differentiable with derivative equal to the exchange curvature function.",
+    "zh": "在均匀电子气与 Dirac 交换模型中，在任意严格为正的电子密度 r 处，局域 Dirac 交换势 v_x(r) 可微，其导数等于交换能密度二阶曲率函数。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.curvature_neg": {
+    "en": "In the uniform electron gas and Dirac exchange model, the second derivative (curvature) of the local Dirac exchange energy density is strictly negative at every strictly positive density r.",
+    "zh": "在均匀电子气与 Dirac 交换模型中，局域 Dirac 交换能密度的二阶导数（曲率）在任意严格为正的电子密度 r 处严格为负。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.exchangePotential_neg": {
+    "en": "In the uniform electron gas and Dirac exchange model, the local Dirac exchange potential v_x(r) is strictly negative at every strictly positive density r.",
+    "zh": "在均匀电子气与 Dirac 交换模型中，局域 Dirac 交换势 v_x(r) 在任意严格为正的电子密度 r 处严格为负。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.energyDensity_three_quarters": {
+    "en": "In the uniform electron gas and Dirac exchange model, for every nonnegative density r ≥ 0, the local Dirac exchange energy density satisfies the exact three-quarters identity ε_x(r) = (3/4)·r·v_x(r).",
+    "zh": "在均匀电子气与 Dirac 交换模型中，对任意非负电子密度 r ≥ 0，局域 Dirac 交换能密度满足精确的四分之三恒等式 ε_x(r) = (3/4)·r·v_x(r)。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.perElectron_three_quarters": {
+    "en": "In the uniform electron gas and Dirac exchange model, for every strictly positive density r, the Dirac exchange energy per electron ε_x(r)/r equals three quarters of the local exchange potential v_x(r).",
+    "zh": "在均匀电子气与 Dirac 交换模型中，对任意严格为正的电子密度 r，单电子 Dirac 交换能 ε_x(r)/r 等于局域交换势 v_x(r) 的四分之三。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.slaterPotential_eq": {
+    "en": "In the uniform electron gas and Dirac exchange model, for every strictly positive density r, the Slater averaged exchange potential equals 3/2 times the Kohn-Sham-Dirac local exchange potential v_x(r).",
+    "zh": "在均匀电子气与 Dirac 交换模型中，对任意严格为正的电子密度 r，Slater 平均交换势等于 Kohn-Sham-Dirac 局域交换势 v_x(r) 的 3/2 倍。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.exchange_integral": {
+    "en": "In the uniform electron gas and Dirac exchange model, the total Dirac exchange functional E_x(r) of any spatial density r equals the spatial integral of the local exchange energy density ε_x(r(x)).",
+    "zh": "在均匀电子气与 Dirac 交换模型中，任意空间密度 r 的总 Dirac 交换能泛函 E_x(r) 等于局域交换能密度 ε_x(r(x)) 的全空间积分。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.exchange_three_quarters": {
+    "en": "In the uniform electron gas and Dirac exchange model, for every everywhere-nonnegative spatial density r ≥ 0, the total Dirac exchange energy equals (3/4)·∫ r(x)·v_x(r(x)) dx.",
+    "zh": "在均匀电子气与 Dirac 交换模型中，对任意处处非负的空间电子密度 r ≥ 0，总 Dirac 交换能等于 (3/4)·∫ r(x)·v_x(r(x)) dx。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.energyDensity_strictConcave": {
+    "en": "In the uniform electron gas and Dirac exchange model, the local Dirac exchange energy density ε_x(r) is strictly concave on the closed nonnegative half-line [0, +∞).",
+    "zh": "在均匀电子气与 Dirac 交换模型中，局域 Dirac 交换能密度 ε_x(r) 在非负闭半轴 [0, +∞) 上严格凹。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.neg_energyDensity_strictConvex": {
+    "en": "In the uniform electron gas and Dirac exchange model, the negated local Dirac exchange energy density −ε_x(r) is strictly convex on the closed nonnegative half-line [0, +∞).",
+    "zh": "在均匀电子气与 Dirac 交换模型中，取负号后的局域 Dirac 交换能密度 −ε_x(r) 在非负闭半轴 [0, +∞) 上严格凸。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.exchange_strictJensen": {
+    "en": "In the uniform electron gas and Dirac exchange model, for any two almost-everywhere nonnegative densities r and s with integrable exchange energy densities that are not equal almost everywhere, and any strictly positive weights a and b summing to 1 whose mixture has integrable exchange energy density, the strict Jensen inequality a·E_x(r) + b·E_x(s) strictly less than E_x(a·r + b·s) holds.",
+    "zh": "在均匀电子气与 Dirac 交换模型中，对任意两个几乎处处非负、交换能密度可积且并非几乎处处相等的密度 r 与 s，以及任意满足 a + b = 1 且混合交换能密度可积的严格正权重 a 与 b，严格 Jensen 不等式成立：a·E_x(r) + b·E_x(s) 严格小于 E_x(a·r + b·s)。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.exchange_strictConcaveOn": {
+    "en": "In the uniform electron gas and Dirac exchange model, on the nonnegative cone densityCone inside L^(4/3)(ℝ³), the Dirac exchange functional is strictly concave and its negation is strictly convex.",
+    "zh": "在均匀电子气与 Dirac 交换模型中，在 L^(4/3)(ℝ³) 空间的非负锥 densityCone 上，Dirac 交换能泛函严格凹，其负泛函严格凸。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.secondVariation_neg": {
+    "en": "In the uniform electron gas and Dirac exchange model, at any almost-everywhere strictly positive density r, the second variation ∫ curvature(r(x))·d(x)² dx is strictly negative for every perturbation d with integrable curvature quadratic form that is nonzero on a set of positive measure.",
+    "zh": "在均匀电子气与 Dirac 交换模型中，在任意几乎处处严格为正的密度 r 处，只要微扰方向 d 在正测度集上非零且曲率二次型 curvature(r(x))·d(x)² 可积，Dirac 交换能的二阶变分严格为负。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.exchange_scale": {
+    "en": "In the uniform electron gas and Dirac exchange model, under mass-preserving coordinate dilation by any strictly positive factor a, the total Dirac exchange energy of a nonnegative density r ≥ 0 scales linearly as a·E_x(r).",
+    "zh": "在均匀电子气与 Dirac 交换模型中，对任意非负电子密度 r ≥ 0 施加保质量坐标伸缩（伸缩因子 a 严格为正），其总 Dirac 交换能按线性律缩放为 a·E_x(r)。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.tfd_scale": {
+    "en": "In the Thomas-Fermi-Dirac atomic model, for any nuclear charge Z, nonnegative density r ≥ 0, and strictly positive dilation factor a, the scaled total energy equals a²·T(r) + a·(V_Z(r) + E_x(r)).",
+    "zh": "在 Thomas-Fermi-Dirac 原子模型中，对任意核电荷 Z、非负密度 r ≥ 0 与严格为正的伸缩因子 a，保质量坐标伸缩后的总能量等于 a²·T(r) + a·(V_Z(r) + E_x(r))。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.tfd_virial": {
+    "en": "In the Thomas-Fermi-Dirac atomic model, any nonnegative density r ≥ 0 whose scaled energy has zero derivative at dilation factor 1 satisfies the virial identities 2T(r) + V_Z(r) + E_x(r) = 0 and E_TFD,Z(r) = −T(r).",
+    "zh": "在 Thomas-Fermi-Dirac 原子模型中，若非负电子密度 r ≥ 0 沿坐标伸缩轨道在因子 1 处的总能量导数为 0，则满足位力关系 2T(r) + V_Z(r) + E_x(r) = 0 且总能量等于 −T(r)。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.tfd_minimizer_virial": {
+    "en": "In the Thomas-Fermi-Dirac atomic model, any nonnegative density r ≥ 0 that minimizes the total energy at fixed electron number over a class A closed under all positive dilations of r satisfies the virial balance 2T(r) + V_Z(r) + E_x(r) = 0 and E_TFD,Z(r) = −T(r).",
+    "zh": "在 Thomas-Fermi-Dirac 原子模型中，若非负密度 r ≥ 0 在对其所有正伸缩封闭的密度类 A 中使固定电子数下的总能量取最小值，则满足位力平衡 2T(r) + V_Z(r) + E_x(r) = 0 且总能量等于 −T(r)。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.gaussian_exchange": {
+    "en": "In the uniform electron gas and Dirac exchange model, the unit-exponent isotropic Gaussian density exp(−‖x‖²) has exact Dirac exchange energy −c_x·(3π/4)^(3/2).",
+    "zh": "在均匀电子气与 Dirac 交换模型中，单位指数各向同性高斯试探密度 exp(−‖x‖²) 的总 Dirac 交换能精确等于 −c_x·(3π/4)^(3/2)。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.gaussian_tfd_minimum": {
+    "en": "In the Thomas-Fermi-Dirac atomic model, for the unit Gaussian trial density r = exp(−‖x‖²) at nuclear charge Z = (π/2)^(3/2) + 1 with combined potential-plus-exchange term V = V_Z(r) + E_x(r), the dilation factor a = −V/(2T(r)) is strictly positive, minimizes the scaled Thomas-Fermi-Dirac energy over all positive scales, and achieves −V²/(4T(r)).",
+    "zh": "在 Thomas-Fermi-Dirac 原子模型中，对单位高斯试探密度 r = exp(−‖x‖²) 与核电荷 Z = (π/2)^(3/2) + 1，记势能与交换能之和为 V = V_Z(r) + E_x(r)，则伸缩因子 a = −V/(2T(r)) 严格为正、在所有正伸缩中使总能量最小，并取得极小值 −V²/(4T(r))。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.fermi_density_kinetic": {
+    "en": "In the spin-unpolarized uniform electron gas model, for every strictly positive density r, integrating the radial density of states up to the Fermi momentum k_F(r) recovers r and yields the exact kinetic energy per electron (3/10)·k_F(r)².",
+    "zh": "在自旋非极化均匀电子气模型中，对任意严格为正的电子密度 r，将径向态密度积分至费米动量 k_F(r) 恰好恢复 r，且由此得到的单电子平均动能精确等于 (3/10)·k_F(r)²。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.exchangePotential_fermiMomentum": {
+    "en": "In the uniform electron gas and Dirac exchange model, for every nonnegative density r ≥ 0, the local Dirac exchange potential equals −k_F(r)/π in terms of the Fermi momentum k_F(r).",
+    "zh": "在均匀电子气与 Dirac 交换模型中，对任意非负电子密度 r ≥ 0，局域 Dirac 交换势以费米动量 k_F(r) 表示时精确等于 −k_F(r)/π。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.exchange_perElectron_fermiMomentum": {
+    "en": "In the uniform electron gas and Dirac exchange model, for every strictly positive density r, the Dirac exchange energy per electron equals −(3/(4π))·k_F(r).",
+    "zh": "在均匀电子气与 Dirac 交换模型中，对任意严格为正的电子密度 r，单电子 Dirac 交换能精确等于 −(3/(4π))·k_F(r)。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.radius_momentum": {
+    "en": "In the uniform electron gas model, for every strictly positive density r, the Fermi momentum k_F(r) equals the constant (9π/4)^(1/3) divided by the Wigner-Seitz radius r_s(r).",
+    "zh": "在均匀电子气模型中，对任意严格为正的电子密度 r，费米动量 k_F(r) 等于常数 (9π/4)^(1/3) 除以 Wigner-Seitz 半径 r_s(r)。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.exchange_perElectron_density_radius": {
+    "en": "In the uniform electron gas and Dirac exchange model, for every strictly positive density r, the exchange energy per electron equals both −c_x·r^(1/3) and −B_HF/r_s(r) in terms of the Wigner-Seitz radius.",
+    "zh": "在均匀电子气与 Dirac 交换模型中，对任意严格为正的电子密度 r，单电子交换能既等于 −c_x·r^(1/3)，也等于 −B_HF/r_s(r)（其中 r_s(r) 为 Wigner-Seitz 半径）。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.hfEnergy_of_density": {
+    "en": "In the uniform electron gas Hartree-Fock model, for every strictly positive density r, the total kinetic-plus-exchange energy per electron equals hfEnergy(r_s(r)) = A_HF/r_s(r)² − B_HF/r_s(r).",
+    "zh": "在均匀电子气 Hartree-Fock 模型中，对任意严格为正的电子密度 r，单电子动能与交换能之和精确等于以 Wigner-Seitz 半径表示的 hfEnergy(r_s(r)) = A_HF/r_s(r)² − B_HF/r_s(r)。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.hf_equilibrium": {
+    "en": "In the uniform electron gas Hartree-Fock model, the equilibrium Wigner-Seitz radius s = 2A_HF/B_HF is strictly positive, achieves the strictly negative minimum energy per electron −B_HF²/(4A_HF), and is strictly lower than hfEnergy(t) at every other strictly positive radius t ≠ s.",
+    "zh": "在均匀电子气 Hartree-Fock 模型中，平衡 Wigner-Seitz 半径 s = 2A_HF/B_HF 严格为正，给出严格为负的最小单电子能量 −B_HF²/(4A_HF)，且对任意其他严格为正的半径 t ≠ s，hfEnergy(s) 严格小于 hfEnergy(t)。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.sphereSelfEnergy_eq": {
+    "en": "In the uniform electron gas electrostatic comparison model, the classical Coulomb self-energy of a uniformly charged unit-charge sphere of strictly positive radius s equals 3/(5s).",
+    "zh": "在均匀电子气静电对比模型中，半径 s 严格为正的单位电荷均匀带电球体的经典库仑自能精确等于 3/(5s)。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.sphereSelfEnergy_comparison": {
+    "en": "In the uniform electron gas model, for every strictly positive Wigner-Seitz radius s, the exact Hartree-Fock exchange energy per electron −B_HF/s is strictly lower than −(3/4) times the uniform-sphere self-energy, which equals −(9/20)/s.",
+    "zh": "在均匀电子气模型中，对任意严格为正的 Wigner-Seitz 半径 s，精确 Hartree-Fock 单电子交换能 −B_HF/s 严格低于均匀带电球自能的 −3/4 倍（即 −(9/20)/s）。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.formFactor_continuous": {
+    "en": "In the uniform electron gas exchange-hole model, the normalized Fermi-sphere density-matrix form factor (equal to 1 at 0 and 3(sin u − u·cos u)/u³ for u ≠ 0) is continuous everywhere on ℝ.",
+    "zh": "在均匀电子气交换空穴模型中，归一化费米球密度矩阵形状因子（在 u = 0 处取 1，u ≠ 0 时为 3(sin u − u·cos u)/u³）在实数轴 ℝ 上处处连续。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.exchangeHole_nonpos": {
+    "en": "In the uniform electron gas exchange-hole model, for every nonnegative density r ≥ 0 and every real separation t, the exchange-hole density is nonpositive (≤ 0).",
+    "zh": "在均匀电子气交换空穴模型中，对任意非负电子密度 r ≥ 0 与任意实数间距 t，交换空穴密度处处非正（≤ 0）。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.exchangeHole_contact": {
+    "en": "In the uniform electron gas exchange-hole model, for every real density r, the exchange-hole density at zero separation equals −r/2, reflecting complete exclusion of same-spin electrons at contact.",
+    "zh": "在均匀电子气交换空穴模型中，对任意实数密度 r，零间距处的交换空穴密度等于 −r/2，体现了接触点处同自旋电子的完全排斥。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.hole_coulomb_moment": {
+    "en": "In the uniform electron gas exchange-hole model, the improper radial Coulomb moment integral of (sin u − u·cos u)²/u⁵ over the open positive half-line (0, +∞) equals exactly 1/4.",
+    "zh": "在均匀电子气交换空穴模型中，(sin u − u·cos u)²/u⁵ 在正开半轴 (0, +∞) 上的反常径向库仑矩积分精确等于 1/4。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.hole_number_moment": {
+    "en": "In the uniform electron gas exchange-hole model, the improper radial particle-number moment integral of (sin u − u·cos u)²/u⁴ over the open positive half-line (0, +∞) equals exactly π/6.",
+    "zh": "在均匀电子气交换空穴模型中，(sin u − u·cos u)²/u⁴ 在正开半轴 (0, +∞) 上的反常径向粒子数矩积分精确等于 π/6。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.exchangeHole_sum_rule": {
+    "en": "In the uniform electron gas exchange-hole model, for every strictly positive density r, the three-dimensional spatial integral of the exchange hole equals −1, expressing exact unit-charge normalization.",
+    "zh": "在均匀电子气交换空穴模型中，对任意严格为正的电子密度 r，交换空穴在三维全空间的积分精确等于 −1，满足单位电荷求和规则。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.exchangeHole_coulomb": {
+    "en": "In the uniform electron gas exchange-hole model, for every strictly positive density r, half the Coulomb interaction integral ∫ exchangeHole(r, ‖x‖)/‖x‖ dx equals the Dirac exchange energy per electron ε_x(r)/r.",
+    "zh": "在均匀电子气交换空穴模型中，对任意严格为正的电子密度 r，交换空穴库仑相互作用积分的二分之一 (1/2)·∫ exchangeHole(r, ‖x‖)/‖x‖ dx 精确等于单电子 Dirac 交换能 ε_x(r)/r。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.formFactor_fermi_sphere": {
+    "en": "In the uniform electron gas exchange-hole model, for every real u, integrating 3t²·sinc(u·t) over the normalized Fermi-sphere radius interval [0, 1] yields the form factor formFactor(u).",
+    "zh": "在均匀电子气交换空穴模型中，对任意实数 u，将 3t²·sinc(u·t) 在归一化费米球半径区间 [0, 1] 上积分精确得到形状因子 formFactor(u)。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.fock_radial_integral": {
+    "en": "In the uniform electron gas plane-wave Fock exchange model, for every strictly positive Fermi wavenumber K, the double radial integral of k·p·log((k + p)/(k − p)) over [0, K] × [0, K] equals K⁴/2.",
+    "zh": "在均匀电子气平面波 Fock 交换模型中，对任意严格为正的费米波数 K，k·p·log((k + p)/(k − p)) 在 [0, K] × [0, K] 上的二重径向积分精确等于 K⁴/2。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.angular_coulomb_integral": {
+    "en": "In the uniform electron gas plane-wave Fock exchange model, for any distinct strictly positive wavenumbers k ≠ p, the polar cosine integral of 1/(k² + p² − 2kpv) over [−1, 1] equals log((k + p)/(k − p))/(kp).",
+    "zh": "在均匀电子气平面波 Fock 交换模型中，对任意互不相等的严格正波数 k ≠ p，1/(k² + p² − 2kpv) 在极角余弦区间 [−1, 1] 上的积分精确等于 log((k + p)/(k − p))/(kp)。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.fockEnergyDensity_eq": {
+    "en": "In the uniform electron gas plane-wave Fock exchange model, for every strictly positive Fermi wavenumber K, the six-dimensional momentum-space Fock exchange energy density evaluates to −K⁴/(4π³).",
+    "zh": "在均匀电子气平面波 Fock 交换模型中，对任意严格为正的费米波数 K，六维动量空间 Fock 交换能密度积分精确等于 −K⁴/(4π³)。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.fock_dirac": {
+    "en": "In the uniform electron gas and Dirac exchange model, for every strictly positive density r, evaluating the plane-wave Fock exchange energy density at the Fermi momentum k_F(r) reproduces the local Dirac exchange energy density ε_x(r).",
+    "zh": "在均匀电子气与 Dirac 交换模型中，对任意严格为正的电子密度 r，在费米动量 k_F(r) 处计算平面波 Fock 交换能密度精确复现局域 Dirac 交换能密度 ε_x(r)。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.exchange_second_derivative": {
+    "en": "In the uniform electron gas and Dirac exchange model, for measurable r and d with d nonzero on a positive-measure set, if r + t·d stays strictly positive almost everywhere on an open interval (−ε, ε) with integrable exchange energy densities and integrable uniform dominating bounds B and C on the first and second pointwise derivatives, then the second directional derivative of E_x(r + t·d) at t = 0 exists, equals secondVariation(r, d), and is strictly negative.",
+    "zh": "在均匀电子气与 Dirac 交换模型中，对可测函数 r 与在正测度集上非零的可测微扰 d，若在开区间 (−ε, ε) 内 r + t·d 几乎处处严格为正、交换能密度可积，且逐点一阶与二阶导数分别受可积函数 B 与 C 一致控制，则 E_x(r + t·d) 在 t = 0 处的二阶方向导数存在、等于 secondVariation(r, d) 且严格为负。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.gaussian_secondVariation": {
+    "en": "In the uniform electron gas and Dirac exchange model, the second variation of the Dirac exchange functional at the unit-exponent Gaussian density exp(−‖x‖²) along itself equals −(4/9)·c_x·(3π/4)^(3/2) and is strictly negative.",
+    "zh": "在均匀电子气与 Dirac 交换模型中，Dirac 交换能泛函在单位指数高斯密度 exp(−‖x‖²) 处沿自身方向的二阶变分精确等于 −(4/9)·c_x·(3π/4)^(3/2)，且严格为负。"
+  },
+  "ChemPaperLib.QuantumChemistry.UniformElectronGas.gaussian_exchange_second_derivative": {
+    "en": "In the uniform electron gas and Dirac exchange model, the Dirac exchange functional along the amplitude ray (1 + t)·exp(−‖x‖²) of the unit-exponent Gaussian density is twice differentiable at t = 0 with second derivative equal to secondVariation(r, r).",
+    "zh": "在均匀电子气与 Dirac 交换模型中，Dirac 交换能泛函沿单位指数高斯密度幅值射线 (1 + t)·exp(−‖x‖²) 在 t = 0 处二阶可微，其二阶方向导数精确等于 secondVariation(r, r)。"
+  }
+}

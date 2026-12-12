@@ -1,0 +1,474 @@
+{
+  "ChemPaperLib.Thermodynamics.ThirdLawNernst.entropy_strictMono": {
+    "en": "In the Nernst third-law entropy-integral model, if a fixed-parameter branch satisfies EntropyIntegral with strictly positive heat capacity at every positive temperature, then its entropy is strictly increasing on the closed ray [0, ∞).",
+    "zh": "在 Nernst 第三定律熵积分模型中，若固定参数分支满足 EntropyIntegral 且热容在所有正温度下严格为正，则其熵在闭射线 [0, ∞) 上严格递增。"
+  },
+  "ChemPaperLib.Thermodynamics.ThirdLawNernst.entropy_tendsto": {
+    "en": "In the Nernst third-law entropy-integral model, any fixed-parameter branch satisfying EntropyIntegral with constant s has entropy converging to s as temperature approaches zero from above.",
+    "zh": "在 Nernst 第三定律熵积分模型中，任意满足带常数 s 的 EntropyIntegral 的固定参数分支，其熵在温度从上方趋于零时收敛到 s。"
+  },
+  "ChemPaperLib.Thermodynamics.ThirdLawNernst.nernst_entropy_difference": {
+    "en": "In the Nernst third-law entropy-integral model, when every external-parameter branch satisfies EntropyIntegral with the same ground-state entropy s, the entropy difference between any two branches vanishes as temperature approaches zero from above.",
+    "zh": "在 Nernst 第三定律熵积分模型中，若所有外参分支都以相同的基态熵 s 满足 EntropyIntegral，则任意两分支间的熵差在温度从上方趋于零时趋于零。"
+  },
+  "ChemPaperLib.Thermodynamics.ThirdLawNernst.capacity_liminf_zero": {
+    "en": "In the Nernst third-law entropy-integral model, if a branch satisfies EntropyIntegral and has nonnegative heat capacity at every positive temperature, then the limit inferior of its heat capacity as temperature approaches zero from above equals zero.",
+    "zh": "在 Nernst 第三定律熵积分模型中，若某分支满足 EntropyIntegral 且热容在所有正温度下非负，则其热容在温度从上方趋于零时的下极限等于零。"
+  },
+  "ChemPaperLib.Thermodynamics.ThirdLawNernst.capacity_limit_eq_zero": {
+    "en": "In the Nernst third-law entropy-integral model, if a branch satisfies EntropyIntegral with nonnegative heat capacity at all positive temperatures and its heat capacity converges to a finite limit c as temperature approaches zero from above, then c must equal zero.",
+    "zh": "在 Nernst 第三定律熵积分模型中，若某分支满足 EntropyIntegral、热容在所有正温度下非负且在温度从上方趋于零时收敛到有限极限 c，则 c 必等于零。"
+  },
+  "ChemPaperLib.Thermodynamics.ThirdLawNernst.capacity_tendsto_of_monotone_near": {
+    "en": "In the Nernst third-law entropy-integral model, if a branch satisfies EntropyIntegral with nonnegative heat capacity at all positive temperatures and is either monotone increasing or monotone decreasing on some open interval (0, d) with d strictly positive, then its heat capacity converges to zero as temperature approaches zero from above.",
+    "zh": "在 Nernst 第三定律熵积分模型中，若某分支满足 EntropyIntegral、热容在所有正温度下非负，且在某个正数 d 对应的开区间 (0, d) 上单调递增或单调递减，则其热容在温度从上方趋于零时收敛到零。"
+  },
+  "ChemPaperLib.Thermodynamics.ThirdLawNernst.cp_cv_tendsto_zero": {
+    "en": "In the Nernst third-law entropy-integral model, along a stable path where the Helmholtz potential is C², VolumeBranch holds, volume and isothermal compressibility are strictly positive, isochoric heat capacity is nonnegative, and isobaric heat capacity satisfies EntropyIntegral and either has a zero-temperature limit or is monotone near zero, both isobaric and isochoric heat capacities converge to zero as temperature approaches zero from above.",
+    "zh": "在 Nernst 第三定律熵积分模型中，沿 Helmholtz 势二阶连续可微、满足 VolumeBranch、体积与等温压缩率严格为正、定容热容非负且定压热容满足 EntropyIntegral 并在零温附近有极限或单调的稳定状态路径，定压热容与定容热容在温度从上方趋于零时均收敛到零。"
+  },
+  "ChemPaperLib.Thermodynamics.ThirdLawNernst.expansion_tendsto_zero": {
+    "en": "In the Nernst third-law Maxwell-relation model on a closed pressure interval [a, b] with a strictly less than b, if entropy is continuous on [a, b] and satisfies ∂E/∂q = −V α, its pressure derivative varies from its value at p ∈ [a, b] on (a, b) by at most a vanishing bound, the endpoint entropy difference vanishes, and volume at p converges to a strictly positive limit as temperature approaches zero from above, then the thermal expansivity α at p converges to zero.",
+    "zh": "在闭压强区间 [a, b]（a 严格小于 b）上的 Nernst 第三定律 Maxwell 关系模型中，若在温度从上方趋于零时熵在 [a, b] 上连续且满足 ∂E/∂q = −V α、压强导数在 (a, b) 上相对 p ∈ [a, b] 处之差被趋零误差一致控制、端点熵差趋于零且 p 处体积收敛到严格正极限，则 p 处热膨胀系数 α 收敛到零。"
+  },
+  "ChemPaperLib.Thermodynamics.ThirdLawNernst.finite_cooling_positive": {
+    "en": "In the Nernst–Simon unattainability model, if every external-parameter entropy branch is continuous from the right at zero, converges to a common ground-state entropy s as temperature approaches zero from above, and stays strictly above s at all positive temperatures, then any finite alternating isothermal-adiabatic cooling path starting at a strictly positive temperature ends at a strictly positive temperature.",
+    "zh": "在 Nernst–Simon 不可达模型中，若各外参熵分支在零温处右连续、在温度从上方趋于零时收敛到共同基态熵 s 且在所有正温度下严格高于 s，则从任意严格正温度出发的任何有限步等温-绝热交替冷却路径，其终点温度仍严格为正。"
+  },
+  "ChemPaperLib.Thermodynamics.ThirdLawNernst.adiabat_to_zero_of_gap": {
+    "en": "In the Nernst–Simon unattainability model, if branch x has a strictly lower zero-temperature entropy than branch y, is continuous on [0, b] for some b ≥ 0, and reaches at least the zero-temperature entropy of branch y at temperature b, then there exists a strictly positive starting temperature t admitting a single-step reversible cooling adiabat from (t, x) to (0, y).",
+    "zh": "在 Nernst–Simon 不可达模型中，若分支 x 的零温熵严格低于分支 y、在某个 b ≥ 0 对应的 [0, b] 上连续且在温度 b 处的熵不低于分支 y 的零温熵，则存在严格正初温 t 使得从 (t, x) 到 (0, y) 存在一步可逆冷却绝热线。"
+  },
+  "ChemPaperLib.Thermodynamics.ThirdLawNernst.ground_entropy_eq_iff_no_adiabat": {
+    "en": "In the Nernst–Simon unattainability model, when every entropy branch stays strictly above its zero-temperature value at all positive temperatures and any lower-ground-state branch continuously spans the ground-state entropy of a higher branch on some [0, b], all branches share the same ground-state entropy if and only if no single-step reversible cooling adiabat reaches zero temperature from any strictly positive temperature.",
+    "zh": "在 Nernst–Simon 不可达模型中，若各熵分支在所有正温度下严格高于其零温值，且任一低基态熵分支都能在某个 [0, b] 上连续覆盖更高分支的基态熵，则所有分支具有相同基态熵当且仅当不存在从任何严格正温度一步可逆绝热冷却至零温的过程。"
+  },
+  "ChemPaperLib.Thermodynamics.ThirdLawNernst.adiabat_to_zero_at_intermediate_pressure": {
+    "en": "In the Nernst–Simon unattainability model on a closed pressure interval [a, b] with a ≤ b, if the zero-temperature entropy is continuous in pressure on [a, b] with a strict rise from a to b, and the branch at pressure a approaches its zero-temperature entropy from above while staying strictly above it at all positive temperatures, then there exist a strictly positive temperature t and an intermediate pressure p ∈ [a, b] admitting a single-step cooling adiabat from (t, a) to (0, p).",
+    "zh": "在闭压强区间 [a, b]（a ≤ b）上的 Nernst–Simon 不可达模型中，若零温熵在 [a, b] 上关于压强连续且在 b 处严格高于 a 处，且压强 a 处分支在温度从上方趋于零时收敛到其零温熵并在正温度下严格高于该值，则存在严格正温度 t 与中间压强 p ∈ [a, b]，使 (t, a) 到 (0, p) 存在一步冷却绝热线。"
+  },
+  "ChemPaperLib.Thermodynamics.ThirdLawNernst.ground_entropy_eq_iff_finite_cooling": {
+    "en": "In the Nernst–Simon unattainability model, assuming every entropy branch is right-continuous at zero, stays strictly above its zero-temperature value at positive temperatures, and continuously spans any higher branch's ground-state entropy on some [0, b], all branches have equal ground-state entropy if and only if every finite alternating cooling path from a strictly positive temperature ends at a strictly positive temperature.",
+    "zh": "在 Nernst–Simon 不可达模型中，若各熵分支在零温处右连续、在正温度下严格高于零温值且在存在基态熵差时总能在某个 [0, b] 上连续覆盖更高基态熵，则所有分支基态熵相等当且仅当任意从严格正温度出发的有限步交替冷却路径终点温度都严格为正。"
+  },
+  "ChemPaperLib.Thermodynamics.ThirdLawNernst.debye_integral": {
+    "en": "In the Debye low-temperature solid model, for any real ground-state entropy s and material coefficient a, the cubic entropy s + a T³ and cubic heat capacity 3 a T³ satisfy EntropyIntegral with integration constant s.",
+    "zh": "在 Debye 低温固体模型中，对任意实数基态熵 s 与材料系数 a，三次熵 s + a T³ 与三次热容 3 a T³ 满足带积分常数 s 的 EntropyIntegral。"
+  },
+  "ChemPaperLib.Thermodynamics.ThirdLawNernst.debye_low_temperature": {
+    "en": "In the Debye low-temperature solid model with any ground-state entropy s and strictly positive material coefficient a, both the heat capacity and the entropy excess above s are strictly positive for all positive temperatures, while the entropy converges to s and the heat capacity converges to zero as temperature approaches zero from above.",
+    "zh": "在带任意基态熵 s 与严格正材料系数 a 的 Debye 低温固体模型中，热容及高于 s 的熵增量在所有正温度下均严格为正，且温度从上方趋于零时熵收敛到 s、热容收敛到零。"
+  },
+  "ChemPaperLib.Thermodynamics.ThirdLawNernst.debye_pressure_maxwell": {
+    "en": "In the pressure-dependent Debye solid model with coefficient 2 − p on p ∈ [0, 1], for every real temperature t the volume 2 − p + t⁴/4 has temperature derivative t³, the pressure derivative of entropy obeys the Maxwell identity −V (t³/V), and the thermal expansivity t³/V vanishes as temperature approaches zero from above.",
+    "zh": "在 p ∈ [0, 1] 上系数为 2 − p 的含压 Debye 固体模型中，对任意实数温度 t，体积 2 − p + t⁴/4 对温度的导数为 t³，熵对压强的导数满足 Maxwell 恒等式 −V (t³/V)，且热膨胀系数 t³/V 在温度从上方趋于零时趋于零。"
+  },
+  "ChemPaperLib.Thermodynamics.ThirdLawNernst.coolingRatio_spec": {
+    "en": "In the Debye adiabatic cooling model, for strictly positive material coefficients with a strictly less than b, the cooling ratio (a/b)^(1/3) lies strictly between 0 and 1 and has cube equal to a/b.",
+    "zh": "在 Debye 绝热冷却模型中，对满足 a 严格小于 b 的正材料系数，冷却比 (a/b)^(1/3) 严格介于 0 与 1 之间且其立方等于 a/b。"
+  },
+  "ChemPaperLib.Thermodynamics.ThirdLawNernst.debye_adiabat_temperature": {
+    "en": "In the Debye adiabatic cooling model with strictly positive coefficients satisfying a strictly less than b, any reversible cooling adiabat from (t, a) to (u, b) uniquely determines the exit temperature as u = (a/b)^(1/3) t.",
+    "zh": "在满足 a 严格小于 b 的正系数 Debye 绝热冷却模型中，任意从 (t, a) 到 (u, b) 的可逆冷却绝热步都唯一确定出口温度 u = (a/b)^(1/3) t。"
+  },
+  "ChemPaperLib.Thermodynamics.ThirdLawNernst.debye_geometric_cooling": {
+    "en": "In the Debye alternating cooling model with strictly positive coefficients a strictly less than b and strictly positive initial temperature t, every natural number n admits a 2n-step cooling path from (t, b) to ((a/b)^(n/3) t, b) with strictly positive final temperature, and this sequence of final temperatures converges geometrically to zero as n goes to infinity.",
+    "zh": "在满足 a 严格小于 b 且初温 t 严格为正的 Debye 交替冷却模型中，对每个自然数 n 都存在从 (t, b) 到 ((a/b)^(n/3) t, b) 的 2n 步冷却路径且终点温度严格为正，该终点温度序列在 n 趋于无穷时几何收敛到零。"
+  },
+  "ChemPaperLib.Thermodynamics.OsmoticVirial.activity_local_inverse": {
+    "en": "In the McMillan–Mayer osmotic virial ClusterExpansion model, the constructed activity function and the solute number density are local two-sided inverses of each other on a neighborhood of zero.",
+    "zh": "在 McMillan–Mayer 渗透位力 ClusterExpansion 模型中，所构造的活度函数与溶质数密度在零点邻域内互为局部双边逆映射。"
+  },
+  "ChemPaperLib.Thermodynamics.OsmoticVirial.activity_inversion": {
+    "en": "In the McMillan–Mayer osmotic virial ClusterExpansion model, inverting the density series expresses activity in terms of number density c as c − 2 b₂ c² with an O(c³) remainder as c approaches zero from above.",
+    "zh": "在 McMillan–Mayer 渗透位力 ClusterExpansion 模型中，反演密度级数可将活度按数密度 c 展开为 c − 2 b₂ c²，并在 c 从上方趋于零时具有 O(c³) 余项。"
+  },
+  "ChemPaperLib.Thermodynamics.OsmoticVirial.cluster_to_virial": {
+    "en": "In the McMillan–Mayer osmotic virial ClusterExpansion model, eliminating activity from the grand pressure gives a quadratic density coefficient equal to the pressure cluster coefficient minus twice the density cluster coefficient, up to an O(c³) remainder as c approaches zero from above.",
+    "zh": "在 McMillan–Mayer 渗透位力 ClusterExpansion 模型中，从巨势压强中消去活度后，数密度二次项系数等于压强集团系数减去两倍密度集团系数，余项在 c 从上方趋于零时为 O(c³)。"
+  },
+  "ChemPaperLib.Thermodynamics.OsmoticVirial.reduced_expansion": {
+    "en": "In the McMillan–Mayer osmotic virial ClusterExpansion model with strictly positive Boltzmann constant k and temperature T, the reduced osmotic pressure Π/(k T c) equals 1 + B₂ c up to an O(c²) remainder as number density c approaches zero from above.",
+    "zh": "在 Boltzmann 常数 k 与温度 T 严格为正的 McMillan–Mayer 渗透位力 ClusterExpansion 模型中，约化渗透压 Π/(k T c) 在数密度 c 从上方趋于零时等于 1 + B₂ c 加 O(c²) 余项。"
+  },
+  "ChemPaperLib.Thermodynamics.OsmoticVirial.pressure_zero": {
+    "en": "In the McMillan–Mayer osmotic virial ClusterExpansion model, the osmotic pressure vanishes identically at zero solute concentration for any real k and T.",
+    "zh": "在 McMillan–Mayer 渗透位力 ClusterExpansion 模型中，对任意实数 k 与 T，溶质浓度为零时的渗透压恒等于零。"
+  },
+  "ChemPaperLib.Thermodynamics.OsmoticVirial.molar_pressure_slope": {
+    "en": "In the McMillan–Mayer osmotic virial ClusterExpansion model, converting number density by N c for any strictly positive volume V yields an initial molar osmotic-pressure slope of (N k) T, matching the initial slope of the colligative membrane osmotic-pressure law.",
+    "zh": "在 McMillan–Mayer 渗透位力 ClusterExpansion 模型中，对任意严格正体积 V 按 N c 换算摩尔浓度后，渗透压在零浓度处的初始斜率等于 (N k) T，与依数性半透膜渗透压定律的初始斜率一致。"
+  },
+  "ChemPaperLib.Thermodynamics.OsmoticVirial.vanTHoff_limit": {
+    "en": "In the McMillan–Mayer osmotic virial ClusterExpansion model with strictly positive k and T, the reduced osmotic pressure Π/(k T c) converges to 1 as solute number density c approaches zero from above.",
+    "zh": "在 k 与 T 严格为正的 McMillan–Mayer 渗透位力 ClusterExpansion 模型中，约化渗透压 Π/(k T c) 在溶质数密度 c 从上方趋于零时收敛到 1。"
+  },
+  "ChemPaperLib.Thermodynamics.OsmoticVirial.mcmillan_mayer": {
+    "en": "In the McMillan–Mayer osmotic virial ClusterExpansion model with strictly positive k and T, the right derivative of the reduced osmotic pressure at zero density equals both the negative two-particle cluster coefficient and −(1/2) times the three-dimensional spatial integral of the Mayer function f.",
+    "zh": "在 k 与 T 严格为正的 McMillan–Mayer 渗透位力 ClusterExpansion 模型中，约化渗透压在零密度处的右导数同时等于负二体集团系数以及 Mayer 函数 f 在三维空间积分的 −1/2 倍。"
+  },
+  "ChemPaperLib.Thermodynamics.OsmoticVirial.molar_reduced_expansion": {
+    "en": "In the McMillan–Mayer osmotic virial ClusterExpansion model with strictly positive conversion factor N, k, and T, the molar reduced osmotic pressure expands as 1 + N B₂ c + O(c²) as molar concentration c approaches zero from above, and its right derivative at zero equals N B₂.",
+    "zh": "在换算因子 N、k 与 T 均严格为正的 McMillan–Mayer 渗透位力 ClusterExpansion 模型中，摩尔约化渗透压在摩尔浓度 c 从上方趋于零时展开为 1 + N B₂ c + O(c²)，且其在零点处的右导数等于 N B₂。"
+  },
+  "ChemPaperLib.Thermodynamics.OsmoticVirial.mayer_slope": {
+    "en": "In the McMillan–Mayer osmotic virial model instantiated with a ClusterExpansion for the Mayer function exp(−w/(k T)) − 1 at strictly positive k and T, the right derivative of the reduced osmotic pressure at zero density equals −(1/2) ∫ (exp(−w(x)/(k T)) − 1) dx.",
+    "zh": "在 k 与 T 严格为正且对 Mayer 函数 exp(−w/(k T)) − 1 给出 ClusterExpansion 的 McMillan–Mayer 渗透位力模型中，约化渗透压在零密度处的右导数等于 −(1/2) ∫ (exp(−w(x)/(k T)) − 1) dx。"
+  },
+  "ChemPaperLib.Thermodynamics.OsmoticVirial.repulsive_sign": {
+    "en": "In the McMillan–Mayer pair-potential Mayer-function model with strictly positive inverse temperature β, if a nonnegative pair potential w is strictly positive on a set of positive Lebesgue measure and its Mayer function is integrable, then the Mayer function is everywhere nonpositive and the second virial coefficient is strictly positive.",
+    "zh": "在逆温度 β 严格为正的 McMillan–Mayer 对势 Mayer 函数模型中，若非负对势 w 在正测度集上严格为正且其 Mayer 函数可积，则 Mayer 函数处处非正且第二位力系数严格为正。"
+  },
+  "ChemPaperLib.Thermodynamics.OsmoticVirial.attractive_sign": {
+    "en": "In the McMillan–Mayer pair-potential Mayer-function model with strictly positive inverse temperature β, if a nonpositive pair potential w is strictly negative on a set of positive Lebesgue measure and its Mayer function is integrable, then the Mayer function is everywhere nonnegative and the second virial coefficient is strictly negative.",
+    "zh": "在逆温度 β 严格为正的 McMillan–Mayer 对势 Mayer 函数模型中，若非正对势 w 在正测度集上严格为负且其 Mayer 函数可积，则 Mayer 函数处处非负且第二位力系数严格为负。"
+  },
+  "ChemPaperLib.Thermodynamics.OsmoticVirial.pressure_deviation": {
+    "en": "In the McMillan–Mayer osmotic virial ClusterExpansion model with strictly positive k and T, a strictly positive second virial coefficient implies that osmotic pressure strictly exceeds the ideal van 't Hoff value k T c for all sufficiently small positive densities, whereas a strictly negative second virial coefficient implies it falls strictly below k T c.",
+    "zh": "在 k 与 T 严格为正的 McMillan–Mayer 渗透位力 ClusterExpansion 模型中，第二位力系数严格为正蕴含充分小正密度下渗透压严格高于理想 van 't Hoff 值 k T c，严格为负则蕴含渗透压严格低于 k T c。"
+  },
+  "ChemPaperLib.Thermodynamics.OsmoticVirial.hardSphere_coefficient": {
+    "en": "In the McMillan–Mayer hard-sphere osmotic virial model with nonnegative contact diameter σ, the second virial coefficient equals the radial integral −(1/2) ∫₀^σ (−4π r²) dr, simplifies to (2π/3) σ³, and equals four times the single-sphere volume.",
+    "zh": "在接触直径 σ 非负的 McMillan–Mayer 硬球渗透位力模型中，第二位力系数等于径向积分 −(1/2) ∫₀^σ (−4π r²) dr，化简为 (2π/3) σ³，且等于单个硬球体积的四倍。"
+  },
+  "ChemPaperLib.Thermodynamics.OsmoticVirial.squareWell_coefficient": {
+    "en": "In the McMillan–Mayer square-well osmotic virial model with strictly positive core diameter σ and range ratio L strictly greater than 1, the second virial coefficient equals (2π/3) σ³ (1 − (L³ − 1)(exp(ε/(k T)) − 1)) for any well depth ε, Boltzmann constant k, and temperature T.",
+    "zh": "在硬核直径 σ 严格为正且势阱范围比 L 严格大于 1 的 McMillan–Mayer 方势阱渗透位力模型中，对任意阱深 ε、Boltzmann 常数 k 与温度 T，第二位力系数等于 (2π/3) σ³ (1 − (L³ − 1)(exp(ε/(k T)) − 1))。"
+  },
+  "ChemPaperLib.Thermodynamics.OsmoticVirial.squareWell_theta": {
+    "en": "In the McMillan–Mayer square-well osmotic virial model with strictly positive σ, ε, and k and range ratio L strictly greater than 1, the theta temperature θ = ε / (k ln(1 + 1/(L³ − 1))) is strictly positive, makes the second virial coefficient vanish, and uniquely separates all positive temperatures into negative B₂ below θ, zero B₂ at θ, and positive B₂ above θ (each as an equivalence).",
+    "zh": "在 σ、ε、k 严格为正且 L 严格大于 1 的 McMillan–Mayer 方势阱渗透位力模型中，θ 温度 θ = ε / (k ln(1 + 1/(L³ − 1))) 严格为正且使第二位力系数为零，并对所有正温度给出精确等价刻画：B₂ 为零、为负、为正分别当且仅当 T 等于、小于、大于 θ。"
+  },
+  "ChemPaperLib.Thermodynamics.OnsagerReciprocity.correlation_reversal": {
+    "en": "In the Onsager microscopic-reversibility reciprocity model for stationary equilibrium channels with definite time-reversal parities, the lag-t covariance matrix at any nonnegative lag t satisfies C_ij(t) = ε_i ε_j C_ji(t).",
+    "zh": "在具有确定时间反演宇称的平稳平衡通道 Onsager 微观可逆倒易模型中，任意非负时滞 t 下的协方差矩阵满足 C_ij(t) = ε_i ε_j C_ji(t)。"
+  },
+  "ChemPaperLib.Thermodynamics.OnsagerReciprocity.correlation_symmetric": {
+    "en": "In the Onsager microscopic-reversibility reciprocity model, if all measured observables share the same time-reversal parity, then the equilibrium covariance matrix is symmetric at every nonnegative time lag t.",
+    "zh": "在 Onsager 微观可逆倒易模型中，若所有观测通道具有相同的时间反演宇称，则平衡协方差矩阵在任意非负时滞 t 处对称。"
+  },
+  "ChemPaperLib.Thermodynamics.OnsagerReciprocity.entropy_differential": {
+    "en": "In the Onsager quadratic-entropy fluctuation model with positive-definite curvature system g and baseline S₀, the Fréchet derivative of entropy at state a along direction h equals the inner product of h with the thermodynamic force at a.",
+    "zh": "在具有正定曲率系统 g 与基准值 S₀ 的 Onsager 二次熵涨落模型中，熵在状态 a 沿方向 h 的 Fréchet 导数等于 h 与该处热力学力的内积。"
+  },
+  "ChemPaperLib.Thermodynamics.OnsagerReciprocity.flux_drift": {
+    "en": "In the Onsager linear force-flux model with transport matrix L and entropy-curvature system g, applying L to the thermodynamic force at fluctuation vector a equals −(L g.L) a.",
+    "zh": "在输运矩阵为 L、熵曲率系统为 g 的 Onsager 线性力-流模型中，将 L 作用在涨落向量 a 对应的热力学力上等于 −(L g.L) a。"
+  },
+  "ChemPaperLib.Thermodynamics.OnsagerReciprocity.regression_of_force_law": {
+    "en": "In the Onsager fluctuation-regression model, if every row of the equilibrium covariance matrix has right derivative at t = 0 equal to L applied to the thermodynamic force of its initial row, then the channels satisfy the entrywise Regression hypothesis for (g, L).",
+    "zh": "在 Onsager 涨落回归模型中，若平衡协方差矩阵每一行在 t = 0 处的右导数等于 L 作用在其初始行对应热力学力上的结果，则这些通道满足关于 (g, L) 的逐元素 Regression 假设。"
+  },
+  "ChemPaperLib.Thermodynamics.OnsagerReciprocity.reciprocal_relations": {
+    "en": "In the Onsager microscopic-reversibility reciprocity model, given strictly positive Boltzmann constant k, static covariance k g.L⁻¹, and the Regression hypothesis for (g, L), every transport matrix entry obeys the Onsager–Casimir reciprocal relation L_ij = ε_i ε_j L_ji.",
+    "zh": "在 Onsager 微观可逆倒易模型中，给定严格正的 Boltzmann 常数 k、静态协方差 k g.L⁻¹ 以及关于 (g, L) 的 Regression 假设，输运矩阵的任意元素均满足 Onsager–Casimir 倒易关系 L_ij = ε_i ε_j L_ji。"
+  },
+  "ChemPaperLib.Thermodynamics.OnsagerReciprocity.reciprocal_symmetric": {
+    "en": "In the Onsager microscopic-reversibility reciprocity model, under strictly positive k, static covariance k g.L⁻¹, the Regression hypothesis, and identical time-reversal parities across all observables, the transport matrix L is symmetric.",
+    "zh": "在 Onsager 微观可逆倒易模型中，当 k 严格为正、静态协方差等于 k g.L⁻¹、满足 Regression 假设且所有观测通道具有相同时间反演宇称时，输运矩阵 L 对称。"
+  },
+  "ChemPaperLib.Thermodynamics.OnsagerReciprocity.production_upstream": {
+    "en": "In the Onsager linear entropy-production model, the quadratic production form of an EntropyProduction.System S at force X agrees identically with both EntropyProduction.sigma S X and the flux-force inner product sum ∑_i J_i(X) X_i.",
+    "zh": "在 Onsager 线性熵产生模型中，EntropyProduction.System S 在力 X 处的二次熵产生形式与 EntropyProduction.sigma S X 以及流-力内积和 ∑_i J_i(X) X_i 完全一致。"
+  },
+  "ChemPaperLib.Thermodynamics.OnsagerReciprocity.production_symmetric_part": {
+    "en": "In the Onsager linear entropy-production model, for any square transport matrix L and force vector X, the entropy production X · L X equals that of the symmetric part (L + Lᵀ)/2.",
+    "zh": "在 Onsager 线性熵产生模型中，对任意方阵 L 与力向量 X，熵产生 X · L X 等于其对称部 (L + Lᵀ)/2 所对应的熵产生。"
+  },
+  "ChemPaperLib.Thermodynamics.OnsagerReciprocity.second_law_iff": {
+    "en": "In the Onsager linear entropy-production model, a square transport matrix L yields nonnegative entropy production for every force vector X if and only if its symmetric part (L + Lᵀ)/2 is positive semidefinite.",
+    "zh": "在 Onsager 线性熵产生模型中，方阵 L 对所有力向量 X 都给出非负熵产生，当且仅当其对称部 (L + Lᵀ)/2 半正定。"
+  },
+  "ChemPaperLib.Thermodynamics.OnsagerReciprocity.cross_coupling_bounds": {
+    "en": "In the Onsager linear entropy-production model, if a symmetric transport matrix L yields nonnegative entropy production for all force vectors, then every diagonal conductance L_ii is nonnegative and every cross-coefficient satisfies L_ij² ≤ L_ii L_jj.",
+    "zh": "在 Onsager 线性熵产生模型中，若对称输运矩阵 L 对所有力向量均产生非负熵，则每个对角电导 L_ii 非负且任意交叉耦合系数满足 L_ij² ≤ L_ii L_jj。"
+  },
+  "ChemPaperLib.Thermodynamics.OnsagerReciprocity.Coupled.covariance_explicit": {
+    "en": "In the two-channel coupled diffusion and heat-flow Onsager example, the equilibrium covariance matrix at any real time t equals [[e⁻ᵗ + e⁻³ᵗ, e⁻ᵗ − e⁻³ᵗ], [e⁻ᵗ − e⁻³ᵗ, e⁻ᵗ + e⁻³ᵗ]].",
+    "zh": "在双通道耦合扩散与传热 Onsager 实例中，任意实时刻 t 的平衡协方差矩阵等于 [[e⁻ᵗ + e⁻³ᵗ, e⁻ᵗ − e⁻³ᵗ], [e⁻ᵗ − e⁻³ᵗ, e⁻ᵗ + e⁻³ᵗ]]。"
+  },
+  "ChemPaperLib.Thermodynamics.OnsagerReciprocity.Coupled.static_covariance": {
+    "en": "In the two-channel coupled diffusion and heat-flow Onsager example, the zero-lag static covariance matrix equals twice the inverse of the identity entropy-curvature matrix.",
+    "zh": "在双通道耦合扩散与传热 Onsager 实例中，零时滞静态协方差矩阵等于单位熵曲率矩阵之逆的两倍。"
+  },
+  "ChemPaperLib.Thermodynamics.OnsagerReciprocity.Coupled.covariance_matrix_exp": {
+    "en": "In the two-channel coupled diffusion and heat-flow Onsager example, the lag-t covariance matrix equals the matrix exponential exp(−t L) multiplied by the zero-lag static covariance matrix for every real t.",
+    "zh": "在双通道耦合扩散与传热 Onsager 实例中，对任意实数 t，时滞 t 的协方差矩阵等于矩阵指数 exp(−t L) 与零时滞静态协方差矩阵的乘积。"
+  },
+  "ChemPaperLib.Thermodynamics.OnsagerReciprocity.Coupled.covariance_evolution": {
+    "en": "In the two-channel coupled diffusion and heat-flow Onsager example, each row of the covariance matrix is differentiable at every real time t with derivative given by the transport matrix acting on the thermodynamic force of that row.",
+    "zh": "在双通道耦合扩散与传热 Onsager 实例中，协方差矩阵的每一行在任意实时刻 t 均可微，其导数等于输运矩阵作用在该行对应热力学力上的结果。"
+  },
+  "ChemPaperLib.Thermodynamics.OnsagerReciprocity.Coupled.regression": {
+    "en": "In the two-channel coupled diffusion and heat-flow Onsager example, the channels, identity curvature, and transport matrix [[2, −1], [−1, 2]] satisfy the Regression hypothesis.",
+    "zh": "在双通道耦合扩散与传热 Onsager 实例中，所构造的通道、单位曲率与输运矩阵 [[2, −1], [−1, 2]] 满足 Regression 假设。"
+  },
+  "ChemPaperLib.Thermodynamics.OnsagerReciprocity.Coupled.second_law": {
+    "en": "In the two-channel coupled diffusion and heat-flow Onsager example, the transport matrix [[2, −1], [−1, 2]] gives nonnegative entropy production for every two-component force vector X.",
+    "zh": "在双通道耦合扩散与传热 Onsager 实例中，输运矩阵 [[2, −1], [−1, 2]] 对任意二维力向量 X 都给出非负熵产生。"
+  },
+  "ChemPaperLib.Thermodynamics.OnsagerReciprocity.Coupled.coupled_reciprocity": {
+    "en": "In the two-channel coupled diffusion and heat-flow Onsager example, the covariance matrix is symmetric for all t ≥ 0, the transport matrix is symmetric with off-diagonal entry −1 and positive-semidefinite symmetric part, and every pair of entries satisfies nonnegative diagonal conductances and L_ij² ≤ L_ii L_jj.",
+    "zh": "在双通道耦合扩散与传热 Onsager 实例中，协方差矩阵对所有 t ≥ 0 对称，输运矩阵对称、非对角元为 −1 且其对称部半正定，同时任意元素对满足对角元非负与 L_ij² ≤ L_ii L_jj。"
+  },
+  "ChemPaperLib.Thermodynamics.MaximumWork.exergy_eq_differences": {
+    "en": "In the Keenan availability and maximum-work model for an environment e, the exergy of state x relative to a dead state equals ΔU − T₀ ΔS + p₀ ΔV.",
+    "zh": "在环境 e 的 Keenan 可用能与最大功模型中，状态 x 相对死态的㶲等于 ΔU − T₀ ΔS + p₀ ΔV。"
+  },
+  "ChemPaperLib.Thermodynamics.MaximumWork.exergy_at_dead_state": {
+    "en": "In the Keenan availability and maximum-work model, the exergy of any dead state relative to itself is identically zero.",
+    "zh": "在 Keenan 可用能与最大功模型中，任意死态相对于自身的㶲恒等于零。"
+  },
+  "ChemPaperLib.Thermodynamics.MaximumWork.exergy_nonneg_of_support": {
+    "en": "In the Keenan availability and maximum-work model, if the energy surface at a dead state lies above the environmental supporting plane T₀ ΔS − p₀ ΔV ≤ ΔU at state x, then the exergy of x relative to that dead state is nonnegative.",
+    "zh": "在 Keenan 可用能与最大功模型中，若状态 x 处满足环境支撑面不等式 T₀ ΔS − p₀ ΔV ≤ ΔU，则状态 x 相对该死态的㶲非负。"
+  },
+  "ChemPaperLib.Thermodynamics.MaximumWork.entropyGeneration_nonneg": {
+    "en": "In the single-bath closed-system maximum-work Process model, the total entropy generation (S_b − S_a) − Q/T₀ is nonnegative as a direct consequence of the single-bath Clausius inequality.",
+    "zh": "在单热浴闭系最大功 Process 模型中，由单热浴 Clausius 不等式直接推出总熵产生 (S_b − S_a) − Q/T₀ 非负。"
+  },
+  "ChemPaperLib.Thermodynamics.MaximumWork.gouy_stodola": {
+    "en": "In the single-bath closed-system maximum-work Process model, the delivered useful work equals the availability drop from state a to state b minus T₀ times the total entropy generation.",
+    "zh": "在单热浴闭系最大功 Process 模型中，输出的有用功等于从状态 a 到状态 b 的可用能降减去 T₀ 乘以总熵产生。"
+  },
+  "ChemPaperLib.Thermodynamics.MaximumWork.lostWork_eq": {
+    "en": "In the single-bath closed-system maximum-work Process model, the lost work (availability decrease minus useful work) equals the environmental temperature T₀ multiplied by total entropy generation.",
+    "zh": "在单热浴闭系最大功 Process 模型中，功损（可用能减少量减去有用功）等于环境温度 T₀ 乘以总熵产生。"
+  },
+  "ChemPaperLib.Thermodynamics.MaximumWork.lostWork_nonneg": {
+    "en": "In the single-bath closed-system maximum-work Process model, the lost work of any admissible process is nonnegative.",
+    "zh": "在单热浴闭系最大功 Process 模型中，任意允许过程的功损均非负。"
+  },
+  "ChemPaperLib.Thermodynamics.MaximumWork.maximum_useful_work": {
+    "en": "In the single-bath closed-system maximum-work Process model, the useful work delivered by any process from state a to state b never exceeds the availability decrease A(a) − A(b).",
+    "zh": "在单热浴闭系最大功 Process 模型中，任意从状态 a 到状态 b 的过程所输出的有用功都不超过可用能减少量 A(a) − A(b)。"
+  },
+  "ChemPaperLib.Thermodynamics.MaximumWork.maximum_work_eq_iff": {
+    "en": "In the single-bath closed-system maximum-work Process model, a process delivers useful work equal to the availability decrease A(a) − A(b) if and only if its total entropy generation is zero.",
+    "zh": "在单热浴闭系最大功 Process 模型中，过程输出有用功等于可用能减少量 A(a) − A(b) 当且仅当其总熵产生为零。"
+  },
+  "ChemPaperLib.Thermodynamics.MaximumWork.work_lt_maximum_iff": {
+    "en": "In the single-bath closed-system maximum-work Process model, delivered useful work falls strictly below the availability decrease A(a) − A(b) if and only if total entropy generation is strictly positive.",
+    "zh": "在单热浴闭系最大功 Process 模型中，输出有用功严格小于可用能减少量 A(a) − A(b) 当且仅当总熵产生严格为正。"
+  },
+  "ChemPaperLib.Thermodynamics.MaximumWork.availability_nonincreasing": {
+    "en": "In the single-bath closed-system maximum-work Process model, whenever a process produces nonnegative useful work, the system's availability change A(b) − A(a) is nonpositive.",
+    "zh": "在单热浴闭系最大功 Process 模型中，只要过程输出的有用功非负，系统的可用能变化 A(b) − A(a) 就非正。"
+  },
+  "ChemPaperLib.Thermodynamics.MaximumWork.availability_strictly_decreases": {
+    "en": "In the single-bath closed-system maximum-work Process model, if useful work is nonnegative and either entropy generation or useful work is strictly positive, then the availability strictly decreases from state a to state b.",
+    "zh": "在单热浴闭系最大功 Process 模型中，若有用功非负且熵产生或有用功至少有一项严格为正，则系统可用能从状态 a 到状态 b 严格减小。"
+  },
+  "ChemPaperLib.Thermodynamics.MaximumWork.restoration_work_bound": {
+    "en": "In the single-bath closed-system maximum-work Process model, the useful work input −W_useful required to move a system from state a to state b is at least the availability increase A(b) − A(a).",
+    "zh": "在单热浴闭系最大功 Process 模型中，使系统从状态 a 变到状态 b 所需的有用功输入 −W_useful 至少等于可用能增量 A(b) − A(a)。"
+  },
+  "ChemPaperLib.Thermodynamics.MaximumWork.restoration_work_eq_iff": {
+    "en": "In the single-bath closed-system maximum-work Process model, the useful work input −W_useful equals the availability increase A(b) − A(a) if and only if total entropy generation is zero.",
+    "zh": "在单热浴闭系最大功 Process 模型中，有用功输入 −W_useful 等于可用能增量 A(b) − A(a) 当且仅当总熵产生为零。"
+  },
+  "ChemPaperLib.Thermodynamics.MaximumWork.isochoric_isothermal_maximum": {
+    "en": "In the single-bath closed-system maximum-work Process model at unchanged endpoint volume, useful work is bounded above by the Helmholtz free-energy drop F(a) − F(b) at environmental temperature T₀, with equality if and only if entropy generation is zero.",
+    "zh": "在终始体积相等的单热浴闭系最大功 Process 模型中，有用功以环境温度 T₀ 下的 Helmholtz 自由能降 F(a) − F(b) 为上界，且等号成立当且仅当熵产生为零。"
+  },
+  "ChemPaperLib.Thermodynamics.MaximumWork.isobaric_isothermal_maximum": {
+    "en": "In the single-bath closed-system maximum-work Process model, useful work is bounded above by the Gibbs free-energy drop G(a) − G(b) evaluated at environmental temperature T₀ and pressure p₀, with equality if and only if entropy generation is zero.",
+    "zh": "在单热浴闭系最大功 Process 模型中，有用功以环境温度 T₀ 和压强 p₀ 下的 Gibbs 自由能降 G(a) − G(b) 为上界，且等号成立当且仅当熵产生为零。"
+  },
+  "ChemPaperLib.Thermodynamics.MaximumWork.heat_availability_decrease": {
+    "en": "In the Keenan availability and maximum-work model, withdrawing heat Q at constant volume and constant hot-reservoir temperature T with ΔU = −Q and ΔS = −Q/T decreases availability by Q (1 − T₀/T).",
+    "zh": "在 Keenan 可用能与最大功模型中，在定容且高温热源恒温 T 下按 ΔU = −Q 与 ΔS = −Q/T 提取热量 Q 时，可用能减少量等于 Q (1 − T₀/T)。"
+  },
+  "ChemPaperLib.Thermodynamics.MaximumWork.maximum_work_from_heat": {
+    "en": "In the single-bath closed-system maximum-work Process model, when a hot reservoir at temperature T strictly above T₀ supplies strictly positive heat Q at constant volume with ΔU = −Q and ΔS = −Q/T, the Carnot work Q (1 − T₀/T) is strictly positive and is the attained greatest useful work over all admissible processes.",
+    "zh": "在单热浴闭系最大功 Process 模型中，当温度 T 严格高于环境温度 T₀ 的热源在定容下以 ΔU = −Q、ΔS = −Q/T 提供严格正热量 Q 时，Carnot 功 Q (1 − T₀/T) 严格为正且是所有允许过程有用功中可达到的最大值。"
+  },
+  "ChemPaperLib.Thermodynamics.MaximumWork.carnot_heat_exergy": {
+    "en": "In the Keenan availability model coupled to a FirstLawCycle.ModelAssumptions two-reservoir Carnot cycle C absorbing strictly positive hot heat, the hot-reservoir availability drop equals hot heat times Carnot efficiency, the cycle's work output never exceeds this availability drop, and equality holds if and only if the cycle's entropy production is zero.",
+    "zh": "在结合 FirstLawCycle.ModelAssumptions 双热源 Carnot 循环 C（吸热严格为正）的 Keenan 可用能模型中，高温热源可用能降等于吸热量乘以 Carnot 效率，循环输出功不超过该可用能降，且取等当且仅当循环熵产生为零。"
+  },
+  "ChemPaperLib.Thermodynamics.MaximumWork.rigid_ideal_gas_exergy_nonneg": {
+    "en": "In the Keenan availability model for a unit-heat-capacity rigid ideal gas in a unit-temperature, unit-pressure environment, the exergy relative to the unit-temperature dead state is nonnegative for every strictly positive gas temperature T.",
+    "zh": "在单位温度、单位压强环境下的单位热容刚性理想气体 Keenan 可用能模型中，对任意严格正气体温度 T，系统相对单位温度死态的㶲均非负。"
+  },
+  "ChemPaperLib.Thermodynamics.MaximumWork.ideal_gas_thermal_relaxation": {
+    "en": "In the Keenan availability model for the rigid ideal gas cooling from temperature 2 to a unit-temperature, unit-pressure bath, there exists an admissible process releasing unit heat with zero useful work, strictly positive entropy generation 1 − ln 2, and lost work equal to the entire initial exergy.",
+    "zh": "在刚性理想气体从温度 2 冷却至单位温度、单位压强热浴的 Keenan 可用能模型中，存在一个放热为 1、有用功为零的允许过程，其熵产生为严格正值 1 − ln 2，且功损等于全部初始㶲。"
+  },
+  "ChemPaperLib.Thermodynamics.VanTHoffEquation.logK_derivatives": {
+    "en": "In the van 't Hoff chemical-equilibrium ModelAssumptions framework on a positive-temperature convex interval D at fixed pressure P, at every T ∈ D the derivative of ln K(T) with respect to T is ΔH°(T)/(R T²) and the derivative of ln K(β⁻¹) with respect to inverse temperature β = T⁻¹ is −ΔH°(T)/R.",
+    "zh": "在定压 P 与正温度凸区间 D 上的 van 't Hoff 化学平衡 ModelAssumptions 框架下，对任意 T ∈ D，ln K(T) 对 T 的导数为 ΔH°(T)/(R T²)，且 ln K(β⁻¹) 对逆温度 β = T⁻¹ 的导数为 −ΔH°(T)/R。"
+  },
+  "ChemPaperLib.Thermodynamics.VanTHoffEquation.logK_derivatives_const": {
+    "en": "In the van 't Hoff chemical-equilibrium ModelAssumptions framework, if the standard reaction enthalpy is identically constant equal to h on D, then at every T ∈ D the temperature derivative of ln K is h/(R T²) and the inverse-temperature derivative is the constant −h/R.",
+    "zh": "在 van 't Hoff 化学平衡 ModelAssumptions 框架下，若标准反应焓在 D 上恒为常数 h，则对任意 T ∈ D，ln K 对温度的导数为 h/(R T²)，对逆温度的导数为常数 −h/R。"
+  },
+  "ChemPaperLib.Thermodynamics.VanTHoffEquation.endothermic_strictMono": {
+    "en": "In the van 't Hoff chemical-equilibrium ModelAssumptions framework, if the standard reaction enthalpy is strictly positive throughout the temperature interval D, then the equilibrium constant K is strictly increasing on D.",
+    "zh": "在 van 't Hoff 化学平衡 ModelAssumptions 框架下，若标准反应焓在温度区间 D 上处处严格为正，则平衡常数 K 在 D 上严格递增。"
+  },
+  "ChemPaperLib.Thermodynamics.VanTHoffEquation.exothermic_strictAnti": {
+    "en": "In the van 't Hoff chemical-equilibrium ModelAssumptions framework, if the standard reaction enthalpy is strictly negative throughout the temperature interval D, then the equilibrium constant K is strictly decreasing on D.",
+    "zh": "在 van 't Hoff 化学平衡 ModelAssumptions 框架下，若标准反应焓在温度区间 D 上处处严格为负，则平衡常数 K 在 D 上严格递减。"
+  },
+  "ChemPaperLib.Thermodynamics.VanTHoffEquation.kirchhoff_integrated": {
+    "en": "In the van 't Hoff chemical-equilibrium ModelAssumptions framework, for any two temperatures a, b ∈ D between which the reaction enthalpy varies linearly with constant heat capacity C as ΔH°(t) = ΔH°(a) + C (t − a), the integrated log-ratio satisfies ln(K(b)/K(a)) = −(ΔH°(a) − C a)/R · (1/b − 1/a) + (C/R) ln(b/a).",
+    "zh": "在 van 't Hoff 化学平衡 ModelAssumptions 框架下，若在温度 a, b ∈ D 之间反应焓以常热容 C 线性变化为 ΔH°(t) = ΔH°(a) + C (t − a)，则积分形式满足 ln(K(b)/K(a)) = −(ΔH°(a) − C a)/R · (1/b − 1/a) + (C/R) ln(b/a)。"
+  },
+  "ChemPaperLib.Thermodynamics.VanTHoffEquation.constant_enthalpy_integrated": {
+    "en": "In the van 't Hoff chemical-equilibrium ModelAssumptions framework, for any two temperatures a, b ∈ D between which the standard reaction enthalpy is constant equal to h, the equilibrium constants satisfy ln(K(b)/K(a)) = −(h/R) (1/b − 1/a) regardless of whether a or b is larger.",
+    "zh": "在 van 't Hoff 化学平衡 ModelAssumptions 框架下，若在温度 a, b ∈ D 之间标准反应焓恒等于 h，则无论 a 与 b 大小顺序如何，均有 ln(K(b)/K(a)) = −(h/R) (1/b − 1/a)。"
+  },
+  "ChemPaperLib.Thermodynamics.VanTHoffEquation.thermoneutral_constant": {
+    "en": "In the van 't Hoff chemical-equilibrium ModelAssumptions framework, if the standard reaction enthalpy vanishes everywhere on D, then the equilibrium constant takes the same value at any two temperatures a, b ∈ D.",
+    "zh": "在 van 't Hoff 化学平衡 ModelAssumptions 框架下，若标准反应焓在 D 上处处为零，则平衡常数在任意两温度 a, b ∈ D 处取值相等。"
+  },
+  "ChemPaperLib.Thermodynamics.VanTHoffEquation.constant_enthalpy_plot": {
+    "en": "In the van 't Hoff chemical-equilibrium ModelAssumptions framework, when the standard reaction enthalpy equals a constant h between a and b in D, ln K(b) is affine in 1/b with slope −h/R and intercept equal to the standard reaction entropy at reference temperature a divided by R.",
+    "zh": "在 van 't Hoff 化学平衡 ModelAssumptions 框架下，当标准反应焓在 D 中两点 a 与 b 之间恒为 h 时，ln K(b) 是 1/b 的仿射函数，斜率为 −h/R，截距等于参考温度 a 处的标准反应熵除以 R。"
+  },
+  "ChemPaperLib.Thermodynamics.VanTHoffEquation.extent_quotient_strictMono": {
+    "en": "In the ideal-mixture mass-action extent model with mixed-sign stoichiometry (at least one positive and one negative stoichiometric coefficient), on any open extent interval (lo, hi) where every species mole count stays strictly positive, the mole-fraction reaction quotient is strictly increasing in reaction extent.",
+    "zh": "在具有异号化学计量数（至少一正一负）的理想混合物反应进度模型中，在所有组分摩尔数严格为正的任意开进度区间 (lo, hi) 上，摩尔分数反应商随反应进度严格递增。"
+  },
+  "ChemPaperLib.Thermodynamics.VanTHoffEquation.thermal_equilibrium_extent": {
+    "en": "In the van 't Hoff chemical-equilibrium ModelAssumptions framework for a fixed ideal mixture with mixed-sign stoichiometry, a feasible reference extent, and standard potentials matching the reaction Gibbs energy on D, there exists an equilibrium extent map star on D that at every temperature is strictly feasible, stationary, satisfies Q = K, and strictly minimizes Gibbs energy over all feasible extents, and star is strictly increasing on endothermic D and strictly decreasing on exothermic D.",
+    "zh": "在固定理想混合物（异号计量数、存在可行参考进度且标准化学势匹配 D 上反应 Gibbs 能）的 van 't Hoff ModelAssumptions 框架下，存在 D 上的平衡进度映射 star，在每点严格可行、导数为零、满足 Q = K 且在所有可行进度中严格极小化 Gibbs 能；当反应在 D 上吸热时 star 严格递增，放热时严格递减。"
+  },
+  "ChemPaperLib.Thermodynamics.VanTHoffEquation.endothermic_isomerization": {
+    "en": "In the unit-gas-constant ideal isomerization A ⇌ B model with unit positive reaction enthalpy, the closed-form equilibrium extent is stationary for the Gibbs energy at every strictly positive temperature and is strictly increasing on the open ray (0, ∞).",
+    "zh": "在单位气体常数与单位正反应焓的理想异构化 A ⇌ B 模型中，闭式平衡进度在所有严格正温度处使 Gibbs 能导数为零，并在开射线 (0, ∞) 上严格递增。"
+  },
+  "ChemPaperLib.Thermodynamics.VanTHoffEquation.exothermic_isomerization": {
+    "en": "In the unit-gas-constant ideal isomerization A ⇌ B model with unit negative reaction enthalpy, the closed-form equilibrium extent is stationary for the Gibbs energy at every strictly positive temperature and is strictly decreasing on the open ray (0, ∞).",
+    "zh": "在单位气体常数与单位负反应焓的理想异构化 A ⇌ B 模型中，闭式平衡进度在所有严格正温度处使 Gibbs 能导数为零，并在开射线 (0, ∞) 上严格递减。"
+  },
+  "ChemPaperLib.Thermodynamics.VanTHoffEquation.modelAssumptions_nonempty": {
+    "en": "In the van 't Hoff chemical-equilibrium framework, there exists an explicit choice of internal energies, state charts, gas constant, pressure, and temperature domain witnessing that ModelAssumptions is non-vacuous.",
+    "zh": "在 van 't Hoff 化学平衡框架中，存在一组显式的内能场、状态图卡、气体常数、压强与温度定义域，证明 ModelAssumptions 非空可实现。"
+  },
+  "ChemPaperLib.Thermodynamics.ClapeyronEquation.gibbs_molar_properties": {
+    "en": "In the Clapeyron phase-coexistence model, at any state z satisfying the local molar Gibbs equation of state GibbsAt U q z, the differential-derived molar entropy, molar volume, and molar enthalpy equal the chart entropy coordinate, chart volume coordinate, and enthalpyTP U q z respectively.",
+    "zh": "在 Clapeyron 相共存模型中，在满足局部摩尔 Gibbs 状态方程 GibbsAt U q z 的任意状态 z 处，由微分导出的摩尔熵、摩尔体积与摩尔焓分别等于图卡熵坐标、图卡体积坐标与 enthalpyTP U q z。"
+  },
+  "ChemPaperLib.Thermodynamics.ClapeyronEquation.clapeyron": {
+    "en": "In the Clapeyron phase-coexistence model at a coexistence point CoexistenceAt ph p T with strictly positive temperature T and nonzero molar volume jump Δv, the enthalpy jump equals T Δs and the coexistence pressure slope dp/dT equals both Δs/Δv and Δh/(T Δv).",
+    "zh": "在温度 T 严格为正且摩尔体积跃变 Δv 非零的 CoexistenceAt ph p T 相共存点处，Clapeyron 模型给出焓跃变等于 T Δs，且共存压强斜率 dp/dT 同时等于 Δs/Δv 与 Δh/(T Δv)。"
+  },
+  "ChemPaperLib.Thermodynamics.ClapeyronEquation.slope_sign_of_entropy_gain": {
+    "en": "In the Clapeyron phase-coexistence model at a CoexistenceAt point with strictly positive molar entropy jump, a strictly positive molar volume jump implies a strictly positive coexistence slope dp/dT, whereas a strictly negative volume jump implies a strictly negative slope.",
+    "zh": "在摩尔熵跃变严格为正的 CoexistenceAt 相共存点处，Clapeyron 模型表明严格正的摩尔体积跃变蕴含共存斜率 dp/dT 严格为正，而严格负的体积跃变蕴含斜率严格为负。"
+  },
+  "ChemPaperLib.Thermodynamics.ClapeyronEquation.clausiusClapeyron": {
+    "en": "In the Clausius–Clapeyron ideal-vapour phase-coexistence model at a point satisfying IdealVapourAt ph p R T, the derivative of ln p(T) with respect to T equals Δh/(R T²) and the derivative of ln p(x⁻¹) with respect to inverse temperature x = T⁻¹ equals −Δh/R.",
+    "zh": "在满足 IdealVapourAt ph p R T 的 Clausius–Clapeyron 理想蒸气相共存模型中，ln p(T) 对温度 T 的导数等于 Δh/(R T²)，且 ln p(x⁻¹) 对逆温度 x = T⁻¹ 的导数等于 −Δh/R。"
+  },
+  "ChemPaperLib.Thermodynamics.ClapeyronEquation.finite_volume_correction": {
+    "en": "In the Clapeyron phase-coexistence model with strictly positive T, p(T), R, ideal-gas vapour volume, and finite positive condensed volume strictly smaller than the vapour volume, the exact slope dp/dT equals the reduced Clausius–Clapeyron slope divided by 1 − v_cond/v_vap, which is strictly larger than the reduced slope whenever the enthalpy jump is strictly positive.",
+    "zh": "在 T、p(T)、R 严格为正、蒸气服从理想气体定律且凝聚相摩尔体积为严格小于蒸气体积的有限正值的 Clapeyron 模型中，精确斜率 dp/dT 等于约化 Clausius–Clapeyron 斜率除以 1 − v_cond/v_vap，且在焓跃变严格为正时严格大于约化斜率。"
+  },
+  "ChemPaperLib.Thermodynamics.ClapeyronEquation.exact_pressure_strictMonoOn": {
+    "en": "In the exact Clapeyron phase-coexistence model on a convex temperature interval I, if the coexistence pressure p is continuous on I and on the interior of I CoexistenceAt holds with strictly positive temperature, volume jump, and enthalpy jump, then p is strictly increasing on I.",
+    "zh": "在凸温度区间 I 上的精确 Clapeyron 相共存模型中，若共存压强 p 在 I 上连续，且在 I 的内部满足 CoexistenceAt 并且温度、体积跃变与焓跃变均严格为正，则 p 在 I 上严格递增。"
+  },
+  "ChemPaperLib.Thermodynamics.ClapeyronEquation.vapour_pressure_strictMonoOn": {
+    "en": "In the reduced Clausius–Clapeyron ideal-vapour model on a convex temperature interval I, if p is continuous on I and on the interior of I IdealVapourAt holds with strictly positive enthalpy jump, then the vapour pressure p is strictly increasing on I.",
+    "zh": "在凸温度区间 I 上的约化 Clausius–Clapeyron 理想蒸气模型中，若 p 在 I 上连续且在 I 的内部满足 IdealVapourAt 并且焓跃变严格为正，则蒸气压 p 在 I 上严格递增。"
+  },
+  "ChemPaperLib.Thermodynamics.ClapeyronEquation.boiling_temperature_order": {
+    "en": "In the reduced Clausius–Clapeyron ideal-vapour model on a convex interval I where p is continuous and IdealVapourAt holds on the interior with strictly positive enthalpy jump, for any two temperatures a, b ∈ I with vapour pressures pa = p(a) and pb = p(b), pa is strictly less than pb if and only if a is strictly less than b.",
+    "zh": "在 p 连续且内部满足 IdealVapourAt 与正焓跃变的凸区间 I 上的约化 Clausius–Clapeyron 理想蒸气模型中，对任意两点 a, b ∈ I 及其蒸气压 pa = p(a)、pb = p(b)，pa 严格小于 pb 当且仅当沸点 a 严格小于 b。"
+  },
+  "ChemPaperLib.Thermodynamics.ClapeyronEquation.integrated_log_pressure": {
+    "en": "In the constant-latent-heat Clausius–Clapeyron ideal-vapour model on a convex interval I where IdealVapourAt holds with constant enthalpy jump L throughout I, any two temperatures a, b ∈ I satisfy ln(p(b)/p(a)) = −(L/R)(1/b − 1/a).",
+    "zh": "在凸区间 I 上处处满足 IdealVapourAt 且相变潜热恒为 L 的常潜热 Clausius–Clapeyron 理想蒸气模型中，任意两点温度 a, b ∈ I 满足 ln(p(b)/p(a)) = −(L/R)(1/b − 1/a)。"
+  },
+  "ChemPaperLib.Thermodynamics.ClapeyronEquation.exponential_vapour_pressure": {
+    "en": "In the constant-latent-heat Clausius–Clapeyron ideal-vapour model on a convex interval I where IdealVapourAt holds with constant enthalpy jump L, the vapour pressure at b ∈ I equals p(a) exp(−(L/R)(1/b − 1/a)) for any reference temperature a ∈ I.",
+    "zh": "在凸区间 I 上满足 IdealVapourAt 且潜热恒为 L 的常潜热 Clausius–Clapeyron 理想蒸气模型中，任意参考温度 a ∈ I 与目标温度 b ∈ I 处的蒸气压满足 p(b) = p(a) exp(−(L/R)(1/b − 1/a))。"
+  },
+  "ChemPaperLib.Thermodynamics.ClapeyronEquation.inverse_temperature_line": {
+    "en": "In the constant-latent-heat Clausius–Clapeyron ideal-vapour model on a convex interval I with constant enthalpy jump L, for any a, b ∈ I the log vapour pressure ln p(b) is affine in inverse temperature b⁻¹ with slope −L/R and intercept ln p(a) + (L/R) a⁻¹.",
+    "zh": "在凸区间 I 上潜热恒为 L 的常潜热 Clausius–Clapeyron 理想蒸气模型中，对任意 a, b ∈ I，对数蒸气压 ln p(b) 关于逆温度 b⁻¹ 呈仿射关系，斜率为 −L/R，截距为 ln p(a) + (L/R) a⁻¹。"
+  },
+  "ChemPaperLib.Thermodynamics.ClapeyronEquation.boiling_entropy_plot": {
+    "en": "In the constant-latent-heat Clausius–Clapeyron ideal-vapour model on a convex interval I with constant enthalpy jump L, replacing L by a Δs(a) at any reference boiling temperature a ∈ I gives ln(p(b)/p(a)) = −(a Δs(a)/R)(1/b − 1/a) for every b ∈ I.",
+    "zh": "在凸区间 I 上潜热恒为 L 的常潜热 Clausius–Clapeyron 理想蒸气模型中，在任意参考沸点 a ∈ I 用 a Δs(a) 替换 L 后，对任意 b ∈ I 有 ln(p(b)/p(a)) = −(a Δs(a)/R)(1/b − 1/a)。"
+  },
+  "ChemPaperLib.Thermodynamics.ClapeyronEquation.liquid_vapour_example": {
+    "en": "In the affine-Gibbs liquid-vapour Clapeyron example with molar volumes 1 and 2 and entropy jump 1, for every strictly positive T the two phases coexist along p(T) = T with volume jump 1, enthalpy jump T, and exact coexistence slope +1.",
+    "zh": "在摩尔体积分别为 1 与 2、熵跃变为 1 的仿射 Gibbs 液-气 Clapeyron 实例中，对任意严格正温度 T，两相沿 p(T) = T 共存，体积跃变为 1，焓跃变为 T，精确共存斜率为 +1。"
+  },
+  "ChemPaperLib.Thermodynamics.ClapeyronEquation.ice_like_melting_example": {
+    "en": "In the affine-Gibbs ice-like melting Clapeyron example with solid volume 2, liquid volume 1, and entropy of fusion 1, for every T strictly between 0 and 3 the phases coexist along the strictly positive pressure branch p(T) = 3 − T with volume jump −1, enthalpy jump T, and slope −1.",
+    "zh": "在固相体积为 2、液相体积为 1、熔化熵为 1 的仿射 Gibbs 类冰熔化 Clapeyron 实例中，对任意严格介于 0 与 3 之间的温度 T，两相沿严格正压强分支 p(T) = 3 − T 共存，体积跃变为 −1，焓跃变为 T，斜率为 −1。"
+  },
+  "ChemPaperLib.Thermodynamics.ClapeyronEquation.constant_latent_heat_example": {
+    "en": "In the reduced ideal-vapour Clausius–Clapeyron example with R = 1 and potentials 0 and 1 + T ln p, for every strictly positive temperature T the pressure curve p(T) = exp(−1/T) satisfies IdealVapourAt with constant molar enthalpy jump 1.",
+    "zh": "在 R = 1 且两相化学势分别为 0 与 1 + T ln p 的约化理想蒸气 Clausius–Clapeyron 实例中，对任意严格正温度 T，压强曲线 p(T) = exp(−1/T) 满足 IdealVapourAt 且摩尔焓跃变恒等于 1。"
+  },
+  "ChemPaperLib.Thermodynamics.DeDonderAffinity.networkAffinity_eq_neg_transpose": {
+    "en": "In the De Donder chemical-affinity network model, the reaction-network affinity vector for stoichiometric matrix N and chemical potential vector μ equals −Nᵀ μ.",
+    "zh": "在 De Donder 化学亲和势网络模型中，化学计量矩阵 N 与化学势向量 μ 对应的反应网络亲和势向量等于 −Nᵀ μ。"
+  },
+  "ChemPaperLib.Thermodynamics.DeDonderAffinity.gibbs_extent_hasDerivAt": {
+    "en": "In the De Donder chemical-affinity model, if a fixed-temperature, fixed-pressure Gibbs function G has Fréchet derivative dn ↦ ∑_i dn_i μ_i at the mole vector of extent ξ, then its derivative along the stoichiometric mole path with respect to extent ξ equals minus the chemical affinity.",
+    "zh": "在 De Donder 化学亲和势模型中，若定温定压 Gibbs 能函数 G 在进度 ξ 对应的摩尔向量处具有 Fréchet 导数 dn ↦ ∑_i dn_i μ_i，则其沿化学计量摩尔路径对反应进度 ξ 的导数等于负化学亲和势。"
+  },
+  "ChemPaperLib.Thermodynamics.DeDonderAffinity.affinity_mass_action": {
+    "en": "In the De Donder chemical-affinity model for any strictly positive activity vector a, gas constant R, and temperature T, the chemical affinity equals both −ΔG° − R T ln Q and R T ln(K/Q).",
+    "zh": "在活度向量 a、气体常数 R 与温度 T 均严格为正的 De Donder 化学亲和势模型中，化学亲和势同时等于 −ΔG° − R T ln Q 与 R T ln(K/Q)。"
+  },
+  "ChemPaperLib.Thermodynamics.DeDonderAffinity.affinity_zero_iff_quotient": {
+    "en": "In the De Donder chemical-affinity model for any strictly positive activity vector a, gas constant R, and temperature T, the chemical affinity vanishes if and only if the activity reaction quotient equals the equilibrium constant.",
+    "zh": "在活度向量 a、气体常数 R 与温度 T 均严格为正的 De Donder 化学亲和势模型中，化学亲和势为零当且仅当活度反应商等于平衡常数。"
+  },
+  "ChemPaperLib.Thermodynamics.DeDonderAffinity.extent_equilibrium": {
+    "en": "In the De Donder ideal-mixture extent model with strictly positive R, T, species mole counts, and total moles at extent ξ, the chemical affinity equals minus the Gibbs-extent derivative, and zero affinity, mass-action equality Q = K, and zero Gibbs derivative are mutually equivalent.",
+    "zh": "在 R、T、各组分摩尔数与总摩尔数于进度 ξ 处均严格为正的 De Donder 理想混合物进度模型中，化学亲和势等于负 Gibbs 进度导数，且亲和势为零、质量作用等式 Q = K 与 Gibbs 导数为零三者两两等价。"
+  },
+  "ChemPaperLib.Thermodynamics.DeDonderAffinity.single_entropy_balance": {
+    "en": "In the De Donder single-reaction closed-system entropy-balance model at strictly positive temperature T, combining the Gibbs relation T dS = dU + P dV − ∑_i (ν_i v) μ_i with the first law dU = heat − P dV yields internal entropy production dS − heat/T = A v / T.",
+    "zh": "在温度 T 严格为正的 De Donder 单反应闭系熵平衡模型中，将 Gibbs 关系 T dS = dU + P dV − ∑_i (ν_i v) μ_i 与热力学第一定律 dU = heat − P dV 联立，得到内部熵产生 dS − heat/T = A v / T。"
+  },
+  "ChemPaperLib.Thermodynamics.DeDonderAffinity.network_entropy_balance": {
+    "en": "In the De Donder reaction-network closed-system entropy-balance model at strictly positive temperature T, combining T dS = dU + P dV − μ · (N v) with the first law dU = heat − P dV yields internal entropy production dS − heat/T equal to the network production (A · v)/T.",
+    "zh": "在温度 T 严格为正的 De Donder 反应网络闭系熵平衡模型中，将 T dS = dU + P dV − μ · (N v) 与第一定律 dU = heat − P dV 联立，得到内部熵产生 dS − heat/T 等于网络熵产生 (A · v)/T。"
+  },
+  "ChemPaperLib.Thermodynamics.DeDonderAffinity.networkProduction_onsager": {
+    "en": "In the De Donder reaction-network model coupled to a linear EntropyProduction.System S with thermodynamic forces X_r = A_r/T, the chemical network entropy production equals the upstream Onsager quadratic form EntropyProduction.sigma S X.",
+    "zh": "在以 X_r = A_r/T 为热力学力接入线性 EntropyProduction.System S 的 De Donder 反应网络模型中，化学网络熵产生等于上游 Onsager 二次型 EntropyProduction.sigma S X。"
+  },
+  "ChemPaperLib.Thermodynamics.DeDonderAffinity.rate_log_dissipation": {
+    "en": "In the De Donder elementary-kinetics dissipation model, for any strictly positive forward rate f and backward rate b, the product (f − b) ln(f/b) is nonnegative and equals zero if and only if f = b.",
+    "zh": "在 De Donder 基元动力学耗散模型中，对任意严格正的正向速率 f 与逆向速率 b，乘积 (f − b) ln(f/b) 非负，且等于零当且仅当 f = b。"
+  },
+  "ChemPaperLib.Thermodynamics.DeDonderAffinity.spontaneous_direction": {
+    "en": "In the De Donder local-detailed-balance ModelAssumptions model for a reversible reaction, the affinity A is strictly positive, strictly negative, or zero if and only if the net reaction rate f − b is strictly positive, strictly negative, or zero, respectively.",
+    "zh": "在可逆反应的 De Donder 局部细致平衡 ModelAssumptions 模型中，化学亲和势 A 严格为正、严格为负或为零，分别当且仅当净反应速率 f − b 严格为正、严格为负或为零。"
+  },
+  "ChemPaperLib.Thermodynamics.DeDonderAffinity.mass_action_production": {
+    "en": "In the De Donder local-detailed-balance ModelAssumptions model, the single-channel entropy production σ = A (f − b) / T equals R (f − b) ln(f/b), is nonnegative, vanishes if and only if f = b, and equivalently vanishes if and only if A = 0.",
+    "zh": "在 De Donder 局部细致平衡 ModelAssumptions 模型中，单通道熵产生 σ = A (f − b) / T 等于 R (f − b) ln(f/b)、恒非负，且其为零当且仅当 f = b，亦等价于 A = 0。"
+  },
+  "ChemPaperLib.Thermodynamics.DeDonderAffinity.mass_action_network_nonneg": {
+    "en": "In the De Donder reaction-network model, if every reaction channel r satisfies local-detailed-balance ModelAssumptions with common R and T, then the total network entropy production ∑_r A_r (f_r − b_r) / T is nonnegative.",
+    "zh": "在 De Donder 反应网络模型中，若每个反应通道 r 在共同的 R 与 T 下均满足局部细致平衡 ModelAssumptions，则整个网络的熵产生 ∑_r A_r (f_r − b_r) / T 非负。"
+  },
+  "ChemPaperLib.Thermodynamics.DeDonderAffinity.gibbs_time_dissipation": {
+    "en": "In the De Donder local-detailed-balance ModelAssumptions model, if Gibbs energy g has derivative −A at ξ(t) and reaction extent ξ has time derivative f − b at t, then the time derivative of g(ξ(s)) at t equals −A (f − b) and is nonpositive.",
+    "zh": "在 De Donder 局部细致平衡 ModelAssumptions 模型中，若 Gibbs 能 g 在 ξ(t) 处的导数为 −A 且反应进度 ξ 在时刻 t 的时间导数为 f − b，则 g(ξ(s)) 在时刻 t 的时间导数等于 −A (f − b) 且非正。"
+  },
+  "ChemPaperLib.Thermodynamics.DeDonderAffinity.coupling_criterion": {
+    "en": "In the De Donder coupled-reactions power model, when a first reaction is thermodynamically uphill with strictly negative power A₁ v₁, the combined chemical power A₁ v₁ + A₂ v₂ is nonnegative if and only if the deficit −(A₁ v₁) is strictly positive and is at most the driving power A₂ v₂ of the second reaction.",
+    "zh": "在 De Donder 耦合反应功率模型中，当第一反应处于热力学上坡即功率 A₁ v₁ 严格为负时，总化学功率 A₁ v₁ + A₂ v₂ 非负当且仅当功率赤字 −(A₁ v₁) 严格为正且不超过第二反应的驱动功率 A₂ v₂。"
+  },
+  "ChemPaperLib.Thermodynamics.DeDonderAffinity.reversible_isomerization": {
+    "en": "In the De Donder reversible isomerization A ⇌ B example at unit R, unit T, zero standard potentials, and activities (2, 1), the reaction satisfies ModelAssumptions with one-way rates 2 and 1, has affinity ln 2, and produces strictly positive entropy.",
+    "zh": "在单位 R、单位 T、零标准化学势且活度为 (2, 1) 的 De Donder 可逆异构化 A ⇌ B 实例中，该反应以单向速率 2 与 1 满足 ModelAssumptions，亲和势等于 ln 2，且熵产生严格为正。"
+  },
+  "ChemPaperLib.Thermodynamics.DeDonderAffinity.atp_driven_conversion": {
+    "en": "In the De Donder ATP-driven coupled conversion example at unit temperature and unit fluxes for both reactions, the uphill substrate-to-product step has power −1, ATP hydrolysis has power +3, and the combined network entropy production equals 2.",
+    "zh": "在单位温度且两反应均取单位通量的 De Donder ATP 驱动耦合转化实例中，上坡底物转化步功率为 −1，ATP 水解步功率为 +3，网络总熵产生等于 2。"
+  }
+}

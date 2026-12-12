@@ -1,0 +1,322 @@
+{
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.strand_mesh": {
+    "en": "In the fixed-tube reptation model, for any entanglement strand of Ne segments with nonnegative Kuhn length b ≥ 0, the squared freely jointed chain root-mean-square end-to-end distance equals Ne b².",
+    "zh": "在固定管蠕动模型中，对任意包含 Ne 个链段且库恩长度满足 b ≥ 0 的缠结链股，其自由连接链均方根末端距的平方等于 Ne b²。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.primitive_path": {
+    "en": "In the fixed-tube reptation model, given positive tube diameter a and positive entanglement strand length Ne satisfying the mesh relation a² = Ne b², the primitive path length (N / Ne) a equals N b² / a.",
+    "zh": "在固定管蠕动模型中，当管径 a 与缠结链股长度 Ne 均为正且满足网格关系 a² = Ne b² 时，原始路径长度 (N / Ne) a 等于 N b² / a。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.tube_diffusion_from_rouse": {
+    "en": "In the fixed-tube reptation model, for any chain of N ≥ 1 beads with independent diagonal bead-noise variances 2 k_B T dt / ζ, the variance of the bead-averaged curvilinear displacement equals 2 D_t dt with one-dimensional tube diffusivity D_t = k_B T / (N ζ).",
+    "zh": "在固定管蠕动模型中，对包含 N ≥ 1 个珠子且各珠子具有独立对角噪声方差 2 k_B T dt / ζ 的高分子链，珠子平均曲线位移的方差等于 2 D_t dt，其中一维管内扩散系数 D_t = k_B T / (N ζ)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.renewal_cubic": {
+    "en": "In the fixed-tube reptation model, given positive tube diameter a and positive entanglement length Ne with a² = Ne b², the first-mode tube renewal time τ_d equals ζ N³ b⁴ / (π² a² k_B T), scaling cubically with chain length N.",
+    "zh": "在固定管蠕动模型中，当管径 a 与缠结长度 Ne 均为正且满足 a² = Ne b² 时，第一模态管更新时间 τ_d 等于 ζ N³ b⁴ / (π² a² k_B T)，与链长 N 成三次方标度关系。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.scaling_renewal_cubic": {
+    "en": "In the fixed-tube reptation model, given positive tube diameter a and positive entanglement length Ne with a² = Ne b², the scaling renewal time L² / D_t equals π² times the first-mode renewal time τ_d and evaluates to ζ N³ b⁴ / (a² k_B T).",
+    "zh": "在固定管蠕动模型中，当管径 a 与缠结长度 Ne 均为正且满足 a² = Ne b² 时，标度更新时间 L² / D_t 等于第一模态更新时间 τ_d 的 π² 倍，且等于 ζ N³ b⁴ / (a² k_B T)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.discrete_rouse_limit": {
+    "en": "In the fixed-tube reptation model, under GaussianChainSpring ModelAssumptions at positive temperature T and any bead friction ζ, the discrete first-mode Rouse relaxation time divided by N² converges as N tends to infinity to the unit-segment continuum Rouse time ζ b² / (3 π² k_B T).",
+    "zh": "在固定管蠕动模型中，在 GaussianChainSpring 的 ModelAssumptions 下对正温度 T 与任意珠子摩擦系数 ζ，离散第一模态劳斯弛豫时间除以 N² 在 N 趋于无穷时收敛到单链段连续劳斯时间 ζ b² / (3 π² k_B T)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.renewal_eq_three_strands_rouse": {
+    "en": "In the fixed-tube reptation model, given positive tube diameter a and positive entanglement length Ne with a² = Ne b², the tube renewal time τ_d equals 3 (N / Ne) times the continuum Rouse time of the N-segment chain.",
+    "zh": "在固定管蠕动模型中，当管径 a 与缠结长度 Ne 均为正且满足 a² = Ne b² 时，管更新时间 τ_d 等于缠结链股数 N / Ne 的三倍乘以 N 链段链的连续劳斯时间。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.discrete_rouse_to_renewal": {
+    "en": "In the fixed-tube reptation model, under GaussianChainSpring ModelAssumptions with positive temperature T, entanglement length Ne, tube diameter a, and bead friction ζ satisfying a² = Ne b², the ratio of 3 (N / Ne) times the discrete first-mode Rouse relaxation time to the tube renewal time converges to 1 as N tends to infinity.",
+    "zh": "在固定管蠕动模型中，在 GaussianChainSpring 的 ModelAssumptions 下，当温度 T、缠结长度 Ne、管径 a 与珠子摩擦系数 ζ 均为正且满足 a² = Ne b² 时，3 (N / Ne) 倍离散第一模态劳斯弛豫时间与管更新时间之比在 N 趋于无穷时收敛于 1。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.gaussian_step_diffusion": {
+    "en": "In the fixed-tube reptation model, under GaussianChainSpring ModelAssumptions for any renewal time τ, the three-dimensional step diffusivity evaluated with the radial second moment of the Gaussian end-to-end density equals the step diffusivity evaluated at mean-squared displacement N b².",
+    "zh": "在固定管蠕动模型中，在 GaussianChainSpring 的 ModelAssumptions 下对任意更新时间 τ，由高斯末端距径向分布二阶矩计算的三维步进扩散系数等于取均方位移 N b² 时的步进扩散系数。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.terminal_step_diffusion": {
+    "en": "In the fixed-tube reptation model, for positive N, b, a, and Ne with a² = Ne b², the three-dimensional center-of-mass step diffusivity over the first-mode renewal time τ_d equals (π² Ne k_B T / (6 ζ)) / N², scaling inversely with N².",
+    "zh": "在固定管蠕动模型中，当 N、b、a 与 Ne 均为正且满足 a² = Ne b² 时，按第一模态更新时间 τ_d 定义的三维质心步进扩散系数等于 (π² Ne k_B T / (6 ζ)) / N²，与 N² 成反比。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.terminal_step_ratio": {
+    "en": "In the fixed-tube reptation model, for positive N, b, a, Ne, thermal energy k_B T, and bead friction ζ with a² = Ne b², the ratio of the first-mode renewal step diffusivity to the one-dimensional tube diffusivity equals (π² / 6) / (N / Ne).",
+    "zh": "在固定管蠕动模型中，当 N、b、a、Ne、热能 k_B T 与珠子摩擦系数 ζ 均为正且满足 a² = Ne b² 时，第一模态更新步进扩散系数与一维管内扩散系数之比等于 (π² / 6) / (N / Ne)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.terminal_step_slower_iff": {
+    "en": "In the fixed-tube reptation model, for positive N, b, a, Ne, k_B T, and ζ with a² = Ne b², the first-mode renewal step diffusivity is strictly less than the one-dimensional tube diffusivity if and only if the number of entanglement strands N / Ne strictly exceeds π² / 6.",
+    "zh": "在固定管蠕动模型中，当 N、b、a、Ne、k_B T 与 ζ 均为正且满足 a² = Ne b² 时，第一模态更新步进扩散系数严格小于一维管内扩散系数当且仅当缠结链股数 N / Ne 严格大于 π² / 6。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.crossing_step_diffusion": {
+    "en": "In the fixed-tube reptation model, for positive N, b, a, Ne, k_B T, and ζ with a² = Ne b², the three-dimensional step diffusivity based on the curvilinear mean-square crossing time L² / (2 D_t) equals the tube diffusivity D_t divided by 3 (N / Ne).",
+    "zh": "在固定管蠕动模型中，当 N、b、a、Ne、k_B T 与 ζ 均为正且满足 a² = Ne b² 时，基于曲线均方穿越时间 L² / (2 D_t) 的三维步进扩散系数等于管内扩散系数 D_t 除以 3 (N / Ne)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.crossing_step_inverse_square": {
+    "en": "In the fixed-tube reptation model, for positive N, b, a, Ne, k_B T, and ζ with a² = Ne b², the crossing-time center-of-mass step diffusivity equals (a² k_B T / (3 ζ b²)) / N², scaling inversely with N².",
+    "zh": "在固定管蠕动模型中，当 N、b、a、Ne、k_B T 与 ζ 均为正且满足 a² = Ne b² 时，基于穿越时间的质心步进扩散系数等于 (a² k_B T / (3 ζ b²)) / N²，与 N² 成反比。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.crossing_step_slower": {
+    "en": "In the fixed-tube reptation model, for any entangled chain with positive Ne strictly less than N and positive thermal energy and bead friction, the crossing-time reptation diffusivity D_t / (3 N / Ne) is strictly less than the one-dimensional tube diffusivity D_t.",
+    "zh": "在固定管蠕动模型中，对任意满足正缠结长度 Ne 严格小于链长 N 且热能与珠子摩擦系数均为正的缠结链，基于穿越时间的蠕动扩散系数 D_t / (3 N / Ne) 严格小于一维管内扩散系数 D_t。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.odd_inverse_square": {
+    "en": "In the fixed-tube reptation spectral expansion, the series of reciprocal squared odd mode numbers 1 / (2k + 1)² over all natural numbers k sums to π² / 8.",
+    "zh": "在固定管蠕动模型的谱展开中，所有自然数 k 对应的奇数模态倒数平方级数 1 / (2k + 1)² 的和等于 π² / 8。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.odd_inverse_fourth": {
+    "en": "In the fixed-tube reptation spectral expansion, the series of reciprocal fourth powers of odd mode numbers 1 / (2k + 1)⁴ over all natural numbers k sums to π⁴ / 96.",
+    "zh": "在固定管蠕动模型的谱展开中，所有自然数 k 对应的奇数模态倒数四次方级数 1 / (2k + 1)⁴ 的和等于 π⁴ / 96。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.survival_series": {
+    "en": "In the fixed-tube reptation model, for any renewal time τ and time t, the tube survival fraction ψ(τ, t) equals (8 / π²) times the sum over natural numbers k of exp(−(2k + 1)² t / τ) / (2k + 1)².",
+    "zh": "在固定管蠕动模型中，对任意更新时间 τ 与时间 t，管存活分数 ψ(τ, t) 等于 (8 / π²) 乘以对自然数 k 求和的 exp(−(2k + 1)² t / τ) / (2k + 1)²。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.survival_initial": {
+    "en": "In the fixed-tube reptation model, for any renewal time parameter τ, the tube survival fraction equals 1 at initial time t = 0.",
+    "zh": "在固定管蠕动模型中，对任意更新时间参数 τ，管存活分数在初始时刻 t = 0 处等于 1。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.survival_strictAnti": {
+    "en": "In the fixed-tube reptation model, for any positive renewal time τ, the tube survival fraction is strictly decreasing on the closed half-line t ≥ 0.",
+    "zh": "在固定管蠕动模型中，对任意正更新时间 τ，管存活分数在闭半直线 t ≥ 0 上严格单调递减。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.survival_exp_bound": {
+    "en": "In the fixed-tube reptation model, for any positive renewal time τ and nonnegative time t ≥ 0, the tube survival fraction lies between 0 and exp(−t / τ) inclusive.",
+    "zh": "在固定管蠕动模型中，对任意正更新时间 τ 与非负时间 t ≥ 0，管存活分数满足 0 ≤ ψ(τ, t) ≤ exp(−t / τ)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.survival_tendsto_zero": {
+    "en": "In the fixed-tube reptation model, for any positive renewal time τ, the tube survival fraction converges to 0 as time t tends to infinity.",
+    "zh": "在固定管蠕动模型中，对任意正更新时间 τ，管存活分数在时间 t 趋于正无穷时收敛于 0。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.viscosity_integral": {
+    "en": "In the fixed-tube reptation model, for any positive renewal time τ and plateau modulus G, integrating G times the tube survival fraction over positive time gives the zero-shear viscosity (π² / 12) G τ.",
+    "zh": "在固定管蠕动模型中，对任意正更新时间 τ 与平台模量 G，将 G 与管存活分数的乘积在正时间区间上积分得到零剪切黏度 (π² / 12) G τ。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.viscosity_cubic": {
+    "en": "In the fixed-tube reptation model, for positive N, a, Ne, k_B T, and ζ with a² = Ne b² and any plateau modulus G, the zero-shear melt viscosity at the first-mode renewal time equals (G ζ b⁴ / (12 a² k_B T)) N³, scaling cubically with chain length N.",
+    "zh": "在固定管蠕动模型中，当 N、a、Ne、k_B T 与 ζ 均为正且满足 a² = Ne b² 时，对任意平台模量 G，第一模态更新时间下的零剪切熔体黏度等于 (G ζ b⁴ / (12 a² k_B T)) N³，与链长 N 成三次方关系。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.corrected_viscosity": {
+    "en": "In the fixed-tube reptation model with Doi contour-length fluctuations, for positive Ne, a, k_B T, ζ, and fluctuation parameter c with Z strictly exceeding c², a² = Ne b², and any plateau modulus G, multiplying the renewal time of a chain of length Ne Z by (1 − c / √Z)² yields the contour-length-fluctuation viscosity with amplitude G ζ b⁴ Ne³ / (12 a² k_B T).",
+    "zh": "在含土井轮廓长度涨落修正的固定管蠕动模型中，当 Ne、a、k_B T、ζ 与涨落参数 c 均为正、缠结数 Z 严格大于 c² 且满足 a² = Ne b² 时，对任意平台模量 G，将链长 Ne Z 的管更新时间乘以 (1 − c / √Z)² 所得黏度等于振幅为 G ζ b⁴ Ne³ / (12 a² k_B T) 的轮廓长度涨落黏度。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.clf_log_slope": {
+    "en": "In the fixed-tube reptation model with Doi contour-length fluctuations, for positive amplitude A, positive parameter c, and entanglement number Z strictly exceeding c², the logarithmic derivative d(log η) / d(log Z) of the contour-length-fluctuation viscosity equals the effective exponent 3 + c / (√Z − c).",
+    "zh": "在含土井轮廓长度涨落修正的固定管蠕动模型中，对正振幅 A、正参数 c 以及严格大于 c² 的缠结数 Z，轮廓长度涨落黏度的双对数斜率 d(log η) / d(log Z) 等于有效标度指数 3 + c / (√Z − c)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.clf_exponent_gt_three": {
+    "en": "In the fixed-tube reptation model with Doi contour-length fluctuations, for any positive parameter c and entanglement number Z strictly exceeding c², the effective viscosity scaling exponent 3 + c / (√Z − c) strictly exceeds 3.",
+    "zh": "在含土井轮廓长度涨落修正的固定管蠕动模型中，对任意正参数 c 与严格大于 c² 的缠结数 Z，有效黏度标度指数 3 + c / (√Z − c) 严格大于 3。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.clf_exponent_strictAnti": {
+    "en": "In the fixed-tube reptation model with Doi contour-length fluctuations, for any positive parameter c, the effective viscosity scaling exponent is strictly decreasing as a function of entanglement number Z on the open ray Z strictly exceeding c².",
+    "zh": "在含土井轮廓长度涨落修正的固定管蠕动模型中，对任意正参数 c，有效黏度标度指数作为缠结数 Z 的函数在开射线 Z 严格大于 c² 上严格单调递减。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.clf_exponent_limit": {
+    "en": "In the fixed-tube reptation model with Doi contour-length fluctuations, for any real parameter c, the effective viscosity scaling exponent converges to the pure reptation limit 3 as the entanglement number Z tends to infinity.",
+    "zh": "在含土井轮廓长度涨落修正的固定管蠕动模型中，对任意实参数 c，当缠结数 Z 趋于正无穷时，有效黏度标度指数收敛于纯蠕动极限 3。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.worked_example": {
+    "en": "In the fixed-tube reptation model, the concrete benchmark with N = 16, Ne = 4, a = 2, and unit thermal energy and friction gives 4 entanglement strands, primitive path length 8, tube diffusivity 1/16, renewal time 1024 / π², and effective contour-length-fluctuation exponent 4 at c = 1 and Z = 4.",
+    "zh": "在固定管蠕动模型中，取 N = 16、Ne = 4、a = 2 及单位热能与摩擦系数的算例给出缠结链股数 4、原始路径长度 8、管内扩散系数 1/16、更新时间 1024 / π²，且在 c = 1、Z = 4 处有效轮廓长度涨落指数等于 4。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.initial_interior": {
+    "en": "In the fixed-tube reptation boundary-value problem, for any diffusivity D and any interior curvilinear coordinate s in the open interval (0, L), the tube survival density profile equals 1 at initial time t = 0.",
+    "zh": "在固定管蠕动边值问题中，对任意扩散系数 D 与开区间 (0, L) 内的任意管内曲线坐标 s，初始时刻 t = 0 处的管存活密度剖面等于 1。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.tube_heat_equation": {
+    "en": "In the fixed-tube reptation boundary-value problem, for positive tube length L, positive tube diffusivity D, positive time t, and any curvilinear coordinate s, the summed tube survival profile satisfies the one-dimensional diffusion equation ∂u/∂t = D ∂²u/∂s².",
+    "zh": "在固定管蠕动边值问题中，对正管长 L、正管内扩散系数 D、正时间 t 与任意曲线坐标 s，级数求和定义的管存活剖面满足一维扩散方程 ∂u/∂t = D ∂²u/∂s²。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.absorbing_ends": {
+    "en": "In the fixed-tube reptation boundary-value problem, for any positive tube length L, diffusivity D, and time t, the tube survival profile vanishes at both absorbing tube ends s = 0 and s = L.",
+    "zh": "在固定管蠕动边值问题中，对任意正管长 L、扩散系数 D 与时间 t，管存活剖面在两个吸收管端 s = 0 与 s = L 处均等于 0。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.uniform_sine_coefficient": {
+    "en": "In the fixed-tube reptation Fourier sine expansion, for every positive integer mode p, the sine projection (2 / π) ∫₀^π sin(p x) dx of the uniform initial profile equals 4 / (π p) when p is odd and 0 when p is even.",
+    "zh": "在固定管蠕动模型的傅里叶正弦展开中，对任意正整数模态 p，均匀初始剖面的正弦投影 (2 / π) ∫₀^π sin(p x) dx 在 p 为奇数时等于 4 / (π p)，在 p 为偶数时等于 0。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.amplitude_from_initial_projection": {
+    "en": "In the fixed-tube reptation Fourier sine expansion, for every natural number k and dimensionless time u, the k-th odd-mode amplitude equals the sine projection of the uniform initial condition onto sin((2k + 1) x) multiplied by the exponential damping factor exp(−(2k + 1)² u).",
+    "zh": "在固定管蠕动模型的傅里叶正弦展开中，对任意自然数 k 与无量纲时间 u，第 k 个奇数模态振幅等于均匀初值在 sin((2k + 1) x) 上的正弦投影乘以指数衰减因子 exp(−(2k + 1)² u)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.survival_is_spatial_average": {
+    "en": "In the fixed-tube reptation boundary-value problem, for positive tube length L, positive tube diffusivity D, and positive time t, the spatial average of the tube survival profile over the interval from 0 to L equals the series-defined tube survival fraction at terminal time L² / (π² D).",
+    "zh": "在固定管蠕动边值问题中，对正管长 L、正管内扩散系数 D 与正时间 t，管存活剖面在区间 0 到 L 上的空间平均值等于端时间 L² / (π² D) 对应的级数管存活分数。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.uniform_initial_trace": {
+    "en": "In the fixed-tube reptation boundary-value problem, for positive tube length L and positive diffusivity D, the mean-square deviation of the tube survival profile from the constant 1 over the tube interval from 0 to L converges to 0 as time t approaches 0 from above.",
+    "zh": "在固定管蠕动边值问题中，对正管长 L 与正扩散系数 D，管存活剖面在管区间 0 到 L 上与常数 1 的均方偏差在时间 t 从正侧趋于 0 时收敛于 0。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.oseen_preaverage": {
+    "en": "In the dilute-solution Zimm hydrodynamic model, if unit separation directions u hold almost everywhere and the diagonal entries of the Oseen tensor with solvent viscosity η and random inverse separation q are integrable with an isotropic integral equal to h I, then the scalar preaveraged mobility h equals (∫ q d law) / (6 π η).",
+    "zh": "在稀溶液齐姆流体力学模型中，若单位分离方向 u 几乎处处成立、含溶剂黏度 η 与随机倒数间距 q 的奥森张量对角元可积且其积分各向同性地等于 h I，则标量预平均迁移率 h 等于 (∫ q d law) / (6 π η)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.hydrodynamicRadius_pos_of_pairSum_pos": {
+    "en": "In the dilute-solution Zimm hydrodynamic model, for any N-bead inverse-separation array q whose off-diagonal ordered-pair sum is positive, the pair-defined Kirkwood hydrodynamic radius is positive.",
+    "zh": "在稀溶液齐姆流体力学模型中，对任意非对角有序珠对之和为正的 N 珠倒数间距矩阵 q，由珠对定义的柯克伍德流体力学半径为正。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.center_of_mass_variance": {
+    "en": "In the dilute-solution Zimm hydrodynamic model, for N square-integrable bead noise increments under a probability measure whose pairwise covariances satisfy the fluctuation-dissipation relation 2 dt k_B T times the bead mobility matrix, the variance of the center-of-mass increment equals 2 dt times the short-time Kirkwood diffusivity.",
+    "zh": "在稀溶液齐姆流体力学模型中，对概率测度下 N 个平方可积珠子噪声增量，若其两两协方差满足涨落耗散关系 2 dt k_B T 乘以珠子迁移率矩阵，则质心增量的方差等于 2 dt 乘以短时柯克伍德扩散系数。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.kirkwood_formula": {
+    "en": "In the dilute-solution Zimm hydrodynamic model, for any N beads, thermal energy k_B T, solvent viscosity η, bead drag ζ, and inverse-separation matrix q, the short-time Kirkwood diffusivity equals (k_B T / N²) (N / ζ + pairSum(q) / (6 π η)).",
+    "zh": "在稀溶液齐姆流体力学模型中，对任意珠数 N、热能 k_B T、溶剂黏度 η、珠子阻力 ζ 与倒数间距矩阵 q，短时柯克伍德扩散系数等于 (k_B T / N²) (N / ζ + pairSum(q) / (6 π η))。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.kirkwood_radius_decomposition": {
+    "en": "In the dilute-solution Zimm hydrodynamic model, the short-time Kirkwood diffusivity decomposes as the sum of the free-draining self-friction term k_B T / (N ζ) and the hydrodynamic Stokes–Einstein term k_B T / (6 π η R_H) using the pair-defined hydrodynamic radius R_H.",
+    "zh": "在稀溶液齐姆流体力学模型中，短时柯克伍德扩散系数可分解为自由穿流自摩擦项 k_B T / (N ζ) 与基于珠对流体力学半径 R_H 的斯托克斯-爱因斯坦项 k_B T / (6 π η R_H) 之和。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.kirkwoodDiffusivity_beadMobility": {
+    "en": "In the dilute-solution Zimm hydrodynamic model, evaluating the general matrix-form Kirkwood diffusivity on the preaveraged Oseen bead mobility matrix reproduces the bead-level short-time Kirkwood diffusivity formula.",
+    "zh": "在稀溶液齐姆流体力学模型中，将一般矩阵形式的柯克伍德扩散系数应用于预平均奥森珠子迁移率矩阵，恰好还原珠子层面的短时柯克伍德扩散系数公式。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.fixman_kirkwood_product": {
+    "en": "In the dilute-solution Zimm hydrodynamic model, for any symmetric positive definite N × N real mobility matrix H, the product of the total mobility sum 1ᵀ H 1 and total resistance sum 1ᵀ H⁻¹ 1 is at least N².",
+    "zh": "在稀溶液齐姆流体力学模型中，对任意 N × N 实对称正定迁移率矩阵 H，总迁移率之和 1ᵀ H 1 与总阻力之和 1ᵀ H⁻¹ 1 的乘积不小于 N²。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.fixman_kirkwood_inequality": {
+    "en": "In the dilute-solution Zimm hydrodynamic model, for any nonempty chain with N ≥ 1 beads, symmetric positive definite mobility matrix H, and nonnegative thermal energy k_B T ≥ 0, the rigid-body translation diffusivity is bounded above by the short-time Kirkwood diffusivity.",
+    "zh": "在稀溶液齐姆流体力学模型中，对任意包含 N ≥ 1 个珠子的非空链、实对称正定迁移率矩阵 H 及非负热能 k_B T ≥ 0，刚体平动扩散系数不超过短时柯克伍德扩散系数。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.fixman_kirkwood_eq_of_uniform_rows": {
+    "en": "In the dilute-solution Zimm hydrodynamic model, for any nonempty chain with symmetric positive definite mobility matrix H whose all-ones vector is an eigenvector with uniform row sum c, the rigid-body translation diffusivity equals the short-time Kirkwood diffusivity for any k_B T.",
+    "zh": "在稀溶液齐姆流体力学模型中，对任意非空链及实对称正定迁移率矩阵 H，若全 1 向量为其特征向量（即各行之和均为常数 c），则对任意 k_B T，刚体平动扩散系数等于短时柯克伍德扩散系数。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.fixman_kirkwood_eq_iff_uniform_rows": {
+    "en": "In the dilute-solution Zimm hydrodynamic model, for any nonempty chain with symmetric positive definite mobility matrix H and positive thermal energy k_B T, the rigid-body translation diffusivity equals the short-time Kirkwood diffusivity if and only if H has uniform row sums, meaning H 1 = c 1 for some real scalar c.",
+    "zh": "在稀溶液齐姆流体力学模型中，对任意非空链、实对称正定迁移率矩阵 H 与正热能 k_B T，刚体平动扩散系数等于短时柯克伍德扩散系数当且仅当存在实常数 c 使 H 1 = c 1（即矩阵 H 各行之和相等）。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.contour_radius_scaling": {
+    "en": "In the dilute-solution Zimm continuum-chain model, for positive chain length n and Flory size exponent ν strictly less than 1, the reciprocal of the continuum inverse hydrodynamic radius with dimensionless amplitude A and segment length b equals ((1 − ν)(2 − ν) / (2 A)) b n^ν.",
+    "zh": "在稀溶液齐姆连续链模型中，对正链长 n 与严格小于 1 的弗洛里尺寸指数 ν，无量纲振幅为 A、链段长度为 b 的连续倒数流体力学半径的倒数等于 ((1 − ν)(2 − ν) / (2 A)) b n^ν。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.gaussian_inverse_distance": {
+    "en": "In the dilute-solution Zimm model, under GaussianChainSpring ModelAssumptions, the radial inverse-distance moment of the three-dimensional Gaussian end-to-end density equals √(6 / π) / (b √N).",
+    "zh": "在稀溶液齐姆模型中，在 GaussianChainSpring 的 ModelAssumptions 下，三维高斯末端距径向分布的倒数距离矩等于 √(6 / π) / (b √N)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.gaussian_radius_ratio": {
+    "en": "In the dilute-solution Zimm continuum-chain model, for positive chain length n with theta-solvent exponent ν = 1/2 and Gaussian amplitude A = √(6 / π), the hydrodynamic radius equals (3 √π / 8) times the Gaussian radius of gyration b √(n / 6).",
+    "zh": "在稀溶液齐姆连续链模型中，对正链长 n、西塔溶剂指数 ν = 1/2 与高斯振幅 A = √(6 / π)，流体力学半径等于高斯回转半径 b √(n / 6) 的 3 √π / 8 倍。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.nondraining_limit": {
+    "en": "In the dilute-solution Zimm hydrodynamic model, if ν is strictly less than 1, C ≠ 0, and a family of bead ensembles has normalized hydrodynamic radius R_H(N) / N^ν converging to C as N tends to infinity, then N^ν times the short-time Kirkwood diffusivity (with self friction retained) converges to the non-draining limit k_B T / (6 π η C).",
+    "zh": "在稀溶液齐姆流体力学模型中，若 ν 严格小于 1、C ≠ 0 且一族珠子系综的归一化流体力学半径 R_H(N) / N^ν 在 N 趋于无穷时收敛于 C，则 N^ν 乘以含自摩擦项的短时柯克伍德扩散系数收敛于不穿流极限 k_B T / (6 π η C)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.stokes_einstein_limit": {
+    "en": "In the dilute-solution Zimm hydrodynamic model, for ν strictly less than 1 and positive C, k_B T, and η, whenever R_H(N) / N^ν converges to C, the ratio of the short-time Kirkwood diffusivity (including self friction) to the Stokes–Einstein diffusivity k_B T / (6 π η R_H(N)) converges to 1 as N tends to infinity.",
+    "zh": "在稀溶液齐姆流体力学模型中，当 ν 严格小于 1 且 C、k_B T 与 η 均为正时，只要 R_H(N) / N^ν 收敛于 C，含自摩擦项的短时柯克伍德扩散系数与斯托克斯-爱因斯坦扩散系数 k_B T / (6 π η R_H(N)) 之比在 N 趋于无穷时收敛于 1。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.pairSum_by_separation": {
+    "en": "In the dilute-solution Zimm bead model, for any chain length N and function f of integer contour separation, the off-diagonal ordered-pair sum of f(|i − j|) equals twice the sum over k from 0 to N − 1 of (N − (k + 1)) f(k + 1).",
+    "zh": "在稀溶液齐姆珠链模型中，对任意链长 N 与整数轮廓间距函数 f，f(|i − j|) 的非对角有序珠对之和等于 2 倍的从 k = 0 到 N − 1 对 (N − (k + 1)) f(k + 1) 的求和。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.discrete_radius_scaling": {
+    "en": "In the dilute-solution Zimm discrete bead model, for positive amplitude a and size exponent ν with 0 ≤ ν and ν strictly less than 1, the normalized hydrodynamic radius R_H(N) / N^ν under the power-law pair separation a |i − j|^(−ν) converges as N tends to infinity to (1 − ν)(2 − ν) / (2 a).",
+    "zh": "在稀溶液齐姆离散珠链模型中，对正振幅 a 与满足 0 ≤ ν 且 ν 严格小于 1 的尺寸指数 ν，幂律珠对倒数间距 a |i − j|^(−ν) 下的归一化流体力学半径 R_H(N) / N^ν 在 N 趋于无穷时收敛于 (1 − ν)(2 − ν) / (2 a)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.discrete_diffusion_scaling": {
+    "en": "In the dilute-solution Zimm discrete bead model, for positive amplitude a and exponent ν with 0 ≤ ν and ν strictly less than 1, N^ν times the short-time Kirkwood diffusivity under the power-law pair separation a |i − j|^(−ν) converges as N tends to infinity to k_B T / (6 π η (1 − ν)(2 − ν) / (2 a)).",
+    "zh": "在稀溶液齐姆离散珠链模型中，对正振幅 a 与满足 0 ≤ ν 且 ν 严格小于 1 的尺寸指数 ν，幂律珠对倒数间距 a |i − j|^(−ν) 下 N^ν 乘以短时柯克伍德扩散系数在 N 趋于无穷时收敛于 k_B T / (6 π η (1 − ν)(2 − ν) / (2 a))。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ZimmModeAssumptions.zimm_spectrum": {
+    "en": "Under abstract ZimmModeAssumptions at size exponent ν, for any positive chain length n and positive mode index p, the normal-mode coordinate lifetime equals (Z.timeFactor n^(3 ν)) p^(−3 ν).",
+    "zh": "在尺寸指数为 ν 的抽象 ZimmModeAssumptions 下，对任意正链长 n 与正模态序号 p，简正模态坐标寿命等于 (Z.timeFactor n^(3 ν)) p^(−3 ν)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ZimmModeAssumptions.cosine_mode_rate": {
+    "en": "Under abstract ZimmModeAssumptions at size exponent ν, for every discrete Rouse cosine mode p of an N-bead chain, the Galerkin drift maps the zero translation mode to 0 and scales each positive cosine mode p by −1 / Z.lifetime(N, p).",
+    "zh": "在尺寸指数为 ν 的抽象 ZimmModeAssumptions 下，对 N 珠链的每个离散劳斯余弦模态 p，伽辽金漂移算子将零平动模态映为 0，并将每个正余弦模态 p 缩放为 −1 / Z.lifetime(N, p) 倍。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ModelAssumptions.zimm_spectrum": {
+    "en": "Under physical ZimmDynamics ModelAssumptions, for any real exponent ν, positive chain length n, and positive mode index p, the canonical Zimm mode relaxation time equals (M.timeFactor n^(3 ν)) p^(−3 ν).",
+    "zh": "在物理 ZimmDynamics 的 ModelAssumptions 下，对任意实指数 ν、正链长 n 与正模态序号 p，标准齐姆模态弛豫时间等于 (M.timeFactor n^(3 ν)) p^(−3 ν)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ModelAssumptions.cosine_mode_rate": {
+    "en": "Under physical ZimmDynamics ModelAssumptions, for any real exponent ν and discrete Rouse cosine mode p of an N-bead chain, the physical cosine drift annihilates the p = 0 translation mode and multiplies each positive mode p by −1 / M.modeTime(ν, N, p).",
+    "zh": "在物理 ZimmDynamics 的 ModelAssumptions 下，对任意实指数 ν 与 N 珠链的离散劳斯余弦模态 p，物理余弦漂移算子湮灭 p = 0 平动模态，并将每个正模态 p 乘以 −1 / M.modeTime(ν, N, p)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ModelAssumptions.longest_time_size": {
+    "en": "Under physical ZimmDynamics ModelAssumptions, for any real exponent ν and positive chain length n, the first-mode Zimm relaxation time equals dragFactor η R³ / (3 k_B T) in terms of the coil size R = b n^ν.",
+    "zh": "在物理 ZimmDynamics 的 ModelAssumptions 下，对任意实指数 ν 与正链长 n，第一模态齐姆弛豫时间按线团尺寸 R = b n^ν 表示为 dragFactor η R³ / (3 k_B T)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ModelAssumptions.longest_mode": {
+    "en": "Under physical ZimmDynamics ModelAssumptions, for any nonnegative exponent ν ≥ 0, positive chain length n, and mode index p ≥ 1, the p-th Zimm mode relaxation time is bounded above by the first-mode relaxation time at p = 1.",
+    "zh": "在物理 ZimmDynamics 的 ModelAssumptions 下，对任意非负指数 ν ≥ 0、正链长 n 与模态序号 p ≥ 1，第 p 阶齐姆模态弛豫时间不超过 p = 1 处的第一模态弛豫时间。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ZimmModeAssumptions.rouse_ratio_scaling": {
+    "en": "For abstract ZimmModeAssumptions Z paired with physical ZimmDynamics ModelAssumptions M and positive bead friction ζ, the ratio of the first Zimm lifetime Z.lifetime(N, 1) to the discrete first Rouse relaxation time, divided by N^(3 ν − 2), converges as N tends to infinity to Z.timeFactor / (ζ b² / (3 π² k_B T)).",
+    "zh": "对抽象 ZimmModeAssumptions Z 配合 ZimmDynamics 的 ModelAssumptions M 与正珠子摩擦系数 ζ，第一齐姆寿命 Z.lifetime(N, 1) 与离散第一劳斯弛豫时间之比再除以 N^(3 ν − 2)，在 N 趋于无穷时收敛于 Z.timeFactor / (ζ b² / (3 π² k_B T))。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ZimmModeAssumptions.faster_than_rouse": {
+    "en": "For abstract ZimmModeAssumptions Z paired with ZimmDynamics ModelAssumptions M, when 3 ν is strictly less than 2 and bead friction ζ is positive, the ratio of the first Zimm lifetime Z.lifetime(N, 1) to the discrete first Rouse relaxation time converges to 0 as N tends to infinity.",
+    "zh": "对抽象 ZimmModeAssumptions Z 配合 ZimmDynamics 的 ModelAssumptions M，当 3 ν 严格小于 2 且珠子摩擦系数 ζ 为正时，第一齐姆寿命 Z.lifetime(N, 1) 与离散第一劳斯弛豫时间之比在 N 趋于无穷时收敛于 0。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ModelAssumptions.rouse_ratio_scaling": {
+    "en": "Under physical ZimmDynamics ModelAssumptions M with positive bead friction ζ and any real exponent ν, the ratio of the canonical first Zimm time M.modeTime(ν, N, 1) to the discrete first Rouse relaxation time, divided by N^(3 ν − 2), converges as N tends to infinity to M.timeFactor / (ζ b² / (3 π² k_B T)).",
+    "zh": "在物理 ZimmDynamics 的 ModelAssumptions M 下，对正珠子摩擦系数 ζ 与任意实指数 ν，标准第一齐姆时间 M.modeTime(ν, N, 1) 与离散第一劳斯弛豫时间之比再除以 N^(3 ν − 2)，在 N 趋于无穷时收敛于 M.timeFactor / (ζ b² / (3 π² k_B T))。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ModelAssumptions.faster_than_rouse": {
+    "en": "Under physical ZimmDynamics ModelAssumptions M, whenever 3 ν is strictly less than 2 and bead friction ζ is positive, the ratio of the canonical first Zimm relaxation time to the discrete first Rouse relaxation time converges to 0 as N tends to infinity.",
+    "zh": "在物理 ZimmDynamics 的 ModelAssumptions M 下，当 3 ν 严格小于 2 且珠子摩擦系数 ζ 为正时，标准第一齐姆弛豫时间与离散第一劳斯弛豫时间之比在 N 趋于无穷时收敛于 0。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ModelAssumptions.eventually_shorter": {
+    "en": "Under physical ZimmDynamics ModelAssumptions M, whenever 3 ν is strictly less than 2 and bead friction ζ is positive, the canonical first Zimm relaxation time is strictly shorter than the discrete first Rouse relaxation time for all sufficiently large chain lengths N.",
+    "zh": "在物理 ZimmDynamics 的 ModelAssumptions M 下，当 3 ν 严格小于 2 且珠子摩擦系数 ζ 为正时，对所有充分大的链长 N，标准第一齐姆弛豫时间严格短于离散第一劳斯弛豫时间。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.mode_weights_summable": {
+    "en": "In the dilute-solution Zimm viscoelastic spectrum, for every size exponent ν strictly exceeding 1/3, the positive-mode weight series (j + 1)^(−3 ν) over natural numbers j is summable.",
+    "zh": "在稀溶液齐姆黏弹性谱中，对每个严格大于 1/3 的尺寸指数 ν，自然数 j 上的正模态权重级数 (j + 1)^(−3 ν) 可求和。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.zetaSum_pos": {
+    "en": "In the dilute-solution Zimm viscoelastic spectrum, for every size exponent ν strictly exceeding 1/3, the spectral zeta sum ∑ (j + 1)^(−3 ν) is strictly positive.",
+    "zh": "在稀溶液齐姆黏弹性谱中，对每个严格大于 1/3 的尺寸指数 ν，谱泽塔和 ∑ (j + 1)^(−3 ν) 严格为正。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.integrated_stress": {
+    "en": "In the dilute-solution Zimm Maxwell-mode stress model, for any summable sequence of positive coordinate lifetimes τ_j, integrating the summed stress relaxation kernel ∑ exp(−2 t / τ_j) over positive time equals half the sum of the lifetimes.",
+    "zh": "在稀溶液齐姆麦克斯韦模态应力模型中，对任意可求和的正坐标寿命序列 τ_j，将求和后的应力弛豫核 ∑ exp(−2 t / τ_j) 在正时间区间上积分等于各模态寿命总和的一半。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.intrinsic_viscosity": {
+    "en": "In the dilute-solution Zimm viscoelastic model, for positive solvent viscosity η and any summable sequence of positive coordinate lifetimes τ_j, the reduced viscosity (η_sol(c) − η) / (η c) converges as concentration c approaches 0 from above to (N_A k_B T / (2 η M)) ∑ τ_j.",
+    "zh": "在稀溶液齐姆黏弹性模型中，对正溶剂黏度 η 与任意可求和的正坐标寿命序列 τ_j，比浓黏度 (η_sol(c) − η) / (η c) 在浓度 c 从正侧趋于 0 时收敛于 (N_A k_B T / (2 η M)) ∑ τ_j。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ZimmModeAssumptions.viscosity_mode_sum": {
+    "en": "Under abstract ZimmModeAssumptions Z with size exponent ν strictly exceeding 1/3 and positive chain length n, the positive-mode coordinate lifetimes Z.lifetime(n, j + 1) are all positive, summable, and sum to Z.timeFactor n^(3 ν) zetaSum(ν).",
+    "zh": "在尺寸指数 ν 严格大于 1/3 且链长 n 为正的抽象 ZimmModeAssumptions Z 下，正模态坐标寿命 Z.lifetime(n, j + 1) 全为正且可求和，其总和等于 Z.timeFactor n^(3 ν) zetaSum(ν)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ZimmViscoelasticAssumptions.viscosity_eq": {
+    "en": "Under ZimmViscoelasticAssumptions V built on ZimmModeAssumptions Z, for any positive chain length n, molar mass, and concentration c, the constitutive solution viscosity V.viscosity(n, mass, c) equals the canonical integrated Maxwell solutionViscosity functional for the positive-mode lifetimes Z.lifetime(n, j + 1).",
+    "zh": "在基于 ZimmModeAssumptions Z 的 ZimmViscoelasticAssumptions V 下，对任意正链长 n、摩尔质量与浓度 c，本构溶液黏度 V.viscosity(n, mass, c) 等于由正模态寿命 Z.lifetime(n, j + 1) 给出的标准麦克斯韦积分溶液黏度泛函。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ZimmViscoelasticAssumptions.intrinsic_viscosity_limit": {
+    "en": "Under ZimmViscoelasticAssumptions V on ZimmModeAssumptions Z with positive chain length n, positive solvent viscosity η, and ν strictly exceeding 1/3, the reduced viscosity (V.viscosity(n, mass, c) − η) / (η c) converges as concentration c approaches 0 from above to (N_A k_B T / (2 η mass)) Z.timeFactor n^(3 ν) zetaSum(ν).",
+    "zh": "在基于 ZimmModeAssumptions Z 的 ZimmViscoelasticAssumptions V 下，当链长 n 与溶剂黏度 η 均为正且 ν 严格大于 1/3 时，比浓黏度 (V.viscosity(n, mass, c) − η) / (η c) 在浓度 c 从正侧趋于 0 时收敛于 (N_A k_B T / (2 η mass)) Z.timeFactor n^(3 ν) zetaSum(ν)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ZimmViscoelasticAssumptions.mark_houwink": {
+    "en": "Under ZimmViscoelasticAssumptions V on ZimmModeAssumptions Z with positive segment mass m, molar mass, solvent viscosity η, and ν strictly exceeding 1/3, setting n = mass / m yields a dilute intrinsic viscosity limit scaling as mass^(3 ν − 1) with mass-independent Mark–Houwink prefactor N_A k_B T Z.timeFactor zetaSum(ν) / (2 η m^(3 ν)).",
+    "zh": "在基于 ZimmModeAssumptions Z 的 ZimmViscoelasticAssumptions V 下，当链段质量 m、摩尔质量、溶剂黏度 η 均为正且 ν 严格大于 1/3 时，取 n = mass / m 所得稀溶液特性黏度极限按 mass^(3 ν − 1) 标度，其与总质量无关的马克-豪温克前因子为 N_A k_B T Z.timeFactor zetaSum(ν) / (2 η m^(3 ν))。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ModelAssumptions.floryFactor_pos": {
+    "en": "Under physical ZimmDynamics ModelAssumptions M, for positive Avogadro constant N_A and size exponent ν strictly exceeding 1/3, the continuum Flory–Fox factor N_A dragFactor zetaSum(ν) / 6 is strictly positive.",
+    "zh": "在物理 ZimmDynamics 的 ModelAssumptions M 下，对正阿伏伽德罗常数 N_A 与严格大于 1/3 的尺寸指数 ν，连续弗洛里-福克斯因子 N_A dragFactor zetaSum(ν) / 6 严格为正。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ModelAssumptions.flory_fox": {
+    "en": "Under physical ZimmDynamics ModelAssumptions M with ν strictly exceeding 1/3 and positive chain length n, the dilute intrinsic viscosity limit of the canonical Zimm solutionViscosity functional obeys the Flory–Fox relation M.floryFactor(N_A, ν) R³ / mass with coil size R = b n^ν.",
+    "zh": "在物理 ZimmDynamics 的 ModelAssumptions M 下，当 ν 严格大于 1/3 且链长 n 为正时，标准齐姆溶液黏度泛函的稀溶液特性黏度极限满足弗洛里-福克斯关系 M.floryFactor(N_A, ν) R³ / mass，其中线团尺寸 R = b n^ν。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ModelAssumptions.mark_houwink": {
+    "en": "Under physical ZimmDynamics ModelAssumptions M with ν strictly exceeding 1/3 and positive segment mass m and molar mass, the canonical Zimm dilute intrinsic viscosity at n = mass / m obeys the Mark–Houwink power law (M.floryFactor(N_A, ν) b³ / m^(3 ν)) mass^(3 ν − 1).",
+    "zh": "在物理 ZimmDynamics 的 ModelAssumptions M 下，当 ν 严格大于 1/3 且链段质量 m 与摩尔质量均为正时，取 n = mass / m 的标准齐姆稀溶液特性黏度满足马克-豪温克幂律 (M.floryFactor(N_A, ν) b³ / m^(3 ν)) mass^(3 ν − 1)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.solvent_exponents": {
+    "en": "In the dilute-solution Zimm scaling model, a theta solvent (ν = 1/2) gives relaxation exponent 3/2 and Mark–Houwink exponent 1/2, a good solvent (ν = 3/5) gives relaxation exponent 9/5 and Mark–Houwink exponent 4/5, and both relaxation exponents are strictly below the Rouse exponent 2.",
+    "zh": "在稀溶液齐姆标度模型中，西塔溶剂（ν = 1/2）给出弛豫指数 3/2 与马克-豪温克指数 1/2，良溶剂（ν = 3/5）给出弛豫指数 9/5 与马克-豪温克指数 4/5，且两种弛豫指数均严格小于劳斯指数 2。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.worked_example": {
+    "en": "In the dilute-solution Zimm model with unit chain, thermal, and solvent ModelAssumptions parameters, the first mode of a four-segment theta chain has lifetime 8/3, while two beads at unit separation have hydrodynamic radius 2 and short-time Kirkwood diffusivity 1/2 + 1 / (12 π).",
+    "zh": "在取单位链段、热力学与溶剂 ModelAssumptions 参数的稀溶液齐姆模型算例中，四链段西塔链的第一模态寿命为 8/3，单位间距双珠的流体力学半径为 2，且短时柯克伍德扩散系数为 1/2 + 1 / (12 π)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.modelAssumptions_nonempty": {
+    "en": "In the dilute-solution Zimm model, the physical ZimmDynamics ModelAssumptions record is unconditionally inhabited, witnessed by unit chain and solvent parameters.",
+    "zh": "在稀溶液齐姆模型中，物理 ZimmDynamics 的 ModelAssumptions 记录无条件非空，可由单位链段与溶剂参数直接构造见证。"
+  }
+}

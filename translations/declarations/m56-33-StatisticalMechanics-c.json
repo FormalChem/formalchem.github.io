@@ -1,0 +1,578 @@
+{
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.retarded_before": {
+    "en": "In the classical Kubo linear-response model, the retarded extension of any real response kernel k vanishes at every strictly negative lag t.",
+    "zh": "在经典 Kubo 线性响应模型中，任意实响应核 k 的推迟延拓在每个严格负时滞 t 处都等于 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.response_history": {
+    "en": "In the classical Kubo linear-response model, the lag-coordinate response of a kernel k to a forcing function f at time t equals the integral over all past times s ≤ t of retarded k (t − s) multiplied by f(s).",
+    "zh": "在经典 Kubo 线性响应模型中，响应核 k 对外力函数 f 在时刻 t 的时滞坐标响应等于推迟核 retarded k (t − s) 与 f(s) 的乘积在所有过去时刻 s ≤ t 上的积分。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.response_linear": {
+    "en": "In the classical Kubo linear-response model, whenever the lag integrands for forcing functions f and g are integrable on [0, +∞), the response at time t to a linear combination a·f + b·g equals a times the response to f plus b times the response to g.",
+    "zh": "在经典 Kubo 线性响应模型中，只要外力函数 f 与 g 对应的时滞被积函数在 [0, +∞) 上可积，线性组合 a·f + b·g 在时刻 t 的响应就等于 a 倍 f 的响应加上 b 倍 g 的响应。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.response_causal": {
+    "en": "In the classical Kubo linear-response model, if two forcing functions f and g agree on the entire past half-line (−∞, t], then they produce the exact same response at time t.",
+    "zh": "在经典 Kubo 线性响应模型中，若两个外力函数 f 与 g 在整个过去半直线 (−∞, t] 上相等，则它们在时刻 t 产生完全相同的响应。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.response_translate": {
+    "en": "In the classical Kubo linear-response model, shifting a forcing function f by a time delay a yields a response at time t equal to the unshifted response evaluated at t − a.",
+    "zh": "在经典 Kubo 线性响应模型中，将外力函数 f 平移时间延迟 a 后，其在时刻 t 的响应等于未平移响应在时刻 t − a 处的取值。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.response_step": {
+    "en": "In the classical Kubo linear-response model, for every nonnegative observation time t ≥ 0, the response of a kernel k to a step-off forcing of amplitude a equals a times the relaxation tail function of k at t.",
+    "zh": "在经典 Kubo 线性响应模型中，对每个非负观测时刻 t ≥ 0，响应核 k 对幅值为 a 的阶跃关闭外力的响应等于 a 乘以 k 在时刻 t 处的弛豫尾函数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.relaxation_derivative": {
+    "en": "In the classical Kubo linear-response model, if a kernel k is integrable on (0, +∞) and continuous at a strictly positive time t, then the relaxation function of k has derivative −k(t) at t.",
+    "zh": "在经典 Kubo 线性响应模型中，若响应核 k 在 (0, +∞) 上可积且在严格正时刻 t 处连续，则 k 的弛豫函数在 t 处的导数为 −k(t)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.relaxation_derivative_at_switch": {
+    "en": "In the classical Kubo linear-response model, if a kernel k is integrable on (0, +∞) and right-continuous at 0 from (0, +∞), then the relaxation function of k has right derivative −k(0) at switch-off time 0 within [0, +∞).",
+    "zh": "在经典 Kubo 线性响应模型中，若响应核 k 在 (0, +∞) 上可积且在 0 处沿 (0, +∞) 右连续，则 k 的弛豫函数在关闭时刻 0 处沿 [0, +∞) 的右导数为 −k(0)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.inverseTemperature_pos": {
+    "en": "In the classical Kubo linear-response model, for any strictly positive Boltzmann constant k_B and strictly positive temperature T, the inverse temperature (k_B T)⁻¹ is strictly positive.",
+    "zh": "在经典 Kubo 线性响应模型中，对任意严格正的 Boltzmann 常数 k_B 与严格正温度 T，逆温度 (k_B T)⁻¹ 严格为正。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.classical_fdt": {
+    "en": "In the classical Kubo linear-response model, for any ClassicalCorrelation record c and any strictly positive lag t, the classical response kernel at t equals −β times the time derivative of the equilibrium correlation function at t.",
+    "zh": "在经典 Kubo 线性响应模型中，对任意 ClassicalCorrelation 记录 c 及任意严格正时滞 t，经典响应核在 t 处等于 −β 乘以平衡关联函数在 t 处的时间导数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.classical_relaxation": {
+    "en": "In the classical Kubo linear-response model, for any ClassicalCorrelation record c and any nonnegative lag t ≥ 0, the relaxation function of the classical response kernel at t equals β times the equilibrium correlation at t.",
+    "zh": "在经典 Kubo 线性响应模型中，对任意 ClassicalCorrelation 记录 c 及任意非负时滞 t ≥ 0，经典响应核的弛豫函数在 t 处等于 β 乘以平衡关联函数在 t 处的值。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.static_susceptibility": {
+    "en": "In the classical Kubo linear-response model, for any ClassicalCorrelation record c, the integral of the classical response kernel over (0, +∞) equals β times the zero-lag equilibrium correlation c.corr(0).",
+    "zh": "在经典 Kubo 线性响应模型中，对任意 ClassicalCorrelation 记录 c，经典响应核在 (0, +∞) 上的积分等于 β 乘以零时滞平衡关联 c.corr(0)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.onsager_regression": {
+    "en": "In the classical Kubo linear-response model, for any ClassicalCorrelation record c, step amplitude a, and nonnegative time t ≥ 0, the step-off response of the classical kernel at t equals β·a times the equilibrium correlation at t.",
+    "zh": "在经典 Kubo 线性响应模型中，对任意 ClassicalCorrelation 记录 c、阶跃幅值 a 及非负时刻 t ≥ 0，经典响应核的阶跃关闭响应在 t 处等于 β·a 乘以平衡关联函数在 t 处的值。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.normalized_regression": {
+    "en": "In the classical Kubo linear-response model, for any ClassicalCorrelation record c with nonzero c.corr(0), nonzero step amplitude a, and nonnegative time t ≥ 0, the step-off response normalized by its value at t = 0 equals the normalized equilibrium correlation c.corr(t) / c.corr(0).",
+    "zh": "在经典 Kubo 线性响应模型中，对任意满足 c.corr(0) ≠ 0 的 ClassicalCorrelation 记录 c、非零阶跃幅值 a 及非负时刻 t ≥ 0，以 t = 0 处数值归一化的阶跃关闭响应等于归一化平衡关联 c.corr(t) / c.corr(0)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.stationary_flux_response": {
+    "en": "In the classical Kubo linear-response model, if stationary L² observables B and A satisfy inner(B(t), A(s)) = c.corr(t − s) for a ClassicalCorrelation record c and A has L² derivative V at time 0, then at every strictly positive lag t the classical kernel equals β times the equilibrium integral of B(t)·V.",
+    "zh": "在经典 Kubo 线性响应模型中，若平稳 L² 可观测量 B 与 A 对 ClassicalCorrelation 记录 c 满足 inner(B(t), A(s)) = c.corr(t − s) 且 A 在时刻 0 处具有 L² 导数 V，则在每个严格正时滞 t 处，经典响应核等于 β 乘以 B(t)·V 的平衡积分。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.equilibrium_history_response": {
+    "en": "In the classical Kubo linear-response model, under a probability measure P, stationary L² observables B and A with derivative V at 0, and joint integrability of β·B(u)·V·f(t − u) on X × (0, +∞), averaging the microscopic impulse history over the equilibrium ensemble equals the macroscopic Kubo response of the classical kernel to f at time t.",
+    "zh": "在经典 Kubo 线性响应模型中，在概率测度 P、满足平稳性且在 0 处有导数 V 的 L² 可观测量 B 与 A 以及 β·B(u)·V·f(t − u) 在 X × (0, +∞) 上联合可积的条件下，对微观脉冲历史取平衡系综平均等于经典响应核对外力 f 在时刻 t 的宏观 Kubo 响应。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.gibbs_step_derivative": {
+    "en": "In the finite-state Gibbs classical Kubo linear-response model with probability measure P, the field derivative at zero perturbation of the Gibbs-prepared expectation of B(t) coupled to q·A equals q times the connected equilibrium correlation of B and A at lag t.",
+    "zh": "在带概率测度 P 的有限态 Gibbs 经典 Kubo 线性响应模型中，由耦合项 q·A 制备的 Gibbs 期望 B(t) 在零微扰处对外场的导数等于 q 乘以 B 与 A 在时滞 t 处的连通平衡关联。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.gibbs_step_response": {
+    "en": "In the finite-state Gibbs classical Kubo linear-response model, if a ClassicalCorrelation record c has correlation equal to the connected equilibrium correlation of B and A under probability measure P, then for any step amplitude a and nonnegative time t ≥ 0, the zero-field derivative of the Gibbs-prepared mean with coupling β·a equals the retarded step-off response at t.",
+    "zh": "在有限态 Gibbs 经典 Kubo 线性响应模型中，若 ClassicalCorrelation 记录 c 的关联函数等于概率测度 P 下 B 与 A 的连通平衡关联，则对任意阶跃幅值 a 及非负时刻 t ≥ 0，耦合为 β·a 的 Gibbs 制备均值在零场处的导数等于时刻 t 的推迟阶跃关闭响应。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.susceptibility_zero": {
+    "en": "In the classical Kubo linear-response model, the complex susceptibility of any real kernel k evaluated at zero frequency equals its zero-time relaxation integral embedded in the complex numbers.",
+    "zh": "在经典 Kubo 线性响应模型中，任意实响应核 k 在零频率处的复磁化率等于其零时刻弛豫积分在复数中的嵌入值。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.susceptibility_hermitian": {
+    "en": "In the classical Kubo linear-response model, the complex susceptibility of any real kernel k satisfies Hermitian symmetry: its value at frequency −ω equals the complex conjugate of its value at ω.",
+    "zh": "在经典 Kubo 线性响应模型中，任意实响应核 k 的复磁化率满足 Hermite 对称性，即频率 −ω 处的取值等于频率 ω 处取值的复共轭。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.susceptibility_parity": {
+    "en": "In the classical Kubo linear-response model, the real part of the susceptibility of any real kernel k is an even function of frequency ω while its imaginary part is an odd function of ω.",
+    "zh": "在经典 Kubo 线性响应模型中，任意实响应核 k 的复磁化率实部是频率 ω 的偶函数，而虚部是频率 ω 的奇函数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.susceptibility_real": {
+    "en": "In the classical Kubo linear-response model, when a real kernel k is integrable on (0, +∞), the real part of its susceptibility at frequency ω equals the cosine transform integral over (0, +∞) of cos(ωt)·k(t).",
+    "zh": "在经典 Kubo 线性响应模型中，当实响应核 k 在 (0, +∞) 上可积时，其在频率 ω 处的磁化率实部等于 cos(ωt)·k(t) 在 (0, +∞) 上的余弦变换积分。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.susceptibility_imag": {
+    "en": "In the classical Kubo linear-response model, when a real kernel k is integrable on (0, +∞), the imaginary part of its susceptibility at frequency ω equals the sine transform integral over (0, +∞) of sin(ωt)·k(t).",
+    "zh": "在经典 Kubo 线性响应模型中，当实响应核 k 在 (0, +∞) 上可积时，其在频率 ω 处的磁化率虚部等于 sin(ωt)·k(t) 在 (0, +∞) 上的正弦变换积分。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.even_power_spectrum": {
+    "en": "In the classical Kubo linear-response model, for any even, globally integrable real correlation function C, the power spectrum at frequency ω is real and equals twice the positive-time cosine transform of C.",
+    "zh": "在经典 Kubo 线性响应模型中，对任意偶且全局可积的实关联函数 C，其在频率 ω 处的功率谱为实数且等于 C 的正时间余弦变换的两倍。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.frequency_fdt": {
+    "en": "In the classical Kubo linear-response model, for any ClassicalCorrelation record c whose correlation function is even and globally integrable, the imaginary part of the susceptibility at frequency ω equals (β·ω / 2) times the power spectrum of c.corr at ω.",
+    "zh": "在经典 Kubo 线性响应模型中，对任意关联函数为偶且全局可积的 ClassicalCorrelation 记录 c，频率 ω 处磁化率的虚部等于 (β·ω / 2) 乘以 c.corr 在 ω 处的功率谱。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.debye_classical_kernel": {
+    "en": "In the classical Kubo linear-response model, for strictly positive inverse temperature β and strictly positive decay rate g, the classical response kernel of a Debye exponential correlation with variance v equals the Debye kernel with static susceptibility β·v and rate g.",
+    "zh": "在经典 Kubo 线性响应模型中，对严格正逆温度 β 与严格正衰减速率 g，方差为 v 的 Debye 指数关联对应的经典响应核等于静态磁化率为 β·v、速率为 g 的 Debye 核。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.debye_relaxation": {
+    "en": "In the classical Kubo linear-response model, for any static amplitude a, strictly positive decay rate g, and nonnegative time t ≥ 0, the relaxation function of the Debye kernel equals a·exp(−g·t).",
+    "zh": "在经典 Kubo 线性响应模型中，对任意静态幅值 a、严格正衰减速率 g 及非负时刻 t ≥ 0，Debye 核的弛豫函数等于 a·exp(−g·t)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.debye_susceptibility": {
+    "en": "In the classical Kubo linear-response model, for any amplitude a, strictly positive decay rate g, and frequency ω, the complex susceptibility of the Debye kernel equals (a·g) / (g − i·ω).",
+    "zh": "在经典 Kubo 线性响应模型中，对任意幅值 a、严格正衰减速率 g 及频率 ω，Debye 核的复磁化率等于 (a·g) / (g − i·ω)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.debye_components": {
+    "en": "In the classical Kubo linear-response model, for any amplitude a, strictly positive decay rate g, and frequency ω, the Debye susceptibility has real part a·g² / (g² + ω²) and imaginary part a·g·ω / (g² + ω²).",
+    "zh": "在经典 Kubo 线性响应模型中，对任意幅值 a、严格正衰减速率 g 及频率 ω，Debye 复磁化率的实部为 a·g² / (g² + ω²)，虚部为 a·g·ω / (g² + ω²)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.debye_loss_peak": {
+    "en": "In the classical Kubo linear-response model, for strictly positive static susceptibility a and strictly positive decay rate g, the imaginary part of the Debye susceptibility at any frequency ω is at most a / 2 and attains a / 2 if and only if ω = g.",
+    "zh": "在经典 Kubo 线性响应模型中，对严格正静态磁化率 a 与严格正衰减速率 g，Debye 磁化率虚部在任意频率 ω 处不超过 a / 2，且当且仅当 ω = g 时取到最大值 a / 2。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.debye_sum_rule": {
+    "en": "In the classical Kubo linear-response model, for any amplitude a and strictly positive decay rate g, integrating the Debye loss divided by ω over (0, +∞) and multiplying by 2 / π recovers the zero-frequency susceptibility.",
+    "zh": "在经典 Kubo 线性响应模型中，对任意幅值 a 与严格正衰减速率 g，将 Debye 损耗除以 ω 后在 (0, +∞) 上积分再乘以 2 / π，恰好恢复零频磁化率。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.ou_mobility": {
+    "en": "In the classical Kubo linear-response model coupled to BrownianLangevin.ModelAssumptions p, the frequency-dependent mobility at frequency ω equals 1 / (p.m · (p.γ − i·ω)).",
+    "zh": "在结合 BrownianLangevin.ModelAssumptions 参数记录 p 的经典 Kubo 线性响应模型中，频率 ω 处的复迁移率等于 1 / (p.m · (p.γ − i·ω))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.einstein_kubo": {
+    "en": "In the classical Kubo linear-response model coupled to BrownianLangevin.ModelAssumptions p, the zero-frequency mobility equals β times the Brownian diffusivity, and both equal 1 / (p.m · p.γ).",
+    "zh": "在结合 BrownianLangevin.ModelAssumptions 参数记录 p 的经典 Kubo 线性响应模型中，零频迁移率等于逆温度 β 乘以 Brownian 扩散系数，且两者均等于 1 / (p.m · p.γ)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.current_derivative": {
+    "en": "In the one-dimensional Fokker-Planck diffusion model, if A·p and the derivative of B·p are differentiable at x, then the probability current has spatial derivative equal to minus the forward operator applied to p at x.",
+    "zh": "在一维 Fokker-Planck 扩散模型中，若 A·p 与 B·p 的导数在点 x 处可微，则概率流在 x 处的空间导数等于前向算子作用于 p 的相反数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.forward_eq_neg_deriv_current": {
+    "en": "In the one-dimensional Fokker-Planck diffusion model, if A·p and the derivative of B·p are differentiable at x, then the forward Fokker-Planck operator applied to p at x equals the negative spatial derivative of the probability current at x.",
+    "zh": "在一维 Fokker-Planck 扩散模型中，若 A·p 与 B·p 的导数在点 x 处可微，则前向 Fokker-Planck 算子在 x 处作用于 p 的值等于概率流在 x 处空间导数的相反数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.forward_backward_adjoint": {
+    "en": "In the one-dimensional Fokker-Planck diffusion model, under global differentiability of A·p, B·p, deriv(B·p), f, and deriv f, integrability of both pairings, and vanishing of the Green boundary concomitant f·J + f'·B·p at both −∞ and +∞, the integral of f times the forward operator on p equals the integral of p times the backward generator on f.",
+    "zh": "在一维 Fokker-Planck 扩散模型中，在 A·p、B·p、deriv(B·p)、f 与 deriv f 全局可微、两侧配对函数均可积且 Green 边界伴随项 f·J + f'·B·p 在 −∞ 与 +∞ 处趋于 0 的条件下，f 与前向算子作用于 p 的乘积积分等于 p 与后向生成元作用于 f 的乘积积分。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.probability_conservation": {
+    "en": "In the one-dimensional Fokker-Planck diffusion model, if a time-dependent density p satisfies the forward PDE locally around time t under dominated-convergence bounds, spatial differentiability of A·p(t) and deriv(B·p(t)), and vanishing probability current at both −∞ and +∞, then the total integral of p has zero time derivative at t.",
+    "zh": "在一维 Fokker-Planck 扩散模型中，若含时密度 p 在时刻 t 附近满足前向偏微分方程、控制收敛界、A·p(t) 与 deriv(B·p(t)) 的空间可微性，以及概率流在 −∞ 与 +∞ 处趋于 0，则总质量积分在时刻 t 的时间导数为 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.kramers_moyal_truncation": {
+    "en": "In the one-dimensional Fokker-Planck diffusion model, for a family of transition probability measures K(h) at positive lags h and a C³ test function f with uniformly bounded third derivative, if the first and halved-second jump moments per unit time converge to A(x) and B(x) as h approaches 0 from the right while the third absolute jump moment per unit time vanishes, then the short-time generator quotient of f converges to the backward Fokker-Planck operator at x.",
+    "zh": "在一维 Fokker-Planck 扩散模型中，对正时滞转移概率测度族 K(h) 与三阶导数一致有界的 C³ 检验函数 f，若单位时间一阶跳跃矩与半二阶跳跃矩在 h 从右侧趋近 0 时分别收敛到 A(x) 与 B(x)，且单位时间三阶绝对跳跃矩趋于 0，则 f 的短时生成元商收敛到 x 处的后向 Fokker-Planck 算子。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.kramers_moyal_of_fourth_moment": {
+    "en": "In the one-dimensional Fokker-Planck diffusion model, for transition probability measures K(h) and a C³ test function f with uniformly bounded third derivative, finite integrable second and fourth jump moments with the first and halved-second scaled moments converging to A(x) and B(x) and the scaled fourth jump moment vanishing as h approaches 0 from the right suffice for the short-time generator quotient of f to converge to the backward Fokker-Planck operator at x.",
+    "zh": "在一维 Fokker-Planck 扩散模型中，对转移概率测度族 K(h) 与三阶导数一致有界的 C³ 检验函数 f，只要二阶与四阶跳跃矩可积、单位时间一阶与半二阶跳跃矩在 h 从右侧趋近 0 时分别收敛到 A(x) 与 B(x) 且单位时间四阶跳跃矩趋于 0，则 f 的短时生成元商收敛到 x 处的后向 Fokker-Planck 算子。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.chapman_kolmogorov_forward": {
+    "en": "In the one-dimensional Fokker-Planck diffusion model, if a one-step density update satisfies the Chapman-Kolmogorov pairing with conditional expectations P(h) whose short-time quotient converges almost everywhere to the backward generator on f under an integrable dominating bound, together with the Green-identity differentiability, integrability, and vanishing boundary-concomitant conditions, then the short-time rate of change of the expectation of f converges to the integral of f times the forward operator on p.",
+    "zh": "在一维 Fokker-Planck 扩散模型中，若一步密度更新与条件期望 P(h) 满足 Chapman-Kolmogorov 配对，其短时差商在可积控制函数下几乎处处收敛到作用于 f 的后向生成元，并满足 Green 恒等式所需的可微性、可积性与无穷远边界伴随项趋零条件，则 f 期望的短时变化率收敛到 f 与前向算子作用于 p 的乘积积分。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.gibbs_zero_current": {
+    "en": "In the one-dimensional Fokker-Planck diffusion model with strictly positive constant diffusion D and differentiable potential U, any scalar multiple c of the Gibbs weight exp(−U / D) has identically zero probability current under gradient drift −deriv U.",
+    "zh": "在一维 Fokker-Planck 扩散模型中，在严格正常数扩散系数 D 与可微势能 U 下，Gibbs 权重 exp(−U / D) 的任意常数倍 c 在梯度漂移 −deriv U 下的概率流处处为 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.zero_current_stationary": {
+    "en": "In the one-dimensional Fokker-Planck diffusion model, any density p whose probability current vanishes everywhere on the real line is stationary in the sense that the forward Fokker-Planck operator applied to p vanishes at every point x.",
+    "zh": "在一维 Fokker-Planck 扩散模型中，任意在实直线上概率流处处为 0 的密度 p 都是定常的，即前向 Fokker-Planck 算子作用于 p 在每一点 x 处均为 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.zero_current_iff_gibbs": {
+    "en": "In the one-dimensional Fokker-Planck diffusion model with strictly positive constant diffusion D and differentiable potential U, a differentiable density p has zero probability current everywhere under drift −deriv U if and only if p is a real constant multiple of the Gibbs weight exp(−U / D).",
+    "zh": "在一维 Fokker-Planck 扩散模型中，在严格正常数扩散系数 D 与可微势能 U 下，可微密度 p 在漂移 −deriv U 下的概率流处处为 0 当且仅当 p 是 Gibbs 权重 exp(−U / D) 的某个实常数倍。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.normalized_gibbs_unique": {
+    "en": "In the one-dimensional Fokker-Planck diffusion model with strictly positive constant diffusion D and differentiable potential U, any differentiable zero-current density p with total integral 1 equals the normalized Gibbs density (∫ exp(−U / D))⁻¹ · exp(−U / D) at every point x.",
+    "zh": "在一维 Fokker-Planck 扩散模型中，在严格正常数扩散系数 D 与可微势能 U 下，任意总积分为 1 且概率流处处为 0 的可微密度 p 在每一点 x 处都唯一等于归一化 Gibbs 密度 (∫ exp(−U / D))⁻¹ · exp(−U / D)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.normalized_gibbs_stationary": {
+    "en": "In the one-dimensional Fokker-Planck diffusion model with strictly positive constant diffusion D, differentiable potential U, and strictly positive partition integral ∫ exp(−U / D), the normalized Gibbs density integrates to 1 and satisfies the stationary forward equation everywhere.",
+    "zh": "在一维 Fokker-Planck 扩散模型中，在严格正常数扩散系数 D、可微势能 U 且配分积分 ∫ exp(−U / D) 严格为正的条件下，归一化 Gibbs 密度总积分为 1 且处处满足定常前向方程。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.ou_stationary": {
+    "en": "In the one-dimensional Ornstein-Uhlenbeck Fokker-Planck diffusion model with strictly positive relaxation rate and strictly positive diffusion D, the Gaussian density with mean μ and variance D / rate has both zero probability current and zero forward-operator value at every x.",
+    "zh": "在一维 Ornstein-Uhlenbeck Fokker-Planck 扩散模型中，对严格正弛豫速率 rate 与严格正扩散系数 D，均值为 μ、方差为 D / rate 的高斯密度在每一点 x 处均满足概率流为 0 且前向算子为 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.ou_gaussian_moments": {
+    "en": "In the one-dimensional Ornstein-Uhlenbeck Fokker-Planck diffusion model with strictly positive rate and strictly positive diffusion D, the stationary Gaussian density with parameters μ and D / rate has total mass 1, mean μ, and variance D / rate.",
+    "zh": "在一维 Ornstein-Uhlenbeck Fokker-Planck 扩散模型中，对严格正速率 rate 与严格正扩散系数 D，参数为 μ 与 D / rate 的定常高斯密度具有总质量 1、均值 μ 与方差 D / rate。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.ou_stationary_unique": {
+    "en": "In the one-dimensional Ornstein-Uhlenbeck Fokker-Planck diffusion model with strictly positive rate and strictly positive diffusion D, any differentiable unit-mass density p with zero probability current everywhere is identically equal to the Gaussian density with mean μ and variance D / rate.",
+    "zh": "在一维 Ornstein-Uhlenbeck Fokker-Planck 扩散模型中，对严格正速率 rate 与严格正扩散系数 D，任意总质量为 1 且概率流处处为 0 的可微密度 p 恒等于均值为 μ、方差为 D / rate 的高斯密度。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.langevin_stationary_variance": {
+    "en": "In the one-dimensional Fokker-Planck diffusion model linked to BrownianLangevin.ModelAssumptions p, the Ornstein-Uhlenbeck stationary variance ratio p.Γ / p.γ equals the equilibrium velocity variance of the Brownian Langevin model.",
+    "zh": "在与 BrownianLangevin.ModelAssumptions 参数记录 p 衔接的一维 Fokker-Planck 扩散模型中，Ornstein-Uhlenbeck 定常方差比 p.Γ / p.γ 等于 Brownian Langevin 模型的平衡速度方差。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.ou_variance_pos": {
+    "en": "In the one-dimensional Ornstein-Uhlenbeck Fokker-Planck diffusion model, for strictly positive rate, diffusion D, and time t, the transition-kernel variance (D / rate)·(1 − exp(−2·rate·t)) is strictly positive.",
+    "zh": "在一维 Ornstein-Uhlenbeck Fokker-Planck 扩散模型中，对严格正的速率 rate、扩散系数 D 与时间 t，转移核方差 (D / rate)·(1 − exp(−2·rate·t)) 严格为正。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.ou_transition_equation": {
+    "en": "In the one-dimensional Ornstein-Uhlenbeck Fokker-Planck diffusion model, for strictly positive rate, diffusion D, and time t, the explicit Gaussian transition kernel satisfies the forward Fokker-Planck partial differential equation at every (t, x).",
+    "zh": "在一维 Ornstein-Uhlenbeck Fokker-Planck 扩散模型中，对严格正的速率 rate、扩散系数 D 与时间 t，显式高斯转移核在每个 (t, x) 处满足前向 Fokker-Planck 偏微分方程。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.ou_transition_mass": {
+    "en": "In the one-dimensional Ornstein-Uhlenbeck Fokker-Planck diffusion model, for strictly positive rate, diffusion D, and time t, the Gaussian transition kernel integrates over x to total probability mass 1.",
+    "zh": "在一维 Ornstein-Uhlenbeck Fokker-Planck 扩散模型中，对严格正的速率 rate、扩散系数 D 与时间 t，高斯转移核关于空间变量 x 的总概率质量积分为 1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.ou_transition_initial": {
+    "en": "In the one-dimensional Ornstein-Uhlenbeck Fokker-Planck diffusion model with strictly positive rate and diffusion D, the integral of the transition kernel starting at x₀ against any bounded continuous test function f converges to f(x₀) as time t approaches 0 from the right.",
+    "zh": "在一维 Ornstein-Uhlenbeck Fokker-Planck 扩散模型中，对严格正速率 rate 与扩散系数 D，从 x₀ 出发的转移核与任意有界连续检验函数 f 的积分在时间 t 从右侧趋近 0 时收敛到 f(x₀)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.stationaryWeight_derivative": {
+    "en": "In the one-dimensional Fokker-Planck first-passage model with continuous drift A, the stationary integrating factor exp(∫ from a to x of A / D) has spatial derivative equal to itself multiplied by A(x) / D at every x.",
+    "zh": "在一维 Fokker-Planck 首达时间模型中，对连续漂移 A，定常积分因子 exp(从 a 到 x 上 A / D 的积分) 在每一点 x 处的导数等于其自身乘以 A(x) / D。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.stationaryWeight_zero_current": {
+    "en": "In the one-dimensional Fokker-Planck first-passage model with continuous drift A and strictly positive constant diffusion D, the stationary integrating factor has identically zero probability current at every x.",
+    "zh": "在一维 Fokker-Planck 首达时间模型中，对连续漂移 A 与严格正常数扩散系数 D，定常积分因子在每一点 x 处的概率流恒为 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.mfpt_derivative": {
+    "en": "In the one-dimensional Fokker-Planck first-passage model with a continuous, strictly positive weight w, Risken's double-integral mean first-passage time function has spatial derivative −((∫ from a to x of w) / w(x)) / D at every x.",
+    "zh": "在一维 Fokker-Planck 首达时间模型中，对连续且处处严格为正的权重函数 w，Risken 双重积分平均首达时间函数在每一点 x 处的导数为 −((从 a 到 x 上 w 的积分) / w(x)) / D。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.mfpt_absorbing": {
+    "en": "In the one-dimensional Fokker-Planck first-passage model, the mean first-passage time function vanishes at the absorbing right boundary x = b.",
+    "zh": "在一维 Fokker-Planck 首达时间模型中，平均首达时间函数在吸收右边界 x = b 处取值为 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.mfpt_reflecting": {
+    "en": "In the one-dimensional Fokker-Planck first-passage model with a continuous, strictly positive weight w, the spatial derivative of the mean first-passage time function vanishes at the reflecting left boundary x = a.",
+    "zh": "在一维 Fokker-Planck 首达时间模型中，对连续且处处严格为正的权重函数 w，平均首达时间函数在反射左边界 x = a 处的空间导数为 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.mfpt_pos": {
+    "en": "In the one-dimensional Fokker-Planck first-passage model with strictly positive diffusion D and continuous, strictly positive weight w, the mean first-passage time is strictly positive for every starting point x in the half-open interval [a, b).",
+    "zh": "在一维 Fokker-Planck 首达时间模型中，对严格正扩散系数 D 与连续且处处严格为正的权重函数 w，平均首达时间对半开区间 [a, b) 内的每个起点 x 严格为正。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.mfpt_backward_equation": {
+    "en": "In the one-dimensional Fokker-Planck first-passage model with strictly positive diffusion D and a strictly positive weight w satisfying w'(y) = w(y)·A(y) / D everywhere, the backward Fokker-Planck operator applied to the double-integral mean first-passage time equals −1 at every x.",
+    "zh": "在一维 Fokker-Planck 首达时间模型中，对严格正扩散系数 D 以及处处满足 w'(y) = w(y)·A(y) / D 的严格正权重函数 w，后向 Fokker-Planck 算子作用于双重积分平均首达时间在每一点 x 处等于 −1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.mfpt_unique": {
+    "en": "In the one-dimensional Fokker-Planck first-passage model with strictly positive diffusion D and strictly positive stationary weight w, any twice-differentiable solution T on [a, b] to the backward equation L* T = −1 satisfying reflecting boundary condition T'(a) = 0 and absorbing boundary condition T(b) = 0 equals Risken's double-integral mean first-passage time at every x in [a, b].",
+    "zh": "在一维 Fokker-Planck 首达时间模型中，对严格正扩散系数 D 与严格正定常权重 w，区间 [a, b] 上任意满足后向方程 L* T = −1、反射边界条件 T'(a) = 0 与吸收边界条件 T(b) = 0 的二阶可微解 T，在 [a, b] 内每一点 x 处都唯一等于 Risken 双重积分平均首达时间。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FokkerPlanck.mfpt_integral_formula": {
+    "en": "In the one-dimensional Fokker-Planck first-passage model with strictly positive diffusion D and continuous drift A, any twice-differentiable solution T on [a, b] to the backward equation with T'(a) = 0 and T(b) = 0 equals the explicit double integral constructed from the stationary integrating factor stationaryWeight A D a at every x in [a, b].",
+    "zh": "在一维 Fokker-Planck 首达时间模型中，对严格正扩散系数 D 与连续漂移 A，区间 [a, b] 上任意满足后向方程及边界条件 T'(a) = 0、T(b) = 0 的二阶可微解 T，在 [a, b] 内每一点 x 处都等于由定常积分因子 stationaryWeight A D a 构造的显式双重积分。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.bose_hasSum": {
+    "en": "In the three-dimensional ideal Bose gas model, for every fugacity z in the closed interval [0, 1], the Bose polylogarithm g_(3/2)(z) is the convergent sum of z^(j+1) / (j + 1)^(3/2) over all natural numbers j.",
+    "zh": "在三维理想 Bose 气体模型中，对闭区间 [0, 1] 内的每个逸度 z，Bose 多重对数函数 g_(3/2)(z) 等于级数 ∑ z^(j+1) / (j + 1)^(3/2) 对所有自然数 j 的收敛和。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.bose_continuous": {
+    "en": "In the three-dimensional ideal Bose gas model, the Bose polylogarithm function g_(3/2) is continuous on the closed interval [0, 1].",
+    "zh": "在三维理想 Bose 气体模型中，Bose 多重对数函数 g_(3/2) 在闭区间 [0, 1] 上连续。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.bose_strictMono": {
+    "en": "In the three-dimensional ideal Bose gas model, the Bose polylogarithm function g_(3/2) is strictly increasing on the closed interval [0, 1].",
+    "zh": "在三维理想 Bose 气体模型中，Bose 多重对数函数 g_(3/2) 在闭区间 [0, 1] 上严格单调递增。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.bose_zero": {
+    "en": "In the three-dimensional ideal Bose gas model, the Bose polylogarithm function g_(3/2) vanishes at fugacity z = 0.",
+    "zh": "在三维理想 Bose 气体模型中，Bose 多重对数函数 g_(3/2) 在逸度 z = 0 处取值为 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.saturation_zeta": {
+    "en": "In the three-dimensional ideal Bose gas model, the saturation constant g_(3/2)(1) embedded in the complex numbers equals the Riemann zeta function evaluated at 3/2.",
+    "zh": "在三维理想 Bose 气体模型中，饱和常数 g_(3/2)(1) 在复数中的嵌入值等于 Riemann ζ 函数在 3/2 处的取值。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.bose_le_saturation": {
+    "en": "In the three-dimensional ideal Bose gas model, for every fugacity z in the closed interval [0, 1], the Bose polylogarithm g_(3/2)(z) is bounded above by the saturation constant ζ(3/2).",
+    "zh": "在三维理想 Bose 气体模型中，对闭区间 [0, 1] 内的每个逸度 z，Bose 多重对数 g_(3/2)(z) 不超过饱和常数 ζ(3/2)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.kernel_integrable": {
+    "en": "In the three-dimensional ideal Bose gas model, for every fugacity z in the half-open interval (0, 1], the Bose-Einstein excited-state energy integrand kernel(z) is integrable on (0, +∞).",
+    "zh": "在三维理想 Bose 气体模型中，对半开区间 (0, 1] 内的每个逸度 z，激发态能量积分核 kernel(z) 在 (0, +∞) 上可积。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.bose_integral": {
+    "en": "In the three-dimensional ideal Bose gas model, for every fugacity z in the half-open interval (0, 1], multiplying the integral of the Bose energy kernel over (0, +∞) by 2 / √π equals the Bose polylogarithm g_(3/2)(z).",
+    "zh": "在三维理想 Bose 气体模型中，对半开区间 (0, 1] 内的每个逸度 z，Bose 能量积分核在 (0, +∞) 上的积分乘以 2 / √π 等于 Bose 多重对数 g_(3/2)(z)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.zeta_bounds": {
+    "en": "In the three-dimensional ideal Bose gas model, the saturation constant ζ(3/2) lies strictly between 2 and 3.",
+    "zh": "在三维理想 Bose 气体模型中，饱和常数 ζ(3/2) 严格介于 2 与 3 之间。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.Gas.wavelength_formula": {
+    "en": "In the three-dimensional ideal Bose gas model for any Gas parameter record G and strictly positive temperature T, the thermal de Broglie wavelength equals (2π·ℏ) / √(2π·m·k·T).",
+    "zh": "在三维理想 Bose 气体模型中，对任意 Gas 参数记录 G 与严格正温度 T，热 de Broglie 波长等于 (2π·ℏ) / √(2π·m·k·T)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.Gas.excited_series": {
+    "en": "In the three-dimensional ideal Bose gas model for any Gas parameter record G, temperature T, and fugacity z in (0, 1], the continuum excited-state number density equals g_(3/2)(z) divided by the cubed thermal wavelength λ(T)³.",
+    "zh": "在三维理想 Bose 气体模型中，对任意 Gas 参数记录 G、温度 T 与半开区间 (0, 1] 内的逸度 z，连续谱激发态数密度等于 g_(3/2)(z) 除以热波长立方 λ(T)³。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.Gas.saturated_density": {
+    "en": "In the three-dimensional ideal Bose gas model for any Gas parameter record G and temperature T, the saturated excited-state density at fugacity z = 1 equals ζ(3/2) divided by λ(T)³.",
+    "zh": "在三维理想 Bose 气体模型中，对任意 Gas 参数记录 G 与温度 T，逸度 z = 1 处的饱和激发态密度等于 ζ(3/2) 除以 λ(T)³。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.Gas.saturated_density_scaling": {
+    "en": "In the three-dimensional ideal Bose gas model for any Gas parameter record G and strictly positive temperature T, the saturated excited-state density scales as (ζ(3/2) / G.scale^(3/2)) · T^(3/2).",
+    "zh": "在三维理想 Bose 气体模型中，对任意 Gas 参数记录 G 与严格正温度 T，饱和激发态密度按 (ζ(3/2) / G.scale^(3/2)) · T^(3/2) 标度。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.Gas.critical_pos": {
+    "en": "In the three-dimensional ideal Bose gas model for any Gas parameter record G, the Bose-Einstein condensation critical temperature G.critical is strictly positive.",
+    "zh": "在三维理想 Bose 气体模型中，对任意 Gas 参数记录 G，Bose-Einstein 凝聚临界温度 G.critical 严格为正。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.Gas.critical_formula": {
+    "en": "In the three-dimensional ideal Bose gas model for any Gas parameter record G, the critical thermal energy k·T_c equals (2π·ℏ² / m) · (n / ζ(3/2))^(2/3).",
+    "zh": "在三维理想 Bose 气体模型中，对任意 Gas 参数记录 G，临界热能 k·T_c 等于 (2π·ℏ² / m) · (n / ζ(3/2))^(2/3)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.Gas.critical_characterization": {
+    "en": "In the three-dimensional ideal Bose gas model for any Gas parameter record G and strictly positive temperature T, the phase-space density n·λ(T)³ equals ζ(3/2) if and only if T equals the critical temperature G.critical.",
+    "zh": "在三维理想 Bose 气体模型中，对任意 Gas 参数记录 G 与严格正温度 T，相空间密度 n·λ(T)³ 等于 ζ(3/2) 当且仅当 T 等于临界温度 G.critical。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.Gas.critical_existsUnique": {
+    "en": "In the three-dimensional ideal Bose gas model for any Gas parameter record G, there exists a unique strictly positive temperature T at which the phase-space density n·λ(T)³ equals ζ(3/2).",
+    "zh": "在三维理想 Bose 气体模型中，对任意 Gas 参数记录 G，存在唯一的严格正温度 T 使相空间密度 n·λ(T)³ 等于 ζ(3/2)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.Gas.normal_existsUnique": {
+    "en": "In the three-dimensional ideal Bose gas model for any Gas parameter record G and any temperature T strictly above G.critical, there exists a unique fugacity z in the open interval (0, 1) whose excited-state density equals the total density G.density.",
+    "zh": "在三维理想 Bose 气体模型中，对任意 Gas 参数记录 G 及任意严格高于临界温度 G.critical 的温度 T，开区间 (0, 1) 内存在唯一的逸度 z 使激发态密度等于总密度 G.density。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.Gas.normal_chemicalPotential": {
+    "en": "In the three-dimensional ideal Bose gas model for any Gas parameter record G and any temperature T strictly above G.critical, the equilibrium chemical potential is strictly negative and satisfies exp(μ / (k·T)) = G.fugacity(T).",
+    "zh": "在三维理想 Bose 气体模型中，对任意 Gas 参数记录 G 及任意严格高于 G.critical 的温度 T，平衡化学势严格为负且满足 exp(μ / (k·T)) = G.fugacity(T)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.Gas.fugacity_at_critical": {
+    "en": "In the three-dimensional ideal Bose gas model for any Gas parameter record G, the equilibrium fugacity converges to 1 as the temperature T approaches G.critical from above.",
+    "zh": "在三维理想 Bose 气体模型中，对任意 Gas 参数记录 G，当温度 T 从高于临界温度一侧趋近 G.critical 时，平衡逸度收敛到 1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.Gas.chemicalPotential_at_critical": {
+    "en": "In the three-dimensional ideal Bose gas model for any Gas parameter record G, the equilibrium chemical potential approaches 0 from strictly negative values as the temperature T approaches G.critical from above.",
+    "zh": "在三维理想 Bose 气体模型中，对任意 Gas 参数记录 G，当温度 T 从高于临界温度一侧趋近 G.critical 时，平衡化学势从严格负值一侧趋近于 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.Gas.load_high": {
+    "en": "In the three-dimensional ideal Bose gas model for any Gas parameter record G, the dimensionless phase-space density n·λ(T)³ converges to 0 as temperature T tends to +∞.",
+    "zh": "在三维理想 Bose 气体模型中，对任意 Gas 参数记录 G，无量纲相空间密度 n·λ(T)³ 在温度 T 趋于 +∞ 时收敛到 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.Gas.fugacity_high": {
+    "en": "In the three-dimensional ideal Bose gas model for any Gas parameter record G, the equilibrium fugacity converges to 0 as temperature T tends to +∞.",
+    "zh": "在三维理想 Bose 气体模型中，对任意 Gas 参数记录 G，平衡逸度在温度 T 趋于 +∞ 时收敛到 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.Gas.boltzmann_limit": {
+    "en": "In the three-dimensional ideal Bose gas model for any Gas parameter record G, the ratio of the equilibrium fugacity to the phase-space density n·λ(T)³ converges to 1 as temperature T tends to +∞, recovering the classical Boltzmann limit.",
+    "zh": "在三维理想 Bose 气体模型中，对任意 Gas 参数记录 G，平衡逸度与相空间密度 n·λ(T)³ 的比值在温度 T 趋于 +∞ 时收敛到 1，恢复经典 Boltzmann 极限。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.Gas.condensed_capacity": {
+    "en": "In the three-dimensional ideal Bose gas model for any Gas parameter record G, any temperature T strictly between 0 and G.critical, and any fugacity z in (0, 1], the excited-state density at z is at most the saturated excited-state density at z = 1, which itself is strictly less than the total density G.density.",
+    "zh": "在三维理想 Bose 气体模型中，对任意 Gas 参数记录 G、严格介于 0 与 G.critical 之间的温度 T 以及 (0, 1] 内的逸度 z，激发态密度不超过 z = 1 处的饱和激发态密度，且该饱和密度严格小于总密度 G.density。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.Gas.ground_occupation": {
+    "en": "In the three-dimensional ideal Bose gas model, for every fugacity z in the open interval (0, 1), the single-mode Planck occupation with unit constants and energy gap −log z equals the geometric ground-state occupation z / (1 − z).",
+    "zh": "在三维理想 Bose 气体模型中，对开区间 (0, 1) 内的每个逸度 z，取单位常数且能隙为 −log z 的单模 Planck 占据数等于几何基态占据数 z / (1 − z)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.Gas.condensed_pinning": {
+    "en": "In the three-dimensional ideal Bose gas model for any Gas parameter record G and temperature T strictly between 0 and G.critical, if a nonpositive chemical potential μ ≤ 0 and finite-volume fugacities z_V converging to exp(μ / (k·T)) yield a thermodynamic-limit ground-state density n₀ satisfying n₀ + excited(T, exp(μ / (k·T))) = G.density, then μ must be pinned to 0.",
+    "zh": "在三维理想 Bose 气体模型中，对任意 Gas 参数记录 G 与严格介于 0 与 G.critical 之间的温度 T，若非正化学势 μ ≤ 0 与收敛到 exp(μ / (k·T)) 的有限体积逸度序列 z_V 在热力学极限下给出满足 n₀ + excited(T, exp(μ / (k·T))) = G.density 的基态密度 n₀，则化学势必被钉扎在 μ = 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.Gas.condensate_fraction": {
+    "en": "In the three-dimensional ideal Bose gas model for any Gas parameter record G and strictly positive temperature T, the condensate fraction equals 1 − (T / G.critical)^(3/2).",
+    "zh": "在三维理想 Bose 气体模型中，对任意 Gas 参数记录 G 与严格正温度 T，凝聚分数等于 1 − (T / G.critical)^(3/2)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.Gas.equilibrium_condensate_fraction": {
+    "en": "In the three-dimensional ideal Bose gas model for any Gas parameter record G and temperature T strictly between 0 and G.critical, any thermodynamic-limit condensed equilibrium state with nonpositive chemical potential μ ≤ 0 and particle-number conservation has ground-state fraction n₀ / G.density equal to 1 − (T / G.critical)^(3/2).",
+    "zh": "在三维理想 Bose 气体模型中，对任意 Gas 参数记录 G 与严格介于 0 与 G.critical 之间的温度 T，任意满足非正化学势 μ ≤ 0 与粒子数守恒的热力学极限凝聚平衡态，其基态分数 n₀ / G.density 等于 1 − (T / G.critical)^(3/2)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.Gas.condensate_positive": {
+    "en": "In the three-dimensional ideal Bose gas model for any Gas parameter record G and any temperature T strictly between 0 and G.critical, the condensate fraction is strictly positive.",
+    "zh": "在三维理想 Bose 气体模型中，对任意 Gas 参数记录 G 及任意严格介于 0 与 G.critical 之间的温度 T，凝聚分数严格为正。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.Gas.condensed_state_exists": {
+    "en": "In the three-dimensional ideal Bose gas model for any Gas parameter record G and any temperature T strictly between 0 and G.critical, there exist a strictly positive condensate density n₀ and a finite-volume fugacity family z_V in (0, 1) converging to 1 as volume V tends to +∞ such that n₀ plus the saturated excited density equals G.density and (z_V / (1 − z_V)) / V converges to n₀.",
+    "zh": "在三维理想 Bose 气体模型中，对任意 Gas 参数记录 G 及任意严格介于 0 与 G.critical 之间的温度 T，存在严格正凝聚密度 n₀ 与取值于 (0, 1) 并在体积 V 趋于 +∞ 时收敛到 1 的有限体积逸度族 z_V，使得 n₀ 与饱和激发态密度之和等于 G.density 且 (z_V / (1 − z_V)) / V 收敛到 n₀。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.Gas.condensate_decreasing": {
+    "en": "In the three-dimensional ideal Bose gas model for any Gas parameter record G, the condensate fraction is strictly decreasing on the open temperature interval (0, G.critical).",
+    "zh": "在三维理想 Bose 气体模型中，对任意 Gas 参数记录 G，凝聚分数在开温度区间 (0, G.critical) 上严格单调递减。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.Gas.condensate_at_zero": {
+    "en": "In the three-dimensional ideal Bose gas model for any Gas parameter record G, the condensate fraction converges to 1 as temperature T approaches 0 from the right.",
+    "zh": "在三维理想 Bose 气体模型中，对任意 Gas 参数记录 G，当温度 T 从右侧趋近于 0 时，凝聚分数收敛到 1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BoseEinsteinCondensation.Gas.condensate_at_critical": {
+    "en": "In the three-dimensional ideal Bose gas model for any Gas parameter record G, the condensate fraction converges to 0 as temperature T approaches G.critical from below.",
+    "zh": "在三维理想 Bose 气体模型中，对任意 Gas 参数记录 G，当温度 T 从低于临界温度一侧趋近 G.critical 时，凝聚分数收敛到 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.HardSphereFluid.wertheim_thiele_core_solution": {
+    "en": "In the hard-sphere Percus-Yevick fluid model with unit diameter σ = 1, for every packing fraction η strictly less than 1 and every radius r in the closed interval [0, 1], the Baxter factor and the Wertheim-Thiele core direct correlation function satisfy both core Baxter integral equations.",
+    "zh": "在单位直径 σ = 1 的硬球 Percus-Yevick 流体模型中，对每个严格小于 1 的堆积分数 η 及闭区间 [0, 1] 内的每个半径 r，Baxter 因子与 Wertheim-Thiele 核直接关联函数同时满足两个核内 Baxter 积分方程。"
+  },
+  "ChemPaperLib.StatisticalMechanics.HardSphereFluid.core_contact": {
+    "en": "In the hard-sphere Percus-Yevick fluid model, for any strictly positive diameter σ and any packing fraction η strictly less than 1, negating the Wertheim-Thiele core polynomial at contact r = σ yields the Percus-Yevick contact value (1 + η / 2) / (1 − η)².",
+    "zh": "在硬球 Percus-Yevick 流体模型中，对任意严格正直径 σ 与严格小于 1 的堆积分数 η，Wertheim-Thiele 核多项式在接触点 r = σ 处的相反数等于 Percus-Yevick 接触值 (1 + η / 2) / (1 − η)²。"
+  },
+  "ChemPaperLib.StatisticalMechanics.HardSphereFluid.py_contact_limit": {
+    "en": "In the hard-sphere Percus-Yevick fluid model with strictly positive diameter σ and packing fraction η strictly less than 1, if a radial distribution function g vanishes on the open core (0, σ) and the cavity function y = g − c agrees off contact and is continuous at σ, then g approaches the Percus-Yevick contact value as r approaches σ from the right.",
+    "zh": "在严格正直径 σ 与堆积分数 η 严格小于 1 的硬球 Percus-Yevick 流体模型中，若径向分布函数 g 在开核区间 (0, σ) 上为 0，且空腔函数 y = g − c 在非接触点成立并在 σ 处连续，则当 r 从右侧趋近 σ 时 g 收敛到 Percus-Yevick 接触值。"
+  },
+  "ChemPaperLib.StatisticalMechanics.HardSphereFluid.py_radial_integral": {
+    "en": "In the hard-sphere Percus-Yevick fluid model, for any packing fraction η and strictly positive diameter σ, the radial shell integral of 4π·r²·c(r) from 0 to σ equals −(π·σ³ / 3)·(4·λ₁(η) + 18·η·λ₂(η) + η·λ₁(η)).",
+    "zh": "在硬球 Percus-Yevick 流体模型中，对任意堆积分数 η 与严格正直径 σ，4π·r²·c(r) 从 0 到 σ 的径向球壳积分等于 −(π·σ³ / 3)·(4·λ₁(η) + 18·η·λ₂(η) + η·λ₁(η))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.HardSphereFluid.spatial_direct_integral": {
+    "en": "In the hard-sphere Percus-Yevick fluid model, for any packing fraction η and strictly positive diameter σ, the three-dimensional spatial integral of the direct correlation function c(‖x‖) equals the radial shell integral of 4π·r²·c(r) over [0, σ].",
+    "zh": "在硬球 Percus-Yevick 流体模型中，对任意堆积分数 η 与严格正直径 σ，直接关联函数 c(‖x‖) 在三维空间上的积分等于 4π·r²·c(r) 在 [0, σ] 上的径向球壳积分。"
+  },
+  "ChemPaperLib.StatisticalMechanics.HardSphereFluid.py_compressibility_equation": {
+    "en": "In the hard-sphere Percus-Yevick fluid model, for strictly positive diameter σ, packing fraction η strictly less than 1, and number density ρ satisfying ρ·particleVolume(σ) = η, the quantity 1 − ρ·∫ c(‖x‖) dx equals λ₁(η) = (1 + 2η)² / (1 − η)⁴.",
+    "zh": "在硬球 Percus-Yevick 流体模型中，对严格正直径 σ、严格小于 1 的堆积分数 η 及满足 ρ·particleVolume(σ) = η 的数密度 ρ，1 − ρ·∫ c(‖x‖) dx 等于 λ₁(η) = (1 + 2η)² / (1 − η)⁴。"
+  },
+  "ChemPaperLib.StatisticalMechanics.HardSphereFluid.inverse_structure_factor": {
+    "en": "In the hard-sphere Percus-Yevick fluid model, if σ is strictly positive, η is strictly less than 1, ρ·particleVolume(σ) = η, the total correlation is integrable, and g satisfies the Ornstein-Zernike relation with the Percus-Yevick direct correlation, then the reciprocal of the real part of the zero-wavevector structure factor equals (1 + 2η)² / (1 − η)⁴.",
+    "zh": "在硬球 Percus-Yevick 流体模型中，若 σ 严格为正、η 严格小于 1、ρ·particleVolume(σ) = η、总关联函数可积且 g 与 Percus-Yevick 直接关联满足 Ornstein-Zernike 关系，则零波矢结构因子实部的倒数等于 (1 + 2η)² / (1 − η)⁴。"
+  },
+  "ChemPaperLib.StatisticalMechanics.HardSphereFluid.py_thermodynamic_compressibility": {
+    "en": "In the hard-sphere Percus-Yevick fluid model under StructureFactor.ModelAssumptions M, for strictly positive σ, η strictly less than 1, packing relation M.ρ·particleVolume(σ) = η, and the Ornstein-Zernike relation with the Percus-Yevick direct correlation, the inverse dimensionless isothermal compressibility 1 / (M.ρ·M.kB·M.T·M.κ) equals λ₁(η).",
+    "zh": "在满足 StructureFactor.ModelAssumptions 记录 M 的硬球 Percus-Yevick 流体模型中，对严格正 σ、严格小于 1 的 η、堆积关系 M.ρ·particleVolume(σ) = η 以及与 Percus-Yevick 直接关联的 Ornstein-Zernike 关系，无量纲等温压缩率的倒数 1 / (M.ρ·M.kB·M.T·M.κ) 等于 λ₁(η)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.HardSphereFluid.py_virial_eos": {
+    "en": "In the hard-sphere Percus-Yevick fluid model, for every packing fraction η strictly less than 1, the virial-route compressibility factor pyVirial(η) equals (1 + 2η + 3η²) / (1 − η)².",
+    "zh": "在硬球 Percus-Yevick 流体模型中，对每个严格小于 1 的堆积分数 η，维里路径压缩因子 pyVirial(η) 等于 (1 + 2η + 3η²) / (1 − η)²。"
+  },
+  "ChemPaperLib.StatisticalMechanics.HardSphereFluid.py_pressure_derivative": {
+    "en": "In the hard-sphere Percus-Yevick fluid model, for every packing fraction η strictly less than 1, the derivative of η·pyCompressibility(η) with respect to η equals λ₁(η).",
+    "zh": "在硬球 Percus-Yevick 流体模型中，对每个严格小于 1 的堆积分数 η，η·pyCompressibility(η) 关于 η 的导数等于 λ₁(η)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.HardSphereFluid.py_pressure_integral": {
+    "en": "In the hard-sphere Percus-Yevick fluid model, for every packing fraction η in the half-open interval [0, 1), integrating λ₁(x) from 0 to η equals η·pyCompressibility(η).",
+    "zh": "在硬球 Percus-Yevick 流体模型中，对半开区间 [0, 1) 内的每个堆积分数 η，λ₁(x) 从 0 到 η 的积分等于 η·pyCompressibility(η)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.HardSphereFluid.py_compressibility_eos": {
+    "en": "In the hard-sphere Percus-Yevick fluid model, for every packing fraction η in the open interval (0, 1), dividing the integral of λ₁(x) from 0 to η by η gives the compressibility-route equation of state (1 + η + η²) / (1 − η)³.",
+    "zh": "在硬球 Percus-Yevick 流体模型中，对开区间 (0, 1) 内的每个堆积分数 η，λ₁(x) 从 0 到 η 的积分除以 η 等于压缩率路径状态方程 (1 + η + η²) / (1 − η)³。"
+  },
+  "ChemPaperLib.StatisticalMechanics.HardSphereFluid.cs_interpolation": {
+    "en": "In the hard-sphere Carnahan-Starling fluid model, for every packing fraction η strictly less than 1, the Carnahan-Starling compressibility factor equals one-third of the Percus-Yevick virial factor plus two-thirds of the Percus-Yevick compressibility factor.",
+    "zh": "在硬球 Carnahan-Starling 流体模型中，对每个严格小于 1 的堆积分数 η，Carnahan-Starling 压缩因子等于三分之一的 Percus-Yevick 维里路径值加上三分之二的 Percus-Yevick 压缩率路径值。"
+  },
+  "ChemPaperLib.StatisticalMechanics.HardSphereFluid.cs_strict_bracket": {
+    "en": "In the hard-sphere Carnahan-Starling fluid model, for every packing fraction η in the open interval (0, 1), the Carnahan-Starling compressibility factor lies strictly between the Percus-Yevick virial value below and the Percus-Yevick compressibility value above.",
+    "zh": "在硬球 Carnahan-Starling 流体模型中，对开区间 (0, 1) 内的每个堆积分数 η，Carnahan-Starling 压缩因子严格介于较低的 Percus-Yevick 维里值与较高的 Percus-Yevick 压缩率值之间。"
+  },
+  "ChemPaperLib.StatisticalMechanics.HardSphereFluid.cs_virial_series": {
+    "en": "In the hard-sphere Carnahan-Starling fluid model, for every real η with |η| strictly less than 1, the series of (k² + 3k)·η^k over natural numbers k converges to carnahanStarling(η) − 1.",
+    "zh": "在硬球 Carnahan-Starling 流体模型中，对每个满足 |η| 严格小于 1 的实数 η，级数 ∑ (k² + 3k)·η^k 对自然数 k 收敛到 carnahanStarling(η) − 1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.HardSphereFluid.cs_contact_relation": {
+    "en": "In the hard-sphere Carnahan-Starling fluid model, for every packing fraction η strictly less than 1, the Carnahan-Starling compressibility factor equals 1 + 4η times the Carnahan-Starling contact value csContact(η).",
+    "zh": "在硬球 Carnahan-Starling 流体模型中，对每个严格小于 1 的堆积分数 η，Carnahan-Starling 压缩因子等于 1 + 4η 乘以 Carnahan-Starling 接触值 csContact(η)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.HardSphereFluid.cs_contact_from_pressure": {
+    "en": "In the hard-sphere Carnahan-Starling fluid model, for every packing fraction η in the open interval (0, 1), if the virial pressure relation carnahanStarling(η) = 1 + 4η·g holds, then the contact value g uniquely equals (1 − η / 2) / (1 − η)³.",
+    "zh": "在硬球 Carnahan-Starling 流体模型中，对开区间 (0, 1) 内的每个堆积分数 η，若维里压强关系 carnahanStarling(η) = 1 + 4η·g 成立，则接触值 g 唯一等于 (1 − η / 2) / (1 − η)³。"
+  },
+  "ChemPaperLib.StatisticalMechanics.HardSphereFluid.hard_sphere_virial_integrals": {
+    "en": "In the hard-sphere fluid model, for every strictly positive sphere diameter σ, the exact two-particle excluded-volume integral and three-particle overlap integral yield dimensionless second and third virial coefficients equal to 4 and 10, respectively.",
+    "zh": "在硬球流体模型中，对每个严格正球径 σ，精确的两粒子排除体积积分与三粒子重叠体积积分分别给出无量纲第二和第三维里系数 4 与 10。"
+  },
+  "ChemPaperLib.StatisticalMechanics.HardSphereFluid.virial_coefficients": {
+    "en": "In the hard-sphere fluid model, the Carnahan-Starling, Percus-Yevick virial, and Percus-Yevick compressibility equations of state share exact virial coefficients (1, 4, 10) through order η² and have fourth coefficients 18, 16, and 19, respectively.",
+    "zh": "在硬球流体模型中，Carnahan-Starling、Percus-Yevick 维里路径与 Percus-Yevick 压缩率路径状态方程在 η² 阶以内共享精确维里系数 (1, 4, 10)，而第四维里系数分别为 18、16 与 19。"
+  },
+  "ChemPaperLib.StatisticalMechanics.HardSphereFluid.cs_excess_free_energy": {
+    "en": "In the hard-sphere Carnahan-Starling fluid model, for every packing fraction η in the half-open interval [0, 1), integrating (carnahanStarling(x) − 1) / x from 0 to η equals the excess Helmholtz free energy per particle η·(4 − 3η) / (1 − η)².",
+    "zh": "在硬球 Carnahan-Starling 流体模型中，对半开区间 [0, 1) 内的每个堆积分数 η，(carnahanStarling(x) − 1) / x 从 0 到 η 的积分等于单粒子超额 Helmholtz 自由能 η·(4 − 3η) / (1 − η)²。"
+  },
+  "ChemPaperLib.StatisticalMechanics.HardSphereFluid.cs_strict_mono": {
+    "en": "In the hard-sphere Carnahan-Starling fluid model, the Carnahan-Starling compressibility factor is strictly increasing on the open packing-fraction interval (0, 1).",
+    "zh": "在硬球 Carnahan-Starling 流体模型中，Carnahan-Starling 压缩因子在开堆积分数区间 (0, 1) 上严格单调递增。"
+  },
+  "ChemPaperLib.StatisticalMechanics.HardSphereFluid.cs_mechanical_stability": {
+    "en": "In the hard-sphere Carnahan-Starling fluid model, for every packing fraction η in the open interval (0, 1), the derivative of the dimensionless pressure η·carnahanStarling(η) with respect to η is strictly positive, confirming mechanical stability.",
+    "zh": "在硬球 Carnahan-Starling 流体模型中，对开区间 (0, 1) 内的每个堆积分数 η，无量纲压强 η·carnahanStarling(η) 关于 η 的导数严格为正，从而保证力学稳定性。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.tanh_blockCoupling": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, for every strictly positive block size b and real coupling K, the hyperbolic tangent of the renormalized block coupling equals (tanh K)^b.",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，对每个严格正块尺寸 b 与实耦合常数 K，重整化块耦合的双曲正切等于 (tanh K)^b。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.blockCoupling_two": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, for every real coupling K, decimation with block size b = 2 yields the effective coupling (1/2)·log(cosh(2K)).",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，对每个实耦合常数 K，块尺寸 b = 2 的抽稀给出有效耦合 (1/2)·log(cosh(2K))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.transfer_power": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, for every strictly positive block size b and real coupling K, raising the zero-field transfer matrix to power b equals the scalar blockFactor(b, K) times the transfer matrix at the renormalized coupling blockCoupling(b, K).",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，对每个严格正块尺寸 b 与实耦合常数 K，零场转移矩阵的 b 次幂等于标量因子 blockFactor(b, K) 乘以重整化耦合 blockCoupling(b, K) 处的转移矩阵。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.transfer_square": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, for every real coupling K, the square of the zero-field transfer matrix equals exp(2·bondShift(K)) times the transfer matrix at blockCoupling(2, K).",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，对每个实耦合常数 K，零场转移矩阵的平方等于 exp(2·bondShift(K)) 乘以 blockCoupling(2, K) 处的转移矩阵。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.transfer_square_entries": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, for every real coupling K, the squared zero-field transfer matrix has diagonal entries 2·cosh(2K) and off-diagonal entries 2.",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，对每个实耦合常数 K，平方后的零场转移矩阵对角元为 2·cosh(2K)，非对角元为 2。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.sum_middle_spin": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, for every real coupling K and endpoint spin indices i and j, summing the product of two adjacent transfer-matrix entries over the middle spin equals exp(2·bondShift(K)) times the renormalized transfer-matrix entry at blockCoupling(2, K).",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，对每个实耦合常数 K 及端点自旋指标 i 与 j，对中间自旋求和两个相邻转移矩阵元的乘积等于 exp(2·bondShift(K)) 乘以 blockCoupling(2, K) 处的重整化转移矩阵元。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.partition_decimation": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, for every real coupling K and natural number n, the periodic-ring partition function of length 2(n + 1) at coupling K equals exp(2(n + 1)·bondShift(K)) times the partition function of length n + 1 at blockCoupling(2, K).",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，对每个实耦合常数 K 与自然数 n，耦合为 K、长度为 2(n + 1) 的周期环配分函数等于 exp(2(n + 1)·bondShift(K)) 乘以耦合为 blockCoupling(2, K)、长度为 n + 1 的环配分函数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.free_energy_decimation": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, for every real coupling K and natural number n, the dimensionless free energy per site of a ring of length 2(n + 1) equals −bondShift(K) plus half the dimensionless free energy per site of a ring of length n + 1 at blockCoupling(2, K).",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，对每个实耦合常数 K 与自然数 n，长度为 2(n + 1) 的环的每格点无量纲自由能等于 −bondShift(K) 加上耦合为 blockCoupling(2, K)、长度为 n + 1 的环的每格点无量纲自由能的一半。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.blockCoupling_lt": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, for every block size b strictly greater than 1 and every strictly positive ferromagnetic coupling K, one decimation step strictly decreases the coupling: blockCoupling(b, K) is strictly less than K.",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，对每个严格大于 1 的块尺寸 b 与严格正铁磁耦合 K，一次抽稀步骤严格减小耦合常数，即 blockCoupling(b, K) 严格小于 K。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.finite_fixed_iff": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, for every block size b strictly greater than 1 and every nonnegative coupling K ≥ 0, blockCoupling(b, K) equals K if and only if K = 0.",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，对每个严格大于 1 的块尺寸 b 与非负耦合 K ≥ 0，blockCoupling(b, K) = K 当且仅当 K = 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.compact_iterate": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, iterating the compactified coordinate map x ↦ x^b n times on any real t yields t^(b^n).",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，将紧化坐标映射 x ↦ x^b 在任意实数 t 上迭代 n 次的结果等于 t^(b^n)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.compact_flow": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, for every block size b strictly greater than 1, the compactified map t ↦ t^b fixes both endpoints 0 and 1, strictly decreases every t in the open interval (0, 1), and drives all interior iterates t^(b^n) to 0 as n tends to +∞.",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，对每个严格大于 1 的块尺寸 b，紧化映射 t ↦ t^b 固定端点 0 与 1，严格减小开区间 (0, 1) 内的每个 t，并使所有内部迭代 t^(b^n) 在 n 趋于 +∞ 时收敛到 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.iterate_coupling": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, for every strictly positive block size b, real coupling K, and natural number n, the n-th iterate of blockCoupling(b) at K equals artanh((tanh K)^(b^n)).",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，对每个严格正块尺寸 b、实耦合 K 与自然数 n，blockCoupling(b) 在 K 处的第 n 次迭代等于 artanh((tanh K)^(b^n))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.iterate_strictAnti": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, for every block size b strictly greater than 1 and every strictly positive ferromagnetic coupling K, the sequence of iterated block couplings is strictly decreasing in the iteration index n.",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，对每个严格大于 1 的块尺寸 b 与严格正铁磁耦合 K，迭代块耦合序列随迭代次数 n 严格单调递减。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.iterate_tendsto_zero": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, for every block size b strictly greater than 1 and every real coupling K, the iterated renormalized coupling converges to the infinite-temperature fixed point 0 as n tends to +∞.",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，对每个严格大于 1 的块尺寸 b 与任意实耦合 K，迭代重整化耦合在 n 趋于 +∞ 时收敛到高温不动点 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.xi_eq": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, for every strictly positive ferromagnetic coupling K, the correlation length ξ(K) equals −(log(tanh K))⁻¹.",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，对每个严格正铁磁耦合 K，关联长度 ξ(K) 等于 −(log(tanh K))⁻¹。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.xi_blockCoupling": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, for every strictly positive block size b and strictly positive coupling K, the correlation length at the renormalized coupling blockCoupling(b, K) equals ξ(K) / b.",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，对每个严格正块尺寸 b 与严格正耦合 K，重整化耦合 blockCoupling(b, K) 处的关联长度等于 ξ(K) / b。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.thermalVariable_tendsto_zero": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, the thermal variable exp(−2K) approaches 0 from strictly positive values as K tends to +∞.",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，当耦合 K 趋于 +∞ 时，热变量 exp(−2K) 从严格正值一侧趋近于 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.tanh_zero_temperature": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, the compactified coordinate tanh K converges to the zero-temperature endpoint 1 as K tends to +∞.",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，当耦合 K 趋于 +∞ 时，紧化坐标 tanh K 收敛到零温端点 1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.xi_thermal": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, for every strictly positive coupling K, the correlation length ξ(K) equals thermalLength evaluated at the thermal variable exp(−2K).",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，对每个严格正耦合 K，关联长度 ξ(K) 等于热关联长度函数 thermalLength 在热变量 exp(−2K) 处的取值。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.thermal_length_amplitude": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, the product u·thermalLength(u) converges to 1/2 as the thermal variable u approaches 0 from the right.",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，当热变量 u 从右侧趋近于 0 时，乘积 u·thermalLength(u) 收敛到 1/2。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.xi_tendsto_atTop": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, the correlation length ξ(K) diverges to +∞ as the ferromagnetic coupling K tends to +∞.",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，当铁磁耦合 K 趋于 +∞ 时，关联长度 ξ(K) 发散到 +∞。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.thermalMap_coupling": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, for every strictly positive block size b and real coupling K, applying thermalMap(b) to 1 − tanh K yields 1 − tanh(blockCoupling(b, K)).",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，对每个严格正块尺寸 b 与实耦合 K，将 thermalMap(b) 作用于 1 − tanh K 等于 1 − tanh(blockCoupling(b, K))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.thermalMap_linearization": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, for every natural number block size b, the zero-temperature distance map thermalMap(b) fixes 0 and has derivative equal to b at 0.",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，对每个自然数块尺寸 b，零温距离映射 thermalMap(b) 固定 0 且在 0 处的导数等于 b。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.fixed_point_scaling": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, for any one-dimensional recursion R with fixed point x, derivative l strictly greater than 1 at x, and scale factor b strictly greater than 1, the displacement ratio (R(z) − x) / (z − x) converges to l as z approaches x with z ≠ x, and the scaling dimension log l / log b and its reciprocal log b / log l are both strictly positive.",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，对任意在不动点 x 处导数 l 严格大于 1 且尺度因子 b 严格大于 1 的一维递推映射 R，位移比 (R(z) − x) / (z − x) 在 z ≠ x 且趋近 x 时收敛到 l，并且标度维数 log l / log b 及其倒数 log b / log l 均严格为正。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BlockSpinRG.ising_scaling_exponents": {
+    "en": "In the one-dimensional block-spin renormalization-group Ising chain model, for every block size b strictly greater than 1, the zero-temperature thermal map has linearized eigenvalue b, scaling dimension 1, inverse correlation-length exponent 1, and satisfies b^(scalingDimension) = b.",
+    "zh": "在一维块自旋重整化群 Ising 链模型中，对每个严格大于 1 的块尺寸 b，零温热映射在不动点 0 处的线性化特征值为 b、标度维数为 1、逆关联长度指数为 1，并满足 b^(scalingDimension) = b。"
+  }
+}

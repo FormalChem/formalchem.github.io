@@ -1,0 +1,450 @@
+{
+  "ChemPaperLib.Composition.MarkovComposition.diagonal_rate": {
+    "en": "In an open Markov process M, every diagonal entry Q(s, s) of the rate generator equals the negative sum of all outgoing off-diagonal transition rates Q(s, t) over states t ≠ s.",
+    "zh": "在开放马尔可夫过程 M 中，速率生成矩阵的每个对角元 Q(s, s) 等于所有 t ≠ s 的离去非对角跃迁速率 Q(s, t) 之和的相反数。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.transport_entry": {
+    "en": "In the open Markov process composition framework, each entry (b, c) of a generator matrix Q transported along a state map k equals the sum of Q(i, j) over all ordered state pairs (i, j) with k(i) = b and k(j) = c.",
+    "zh": "在开放马尔可夫过程复合框架中，速率矩阵 Q 沿状态映射 k 传输后的每个矩阵元 (b, c) 等于满足 k(i) = b 且 k(j) = c 的所有有序状态对 (i, j) 上 Q(i, j) 之和。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.identify": {
+    "en": "In the pushout gluing of two state spaces along boundary maps f and g for open Markov process composition, the left and right canonical injections agree on every shared boundary port y, giving left(f(y)) = right(g(y)).",
+    "zh": "在开放马尔可夫过程复合沿边界映射 f 与 g 的状态空间推出粘合中，左右典范嵌入在每个共享边界端口 y 上一致，即 left(f(y)) = right(g(y))。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.glue_unique": {
+    "en": "In the pushout gluing of open Markov process state spaces, any map p on the glued state space whose compositions with the left and right injections equal compatible maps u and v is uniquely equal to glue(u, v).",
+    "zh": "在开放马尔可夫过程状态空间的推出粘合中，粘合空间上任意与左右嵌入复合分别等于相容映射 u 与 v 的映射 p 必唯一等于 glue(u, v)。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.serial_action": {
+    "en": "For the serial composition of two open Markov processes M and N, the generator action on any population p and test function f splits as the sum of the actions of M and N on their pulled-back restrictions.",
+    "zh": "对于两个开放马尔可夫过程 M 与 N 的串联复合，任意布居 p 与检验函数 f 上的生成元作用量等于 M 与 N 各自在拉回限制上的作用量之和。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.parallel_action": {
+    "en": "For the parallel composition of two open Markov processes M and N, the generator action on any population p and test function f equals the sum of the actions of M and N on the left and right summands.",
+    "zh": "对于两个开放马尔可夫过程 M 与 N 的并联复合，任意布居 p 与检验函数 f 上的生成元作用量等于 M 与 N 分别在左右直和分量上的作用量之和。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.parallel_generator": {
+    "en": "The generator matrix of the parallel composition of two open Markov processes M and N is the block-diagonal matrix formed from M.Q and N.Q with zero off-diagonal blocks.",
+    "zh": "两个开放马尔可夫过程 M 与 N 并联复合后的生成矩阵是由 M.Q 与 N.Q 组成且非对角块为零的分块对角矩阵。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.steady_iff": {
+    "en": "A population p with input current I and output current O is a steady state of an open Markov process M if and only if for every test function f, the generator action plus the input current pairing minus the output current pairing equals zero.",
+    "zh": "给定输入流 I 与输出流 O，布居 p 是开放马尔可夫过程 M 的稳态，当且仅当对任意检验函数 f，生成元作用量加上输入流配对再减去输出流配对等于零。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.serial_steady_iff": {
+    "en": "A population p with boundary currents I and O is steady for the serial composition of open Markov processes M and N if and only if there exists a shared interface current J making the restrictions of p steady for M with currents (I, J) and for N with currents (J, O).",
+    "zh": "布居 p 在边界流 I 与 O 下是开放马尔可夫过程 M 与 N 串联复合的稳态，当且仅当存在共享界面流 J 使 p 的两段限制分别在流 (I, J) 下为 M 的稳态、在流 (J, O) 下为 N 的稳态。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.steady_glue_unique": {
+    "en": "Given steady states p of open Markov process M with currents (I, J) and q of N with currents (J, O) whose boundary populations agree at every shared port, there exists a unique glued steady state t of serial(M, N) with currents (I, O) restricting to p and q.",
+    "zh": "若开放马尔可夫过程 M 在流 (I, J) 下的稳态 p 与 N 在流 (J, O) 下的稳态 q 在每个共享端口处布居相等，则串联复合 serial(M, N) 在流 (I, O) 下存在唯一的粘合稳态 t 使其限制分别为 p 与 q。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.closed_equilibrium_iff": {
+    "en": "A population p satisfies the closed equilibrium equation p · Q = 0 for the serial composition of open Markov processes M and N if and only if there exists an interface current J making its left and right restrictions steady for M with currents (0, J) and for N with currents (J, 0).",
+    "zh": "布居 p 满足开放马尔可夫过程 M 与 N 串联复合的封闭平衡方程 p · Q = 0，当且仅当存在界面流 J 使其左右限制分别在流 (0, J) 下为 M 的稳态、在流 (J, 0) 下为 N 的稳态。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.mem_blackBox": {
+    "en": "A boundary signal pair (x, y) belongs to the black-box relation of an open Markov process M under port layouts a and b if and only if there exists a steady state p of M matching the prescribed boundary values and currents.",
+    "zh": "在端口布局 a 与 b 下，边界信号对 (x, y) 属于开放马尔可夫过程 M 的黑箱关系，当且仅当存在 M 的稳态布居 p 同时匹配给定的边界数值与边界流。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.blackBox_serial": {
+    "en": "Under matching port layouts a, b, and c, the black-box relation of the serial composition of open Markov processes M and N equals the signal-flow relational composition of the black-box relations of M and N.",
+    "zh": "在相容端口布局 a、b、c 下，开放马尔可夫过程 M 与 N 串联复合的黑箱关系等于 M 与 N 各自黑箱关系的信号流关系复合。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.blackBox_identity": {
+    "en": "For any port layout a, the black-box relation of the identity open Markov process equals the identity linear relation in the signal-flow graph PROP.",
+    "zh": "对任意端口布局 a，恒等开放马尔可夫过程的黑箱关系等于信号流图 PROP 中的恒等线性关系。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.parallel_steady_iff": {
+    "en": "A population p with boundary currents I and O is steady for the parallel composition of open Markov processes M and N if and only if its left and right components are separately steady for M and N under the corresponding boundary currents.",
+    "zh": "布居 p 在边界流 I 与 O 下是开放马尔可夫过程 M 与 N 并联复合的稳态，当且仅当其左右分量分别在对应边界流下是 M 与 N 的稳态。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.blackBox_parallel": {
+    "en": "Under tensored port layouts, the black-box relation of the parallel composition of open Markov processes M and N equals the monoidal tensor product of the black-box relations of M and N in signal-flow graphs.",
+    "zh": "在张量积端口布局下，开放马尔可夫过程 M 与 N 并联复合的黑箱关系等于信号流图中 M 与 N 各自黑箱关系的幺半张量积。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.serial_detailed_balance": {
+    "en": "If open Markov processes M and N each satisfy ModelAssumptions with reference weights w and v that agree on every shared interface port, then their serial composition satisfies ModelAssumptions with the glued reference weight.",
+    "zh": "若开放马尔可夫过程 M 与 N 分别在参考权重 w 与 v 下满足 ModelAssumptions，且两权重在每个共享界面端口上相等，则它们的串联复合在粘合参考权重下仍满足 ModelAssumptions。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.blackBox_reciprocity": {
+    "en": "When an open Markov process M satisfies ModelAssumptions for a positive detailed-balanced weight w, the weighted boundary work pairing is symmetric (boundaryWork(u, v) = boundaryWork(v, u)) for all pairs u and v in its black-box relation.",
+    "zh": "当开放马尔可夫过程 M 对正的细致平衡权重 w 满足 ModelAssumptions 时，加权边界功配对在其黑箱关系的任意一对解 u 与 v 上满足对称互易性 boundaryWork(u, v) = boundaryWork(v, u)。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.blackBox_dissipation": {
+    "en": "When an open Markov process M satisfies ModelAssumptions for a positive detailed-balanced weight w, every boundary trace u in its black-box relation has nonnegative self boundary work (0 ≤ boundaryWork(u, u)).",
+    "zh": "当开放马尔可夫过程 M 对正的细致平衡权重 w 满足 ModelAssumptions 时，其黑箱关系中的每个边界迹 u 都具有非负自边界功（0 ≤ boundaryWork(u, u)）。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.iso_matrix": {
+    "en": "An isomorphism of open Markov processes M and N preserves every generator matrix entry under the apex state bijection, so M.Q(i, j) = N.Q(e(i), e(j)) for all states i and j.",
+    "zh": "开放马尔可夫过程 M 与 N 之间的同构在顶点状态双射下保持每个生成矩阵元，即对任意状态 i、j 有 M.Q(i, j) = N.Q(e(i), e(j))。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.iso_wiring": {
+    "en": "Isomorphic open Markov processes M and N induce the exact same underlying finite cospan morphism in the hypergraph wiring category.",
+    "zh": "同构的开放马尔可夫过程 M 与 N 在超图连线范畴中诱导出完全相同的底层有限余跨态射。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.wiring_serial": {
+    "en": "The underlying hypergraph cospan wiring of the serial composition of open Markov processes M and N equals the categorical composition of the wirings of M and N.",
+    "zh": "开放马尔可夫过程 M 与 N 串联复合的底层超图余跨连线等于 M 与 N 各自连线的范畴复合。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.wiring_parallel": {
+    "en": "The underlying hypergraph cospan wiring of the parallel composition of open Markov processes M and N equals the monoidal tensor product of the wirings of M and N.",
+    "zh": "开放马尔可夫过程 M 与 N 并联复合的底层超图余跨连线等于 M 与 N 各自连线的幺半张量积。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.blackBox_iso": {
+    "en": "Isomorphic open Markov processes M and N have identical black-box relations under any fixed input and output port layouts.",
+    "zh": "在任意固定的输入输出端口布局下，同构的开放马尔可夫过程 M 与 N 具有完全相同的黑箱关系。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.composite_boundary_laws": {
+    "en": "If open Markov processes M and N satisfy ModelAssumptions with weights agreeing at the shared interface, then every pair of traces in the composed black-box relation obeys both boundary work reciprocity and nonnegative dissipation under the glued weight.",
+    "zh": "若开放马尔可夫过程 M 与 N 在共享界面一致的权重下各自满足 ModelAssumptions，则复合黑箱关系中的任意边界迹对在粘合权重下同时满足边界功互易性与非负耗散性。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.Example.edge_reversible": {
+    "en": "The two-state unit-rate open Markov process edge satisfies ModelAssumptions with the constant unit reference weight.",
+    "zh": "二态单位速率开放马尔可夫过程示例 edge 在常值 1 参考权重下满足 ModelAssumptions。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.Example.chain_reversible": {
+    "en": "The three-state open Markov chain formed by serially composing two unit-rate edges satisfies ModelAssumptions with the constant unit reference weight.",
+    "zh": "由两个单位速率边串联复合而成的三态开放马尔可夫链示例 chain 在常值 1 参考权重下满足 ModelAssumptions。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.Example.chain_generator": {
+    "en": "Under the three-state relabeling of the glued Markov chain example, its generator matrix equals the 3×3 tridiagonal Laplacian matrix with diagonal entries (-1, -2, -1) and adjacent off-diagonal entries 1.",
+    "zh": "在粘合三态马尔可夫链示例的状态重标号下，其生成矩阵等于对角元为 (-1, -2, -1)、相邻非对角元为 1 的 3×3 三对角拉普拉斯矩阵。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.Example.chain_equilibrium": {
+    "en": "A population p on the three-state glued Markov chain example satisfies the closed equilibrium equation p · Q = 0 if and only if p is constant across all three states.",
+    "zh": "粘合三态马尔可夫链示例上的布居 p 满足封闭平衡方程 p · Q = 0，当且仅当 p 在全部三个状态上取同一常数。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.Example.normalized_chain_equilibrium": {
+    "en": "A population p on the three-state glued Markov chain example satisfies closed equilibrium p · Q = 0 with total mass 1 if and only if every state carries mass 1/3.",
+    "zh": "粘合三态马尔可夫链示例上的布居 p 满足封闭平衡 p · Q = 0 且总质量为 1，当且仅当每个状态的质量都等于 1/3。"
+  },
+  "ChemPaperLib.Composition.MarkovComposition.Example.chain_blackBox": {
+    "en": "In the one-port black-box relation of the three-state glued Markov chain example, boundary signal pair (x, z) is feasible if and only if the input current satisfies x(1) = (x(0) - z(0)) / 2 and the output current equals x(1), giving effective conductance 1/2.",
+    "zh": "在粘合三态马尔可夫链示例的单端口黑箱关系中，边界信号对 (x, z) 可行当且仅当输入流满足 x(1) = (x(0) - z(0)) / 2 且输出流等于 x(1)，表明两段单位电导串联的等效电导为 1/2。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Network.power_nonneg": {
+    "en": "For any real passive linear network N and any boundary potential v and internal potential u, the quadratic dissipated power N.power(v, u) is nonnegative (0 ≤ N.power(v, u)).",
+    "zh": "对任意实无源线性网络 N 及任意边界电势 v 与内部电势 u，二次耗散功率 N.power(v, u) 恒非负（0 ≤ N.power(v, u)）。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Network.green": {
+    "en": "In a real passive linear network N, the discrete Green identity equates the boundary-current pairing plus internal-current pairing for independent trial and test potentials to the inner product of their weighted potential drops.",
+    "zh": "在实无源线性网络 N 中，离散 Green 恒等式表明独立试探电势与检验电势的边界流配对加内部流配对等于二者加权电势降的内积。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Network.extension_kcl": {
+    "en": "For every boundary potential v of a real passive linear network N, its canonical harmonic extension N.extension(v) satisfies Kirchhoff's current law with zero internal current.",
+    "zh": "对实无源线性网络 N 的任意边界电势 v，其典范调和延拓 N.extension(v) 满足内部电流为零的基尔霍夫电流定律。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Network.power_difference": {
+    "en": "In a real passive linear network N, whenever internal potential u satisfies Kirchhoff's current law for boundary potential v, any competitor internal potential t has power equal to N.power(v, u) plus the squared norm of N.interior · (t - u).",
+    "zh": "在实无源线性网络 N 中，只要内部电势 u 在边界电势 v 下满足基尔霍夫电流定律，任意竞争内部电势 t 的功率都等于 N.power(v, u) 加上 N.interior · (t - u) 的范数平方。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Network.kcl_iff_minimizes": {
+    "en": "In a real passive linear network N, an internal potential u satisfies Kirchhoff's current law for boundary potential v if and only if u minimizes the Dirichlet energy N.energy(v, t) over all internal potentials t.",
+    "zh": "在实无源线性网络 N 中，内部电势 u 在边界电势 v 下满足基尔霍夫电流定律，当且仅当 u 在所有内部电势 t 中使 Dirichlet 能量 N.energy(v, t) 达到最小。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Network.response_symmetric": {
+    "en": "The Dirichlet-to-Neumann response operator of any real passive linear network N is symmetric with respect to the Euclidean inner product, satisfying v · N.response(w) = N.response(v) · w for all boundary potentials v and w.",
+    "zh": "任意实无源线性网络 N 的 Dirichlet-to-Neumann 响应算子关于欧氏内积对称，对所有边界电势 v 与 w 满足 v · N.response(w) = N.response(v) · w。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Network.boundary_current_unique": {
+    "en": "In a real passive linear network N, every internal potential u satisfying Kirchhoff's current law for a given boundary potential v produces the exact same boundary current N.response(v).",
+    "zh": "在实无源线性网络 N 中，给定边界电势 v 下满足基尔霍夫电流定律的任意内部电势 u 都产生完全相同的边界电流 N.response(v)。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Network.boundary_power": {
+    "en": "In a real passive linear network N, whenever internal potential u satisfies Kirchhoff's current law for boundary potential v, the boundary terminal work v · N.boundaryCurrent(v, u) equals the total internal dissipation N.power(v, u).",
+    "zh": "在实无源线性网络 N 中，只要内部电势 u 在边界电势 v 下满足基尔霍夫电流定律，边界端口功 v · N.boundaryCurrent(v, u) 就等于网络总耗散功率 N.power(v, u)。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Network.response_psd": {
+    "en": "The boundary response operator of any real passive linear network N is positive semidefinite, satisfying 0 ≤ v · N.response(v) for every boundary potential v.",
+    "zh": "任意实无源线性网络 N 的边界响应算子半正定，对任意边界电势 v 满足 0 ≤ v · N.response(v)。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Network.dirichlet_minimum": {
+    "en": "For every boundary potential v of a real passive linear network N, the harmonic extension achieves the minimum Dirichlet energy over all internal potentials and its minimum value equals (v · N.response(v)) / 2.",
+    "zh": "对实无源线性网络 N 的任意边界电势 v，调和延拓在所有内部电势中取得 Dirichlet 能量最小值，且该最小值等于 (v · N.response(v)) / 2。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Network.mem_behavior": {
+    "en": "A boundary potential-current pair (v, j) belongs to the behavior relation of a real passive linear network N if and only if there exists an internal potential u satisfying Kirchhoff's current law with boundary current j.",
+    "zh": "边界电势-电流对 (v, j) 属于实无源线性网络 N 的行为关系，当且仅当存在内部电势 u 满足基尔霍夫电流定律且边界电流等于 j。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Network.behavior_passive": {
+    "en": "Every boundary potential-current pair (v, j) in the behavior relation of a real passive linear network N dissipates nonnegative power, satisfying 0 ≤ v · j.",
+    "zh": "实无源线性网络 N 行为关系中的任意边界电势-电流对 (v, j) 都具有非负耗散功率，即 0 ≤ v · j。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Network.behavior_isotropic": {
+    "en": "The behavior subspace of every real passive linear network N is isotropic with respect to the canonical symplectic form on boundary potentials and currents.",
+    "zh": "任意实无源线性网络 N 的行为子空间关于边界电势与电流上的典范辛形式是各向同性的。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Network.behavior_lagrangian": {
+    "en": "The behavior subspace of every real passive linear network N is a Lagrangian subspace of the boundary phase space.",
+    "zh": "任意实无源线性网络 N 的行为子空间都是边界相空间的拉格朗日子空间。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Network.response_schur": {
+    "en": "When the internal Gram matrix N.interiorᵀ · N.interior of a real passive linear network N has a unit determinant, the boundary response N.response(v) equals the classical Schur complement applied to v.",
+    "zh": "当实无源线性网络 N 的内部 Gram 矩阵 N.interiorᵀ · N.interior 的行列式可逆时，边界响应 N.response(v) 等于经典 Schur 补作用于 v。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.ResistorGraph.weighted_drop": {
+    "en": "In a real resistor graph G, the weighted incidence matrix applied to a node potential vector p evaluates on each edge a to √(G.conductance(a)) · (p(src(a)) - p(dst(a))).",
+    "zh": "在实电阻图 G 中，加权关联矩阵作用于节点电势向量 p 后，在每条边 a 上等于 √(G.conductance(a)) · (p(src(a)) - p(dst(a)))。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.ResistorGraph.laplacian_entry": {
+    "en": "Each entry (i, j) of the conductance-weighted Laplacian of a real resistor graph G equals the sum over all edges a of G.conductance(a) · incidence(a, i) · incidence(a, j).",
+    "zh": "实电阻图 G 的电导加权拉普拉斯矩阵的每个元素 (i, j) 等于所有边 a 上 G.conductance(a) · incidence(a, i) · incidence(a, j) 之和。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.ResistorGraph.laplacian_diag": {
+    "en": "Each diagonal entry (i, i) of the Laplacian of a real resistor graph G equals the sum of conductances of all non-loop edges incident to vertex i.",
+    "zh": "实电阻图 G 的拉普拉斯矩阵每个对角元 (i, i) 等于与顶点 i 关联的所有非自环边的电导之和。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.ResistorGraph.laplacian_offdiag": {
+    "en": "For distinct vertices i ≠ j in a real resistor graph G, the off-diagonal Laplacian entry (i, j) equals the negative sum of conductances of all edges connecting i and j.",
+    "zh": "在实电阻图 G 中，对不同顶点 i ≠ j，非对角拉普拉斯矩阵元 (i, j) 等于连接 i 与 j 的所有边电导之和的相反数。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.ResistorGraph.drop_split": {
+    "en": "For a real resistor graph G, the weighted potential drop of its induced passive network on boundary potentials v and internal potentials u equals the weighted incidence matrix applied to the combined vertex potential vector.",
+    "zh": "对实电阻图 G，其诱导无源网络在边界电势 v 与内部电势 u 上的加权电势降等于加权关联矩阵作用于合并顶点电势向量。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.ResistorGraph.dissipation": {
+    "en": "The dissipated power of the passive network induced by a real resistor graph G equals the sum over all edges a of G.conductance(a) times the squared potential difference across edge a.",
+    "zh": "实电阻图 G 所诱导无源网络的耗散功率等于所有边 a 上边电导 G.conductance(a) 乘以边两端电势差平方之和。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.ResistorGraph.laplacian_power": {
+    "en": "For any boundary potential v and internal potential u on a real resistor graph G, the quadratic form of the graph Laplacian equals the dissipated power of G.network.",
+    "zh": "对实电阻图 G 上的任意边界电势 v 与内部电势 u，图拉普拉斯矩阵的二次型等于 G.network 的耗散功率。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.ResistorGraph.laplacian_currents": {
+    "en": "Applying the Laplacian of a real resistor graph G to the combined boundary and internal potential vector yields the combined vector of boundary currents and internal currents of G.network.",
+    "zh": "将实电阻图 G 的拉普拉斯矩阵作用于合并后的边界与内部电势向量，恰好得到 G.network 的边界电流与内部电流合并向量。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.ResistorGraph.response_contraction": {
+    "en": "In a real resistor graph G, composing any boundary potential v with a real 1-Lipschitz function f does not increase the effective dissipated boundary power, giving (f ∘ v) · response(f ∘ v) ≤ v · response(v).",
+    "zh": "在实电阻图 G 中，用任意实 1-Lipschitz 函数 f 复合边界电势 v 不会增大等效边界耗散功率，即 (f ∘ v) · response(f ∘ v) ≤ v · response(v)。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.rl_admittance_real": {
+    "en": "For any real resistance r, inductance l, and angular frequency w in the RL impedance model, the real part of the complex admittance (rlImpedance(r, l, w))⁻¹ equals r / (r² + (w · l)²).",
+    "zh": "在 RL 阻抗模型中，对任意实电阻 r、电感 l 与角频率 w，复导纳 (rlImpedance(r, l, w))⁻¹ 的实部等于 r / (r² + (w · l)²)。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.rl_passive": {
+    "en": "For any nonnegative resistance 0 ≤ r and arbitrary real inductance l and frequency w in the RL impedance model, the real part of the complex admittance is nonnegative.",
+    "zh": "在 RL 阻抗模型中，对任意非负电阻 0 ≤ r 以及任意实电感 l 与角频率 w，复导纳的实部恒非负。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.rl_phasor_power": {
+    "en": "For a single RL branch with strictly positive resistance r, arbitrary inductance l and frequency w, and RMS complex voltage phasor v, the real terminal power Re(v* · j) equals (r / (r² + (w · l)²)) · |v|² and is nonnegative.",
+    "zh": "对电阻严格为正 r、电感 l 与角频率 w 任意的单条 RL 支路及 RMS 复电压相量 v，端口有功功率 Re(v* · j) 等于 (r / (r² + (w · l)²)) · |v|² 且非负。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.RLGraph.green": {
+    "en": "In a complex RL phasor graph G, the discrete complex Green identity equates the Hermitian pairing of conjugated test potentials q with node currents of p to the sum over edges of conjugated voltage drops of q times branch currents of p.",
+    "zh": "在复 RL 相量图 G 中，离散复 Green 恒等式表明共轭检验电势 q 与 p 的节点电流之配对等于所有边上 q 的共轭电压降乘以 p 的支路电流之和。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.RLGraph.boundary_work": {
+    "en": "For any potential vector p satisfying Kirchhoff's current law on a complex RL phasor graph G, the complex conjugated boundary terminal power equals the sum over all edges of the complex admittance times the squared modulus of the edge voltage drop.",
+    "zh": "对复 RL 相量图 G 上满足基尔霍夫电流定律的任意电势向量 p，边界端口共轭复功率等于所有边上复导纳乘以边电压降模平方之和。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.RLGraph.active_power": {
+    "en": "For any KCL solution p on a complex RL phasor graph G, the real active boundary power equals the sum over all edges of the real part of edge admittance times the squared modulus of the edge voltage drop.",
+    "zh": "对复 RL 相量图 G 上的任意 KCL 解 p，边界有功功率等于所有边上边导纳实部乘以边电压降模平方之和。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.RLGraph.joule_dissipation": {
+    "en": "For any KCL solution p on a complex RL phasor graph G, the active boundary power equals the explicit Joule dissipation sum over all edges a of (R_a / (R_a² + (ω · L_a)²)) · |ΔV_a|².",
+    "zh": "对复 RL 相量图 G 上的任意 KCL 解 p，边界有功功率等于所有边 a 上焦耳耗散 (R_a / (R_a² + (ω · L_a)²)) · |ΔV_a|² 之和。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.RLGraph.passive": {
+    "en": "Every KCL solution p on a complex RL phasor graph G has nonnegative active boundary power.",
+    "zh": "复 RL 相量图 G 上的任意 KCL 解 p 都具有非负边界有功功率。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.RLGraph.stationary": {
+    "en": "At any KCL solution p of a complex RL phasor graph G, the complex bilinear power pairing with every perturbation q vanishing on all boundary ports equals zero.",
+    "zh": "在复 RL 相量图 G 的任意 KCL 解 p 处，对每个在所有边界端口上取零的扰动 q，其复双线性功率配对均等于零。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.RLGraph.shared_port_dissipation": {
+    "en": "When KCL solutions p and q on two complex RL phasor graphs A and B match voltages and carry opposite currents on all s shared interface ports, the active power at the remaining m + n external terminals equals the sum of Joule dissipations across all edges of A and B.",
+    "zh": "当两个复 RL 相量图 A 与 B 的 KCL 解 p 与 q 在全部 s 个共享界面端口上电压相等且电流相反时，其余 m + n 个外部端口的有功功率等于 A 与 B 全部边上的焦耳耗散之和。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.RLGraph.existsUnique_extension": {
+    "en": "If every edge of a complex RL phasor graph G has strictly positive resistance and G satisfies the Grounded reachability condition, then every complex boundary voltage assignment v admits a unique internal potential vector u satisfying KCL.",
+    "zh": "若复 RL 相量图 G 的每条边电阻均严格为正且满足 Grounded 接地可达条件，则任意复边界电压分配 v 都存在唯一的内部电势向量 u 满足 KCL。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.series_impedance": {
+    "en": "For complex impedances z₁ and z₂, terminal voltages v and w, and current j, there exists a midpoint voltage u satisfying both branch Ohm laws v - u = z₁ · j and u - w = z₂ · j if and only if v - w = (z₁ + z₂) · j.",
+    "zh": "对复阻抗 z₁、z₂、端电压 v、w 与电流 j，存在中间节点电压 u 同时满足两支路欧姆定律 v - u = z₁ · j 与 u - w = z₂ · j，当且仅当 v - w = (z₁ + z₂) · j。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.series_active_power": {
+    "en": "For two series complex impedances with z₁ + z₂ ≠ 0 and terminal voltages v and w, the series current j = (z₁ + z₂)⁻¹ · (v - w) admits a consistent midpoint voltage u and yields active power Re((v - w)* · j) = Re((z₁ + z₂)⁻¹) · |v - w|².",
+    "zh": "对满足 z₁ + z₂ ≠ 0 的两个串联复阻抗及端电压 v、w，串联电流 j = (z₁ + z₂)⁻¹ · (v - w) 存在相容中间电压 u，且有功功率 Re((v - w)* · j) 等于 Re((z₁ + z₂)⁻¹) · |v - w|²。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.mixed_phase_witness": {
+    "en": "For a unit resistor in series with a mixed RL impedance (r = 1, l = 1, ω = 1) at unit voltage drop, the true series active power is 2/5, which is strictly greater than the naive real-conductance series combination 1/3.",
+    "zh": "将单位电阻与混合 RL 阻抗（r = 1, l = 1, ω = 1）串联并施加单位压降时，真实串联有功功率为 2/5，严格大于按实电导直接串联估算的 1/3。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.RLGraph.idealInductor_unit_voltage": {
+    "en": "Applying a unit voltage drop across the ideal inductor RL phasor graph produces a nonzero purely reactive branch current -i while delivering zero active terminal power.",
+    "zh": "在理想电感复 RL 相量图两端施加单位压降时，支路产生非零纯无功电流 -i，而端口有功功率为零。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.RLGraph.seriesPair_solution": {
+    "en": "For a two-edge series RL phasor graph with strictly positive resistances and nonnegative inductances at frequency ω, any boundary voltages v and w admit an internal node voltage u solving KCL with common branch current (z₀ + z₁)⁻¹ · (v - w) and active power Re((z₀ + z₁)⁻¹) · |v - w|².",
+    "zh": "对角频率 ω 下电阻严格为正且电感非负的两边串联 RL 相量图，任意边界电压 v 与 w 都存在满足 KCL 的内部节点电压 u，使两支路电流均为 (z₀ + z₁)⁻¹ · (v - w) 且有功功率为 Re((z₀ + z₁)⁻¹) · |v - w|²。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.RLGraph.complexSymplectic_apply": {
+    "en": "In the complex RL phasor phase space, the complex bilinear symplectic pairing of two port states p and q evaluates to p.1 · q.2 - p.2 · q.1.",
+    "zh": "在复 RL 相量相空间中，两个端口状态 p 与 q 的复双线性辛配对等于 p.1 · q.2 - p.2 · q.1。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.RLGraph.ComplexSelfOrthogonal.finrank_eq": {
+    "en": "Every complex self-orthogonal subspace R of the b-port complex RL phasor phase space has complex dimension exactly b.",
+    "zh": "b 端口复 RL 相量相空间中任意复自正交子空间 R 的复维数恰好等于 b。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.RLGraph.mem_behavior": {
+    "en": "A complex voltage-current phasor pair (v, j) belongs to the behavior of an RL phasor graph G if and only if there exists an internal phasor vector u satisfying KCL and reproducing the inward boundary current j at every port.",
+    "zh": "复电压-电流相量对 (v, j) 属于 RL 相量图 G 的行为关系，当且仅当存在内部相量向量 u 满足 KCL 且在每个端口处给出向内边界电流 j。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.RLGraph.behavior_selfOrthogonal": {
+    "en": "The complex phasor behavior subspace of every RL phasor graph G is self-orthogonal with respect to the complex bilinear symplectic form, even when the internal block is singular.",
+    "zh": "任意 RL 相量图 G 的复相量行为子空间关于复双线性辛形式均自正交，即使内部子块奇异时依然成立。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.RLGraph.behavior_lagrangian": {
+    "en": "The complex phasor behavior of every b-port RL phasor graph G is both complex self-orthogonal and has complex dimension b, making it a complex Lagrangian subspace.",
+    "zh": "任意 b 端口 RL 相量图 G 的复相量行为既满足复自正交又具有复维数 b，因而构成复拉格朗日子空间。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.RLGraph.behavior_passive": {
+    "en": "Every terminal phasor state p in the behavior of an RL phasor graph G has nonnegative active power (0 ≤ activePower(p)).",
+    "zh": "RL 相量图 G 行为关系中的任意端口相量状态 p 都满足非负有功功率（0 ≤ activePower(p)）。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.RLGraph.mem_composedBehavior": {
+    "en": "An oriented external phasor pair (x, z) belongs to the shared-port composed behavior of two RL phasor graphs A and B if and only if there exists a shared interface phasor state y such that (x, y) is in A.behavior and (y, z) is in B.behavior.",
+    "zh": "有向外部相量对 (x, z) 属于两个 RL 相量图 A 与 B 的共享端口复合行为，当且仅当存在共享界面相量状态 y 使 (x, y) 属于 A.behavior 且 (y, z) 属于 B.behavior。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.RLGraph.composedBehavior_lagrangian": {
+    "en": "Eliminating s shared ports between RL phasor graphs A and B preserves the complex Lagrangian property, yielding a complex self-orthogonal behavior subspace of complex dimension m + n.",
+    "zh": "消去两个 RL 相量图 A 与 B 之间的 s 个共享端口保持复拉格朗日性质，所得复合行为子空间仍复自正交且复维数为 m + n。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.RLGraph.composedBehavior_power": {
+    "en": "For any oriented external phasor states x and z and any shared interface state y in the RL phasor graph composition convention, the external active power of (x, z) equals the sum of the active powers of (x, y) and (y, z).",
+    "zh": "在 RL 相量图复合约定下，对任意有向外部相量状态 x、z 与共享界面状态 y，(x, z) 的外部有功功率等于 (x, y) 与 (y, z) 的有功功率之和。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.RLGraph.composedBehavior_passive": {
+    "en": "Every terminal phasor state p in the shared-port composed behavior of two RL phasor graphs A and B has nonnegative active power (0 ≤ activePower(p)).",
+    "zh": "两个 RL 相量图 A 与 B 共享端口复合行为中的任意端口相量状态 p 都具有非负有功功率（0 ≤ activePower(p)）。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.RLGraph.kcl_zero_reactance": {
+    "en": "When the reactance ω · L_a vanishes on every edge of an RL phasor graph G, a complex node potential p satisfies KCL if and only if its real part and imaginary part each independently satisfy KCL.",
+    "zh": "当 RL 相量图 G 每条边的电抗 ω · L_a 均为零时，复节点电势 p 满足 KCL 当且仅当其实部与虚部分别独立满足 KCL。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.RLGraph.idealInductor_behavior": {
+    "en": "A two-port complex phasor pair (v, j) belongs to the ideal inductor RL phasor graph behavior if and only if the inward currents satisfy j(0) = -i · (v(0) - v(1)) and j(1) = i · (v(0) - v(1)).",
+    "zh": "二端口复相量对 (v, j) 属于理想电感 RL 相量图的行为关系，当且仅当向内端口电流满足 j(0) = -i · (v(0) - v(1)) 且 j(1) = i · (v(0) - v(1))。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.RLGraph.idealInductor_lossless": {
+    "en": "Every feasible terminal phasor state p in the behavior of the ideal inductor RL phasor graph has exactly zero active power.",
+    "zh": "理想电感 RL 相量图行为关系中的任意可行端口相量状态 p 的有功功率恒为零。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.RLGraph.threePortStar_abs_counterexample": {
+    "en": "On the three-port star RL phasor graph with impedances (i, i, 1), applying the 1-Lipschitz real absolute value to real boundary voltages (1, -1, 0) shifts the unique KCL center phasor from 0 to (4 - 2i)/5 and strictly increases active power from 0 to 4/5.",
+    "zh": "在阻抗为 (i, i, 1) 的三端口星形 RL 相量图上，对实边界电压 (1, -1, 0) 施加 1-Lipschitz 实绝对值函数会使唯一 KCL 中心节点相量从 0 变为 (4 - 2i)/5，并使有功功率从 0 严格增至 4/5。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.RLGraph.threePortStar_not_contractive": {
+    "en": "The real 1-Lipschitz Dirichlet contraction inequality fails universally for active power on the three-port star RL phasor graph, even when restricted to purely real prescribed boundary voltages.",
+    "zh": "实 1-Lipschitz Dirichlet 收缩不等式在三端口星形 RL 相量图的有功功率上并不普遍成立，即便限定边界电压为纯实数也存在反例。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Circuit.blackBox_exact": {
+    "en": "For any real passive circuit expression f between port banks X and Y, a terminal signal pair (x, y) belongs to f.blackBox if and only if there exists a real dissipation d such that f.Operates(x, y, d).",
+    "zh": "对端口组 X 与 Y 之间的任意实无源电路表达式 f，端口信号对 (x, y) 属于 f.blackBox 当且仅当存在实耗散功率 d 使 f.Operates(x, y, d) 成立。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Circuit.blackBox_wire": {
+    "en": "The black-box relation of the identity wire passive circuit on a port bank X equals the identity relation of width X.width in signal-flow graphs.",
+    "zh": "端口组 X 上恒等导线无源电路的黑箱关系等于信号流图中宽度为 X.width 的恒等线性关系。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Circuit.blackBox_swap": {
+    "en": "The black-box relation of the swap passive circuit on port banks X and Y equals the signal-flow graph braiding relation for widths X.width and Y.width.",
+    "zh": "端口组 X 与 Y 上交换无源电路的黑箱关系等于信号流图中对应宽度 X.width 与 Y.width 的辫子交换关系。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Circuit.blackBox_series": {
+    "en": "The black-box relation of the serial composition of two real passive circuits f and g equals the signal-flow relational composition of f.blackBox and g.blackBox.",
+    "zh": "两个实无源电路 f 与 g 串联复合的黑箱关系等于 f.blackBox 与 g.blackBox 的信号流关系复合。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Circuit.blackBox_tensor": {
+    "en": "The black-box relation of the parallel tensor composition of two real passive circuits f and g equals the signal-flow monoidal tensor of f.blackBox and g.blackBox.",
+    "zh": "两个实无源电路 f 与 g 并联张量复合的黑箱关系等于 f.blackBox 与 g.blackBox 的信号流幺半张量积。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Circuit.power_balance": {
+    "en": "Whenever a real passive circuit f operates on terminal signals x and y with dissipation d, the dissipation satisfies d = X.portPower(x) - Y.portPower(y) and is nonnegative (0 ≤ d).",
+    "zh": "只要实无源电路 f 在端口信号 x 与 y 上以耗散 d 运行，就有功率平衡 d = X.portPower(x) - Y.portPower(y) 且耗散非负（0 ≤ d）。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Circuit.blackBox_passive": {
+    "en": "Every terminal signal pair (x, y) in the black-box relation of a real passive circuit f satisfies nonnegative net power absorption 0 ≤ X.portPower(x) - Y.portPower(y).",
+    "zh": "实无源电路 f 黑箱关系中的任意端口信号对 (x, y) 都满足非负净功率吸收 0 ≤ X.portPower(x) - Y.portPower(y)。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Circuit.series_dissipation": {
+    "en": "If real passive circuits f and g operate with matching interface signal y and dissipations p and q, then their serial composition operates on the outer signals with total dissipation p + q equal to X.portPower(x) - Z.portPower(z).",
+    "zh": "若实无源电路 f 与 g 在匹配界面信号 y 上分别以耗散 p 与 q 运行，则它们的串联复合在外部信号上以总耗散 p + q 运行，且 p + q = X.portPower(x) - Z.portPower(z)。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Circuit.blackBox_selfOrthogonal": {
+    "en": "The black-box relation of every real passive circuit f between port banks X and Y is self-orthogonal under the input-minus-output symplectic form.",
+    "zh": "端口组 X 与 Y 之间任意实无源电路 f 的黑箱关系在输入减输出辛形式下均自正交。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.SelfOrthogonal.finrank_eq": {
+    "en": "Every real linear relation R between port banks X and Y that is self-orthogonal under the bank symplectic form has real dimension equal to the total port count X.count + Y.count.",
+    "zh": "端口组 X 与 Y 之间在端口组辛形式下自正交的任意实线性关系 R，其实维数等于物理端口总数 X.count + Y.count。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Circuit.blackBox_lagrangian": {
+    "en": "The black-box relation of every real passive circuit f between port banks X and Y is self-orthogonal and has real dimension X.count + Y.count, forming a real Lagrangian relation.",
+    "zh": "端口组 X 与 Y 之间任意实无源电路 f 的黑箱关系既自正交又具有实维数 X.count + Y.count，构成实拉格朗日线性关系。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.blackBox_respects": {
+    "en": "Two real passive circuit expressions f and g between the same port banks are circuit-equivalent if and only if they have identical black-box linear relations.",
+    "zh": "相同端口组之间的两个实无源电路表达式 f 与 g 电路等价，当且仅当它们具有完全相同的黑箱线性关系。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.CircuitCat.blackBoxQuot_id": {
+    "en": "In the quotient category of real passive circuits CircuitCat, the quotient black-box map sends every identity morphism on bank X to the signal-flow identity relation of width X.width.",
+    "zh": "在实无源电路商范畴 CircuitCat 中，商黑箱映射将端口组 X 上的每个恒等态射映为宽度为 X.width 的信号流恒等关系。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.CircuitCat.blackBoxQuot_comp": {
+    "en": "In the passive circuit quotient category CircuitCat, the quotient black-box map preserves categorical composition as signal-flow relational composition.",
+    "zh": "在无源电路商范畴 CircuitCat 中，商黑箱映射将范畴态射复合保持为信号流关系复合。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.CircuitCat.blackBoxQuot_tensor": {
+    "en": "In the passive circuit quotient category CircuitCat, the quotient black-box map preserves monoidal tensor products as signal-flow tensor products.",
+    "zh": "在无源电路商范畴 CircuitCat 中，商黑箱映射将幺半张量积保持为信号流张量积。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.CircuitCat.blackBoxQuot_braiding": {
+    "en": "In the passive circuit quotient category CircuitCat, the quotient black-box map sends every symmetric monoidal braiding to the signal-flow braiding relation.",
+    "zh": "在无源电路商范畴 CircuitCat 中，商黑箱映射将每个对称幺半辫子同构映为信号流辫子关系。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.CircuitCat.image_lagrangian_passive": {
+    "en": "Every morphism f in the passive circuit quotient category CircuitCat maps under blackBoxQuot to a passive, self-orthogonal real Lagrangian relation of dimension X.count + Y.count.",
+    "zh": "无源电路商范畴 CircuitCat 中的每个态射 f 在 blackBoxQuot 下都映为维数为 X.count + Y.count 的无源自正交实拉格朗日关系。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.CircuitCat.image_passive": {
+    "en": "Every terminal signal pair (x, y) in the image of a morphism f under the symmetric monoidal blackBoxFunctor of CircuitCat satisfies nonnegative net power dissipation 0 ≤ X.portPower(x) - Y.portPower(y).",
+    "zh": "CircuitCat 的对称幺半黑箱函子 blackBoxFunctor 像中任意态射 f 的每个端口信号对 (x, y) 都满足非负净功率耗散 0 ≤ X.portPower(x) - Y.portPower(y)。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Examples.parallelDevice_law": {
+    "en": "For a parallel bank of e nonnegative conductances g in the passive circuit examples, a terminal pair ((v, i), (w, j)) lies in its black-box relation if and only if i = (∑ g(a)) · (v - w) and j = i.",
+    "zh": "在无源电路示例的 e 条非负电导 g 并联器件中，端口对 ((v, i), (w, j)) 属于其黑箱关系当且仅当 i = (∑ g(a)) · (v - w) 且 j = i。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Examples.parallelDevice_power": {
+    "en": "For a parallel bank of e nonnegative conductances g driven at terminal voltages v and w, the passive circuit operates at current i = (∑ g(a)) · (v - w) with dissipated power (∑ g(a)) · (v - w)².",
+    "zh": "对端电压为 v 与 w 的 e 条非负电导 g 并联器件，该无源电路在电流 i = (∑ g(a)) · (v - w) 下运行，耗散功率为 (∑ g(a)) · (v - w)²。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Examples.resistor_law": {
+    "en": "For a single resistor passive circuit with strictly positive resistance r, a terminal pair ((v, i), (w, j)) lies in its black-box relation if and only if v - w = r · i and j = i.",
+    "zh": "对电阻严格为正 r 的单个电阻无源电路，端口对 ((v, i), (w, j)) 属于其黑箱关系当且仅当 v - w = r · i 且 j = i。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Examples.series_resistance": {
+    "en": "For two resistors with strictly positive resistances r and s connected in series as a passive circuit, a terminal pair ((v, i), (w, j)) lies in the black-box relation if and only if v - w = (r + s) · i and j = i.",
+    "zh": "对电阻严格为正的 r 与 s 两个电阻串联构成的无源电路，端口对 ((v, i), (w, j)) 属于其黑箱关系当且仅当 v - w = (r + s) · i 且 j = i。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Examples.parallel_resistance": {
+    "en": "For two resistors with strictly positive resistances r and s connected in parallel as a passive circuit, a terminal pair ((v, i), (w, j)) lies in the black-box relation if and only if v - w = (r⁻¹ + s⁻¹)⁻¹ · i and j = i.",
+    "zh": "对电阻严格为正的 r 与 s 两个电阻并联构成的无源电路，端口对 ((v, i), (w, j)) 属于其黑箱关系当且仅当 v - w = (r⁻¹ + s⁻¹)⁻¹ · i 且 j = i。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Examples.rl_dirichlet": {
+    "en": "For the real active-conductance resistor network rlBranch of an isolated RL branch with strictly positive resistance r, nonnegative inductance l, and frequency w, its Dirichlet energy at boundary voltage v equals (r / (r² + (w · l)²)) · (v(0) - v(1))² / 2 and its behavior is Lagrangian.",
+    "zh": "对电阻严格为正 r、电感非负 l、角频率 w 的孤立 RL 支路实有功电导网络 rlBranch，其在边界电压 v 处的 Dirichlet 能量等于 (r / (r² + (w · l)²)) · (v(0) - v(1))² / 2，且其行为是拉格朗日子空间。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Examples.series_joule": {
+    "en": "For two series resistors with strictly positive resistances r and s carrying through-current i from voltage v + (r + s) · i to v, the passive circuit operates with total Joule dissipation r · i² + s · i² equal to the input minus output port power.",
+    "zh": "对电阻严格为正的 r 与 s 两个串联电阻，在电流 i 从电势 v + (r + s) · i 流向 v 时，该无源电路以总焦耳耗散 r · i² + s · i² 运行，且该值等于输入与输出端口功率之差。"
+  },
+  "ChemPaperLib.Composition.PassiveNetworks.Examples.rl_series_witness": {
+    "en": "For two identical isolated RL active-conductance branches connected in series at frequency w with active conductance g = r / (r² + (w · l)²), the real part of the complex unit-drop current equals g, the series circuit operates from voltage 2 to 0 at current g with dissipation 2g matching Re(2* · j), its terminal pair lies in the composed black-box relation, and the series black-box relation is self-orthogonal.",
+    "zh": "将两条角频率为 w、有功电导 g = r / (r² + (w · l)²) 的相同孤立 RL 有功电导支路串联时，单位压降复电流实部等于 g，串联电路在电势 2 至 0 与电流 g 下以耗散 2g = Re(2* · j) 运行，端口对位于复合黑箱关系中且串联黑箱关系自正交。"
+  }
+}

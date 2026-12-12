@@ -1,10 +1,12 @@
 import { Rich } from "../components/Rich"
 import { useLang } from "../components/LangContext"
+import { assumptionLedgerUrl } from "../lib/data"
 
 const RULES = [1, 2, 3, 4, 5, 6] as const
 
 export function Rigor() {
-  const { t } = useLang()
+  const { lang, t } = useLang()
+  const ledgerHref = assumptionLedgerUrl(lang)
 
   return (
     <section className="wrap section" id="standards">
@@ -22,6 +24,17 @@ export function Rigor() {
             <p>
               <Rich text={t(`rule.${n}.p`)} />
             </p>
+            {n === 3 && ledgerHref && (
+              <a
+                className="rule-link"
+                href={ledgerHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t("rule.3.ledger")}
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </article>
         ))}
       </div>

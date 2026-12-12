@@ -1,0 +1,534 @@
+{
+  "ChemPaperLib.Electrochemistry.NernstPlanck.model_nonempty": {
+    "en": "In the Nernst-Planck ion transport model, the ModelAssumptions record is nonempty, confirming that positive gas constant, temperature, Faraday constant, mobility, and nonzero ionic valence are jointly satisfiable.",
+    "zh": "在 Nernst-Planck 离子输运模型中，ModelAssumptions 前提记录非空，表明正的气体常数、温度、法拉第常数、迁移率与非零离子价态可以同时满足。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstPlanck.idealPotential_gradient": {
+    "en": "Under Nernst-Planck ModelAssumptions, if concentration c and electric potential φ are differentiable at x with derivatives g and p and positive concentration c(x), then the ideal electrochemical potential has derivative R·T·(g / c(x)) + z·F·p at x.",
+    "zh": "在 Nernst-Planck 离子输运模型的 ModelAssumptions 下，若浓度 c 与电势 φ 在 x 处可导且导数分别为 g 和 p，且 c(x) 为正，则理想电化学势在 x 处的导数为 R·T·(g / c(x)) + z·F·p。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstPlanck.flux_from_potential": {
+    "en": "Under Nernst-Planck ModelAssumptions, if c and φ have derivatives g and p at x with positive c(x), then the mobility-driven electrochemical-potential flux plus convective flux c(x)·v equals the explicit Nernst-Planck flux with Einstein diffusivity u·R·T and charge factor z·F/(R·T).",
+    "zh": "在 Nernst-Planck 离子输运模型的 ModelAssumptions 下，若 c 与 φ 在 x 处的导数为 g 和 p 且 c(x) 为正，则由电化学势梯度驱动的迁移通量与对流通量 c(x)·v 之和等于采用 Einstein 扩散系数 u·R·T 与电荷因子 z·F/(R·T) 的显式 Nernst-Planck 通量。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstPlanck.stagnant_flux": {
+    "en": "Under Nernst-Planck ModelAssumptions, at zero convective velocity the Nernst-Planck molar flux equals −D·g − (z·F/(R·T))·D·c·p, combining Fickian diffusion and electric migration.",
+    "zh": "在 Nernst-Planck 离子输运模型的 ModelAssumptions 下，当对流速度为零时，Nernst-Planck 摩尔通量等于 −D·g − (z·F/(R·T))·D·c·p，即纯扩散项与电迁移项之和。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstPlanck.equilibrium_slope": {
+    "en": "Under Nernst-Planck ModelAssumptions, zero convective velocity and zero net molar flux force the local concentration slope g to equal −(z·F/(R·T))·c·p.",
+    "zh": "在 Nernst-Planck 离子输运模型的 ModelAssumptions 下，对流速度为零且净摩尔通量为零蕴含局部浓度梯度 g 等于 −(z·F/(R·T))·c·p。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstPlanck.equilibrium_boltzmann": {
+    "en": "Under Nernst-Planck ModelAssumptions, for globally differentiable positive concentration c and differentiable potential φ with zero stagnant flux everywhere, the concentration obeys the Boltzmann distribution c(x) = c(0)·exp(−(z·F/(R·T))·(φ(x) − φ(0))) at every x.",
+    "zh": "在 Nernst-Planck 离子输运模型的 ModelAssumptions 下，若全局可导的正浓度 c 与可导电势 φ 处处满足静止零通量条件，则对任意位置 x 都有 Boltzmann 分布 c(x) = c(0)·exp(−(z·F/(R·T))·(φ(x) − φ(0)))。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstPlanck.equilibrium_nernst": {
+    "en": "Under Nernst-Planck ModelAssumptions, for globally differentiable positive concentration c and differentiable potential φ with zero stagnant flux everywhere, the potential difference satisfies the Nernst relation φ(x) − φ(0) = R·T·ln(c(0) / c(x)) / (z·F) at every x.",
+    "zh": "在 Nernst-Planck 离子输运模型的 ModelAssumptions 下，若全局可导的正浓度 c 与可导电势 φ 处处满足静止零通量条件，则对任意位置 x 都有 Nernst 电势关系 φ(x) − φ(0) = R·T·ln(c(0) / c(x)) / (z·F)。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstPlanck.ghk_flux": {
+    "en": "In the Nernst-Planck ion transport model, across a slab of positive thickness L with nonzero constant reduced potential slope k·p, a continuous concentration profile s on [0, L] carrying constant stagnant flux J on (0, L) satisfies the Goldman-Hodgkin-Katz formula J = D·(k·p)·(s(0) − s(L)·exp(k·p·L)) / (exp(k·p·L) − 1).",
+    "zh": "在 Nernst-Planck 离子输运模型中，对于正厚度 L 且常数约化电势梯度 k·p 非零的平板区域，若浓度 s 在 [0, L] 上连续且在 (0, L) 上处处具有恒定静止通量 J，则 J 满足 Goldman-Hodgkin-Katz 公式 J = D·(k·p)·(s(0) − s(L)·exp(k·p·L)) / (exp(k·p·L) − 1)。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstPlanck.transportNumbers_sum": {
+    "en": "In the Nernst-Planck ion transport model, for any finite family of ionic species whose conductivity weights z_i²·D_i·c_i have a nonzero sum, the ionic transport numbers sum to 1.",
+    "zh": "在 Nernst-Planck 离子输运模型中，对任意有限多种离子，只要电导权重 z_i²·D_i·c_i 的总和非零，各离子的迁移数之和等于 1。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstPlanck.transportNumber_nonneg": {
+    "en": "In the Nernst-Planck ion transport model, whenever all ionic diffusivities D_i and concentrations c_i are nonnegative, every species has a nonnegative transport number.",
+    "zh": "在 Nernst-Planck 离子输运模型中，只要所有离子的扩散系数 D_i 与浓度 c_i 均非负，每种离子的迁移数均非负。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstPlanck.migrationCurrent_eq": {
+    "en": "In the Nernst-Planck ion transport model, the migration current density of a single species equals the negative of its partial conductivity multiplied by the electric potential slope p.",
+    "zh": "在 Nernst-Planck 离子输运模型中，单一离子物种的电迁移电流密度等于其分电导率的相反数乘以电势梯度 p。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstPlanck.totalMigrationCurrent_eq": {
+    "en": "In the Nernst-Planck ion transport model, the total migration current density of a multi-ion mixture equals the negative of the total ionic conductivity multiplied by the electric potential slope p.",
+    "zh": "在 Nernst-Planck 离子输运模型中，多离子混合体系的总电迁移电流密度等于总离子电导率的相反数乘以电势梯度 p。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstPlanck.partialConductivity_eq_transportNumber_mul": {
+    "en": "In the Nernst-Planck ion transport model, when the sum of conductivity weights z_j²·D_j·c_j is nonzero, each species' partial conductivity equals its transport number times the total conductivity.",
+    "zh": "在 Nernst-Planck 离子输运模型中，当电导权重 z_j²·D_j·c_j 之和非零时，各离子的分电导率等于其迁移数与总电导率之积。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstPlanck.migrationCurrent_eq_transportNumber_mul": {
+    "en": "In the Nernst-Planck ion transport model, when the sum of conductivity weights z_j²·D_j·c_j is nonzero, each species' migration current density equals its transport number times the total migration current density.",
+    "zh": "在 Nernst-Planck 离子输运模型中，当电导权重 z_j²·D_j·c_j 之和非零时，各离子的电迁移电流密度等于其迁移数与总电迁移电流密度之积。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstPlanck.totalMigrationCurrent_ne_zero_iff": {
+    "en": "In the Nernst-Planck ion transport model, assuming the total conductivity is nonnegative, the total migration current density is nonzero if and only if both the total conductivity is strictly positive and the electric potential slope p is nonzero.",
+    "zh": "在 Nernst-Planck 离子输运模型中，在总电导率非负的前提下，总电迁移电流密度非零当且仅当总电导率严格为正且电势梯度 p 非零。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstPlanck.migrationCurrent_fraction": {
+    "en": "In the Nernst-Planck ion transport model, whenever the total migration current density is nonzero, the ratio of species i's migration current density to the total migration current density equals its transport number.",
+    "zh": "在 Nernst-Planck 离子输运模型中，只要总电迁移电流密度非零，物种 i 的电迁移电流密度与总电迁移电流密度之比即为其迁移数。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstPlanck.electroneutral_current": {
+    "en": "In the Nernst-Planck ion transport model, local electroneutrality ∑ z_i·c_i = 0 cancels the convective current term even under nonuniform composition, leaving only the diffusive current −∑ F·z_i·D_i·g_i minus the ohmic migration term κ·p.",
+    "zh": "在 Nernst-Planck 离子输运模型中，局部电中性 ∑ z_i·c_i = 0 即使在浓度不均匀时也会抵消对流电流项，使总电流密度仅剩扩散电流 −∑ F·z_i·D_i·g_i 减去欧姆迁移项 κ·p。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstPlanck.uniform_current": {
+    "en": "In the Nernst-Planck ion transport model, in a spatially uniform electroneutral mixture with zero concentration gradients, the total electric current density reduces to the pure ohmic migration current −κ·p regardless of convective velocity v.",
+    "zh": "在 Nernst-Planck 离子输运模型中，在浓度梯度为零的均匀电中性混合体系内，无论对流速度 v 如何，总电流密度均化简为纯欧姆电迁移电流 −κ·p。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstPlanck.uniform_current_fraction": {
+    "en": "In the Nernst-Planck ion transport model, for a uniform electroneutral mixture with nonzero total migration current, the ratio of species i's migration current to the full Nernst-Planck current equals its transport number.",
+    "zh": "在 Nernst-Planck 离子输运模型中，对于总电迁移电流非零的均匀电中性混合体系，物种 i 的电迁移电流占完整 Nernst-Planck 总电流的比例等于其迁移数。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstPlanck.binary_conductivity": {
+    "en": "In the Nernst-Planck ion transport model, a symmetric binary electrolyte with valences ±z, diffusivities a and b, and common concentration s has total ionic conductivity z²·F²·(a + b)·s / (R·T).",
+    "zh": "在 Nernst-Planck 离子输运模型中，价态为 ±z、扩散系数为 a 与 b、共同浓度为 s 的对称二元电解质的总离子电导率为 z²·F²·(a + b)·s / (R·T)。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstPlanck.binary_salt_flux": {
+    "en": "In the Nernst-Planck ion transport model, for positive diffusivities a and b of oppositely charged ions with equal concentrations, slopes, and stagnant fluxes, eliminating the common migration force yields the ambipolar salt flux −(2·a·b/(a + b))·g with harmonic-mean diffusivity.",
+    "zh": "在 Nernst-Planck 离子输运模型中，当相反电荷离子具有正扩散系数 a 和 b 且浓度、梯度及静止通量相等时，消去公共电迁移力即得具有调和平均扩散系数的双极盐通量 −(2·a·b/(a + b))·g。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstPlanck.binary_salt_flux_of_zero_current": {
+    "en": "Under Nernst-Planck ModelAssumptions, for oppositely charged ions of positive diffusivities a and b in stagnant fluid that satisfy local electroneutrality in a neighborhood of x and zero net electric current at x, their concentrations, concentration derivatives, and molar fluxes at x are equal and equal to −(2·a·b/(a + b))·g_+.",
+    "zh": "在 Nernst-Planck 离子输运模型的 ModelAssumptions 下，若静止流体中具有正扩散系数 a、b 的正负离子在 x 邻域内满足局部电中性且在 x 处净电流为零，则二者在 x 处的浓度、浓度导数与摩尔通量均相等，且等于 −(2·a·b/(a + b))·g_+。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstPlanck.zero_field_slab": {
+    "en": "In the Nernst-Planck ion transport model, under FickDiffusion.ModelAssumptions on a slab of thickness L with boundary concentrations a and b, the steady flux equals D·(a − b) / L at every point x in [0, L].",
+    "zh": "在 Nernst-Planck 离子输运模型中，在厚度为 L、边界浓度为 a 和 b 的 FickDiffusion.ModelAssumptions 下，[0, L] 上每一点 x 的稳态通量均等于 D·(a − b) / L。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstPlanck.limiting_current": {
+    "en": "In the Nernst-Planck ion transport model, under FickDiffusion.ModelAssumptions with positive charge equivalent q and nonnegative surface concentration b, the current density q·J(x) at any x in [0, L] is at most q·(D·a / L), with equality if and only if b = 0.",
+    "zh": "在 Nernst-Planck 离子输运模型中，在 FickDiffusion.ModelAssumptions 下，若电荷当量 q 为正且表面浓度 b 非负，则 [0, L] 上任意 x 处的电流密度 q·J(x) 不超过 q·(D·a / L)，且等号成立当且仅当 b = 0。"
+  },
+  "ChemPaperLib.Electrochemistry.GouyChapman.kappa_eq": {
+    "en": "In the Gouy-Chapman diffuse-layer model under Parameters, the inverse Debye length κ for a symmetric z:z electrolyte equals √(2·z²·F²·c / (ε·R·T)).",
+    "zh": "在 Gouy-Chapman 扩散层模型的 Parameters 下，对称 z:z 电解质的倒数 Debye 长度 κ 等于 √(2·z²·F²·c / (ε·R·T))。"
+  },
+  "ChemPaperLib.Electrochemistry.GouyChapman.kappa_pos": {
+    "en": "In the Gouy-Chapman diffuse-layer model under Parameters, the inverse Debye length κ is strictly positive.",
+    "zh": "在 Gouy-Chapman 扩散层模型的 Parameters 下，倒数 Debye 长度 κ 严格为正。"
+  },
+  "ChemPaperLib.Electrochemistry.GouyChapman.potential_closed_form": {
+    "en": "In the Gouy-Chapman diffuse-layer model under Parameters, the planar diffuse-layer potential for wall potential ψ at distance x equals (4·R·T / (z·F))·artanh(tanh(z·F·ψ / (4·R·T))·exp(−κ·x)).",
+    "zh": "在 Gouy-Chapman 扩散层模型的 Parameters 下，壁面电势为 ψ 时距离 x 处的平面扩散层电势等于 (4·R·T / (z·F))·artanh(tanh(z·F·ψ / (4·R·T))·exp(−κ·x))。"
+  },
+  "ChemPaperLib.Electrochemistry.GouyChapman.potential_one_one": {
+    "en": "In the Gouy-Chapman diffuse-layer model under Parameters with monovalent valence z = 1, the diffuse-layer potential specializes to (4·R·T / F)·artanh(tanh(F·ψ / (4·R·T))·exp(−κ·x)).",
+    "zh": "在 Gouy-Chapman 扩散层模型的 Parameters 且单价条件 z = 1 下，扩散层电势特化为 (4·R·T / F)·artanh(tanh(F·ψ / (4·R·T))·exp(−κ·x))。"
+  },
+  "ChemPaperLib.Electrochemistry.GouyChapman.potential_at_wall": {
+    "en": "In the Gouy-Chapman diffuse-layer model under Parameters, the closed-form diffuse-layer potential reproduces the prescribed electrode potential ψ at the wall x = 0.",
+    "zh": "在 Gouy-Chapman 扩散层模型的 Parameters 下，闭式扩散层电势在壁面 x = 0 处精确取到给定的电极电势 ψ。"
+  },
+  "ChemPaperLib.Electrochemistry.GouyChapman.half_prefactor_at_wall": {
+    "en": "In the Gouy-Chapman diffuse-layer model under Parameters, replacing the 4·(R·T/(z·F)) prefactor of the artanh profile with the half-sized prefactor 2·(R·T/(z·F)) evaluates to ψ / 2 instead of ψ at x = 0.",
+    "zh": "在 Gouy-Chapman 扩散层模型的 Parameters 下，若将 artanh 电势公式中的系数 4·(R·T/(z·F)) 误取为一半 2·(R·T/(z·F))，则在壁面 x = 0 处仅得到 ψ / 2 而非 ψ。"
+  },
+  "ChemPaperLib.Electrochemistry.GouyChapman.potential_hasDerivAt": {
+    "en": "In the Gouy-Chapman diffuse-layer model under Parameters, at every x ≥ 0 the diffuse-layer potential satisfies the decaying-branch first integral with derivative −2·κ·(R·T/(z·F))·sinh(z·F·φ(x)/(2·R·T)).",
+    "zh": "在 Gouy-Chapman 扩散层模型的 Parameters 下，对每个 x ≥ 0，扩散层电势满足衰减分支的首次积分关系，其导数为 −2·κ·(R·T/(z·F))·sinh(z·F·φ(x)/(2·R·T))。"
+  },
+  "ChemPaperLib.Electrochemistry.GouyChapman.potential_second_hasDerivAt": {
+    "en": "In the Gouy-Chapman diffuse-layer model under Parameters, at every x ≥ 0 the spatial derivative of the diffuse-layer potential has derivative (2·z·F·c / ε)·sinh(z·F·φ(x)/(R·T)), satisfying the nonlinear planar Poisson-Boltzmann differential equation.",
+    "zh": "在 Gouy-Chapman 扩散层模型的 Parameters 下，对每个 x ≥ 0，扩散层电势一阶导数的导数等于 (2·z·F·c / ε)·sinh(z·F·φ(x)/(R·T))，满足非线性平面 Poisson-Boltzmann 微分方程。"
+  },
+  "ChemPaperLib.Electrochemistry.GouyChapman.potential_tendsto": {
+    "en": "In the Gouy-Chapman diffuse-layer model under Parameters, the diffuse-layer potential tends to 0 as distance x tends to +∞ for any wall potential ψ.",
+    "zh": "在 Gouy-Chapman 扩散层模型的 Parameters 下，对任意壁面电势 ψ，当距离 x 趋于 +∞ 时扩散层电势趋于 0。"
+  },
+  "ChemPaperLib.Electrochemistry.GouyChapman.potential_deriv_tendsto": {
+    "en": "In the Gouy-Chapman diffuse-layer model under Parameters, the spatial derivative of the diffuse-layer potential tends to 0 as distance x tends to +∞ for any wall potential ψ.",
+    "zh": "在 Gouy-Chapman 扩散层模型的 Parameters 下，对任意壁面电势 ψ，当距离 x 趋于 +∞ 时扩散层电势的空间导数趋于 0。"
+  },
+  "ChemPaperLib.Electrochemistry.GouyChapman.potential_decay_rate": {
+    "en": "In the Gouy-Chapman diffuse-layer model under Parameters, as x tends to +∞, exp(κ·x)·φ(x) tends to the effective far-field amplitude A = 4·(R·T/(z·F))·tanh(ψ/(4·R·T/(z·F))) and exp(κ·x)·φ'(x) tends to −κ·A.",
+    "zh": "在 Gouy-Chapman 扩散层模型的 Parameters 下，当 x 趋于 +∞ 时，exp(κ·x)·φ(x) 趋于远场有效振幅 A = 4·(R·T/(z·F))·tanh(ψ/(4·R·T/(z·F)))，且 exp(κ·x)·φ'(x) 趋于 −κ·A。"
+  },
+  "ChemPaperLib.Electrochemistry.GouyChapman.potential_solves_poissonBoltzmann": {
+    "en": "In the Gouy-Chapman diffuse-layer model under Parameters, the closed-form potential satisfies all conditions of the planar half-space Poisson-Boltzmann boundary-value problem SolvesPoissonBoltzmann for every wall potential ψ.",
+    "zh": "在 Gouy-Chapman 扩散层模型的 Parameters 下，闭式电势对任意壁面电势 ψ 均满足平面半空间 Poisson-Boltzmann 边值问题 SolvesPoissonBoltzmann 的全部条件。"
+  },
+  "ChemPaperLib.Electrochemistry.GouyChapman.grahame": {
+    "en": "In the Gouy-Chapman diffuse-layer model under Parameters, the electrode surface charge density obeys the Grahame equation σ(ψ) = √(8·R·T·ε·c)·sinh(z·F·ψ / (2·R·T)).",
+    "zh": "在 Gouy-Chapman 扩散层模型的 Parameters 下，电极表面电荷密度满足 Grahame 方程 σ(ψ) = √(8·R·T·ε·c)·sinh(z·F·ψ / (2·R·T))。"
+  },
+  "ChemPaperLib.Electrochemistry.GouyChapman.grahame_one_one": {
+    "en": "In the Gouy-Chapman diffuse-layer model under Parameters with z = 1, the Grahame surface charge equation specializes to σ(ψ) = √(8·R·T·ε·c)·sinh(F·ψ / (2·R·T)).",
+    "zh": "在 Gouy-Chapman 扩散层模型的 Parameters 且 z = 1 条件下，Grahame 表面电荷方程特化为 σ(ψ) = √(8·R·T·ε·c)·sinh(F·ψ / (2·R·T))。"
+  },
+  "ChemPaperLib.Electrochemistry.GouyChapman.surfaceCharge_neg": {
+    "en": "In the Gouy-Chapman diffuse-layer model under Parameters, the surface charge density is an odd function of wall potential, satisfying σ(−ψ) = −σ(ψ).",
+    "zh": "在 Gouy-Chapman 扩散层模型的 Parameters 下，表面电荷密度是壁面电势的奇函数，满足 σ(−ψ) = −σ(ψ)。"
+  },
+  "ChemPaperLib.Electrochemistry.GouyChapman.surfaceCharge_zero": {
+    "en": "In the Gouy-Chapman diffuse-layer model under Parameters, the electrode surface charge density vanishes at zero wall potential.",
+    "zh": "在 Gouy-Chapman 扩散层模型的 Parameters 下，壁面电势为零时电极表面电荷密度为零。"
+  },
+  "ChemPaperLib.Electrochemistry.GouyChapman.surfaceCharge_eq_zero_iff": {
+    "en": "In the Gouy-Chapman diffuse-layer model under Parameters, the electrode surface charge density equals zero if and only if the wall potential ψ equals zero.",
+    "zh": "在 Gouy-Chapman 扩散层模型的 Parameters 下，电极表面电荷密度为零当且仅当壁面电势 ψ 为零。"
+  },
+  "ChemPaperLib.Electrochemistry.GouyChapman.surfaceCharge_hasDerivAt": {
+    "en": "In the Gouy-Chapman diffuse-layer model under Parameters, the surface charge density σ is differentiable at every wall potential ψ with derivative ε·κ·cosh(z·F·ψ / (2·R·T)).",
+    "zh": "在 Gouy-Chapman 扩散层模型的 Parameters 下，表面电荷密度 σ 在任意壁面电势 ψ 处可导，导数为 ε·κ·cosh(z·F·ψ / (2·R·T))。"
+  },
+  "ChemPaperLib.Electrochemistry.GouyChapman.differentialCapacitance_eq": {
+    "en": "In the Gouy-Chapman diffuse-layer model under Parameters, the differential capacitance per unit area equals ε·κ·cosh(z·F·ψ / (2·R·T)) at every wall potential ψ.",
+    "zh": "在 Gouy-Chapman 扩散层模型的 Parameters 下，单位面积微分电容在任意壁面电势 ψ 处等于 ε·κ·cosh(z·F·ψ / (2·R·T))。"
+  },
+  "ChemPaperLib.Electrochemistry.GouyChapman.differentialCapacitance_neg": {
+    "en": "In the Gouy-Chapman diffuse-layer model under Parameters, the differential capacitance is an even function of wall potential, satisfying C_d(−ψ) = C_d(ψ).",
+    "zh": "在 Gouy-Chapman 扩散层模型的 Parameters 下，微分电容是壁面电势的偶函数，满足 C_d(−ψ) = C_d(ψ)。"
+  },
+  "ChemPaperLib.Electrochemistry.GouyChapman.differentialCapacitance_zero": {
+    "en": "In the Gouy-Chapman diffuse-layer model under Parameters, the differential capacitance at zero wall potential equals the linear Debye-Hückel value ε·κ.",
+    "zh": "在 Gouy-Chapman 扩散层模型的 Parameters 下，零壁面电势处的微分电容等于线性 Debye-Hückel 电容 ε·κ。"
+  },
+  "ChemPaperLib.Electrochemistry.GouyChapman.differentialCapacitance_min": {
+    "en": "In the Gouy-Chapman diffuse-layer model under Parameters, the differential capacitance attains its global minimum at zero wall potential, so C_d(0) ≤ C_d(ψ) for every ψ.",
+    "zh": "在 Gouy-Chapman 扩散层模型的 Parameters 下，微分电容在零壁面电势处取得全局最小值，即对任意 ψ 均有 C_d(0) ≤ C_d(ψ)。"
+  },
+  "ChemPaperLib.Electrochemistry.GouyChapman.differentialCapacitance_eq_min_iff": {
+    "en": "In the Gouy-Chapman diffuse-layer model under Parameters, the differential capacitance equals its minimum value C_d(0) if and only if the wall potential ψ is zero.",
+    "zh": "在 Gouy-Chapman 扩散层模型的 Parameters 下，微分电容等于其最小值 C_d(0) 当且仅当壁面电势 ψ 为零。"
+  },
+  "ChemPaperLib.Electrochemistry.DonnanEquilibrium.ionEquilibrium_iff_potential": {
+    "en": "In the Donnan membrane equilibrium model, for positive inside and outside concentrations c_in and c_out and nonzero z·F, electrochemical equilibrium IonEquilibrium holds if and only if the membrane potential φ_in − φ_out equals (R·T / (z·F))·ln(c_out / c_in).",
+    "zh": "在 Donnan 膜平衡模型中，对正的内外浓度 c_in、c_out 与非零 z·F，跨膜电化学平衡 IonEquilibrium 成立当且仅当膜电势 φ_in − φ_out 等于 (R·T / (z·F))·ln(c_out / c_in)。"
+  },
+  "ChemPaperLib.Electrochemistry.DonnanEquilibrium.potential_from_both_ions": {
+    "en": "In the Donnan membrane equilibrium model, when positive cation and anion concentrations of valences +z and −z (with positive z and F) are both at electrochemical equilibrium across the membrane, both ions yield the same membrane potential φ_in − φ_out with opposite charge signs.",
+    "zh": "在 Donnan 膜平衡模型中，当正的价态 z、F 下价态为 +z 与 −z 的正浓度阴阳离子均满足跨膜电化学平衡时，两种离子以相反电荷符号给出相同的膜电势 φ_in − φ_out。"
+  },
+  "ChemPaperLib.Electrochemistry.DonnanEquilibrium.valence_power_product": {
+    "en": "In the Donnan membrane equilibrium model, for positive ion concentrations and nonzero R·T, if a cation of valence a·z and an anion of valence −b·z (with natural numbers a, b) are both in IonEquilibrium across the membrane, then p^b · n^a = p_out^b · n_out^a.",
+    "zh": "在 Donnan 膜平衡模型中，对正离子浓度与非零 R·T，若价态为 a·z 的阳离子与价态为 −b·z 的阴离子（a、b 为自然数）均处于跨膜 IonEquilibrium，则满足 p^b · n^a = p_out^b · n_out^a。"
+  },
+  "ChemPaperLib.Electrochemistry.DonnanEquilibrium.symmetric_product": {
+    "en": "In the Donnan membrane equilibrium model, for a symmetric 1:1 electrolyte of valences ±z with positive concentrations and nonzero R·T, dual-ion IonEquilibrium enforces the equal-product law p·n = p_out·n_out.",
+    "zh": "在 Donnan 膜平衡模型中，对正浓度且 R·T 非零的 ±z 对称 1:1 电解质，阴阳离子同时满足 IonEquilibrium 蕴含浓度乘积相等律 p·n = p_out·n_out。"
+  },
+  "ChemPaperLib.Electrochemistry.DonnanEquilibrium.equilibrium_composition": {
+    "en": "In the Donnan membrane equilibrium model, for any positive reservoir salt concentration s and any real signed immobile charge density q, the explicit pair (cation(s, q), anion(s, q)) satisfies IsComposition (positivity, electroneutrality p + q = n, and p·n = s²).",
+    "zh": "在 Donnan 膜平衡模型中，对任意正外液盐浓度 s 与任意实数带符号固定电荷密度 q，显式浓度对 (cation(s, q), anion(s, q)) 满足 IsComposition（正性、电中性 p + q = n 与乘积律 p·n = s²）。"
+  },
+  "ChemPaperLib.Electrochemistry.DonnanEquilibrium.composition_eq": {
+    "en": "In the Donnan membrane equilibrium model, any concentration pair (p, n) satisfying IsComposition for reservoir concentration s and fixed charge q must equal (cation(s, q), anion(s, q)).",
+    "zh": "在 Donnan 膜平衡模型中，对给定外液浓度 s 与固定电荷 q，任何满足 IsComposition 的浓度对 (p, n) 必然等于 (cation(s, q), anion(s, q))。"
+  },
+  "ChemPaperLib.Electrochemistry.DonnanEquilibrium.existsUnique_composition": {
+    "en": "In the Donnan membrane equilibrium model, for every positive reservoir concentration s and every real signed immobile charge q, there exists a unique internal concentration pair satisfying IsComposition.",
+    "zh": "在 Donnan 膜平衡模型中，对每个正外液浓度 s 与每个实数带符号固定电荷 q，存在唯一满足 IsComposition 的膜内浓度对。"
+  },
+  "ChemPaperLib.Electrochemistry.DonnanEquilibrium.partitionRatio_formula": {
+    "en": "In the Donnan membrane equilibrium model, the cation partition ratio equals (−q + √(q² + 4·s²)) / (2·s) for all real s and q.",
+    "zh": "在 Donnan 膜平衡模型中，对任意实数 s 与 q，阳离子分配比等于 (−q + √(q² + 4·s²)) / (2·s)。"
+  },
+  "ChemPaperLib.Electrochemistry.DonnanEquilibrium.partitionRatio_neg": {
+    "en": "In the Donnan membrane equilibrium model, for positive reservoir concentration s, reversing the sign of the immobile charge q reciprocates the cation partition ratio: partitionRatio(s, −q) = (partitionRatio(s, q))⁻¹.",
+    "zh": "在 Donnan 膜平衡模型中，当外液浓度 s 为正时，反转固定电荷 q 的符号会使阳离子分配比取倒数：partitionRatio(s, −q) = (partitionRatio(s, q))⁻¹。"
+  },
+  "ChemPaperLib.Electrochemistry.DonnanEquilibrium.partitionRatio_hasDerivAt": {
+    "en": "In the Donnan membrane equilibrium model, for positive reservoir concentration s, the cation partition ratio is differentiable with respect to immobile charge q with derivative (q / √(q² + 4·s²) − 1) / (2·s).",
+    "zh": "在 Donnan 膜平衡模型中，当外液浓度 s 为正时，阳离子分配比关于固定电荷 q 可导，导数为 (q / √(q² + 4·s²) − 1) / (2·s)。"
+  },
+  "ChemPaperLib.Electrochemistry.DonnanEquilibrium.partitionRatio_strictAnti": {
+    "en": "In the Donnan membrane equilibrium model, for any positive reservoir concentration s, the cation partition ratio is strictly decreasing as a function of the signed immobile charge q.",
+    "zh": "在 Donnan 膜平衡模型中，对任意正外液浓度 s，阳离子分配比关于带符号固定电荷 q 严格单调递减。"
+  },
+  "ChemPaperLib.Electrochemistry.DonnanEquilibrium.potential_eq_of_equilibrium": {
+    "en": "In the Donnan membrane equilibrium model, for positive s, p, n, nonzero R·T and F, internal electroneutrality p + q = n, and monovalent cation and anion IonEquilibrium against reservoir concentration s, the membrane potential φ_in − φ_out equals the explicit Donnan potential formula.",
+    "zh": "在 Donnan 膜平衡模型中，当 s、p、n 为正，R·T 与 F 非零，且单价阴阳离子相对于外液浓度 s 均满足 IonEquilibrium 与膜内电中性 p + q = n 时，膜电势 φ_in − φ_out 等于显式 Donnan 电势公式。"
+  },
+  "ChemPaperLib.Electrochemistry.DonnanEquilibrium.explicit_ion_equilibria": {
+    "en": "In the Donnan membrane equilibrium model, for positive s and nonzero F, the explicit concentrations cation(s, q) and anion(s, q) together with interior potential φ_out + potential(R, T, F, s, q) satisfy IonEquilibrium for both monovalent ions at any exterior potential φ_out.",
+    "zh": "在 Donnan 膜平衡模型中，当 s 为正且 F 非零时，显式浓度 cation(s, q)、anion(s, q) 与膜内电势 φ_out + potential(R, T, F, s, q) 在任意外液参考电势 φ_out 下同时满足两种单价离子的 IonEquilibrium。"
+  },
+  "ChemPaperLib.Electrochemistry.DonnanEquilibrium.potential_eq_zero_iff": {
+    "en": "In the Donnan membrane equilibrium model, for positive reservoir concentration s and nonzero R·T and F, the explicit Donnan membrane potential equals zero if and only if the immobile charge q equals zero.",
+    "zh": "在 Donnan 膜平衡模型中，当外液浓度 s 为正且 R·T、F 非零时，显式 Donnan 膜电势为零当且仅当固定电荷 q 为零。"
+  },
+  "ChemPaperLib.Electrochemistry.DonnanEquilibrium.modelAssumptions_bridge": {
+    "en": "In the Donnan membrane equilibrium model, under ModelAssumptions for an ideal 1:1 electrolyte, the internal concentrations equal (cation(s, q), anion(s, q)) and the membrane potential φ_in − φ_out vanishes if and only if the immobile charge q is zero.",
+    "zh": "在 Donnan 膜平衡模型的理想 1:1 电解质 ModelAssumptions 下，膜内离子浓度等于 (cation(s, q), anion(s, q))，且膜电势 φ_in − φ_out 为零当且仅当固定电荷 q 为零。"
+  },
+  "ChemPaperLib.Electrochemistry.DonnanEquilibrium.osmoticExcess_formula": {
+    "en": "In the Donnan membrane equilibrium model, the ideal mobile-ion osmotic pressure excess equals R·T·(√(q² + 4·s²) − 2·s) for all real R, T, s, and q.",
+    "zh": "在 Donnan 膜平衡模型中，对任意实数 R、T、s 与 q，理想可动离子的渗透压差等于 R·T·(√(q² + 4·s²) − 2·s)。"
+  },
+  "ChemPaperLib.Electrochemistry.DonnanEquilibrium.osmoticExcess_lt_iff_abs_lt": {
+    "en": "In the Donnan membrane equilibrium model, for positive R·T, the osmotic pressure excess at immobile charge q_1 is strictly less than at q_2 if and only if |q_1| is strictly less than |q_2|.",
+    "zh": "在 Donnan 膜平衡模型中，当 R·T 为正时，固定电荷 q_1 对应的渗透压差严格小于 q_2 对应的渗透压差当且仅当 |q_1| 严格小于 |q_2|。"
+  },
+  "ChemPaperLib.Electrochemistry.DonnanEquilibrium.osmoticExcess_pos_iff": {
+    "en": "In the Donnan membrane equilibrium model, for positive reservoir concentration s and positive R·T, the osmotic pressure excess is strictly positive if and only if the immobile charge q is nonzero.",
+    "zh": "在 Donnan 膜平衡模型中，当外液浓度 s 与 R·T 均为正时，渗透压差严格为正当且仅当固定电荷 q 非零。"
+  },
+  "ChemPaperLib.Electrochemistry.DonnanEquilibrium.osmoticExcess_eq_zero_iff": {
+    "en": "In the Donnan membrane equilibrium model, for positive reservoir concentration s and positive R·T, the osmotic pressure excess equals zero if and only if the immobile charge q equals zero.",
+    "zh": "在 Donnan 膜平衡模型中，当外液浓度 s 与 R·T 均为正时，渗透压差为零当且仅当固定电荷 q 为零。"
+  },
+  "ChemPaperLib.Electrochemistry.DonnanEquilibrium.partitionRatio_tendsto_one": {
+    "en": "In the Donnan membrane equilibrium model, for any fixed immobile charge q, the cation partition ratio tends to 1 as the reservoir salt concentration s tends to +∞.",
+    "zh": "在 Donnan 膜平衡模型中，对任意给定固定电荷 q，当外液盐浓度 s 趋于 +∞ 时阳离子分配比趋于 1。"
+  },
+  "ChemPaperLib.Electrochemistry.DonnanEquilibrium.potential_tendsto_zero": {
+    "en": "In the Donnan membrane equilibrium model, for any fixed R, T, F, and immobile charge q, the Donnan membrane potential tends to 0 as the reservoir salt concentration s tends to +∞.",
+    "zh": "在 Donnan 膜平衡模型中，对任意给定的 R、T、F 与固定电荷 q，当外液盐浓度 s 趋于 +∞ 时 Donnan 膜电势趋于 0。"
+  },
+  "ChemPaperLib.Electrochemistry.DonnanEquilibrium.modelAssumptions_nonempty": {
+    "en": "In the Donnan membrane equilibrium model, the ModelAssumptions record is inhabited by an explicit unit-parameter equilibrium state, showing consistency of the assumptions.",
+    "zh": "在 Donnan 膜平衡模型中，存在显式单位参数平衡态满足 ModelAssumptions，证明该模型前提相容非空。"
+  },
+  "ChemPaperLib.Electrochemistry.KohlrauschConductivity.conductivity_div_concentration": {
+    "en": "In the Kohlrausch and Debye-Hückel-Onsager conductivity model, for any nonzero formula concentration c, dividing the ionic conductivity by c equals the stoichiometric molar conductivity sum ∑ ν_i·|z_i|·F·u_i.",
+    "zh": "在 Kohlrausch 与 Debye-Hückel-Onsager 电导率模型中，对任意非零化学式浓度 c，离子电导率除以 c 等于化学计量摩尔电导率之和 ∑ ν_i·|z_i|·F·u_i。"
+  },
+  "ChemPaperLib.Electrochemistry.KohlrauschConductivity.independent_migration": {
+    "en": "In the Kohlrausch and Debye-Hückel-Onsager conductivity model, if each ionic mobility u(c)_i tends to u_0,i as c approaches 0 from above, then the molar conductivity κ(c) / c tends to the independent-migration limit ∑ ν_i·|z_i|·F·u_0,i.",
+    "zh": "在 Kohlrausch 与 Debye-Hückel-Onsager 电导率模型中，若各离子迁移率 u(c)_i 在 c 从右侧趋于 0 时趋于 u_0,i，则摩尔电导率 κ(c) / c 趋于离子独立移动极限 ∑ ν_i·|z_i|·F·u_0,i。"
+  },
+  "ChemPaperLib.Electrochemistry.KohlrauschConductivity.binary_independent_migration": {
+    "en": "In the Kohlrausch and Debye-Hückel-Onsager conductivity model, for a two-ion electrolyte whose mobilities converge as c approaches 0 from above, the molar conductivity converges to the binary limit ν_0·λ_0 + ν_1·λ_1.",
+    "zh": "在 Kohlrausch 与 Debye-Hückel-Onsager 电导率模型中，对迁移率在 c 从右侧趋于 0 时收敛的二元电解质，摩尔电导率收敛到二元极限 ν_0·λ_0 + ν_1·λ_1。"
+  },
+  "ChemPaperLib.Electrochemistry.KohlrauschConductivity.weak_electrolyte_difference": {
+    "en": "In the Kohlrausch and Debye-Hückel-Onsager conductivity model, the limiting molar conductivity of a 1:1 weak acid HA equals the sum of those of HCl and NaA minus that of NaCl by cancellation of the chloride and sodium contributions.",
+    "zh": "在 Kohlrausch 与 Debye-Hückel-Onsager 电导率模型中，1:1 弱酸 HA 的极限摩尔电导率等于 HCl 与 NaA 的极限摩尔电导率之和减去 NaCl 的极限摩尔电导率，其中氯离子与钠离子贡献相互抵消。"
+  },
+  "ChemPaperLib.Electrochemistry.KohlrauschConductivity.transport_number_tendsto": {
+    "en": "In the Kohlrausch and Debye-Hückel-Onsager conductivity model, if each mobility converges to u_0,j as c approaches 0 from above and the limiting molar conductivity sum is nonzero, then species i's current fraction tends to its limiting transport number ν_i·λ_0,i / Λ_0.",
+    "zh": "在 Kohlrausch 与 Debye-Hückel-Onsager 电导率模型中，若各离子迁移率在 c 从右侧趋于 0 时趋于 u_0,j 且极限摩尔电导率之和非零，则物种 i 的电流份额趋于其极限迁移数 ν_i·λ_0,i / Λ_0。"
+  },
+  "ChemPaperLib.Electrochemistry.KohlrauschConductivity.limiting_transport_numbers_sum": {
+    "en": "In the Kohlrausch and Debye-Hückel-Onsager conductivity model, the two limiting transport numbers of a binary electrolyte sum to 1 whenever the binary limiting molar conductivity ν_+·λ_+ + ν_-·λ_- is nonzero.",
+    "zh": "在 Kohlrausch 与 Debye-Hückel-Onsager 电导率模型中，只要二元极限摩尔电导率 ν_+·λ_+ + ν_-·λ_- 非零，二元电解质的两个极限迁移数之和等于 1。"
+  },
+  "ChemPaperLib.Electrochemistry.KohlrauschConductivity.screening_along_dilution": {
+    "en": "In the Kohlrausch and Debye-Hückel-Onsager conductivity model, for positive permittivity ε and thermal energy and nonnegative concentration c, scaling all ionic number densities by c scales the inverse Debye length by √c.",
+    "zh": "在 Kohlrausch 与 Debye-Hückel-Onsager 电导率模型中，当介电常数 ε 与热能均为正且浓度 c 非负时，将所有离子数密度按比例 c 缩放会使倒数 Debye 长度按 √c 缩放。"
+  },
+  "ChemPaperLib.Electrochemistry.KohlrauschConductivity.molarSum_corrected": {
+    "en": "In the Kohlrausch and Debye-Hückel-Onsager conductivity model, under FirstOrderResponse at inverse Debye length k, the molar conductivity sum equals the free-ion sum Λ_0 minus the electrophoretic decrement (∑ ν_i·|z_i|·F·a_i)·k minus the relaxation decrement Λ_0·(b·k).",
+    "zh": "在 Kohlrausch 与 Debye-Hückel-Onsager 电导率模型中，在倒数 Debye 长度 k 处的 FirstOrderResponse 假设下，摩尔电导率总和等于自由离子极限 Λ_0 减去电泳阻滞项 (∑ ν_i·|z_i|·F·a_i)·k 与松弛场项 Λ_0·(b·k)。"
+  },
+  "ChemPaperLib.Electrochemistry.KohlrauschConductivity.debye_huckel_onsager": {
+    "en": "In the Kohlrausch and Debye-Hückel-Onsager conductivity model, for positive permittivity, thermal energy, and concentration c under FirstOrderResponse evaluated at the concentration-dependent inverse Debye length, the molar conductivity κ / c equals the Onsager limiting law Λ_0 − (A + B·Λ_0)·√c with A = (∑ ν_i·|z_i|·F·a_i)·K and B = b·K.",
+    "zh": "在 Kohlrausch 与 Debye-Hückel-Onsager 电导率模型中，当介电常数、热能与浓度 c 均为正且在依赖浓度的倒数 Debye 长度处满足 FirstOrderResponse 时，摩尔电导率 κ / c 等于 Onsager 极限定律 Λ_0 − (A + B·Λ_0)·√c，其中 A = (∑ ν_i·|z_i|·F·a_i)·K、B = b·K。"
+  },
+  "ChemPaperLib.Electrochemistry.KohlrauschConductivity.onsagerLine_hasDerivAt": {
+    "en": "In the Kohlrausch and Debye-Hückel-Onsager conductivity model, the Onsager line Λ_0 − (A + B·Λ_0)·x has constant derivative −(A + B·Λ_0) at every x.",
+    "zh": "在 Kohlrausch 与 Debye-Hückel-Onsager 电导率模型中，Onsager 直线 Λ_0 − (A + B·Λ_0)·x 在任意 x 处具有常导数 −(A + B·Λ_0)。"
+  },
+  "ChemPaperLib.Electrochemistry.KohlrauschConductivity.onsagerConductivity_hasDerivAt": {
+    "en": "In the Kohlrausch and Debye-Hückel-Onsager conductivity model, at every positive concentration c the Onsager molar conductivity has derivative −(A + B·Λ_0) / (2·√c) with respect to c.",
+    "zh": "在 Kohlrausch 与 Debye-Hückel-Onsager 电导率模型中，对任意正浓度 c，Onsager 摩尔电导率关于浓度 c 的导数为 −(A + B·Λ_0) / (2·√c)。"
+  },
+  "ChemPaperLib.Electrochemistry.KohlrauschConductivity.onsager_slopes_neg": {
+    "en": "In the Kohlrausch and Debye-Hückel-Onsager conductivity model, when Λ_0, A, and c are strictly positive and B is nonnegative, the derivatives of the Onsager molar conductivity with respect to both √c and c are strictly negative.",
+    "zh": "在 Kohlrausch 与 Debye-Hückel-Onsager 电导率模型中，当 Λ_0、A 与 c 严格为正且 B 非负时，Onsager 摩尔电导率关于 √c 和关于 c 的导数均严格为负。"
+  },
+  "ChemPaperLib.Electrochemistry.KohlrauschConductivity.slope_from_ionic_parameters": {
+    "en": "In the Kohlrausch and Debye-Hückel-Onsager conductivity model, for a nonempty finite set of charged species with positive permittivity, thermal energy, elementary charge, unit-conversion factor, Faraday constant, stoichiometries, free-ion mobilities, and drag responses, and nonnegative relaxation factor b, the derived Onsager slope −(A + B·Λ_0) is strictly negative.",
+    "zh": "在 Kohlrausch 与 Debye-Hückel-Onsager 电导率模型中，对非空有限种带电离子，若介电常数、热能、元电荷、浓度换算因子、法拉第常数、化学计量数、自由离子迁移率与电泳阻滞系数均为正且松弛系数 b 非负，则导出的 Onsager 斜率 −(A + B·Λ_0) 严格为负。"
+  },
+  "ChemPaperLib.Electrochemistry.KohlrauschConductivity.onsager_physical_bounds": {
+    "en": "In the Kohlrausch and Debye-Hückel-Onsager conductivity model, for positive Λ_0, A + B·Λ_0, and c, the Onsager molar conductivity lies strictly between 0 and Λ_0 if and only if c is strictly less than (Λ_0 / (A + B·Λ_0))².",
+    "zh": "在 Kohlrausch 与 Debye-Hückel-Onsager 电导率模型中，当 Λ_0、A + B·Λ_0 与 c 均为正时，Onsager 摩尔电导率严格介于 0 与 Λ_0 之间当且仅当 c 严格小于 (Λ_0 / (A + B·Λ_0))²。"
+  },
+  "ChemPaperLib.Electrochemistry.KohlrauschConductivity.onsagerLine_strictAntiOn": {
+    "en": "In the Kohlrausch and Debye-Hückel-Onsager conductivity model, when A + B·Λ_0 is strictly positive, the Onsager line is strictly decreasing on the open interval (0, Λ_0 / (A + B·Λ_0)).",
+    "zh": "在 Kohlrausch 与 Debye-Hückel-Onsager 电导率模型中，当 A + B·Λ_0 严格为正时，Onsager 直线在开区间 (0, Λ_0 / (A + B·Λ_0)) 上严格单调递减。"
+  },
+  "ChemPaperLib.Electrochemistry.KohlrauschConductivity.onsagerConductivity_strictAntiOn": {
+    "en": "In the Kohlrausch and Debye-Hückel-Onsager conductivity model, when A + B·Λ_0 is strictly positive, the Onsager molar conductivity is strictly decreasing as a function of concentration c on the open interval (0, (Λ_0 / (A + B·Λ_0))²).",
+    "zh": "在 Kohlrausch 与 Debye-Hückel-Onsager 电导率模型中，当 A + B·Λ_0 严格为正时，Onsager 摩尔电导率作为浓度 c 的函数在开区间 (0, (Λ_0 / (A + B·Λ_0))²) 上严格单调递减。"
+  },
+  "ChemPaperLib.Electrochemistry.KohlrauschConductivity.onsager_ratio_tendsto": {
+    "en": "In the Kohlrausch and Debye-Hückel-Onsager conductivity model, for any nonzero limiting molar conductivity Λ_0, the ratio Λ(c) / Λ_0 of the Onsager formula tends to 1 as concentration c approaches 0 from above.",
+    "zh": "在 Kohlrausch 与 Debye-Hückel-Onsager 电导率模型中，对任意非零极限摩尔电导率 Λ_0，当浓度 c 从右侧趋于 0 时，Onsager 摩尔电导率比值 Λ(c) / Λ_0 趋于 1。"
+  },
+  "ChemPaperLib.Electrochemistry.KohlrauschConductivity.onsager_normalized_decrement": {
+    "en": "In the Kohlrausch and Debye-Hückel-Onsager conductivity model, for any nonzero Λ_0 and positive concentration c, the normalized conductivity decrement (1 − Λ(c) / Λ_0) / √c equals the constant A / Λ_0 + B.",
+    "zh": "在 Kohlrausch 与 Debye-Hückel-Onsager 电导率模型中，对任意非零 Λ_0 与正浓度 c，归一化电导率降幅 (1 − Λ(c) / Λ_0) / √c 恒等于常数 A / Λ_0 + B。"
+  },
+  "ChemPaperLib.Electrochemistry.WarburgImpedance.waveNumber_sq": {
+    "en": "In the semi-infinite Warburg impedance model, for positive diffusivity D and positive angular frequency ω, the complex spatial wave number k = √(ω / (2·D))·(1 + i) satisfies k² = i·ω / D.",
+    "zh": "在半无限扩散 Warburg 阻抗模型中，对正扩散系数 D 与正角频率 ω，复空间波数 k = √(ω / (2·D))·(1 + i) 满足 k² = i·ω / D。"
+  },
+  "ChemPaperLib.Electrochemistry.WarburgImpedance.concentration_hasDerivAt": {
+    "en": "In the semi-infinite Warburg impedance model, the decaying harmonic concentration phasor c·exp(−k·x) has spatial derivative −k times itself at every x.",
+    "zh": "在半无限扩散 Warburg 阻抗模型中，衰减谐波浓度相量 c·exp(−k·x) 在任意位置 x 处的空间导数等于 −k 乘以其自身。"
+  },
+  "ChemPaperLib.Electrochemistry.WarburgImpedance.harmonic_diffusion": {
+    "en": "In the semi-infinite Warburg impedance model, for positive D and ω, the decaying concentration phasor satisfies the harmonic Fick diffusion equation i·ω·C(x) = D·C''(x) at every x.",
+    "zh": "在半无限扩散 Warburg 阻抗模型中，对正的 D 与 ω，衰减浓度相量在任意位置 x 处满足谐波 Fick 扩散方程 i·ω·C(x) = D·C''(x)。"
+  },
+  "ChemPaperLib.Electrochemistry.WarburgImpedance.concentration_boundary": {
+    "en": "In the semi-infinite Warburg impedance model, the decaying concentration phasor equals c at the electrode x = 0 and has modulus ‖c‖·exp(−√(ω / (2·D))·x) at every x.",
+    "zh": "在半无限扩散 Warburg 阻抗模型中，衰减浓度相量在电极 x = 0 处等于 c，且在任意 x 处的模长为 ‖c‖·exp(−√(ω / (2·D))·x)。"
+  },
+  "ChemPaperLib.Electrochemistry.WarburgImpedance.concentration_decay": {
+    "en": "In the semi-infinite Warburg impedance model, for positive diffusivity D and positive angular frequency ω, the decaying concentration phasor tends to 0 as distance x tends to +∞.",
+    "zh": "在半无限扩散 Warburg 阻抗模型中，对正扩散系数 D 与正角频率 ω，衰减浓度相量在距离 x 趋于 +∞ 时趋于 0。"
+  },
+  "ChemPaperLib.Electrochemistry.WarburgImpedance.concentration_unique": {
+    "en": "In the semi-infinite Warburg impedance model, for positive D and ω, any complex profile continuous on [0, +∞) with surface value c, far-field limit 0, and derivatives satisfying the harmonic diffusion equation on (0, +∞) agrees identically on [0, +∞) with the decaying exponential solution.",
+    "zh": "在半无限扩散 Warburg 阻抗模型中，对正的 D 与 ω，任意在 [0, +∞) 上连续、电极面取值为 c、远场趋于 0 且在 (0, +∞) 上满足谐波扩散方程的复浓度分布，在 [0, +∞) 上必与衰减指数解完全一致。"
+  },
+  "ChemPaperLib.Electrochemistry.WarburgImpedance.surfaceFlux_eq": {
+    "en": "In the semi-infinite Warburg impedance model, for positive D and ω, the outward surface diffusion flux phasor equals √(ω·D / 2)·(1 + i)·c.",
+    "zh": "在半无限扩散 Warburg 阻抗模型中，对正的 D 与 ω，电极表面向外扩散通量相量等于 √(ω·D / 2)·(1 + i)·c。"
+  },
+  "ChemPaperLib.Electrochemistry.WarburgImpedance.surfaceFlux_eq_principal_sqrt": {
+    "en": "In the semi-infinite Warburg impedance model, for positive D and ω, the outward surface diffusion flux phasor equals the principal complex square root √(i·ω·D) multiplied by the surface concentration phasor c.",
+    "zh": "在半无限扩散 Warburg 阻抗模型中，对正的 D 与 ω，电极表面向外扩散通量相量等于复主平方根 √(i·ω·D) 乘以表面浓度相量 c。"
+  },
+  "ChemPaperLib.Electrochemistry.WarburgImpedance.surfaceFlux_bijective": {
+    "en": "In the semi-infinite Warburg impedance model, for positive diffusivity D and positive angular frequency ω, the surface flux map from surface concentration phasors to flux phasors is bijective.",
+    "zh": "在半无限扩散 Warburg 阻抗模型中，对正扩散系数 D 与正角频率 ω，从表面浓度相量到表面通量相量的映射是双射。"
+  },
+  "ChemPaperLib.Electrochemistry.WarburgImpedance.nernst_linearization": {
+    "en": "In the semi-infinite Warburg impedance model under ModelAssumptions, the directional derivative at t = 0 of the ideal Nernst potential along bulk concentration perturbations (u, v) equals (R·T / (n·F))·(u / C_O − v / C_R).",
+    "zh": "在半无限扩散 Warburg 阻抗模型的 ModelAssumptions 下，理想 Nernst 电势沿体相浓度微扰 (u, v) 在 t = 0 处的方向导数等于 (R·T / (n·F))·(u / C_O − v / C_R)。"
+  },
+  "ChemPaperLib.Electrochemistry.WarburgImpedance.warburg_impedance": {
+    "en": "In the semi-infinite Warburg impedance model under ModelAssumptions, for positive angular frequency ω and any nonzero flux phasor j with surface fluxes j for O and −j for R, the ratio of linearized voltage phasor to Faradaic current phasor equals the Warburg impedance (σ / √ω)·(1 − i).",
+    "zh": "在半无限扩散 Warburg 阻抗模型的 ModelAssumptions 下，对正角频率 ω 及满足氧化态表面通量为 j、还原态表面通量为 −j 的任意非零通量相量 j，线性化电压相量与法拉第电流相量之比等于 Warburg 阻抗 (σ / √ω)·(1 − i)。"
+  },
+  "ChemPaperLib.Electrochemistry.WarburgImpedance.impedance_components": {
+    "en": "In the semi-infinite Warburg impedance model under ModelAssumptions, the Warburg impedance at angular frequency ω has real part σ / √ω and imaginary part −σ / √ω.",
+    "zh": "在半无限扩散 Warburg 阻抗模型的 ModelAssumptions 下，角频率 ω 处的 Warburg 阻抗实部为 σ / √ω，虚部为 −σ / √ω。"
+  },
+  "ChemPaperLib.Electrochemistry.WarburgImpedance.impedance_magnitudes": {
+    "en": "In the semi-infinite Warburg impedance model under ModelAssumptions, at every positive angular frequency ω, the Warburg impedance has strictly positive real part, strictly negative imaginary part, both of magnitude σ / √ω, and total modulus √2·σ / √ω.",
+    "zh": "在半无限扩散 Warburg 阻抗模型的 ModelAssumptions 下，对任意正角频率 ω，Warburg 阻抗的实部严格为正、虚部严格为负，二者绝对值均为 σ / √ω，总模长为 √2·σ / √ω。"
+  },
+  "ChemPaperLib.Electrochemistry.WarburgImpedance.impedance_arg": {
+    "en": "In the semi-infinite Warburg impedance model under ModelAssumptions, the phase angle (complex argument) of the Warburg impedance equals −π / 4 at every positive angular frequency ω.",
+    "zh": "在半无限扩散 Warburg 阻抗模型的 ModelAssumptions 下，对任意正角频率 ω，Warburg 阻抗的相位角（复辐角）恒等于 −π / 4。"
+  },
+  "ChemPaperLib.Electrochemistry.WarburgImpedance.components_strictAntiOn": {
+    "en": "In the semi-infinite Warburg impedance model under ModelAssumptions, both the real part Z' and the negated imaginary part −Z'' of the Warburg impedance are strictly decreasing functions of angular frequency ω on (0, +∞).",
+    "zh": "在半无限扩散 Warburg 阻抗模型的 ModelAssumptions 下，Warburg 阻抗的实部 Z' 与负虚部 −Z'' 在 (0, +∞) 上均关于角频率 ω 严格单调递减。"
+  },
+  "ChemPaperLib.Electrochemistry.WarburgImpedance.components_hasDerivAt": {
+    "en": "In the semi-infinite Warburg impedance model under ModelAssumptions, at every positive angular frequency ω, both Z' and −Z'' have the same strictly negative frequency derivative −σ / (2·ω·√ω).",
+    "zh": "在半无限扩散 Warburg 阻抗模型的 ModelAssumptions 下，对任意正角频率 ω，Z' 与 −Z'' 关于频率的导数相同且严格为负，等于 −σ / (2·ω·√ω)。"
+  },
+  "ChemPaperLib.Electrochemistry.WarburgImpedance.components_frequency_limits": {
+    "en": "In the semi-infinite Warburg impedance model under ModelAssumptions, both Z' and −Z'' tend to 0 as ω tends to +∞ and diverge to +∞ as ω approaches 0 from above.",
+    "zh": "在半无限扩散 Warburg 阻抗模型的 ModelAssumptions 下，Z' 与 −Z'' 在 ω 趋于 +∞ 时均趋于 0，在 ω 从右侧趋于 0 时均发散至 +∞。"
+  },
+  "ChemPaperLib.Electrochemistry.WarburgImpedance.nyquist_ray": {
+    "en": "In the semi-infinite Warburg impedance model under ModelAssumptions, a point (x, y) lies on the Nyquist curve (Z'(ω), −Z''(ω)) for some positive ω if and only if x is strictly positive and y = x.",
+    "zh": "在半无限扩散 Warburg 阻抗模型的 ModelAssumptions 下，点 (x, y) 位于正频率 Nyquist 曲线 (Z'(ω), −Z''(ω)) 上当且仅当 x 严格为正且 y = x。"
+  },
+  "ChemPaperLib.Electrochemistry.WarburgImpedance.nyquist_slope": {
+    "en": "In the semi-infinite Warburg impedance model under ModelAssumptions, the ratio of the frequency derivative of −Z'' to that of Z' equals 1 at every positive angular frequency ω.",
+    "zh": "在半无限扩散 Warburg 阻抗模型的 ModelAssumptions 下，对任意正角频率 ω，−Z'' 与 Z' 关于频率的导数之比恒等于 1。"
+  },
+  "ChemPaperLib.Electrochemistry.WarburgImpedance.randles_series_nyquist": {
+    "en": "In the semi-infinite Warburg impedance model under ModelAssumptions, adding real series resistances R_s and R_ct translates the Nyquist diffusion line so that Z.im = −(Z.re − R_s − R_ct) at every frequency ω.",
+    "zh": "在半无限扩散 Warburg 阻抗模型的 ModelAssumptions 下，串联实电阻 R_s 与 R_ct 会平移 Nyquist 扩散直线，使任意频率 ω 处满足 Z.im = −(Z.re − R_s − R_ct)。"
+  },
+  "ChemPaperLib.Electrochemistry.WarburgImpedance.modelAssumptions_nonempty": {
+    "en": "In the semi-infinite Warburg impedance model, the ModelAssumptions record is nonempty, confirming that positive oxidized and reduced diffusivities, bulk concentrations, and Randles-Sevcik parameters are jointly satisfiable.",
+    "zh": "在半无限扩散 Warburg 阻抗模型中，ModelAssumptions 前提记录非空，表明正的氧化态与还原态扩散系数、体相浓度以及 Randles-Sevcik 参数可以同时满足。"
+  },
+  "ChemPaperLib.Electrochemistry.LimitingCurrent.migration_vanishes": {
+    "en": "In the planar diffusion-limited current model, at zero electric potential slope and zero convective velocity the Nernst-Planck flux reduces to the pure Fickian flux −D·g for every charge factor k.",
+    "zh": "在平面扩散极限电流模型中，当电势梯度与对流速度均为零时，对任意电荷因子 k，Nernst-Planck 通量均退化为纯 Fick 扩散通量 −D·g。"
+  },
+  "ChemPaperLib.Electrochemistry.LimitingCurrent.toFick": {
+    "en": "In the planar diffusion-limited current model, any steady supporting-electrolyte DiffusionLayer structure satisfies FickDiffusion.ModelAssumptions on the same thickness δ and boundary concentrations c_s and c_b.",
+    "zh": "在平面扩散极限电流模型中，任意满足支持电解质稳态条件的 DiffusionLayer 结构均满足同厚度 δ 与同边界浓度 c_s、c_b 的 FickDiffusion.ModelAssumptions。"
+  },
+  "ChemPaperLib.Electrochemistry.LimitingCurrent.concentration_profile": {
+    "en": "In the planar diffusion-limited current model, under DiffusionLayer assumptions, the steady concentration profile is affine across the layer: c(x) = c_s + (c_b − c_s)·(x / δ) for every x in [0, δ].",
+    "zh": "在平面扩散极限电流模型的 DiffusionLayer 前提下，[0, δ] 上任意位置 x 的稳态浓度分布为仿射线性函数 c(x) = c_s + (c_b − c_s)·(x / δ)。"
+  },
+  "ChemPaperLib.Electrochemistry.LimitingCurrent.flux_eq": {
+    "en": "In the planar diffusion-limited current model, under DiffusionLayer assumptions, the steady molar flux is spatially uniform and equals D·(c_s − c_b) / δ at every x in [0, δ].",
+    "zh": "在平面扩散极限电流模型的 DiffusionLayer 前提下，[0, δ] 上每一点 x 的稳态摩尔通量均匀一致，等于 D·(c_s − c_b) / δ。"
+  },
+  "ChemPaperLib.Electrochemistry.LimitingCurrent.faraday_current": {
+    "en": "In the planar diffusion-limited current model, under DiffusionLayer assumptions, the consuming Faraday current density −(n·F)·J(x) equals n·F·(D / δ)·(c_b − c_s) at every x in [0, δ].",
+    "zh": "在平面扩散极限电流模型的 DiffusionLayer 前提下，[0, δ] 上任意 x 处消耗物种的法拉第电流密度 −(n·F)·J(x) 等于 n·F·(D / δ)·(c_b − c_s)。"
+  },
+  "ChemPaperLib.Electrochemistry.LimitingCurrent.current_eq_massTransfer": {
+    "en": "In the planar diffusion-limited current model, the current density equals n·F·k_m·(c_b − c_s) in terms of the mass-transfer coefficient k_m = D / δ.",
+    "zh": "在平面扩散极限电流模型中，以传质系数 k_m = D / δ 表示时，电流密度等于 n·F·k_m·(c_b − c_s)。"
+  },
+  "ChemPaperLib.Electrochemistry.LimitingCurrent.current_eq": {
+    "en": "In the planar diffusion-limited current model, the Faraday current density takes the explicit form i = n·F·D·(c_b − c_s) / δ.",
+    "zh": "在平面扩散极限电流模型中，法拉第电流密度具有显式表达式 i = n·F·D·(c_b − c_s) / δ。"
+  },
+  "ChemPaperLib.Electrochemistry.LimitingCurrent.limitingCurrent_eq_massTransfer": {
+    "en": "In the planar diffusion-limited current model, the limiting current density equals n·F·k_m·c_b in terms of the mass-transfer coefficient k_m = D / δ.",
+    "zh": "在平面扩散极限电流模型中，以传质系数 k_m = D / δ 表示时，极限电流密度等于 n·F·k_m·c_b。"
+  },
+  "ChemPaperLib.Electrochemistry.LimitingCurrent.limitingCurrent_eq": {
+    "en": "In the planar diffusion-limited current model, the limiting current density takes the explicit form i_lim = n·F·D·c_b / δ.",
+    "zh": "在平面扩散极限电流模型中，极限电流密度具有显式表达式 i_lim = n·F·D·c_b / δ。"
+  },
+  "ChemPaperLib.Electrochemistry.LimitingCurrent.limitingCurrent_eq_current_zero": {
+    "en": "In the planar diffusion-limited current model, the limiting current density equals the current density evaluated at zero surface concentration c_s = 0.",
+    "zh": "在平面扩散极限电流模型中，极限电流密度等于表面浓度为零（c_s = 0）时的电流密度。"
+  },
+  "ChemPaperLib.Electrochemistry.LimitingCurrent.limitingCurrent_pos": {
+    "en": "In the planar diffusion-limited current model, when electron count n, Faraday constant F, diffusivity D, thickness δ, and bulk concentration c_b are all strictly positive, the limiting current density is strictly positive.",
+    "zh": "在平面扩散极限电流模型中，当电子数 n、法拉第常数 F、扩散系数 D、扩散层厚度 δ 与体相浓度 c_b 均严格为正时，极限电流密度严格为正。"
+  },
+  "ChemPaperLib.Electrochemistry.LimitingCurrent.le_limiting_iff_surface_nonneg": {
+    "en": "In the planar diffusion-limited current model, for positive n, F, D, and δ, the surface concentration c_s is nonnegative if and only if the current density is at most the limiting current density.",
+    "zh": "在平面扩散极限电流模型中，当 n、F、D 与 δ 均为正时，表面浓度 c_s 非负当且仅当电流密度不超过极限电流密度。"
+  },
+  "ChemPaperLib.Electrochemistry.LimitingCurrent.eq_limiting_iff_surface_zero": {
+    "en": "In the planar diffusion-limited current model, for positive n, F, D, and δ, the surface concentration c_s equals zero if and only if the current density equals the limiting current density.",
+    "zh": "在平面扩散极限电流模型中，当 n、F、D 与 δ 均为正时，表面浓度 c_s 为零当且仅当电流密度等于极限电流密度。"
+  },
+  "ChemPaperLib.Electrochemistry.LimitingCurrent.surface_relation": {
+    "en": "In the planar diffusion-limited current model, for positive n, F, D, δ, and c_b, the normalized surface concentration satisfies c_s / c_b = 1 − i / i_lim.",
+    "zh": "在平面扩散极限电流模型中，当 n、F、D、δ 与 c_b 均为正时，归一化表面浓度满足关系式 c_s / c_b = 1 − i / i_lim。"
+  },
+  "ChemPaperLib.Electrochemistry.LimitingCurrent.isLUB_limitingCurrent": {
+    "en": "In the planar diffusion-limited current model, for positive n, F, D, δ, and c_b, the limiting current density i_lim is the least upper bound (supremum) of the current densities attainable over surface concentrations c_s in the half-open interval (0, c_b].",
+    "zh": "在平面扩散极限电流模型中，当 n、F、D、δ 与 c_b 均为正时，极限电流密度 i_lim 是表面浓度 c_s 取遍半开区间 (0, c_b] 时所有可达电流密度的上确界。"
+  },
+  "ChemPaperLib.Electrochemistry.LimitingCurrent.isGreatest_limitingCurrent": {
+    "en": "In the planar diffusion-limited current model, for positive n, F, D, δ, and c_b, the limiting current density i_lim is the greatest current density attained over surface concentrations c_s in the closed interval [0, c_b].",
+    "zh": "在平面扩散极限电流模型中，当 n、F、D、δ 与 c_b 均为正时，极限电流密度 i_lim 是表面浓度 c_s 取遍闭区间 [0, c_b] 时所达到的最大电流密度。"
+  },
+  "ChemPaperLib.Electrochemistry.LimitingCurrent.limitingCurrent_scale_bulk": {
+    "en": "In the planar diffusion-limited current model, scaling the bulk concentration c_b by any real factor s scales the limiting current density by the same factor s.",
+    "zh": "在平面扩散极限电流模型中，将体相浓度 c_b 乘以任意实因子 s 会使极限电流密度按同一因子 s 线性缩放。"
+  },
+  "ChemPaperLib.Electrochemistry.LimitingCurrent.limitingCurrent_strictMono_bulk": {
+    "en": "In the planar diffusion-limited current model, for positive n, F, D, and δ, the limiting current density is strictly increasing as a function of bulk concentration.",
+    "zh": "在平面扩散极限电流模型中，当 n、F、D 与 δ 均为正时，极限电流密度关于体相浓度严格单调递增。"
+  },
+  "ChemPaperLib.Electrochemistry.LimitingCurrent.limitingCurrent_strictMono_diffusivity": {
+    "en": "In the planar diffusion-limited current model, for positive n, F, δ, and c_b, the limiting current density is strictly increasing as a function of diffusivity.",
+    "zh": "在平面扩散极限电流模型中，当 n、F、δ 与 c_b 均为正时，极限电流密度关于扩散系数严格单调递增。"
+  },
+  "ChemPaperLib.Electrochemistry.LimitingCurrent.limitingCurrent_strictAntiOn_thickness": {
+    "en": "In the planar diffusion-limited current model, for positive n, F, D, and c_b, the limiting current density is strictly decreasing as a function of diffusion-layer thickness on (0, +∞).",
+    "zh": "在平面扩散极限电流模型中，当 n、F、D 与 c_b 均为正时，极限电流密度在 (0, +∞) 上关于扩散层厚度严格单调递减。"
+  },
+  "ChemPaperLib.Electrochemistry.LimitingCurrent.limitingCurrent_hasDerivAt_thickness": {
+    "en": "In the planar diffusion-limited current model, at any nonzero diffusion-layer thickness δ, the derivative of the limiting current density with respect to thickness equals −(n·F·D·c_b) / δ².",
+    "zh": "在平面扩散极限电流模型中，在任意非零扩散层厚度 δ 处，极限电流密度关于厚度的导数等于 −(n·F·D·c_b) / δ²。"
+  },
+  "ChemPaperLib.Electrochemistry.LimitingCurrent.concentrationOverpotential_eq_surface": {
+    "en": "In the planar diffusion-limited current model, for positive n, F, D, δ, and c_b, the current-based concentration overpotential (R·T/(n·F))·ln(1 − i / i_lim) evaluated at i(c_s) equals the surface-concentration Nernst overpotential (R·T/(n·F))·ln(c_s / c_b).",
+    "zh": "在平面扩散极限电流模型中，当 n、F、D、δ 与 c_b 均为正时，在 i(c_s) 处计算的电流形式浓差过电势 (R·T/(n·F))·ln(1 − i / i_lim) 等于表面浓度形式的 Nernst 过电势 (R·T/(n·F))·ln(c_s / c_b)。"
+  },
+  "ChemPaperLib.Electrochemistry.LimitingCurrent.concentrationOverpotential_nonpos": {
+    "en": "In the planar diffusion-limited current model, for positive n, F, R, T, D, δ, and c_b, the concentration overpotential is nonpositive for every current density i that is nonnegative and strictly less than i_lim.",
+    "zh": "在平面扩散极限电流模型中，当 n、F、R、T、D、δ 与 c_b 均为正时，对任意非负且严格小于极限电流密度 i_lim 的电流密度 i，浓差过电势均非正。"
+  },
+  "ChemPaperLib.Electrochemistry.LimitingCurrent.concentrationOverpotential_strictAntiOn": {
+    "en": "In the planar diffusion-limited current model, for positive n, F, R, T, D, δ, and c_b, the concentration overpotential is strictly decreasing as a function of current density on the half-open interval [0, i_lim).",
+    "zh": "在平面扩散极限电流模型中，当 n、F、R、T、D、δ 与 c_b 均为正时，浓差过电势在半开区间 [0, i_lim) 上关于电流密度严格单调递减。"
+  },
+  "ChemPaperLib.Electrochemistry.LimitingCurrent.concentrationOverpotential_tendsto_atBot": {
+    "en": "In the planar diffusion-limited current model, for positive n, F, R, T, D, δ, and c_b, the concentration overpotential diverges to −∞ as the current density approaches i_lim from below.",
+    "zh": "在平面扩散极限电流模型中，当 n、F、R、T、D、δ 与 c_b 均为正时，当电流密度从左侧趋于极限电流密度 i_lim 时，浓差过电势发散至 −∞。"
+  }
+}

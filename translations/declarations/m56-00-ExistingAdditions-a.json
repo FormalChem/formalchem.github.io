@@ -1,0 +1,582 @@
+{
+  "ChemPaperLib.AnalyticalChemistry.AcidBase.acidWaterNetwork_detailedBalance_iff": {
+    "en": "For positive reverse rate constants and a strictly positive four-species state, channel detailed balance in the monoprotic acid-water reaction network holds if and only if the acid dissociation law and the water ionic product relation both hold.",
+    "zh": "在逆向速率常数为正且四物种浓度均严格为正的状态下，一元弱酸水溶液反应网络的通道细致平衡成立，当且仅当酸解离质量作用定律与水的离子积关系同时成立。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.AcidBase.alpha_of_massAction_balance": {
+    "en": "For positive dissociation constant Ka and positive hydrogen-ion concentration, acid dissociation equilibrium together with total acid mass balance expresses the undissociated acid and conjugate base concentrations via the ionization fractions alpha0 and alpha1.",
+    "zh": "当酸解离常数 Ka 与氢离子浓度均为正时，酸解离平衡与总酸物料平衡共同导出未解离酸与共轭碱浓度分别等于总浓度乘以分布分数 alpha0 与 alpha1。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.AcidBase.cbExactOfH_of_electroneutrality": {
+    "en": "For positive acid-water rate constants, channel detailed balance, total acid mass conservation, and solution electroneutrality determine the strong-base titrant concentration Cb as the exact charge-balance function of hydrogen-ion concentration.",
+    "zh": "在酸水体系速率常数为正的条件下，通道细致平衡、总酸物料守恒与溶液电中性共同将强碱滴定剂浓度 Cb 确定为氢离子浓度的精确电荷平衡函数。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.AcidBase.hendersonHasselbalch_of_species_equilibrium": {
+    "en": "For positive Ka and positive equilibrium concentrations of hydrogen ion, undissociated acid, and conjugate base satisfying the acid dissociation law, the solution pH equals pKa plus the base-10 logarithm of the conjugate-base-to-acid ratio.",
+    "zh": "当 Ka 以及氢离子、未解离酸和共轭碱浓度均为正且满足酸解离平衡时，溶液 pH 等于 pKa 加上共轭碱与酸浓度比的常用对数。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.AcidBase.ka_of_chemicalPotential_equilibrium": {
+    "en": "For positive gas constant, temperature, and species concentrations, ideal chemical potential balance for monoprotic acid dissociation implies that the dissociation quotient equals exp(-(μ°_H + μ°_A - μ°_HA) / (R T)).",
+    "zh": "在气体常数、温度及各物种浓度均为正时，一元酸解离的理想化学势平衡蕴含解离商等于 exp(-(μ°_H + μ°_A - μ°_HA) / (R T))。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.AcidBase.existsUnique_equilibrium_H_of_cb": {
+    "en": "Under the monoprotic acid-base ModelAssumptions with positive water ionic product Kw, every real strong-base titrant concentration Cb admits a unique positive equilibrium hydrogen-ion concentration solving the exact charge-balance equation.",
+    "zh": "在一元酸碱体系的 ModelAssumptions 及正水离子积 Kw 下，对任意实数强碱滴定剂浓度 Cb，均存在唯一的正平衡氢离子浓度满足精确电荷平衡方程。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.AcidBase.firstPrinciples_acidBase_witness": {
+    "en": "The unit four-species state [1, 1, 1, 1] with unit acid-water rate constants realizes channel detailed balance, total acid concentration 2, electroneutrality with titrant concentration 1, pH = 0, and pKa = 0.",
+    "zh": "在单位酸水速率常数下，单位四物种状态 [1, 1, 1, 1] 同时满足通道细致平衡、总酸浓度为 2、滴定剂浓度为 1 的电中性条件，以及 pH = 0 与 pKa = 0。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.AcidBase.modelAssumptions_nonempty": {
+    "en": "The monoprotic aqueous acid-base ModelAssumptions record is satisfiable at unit dissociation constant and unit analytical acid concentration.",
+    "zh": "一元弱酸水溶液体系的 ModelAssumptions 前提记录在单位解离常数与单位分析酸浓度下可满足。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.Chromatography.modelAssumptions_nonempty": {
+    "en": "The van Deemter plate-height and Purnell chromatographic resolution ModelAssumptions record is satisfiable for a concrete positive parameter tuple.",
+    "zh": "van Deemter 塔板高度与 Purnell 色谱分离度模型的 ModelAssumptions 前提记录在具体正参数组下可满足。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.SolubilityProductPrecipitation.dissolutionNetwork_detailedBalance_iff": {
+    "en": "For a positive precipitation rate constant and strictly positive ion concentrations, channel detailed balance in the a:b salt dissolution network holds if and only if the ion product equals the dissolution-to-precipitation rate ratio kd / kp.",
+    "zh": "在沉淀速率常数为正且阴阳离子浓度严格为正时，a:b 型难溶盐溶解网络的通道细致平衡成立，当且仅当离子积等于溶解与沉淀速率常数之比 kd / kp。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.SolubilityProductPrecipitation.ksp_of_chemicalPotential_equilibrium": {
+    "en": "For positive R, T, and ion concentrations with Ksp = exp(-ΔG° / (R T)), the dissolution Gibbs energy vanishes if and only if the ion product equals Ksp, and is strictly positive if and only if the ion product strictly exceeds Ksp.",
+    "zh": "在 R、T 与离子浓度为正且 Ksp = exp(-ΔG° / (R T)) 时，溶解 Gibbs 能为零当且仅当离子积等于 Ksp，溶解 Gibbs 能严格为正当且仅当离子积严格大于 Ksp。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.SolubilityProductPrecipitation.molarSolubility_of_dissolution_equilibrium": {
+    "en": "For positive stoichiometric integers a and b, positive dissolution and precipitation rates, and positive solubility s, channel detailed balance at concentrations a·s and b·s implies that s equals the pure-water molar solubility formula.",
+    "zh": "对正化学计量数 a 与 b、正溶解与沉淀速率常数及正溶解度 s，若离子浓度 (a·s, b·s) 满足溶解网络通道细致平衡，则 s 等于纯水摩尔溶解度公式。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.SolubilityProductPrecipitation.solubilityOneOne_of_commonIon_equilibrium": {
+    "en": "For positive 1:1 dissolution and precipitation rates, nonnegative common-ion concentration c ≥ 0, and positive solubility s, channel detailed balance at concentrations s and s + c implies that s equals the exact 1:1 common-ion solubility.",
+    "zh": "对正的 1:1 型溶解与沉淀速率常数、非负同离子浓度 c ≥ 0 及正溶解度 s，若离子浓度 (s, s + c) 满足通道细致平衡，则 s 等于精确 1:1 同离子溶解度。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.SolubilityProductPrecipitation.existsUnique_commonIon_solubility": {
+    "en": "For any positive solubility product Ksp, positive stoichiometric integers a and b, and nonnegative common-ion concentration c ≥ 0, there exists a unique positive molar solubility s solving (a·s)^a · (b·s + c)^b = Ksp.",
+    "zh": "对任意正溶度积 Ksp、正化学计量数 a 与 b 以及非负同离子浓度 c ≥ 0，均存在唯一的正摩尔溶解度 s 满足 (a·s)^a · (b·s + c)^b = Ksp。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.SolubilityProductPrecipitation.selectivePrecipitation_of_gibbs_driving_forces": {
+    "en": "For two 1:1 salts sharing a precipitant at positive R, T, and concentrations, if salt 1 has nonnegative dissolution Gibbs energy while salt 2 has strictly negative dissolution Gibbs energy, then the concentration ratio cB / cRes is strictly less than Ksp2 / Ksp1.",
+    "zh": "对共用沉淀剂的两种 1:1 型盐，在 R、T 及各浓度为正时，若盐 1 的溶解 Gibbs 能非负而盐 2 的溶解 Gibbs 能严格为负，则浓度比 cB / cRes 严格小于溶度积之比 Ksp2 / Ksp1。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.SolubilityProductPrecipitation.firstPrinciples_solubility_witness": {
+    "en": "For a 1:2 salt with dissolution rate 4 and precipitation rate 1, the ion state with cation concentration 1 and anion concentration 2 satisfies channel detailed balance and realizes unit molar solubility.",
+    "zh": "对溶解速率为 4、沉淀速率为 1 的 1:2 型盐，阳离子浓度为 1、阴离子浓度为 2 的状态满足通道细致平衡并实现单位摩尔溶解度。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.SolubilityProductPrecipitation.modelAssumptions_nonempty": {
+    "en": "The solubility product and selective precipitation ModelAssumptions record is satisfiable, guaranteeing at least one valid parameter configuration.",
+    "zh": "溶度积平衡与选择性沉淀模块的 ModelAssumptions 前提记录可满足，保证至少存在一组有效参数配置。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.MethodValidationStatistics.modelAssumptions_nonempty": {
+    "en": "The analytical method validation statistics ModelAssumptions record is satisfiable under a product of two-dimensional standard normal coordinate measures.",
+    "zh": "分析方法确认统计模型的 ModelAssumptions 前提记录在二维标准正态坐标测度的乘积空间上可满足。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.PhotometricErrorPropagation.modelAssumptions_nonempty": {
+    "en": "The photometric error propagation ModelAssumptions record is satisfiable at unit path length, unit absorptivity, and transmittance 1/2.",
+    "zh": "光度误差传递与最佳透射比模型的 ModelAssumptions 前提记录在单位光程、单位吸光系数与透射比 1/2 处可满足。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.StandardAdditionAndInternalStandard.modelAssumptions_nonempty": {
+    "en": "The standard addition and internal standardization ModelAssumptions record is satisfiable at unit positive analytical parameters.",
+    "zh": "标准加入法与内标法模型的 ModelAssumptions 前提记录在全为单位正分析参数下可满足。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.WeightedCalibrationRegression.modelAssumptions_nonempty": {
+    "en": "The heteroscedastic weighted least-squares calibration ModelAssumptions record is satisfiable for a concrete two-point Gaussian calibration experiment.",
+    "zh": "异方差加权最小二乘校准模型的 ModelAssumptions 前提记录在具体的两点高斯校准实验下可满足。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ComplexometricAndRedoxTitration.modelAssumptions_nonempty": {
+    "en": "The complexometric and redox titration feasibility ModelAssumptions record is satisfiable, confirming consistency of its titration parameters.",
+    "zh": "配位滴定与氧化还原滴定可行性模型的 ModelAssumptions 前提记录可满足，确认其滴定参数条件相容。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.CoulometricAnalysis.modelAssumptions_nonempty": {
+    "en": "The coulometric analysis and Faraday's law ModelAssumptions record is satisfiable for constant unit electrolysis current and zero background current.",
+    "zh": "库仑分析与法拉第定律模型的 ModelAssumptions 前提记录在恒定单位电解电流与零背景电流下可满足。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.IonSelectiveElectrodeSelectivity.modelAssumptions_nonempty": {
+    "en": "The ion-selective electrode and Nikolsky-Eisenman selectivity ModelAssumptions record is satisfiable using the natural logarithm with unit slope and activity parameters.",
+    "zh": "离子选择性电极响应与 Nikolsky-Eisenman 选择性模型的 ModelAssumptions 前提记录在自然对数与单位斜率及活度参数下可满足。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.IsotopeDilutionMassSpectrometry.modelAssumptions_nonempty": {
+    "en": "The isotope dilution mass spectrometry ModelAssumptions record is satisfiable, ensuring a valid sample-spike blend configuration exists.",
+    "zh": "同位素稀释质谱法与最优混合比模型的 ModelAssumptions 前提记录可满足，确保存在有效的样品-稀释剂混合配置。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.SignalAveragingAndFiltering.modelAssumptions_nonempty": {
+    "en": "The signal averaging and matched-filter ModelAssumptions record is satisfiable for two independent standard Gaussian noise channels.",
+    "zh": "信号平均、滤波与匹配滤波器模型的 ModelAssumptions 前提记录在两个独立标准高斯噪声通道下可满足。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.SolventExtractionDistribution.modelAssumptions_nonempty": {
+    "en": "The solvent extraction and multistage distribution ModelAssumptions record is satisfiable at unit distribution ratio and unit phase volumes.",
+    "zh": "溶剂萃取与多级分配模型的 ModelAssumptions 前提记录在单位分配比与单位两相体积下可满足。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.UncertaintyPropagation.modelAssumptions_nonempty": {
+    "en": "The analytical uncertainty propagation ModelAssumptions record is satisfiable, confirming that a valid derived-quantity covariance setup exists.",
+    "zh": "分析量不确定度传递模型的 ModelAssumptions 前提记录可满足，确认存在有效的导出量方差-协方差配置。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ConductometricTitration.modelAssumptions_nonempty": {
+    "en": "The conductometric titration and breakpoint identification ModelAssumptions record is satisfiable, guaranteeing a valid piecewise-linear conductance model.",
+    "zh": "电导滴定与拐点识别模型的 ModelAssumptions 前提记录可满足，保证存在有效的分段线性电导模型。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.DetectionLimitsFiguresOfMerit.modelAssumptions_nonempty": {
+    "en": "The linear-calibration detection limits and figures-of-merit ModelAssumptions record is satisfiable, confirming nonvacuity of the calibration assumptions.",
+    "zh": "线性校准检测限与品质因数模型的 ModelAssumptions 前提记录可满足，确认校准前提非空。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.KineticMethodsOfAnalysis.modelAssumptions_nonempty": {
+    "en": "The initial-rate and fixed-time kinetic analysis ModelAssumptions record is satisfiable, ensuring a consistent kinetic determination setup.",
+    "zh": "初速率法与定时法动力学分析模型的 ModelAssumptions 前提记录可满足，确保存在自洽的动力学测定配置。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.QualityControlCharts.modelAssumptions_nonempty": {
+    "en": "The statistical quality control chart ModelAssumptions record is satisfiable for a subgroup of two independent standard normal measurements.",
+    "zh": "统计质量控制图模型的 ModelAssumptions 前提记录在由两个独立标准正态测量组成的子组下可满足。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.RedoxIndicatorTransition.modelAssumptions_nonempty": {
+    "en": "The redox indicator transition range and endpoint detection ModelAssumptions record is satisfiable, guaranteeing valid indicator potential parameters.",
+    "zh": "氧化还原指示剂变色范围与终点检测模型的 ModelAssumptions 前提记录可满足，保证存在有效的指示剂电位参数。"
+  },
+  "ChemPaperLib.Biochemistry.HaldaneRelationReversibleKinetics.enzymeNetwork_enzyme_conservation": {
+    "en": "For any elementary rate constants and species concentrations in the reversible single-substrate enzyme network, the mass-action rates of change of free enzyme E and enzyme-substrate complex ES sum to zero.",
+    "zh": "对可逆单底物酶反应网络中的任意基元速率常数与物种浓度，游离酶 E 与酶-底物复合物 ES 的质量作用变化速率之和恒为零。"
+  },
+  "ChemPaperLib.Biochemistry.HaldaneRelationReversibleKinetics.enzymeNetwork_detailedBalance_forces_haldane": {
+    "en": "For positive elementary rate constants and positive total enzyme concentration, channel detailed balance in the reversible enzyme network implies that the product-to-substrate ratio equals both the elementary equilibrium constant and the macroscopic Haldane equilibrium ratio.",
+    "zh": "在基元速率常数与总酶浓度均为正时，可逆酶反应网络的通道细致平衡蕴含产物与底物浓度比同时等于基元平衡常数及宏观 Haldane 平衡比。"
+  },
+  "ChemPaperLib.Biochemistry.HaldaneRelationReversibleKinetics.reversibleRate_of_massAction_qssa": {
+    "en": "For positive elementary rate constants, nonnegative substrate and product concentrations, enzyme conservation [E] + [ES] = Et, and complex quasi-steady-state d[ES]/dt = 0, the mass-action product rate equals the reversible Michaelis-Menten rate law with microscopic parameters.",
+    "zh": "当基元速率常数为正、底物与产物浓度非负且满足总酶守恒与复合物拟稳态 d[ES]/dt = 0 时，质量作用产物生成速率等于由微观参数给出的可逆 Michaelis-Menten 速率公式。"
+  },
+  "ChemPaperLib.Biochemistry.HaldaneRelationReversibleKinetics.haldane_of_zero_qssa_flux": {
+    "en": "For positive elementary rates, positive total enzyme, positive substrate and product concentrations, enzyme conservation, and complex quasi-steady-state, the net product flux vanishes if and only if the product-to-substrate ratio equals the elementary equilibrium constant.",
+    "zh": "在基元速率、总酶量、底物与产物浓度均为正且满足总酶守恒与复合物拟稳态时，净产物通量为零当且仅当产物与底物浓度比等于基元平衡常数。"
+  },
+  "ChemPaperLib.Biochemistry.HaldaneRelationReversibleKinetics.qssa_entropyProduction_nonneg": {
+    "en": "At complex quasi-steady-state with positive rates, total enzyme, and strictly positive species state, both elementary steps carry the same net flux Jnet, their log flux ratios sum to ln(Jf / Jr), entropy production equals Jnet · ln(Jf / Jr) ≥ 0, and it vanishes if and only if [P]/[S] equals the Haldane equilibrium ratio.",
+    "zh": "在基元速率、总酶量及四物种状态严格为正且满足复合物拟稳态时，两基元步骤承载相同的净通量 Jnet、其对数正逆通量比之和等于 ln(Jf / Jr)、熵产生等于 Jnet · ln(Jf / Jr) ≥ 0，且熵产生为零当且仅当 [P]/[S] 等于 Haldane 平衡比。"
+  },
+  "ChemPaperLib.Biochemistry.HaldaneRelationReversibleKinetics.haldane_of_chemicalPotential_balance": {
+    "en": "For positive reversible kinetic parameters, temperature, gas constant, and concentrations, simultaneous zero reversible enzyme rate and ideal chemical potential equality imply that the Haldane equilibrium ratio equals exp(-(μ°_P - μ°_S) / (R T)).",
+    "zh": "在可逆酶动力学参数、气体常数、温度及底物产物浓度均为正时，可逆酶速率为零与理想化学势平衡共同蕴含 Haldane 平衡比等于 exp(-(μ°_P - μ°_S) / (R T))。"
+  },
+  "ChemPaperLib.Biochemistry.HaldaneRelationReversibleKinetics.firstPrinciples_haldane_witness": {
+    "en": "The state [S, P, E, ES] = [1, 6, 1, 2] with elementary rate constants (2, 1, 3, 1) realizes channel detailed balance, total enzyme conservation Et = 3, the elementary equilibrium ratio 6, and zero mass-action fluxes for both ES and P.",
+    "zh": "在基元速率常数 (2, 1, 3, 1) 下，物种状态 [S, P, E, ES] = [1, 6, 1, 2] 同时满足通道细致平衡、总酶守恒 Et = 3、基元平衡比 6 以及 ES 与 P 的零质量作用净通量。"
+  },
+  "ChemPaperLib.Biochemistry.HaldaneRelationReversibleKinetics.modelAssumptions_nonempty": {
+    "en": "The reversible enzyme kinetics and Haldane relation ModelAssumptions record is satisfiable, confirming at least one valid kinetic parameter set exists.",
+    "zh": "可逆酶动力学与 Haldane 关系模型的 ModelAssumptions 前提记录可满足，确认至少存在一组有效动力学参数。"
+  },
+  "ChemPaperLib.Biochemistry.EnergyChargeCoupling.modelAssumptions_nonempty": {
+    "en": "The adenylate energy charge and thermodynamic coupling ModelAssumptions record is satisfiable, guaranteeing a consistent nucleotide-pool configuration.",
+    "zh": "腺苷酸能荷与热力学耦合模型的 ModelAssumptions 前提记录可满足，保证存在自洽的核苷酸库配置。"
+  },
+  "ChemPaperLib.Biochemistry.EnzymeTemperatureOptimum.modelAssumptions_nonempty": {
+    "en": "The Arrhenius activation and thermal inactivation enzyme temperature-optimum ModelAssumptions record is satisfiable.",
+    "zh": "由 Arrhenius 活化与热失活决定的酶最适温度模型的 ModelAssumptions 前提记录可满足。"
+  },
+  "ChemPaperLib.Biochemistry.NucleicAcidMelting.modelAssumptions_nonempty": {
+    "en": "The nucleic acid melting and nearest-neighbor hybridization ModelAssumptions record is satisfiable, ensuring a valid duplex thermodynamics setup.",
+    "zh": "核酸熔解、最近邻加和性与杂交模型的 ModelAssumptions 前提记录可满足，确保存在有效的双链热力学参数配置。"
+  },
+  "ChemPaperLib.Biochemistry.PHRateProfile.modelAssumptions_nonempty": {
+    "en": "The enzyme pH-rate profile and active-site ionization ModelAssumptions record is satisfiable at unit positive kinetic and ionization parameters.",
+    "zh": "酶 pH-速率曲线与活性位点电离模型的 ModelAssumptions 前提记录在全为单位正动力学与电离参数下可满足。"
+  },
+  "ChemPaperLib.Biochemistry.PhotosyntheticQuantumRequirement.modelAssumptions_nonempty": {
+    "en": "The Z-scheme photosynthetic stoichiometry and thermodynamic photon requirement ModelAssumptions record is satisfiable.",
+    "zh": "Z 型方案光合化学计量与热力学光子需求模型的 ModelAssumptions 前提记录可满足。"
+  },
+  "ChemPaperLib.Biochemistry.ProtonMotiveForce.modelAssumptions_nonempty": {
+    "en": "The chemiosmotic coupling and proton motive force ModelAssumptions record is satisfiable for a concrete positive transmembrane parameter tuple.",
+    "zh": "化学渗透耦合与质子动力势模型的 ModelAssumptions 前提记录在具体的跨膜正参数组下可满足。"
+  },
+  "ChemPaperLib.Biochemistry.SequenceAlignmentOptimality.modelAssumptions_nonempty": {
+    "en": "The dynamic-programming sequence alignment optimality ModelAssumptions record is satisfiable for Boolean alphabets with integer scores.",
+    "zh": "序列比对动态规划最优性模型的 ModelAssumptions 前提记录在布尔字母表与整数打分体系下可满足。"
+  },
+  "ChemPaperLib.Biochemistry.BisubstrateKinetics.modelAssumptions_nonempty": {
+    "en": "The bisubstrate enzyme kinetics and Cleland mechanism-discrimination ModelAssumptions record is satisfiable.",
+    "zh": "双底物酶动力学与 Cleland 机理判别模型的 ModelAssumptions 前提记录可满足。"
+  },
+  "ChemPaperLib.Biochemistry.PathwayThermodynamicFeasibility.modelAssumptions_nonempty_witness": {
+    "en": "The steady-state metabolic pathway thermodynamic feasibility ModelAssumptions record is satisfiable on a single-metabolite, single-reaction index space.",
+    "zh": "稳态代谢途径热力学可行性模型的 ModelAssumptions 前提记录在单元代谢物与单元反应索引空间上可满足。"
+  },
+  "ChemPaperLib.Biochemistry.TwoStateProteinFolding.modelAssumptions_nonempty": {
+    "en": "The two-state protein folding and linear free-energy ModelAssumptions record is satisfiable, ensuring a valid folding-denaturation parameter set.",
+    "zh": "两态蛋白质折叠与线性自由能模型的 ModelAssumptions 前提记录可满足，确保存在有效的折叠-变性参数组。"
+  },
+  "ChemPaperLib.Biochemistry.DegreeOfReductionBalance.modelAssumptions_nonempty": {
+    "en": "The degree-of-reduction balance and theoretical biomass yield ModelAssumptions record is satisfiable on a single-species substrate index.",
+    "zh": "还原度平衡与理论生物量产率模型的 ModelAssumptions 前提记录在单物种底物索引上可满足。"
+  },
+  "ChemPaperLib.Biochemistry.OsmoticVirial.modelAssumptions_nonempty": {
+    "en": "The protein-solution osmotic virial expansion ModelAssumptions record is satisfiable, confirming consistency of its solution parameters.",
+    "zh": "蛋白质溶液渗透维里展开模型的 ModelAssumptions 前提记录可满足，确认其溶液参数条件自洽。"
+  },
+  "ChemPaperLib.Biochemistry.ScatchardAnalysis.modelAssumptions_nonempty": {
+    "en": "The Scatchard binding-isotherm transformation ModelAssumptions record is satisfiable, confirming nonvacuity of the ligand-binding hypotheses.",
+    "zh": "Scatchard 结合等温线变换及其统计局限模型的 ModelAssumptions 前提记录可满足，确认配体结合假设非空。"
+  },
+  "ChemPaperLib.Biochemistry.ProteinChargeIsoelectricPoint.modelAssumptions_nonempty": {
+    "en": "The net protein charge and isoelectric point ModelAssumptions record is satisfiable for a protein with one acidic group at pKa 4 and one basic group at pKa 9.",
+    "zh": "蛋白质净电荷与等电点模型的 ModelAssumptions 前提记录在含一个 pKa 为 4 的酸性基团与一个 pKa 为 9 的碱性基团的蛋白质配置下可满足。"
+  },
+  "ChemPaperLib.ChemicalEngineering.HeatExchangerLMTD.countercurrent_overall_energy_balance": {
+    "en": "Under CountercurrentBalance across area [0, A], the hot-stream enthalpy drop Ch(Th(0) - Th(A)) equals both the cold-stream enthalpy change Cc(Tc(0) - Tc(A)) and the area integral of local heat flux U(Th(a) - Tc(a)).",
+    "zh": "在面积区间 [0, A] 上满足 CountercurrentBalance 时，热流体焓降 Ch(Th(0) - Th(A)) 同时等于冷流体焓变 Cc(Tc(0) - Tc(A)) 与局部传热通量 U(Th(a) - Tc(a)) 在 [0, A] 上的积分。"
+  },
+  "ChemPaperLib.ChemicalEngineering.HeatExchangerLMTD.countercurrent_deltaT_profile": {
+    "en": "Under CountercurrentBalance, at every position a in the closed interval [0, A], the local temperature difference Th(a) - Tc(a) follows the exponential profile (Th(0) - Tc(0)) · exp(-(1/Ch - 1/Cc) U a) and remains strictly positive.",
+    "zh": "在满足 CountercurrentBalance 时，对闭区间 [0, A] 内任意位置 a，局部温差 Th(a) - Tc(a) 遵循指数分布 (Th(0) - Tc(0)) · exp(-(1/Ch - 1/Cc) U a) 且保持严格为正。"
+  },
+  "ChemPaperLib.ChemicalEngineering.HeatExchangerLMTD.countercurrent_duty_eq_UA_logMean": {
+    "en": "Under CountercurrentBalance, including the balanced equal-capacity case, the total heat duty Ch(Th(0) - Th(A)) equals U · A times the logarithmic mean of the terminal temperature differences Th(0) - Tc(0) and Th(A) - Tc(A).",
+    "zh": "在满足 CountercurrentBalance（含两股热容相等的平衡极限）时，总传热负荷 Ch(Th(0) - Th(A)) 等于 U · A 乘以两端温差 Th(0) - Tc(0) 与 Th(A) - Tc(A) 的对数平均值。"
+  },
+  "ChemPaperLib.ChemicalEngineering.HeatExchangerLMTD.countercurrent_area_eq_requiredArea": {
+    "en": "Under CountercurrentBalance, the heat exchanger surface area A equals requiredArea evaluated at heat duty Ch(Th(0) - Th(A)), overall heat-transfer coefficient U, and the two terminal temperature differences.",
+    "zh": "在满足 CountercurrentBalance 时，逆流换热器面积 A 等于按热负荷 Ch(Th(0) - Th(A))、总传热系数 U 及两端温差计算得到的所需面积 requiredArea。"
+  },
+  "ChemPaperLib.ChemicalEngineering.HeatExchangerLMTD.cocurrent_duty_eq_UA_logMean": {
+    "en": "Under CocurrentBalance along a common flow direction, the total heat duty Ch(Th(0) - Th(A)) equals U · A times the logarithmic mean of the terminal temperature differences Th(0) - Tc(0) and Th(A) - Tc(A).",
+    "zh": "在满足同向流动的 CocurrentBalance 时，并流换热器总热负荷 Ch(Th(0) - Th(A)) 等于 U · A 乘以两端温差 Th(0) - Tc(0) 与 Th(A) - Tc(A) 的对数平均值。"
+  },
+  "ChemPaperLib.ChemicalEngineering.HeatExchangerLMTD.cocurrent_area_eq_requiredArea": {
+    "en": "Under CocurrentBalance, the cocurrent heat exchanger area A equals requiredArea evaluated at heat duty Ch(Th(0) - Th(A)), overall coefficient U, and the two terminal temperature differences.",
+    "zh": "在满足 CocurrentBalance 时，并流换热器面积 A 等于按热负荷 Ch(Th(0) - Th(A))、总传热系数 U 及两端温差计算得到的所需面积 requiredArea。"
+  },
+  "ChemPaperLib.ChemicalEngineering.HeatExchangerLMTD.countercurrent_solution_exists": {
+    "en": "For any positive U, Ch, Cc, and A and terminal temperatures with Tc0 strictly below Th0, there exist temperature profiles Th and Tc satisfying CountercurrentBalance with Th(0) = Th0 and Tc(0) = Tc0.",
+    "zh": "对任意正参数 U、Ch、Cc、A 及满足 Tc0 严格低于 Th0 的端面温度，均存在以 Th(0) = Th0、Tc(0) = Tc0 为初值且满足 CountercurrentBalance 的温度分布 Th 与 Tc。"
+  },
+  "ChemPaperLib.ChemicalEngineering.HeatExchangerLMTD.firstPrinciples_lmtd_witness": {
+    "en": "Explicit temperature profiles witness both balanced and unbalanced countercurrent heat exchangers with inlet-end gap 40, as well as a cocurrent exponential heat exchanger, all satisfying their balance laws and LMTD design equations.",
+    "zh": "显式构造的温度分布分别见证了进口端温差为 40 的等热容与不等热容逆流换热器以及指数分布并流换热器，均满足对应能量平衡与对数平均温差设计方程。"
+  },
+  "ChemPaperLib.ChemicalEngineering.HeatExchangerLMTD.modelAssumptions_nonempty": {
+    "en": "The heat-exchanger logarithmic mean temperature difference ModelAssumptions record is satisfiable, confirming a valid exchanger parameter configuration.",
+    "zh": "换热器对数平均温差模块的 ModelAssumptions 前提记录可满足，确认存在有效的换热器参数配置。"
+  },
+  "ChemPaperLib.ChemicalEngineering.EffectivenessNTU.modelAssumptions_nonempty": {
+    "en": "The heat-exchanger effectiveness-NTU ModelAssumptions record is satisfiable, confirming consistency of its capacity-rate and NTU hypotheses.",
+    "zh": "换热器效能-NTU 关系模型的 ModelAssumptions 前提记录可满足，确认其热容比与传热单元数前提自洽。"
+  },
+  "ChemPaperLib.ChemicalEngineering.ErgunPackedBed.modelAssumptions_nonempty": {
+    "en": "The Ergun packed-bed pressure-drop ModelAssumptions record is satisfiable, ensuring a valid porous-bed flow parameter set exists.",
+    "zh": "填充床压降 Ergun 方程模型的 ModelAssumptions 前提记录可满足，确保存在有效的多孔床层流动参数组。"
+  },
+  "ChemPaperLib.ChemicalEngineering.ConsecutiveReactions.modelAssumptions_nonempty": {
+    "en": "The consecutive first-order reactions optimal-time ModelAssumptions record is satisfiable using the existence witness solution for unit initial concentration and rate constants 1 and 2.",
+    "zh": "连串一级反应最优时间模型的 ModelAssumptions 前提记录在单位初始浓度、速率常数为 1 与 2 及其存在性见证解下可满足。"
+  },
+  "ChemPaperLib.ChemicalEngineering.EquilibriumConversion.modelAssumptions_nonempty": {
+    "en": "The reversible-reaction equilibrium conversion ModelAssumptions record is satisfiable at unit thermodynamic parameters with constant reaction enthalpy -1 and zero heat-capacity difference.",
+    "zh": "可逆反应平衡转化率模型的 ModelAssumptions 前提记录在单位热力学参数、常反应焓 -1 及零热容差下可满足。"
+  },
+  "ChemPaperLib.ChemicalEngineering.HagenPoiseuille.modelAssumptions_nonempty": {
+    "en": "The circular-tube Hagen-Poiseuille laminar flow ModelAssumptions record is satisfiable, guaranteeing valid fluid viscosity and tube geometry parameters.",
+    "zh": "圆管 Hagen-Poiseuille 层流模型的 ModelAssumptions 前提记录可满足，保证存在有效的流体黏度与圆管几何参数。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FickDiffusion.modelAssumptions_nonempty": {
+    "en": "There exist a steady concentration profile c and flux J satisfying the one-dimensional Fick diffusion ModelAssumptions with unit diffusivity, unit slab length, and boundary concentrations 1 and 0.",
+    "zh": "存在稳态浓度分布 c 与扩散通量 J，在单位扩散系数、单位平板厚度及边界浓度 1 与 0 下满足一维 Fick 扩散模型的 ModelAssumptions。"
+  },
+  "ChemPaperLib.ChemicalEngineering.HenryLaw.modelAssumptions_nonempty": {
+    "en": "The Henry's law gas-liquid phase distribution ModelAssumptions record is satisfiable, confirming nonvacuity of the dilute-solubility premises.",
+    "zh": "Henry 定律与气液相分配系数模型的 ModelAssumptions 前提记录可满足，确认稀溶液溶解度前提非空。"
+  },
+  "ChemPaperLib.ChemicalEngineering.ReactionEnthalpy.modelAssumptions_nonempty": {
+    "en": "The Kirchhoff and Hess reaction-enthalpy ModelAssumptions record is satisfiable, confirming at least one valid thermochemical state configuration.",
+    "zh": "反应焓 Kirchhoff 定律与 Hess 定律模型的 ModelAssumptions 前提记录可满足，确认至少存在一组有效热化学状态配置。"
+  },
+  "ChemPaperLib.ChemicalEngineering.ConversionSelectivity.modelAssumptions_nonempty": {
+    "en": "The conversion, yield, and selectivity ModelAssumptions record is satisfiable for a parallel reaction stoichiometry with initial reactant amount 4 and reaction extents [2, 1].",
+    "zh": "转化率、产率与选择性关系模型的 ModelAssumptions 前提记录在初始反应物量为 4、反应进度为 [2, 1] 的平行反应化学计量下可满足。"
+  },
+  "ChemPaperLib.ChemicalEngineering.ResidenceTimeDistribution.modelAssumptions_nonempty": {
+    "en": "The ideal-reactor residence time distribution ModelAssumptions record is satisfiable, guaranteeing a valid flow-reactor age distribution setup.",
+    "zh": "理想反应器停留时间分布模型的 ModelAssumptions 前提记录可满足，保证存在有效的流动反应器停留时间分布配置。"
+  },
+  "ChemPaperLib.Composition.StoichiometricMonoid.modelAssumptions_nonempty": {
+    "en": "The stoichiometric free commutative monoid homomorphism ModelAssumptions record is satisfiable on single-element species and reaction types.",
+    "zh": "作为自由交换幺半群同态的化学计量模型的 ModelAssumptions 前提记录在单元物种与单元反应类型上可满足。"
+  },
+  "ChemPaperLib.Composition.PetriNet.modelAssumptions_nonempty": {
+    "en": "The reaction-network Petri net markings and firing ModelAssumptions record is satisfiable on single-place, single-transition types.",
+    "zh": "反应网络 Petri 网标识与发射语义模型的 ModelAssumptions 前提记录在单库所、单变迁类型上可满足。"
+  },
+  "ChemPaperLib.Composition.WiringDiagrams.modelAssumptions_nonempty": {
+    "en": "The wiring-diagram operadic interconnection ModelAssumptions record is satisfiable on single-element interface types with box count (1, 1).",
+    "zh": "接线图与 operad 互连模型的 ModelAssumptions 前提记录在单元接口类型及端口规格 (1, 1) 下可满足。"
+  },
+  "ChemPaperLib.Composition.OpenNetworks.modelAssumptions_nonempty": {
+    "en": "The open reaction network cospan composition ModelAssumptions record is satisfiable on single-element boundary and apex types.",
+    "zh": "作为有限集 cospan 的开放反应网络模型的 ModelAssumptions 前提记录在单元边界与顶点类型上可满足。"
+  },
+  "ChemPaperLib.ComputationalChemistry.DistanceGeometryEmbedding.modelAssumptions_nonempty": {
+    "en": "There exist a one-atom distance matrix D and distance bounds B satisfying the distance-geometry embedding and bound-smoothing ModelAssumptions.",
+    "zh": "存在单原子距离矩阵 D 与距离界限 B，满足构象生成距离几何与界限平滑模型的 ModelAssumptions。"
+  },
+  "ChemPaperLib.ComputationalChemistry.GeometryOptimization.modelAssumptions_nonempty": {
+    "en": "The potential-energy-surface optimization and Hessian classification ModelAssumptions record is satisfiable on the one-dimensional Euclidean coordinate space ℝ.",
+    "zh": "势能面优化与 Hessian 分类模型的 ModelAssumptions 前提记录在一维实数坐标空间 ℝ 上可满足。"
+  },
+  "ChemPaperLib.ComputationalChemistry.GraphCanonicalization.modelAssumptions_nonempty": {
+    "en": "There exists a two-atom molecular graph G such that the molecular graph canonicalization and color-refinement ModelAssumptions hold for the pair (G, G).",
+    "zh": "存在二原子分子图 G，使分子图规范化与颜色精化模型的 ModelAssumptions 对图对 (G, G) 可满足。"
+  },
+  "ChemPaperLib.ComputationalChemistry.ImplicitSolvationContinuum.modelAssumptions_nonempty": {
+    "en": "The continuum implicit solvation Born and generalized Born ModelAssumptions record is satisfiable on a two-site Boolean solute index.",
+    "zh": "连续介质隐式溶剂化 Born 与广义 Born 模型的 ModelAssumptions 前提记录在二位点布尔溶质索引上可满足。"
+  },
+  "ChemPaperLib.ComputationalChemistry.MetropolisMonteCarlo.modelAssumptions_nonempty": {
+    "en": "The Metropolis Monte Carlo sampling and detailed-balance ModelAssumptions record is satisfiable on a two-state Boolean configuration space.",
+    "zh": "Metropolis 蒙特卡洛抽样与细致平衡模型的 ModelAssumptions 前提记录在二态布尔构型空间上可满足。"
+  },
+  "ChemPaperLib.ComputationalChemistry.NormalModesThermochemistry.modelAssumptions_nonempty": {
+    "en": "There exist three-atom Cartesian coordinates r and a force-constant operator K satisfying the harmonic normal-modes and thermochemistry ModelAssumptions with unit masses and unit temperature.",
+    "zh": "存在三原子笛卡尔坐标 r 与力常数算子 K，在单位原子质量与单位温度下满足简正模与谐振热化学模型的 ModelAssumptions。"
+  },
+  "ChemPaperLib.ComputationalChemistry.NudgedElasticBand.modelAssumptions_nonempty": {
+    "en": "The nudged elastic band and climbing-image transition-state ModelAssumptions record is satisfiable for the quadratic potential x² on [0, 1] with unit spring constant and 2 interior images.",
+    "zh": "微动弹性带与攀爬镜像过渡态搜索模型的 ModelAssumptions 前提记录在区间 [0, 1] 上的二次势能 x²、单位弹性常数与 2 个内部镜像下可满足。"
+  },
+  "ChemPaperLib.ComputationalChemistry.QMMMEnergyPartitioning.modelAssumptions_nonempty": {
+    "en": "The QM/MM energy partitioning ModelAssumptions record is satisfiable on single-element quantum, molecular-mechanics, and boundary region types.",
+    "zh": "量子力学/分子力学能量划分模型的 ModelAssumptions 前提记录在单元量子区、分子力学区与边界区类型上可满足。"
+  },
+  "ChemPaperLib.ComputationalChemistry.ConformationalAveraging.modelAssumptions_nonempty": {
+    "en": "The conformational ensemble and Boltzmann averaging ModelAssumptions record is satisfiable on a single-conformer index type.",
+    "zh": "构象系综与 Boltzmann 平均模型的 ModelAssumptions 前提记录在单构象索引类型上可满足。"
+  },
+  "ChemPaperLib.ComputationalChemistry.MolecularMechanicsForceField.modelAssumptions_nonempty": {
+    "en": "There exists a one-atom molecular-mechanics force field P satisfying ModelAssumptions at the zero geometry.",
+    "zh": "存在单原子分子力学力场 P，在零构型处满足分子力学力场与成键拓扑模型的 ModelAssumptions。"
+  },
+  "ChemPaperLib.Dynamics.NagumoTangency.modelAssumptions_nonempty": {
+    "en": "The Nagumo tangent condition and positive-invariance ModelAssumptions record is satisfiable for the closed half-line (-∞, 0] and the constant unit vector field.",
+    "zh": "Nagumo 切向条件与区域正不变性模型的 ModelAssumptions 前提记录在闭半直线 (-∞, 0] 与常单位向量场下可满足。"
+  },
+  "ChemPaperLib.Dynamics.LogisticGrowth.modelAssumptions_nonempty": {
+    "en": "The logistic growth ODE, equilibria, and stability ModelAssumptions record is satisfiable, confirming a valid growth-rate and carrying-capacity setup.",
+    "zh": "Logistic 增长精确解、平衡点与稳定性模型的 ModelAssumptions 前提记录可满足，确认存在有效的增长率与环境容纳量配置。"
+  },
+  "ChemPaperLib.Dynamics.Gronwall.modelAssumptions_nonempty": {
+    "en": "The integral Gronwall and Bihari-LaSalle comparison-bound ModelAssumptions record is satisfiable, confirming nonvacuity of the chemical ODE comparison hypotheses.",
+    "zh": "化学 ODE 积分型 Gronwall 与 Bihari-LaSalle 比较界模型的 ModelAssumptions 前提记录可满足，确认比较前提非空。"
+  },
+  "ChemPaperLib.Dynamics.FirstIntegrals.modelAssumptions_nonempty": {
+    "en": "The conservative planar system and first-integrals ModelAssumptions record is satisfiable, ensuring a valid conserved-quantity dynamical setup.",
+    "zh": "首次积分与保守平面系统模型的 ModelAssumptions 前提记录可满足，确保存在有效的守恒量动力学系统配置。"
+  },
+  "ChemPaperLib.Dynamics.LinearSystems.modelAssumptions_nonempty": {
+    "en": "The linear ODE systems, matrix exponential, and stability-trichotomy ModelAssumptions record is satisfiable on a one-dimensional index type.",
+    "zh": "线性系统、矩阵指数与稳定性三分模型的 ModelAssumptions 前提记录在一维索引类型上可满足。"
+  },
+  "ChemPaperLib.Dynamics.ScalarFlows.modelAssumptions_nonempty": {
+    "en": "The scalar autonomous flow equilibrium-classification ModelAssumptions record is satisfiable on ℝ for the identity vector field with equilibrium 0 and reference point 1.",
+    "zh": "标量自治流平衡点分类模型的 ModelAssumptions 前提记录在全实数域、恒等向量场、平衡点 0 与参考点 1 下可满足。"
+  },
+  "ChemPaperLib.Electrochemistry.TafelIdentifiability.modelAssumptions_nonempty": {
+    "en": "The Tafel-slope mechanistic non-uniqueness and identifiability-breaking observables ModelAssumptions record is satisfiable.",
+    "zh": "Tafel 斜率机理非唯一性与破坏可辨识性可观测量模型的 ModelAssumptions 前提记录可满足。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstEquation.cellEMF_of_electrochem_balance": {
+    "en": "Whenever n · F ≠ 0 and reaction Gibbs energy ΔG balances the electron electrochemical potential difference between electrodes α and β, the cell EMF φ_β - φ_α equals cellPotentialOfGibbs ΔG n F.",
+    "zh": "当 n · F ≠ 0 且反应 Gibbs 能 ΔG 与电极 α、β 间的电子电化学势差平衡时，电池电动势 φ_β - φ_α 等于 cellPotentialOfGibbs ΔG n F。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstEquation.nernst_of_ideal_electrochem_balance": {
+    "en": "For strictly positive species activities and n · F ≠ 0, balancing the ideal-solution reaction Gibbs energy against the electron electrochemical potential difference across the electrodes yields the Nernst equation for φ_β - φ_α.",
+    "zh": "在各物种活度严格为正且 n · F ≠ 0 时，理想溶液反应 Gibbs 能与两电极间电子电化学势差的平衡直接导出电池电位 φ_β - φ_α 的 Nernst 方程。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstEquation.nernst_gauge_invariant": {
+    "en": "For strictly positive activities and n · F ≠ 0, shifting both electrode potentials by any common gauge constant c preserves electrochemical balance and yields the same Nernst equilibrium cell potential φ_β - φ_α.",
+    "zh": "在活度严格为正且 n · F ≠ 0 时，将两电极电位同时平移任意公共规范常数 c 仍保持电化学平衡，并给出相同的 Nernst 平衡电池电位 φ_β - φ_α。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstEquation.nernst_of_openThermodynamics_zeroCurrent": {
+    "en": "Under LocalDetailedBalance with positive R, T, F, electron stoichiometry, and activities, entropy production vanishes if and only if E equals the Nernst equilibrium potential Eeq, and forward flux strictly exceeds reverse flux if and only if E is strictly below Eeq.",
+    "zh": "在满足 LocalDetailedBalance 且 R、T、F、电子化学计量数与活度均为正时，熵产生为零当且仅当电极电位 E 等于 Nernst 平衡电位 Eeq，且正向通量严格大于逆向通量当且仅当 E 严格低于 Eeq。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstEquation.equilibriumConstant_of_zeroPotential": {
+    "en": "For positive R, T, n, F, and strictly positive species activities, electrochemical balance at equal electrode potentials implies that the reaction quotient equals the equilibrium constant derived from the standard cell potential.",
+    "zh": "在 R、T、n、F 与各物种活度均严格为正时，两电极电位相等（零电池电动势）下的电化学平衡蕴含反应商等于由标准电池电位导出的平衡常数。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstEquation.gibbsHelmholtz_enthalpy_of_cellPotential": {
+    "en": "Whenever n · F ≠ 0, E(t) = cellPotentialOfGibbs (ΔG(t)) n F, ΔG has derivative -ΔS at T, and E has derivative dE at T, the reversible cell reaction enthalpy satisfies ΔG(T) + T ΔS = -n F (E(T) - T dE).",
+    "zh": "当 n · F ≠ 0、E(t) 等于由 ΔG(t) 给出的电池电位且 ΔG 与 E 在 T 处导数分别为 -ΔS 与 dE 时，可逆电池反应焓满足 Gibbs-Helmholtz 关系 ΔG(T) + T ΔS = -n F (E(T) - T dE)。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstEquation.firstPrinciples_nernst_witness": {
+    "en": "A concrete two-species, two-electron reversible cell with standard Gibbs energy -2, reaction quotient e, and equilibrium potential 1/2 realizes electrochemical balance, the Nernst equation, and a LocalDetailedBalance open-thermodynamics system with unit rates and zero entropy production.",
+    "zh": "一个标准 Gibbs 能为 -2、反应商为 e、平衡电位为 1/2 的二物种二电子可逆电池具体见证了电化学平衡、Nernst 方程，以及具有单位正逆速率与零熵产生的开放热力学 LocalDetailedBalance 系统。"
+  },
+  "ChemPaperLib.Electrochemistry.NernstEquation.modelAssumptions_nonempty": {
+    "en": "The Nernst equation and reversible cell thermodynamics ModelAssumptions record is satisfiable, confirming at least one valid electrochemical cell configuration.",
+    "zh": "Nernst 方程与可逆电池热力学模型的 ModelAssumptions 前提记录可满足，确认至少存在一组有效电化学电池配置。"
+  },
+  "ChemPaperLib.Electrochemistry.CorrosionMixedPotential.modelAssumptions_nonempty": {
+    "en": "The mixed-potential theory of corrosion ModelAssumptions record is satisfiable, guaranteeing valid anodic and cathodic polarization parameters.",
+    "zh": "腐蚀混合电位理论模型的 ModelAssumptions 前提记录可满足，保证存在有效的阳极与阴极极化参数。"
+  },
+  "ChemPaperLib.Electrochemistry.OverpotentialDecomposition.modelAssumptions_nonempty": {
+    "en": "The electrochemical cell overpotential decomposition ModelAssumptions record is satisfiable, confirming consistency of activation, ohmic, and concentration overpotential terms.",
+    "zh": "电化学池过电位分解模型的 ModelAssumptions 前提记录可满足，确认活化、欧姆与浓差过电位各项条件自洽。"
+  },
+  "ChemPaperLib.Electrochemistry.TafelKinetics.modelAssumptions_nonempty": {
+    "en": "The Tafel electrode-kinetics asymptotics ModelAssumptions record is satisfiable, ensuring a valid Butler-Volmer high-overpotential parameter set.",
+    "zh": "电极动力学 Tafel 渐近行为模型的 ModelAssumptions 前提记录可满足，确保存在有效的 Butler-Volmer 高过电位参数组。"
+  },
+  "ChemPaperLib.Electrochemistry.ElectrochemicalPotential.modelAssumptions_nonempty": {
+    "en": "The electrochemical potential and charged-phase equilibrium ModelAssumptions record is satisfiable, confirming consistency of chemical and electrostatic phase terms.",
+    "zh": "电化学势与带电相平衡模型的 ModelAssumptions 前提记录可满足，确认化学势与静电势项前提自洽。"
+  },
+  "ChemPaperLib.Electrochemistry.CellEfficiency.modelAssumptions_nonempty": {
+    "en": "The electrochemical voltage, faradaic, and energy efficiency ModelAssumptions record is satisfiable, guaranteeing valid operating-cell efficiency parameters.",
+    "zh": "电化学池电压效率、法拉第效率与能量效率模型的 ModelAssumptions 前提记录可满足，保证存在有效的运行效率参数。"
+  },
+  "ChemPaperLib.Electrochemistry.FaradayLaws.modelAssumptions_nonempty": {
+    "en": "The Faraday's laws of electrolysis ModelAssumptions record is satisfiable for unit molar mass, unit electron number, and constant current equal to the Faraday constant on [0, 1].",
+    "zh": "法拉第电解定律模型的 ModelAssumptions 前提记录在单位摩尔质量、单位电子转移数及区间 [0, 1] 上等于法拉第常数的恒定电流下可满足。"
+  },
+  "ChemPaperLib.Electrochemistry.DebyeHuckelActivity.modelAssumptions_nonempty": {
+    "en": "The Debye-Huckel activity coefficient and ionic strength ModelAssumptions record is satisfiable for a concrete 1:1 electrolyte parameter set on two ion species.",
+    "zh": "Debye-Huckel 活度系数与离子强度模型的 ModelAssumptions 前提记录在二离子物种的具体 1:1 电解质参数组下可满足。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.PhotolysisRate.modelAssumptions_nonempty": {
+    "en": "The atmospheric photolysis rate ModelAssumptions record is satisfiable on the wavelength interval [1, 2] with constant unit actinic flux and zero absorption cross-section and quantum yield.",
+    "zh": "大气光解速率模型的 ModelAssumptions 前提记录在波长区间 [1, 2]、单位光化通量及零吸收截面与零量子产率下可满足。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.RadiativeForcing.modelAssumptions_nonempty": {
+    "en": "The logarithmic greenhouse-gas radiative forcing ModelAssumptions record is satisfiable, confirming valid reference and perturbed concentration parameters.",
+    "zh": "温室气体对数辐射强迫模型的 ModelAssumptions 前提记录可满足，确认存在有效的参考与扰动浓度参数。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.LiebigMinimum.modelAssumptions_nonempty": {
+    "en": "The Liebig's law of the minimum nutrient-limitation ModelAssumptions record is satisfiable on a single-nutrient index type.",
+    "zh": "Liebig 最小因子营养限制定律模型的 ModelAssumptions 前提记录在单营养素索引类型上可满足。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.PhaseBoundaryClapeyron.modelAssumptions_nonempty": {
+    "en": "The geochemical Clapeyron phase-boundary ModelAssumptions record is satisfiable for explicit affine chemical potentials along the identity coexistence curve at T = 1.",
+    "zh": "地球化学相边界 Clapeyron 方程模型的 ModelAssumptions 前提记录在 T = 1 处沿恒等共存曲线的显式仿射化学势下可满足。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.IsotopeMixing.modelAssumptions_nonempty": {
+    "en": "The two-endmember isotope mass-balance mixing ModelAssumptions record is satisfiable, confirming nonvacuity of the geochemical endmember hypotheses.",
+    "zh": "双端元同位素质量平衡混合模型的 ModelAssumptions 前提记录可满足，确认地球化学端元前提非空。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.DarcyFlow.modelAssumptions_nonempty": {
+    "en": "The Darcy's law one-dimensional groundwater flow ModelAssumptions record is satisfiable, guaranteeing valid hydraulic conductivity and head-gradient parameters.",
+    "zh": "Darcy 定律与一维地下水流动模型的 ModelAssumptions 前提记录可满足，保证存在有效的水力传导系数与水头梯度参数。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SolubilityProduct.modelAssumptions_nonempty": {
+    "en": "The geochemical solubility product and common-ion precipitation ModelAssumptions record is satisfiable at unit solubility product and unit stoichiometric parameters.",
+    "zh": "地球化学溶度积与同离子沉淀模型的 ModelAssumptions 前提记录在单位溶度积与单位化学计量参数下可满足。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MetalSpeciation.modelAssumptions_nonempty": {
+    "en": "The aqueous metal-ligand speciation and conditional formation constant ModelAssumptions record is satisfiable at unit free-ligand concentration and unit stability constants.",
+    "zh": "水溶液金属-配体形态分布与条件形成常数模型的 ModelAssumptions 前提记录在单位游离配体浓度与单位稳定常数下可满足。"
+  },
+  "ChemPaperLib.Foundations.Majorization.modelAssumptions_nonempty": {
+    "en": "The Karamata majorization inequality and Schur convexity ModelAssumptions record is satisfiable in dimension 2.",
+    "zh": "Karamata 控制不等式与 Schur 凸性模型的 ModelAssumptions 前提记录在 2 维空间下可满足。"
+  },
+  "ChemPaperLib.Foundations.MatrixInversionUpdate.modelAssumptions_nonempty": {
+    "en": "The Sherman-Morrison-Woodbury rank-one matrix inversion update ModelAssumptions record is satisfiable for the 1×1 rational identity matrix and unit update vectors.",
+    "zh": "Sherman-Morrison-Woodbury 秩一矩阵求逆更新模型的 ModelAssumptions 前提记录在 1×1 有理单位矩阵与单位更新向量下可满足。"
+  },
+  "ChemPaperLib.Foundations.SchurComplement.modelAssumptions_nonempty": {
+    "en": "The block positive-semidefiniteness Schur complement ModelAssumptions record is satisfiable for 1×1 real block matrices (1, 1, -1).",
+    "zh": "分块半正定性 Schur 补判据模型的 ModelAssumptions 前提记录在 1×1 实分块矩阵 (1, 1, -1) 下可满足。"
+  },
+  "ChemPaperLib.Foundations.SeparationAndTangent.modelAssumptions_nonempty": {
+    "en": "The separating hyperplane and Gibbs common-tangent construction ModelAssumptions record is satisfiable.",
+    "zh": "分离超平面定理与 Gibbs 共切线构造模型的 ModelAssumptions 前提记录可满足。"
+  },
+  "ChemPaperLib.Foundations.JensenConvexity.modelAssumptions_nonempty": {
+    "en": "The Jensen inequality and thermodynamic-potential convexity ModelAssumptions record is satisfiable on a single-point index type.",
+    "zh": "Jensen 不等式与热力学势凸性模型的 ModelAssumptions 前提记录在单点索引类型上可满足。"
+  },
+  "ChemPaperLib.Foundations.DimensionalAnalysis.modelAssumptions_nonempty": {
+    "en": "The dimensional analysis and Buckingham pi theorem ModelAssumptions record is satisfiable, ensuring a valid dimensional-matrix setup.",
+    "zh": "量纲分析与 Buckingham pi 定理模型的 ModelAssumptions 前提记录可满足，确保存在有效的量纲矩阵配置。"
+  },
+  "ChemPaperLib.Foundations.CauchyBinet.modelAssumptions_nonempty": {
+    "en": "There exists a basis b of two-dimensional Euclidean space ℝ² such that the Cauchy-Binet and Gram-determinant ModelAssumptions hold for (b, b) with unit scaling.",
+    "zh": "存在二维欧几里得空间 ℝ² 的一组基 b，使 Cauchy-Binet 公式与 Gram 行列式体积模型的 ModelAssumptions 在 (b, b) 与单位尺度下可满足。"
+  },
+  "ChemPaperLib.Foundations.Gershgorin.modelAssumptions_nonempty": {
+    "en": "The Gershgorin circle theorem and eigenvalue localization ModelAssumptions record is satisfiable, confirming nonvacuity of its matrix premises.",
+    "zh": "Gershgorin 圆盘定理与特征值定位模型的 ModelAssumptions 前提记录可满足，确认其矩阵前提非空。"
+  },
+  "ChemPaperLib.Foundations.BirkhoffVonNeumann.modelAssumptions_nonempty": {
+    "en": "The Birkhoff-von Neumann doubly stochastic matrix decomposition ModelAssumptions record is satisfiable on a one-element index type.",
+    "zh": "双随机矩阵 Birkhoff-von Neumann 定理模型的 ModelAssumptions 前提记录在单元索引类型上可满足。"
+  },
+  "ChemPaperLib.Foundations.LatticeClosureIteration.modelAssumptions_nonempty": {
+    "en": "The finite-height lattice fixed-point iteration and chemical closure-operator ModelAssumptions record is satisfiable for the identity operator on subsets of Unit with height 1.",
+    "zh": "有限高格不动点迭代与化学闭包算子模型的 ModelAssumptions 前提记录在单元集子集上的恒等算子与高度 1 下可满足。"
+  },
+  "ChemPaperLib.Foundations.SylvesterInertia.modelAssumptions_nonempty": {
+    "en": "The Sylvester law of inertia and quadratic-form classification ModelAssumptions record is satisfiable for 1×1 real unit matrices.",
+    "zh": "Sylvester 惯性定律与二次型分类模型的 ModelAssumptions 前提记录在 1×1 实单位矩阵下可满足。"
+  },
+  "ChemPaperLib.Foundations.CourantFischer.modelAssumptions_nonempty": {
+    "en": "The Courant-Fischer min-max principle and eigenvalue-interlacing ModelAssumptions record is satisfiable over ℝ on a one-dimensional index type.",
+    "zh": "Courant-Fischer 极小极大原理与特征值交错模型的 ModelAssumptions 前提记录在实数域与一维索引类型上可满足。"
+  },
+  "ChemPaperLib.Foundations.MatrixTree.modelAssumptions_nonempty": {
+    "en": "The matrix-tree spanning-tree enumeration ModelAssumptions record is satisfiable for the single-vertex, edgeless graph.",
+    "zh": "矩阵-树定理与生成树计数模型的 ModelAssumptions 前提记录在单顶点无边图上可满足。"
+  },
+  "ChemPaperLib.Foundations.PerronFrobenius.modelAssumptions_nonempty": {
+    "en": "The Perron-Frobenius theorem for nonnegative matrices ModelAssumptions record is satisfiable for the 1×1 matrix with entry 1.",
+    "zh": "非负矩阵 Perron-Frobenius 定理模型的 ModelAssumptions 前提记录在元素为 1 的 1×1 矩阵下可满足。"
+  },
+  "ChemPaperLib.Kinetics.ArrheniusLaw.boltzmannEnergyDensity_normalized": {
+    "en": "For positive gas constant R and temperature T, the Boltzmann energy threshold exceedance integral at zero activation energy equals 1.",
+    "zh": "对正气体常数 R 与正温度 T，活化能为零时的 Boltzmann 能量越阈积分等于 1。"
+  },
+  "ChemPaperLib.Kinetics.ArrheniusLaw.arrhenius_of_boltzmann_threshold_integral": {
+    "en": "For positive R and T and nonnegative activation energy Ea ≥ 0, the Boltzmann threshold exceedance lies in the half-open interval (0, 1] and multiplying it by pre-exponential factor A yields the Arrhenius rate.",
+    "zh": "对正 R、T 及非负活化能 Ea ≥ 0，Boltzmann 越阈比例位于半开区间 (0, 1] 内，且将其乘以指前因子 A 即得 Arrhenius 速率。"
+  },
+  "ChemPaperLib.Kinetics.ArrheniusLaw.arrhenius_unique_of_differential_law": {
+    "en": "For positive R and reference temperature T0, any rate function k satisfying the differential law k'(T) = k(T) · Ea / (R T²) for all positive T is uniquely determined at every positive T by the Arrhenius formula anchored at T0.",
+    "zh": "对正气体常数 R 与正参考温度 T0，任意对所有正温度满足微分律 k'(T) = k(T) · Ea / (R T²) 的速率函数 k，在任意正温度 T 处均由以 T0 为基准的 Arrhenius 公式唯一确定。"
+  },
+  "ChemPaperLib.Kinetics.ArrheniusLaw.arrhenius_of_differential_law_of_tendsto": {
+    "en": "For positive R and T, a rate function satisfying the Arrhenius differential law for all positive temperatures and converging to A as temperature tends to infinity equals arrhenius A Ea R T.",
+    "zh": "对正 R 与 T，若速率函数在所有正温度处满足 Arrhenius 微分律且当温度趋于正无穷时收敛到 A，则其在 T 处等于 arrhenius A Ea R T。"
+  },
+  "ChemPaperLib.Kinetics.ArrheniusLaw.kramers_steady_flux_integral": {
+    "en": "For a continuously differentiable potential U on [x0, x1] (with x0 ≤ x1) supporting a steady Smoluchowski flux J with absorbing sink ρ(x1) = 0 and positive ρ(x0), Zwell, and barrier integral, J · ∫ exp(β U) equals D ρ(x0) exp(β U(x0)) and the escape rate J / Nwell equals D / (Zwell · ∫ exp(β U)).",
+    "zh": "在闭区间 [x0, x1]（x0 ≤ x1）上对连续可微势能 U，若存在满足吸收边界 ρ(x1) = 0 且 ρ(x0)、势阱配分积分 Zwell 与势垒积分均为正的稳态 Smoluchowski 通量 J，则 J · ∫ exp(β U) = D ρ(x0) exp(β U(x0)) 且逃逸速率 J / Nwell = D / (Zwell · ∫ exp(β U))。"
+  },
+  "ChemPaperLib.Kinetics.ArrheniusLaw.kramers_harmonic_escape_eq_arrhenius": {
+    "en": "For positive R, T, friction γ, well frequency ω₀, barrier frequency ωb, and fugacity C₀, a whole-line steady Smoluchowski flux over the inverted parabolic barrier Ea - ωb² y² / 2 with left fugacity C₀ and right absorbing limit 0 yields the Kramers escape rate arrhenius (ω₀ ωb / (2 π γ)) Ea R T.",
+    "zh": "对正参数 R、T、摩擦系数 γ、势阱频率 ω₀、势垒频率 ωb 及逸度 C₀，跨越倒抛物势垒 Ea - ωb² y² / 2 且左端逸度趋于 C₀、右端趋于 0 的全直线稳态 Smoluchowski 通量给出 Kramers 逃逸速率 arrhenius (ω₀ ωb / (2 π γ)) Ea R T。"
+  },
+  "ChemPaperLib.Kinetics.ArrheniusLaw.kramers_barrier_activation_energy": {
+    "en": "For a temperature-indexed family of whole-line steady Smoluchowski escape fluxes over an inverted parabolic barrier of height Ea, the logarithmic temperature slope R T² · d/dT ln(J(T) / Nwell(T)) at any positive T recovers the barrier height Ea.",
+    "zh": "对按温度参数化、跨越高度为 Ea 的倒抛物势垒的全直线稳态 Smoluchowski 逃逸通量族，在任意正温度 T 处的对数温度斜率 R T² · d/dT ln(J(T) / Nwell(T)) 精确还原势垒高度 Ea。"
+  },
+  "ChemPaperLib.Kinetics.ArrheniusLaw.firstPrinciples_arrhenius_witness": {
+    "en": "Concrete witnesses with barrier height Ea = 3 realize whole-line Kramers escape over an inverted parabolic barrier, a constant-barrier Smoluchowski flux on [0, 1], and the Boltzmann threshold exceedance in (0, 1], all matching the Arrhenius rate exp(-3).",
+    "zh": "势垒高度 Ea = 3 的具体见证同时实现了倒抛物势垒全直线 Kramers 逃逸、区间 [0, 1] 上的常势垒 Smoluchowski 通量以及位于 (0, 1] 内的 Boltzmann 越阈比例，且三者均给出相同的 Arrhenius 速率 exp(-3)。"
+  },
+  "ChemPaperLib.Kinetics.ArrheniusLaw.modelAssumptions_nonempty": {
+    "en": "The Arrhenius rate-law monotonicity, inflection, and inversion ModelAssumptions record is satisfiable, confirming at least one valid kinetic parameter set.",
+    "zh": "Arrhenius 速率定律单调性、拐点与双温反演模型的 ModelAssumptions 前提记录可满足，确认至少存在一组有效动力学参数。"
+  },
+  "ChemPaperLib.Kinetics.DiffusionControlled.modelAssumptions_nonempty": {
+    "en": "The diffusion-controlled reaction and Smoluchowski encounter-rate ModelAssumptions record is satisfiable, ensuring valid diffusivity and encounter-radius parameters.",
+    "zh": "扩散控制反应速率与 Smoluchowski 遭遇速率模型的 ModelAssumptions 前提记录可满足，确保存在有效的扩散系数与遭遇半径参数。"
+  },
+  "ChemPaperLib.Kinetics.AcidBaseCatalysis.modelAssumptions_nonempty": {
+    "en": "The general acid-base catalysis and Brønsted relation ModelAssumptions record is satisfiable, confirming valid catalytic rate and acidity parameters.",
+    "zh": "一般酸碱催化与 Brønsted 关系模型的 ModelAssumptions 前提记录可满足，确认存在有效的催化速率与酸度参数。"
+  },
+  "ChemPaperLib.Kinetics.RadicalPolymerization.modelAssumptions_nonempty": {
+    "en": "The free-radical polymerization kinetics and kinetic chain-length ModelAssumptions record is satisfiable, confirming consistent initiation, propagation, and termination parameters.",
+    "zh": "自由基聚合动力学与动力学链长模型的 ModelAssumptions 前提记录可满足，确认引发、增长与终止速率参数自洽。"
+  },
+  "ChemPaperLib.Kinetics.CollisionTheory.modelAssumptions_nonempty": {
+    "en": "The hard-sphere collision theory and steric-factor ModelAssumptions record is satisfiable, guaranteeing valid molecular cross-section, reduced-mass, and temperature parameters.",
+    "zh": "硬球碰撞理论与空间位阻因子模型的 ModelAssumptions 前提记录可满足，保证存在有效的分子碰撞截面、约化质量与温度参数。"
+  }
+}

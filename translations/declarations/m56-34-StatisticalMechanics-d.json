@@ -1,0 +1,410 @@
+{
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.freeEnergy_hasDerivAt": {
+    "en": "In the Landau free-energy model, for all real parameters f0, a, b, field h, and magnetization m, the derivative of the Landau free energy density with respect to magnetization at m equals the equation-of-state field a·m + b·m³ minus h.",
+    "zh": "在 Landau 自由能模型中，对任意实参数 f0、a、b、外场 h 与磁化强度 m，Landau 自由能密度关于磁化强度在 m 处的导数等于状态方程外场 a·m + b·m³ 减去 h。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.freeEnergy_curvature": {
+    "en": "In the Landau free-energy model, for all real parameters f0, a, b, field h, and magnetization m, the second derivative (curvature) of the Landau free energy density with respect to magnetization at m equals a + 3·b·m².",
+    "zh": "在 Landau 自由能模型中，对任意实参数 f0、a、b、外场 h 与磁化强度 m，Landau 自由能密度关于磁化强度在 m 处的二阶导数（曲率）等于 a + 3·b·m²。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.equilibrium_iff": {
+    "en": "In the zero-field Landau free-energy model with strictly positive quartic coefficient b, a magnetization m is a global free-energy minimizer if and only if m = 0 when a ≥ 0, and m = √(-a/b) or m = -√(-a/b) when a is strictly negative.",
+    "zh": "在四次项系数 b 严格为正的零场 Landau 自由能模型中，磁化强度 m 是自由能全局极小值点当且仅当：若 a ≥ 0 则 m = 0，若 a 严格小于 0 则 m = √(-a/b) 或 m = -√(-a/b)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.zero_unique_iff": {
+    "en": "In the zero-field Landau free-energy model with strictly positive quartic coefficient b, m = 0 is the unique global equilibrium magnetization if and only if the quadratic coefficient satisfies a ≥ 0.",
+    "zh": "在四次项系数 b 严格为正的零场 Landau 自由能模型中，m = 0 是唯一的全局平衡磁化强度当且仅当二次项系数满足 a ≥ 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.nonzero_equilibrium_iff": {
+    "en": "In the zero-field Landau free-energy model with strictly positive quartic coefficient b, a nonzero global equilibrium magnetization exists if and only if the quadratic coefficient a is strictly negative.",
+    "zh": "在四次项系数 b 严格为正的零场 Landau 自由能模型中，存在非零全局平衡磁化强度当且仅当二次项系数 a 严格小于 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.origin_unstable": {
+    "en": "In the zero-field Landau free-energy model with strictly negative quadratic coefficient a, the disordered state m = 0 is a strict local maximum, meaning the free energy is strictly lower than at 0 for all sufficiently small nonzero magnetizations.",
+    "zh": "在二次项系数 a 严格小于 0 的零场 Landau 自由能模型中，无序态 m = 0 是严格局部极大值点，即对所有充分小的非零磁化强度，自由能都严格低于 0 处的值。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.origin_stable": {
+    "en": "In the zero-field Landau free-energy model with strictly positive coefficients a and b, the free energy at m = 0 has strictly positive second derivative and is strictly less than its value at every nonzero magnetization.",
+    "zh": "在系数 a 与 b 均严格为正的零场 Landau 自由能模型中，m = 0 处的自由能二阶导数严格为正，且该处的自由能严格低于任何非零磁化强度处的自由能。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.ordered_curvature": {
+    "en": "In the zero-field Landau free-energy model with strictly negative a and strictly positive b, the second derivative of the free energy at any global equilibrium magnetization m equals -2·a and is strictly positive.",
+    "zh": "在 a 严格为负且 b 严格为正的零场 Landau 自由能模型中，自由能在任意全局平衡磁化强度 m 处的二阶导数等于 -2·a 且严格为正。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.minimum_attained": {
+    "en": "In the temperature-dependent Landau free-energy model with quadratic coefficient a0·(T - c) and strictly positive a0 and b, the equilibrium magnetization magnitude √(a0/b · (c - T)) is a global minimizer and attains the piecewise equilibrium free energy minimumEnergy.",
+    "zh": "在二次项系数为 a0·(T - c) 且 a0、b 均严格为正的温变 Landau 自由能模型中，平衡磁化强度幅值 √(a0/b · (c - T)) 是全局极小值点，并在该处取得分段平衡自由能 minimumEnergy。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.equilibrium_magnitude": {
+    "en": "In the temperature-dependent Landau free-energy model with strictly positive a0 and b, every global equilibrium magnetization m at temperature T has absolute value equal to magnetization(a0, b, c, T).",
+    "zh": "在 a0 与 b 均严格为正的温变 Landau 自由能模型中，温度 T 下的任意全局平衡磁化强度 m 的绝对值均等于 magnetization(a0, b, c, T)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.temperature_phase_iff": {
+    "en": "In the temperature-dependent Landau free-energy model with strictly positive a0 and b, m = 0 is the unique global equilibrium if and only if T ≥ c, and a nonzero global equilibrium exists if and only if T is strictly below the critical temperature c.",
+    "zh": "在 a0 与 b 均严格为正的温变 Landau 自由能模型中，m = 0 是唯一全局平衡态当且仅当 T ≥ c，且存在非零全局平衡态当且仅当 T 严格低于临界温度 c。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.order_parameter_scaling": {
+    "en": "In the temperature-dependent Landau free-energy model with strictly positive a0 and b, the equilibrium magnetization magnitude satisfies the square-root scaling law √(a0/b) · (c - T)^(1/2) with critical exponent β = 1/2.",
+    "zh": "在 a0 与 b 均严格为正的温变 Landau 自由能模型中，平衡磁化强度幅值满足平方根标度律 √(a0/b) · (c - T)^(1/2)，对应临界指数 β = 1/2。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.continuous_transition": {
+    "en": "In the temperature-dependent Landau free-energy model, the equilibrium magnetization magnitude is continuous at the critical temperature c and tends to 0 as T approaches c from below.",
+    "zh": "在温变 Landau 自由能模型中，平衡磁化强度幅值在临界温度 c 处连续，且当温度 T 从下方趋近于 c 时趋近于 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.minimumEnergy_hasDerivAt": {
+    "en": "In the temperature-dependent Landau free-energy model, the equilibrium free energy is differentiable at every temperature T (including T = c) with temperature derivative (a0²/(2·b)) · max(c - T, 0).",
+    "zh": "在温变 Landau 自由能模型中，平衡自由能在任意温度 T（包括 T = c）处均可微，其关于温度的导数为 (a0²/(2·b)) · max(c - T, 0)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.entropy_continuous": {
+    "en": "In the temperature-dependent Landau free-energy model, the ordering entropy is continuous at all temperatures and vanishes at the critical temperature c, confirming the absence of latent heat.",
+    "zh": "在温变 Landau 自由能模型中，有序化熵在所有温度处连续且在临界温度 c 处等于 0，表明二级相变不存在潜热。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.heatCapacity_off_critical": {
+    "en": "In the temperature-dependent Landau free-energy model, for every temperature T ≠ c, the ordering heat capacity equals T · a0²/(2·b) when T is strictly below c and 0 when T is strictly above c.",
+    "zh": "在温变 Landau 自由能模型中，对任意 T ≠ c，有序化热容在 T 严格低于 c 时等于 T · a0²/(2·b)，在 T 严格高于 c 时等于 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.heatCapacity_jump": {
+    "en": "In the temperature-dependent Landau free-energy model with strictly positive a0, b, and critical temperature c, the ordering heat capacity approaches the strictly positive limit a0²·c/(2·b) as T approaches c from below and approaches 0 as T approaches c from above.",
+    "zh": "在 a0、b 与临界温度 c 均严格为正的温变 Landau 自由能模型中，有序化热容在 T 从下方趋近 c 时趋于严格为正的极限 a0²·c/(2·b)，在 T 从上方趋近 c 时趋于 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.heatCapacity_discontinuous": {
+    "en": "In the temperature-dependent Landau free-energy model with strictly positive a0, b, and critical temperature c, the ordering heat capacity is discontinuous at T = c.",
+    "zh": "在 a0、b 与临界温度 c 均严格为正的温变 Landau 自由能模型中，有序化热容在临界温度 T = c 处不连续。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.susceptibility_above": {
+    "en": "In the Landau free-energy model with strictly positive a0 and temperature T strictly above c, there exists a local differentiable magnetization response branch through m = 0 at zero field with differential susceptibility 1/(a0·(T - c)).",
+    "zh": "在 a0 严格为正且温度 T 严格高于临界温度 c 的 Landau 自由能模型中，零场下经过 m = 0 存在局部可微的磁化响应分支，其微分磁化率为 1/(a0·(T - c))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.susceptibility_below": {
+    "en": "In the Landau free-energy model with strictly positive a0 and b and temperature T strictly below c, every zero-field equilibrium magnetization m admits a local differentiable response branch with differential susceptibility 1/(2·a0·(c - T)).",
+    "zh": "在 a0、b 均严格为正且温度 T 严格低于临界温度 c 的 Landau 自由能模型中，任意零场平衡磁化强度 m 处都存在局部可微的响应分支，其微分磁化率为 1/(2·a0·(c - T))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.susceptibility_ratio": {
+    "en": "In the Landau free-energy model with strictly positive a0, b, and temperature offset d, the zero-field differential susceptibilities at c + d (disordered branch) and c - d (ordered branch) exist and have an exact amplitude ratio of 2.",
+    "zh": "在 a0、b 及温度偏移量 d 均严格为正的 Landau 自由能模型中，c + d 处无序分支与 c - d 处有序分支的零场微分磁化率均存在，且二者之比精确等于 2。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.critical_isotherm": {
+    "en": "In the critical Landau free-energy model (a = 0) with strictly positive quartic coefficient b, a magnetization m satisfies the equation of state b·m³ = h if and only if m equals the signed real cube root of h/b.",
+    "zh": "在四次项系数 b 严格为正的临界 Landau 自由能模型（a = 0）中，磁化强度 m 满足状态方程 b·m³ = h 当且仅当 m 等于 h/b 的带符号实立方根。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.rushbrooke_scaling": {
+    "en": "In the Landau free-energy model with strictly positive a0 and b and T strictly below c, the ordered-phase susceptibility χ exists, the condensation energy f0 - minimumEnergy equals m²/(8·χ), and the mean-field exponents α = 0, β = 1/2, γ = 1 satisfy the Rushbrooke equality α + 2·β + γ = 2.",
+    "zh": "在 a0、b 均严格为正且 T 严格低于 c 的 Landau 自由能模型中，有序相磁化率 χ 存在，凝聚能 f0 - minimumEnergy 精确等于 m²/(8·χ)，且平均场临界指数 α = 0、β = 1/2、γ = 1 满足 Rushbrooke 等式 α + 2·β + γ = 2。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.weiss_quartic_expansion": {
+    "en": "In the zero-field Weiss mean-field model at any nonzero inverse temperature β and exchange coupling K, the difference between the full log-cosh free energy and its quartic Landau polynomial expansion is little-o of m⁴ as m approaches 0.",
+    "zh": "在任意非零逆温度 β 与交换耦合 K 下的零场 Weiss 平均场模型中，完整 log-cosh 自由能与其四次 Landau 多项式展开之差在 m 趋近于 0 时为 m⁴ 的高阶无穷小。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.weiss_critical_coefficients": {
+    "en": "In the Weiss mean-field model with exchange K = k·c and strictly positive k and critical temperature c, the quadratic Landau coefficient vanishes at T = c with temperature derivative k, and the quartic coefficient at criticality equals k·c/3 and is strictly positive.",
+    "zh": "在交换能 K = k·c 且 k 与临界温度 c 均严格为正的 Weiss 平均场模型中，二次 Landau 系数在 T = c 处为零且关于温度的导数为 k，临界处的四次系数等于 k·c/3 且严格为正。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.weiss_heatCapacity_jump": {
+    "en": "For the quartic Landau expansion built from the critical Taylor coefficients of the Weiss mean-field model with strictly positive k and c, the ordering heat capacity per spin approaches 3·k/2 as T approaches c from below and 0 as T approaches c from above.",
+    "zh": "在 k 与 c 均严格为正的 Weiss 平均场模型中，由临界 Taylor 系数构成的 Landau 四次展开模型所预测的单自旋有序化热容在 T 从下方趋近 c 时趋于 3·k/2，从上方趋近 c 时趋于 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.weiss_scaling_amplitudes": {
+    "en": "In the Weiss mean-field model with strictly positive k and c, the ratios of the exact Weiss spontaneous magnetization, ordered susceptibility (as T approaches c from below), and positive-field critical isotherm (as h approaches 0 from above) to their quartic Landau counterparts all converge to 1.",
+    "zh": "在 k 与 c 均严格为正的 Weiss 平均场模型中，精确 Weiss 自发磁化强度、有序相磁化率（T 从下方趋近 c）及正外场临界等温线（h 从上方趋近 0）与其四次 Landau 近似表达式之比均趋近于 1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LandauTheory.weiss_equilibrium_heatCapacity_jump": {
+    "en": "In the untruncated Weiss mean-field model with strictly positive k and c, the equilibrium heat capacity -T · d²F/dT² of the full log-cosh free energy approaches 3·k/2 as T approaches c from below and 0 as T approaches c from above, matching the quartic Landau jump.",
+    "zh": "在 k 与 c 均严格为正的未截断 Weiss 平均场模型中，完整 log-cosh 平衡自由能对应的热容 -T · d²F/dT² 在 T 从下方趋近 c 时趋于 3·k/2，从上方趋近 c 时趋于 0，与四次 Landau 展开的热容跃变一致。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.spin_eq": {
+    "en": "In the lattice-gas to Ising spin mapping, converting a Boolean site occupation b via siteEquiv yields Ising spin value 2·n(b) - 1, sending occupied (1) to +1 and empty (0) to -1.",
+    "zh": "在格气与 Ising 自旋的格点映射中，将布尔占据态 b 经 siteEquiv 转换得到的 Ising 自旋值等于 2·n(b) - 1，把占据态（1）映为 +1、空位（0）映为 -1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.hamiltonian_correspondence": {
+    "en": "For a lattice gas on any finite simple graph G with pair interaction ε and chemical potential μ, the grand-canonical lattice-gas energy of every configuration n equals the Ising Hamiltonian with coupling J = ε/4 and site-dependent field h_i = (μ + deg(i)·ε/2)/2 plus the configuration-independent energyOffset.",
+    "zh": "对任意有限简单图 G 上具有成对相互作用 ε 与化学势 μ 的格气模型，任意构型 n 的巨正则格气能量等于耦合常数 J = ε/4、格点外场 h_i = (μ + deg(i)·ε/2)/2 的 Ising 哈密顿量加上与构型无关的常数偏置 energyOffset。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.regular_hamiltonian": {
+    "en": "For a lattice gas on a z-regular finite simple graph G, the grand-canonical lattice-gas energy of every configuration n equals the Ising Hamiltonian with coupling J = ε/4 and uniform magnetic field (μ + z·ε/2)/2 plus the constant energyOffset.",
+    "zh": "对 z 正则有限简单图 G 上的格气模型，任意构型 n 的巨正则格气能量等于耦合常数 J = ε/4、均匀外磁场 (μ + z·ε/2)/2 的 Ising 哈密顿量加上常数偏置 energyOffset。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.partition_correspondence": {
+    "en": "For a lattice gas on any finite simple graph G at inverse temperature β, the grand-canonical lattice-gas partition function equals exp(-β · energyOffset) times the partition function of the corresponding Ising model with coupling ε/4 and site fields (μ + deg(i)·ε/2)/2.",
+    "zh": "对任意有限简单图 G 上处于逆温度 β 的格气模型，其巨正则配分函数等于 exp(-β · energyOffset) 乘以耦合为 ε/4、格点外场为 (μ + deg(i)·ε/2)/2 的对应 Ising 模型配分函数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.grandPotential_correspondence": {
+    "en": "For a lattice gas on any finite simple graph G at strictly positive inverse temperature β, the grand potential equals the free energy of the corresponding Ising model with coupling ε/4 and site fields (μ + deg(i)·ε/2)/2 plus energyOffset.",
+    "zh": "对任意有限简单图 G 上处于严格正逆温度 β 的格气模型，其巨势等于耦合为 ε/4、格点外场为 (μ + deg(i)·ε/2)/2 的对应 Ising 模型自由能加上 energyOffset。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.coverage_correspondence": {
+    "en": "For a lattice gas on any finite simple graph G at strictly positive inverse temperature β, the thermal coverage at each site i equals (1 + m_i)/2 for the corresponding Ising site magnetization m_i and lies in the closed interval [0, 1].",
+    "zh": "对任意有限简单图 G 上处于严格正逆温度 β 的格气模型，每个格点 i 的热平均覆盖度等于对应 Ising 模型格点磁化强度 m_i 的 (1 + m_i)/2，且落在闭区间 [0, 1] 内。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.independent_partition": {
+    "en": "In the noninteracting lattice-gas model (ε = 0) on a finite graph G with N sites, the grand-canonical partition function factorizes as (1 + exp(β·μ))^N.",
+    "zh": "在具有 N 个格点的有限图 G 上，无相互作用（ε = 0）格气模型的巨正则配分函数因式分解为 (1 + exp(β·μ))^N。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.independent_coverage": {
+    "en": "In the noninteracting lattice-gas model (ε = 0) on a finite graph G, the grand-canonical thermal coverage at every site i equals exp(β·μ)/(1 + exp(β·μ)).",
+    "zh": "在有限图 G 上的无相互作用（ε = 0）格气模型中，每个格点 i 的巨正则热平均覆盖度均等于 exp(β·μ)/(1 + exp(β·μ))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.mean_coverage_correspondence": {
+    "en": "For a lattice gas on a nonempty finite simple graph G at strictly positive inverse temperature β, the lattice-averaged coverage equals (1 + m̄)/2 in terms of the corresponding Ising mean magnetization m̄ and lies in the closed interval [0, 1].",
+    "zh": "对非空有限简单图 G 上处于严格正逆温度 β 的格气模型，全格点平均覆盖度等于对应 Ising 模型平均磁化强度 m̄ 的 (1 + m̄)/2，且落在闭区间 [0, 1] 内。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.noninteracting_mean": {
+    "en": "In the noninteracting lattice-gas model (ε = 0) on a nonempty finite graph G, the lattice-averaged coverage equals exp(β·μ)/(1 + exp(β·μ)).",
+    "zh": "在非空有限图 G 上的无相互作用（ε = 0）格气模型中，全格点平均覆盖度等于 exp(β·μ)/(1 + exp(β·μ))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.independent_langmuir": {
+    "en": "In the noninteracting lattice-gas model coupled to an ideal gas reservoir with strictly positive β, reference pressure p0, and pressure p, every site's coverage equals the Langmuir adsorption isotherm with equilibrium constant K = exp(β·μ0)/p0.",
+    "zh": "在与理想气体热库耦合、且 β、参考压强 p0 及压强 p 均严格为正的无相互作用格气模型中，每个格点的覆盖度都等于平衡常数 K = exp(β·μ0)/p0 的 Langmuir 吸附等温线。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.langmuir_pressure_law": {
+    "en": "For the ideal-reservoir Langmuir isotherm derived from the noninteracting lattice-gas model with strictly positive reference pressure p0, the constant K = exp(β·μ0)/p0 is strictly positive, the coverage is strictly increasing and strictly concave on positive pressures (0, ∞), equals 0 at p = 0, approaches 0 as p approaches 0 from above, and saturates to 1 as p tends to ∞.",
+    "zh": "对由参考压强 p0 严格为正的无相互作用格气模型导出的理想热库 Langmuir 等温线，常数 K = exp(β·μ0)/p0 严格为正，覆盖度在正压强区间 (0, ∞) 上严格单调递增且严格凹，在 p = 0 处取值为 0，当 p 从上方趋近 0 时趋于 0，当 p 趋于无穷大时饱和于 1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.weiss_iff_frumkin": {
+    "en": "In the homogeneous mean-field lattice-gas model, a spin value m satisfies the Weiss self-consistency equation with coupling z·ε/4 and field (μ + z·ε/2)/2 if and only if its coverage θ = (1 + m)/2 satisfies the Frumkin isotherm θ = 1 / (1 + exp(-β·(μ + z·ε·θ))).",
+    "zh": "在均匀平均场格气模型中，自旋值 m 满足耦合为 z·ε/4、外场为 (μ + z·ε/2)/2 的 Weiss 自洽方程当且仅当其对应覆盖度 θ = (1 + m)/2 满足 Frumkin 等温方程 θ = 1 / (1 + exp(-β·(μ + z·ε·θ)))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.frumkin_log_odds": {
+    "en": "In the homogeneous mean-field lattice-gas model, any solution m to the Weiss self-consistency equation implies that its coverage θ = (1 + m)/2 satisfies the Frumkin log-odds identity log(θ/(1 - θ)) = β·(μ + z·ε·θ).",
+    "zh": "在均匀平均场格气模型中，Weiss 自洽方程的任意解 m 都蕴含其对应覆盖度 θ = (1 + m)/2 满足 Frumkin 对数几率恒等式 log(θ/(1 - θ)) = β·(μ + z·ε·θ)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.frumkin_log_iff": {
+    "en": "In the homogeneous mean-field lattice-gas model, whenever the coverage θ = (1 + m)/2 lies in the open interval (0, 1), the Weiss self-consistency equation is equivalent (if and only if) to the Frumkin log-odds equation log(θ/(1 - θ)) = β·(μ + z·ε·θ).",
+    "zh": "在均匀平均场格气模型中，当覆盖度 θ = (1 + m)/2 位于开区间 (0, 1) 内时，Weiss 自洽方程与 Frumkin 对数几率方程 log(θ/(1 - θ)) = β·(μ + z·ε·θ) 等价（当且仅当）。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.critical_scale": {
+    "en": "Under the attractive mean-field lattice-gas ModelAssumptions (positive z, ε, k, T, p0), the critical temperature equals T_c = z·ε/(4·k) and the dimensionless critical interaction parameter β_c·z·ε equals 4.",
+    "zh": "在吸引型平均场格气模型的 ModelAssumptions（z、ε、k、T、p0 均为正）下，临界温度等于 T_c = z·ε/(4·k)，且无量纲临界相互作用参数 β_c·z·ε 等于 4。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.coexistence_field": {
+    "en": "In the mean-field lattice-gas model with strictly positive β and reference pressure p0, at the coexistence pressure p_c = p0·exp(-β·(μ0 + z·ε/2)) the reservoir chemical potential equals -z·ε/2 and the corresponding effective Ising field vanishes.",
+    "zh": "在逆温度 β 与参考压强 p0 均严格为正的平均场格气模型中，在共存压强 p_c = p0·exp(-β·(μ0 + z·ε/2)) 处，热库化学势等于 -z·ε/2，对应的等效 Ising 外磁场为零。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.high_temperature_isotherm": {
+    "en": "Under the attractive mean-field lattice-gas ModelAssumptions at supercritical temperature T strictly above T_c, there exists a smooth (C^∞), strictly increasing isotherm function θ on positive pressures (0, ∞) such that for every positive pressure p, a real number q solves the Frumkin self-consistency equation if and only if q = θ(p).",
+    "zh": "在吸引型平均场格气模型的 ModelAssumptions 下，当温度 T 严格高于临界温度 T_c 时，在正压强区间 (0, ∞) 上存在光滑（C^∞）且严格递增的等温线函数 θ，使得对任意正压强 p，实数 q 是 Frumkin 自洽方程的解当且仅当 q = θ(p)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.equilibrium_exists": {
+    "en": "In the variational Weiss mean-field lattice-gas model, for any real parameters β, K, and field h, there exists at least one constrained equilibrium magnetization m in the closed interval [-1, 1] minimizing the single-site Weiss free energy.",
+    "zh": "在变分 Weiss 平均场格气模型中，对任意实参数 β、K 与外场 h，闭区间 [-1, 1] 内至少存在一个使单格点 Weiss 自由能取得极小的约束平衡磁化强度 m。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.equilibrium_global": {
+    "en": "In the variational Weiss mean-field lattice-gas model with strictly positive β and coupling K, any constrained equilibrium m in [-1, 1] also globally minimizes the Weiss free energy over all real trial spins x.",
+    "zh": "在逆温度 β 与耦合 K 均严格为正的变分 Weiss 平均场格气模型中，[-1, 1] 内的任意约束平衡态 m 也在全体实数试探自旋 x 上全局极小化 Weiss 自由能。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.equilibrium_selfConsistent": {
+    "en": "In the variational Weiss mean-field lattice-gas model with strictly positive β and coupling K, every equilibrium minimizer m satisfies the Weiss self-consistency equation.",
+    "zh": "在逆温度 β 与耦合 K 均严格为正的变分 Weiss 平均场格气模型中，每个平衡极小值点 m 都满足 Weiss 自洽方程。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.condensation_jump": {
+    "en": "Under the attractive mean-field lattice-gas ModelAssumptions at subcritical temperature T strictly below T_c, the coexistence pressure p_c is strictly positive, the gas and condensed coverages lo = (1 - m*)/2 and hi = (1 + m*)/2 bracket 1/2 with strictly positive jump hi - lo = m*, and every equilibrium selection approaches lo as p approaches p_c from below and hi as p approaches p_c from above.",
+    "zh": "在吸引型平均场格气模型的 ModelAssumptions 下，当温度 T 严格低于临界温度 T_c 时，共存压强 p_c 严格为正，气相与凝聚相覆盖度 lo = (1 - m*)/2 与 hi = (1 + m*)/2 分别严格位于 1/2 两侧且跃变 hi - lo = m* 严格为正，并且任意平衡分支选择在 p 从下方趋近 p_c 时均趋于 lo、从上方趋近 p_c 时均趋于 hi。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.discontinuous_equilibrium": {
+    "en": "Under the attractive mean-field lattice-gas ModelAssumptions at subcritical temperature T strictly below T_c, there exists an equilibrium magnetization isotherm for all positive pressures whose corresponding coverage is discontinuous at the coexistence pressure p_c.",
+    "zh": "在吸引型平均场格气模型的 ModelAssumptions 下，当温度 T 严格低于临界温度 T_c 时，对所有正压强存在一条平衡磁化强度等温线，其对应的覆盖度在共存压强 p_c 处不连续。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.dimer_partition": {
+    "en": "For the two-site single-bond dimer lattice-gas model at inverse temperature β, pair interaction ε, and chemical potential μ, the exact grand-canonical partition function equals 1 + 2·exp(β·μ) + exp(β·(ε + 2·μ)).",
+    "zh": "对具有两个格点与一条键的二聚体格气模型，在逆温度 β、成对相互作用 ε 与化学势 μ 下，其精确巨正则配分函数等于 1 + 2·exp(β·μ) + exp(β·(ε + 2·μ))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.dimer_numeric": {
+    "en": "For the concrete lattice-gas benchmark examples, the dimer partition function at β = 1, ε = log 2, μ = 0 equals 5, the noninteracting dimer mean coverage at β = 1, μ = log 3 equals 3/4, the mean-field critical temperature at z = 4, ε = 2, k = 1 equals 2, and the spontaneous magnetization at reduced temperature 1/2 is strictly positive.",
+    "zh": "在格气模型的具体数值算例中：β = 1、ε = log 2、μ = 0 时的二聚体配分函数等于 5，β = 1、μ = log 3 时的无相互作用二聚体平均覆盖度等于 3/4，z = 4、ε = 2、k = 1 时的平均场临界温度等于 2，且约化温度为 1/2 时的自发磁化强度严格为正。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.unit_pressure_jump": {
+    "en": "For the mean-field lattice-gas model at z = 4, ε = 2, k = T = 1, p0 = 1, and μ0 = -4, there exists an equilibrium magnetization isotherm for all positive pressures whose coverage is discontinuous at unit coexistence pressure p = 1.",
+    "zh": "在 z = 4、ε = 2、k = T = 1、p0 = 1 且 μ0 = -4 的平均场格气模型中，对所有正压强存在一条平衡磁化强度等温线，其覆盖度在单位共存压强 p = 1 处不连续。"
+  },
+  "ChemPaperLib.StatisticalMechanics.LatticeGas.modelAssumptions_nonempty": {
+    "en": "The attractive mean-field lattice-gas ModelAssumptions record is satisfiable, witnessed by the concrete parameters z = 4, ε = 2, k = 1, T = 1, and p0 = 1.",
+    "zh": "吸引型平均场格气模型的 ModelAssumptions 前提记录是可满足的，可由具体参数 z = 4、ε = 2、k = 1、T = 1 与 p0 = 1 见证。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.Canonical.measurable_density": {
+    "en": "For any canonical ensemble record A in the nonequilibrium work framework, its normalized Boltzmann probability density exp(-β·H(x))/Z is measurable.",
+    "zh": "在非平衡功理论框架中，对任意正则系综记录 A，其归一化 Boltzmann 概率密度 exp(-β·H(x))/Z 是可测函数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.Canonical.density_pos": {
+    "en": "For any canonical ensemble record A in the nonequilibrium work framework, its Boltzmann probability density is strictly positive at every phase-space point x.",
+    "zh": "在非平衡功理论框架中，对任意正则系综记录 A，其 Boltzmann 概率密度在每个相空间点 x 处都严格为正。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.Canonical.density_integral": {
+    "en": "For any canonical ensemble record A in the nonequilibrium work framework, the Boltzmann probability density integrates to 1 over the reference phase-space measure μ.",
+    "zh": "在非平衡功理论框架中，对任意正则系综记录 A，其 Boltzmann 概率密度关于参考相空间测度 μ 的积分等于 1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.Canonical.integral_law": {
+    "en": "For any canonical ensemble record A in the nonequilibrium work framework and any real observable g, the expectation of g under the canonical probability measure A.law equals the μ-integral of A.density times g.",
+    "zh": "在非平衡功理论框架中，对任意正则系综记录 A 及任意实可观测量 g，g 关于正则概率测度 A.law 的期望等于 A.density 乘以 g 关于参考测度 μ 的积分。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.reverse_liouville": {
+    "en": "Under the classical nonequilibrium work ModelAssumptions M, the time-reversed protocol flow (reversal ∘ flow⁻¹ ∘ reversal) preserves the phase-space reference measure M.volume.",
+    "zh": "在经典非平衡功模型的 ModelAssumptions M 下，时间反演协议流（reversal ∘ flow⁻¹ ∘ reversal）保持相空间参考测度 M.volume 不变。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.measurable_work": {
+    "en": "Under the classical nonequilibrium work ModelAssumptions M, the forward protocol work function H_final(flow(x)) - H_initial(x) is measurable.",
+    "zh": "在经典非平衡功模型的 ModelAssumptions M 下，正向协议功函数 H_final(flow(x)) - H_initial(x) 是可测函数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.measurable_reverseWork": {
+    "en": "Under the classical nonequilibrium work ModelAssumptions M, the reverse protocol work function H_initial(reverseFlow(x)) - H_final(x) is measurable.",
+    "zh": "在经典非平衡功模型的 ModelAssumptions M 下，反向协议功函数 H_initial(reverseFlow(x)) - H_final(x) 是可测函数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.work_antisymmetry": {
+    "en": "Under the classical nonequilibrium work ModelAssumptions M, for every phase-space point x, the reverse protocol work evaluated at the time-reversed final point reversal(flow(x)) equals the negative of the forward work at x.",
+    "zh": "在经典非平衡功模型的 ModelAssumptions M 下，对每个相空间点 x，在时间反演终态点 reversal(flow(x)) 处计算的反向协议功等于 x 处正向功的相反数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.exp_freeEnergy": {
+    "en": "Under the classical nonequilibrium work ModelAssumptions M, the Boltzmann factor exp(-β·ΔF) of the Helmholtz free-energy difference equals the ratio of final to initial canonical partition functions Z_final / Z_initial.",
+    "zh": "在经典非平衡功模型的 ModelAssumptions M 下，Helmholtz 自由能差对应的 Boltzmann 因子 exp(-β·ΔF) 等于终态与初态正则配分函数之比 Z_final / Z_initial。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.jarzynski_partition": {
+    "en": "Under the classical nonequilibrium work ModelAssumptions M, the initial-canonical expectation of exp(-β·W) equals the partition-function ratio Z_final / Z_initial.",
+    "zh": "在经典非平衡功模型的 ModelAssumptions M 下，exp(-β·W) 在初态正则系综下的期望等于终态与初态配分函数之比 Z_final / Z_initial。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.jarzynski": {
+    "en": "Under the classical nonequilibrium work ModelAssumptions M, the Jarzynski equality holds: the initial-canonical expectation of exp(-β·W) equals exp(-β·ΔF).",
+    "zh": "在经典非平衡功模型的 ModelAssumptions M 下，Jarzynski 等式成立：exp(-β·W) 在初态正则系综下的期望等于 exp(-β·ΔF)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.crooks": {
+    "en": "Under the classical nonequilibrium work ModelAssumptions M, the test-function form of the Crooks fluctuation theorem holds: for every real function f, the initial-canonical expectation of f(W)·exp(-β·(W - ΔF)) equals the final-canonical expectation of f(-W_rev).",
+    "zh": "在经典非平衡功模型的 ModelAssumptions M 下，Crooks 涨落定理的测试函数形式成立：对任意实函数 f，f(W)·exp(-β·(W - ΔF)) 在初态正则系综下的期望等于 f(-W_rev) 在终态正则系综下的期望。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.jarzynski_of_crooks": {
+    "en": "Under the classical nonequilibrium work ModelAssumptions M, specializing the Crooks fluctuation theorem to the constant test function 1 recovers the Jarzynski equality for exp(-β·W).",
+    "zh": "在经典非平衡功模型的 ModelAssumptions M 下，将 Crooks 涨落定理取为常值测试函数 1 即可推得 exp(-β·W) 的 Jarzynski 等式。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.crooks_pushforward": {
+    "en": "Under the classical nonequilibrium work ModelAssumptions M, the reflected reverse-work distribution equals the forward-work distribution weighted by the Radon-Nikodym density exp(-β·(w - ΔF)).",
+    "zh": "在经典非平衡功模型的 ModelAssumptions M 下，反射反向功分布等于正向功分布乘以 Radon-Nikodym 密度 exp(-β·(w - ΔF))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.crooks_density_ratio": {
+    "en": "Under the classical nonequilibrium work ModelAssumptions M, if the forward-work law and reflected reverse-work law admit measurable nonnegative Lebesgue densities p and r, then for Lebesgue-almost every work value w with strictly positive r(w), p(w)/r(w) = exp(β·(w - ΔF)).",
+    "zh": "在经典非平衡功模型的 ModelAssumptions M 下，若正向功分布与反射反向功分布具有可测非负 Lebesgue 密度 p 与 r，则对 Lebesgue 几乎处处的功值 w，只要 r(w) 严格为正，便有 p(w)/r(w) = exp(β·(w - ΔF))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.crooks_work_density": {
+    "en": "Under the classical nonequilibrium work ModelAssumptions M, if the forward-work law and unreflected reverse-work law admit measurable nonnegative Lebesgue densities p and r, then for Lebesgue-almost every w with strictly positive r(-w), p(w)/r(-w) = exp(β·(w - ΔF)).",
+    "zh": "在经典非平衡功模型的 ModelAssumptions M 下，若正向功分布与未反射反向功分布具有可测非负 Lebesgue 密度 p 与 r，则对 Lebesgue 几乎处处的 w，只要 r(-w) 严格为正，便有 p(w)/r(-w) = exp(β·(w - ΔF))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.crooks_continuous_density": {
+    "en": "Under the classical nonequilibrium work ModelAssumptions M, if the forward and unreflected reverse work laws have continuous nonnegative Lebesgue density representatives p and r, then p(w)/r(-w) = exp(β·(w - ΔF)) holds pointwise at every w where r(-w) is strictly positive.",
+    "zh": "在经典非平衡功模型的 ModelAssumptions M 下，若正向功与未反射反向功分布具有连续非负 Lebesgue 密度代表元 p 与 r，则在每个满足 r(-w) 严格为正的功值 w 处逐点成立 p(w)/r(-w) = exp(β·(w - ΔF))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.second_law": {
+    "en": "Under the classical nonequilibrium work ModelAssumptions M, whenever the forward work is integrable with respect to the initial canonical law, the second-law inequality holds: ΔF is at most the mean forward work.",
+    "zh": "在经典非平衡功模型的 ModelAssumptions M 下，只要正向功关于初态正则测度可积，热力学第二定律不等式便成立：自由能差 ΔF 不超过正向平均功。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.dissipated_work_nonneg": {
+    "en": "Under the classical nonequilibrium work ModelAssumptions M, whenever the forward work is integrable under the initial canonical law, the mean dissipated work (mean forward work minus ΔF) is nonnegative.",
+    "zh": "在经典非平衡功模型的 ModelAssumptions M 下，只要正向功在初态正则测度下可积，平均耗散功（正向平均功减去 ΔF）便非负。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.second_law_eq_iff": {
+    "en": "Under the classical nonequilibrium work ModelAssumptions M with integrable forward work, the mean forward work equals ΔF if and only if the work equals ΔF almost surely under the initial canonical law.",
+    "zh": "在正向功可积的经典非平衡功模型 ModelAssumptions M 下，正向平均功等于 ΔF 当且仅当在初态正则测度下几乎必然有 W = ΔF。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.violation_tail": {
+    "en": "Under the classical nonequilibrium work ModelAssumptions M, for every nonnegative threshold ξ ≥ 0, the initial-canonical probability of a second-law violation W ≤ ΔF - ξ is at most exp(-β·ξ).",
+    "zh": "在经典非平衡功模型的 ModelAssumptions M 下，对任意非负阈值 ξ ≥ 0，在初态正则系综中出现热力学第二定律违背事件 W ≤ ΔF - ξ 的概率不超过 exp(-β·ξ)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.gaussian_freeEnergy": {
+    "en": "Under the classical nonequilibrium work ModelAssumptions M, if the forward work follows a Gaussian distribution with mean m and variance v under the initial canonical law, then the free-energy difference equals ΔF = m - β·v/2.",
+    "zh": "在经典非平衡功模型的 ModelAssumptions M 下，若正向功在初态正则测度下服从均值为 m、方差为 v 的高斯分布，则自由能差精确等于 ΔF = m - β·v/2。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.gaussian_dissipation": {
+    "en": "Under the classical nonequilibrium work ModelAssumptions M, if the forward work is Gaussian under the initial canonical law, then the mean dissipated work equals β/2 times the Kubo equal-time connected work autocorrelation in the initial canonical ensemble.",
+    "zh": "在经典非平衡功模型的 ModelAssumptions M 下，若正向功在初态正则测度下服从高斯分布，则平均耗散功等于 β/2 乘以初态正则系综中 Kubo 等时连通功自相关函数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.crooks_atom_ratio": {
+    "en": "Under the classical nonequilibrium work ModelAssumptions M, at any work value w where the reflected reverse-work atom probability is strictly positive, the ratio of forward to reflected-reverse atom probabilities at w equals exp(β·(w - ΔF)).",
+    "zh": "在经典非平衡功模型的 ModelAssumptions M 下，对任意使反射反向功单点原子概率严格为正的功值 w，正向与反射反向单点原子概率之比等于 exp(β·(w - ΔF))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.FiniteProtocol.integral_paths": {
+    "en": "For a finite doubly stochastic protocol K (FiniteProtocol.ModelAssumptions), the integral of any endpoint-pair observable g against the path reference measure paths(K) equals the double sum of K(i, j)·g(i, j) over all state pairs (i, j).",
+    "zh": "对有限双随机协议 K（FiniteProtocol.ModelAssumptions），任意端点对可观测量 g 关于路径参考测度 paths(K) 的积分等于 K(i, j)·g(i, j) 对所有状态对 (i, j) 的双重求和。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.FiniteProtocol.forward_expectation": {
+    "en": "For a finite doubly stochastic protocol K on a nonempty finite state space S, the forward path expectation of any observable g equals the sum over (i, j) of the initial Boltzmann probability at i times transition probability K(i, j) times g(i, j).",
+    "zh": "对非空有限状态空间 S 上的有限双随机协议 K，任意可观测量 g 的正向路径期望等于初态格点 i 的 Boltzmann 概率乘以转移概率 K(i, j) 再乘以 g(i, j) 对所有 (i, j) 的求和。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.FiniteProtocol.reverse_expectation": {
+    "en": "For a finite doubly stochastic protocol K on a nonempty finite state space S, the reverse path expectation of any observable g equals the sum over (j, i) of the final Boltzmann probability at j times transpose transition probability K(i, j) times g(i, j).",
+    "zh": "对非空有限状态空间 S 上的有限双随机协议 K，任意可观测量 g 的反向路径期望等于终态格点 j 的 Boltzmann 概率乘以转置转移概率 K(i, j) 再乘以 g(i, j) 对所有 (j, i) 的求和。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.FiniteProtocol.exponential_work": {
+    "en": "For a finite doubly stochastic protocol K on a nonempty finite state space S, the discrete Jarzynski sum of initial Boltzmann weights times K(i, j) times exp(-β·(E_final(j) - E_initial(i))) equals Z_final / Z_initial.",
+    "zh": "对非空有限状态空间 S 上的有限双随机协议 K，初态 Boltzmann 权重乘以 K(i, j) 再乘以 exp(-β·(E_final(j) - E_initial(i))) 的离散 Jarzynski 求和等于配分函数之比 Z_final / Z_initial。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.FiniteProtocol.mean_work_bound": {
+    "en": "For a finite doubly stochastic protocol K on a nonempty finite state space S, the Helmholtz free-energy difference ΔF is at most the discrete mean forward work summed over all initial-final state pairs.",
+    "zh": "对非空有限状态空间 S 上的有限双随机协议 K，Helmholtz 自由能差 ΔF 不超过对所有初终状态对求和得到的离散正向平均功。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.FiniteProtocol.histogram_ratio": {
+    "en": "For a finite doubly stochastic protocol K on a nonempty finite state space S, at every work value w with strictly positive reverse work bin probability reverseBin(K, -w), the discrete Crooks ratio forwardBin(K, w) / reverseBin(K, -w) equals exp(β·(w - ΔF)).",
+    "zh": "对非空有限状态空间 S 上的有限双随机协议 K，对任意使反向功直方图概率 reverseBin(K, -w) 严格为正的功值 w，离散 Crooks 比值 forwardBin(K, w) / reverseBin(K, -w) 等于 exp(β·(w - ΔF))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.TranslatingTrap.trap_partition": {
+    "en": "In the 1D classical translating harmonic trap model (TranslatingTrap.ModelAssumptions T), the phase-space canonical partition function for a trap centered at any position a equals the center-independent Gaussian normalizer.",
+    "zh": "在一维经典平移谐振子势阱模型（TranslatingTrap.ModelAssumptions T）中，中心位于任意位置 a 的势阱相空间正则配分函数等于与中心位置无关的高斯归一化常数 normalizer(T)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.TranslatingTrap.canonical_law": {
+    "en": "In the 1D classical translating harmonic trap model T, the canonical equilibrium phase-space law for a trap centered at a is the product of independent Gaussian distributions for position (mean a, variance 1/(β·k)) and momentum (mean 0, variance m/β).",
+    "zh": "在一维经典平移谐振子势阱模型 T 中，中心位于 a 的势阱正则平衡相空间分布等于独立的位置高斯分布（均值 a、方差 1/(β·k)）与动量高斯分布（均值 0、方差 m/β）的乘积测度。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.TranslatingTrap.freeEnergy_difference": {
+    "en": "In the 1D classical translating harmonic trap quench model T, translating the trap center from 0 to T.shift produces zero Helmholtz free-energy difference (ΔF = 0).",
+    "zh": "在一维经典平移谐振子势阱淬火模型 T 中，将势阱中心从 0 平移至 T.shift 产生的 Helmholtz 自由能差为零（ΔF = 0）。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.TranslatingTrap.quench_work": {
+    "en": "In the 1D classical translating harmonic trap quench model T, the instantaneous work done on a phase point z = (x, p) equals k·d²/2 - k·d·x, where k is stiffness and d is the trap shift.",
+    "zh": "在一维经典平移谐振子势阱淬火模型 T 中，对相空间点 z = (x, p) 所做的瞬时功等于 k·d²/2 - k·d·x，其中 k 为刚度、d 为势阱平移量。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.TranslatingTrap.forward_work_law": {
+    "en": "In the 1D classical translating harmonic trap quench model T, the forward work under the initial canonical law follows a Gaussian distribution with mean k·d²/2 and variance k·d²/β.",
+    "zh": "在一维经典平移谐振子势阱淬火模型 T 中，正向功在初态正则系综下服从均值为 k·d²/2、方差为 k·d²/β 的高斯分布。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.TranslatingTrap.reflected_work_law": {
+    "en": "In the 1D classical translating harmonic trap quench model T, the reflected reverse work (-W_rev) under the final canonical law follows a Gaussian distribution with mean -k·d²/2 and variance k·d²/β.",
+    "zh": "在一维经典平移谐振子势阱淬火模型 T 中，反射反向功（-W_rev）在终态正则系综下服从均值为 -k·d²/2、方差为 k·d²/β 的高斯分布。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.TranslatingTrap.mean_work": {
+    "en": "In the 1D classical translating harmonic trap quench model T, the mean forward work under the initial canonical ensemble equals k·d²/2.",
+    "zh": "在一维经典平移谐振子势阱淬火模型 T 中，初态正则系综下的正向平均功等于 k·d²/2。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.TranslatingTrap.mean_work_pos": {
+    "en": "In the 1D classical translating harmonic trap quench model T, whenever the trap displacement T.shift is nonzero, the mean forward work is strictly positive.",
+    "zh": "在一维经典平移谐振子势阱淬火模型 T 中，只要势阱平移量 T.shift 非零，正向平均功便严格为正。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.TranslatingTrap.work_variance": {
+    "en": "In the 1D classical translating harmonic trap quench model T, the variance of the forward work under the initial canonical ensemble equals k·d²/β.",
+    "zh": "在一维经典平移谐振子势阱淬火模型 T 中，正向功在初态正则系综下的方差等于 k·d²/β。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.TranslatingTrap.exponential_work": {
+    "en": "In the 1D classical translating harmonic trap quench model T, the initial-canonical expectation of exp(-β·W) equals 1, matching exp(-β·ΔF) with ΔF = 0.",
+    "zh": "在一维经典平移谐振子势阱淬火模型 T 中，exp(-β·W) 在初态正则系综下的期望等于 1，与 ΔF = 0 时的 exp(-β·ΔF) 一致。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.TranslatingTrap.density_ratio": {
+    "en": "In the 1D classical translating harmonic trap quench model T with nonzero trap shift, the ratio of the forward and reflected-reverse Gaussian work probability densities at every real work value w equals exp(β·w).",
+    "zh": "在平移量非零的一维经典平移谐振子势阱淬火模型 T 中，对任意实功值 w，正向与反射反向高斯功概率密度之比精确等于 exp(β·w)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.TranslatingTrap.freeFlight_hamilton_equations": {
+    "en": "In the 1D classical translating harmonic trap model T, for every initial phase point z and time t, the free-flight flow satisfies Hamilton's canonical equations for the free kinetic Hamiltonian p²/(2·m).",
+    "zh": "在一维经典平移谐振子势阱模型 T 中，对任意初始相空间点 z 与时刻 t，自由飞行流满足自由动能哈密顿量 p²/(2·m) 对应的 Hamilton 正则方程。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.TranslatingTrap.freeFlight_liouville": {
+    "en": "In the 1D classical translating harmonic trap model T, for every flight duration t, the free-flight phase-space flow preserves two-dimensional Lebesgue phase volume (Liouville's theorem).",
+    "zh": "在一维经典平移谐振子势阱模型 T 中，对任意飞行时长 t，自由飞行相空间流保持二维 Lebesgue 相体积不变（Liouville 定理）。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.TranslatingTrap.release_exponential_work": {
+    "en": "In the 1D classical translating harmonic trap release-and-recapture protocol T, for every free-flight duration t, the initial-canonical expectation of exp(-β·(H_final(freeFlight_t(z)) - H_initial(z))) equals 1.",
+    "zh": "在一维经典平移谐振子势阱的释放-再捕获协议 T 中，对任意自由飞行时长 t，exp(-β·(H_final(freeFlight_t(z)) - H_initial(z))) 在初态正则系综下的期望等于 1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.TranslatingTrap.modelAssumptions_nonempty": {
+    "en": "The 1D classical translating harmonic trap ModelAssumptions record is satisfiable, witnessed by unit inverse temperature, mass, stiffness, and shift.",
+    "zh": "一维经典平移谐振子势阱模型的 ModelAssumptions 前提记录是可满足的，可由逆温度、质量、刚度与平移量均取 1 见证。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.FiniteProtocol.modelAssumptions_nonempty": {
+    "en": "The finite doubly stochastic nonequilibrium protocol ModelAssumptions record on a two-state space Fin 2 is satisfiable, witnessed by unit β and the identity transition matrix.",
+    "zh": "二态空间 Fin 2 上的有限双随机非平衡协议 ModelAssumptions 前提记录是可满足的，可由 β = 1 与单位转移矩阵见证。"
+  },
+  "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.modelAssumptions_nonempty": {
+    "en": "The general classical nonequilibrium work ModelAssumptions record on phase space ℝ × ℝ is satisfiable, witnessed by the 1D translating harmonic trap model.",
+    "zh": "相空间 ℝ × ℝ 上的广义经典非平衡功模型 ModelAssumptions 前提记录是可满足的，可由一维平移谐振子势阱模型见证。"
+  }
+}

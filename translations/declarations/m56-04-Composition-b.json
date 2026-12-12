@@ -1,0 +1,602 @@
+{
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.matrix_faithful": {
+    "en": "In graphical linear algebra over a field K, two n-by-m matrix diagrams have the same linear-relation semantics if and only if their underlying matrices are equal.",
+    "zh": "在域 K 上的图形线性代数模型中，两个 n 行 m 列矩阵图具有相同的线性关系语义，当且仅当它们对应的矩阵相等。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.mem_span": {
+    "en": "In graphical linear algebra over a field K, a signal pair (x, y) belongs to the semantics of a span diagram formed from linear maps f and g if and only if there exists a latent signal t such that x = f(t) and y = g(t).",
+    "zh": "在域 K 上的图形线性代数模型中，信号对 (x, y) 属于由线性映射 f 与 g 构成的跨度图语义，当且仅当存在隐信号 t 使得 x = f(t) 且 y = g(t)。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.mem_cospan": {
+    "en": "In graphical linear algebra over a field K, a signal pair (x, y) belongs to the semantics of a cospan diagram formed from linear maps f and g if and only if f(x) = g(y).",
+    "zh": "在域 K 上的图形线性代数模型中，信号对 (x, y) 属于由线性映射 f 与 g 构成的余跨度图语义，当且仅当 f(x) = g(y)。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.sem_subspaceSpan": {
+    "en": "In graphical linear algebra over a field K, the canonical span diagram constructed from any linear relation R recovers R exactly as its semantics.",
+    "zh": "在域 K 上的图形线性代数模型中，由任意线性关系 R 构造的典范跨度图所对应的语义恰好等于 R。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.sem_quotientCospan": {
+    "en": "In graphical linear algebra over a field K, the canonical quotient cospan diagram constructed from any linear relation R recovers R exactly as its semantics.",
+    "zh": "在域 K 上的图形线性代数模型中，由任意线性关系 R 构造的典范商余跨度图所对应的语义恰好等于 R。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.fiber_universal": {
+    "en": "In graphical linear algebra over a field K, for any linear maps f, g, u, and v satisfying f ∘ u = g ∘ v, there exists a unique linear map t into the fiber subspace of f and g whose composition with the subspace inclusion equals the product map (u, v).",
+    "zh": "在域 K 上的图形线性代数模型中，对任意满足 f ∘ u = g ∘ v 的线性映射 f、g、u 与 v，存在唯一的线性映射 t 映入 f 与 g 的纤维子空间，使其与子空间包含映射的复合等于乘积映射 (u, v)。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.pushout_universal": {
+    "en": "In graphical linear algebra over a field K, for any span of linear maps f and g and any pair of maps u and v satisfying u ∘ f = v ∘ g, there exists a unique linear map out of the quotient by the joint column space that recovers u on the left injection and v on the negated right injection.",
+    "zh": "在域 K 上的图形线性代数模型中，对任意线性映射跨度 (f, g) 及满足 u ∘ f = v ∘ g 的映射对 (u, v)，存在唯一从联合列空间商空间出发的线性映射，它在左嵌入上还原 u 且在取负的右嵌入上还原 v。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.sound": {
+    "en": "In graphical linear algebra over a field K, if two diagrams f and g are related by the equational derivation system, then they have equal linear-relation semantics.",
+    "zh": "在域 K 上的图形线性代数模型中，若两个图 f 与 g 在等式推导系统中可互相推导，则它们具有相等的线性关系语义。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.span_normal_form": {
+    "en": "In graphical linear algebra over a field K, every diagram f is equational-system derivable to a span diagram of two linear maps from some finite-dimensional latent wire arity k.",
+    "zh": "在域 K 上的图形线性代数模型中，任意图 f 都可在等式推导系统中化为由某个有限维隐线数 k 出发的两个线性映射所构成的跨度图。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.cospan_normal_form": {
+    "en": "In graphical linear algebra over a field K, every diagram f is equational-system derivable to the canonical quotient cospan of its own linear-relation semantics.",
+    "zh": "在域 K 上的图形线性代数模型中，任意图 f 都可在等式推导系统中化为其自身线性关系语义所对应的典范商余跨度图。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.complete": {
+    "en": "In graphical linear algebra over a field K, two diagrams f and g have equal linear-relation semantics if and only if they are provably equivalent in the equational derivation system.",
+    "zh": "在域 K 上的图形线性代数模型中，两个图 f 与 g 具有相等的线性关系语义，当且仅当它们在等式推导系统中可证等价。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.mirror_law": {
+    "en": "In graphical linear algebra over a field K, the horizontal reversals of two diagrams f and g have equal semantics if and only if f and g themselves have equal semantics.",
+    "zh": "在域 K 上的图形线性代数模型中，两个图 f 与 g 水平翻转后的语义相等，当且仅当 f 与 g 本身的语义相等。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.IH.interpretation_seq": {
+    "en": "In the interacting Hopf algebra quotient over a field K, interpreting the sequential composition of two equivalence classes of diagrams equals the relational composition of their individual interpretations.",
+    "zh": "在域 K 上的相互作用 Hopf 代数商模型中，两个图等价类串行复合的语义解释等于各自语义解释的关系复合。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.IH.interpretation_par": {
+    "en": "In the interacting Hopf algebra quotient over a field K, interpreting the parallel composition of two equivalence classes of diagrams equals the monoidal tensor product of their individual interpretations.",
+    "zh": "在域 K 上的相互作用 Hopf 代数商模型中，两个图等价类并行复合的语义解释等于各自语义解释的张量积。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.mem_kernel": {
+    "en": "In graphical linear algebra over a field K, an input signal x paired with zero lies in the semantics of the graphical kernel of a diagram f if and only if (x, 0) lies in the semantics of f.",
+    "zh": "在域 K 上的图形线性代数模型中，输入信号 x 与零构成的序对 (x, 0) 属于图 f 的图形核语义，当且仅当 (x, 0) 属于 f 的语义。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.mem_image": {
+    "en": "In graphical linear algebra over a field K, zero paired with an output signal y lies in the semantics of the graphical image of a diagram f if and only if there exists an input signal x such that (x, y) lies in the semantics of f.",
+    "zh": "在域 K 上的图形线性代数模型中，零与输出信号 y 构成的序对 (0, y) 属于图 f 的图形像语义，当且仅当存在输入信号 x 使得 (x, y) 属于 f 的语义。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.mem_indeterminacy": {
+    "en": "In graphical linear algebra over a field K, zero paired with an output signal y lies in the semantics of the graphical indeterminacy of a diagram f if and only if (0, y) lies in the semantics of f.",
+    "zh": "在域 K 上的图形线性代数模型中，零与输出信号 y 构成的序对 (0, y) 属于图 f 的图形不确定度语义，当且仅当 (0, y) 属于 f 的语义。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.cokernel_surjective": {
+    "en": "In graphical linear algebra over a field K, the canonical cokernel linear map associated with any diagram f is surjective.",
+    "zh": "在域 K 上的图形线性代数模型中，任意图 f 对应的典范余核线性映射都是满射。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.mem_cokernel_kernel": {
+    "en": "In graphical linear algebra over a field K, an output signal y lies in the kernel of the cokernel map of a diagram f if and only if there exists an input signal x such that (x, y) lies in the semantics of f.",
+    "zh": "在域 K 上的图形线性代数模型中，输出信号 y 属于图 f 余核映射的核，当且仅当存在输入信号 x 使得 (x, y) 属于 f 的语义。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.cokernel_universal": {
+    "en": "In graphical linear algebra over a field K, every linear map g that vanishes on all outputs y related to some input x by a diagram f factors uniquely through the cokernel map of f.",
+    "zh": "在域 K 上的图形线性代数模型中，任意在图 f 所有可达输出 y 上取零的线性映射 g 都可以唯一地通过 f 的余核映射分解。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.matrix_kernel": {
+    "en": "In graphical linear algebra over a field K, a pair (x, 0) lies in the semantics of the graphical kernel of a matrix diagram for A if and only if x lies in the linear-algebraic kernel of matrix multiplication by A.",
+    "zh": "在域 K 上的图形线性代数模型中，序对 (x, 0) 属于矩阵 A 对应图的图形核语义，当且仅当 x 属于矩阵 A 左乘线性映射的核。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.matrix_image": {
+    "en": "In graphical linear algebra over a field K, a pair (0, y) lies in the semantics of the graphical image of a matrix diagram for A if and only if y lies in the column space of matrix multiplication by A.",
+    "zh": "在域 K 上的图形线性代数模型中，序对 (0, y) 属于矩阵 A 对应图的图形像语义，当且仅当 y 属于矩阵 A 左乘线性映射的值域。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.monoid_laws": {
+    "en": "In graphical linear algebra over a field K, the addition and zero generator diagrams satisfy the semantic associativity, commutativity, and left and right unit laws of a commutative monoid.",
+    "zh": "在域 K 上的图形线性代数模型中，加法与零生成元图在语义上满足交换幺半群的结合律、交换律以及左右单位元律。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.comonoid_laws": {
+    "en": "In graphical linear algebra over a field K, the copy and discard generator diagrams satisfy the semantic coassociativity, cocommutativity, and left and right counit laws of a cocommutative comonoid.",
+    "zh": "在域 K 上的图形线性代数模型中，复制与丢弃生成元图在语义上满足余交换余幺半群的余结合律、余交换律以及左右余单位元律。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.bialgebra_laws": {
+    "en": "In graphical linear algebra over a field K, the addition-zero monoid and copy-discard comonoid satisfy the four semantic bialgebra compatibility laws so that copy and discard preserve addition and zero.",
+    "zh": "在域 K 上的图形线性代数模型中，加法-零幺半群与复制-丢弃余幺半群在语义上满足四条双代数相容律，从而复制与丢弃保持加法和零元。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.scalar_laws": {
+    "en": "In graphical linear algebra over a field K, scalar multiplication diagrams satisfy the semantic field-ring laws for composition, identity, zero, and addition, and act as homomorphisms of both the addition monoid and the copy comonoid.",
+    "zh": "在域 K 上的图形线性代数模型中，标量乘法图在语义上满足复合、单位元、零元与加法的环运算律，并且同时保持加法幺半群和复制余幺半群结构。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.antipode_laws": {
+    "en": "In graphical linear algebra over a field K, the negation antipode diagram acts as both a left and right convolution inverse to the identity wire and is semantically self-dual under horizontal reversal.",
+    "zh": "在域 K 上的图形线性代数模型中，取负对极图在语义上既是恒等导线的左卷积逆也是右卷积逆，并在水平翻转下语义自对偶。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.copy_frobenius_laws": {
+    "en": "In graphical linear algebra over a field K, the copy generator and its horizontal reversal satisfy both semantic Frobenius laws together with the special law that copying followed by its reversal equals the identity wire.",
+    "zh": "在域 K 上的图形线性代数模型中，复制生成元及其水平翻转在语义上满足两条 Frobenius 律，以及先复制再接其翻转等于恒等导线的特殊律。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.add_frobenius_laws": {
+    "en": "In graphical linear algebra over a field K, the addition generator and its horizontal reversal satisfy both semantic Frobenius laws together with the special law that reversed addition followed by addition equals the identity wire.",
+    "zh": "在域 K 上的图形线性代数模型中，加法生成元及其水平翻转在语义上满足两条 Frobenius 律，以及先经翻转加法再接加法等于恒等导线的特殊律。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.interaction_units": {
+    "en": "In graphical linear algebra over a field K, the zero and discard generators and their reversals satisfy the two nullary scalar-cancellation equations and the four signed cup-and-cap identities linking addition, copy, and the antipode.",
+    "zh": "在域 K 上的图形线性代数模型中，零与丢弃生成元及其翻转满足两条零元消去恒等式，以及四条联系加法、复制与对极的带符号杯帽恒等式。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.interaction_scalars": {
+    "en": "In graphical linear algebra over a field K, every scalar diagram k (including zero) and its horizontal reversal satisfy the four mixed sliding identities across the copy, reversed-copy, addition, and reversed-addition generators.",
+    "zh": "在域 K 上的图形线性代数模型中，任意标量图 k（包括零标量）及其水平翻转均满足跨越复制、翻转复制、加法与翻转加法生成元的四条混合滑动恒等式。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.invertible_scalar_laws": {
+    "en": "In graphical linear algebra over a field K, for every nonzero scalar k ≠ 0, composing the scalar diagram k with its horizontal reversal in either order is semantically equal to the identity wire.",
+    "zh": "在域 K 上的图形线性代数模型中，对任意非零标量 k ≠ 0，将标量图 k 与其水平翻转按任一顺序复合在语义上都等于恒等导线。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.Circuit.ofMatrix_correct": {
+    "en": "In the one-wire generator circuit language of graphical linear algebra over a field K, compiling any n-by-m matrix A into a circuit produces a diagram whose linear-relation semantics equals the signal-flow-graph relation of A.",
+    "zh": "在域 K 上图形线性代数的单线生成元电路模型中，将任意 n 行 m 列矩阵 A 编译为电路后，其对应图的线性关系语义等于 A 的信号流图关系。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.Circuit.expand_correct": {
+    "en": "In graphical linear algebra over a field K, expanding any arbitrary diagram f into a one-wire generator circuit yields a diagram provably equivalent to f in the equational derivation system.",
+    "zh": "在域 K 上的图形线性代数模型中，将任意图 f 展开为单线生成元电路所得的图在等式推导系统中与 f 可证等价。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.Circuit.presented_eq": {
+    "en": "In graphical linear algebra over a field K, two one-wire generator circuits represent the same morphism in the interacting Hopf algebra quotient if and only if their underlying diagrams have equal linear-relation semantics.",
+    "zh": "在域 K 上的图形线性代数模型中，两个单线生成元电路在相互作用 Hopf 代数商中表示同一态射，当且仅当它们对应的图具有相等的线性关系语义。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.Circuit.expressive": {
+    "en": "In graphical linear algebra over a field K, every finite-arity linear relation R is realized as the semantics of some one-wire algebraic generator circuit.",
+    "zh": "在域 K 上的图形线性代数模型中，任意有限元线性关系 R 都可由某个单线代数生成元电路的语义实现。"
+  },
+  "ChemPaperLib.Composition.GraphicalLinearAlgebra.Circuit.cokernel_kernel": {
+    "en": "In graphical linear algebra over a field K, for every one-wire generator circuit f, the horizontal reversal of the kernel of its cokernel circuit is provably equivalent in the derivation system to the graphical image of f.",
+    "zh": "在域 K 上的图形线性代数模型中，对任意单线生成元电路 f，其余核电路之核的水平翻转在等式推导系统中与 f 的图形像可证等价。"
+  },
+  "ChemPaperLib.Composition.StochasticPetri.propensity_nonneg": {
+    "en": "In a stochastic Petri net mass-action Markov model, the mass-action propensity of every reaction channel r at every discrete marking x is nonnegative (≥ 0).",
+    "zh": "在随机 Petri 网质量作用马尔可夫模型中，任意离散标记 x 下每个反应通道 r 的质量作用倾向函数都非负（≥ 0）。"
+  },
+  "ChemPaperLib.Composition.StochasticPetri.propensity_zero_of_insufficient": {
+    "en": "In a stochastic Petri net mass-action Markov model, if the copy count of some species s in marking x is strictly less than the stoichiometric input requirement of reaction r, then the propensity of reaction r at x is zero.",
+    "zh": "在随机 Petri 网质量作用马尔可夫模型中，若标记 x 中某物种 s 的分子数严格小于反应 r 的化学计量输入需求，则反应 r 在 x 处的倾向函数为零。"
+  },
+  "ChemPaperLib.Composition.StochasticPetri.fire_of_propensity_ne_zero": {
+    "en": "In a stochastic Petri net mass-action Markov model, whenever a reaction channel r has nonzero propensity at marking x, firing r is enabled at x and transitions the Petri net to the jumped marking.",
+    "zh": "在随机 Petri 网质量作用马尔可夫模型中，只要反应通道 r 在标记 x 处的倾向函数不为零，则反应 r 在 x 处可触发并使 Petri 网跃迁至对应的新标记。"
+  },
+  "ChemPaperLib.Composition.StochasticPetri.channel_probabilities": {
+    "en": "In a stochastic Petri net mass-action Markov model, at any active marking x with strictly positive total activity, the ratios of individual reaction propensities to total activity are all nonnegative and sum to 1.",
+    "zh": "在随机 Petri 网质量作用马尔可夫模型中，在总活性严格大于 0 的任意活跃标记 x 处，各反应通道倾向函数与总活性之比均非负且总和等于 1。"
+  },
+  "ChemPaperLib.Composition.StochasticPetri.firstEvent_generator": {
+    "en": "In a stochastic Petri net mass-action Markov model, for any real-valued observable f and marking x, the right-hand derivative at time 0 (on [0, ∞)) of the first-event expected value of f equals the infinitesimal Markov generator applied to f at x.",
+    "zh": "在随机 Petri 网质量作用马尔可夫模型中，对任意实值可观测量 f 与标记 x，首次反应事件期望值在时间 0 处（区间 [0, ∞) 上）的右导数等于无穷小马尔可夫生成元作用于 f 在 x 处的值。"
+  },
+  "ChemPaperLib.Composition.StochasticPetri.qMatrix_nonneg_offDiagonal": {
+    "en": "In a stochastic Petri net mass-action Markov model, every off-diagonal entry (x ≠ y) of the continuous-time Markov transition-rate Q-matrix is nonnegative (≥ 0).",
+    "zh": "在随机 Petri 网质量作用马尔可夫模型中，连续时间马尔可夫转移速率 Q 矩阵的每个非对角元素（x ≠ y）均非负（≥ 0）。"
+  },
+  "ChemPaperLib.Composition.StochasticPetri.hasSum_qMatrix_mul": {
+    "en": "In a stochastic Petri net mass-action Markov model, for every real-valued observable f (including unbounded observables) and marking x, the series of Q-matrix row entries weighted by f converges to the infinitesimal generator of f at x.",
+    "zh": "在随机 Petri 网质量作用马尔可夫模型中，对任意实值可观测量 f（包括无界可观测量）与标记 x，Q 矩阵该行与 f 乘积的级数收敛于 f 在 x 处的无穷小生成元。"
+  },
+  "ChemPaperLib.Composition.StochasticPetri.generator_one": {
+    "en": "In a stochastic Petri net mass-action Markov model, applying the infinitesimal Markov generator to the constant unit observable yields zero at every marking x.",
+    "zh": "在随机 Petri 网质量作用马尔可夫模型中，将无穷小马尔可夫生成元作用于常数 1 可观测量，在任意标记 x 处的结果均为零。"
+  },
+  "ChemPaperLib.Composition.StochasticPetri.qMatrix_conservative": {
+    "en": "In a stochastic Petri net mass-action Markov model, every row of the transition-rate Q-matrix is conservative, meaning its entries sum to 0.",
+    "zh": "在随机 Petri 网质量作用马尔可夫模型中，转移速率 Q 矩阵的每一行都是保守的，即各行元素之和收敛于 0。"
+  },
+  "ChemPaperLib.Composition.StochasticPetri.qMatrix_zero_of_not_reachable": {
+    "en": "In a stochastic Petri net mass-action Markov model, if marking y is not reachable from marking x in the underlying Petri net, then the transition rate from x to y in the Q-matrix is zero.",
+    "zh": "在随机 Petri 网质量作用马尔可夫模型中，若标记 y 在底层 Petri 网中不能从标记 x 到达，则 Q 矩阵中从 x 到 y 的转移速率为零。"
+  },
+  "ChemPaperLib.Composition.StochasticPetri.qMatrix_conservative_reachable": {
+    "en": "In a stochastic Petri net mass-action Markov model, for any marking x reachable from an initial marking a, summing the row of the Q-matrix restricted to markings reachable from a still equals 0.",
+    "zh": "在随机 Petri 网质量作用马尔可夫模型中，对从初始标记 a 可达的任意标记 x，将 Q 矩阵第 x 行限制在从 a 可达的标记集合上求和仍等于 0。"
+  },
+  "ChemPaperLib.Composition.StochasticPetri.qMatrix_zero_outside_stoichImage": {
+    "en": "In a stochastic Petri net mass-action Markov model, if the signed marking difference y - x does not lie in the integer image of the signed incidence matrix, then the Q-matrix entry from x to y is zero.",
+    "zh": "在随机 Petri 网质量作用马尔可夫模型中，若标记的带符号差 y - x 不属于带符号关联矩阵的整数值域，则 Q 矩阵中从 x 到 y 的转移速率为零。"
+  },
+  "ChemPaperLib.Composition.StochasticPetri.generator_coordinate": {
+    "en": "In a stochastic Petri net mass-action Markov model, applying the infinitesimal generator to the molecule-count coordinate of species s at marking x equals the incidence-weighted sum of all reaction propensities at x.",
+    "zh": "在随机 Petri 网质量作用马尔可夫模型中，将无穷小生成元作用于物种 s 的分子数坐标在标记 x 处的值，等于各反应通道倾向函数按化学计量关联矩阵加权的和。"
+  },
+  "ChemPaperLib.Composition.StochasticPetri.generator_conservation_law": {
+    "en": "In a stochastic Petri net mass-action Markov model, every real left null vector c of the signed incidence matrix defines a linear species-count observable annihilated by the infinitesimal generator at every marking x.",
+    "zh": "在随机 Petri 网质量作用马尔可夫模型中，带符号关联矩阵的任意实左零向量 c 所定义的物种分子数线性组合在每个标记 x 处都使无穷小生成元为零。"
+  },
+  "ChemPaperLib.Composition.StochasticPetri.mean_eq_integral_rates": {
+    "en": "Under a CountingLaw premise on the closed time interval [0, T] in a stochastic Petri net mass-action Markov model, the mean copy count of species s at any time t in [0, T] equals its initial count plus the incidence-weighted sum of time integrals from 0 to t of the mean reaction rates.",
+    "zh": "在随机 Petri 网质量作用马尔可夫模型的 CountingLaw 条件下，闭区间 [0, T] 内任意时刻 t 物种 s 的平均分子数等于其初始分子数加上各反应平均速率从 0 到 t 积分按关联矩阵加权的和。"
+  },
+  "ChemPaperLib.Composition.StochasticPetri.hasDerivAt_mean": {
+    "en": "Under a CountingLaw premise in a stochastic Petri net mass-action Markov model, at any interior time t in the open interval (0, T) where every channel's mean rate is continuous, the time derivative of the mean copy count of species s equals the incidence-weighted sum of the mean propensities at t.",
+    "zh": "在随机 Petri 网质量作用马尔可夫模型的 CountingLaw 条件下，在各反应通道平均速率均连续的开区间 (0, T) 内任意时刻 t，物种 s 平均分子数对时间的导数等于时刻 t 各反应平均倾向函数按关联矩阵加权的和。"
+  },
+  "ChemPaperLib.Composition.StochasticPetri.mean_derivative_eq_expected_generator": {
+    "en": "Under a CountingLaw premise in a stochastic Petri net mass-action Markov model, at any interior time t in (0, T) where every channel's mean rate is continuous, the time derivative of the mean copy count of species s equals the expected value of the infinitesimal generator applied to the coordinate of s.",
+    "zh": "在随机 Petri 网质量作用马尔可夫模型的 CountingLaw 条件下，在各通道平均速率均连续的开区间 (0, T) 内任意时刻 t，物种 s 平均分子数对时间的导数等于无穷小生成元作用于该物种坐标的数学期望。"
+  },
+  "ChemPaperLib.Composition.StochasticPetri.propensity_monomolecular": {
+    "en": "In a stochastic Petri net mass-action Markov model, if reaction channel r consumes exactly one molecule of a single species s, then its propensity at marking x equals the rate constant of r multiplied by x(s).",
+    "zh": "在随机 Petri 网质量作用马尔可夫模型中，若反应通道 r 仅消耗单个物种 s 的一个分子，则它在标记 x 处的倾向函数等于该反应速率常数乘以 x(s)。"
+  },
+  "ChemPaperLib.Composition.StochasticPetri.monomolecular_mean_ode": {
+    "en": "In a stochastic Petri net mass-action Markov model derived from a monomolecular reaction network with nonnegative rate constants k under a CountingLaw premise, the vector of marginal mean copy counts satisfies the exact deterministic mass-action ODE at every interior time t in (0, T).",
+    "zh": "在由非负速率常数 k 的单分子反应网络导出并满足 CountingLaw 条件的随机 Petri 网质量作用马尔可夫模型中，边际平均分子数向量在开区间 (0, T) 内任意时刻 t 精确满足确定性质量作用常微分方程。"
+  },
+  "ChemPaperLib.Composition.StochasticPetri.factorialMoment_two": {
+    "en": "In the stochastic Petri net moment analysis, for any square-integrable real random variable Y, the expected second falling factorial E[Y(Y - 1)] equals (E[Y])² - E[Y] + Var(Y).",
+    "zh": "在随机 Petri 网的矩分析中，对任意平方可积实随机变量 Y，二阶下降阶乘矩 E[Y(Y - 1)] 等于 (E[Y])² - E[Y] + Var(Y)。"
+  },
+  "ChemPaperLib.Composition.StochasticPetri.mean_propensity_bimolecular": {
+    "en": "In a stochastic Petri net mass-action Markov model, for a homodimerization channel r consuming two molecules of the same species s whose random count is square-integrable, the mean propensity equals half the rate constant times ((E[Z_s])² - E[Z_s] + Var(Z_s)).",
+    "zh": "在随机 Petri 网质量作用马尔可夫模型中，对消耗同一物种 s 两个分子且该物种随机分子数平方可积的反应通道 r，其平均倾向函数等于速率常数的一半乘以 ((E[Z_s])² - E[Z_s] + Var(Z_s))。"
+  },
+  "ChemPaperLib.Composition.Lumpability.pushforward_apply": {
+    "en": "In the Markov chain lumpability and exact aggregation model, multiplying a row vector v on the right by the block indicator matrix of a partition map φ evaluates at each block b to the fiber sum of v over states mapped to b.",
+    "zh": "在马尔可夫链可合并性与精确聚合模型中，将行向量 v 右乘划分映射 φ 的块指示矩阵后，在每个块 b 上的分量等于 v 在映射到 b 的所有微观状态上的纤维和。"
+  },
+  "ChemPaperLib.Composition.Lumpability.intertwining_iff_blockSum": {
+    "en": "In the Markov chain lumpability and exact aggregation model, a microscopic matrix P intertwines with a block matrix R via the block indicator matrix of φ if and only if for every microscopic state s and target block b, the block sum of row s of P over block b equals R(φ(s), b).",
+    "zh": "在马尔可夫链可合并性与精确聚合模型中，微观矩阵 P 与块矩阵 R 通过 φ 的块指示矩阵满足交织等式，当且仅当对任意微观状态 s 与目标块 b，P 第 s 行在块 b 上的块和等于 R(φ(s), b)。"
+  },
+  "ChemPaperLib.Composition.Lumpability.lumpable_iff_exists_intertwining": {
+    "en": "In the Markov chain lumpability and exact aggregation model, for a surjective partition map φ, a matrix P is strongly lumpable with respect to φ if and only if there exists a block matrix R satisfying the block-indicator intertwining identity P · V = V · R.",
+    "zh": "在马尔可夫链可合并性与精确聚合模型中，对满射划分映射 φ，矩阵 P 关于 φ 强可合并，当且仅当存在块矩阵 R 满足块指示交织恒等式 P · V = V · R。"
+  },
+  "ChemPaperLib.Composition.Lumpability.intertwining_unique": {
+    "en": "In the Markov chain lumpability and exact aggregation model, when the partition map φ is surjective, any two block matrices R and T intertwining with the same microscopic matrix P via the block indicator matrix must be equal.",
+    "zh": "在马尔可夫链可合并性与精确聚合模型中，当划分映射 φ 为满射时，与同一微观矩阵 P 通过块指示矩阵交织的任意两个块矩阵 R 与 T 必相等。"
+  },
+  "ChemPaperLib.Composition.Lumpability.aggregate_rowStochastic": {
+    "en": "In the Markov chain lumpability and exact aggregation model, if φ is surjective, P is row-stochastic, and P intertwines with R through the block indicator matrix, then the aggregated block matrix R is also row-stochastic.",
+    "zh": "在马尔可夫链可合并性与精确聚合模型中，若 φ 为满射、P 为行随机矩阵且 P 与 R 通过块指示矩阵交织，则聚合块矩阵 R 也是行随机矩阵。"
+  },
+  "ChemPaperLib.Composition.Lumpability.intertwining_pow": {
+    "en": "In the Markov chain lumpability and exact aggregation model, if P intertwines with R via the block indicator matrix of φ, then Pⁿ intertwines with Rⁿ for every natural-number time step n.",
+    "zh": "在马尔可夫链可合并性与精确聚合模型中，若 P 与 R 通过 φ 的块指示矩阵交织，则对任意自然数时间步 n，Pⁿ 与 Rⁿ 同样满足交织恒等式。"
+  },
+  "ChemPaperLib.Composition.Lumpability.intertwining_iff_evolution": {
+    "en": "In the Markov chain lumpability and exact aggregation model, P intertwines with R via the block indicator matrix of φ if and only if for every initial probability distribution μ and every natural-number step n, pushing forward μ · Pⁿ equals pushing forward μ and then applying Rⁿ.",
+    "zh": "在马尔可夫链可合并性与精确聚合模型中，P 与 R 通过 φ 的块指示矩阵交织，当且仅当对任意初始概率分布 μ 与任意自然数步数 n，先演化 μ · Pⁿ 再前推等于先将 μ 前推再作用 Rⁿ。"
+  },
+  "ChemPaperLib.Composition.Lumpability.kemenySnell": {
+    "en": "In the Markov chain lumpability and exact aggregation model, for a surjective partition φ and a row-stochastic matrix P, three conditions are pairwise equivalent: strong lumpability of P under φ, existence of a unique row-stochastic intertwining quotient R, and existence of a single block matrix R giving exact lumped evolution for all initial probability distributions and all time steps.",
+    "zh": "在马尔可夫链可合并性与精确聚合模型中，对满射划分 φ 与行随机矩阵 P，以下三者两两等价：P 关于 φ 强可合并；存在唯一与 P 交织的行随机商矩阵 R；存在单一块矩阵 R 使所有初始概率分布与所有时间步的聚合演化精确成立。"
+  },
+  "ChemPaperLib.Composition.Lumpability.pushforward_distribution": {
+    "en": "In the Markov chain lumpability and exact aggregation model, pushing forward any microscopic probability distribution π along the block indicator matrix of a partition map φ yields a probability distribution on blocks.",
+    "zh": "在马尔可夫链可合并性与精确聚合模型中，将任意微观概率分布 π 沿划分映射 φ 的块指示矩阵前推后仍得到块空间上的概率分布。"
+  },
+  "ChemPaperLib.Composition.Lumpability.stationary_pushforward": {
+    "en": "In the Markov chain lumpability and exact aggregation model, if π is a stationary probability distribution of P and P intertwines with R via the block indicator matrix of φ, then the pushforward of π is a stationary probability distribution of R.",
+    "zh": "在马尔可夫链可合并性与精确聚合模型中，若 π 是 P 的平稳概率分布且 P 与 R 通过 φ 的块指示矩阵交织，则 π 的前推是 R 的平稳概率分布。"
+  },
+  "ChemPaperLib.Composition.Lumpability.aggregate_generator": {
+    "en": "In the Markov chain lumpability and exact aggregation model, if φ is surjective, P is a continuous-time Markov generator, and P intertwines with R via the block indicator matrix, then R is also a continuous-time Markov generator.",
+    "zh": "在马尔可夫链可合并性与精确聚合模型中，若 φ 为满射、P 为连续时间马尔可夫生成元且 P 与 R 通过块指示矩阵交织，则 R 也是连续时间马尔可夫生成元。"
+  },
+  "ChemPaperLib.Composition.Lumpability.lumpable_generator_iff": {
+    "en": "In the Markov chain lumpability and exact aggregation model, for a surjective partition φ and a continuous-time Markov generator P, strong lumpability of P under φ holds if and only if there exists a unique continuous-time generator R intertwining with P.",
+    "zh": "在马尔可夫链可合并性与精确聚合模型中，对满射划分 φ 与连续时间马尔可夫生成元 P，P 关于 φ 强可合并，当且仅当存在唯一与 P 交织的连续时间生成元 R。"
+  },
+  "ChemPaperLib.Composition.Lumpability.detailedBalance_pushforward": {
+    "en": "In the Markov chain lumpability and exact aggregation model, if P satisfies detailed balance with respect to weights π and intertwines with R via the block indicator matrix of φ, then R satisfies detailed balance with respect to the pushforward weights of π.",
+    "zh": "在马尔可夫链可合并性与精确聚合模型中，若 P 关于权重 π 满足细致平衡且通过 φ 的块指示矩阵与 R 交织，则 R 关于 π 的前推权重同样满足细致平衡。"
+  },
+  "ChemPaperLib.Composition.Lumpability.examplePartition_surjective": {
+    "en": "In the three-state Markov chain lumpability example mapping states 0 and 1 to block 0 and state 2 to block 1, the partition map is surjective onto the two blocks.",
+    "zh": "在将状态 0 和 1 映到块 0、将状态 2 映到块 1 的三态马尔可夫链可合并性例子中，该划分映射是到两个块的满射。"
+  },
+  "ChemPaperLib.Composition.Lumpability.exampleChain_stochastic": {
+    "en": "In the three-state Markov chain lumpability example, the concrete three-by-three example transition matrix is row-stochastic.",
+    "zh": "在三态马尔可夫链可合并性例子中，给定的 3×3 示例转移矩阵是行随机矩阵。"
+  },
+  "ChemPaperLib.Composition.Lumpability.exampleChain_intertwines": {
+    "en": "In the three-state Markov chain lumpability example, the concrete three-by-three transition matrix intertwines with the two-by-two quotient matrix through the block indicator of the example partition.",
+    "zh": "在三态马尔可夫链可合并性例子中，给定的 3×3 转移矩阵通过示例划分的块指示矩阵与 2×2 商矩阵满足交织等式。"
+  },
+  "ChemPaperLib.Composition.Lumpability.exampleChain_lumpable": {
+    "en": "In the three-state Markov chain lumpability example, the concrete three-by-three transition matrix is strongly lumpable under the example two-block partition.",
+    "zh": "在三态马尔可夫链可合并性例子中，给定的 3×3 转移矩阵在示例二块划分下是强可合并的。"
+  },
+  "ChemPaperLib.Composition.Lumpability.exampleChain_equilibrium": {
+    "en": "In the three-state Markov chain lumpability example, pushing forward the uniform equilibrium distribution (1/3, 1/3, 1/3) produces the block distribution (2/3, 1/3), which is a valid probability distribution and is stationary for the two-by-two quotient matrix.",
+    "zh": "在三态马尔可夫链可合并性例子中，将均匀平衡分布 (1/3, 1/3, 1/3) 前推得到块分布 (2/3, 1/3)，它构成合法概率分布且是 2×2 商矩阵的平稳分布。"
+  },
+  "ChemPaperLib.Composition.Lumpability.swapChain_counterexample": {
+    "en": "In the three-state Markov chain lumpability counterexample, the deterministic swap matrix exchanging states 1 and 2 while fixing state 0 is row-stochastic yet fails to be strongly lumpable under the example two-block partition.",
+    "zh": "在三态马尔可夫链可合并性反例中，固定状态 0 并交换状态 1 与 2 的确定性交换矩阵虽是行随机矩阵，但在示例二块划分下不是强可合并的。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.interface_current": {
+    "en": "In the open mass-action reaction network black-boxing model, residuals a on P and b on Q sum to zero after pushing into the glued state space along boundary maps f and g if and only if there exists an interface current j on Y with push f j = a and -(push g j) = b.",
+    "zh": "在开放质量作用反应网络的黑箱化模型中，P 上的残差 a 与 Q 上的残差 b 沿边界映射 f、g 推入粘合状态空间后之和为零，当且仅当存在界面流 j 使得 push f j = a 且 -(push g j) = b。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.blackBox_serial": {
+    "en": "In the open mass-action reaction network black-boxing model, the steady-state boundary relation of the serial composite of two open dynamical systems n and m equals the relational composition of their individual black-box relations.",
+    "zh": "在开放质量作用反应网络的黑箱化模型中，两个开放动力学系统 n 与 m 串行复合后的稳态边界关系等于它们各自黑箱关系的关系复合。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.blackBox_tensor": {
+    "en": "In the open mass-action reaction network black-boxing model, the steady-state boundary relation of the parallel tensor product of two open dynamical systems n and m equals the relational tensor product of their individual black-box relations.",
+    "zh": "在开放质量作用反应网络的黑箱化模型中，两个开放动力学系统 n 与 m 并行张量积的稳态边界关系等于它们各自黑箱关系的关系张量积。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.blackBox_identity": {
+    "en": "In the open mass-action reaction network black-boxing model, the steady-state black-box relation of the identity wire dynamical system on any finite interface X equals the equality relation on boundary data.",
+    "zh": "在开放质量作用反应网络的黑箱化模型中，任意有限界面 X 上恒等导线动力学系统的稳态黑箱关系等于边界数据上的相等关系。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.grayBox_serial": {
+    "en": "In the open mass-action reaction network gray-boxing model, converting the serial composite of two rated open reaction networks into an open dynamical system equals the serial composite of their individual gray-boxed dynamical systems.",
+    "zh": "在开放质量作用反应网络的灰箱化模型中，两个带速率开放反应网络串行复合后的灰箱开放动力学系统等于各自灰箱动力学系统的串行复合。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.grayBox_tensor": {
+    "en": "In the open mass-action reaction network gray-boxing model, converting the parallel tensor product of two rated open reaction networks into an open dynamical system equals the parallel tensor product of their individual gray-boxed dynamical systems.",
+    "zh": "在开放质量作用反应网络的灰箱化模型中，两个带速率开放反应网络并行张量积的灰箱开放动力学系统等于各自灰箱动力学系统的并行张量积。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.grayBox_wire": {
+    "en": "In the open mass-action reaction network gray-boxing model, gray-boxing a reactionless rated wire cospan with port maps i and o produces the zero-vector-field wire dynamical system with the same port maps.",
+    "zh": "在开放质量作用反应网络的灰箱化模型中，对端口映射为 i 与 o 的无反应带速率导线余跨度进行灰箱化，得到具有相同端口映射的零向量场导线动力学系统。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.grayBox_identity": {
+    "en": "In the open mass-action reaction network gray-boxing model, gray-boxing the identity rated wire on a finite interface X yields the identity wire dynamical system.",
+    "zh": "在开放质量作用反应网络的灰箱化模型中，对有限界面 X 上的恒等带速率导线进行灰箱化得到恒等导线动力学系统。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.blackBox_wiring_equiv": {
+    "en": "In the open mass-action reaction network black-boxing model, boundary states x on X and y on Y are related by the black-box relation of a wire given by a bijection e between X and Y if and only if pulling x back along the inverse of e equals y.",
+    "zh": "在开放质量作用反应网络的黑箱化模型中，界面 X 上的边界态 x 与界面 Y 上的边界态 y 满足由双射 e 构成的导线黑箱关系，当且仅当将 x 沿 e 的逆拉回后等于 y。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.blackBox_reaction_serial": {
+    "en": "In the open mass-action reaction network black-boxing model, the black-box steady-state relation of the serial composite of two rated reaction networks n and m equals the relational composition of their individual black-box relations.",
+    "zh": "在开放质量作用反应网络的黑箱化模型中，两个带速率反应网络 n 与 m 串行复合后的稳态黑箱关系等于它们各自稳态黑箱关系的关系复合。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.blackBox_reaction_tensor": {
+    "en": "In the open mass-action reaction network black-boxing model, the black-box steady-state relation of the parallel tensor product of two rated reaction networks n and m equals the relational tensor product of their individual black-box relations.",
+    "zh": "在开放质量作用反应网络的黑箱化模型中，两个带速率反应网络 n 与 m 并行张量积后的稳态黑箱关系等于它们各自稳态黑箱关系的关系张量积。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.blackBox_reversible": {
+    "en": "In the open mass-action reaction network black-boxing model, boundary pairs x and y belong to the steady-state relation of a single reversible first-order channel with forward rate kf and reverse rate kr if and only if the inlet current equals kf · x_conc - kr · y_conc and the outlet current equals the inlet current.",
+    "zh": "在开放质量作用反应网络的黑箱化模型中，边界对 x 与 y 满足正向速率 kf、逆向速率 kr 的单步可逆一级通道稳态黑箱关系，当且仅当入口流等于 kf · x_conc - kr · y_conc 且出口流等于入口流。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.reversible_chain": {
+    "en": "In the open mass-action reaction network black-boxing model, for two serially composed reversible first-order steps with rates (kf, kr) and (lf, lr) satisfying kr + lf ≠ 0, boundary pairs x and z belong to the composite black-box relation if and only if the inlet current equals (kf · lf · x_conc - kr · lr · z_conc) / (kr + lf) and the outlet current equals the inlet current.",
+    "zh": "在开放质量作用反应网络的黑箱化模型中，对速率分别为 (kf, kr) 与 (lf, lr) 且满足 kr + lf ≠ 0 的两步串行可逆一级反应，边界对 x 与 z 满足复合稳态黑箱关系，当且仅当入口流等于 (kf · lf · x_conc - kr · lr · z_conc) / (kr + lf) 且出口流等于入口流。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.blackBox_iso": {
+    "en": "In the open mass-action reaction network black-boxing model, any isomorphism of open dynamical systems preserving boundary ports and vector fields implies equality of their steady-state black-box relations.",
+    "zh": "在开放质量作用反应网络的黑箱化模型中，任意保持边界端口与向量场的开放动力学系统同构都蕴含它们的稳态黑箱关系相等。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.grayBoxFunctor_map": {
+    "en": "In the categorical presentation of the open mass-action reaction network model, the bundled gray-boxing functor maps the generator morphism of any rated network n to the generator morphism of its gray-boxed open dynamical system.",
+    "zh": "在开放质量作用反应网络的范畴表示中，打包后的灰箱化函子将任意带速率网络 n 的生成元态射映为其灰箱化开放动力学系统的生成元态射。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.blackBoxFunctor_map": {
+    "en": "In the categorical presentation of the open mass-action reaction network model, the bundled black-boxing functor maps the generator morphism of any open dynamical system representative p to its steady-state relation morphism.",
+    "zh": "在开放质量作用反应网络的范畴表示中，打包后的黑箱化函子将任意开放动力学系统代表 p 的生成元态射映为其稳态关系态射。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.generator_surjective": {
+    "en": "In the categorical presentation of the open mass-action reaction network model, the generator map from single open-system representatives to morphisms of the presented category is surjective for every pair of interfaces.",
+    "zh": "在开放质量作用反应网络的范畴表示中，对任意一对界面，从单个开放系统代表到商表示范畴态射的生成元映射都是满射。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.blackBox_product": {
+    "en": "In the open mass-action reaction network black-boxing model, two pairs of boundary measurements are related by the black-box relation of a tensor product of open dynamical systems n and m under the boundary-tensor comparison if and only if their first components are related by n and their second components are related by m.",
+    "zh": "在开放质量作用反应网络的黑箱化模型中，在边界张量比较等价下，两对边界测量值满足张量积动力学系统 n ⊗ m 的黑箱关系，当且仅当其第一分量满足 n 的黑箱关系且第二分量满足 m 的黑箱关系。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.boundaryTensor_assoc": {
+    "en": "In the open mass-action reaction network black-boxing model, reassociating a disjoint union of three interfaces X, Y, and Z commutes with splitting boundary data through the boundary-tensor equivalence into the three corresponding measurement blocks.",
+    "zh": "在开放质量作用反应网络的黑箱化模型中，对三个界面 X、Y 与 Z 的不交并重新结合与通过边界张量等价拆分边界数据为三块测量值相互交换。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.boundaryTensor_leftUnit": {
+    "en": "In the open mass-action reaction network black-boxing model, taking the second component of the boundary-tensor split on Empty ⊕ X equals restricting the boundary data along the left unitor equivalence.",
+    "zh": "在开放质量作用反应网络的黑箱化模型中，取 Empty ⊕ X 上边界张量拆分的第二分量等于沿左单位等价限制边界数据。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.boundaryTensor_rightUnit": {
+    "en": "In the open mass-action reaction network black-boxing model, taking the first component of the boundary-tensor split on X ⊕ Empty equals restricting the boundary data along the right unitor equivalence.",
+    "zh": "在开放质量作用反应网络的黑箱化模型中，取 X ⊕ Empty 上边界张量拆分的第一分量等于沿右单位等价限制边界数据。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.boundaryTensor_swap": {
+    "en": "In the open mass-action reaction network black-boxing model, splitting boundary data after permuting the disjoint union of interfaces X and Y equals swapping the two components of the unpermuted boundary-tensor split.",
+    "zh": "在开放质量作用反应网络的黑箱化模型中，先交换界面 X 与 Y 的不交并顺序再作边界张量拆分，等于将原边界张量拆分的两个分量互换。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.grayBoxFunctor_tensor": {
+    "en": "In the categorical presentation of the open mass-action reaction network model, the bundled gray-boxing functor sends the generator of the disjoint tensor product of two rated networks n and m to the generator of the tensor product of their gray-boxed dynamical systems.",
+    "zh": "在开放质量作用反应网络的范畴表示中，打包后的灰箱化函子将两个带速率网络 n 与 m 不交张量积的生成元映为它们灰箱动力学系统张量积的生成元。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.blackBoxFunctor_tensor": {
+    "en": "In the categorical presentation of the open mass-action reaction network model, under the boundary-tensor comparison, two boundary pairs lie in the relation assigned by the bundled black-boxing functor to the tensor product of open dynamical systems n and m if and only if each component pair lies in the respective black-box relation.",
+    "zh": "在开放质量作用反应网络的范畴表示中，在边界张量比较等价下，两对边界数据属于打包黑箱化函子赋予张量积动力学系统 n ⊗ m 的关系，当且仅当各分量对分别属于 n 与 m 的黑箱关系。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.forget_serial": {
+    "en": "In the open mass-action reaction network black-boxing model, forgetting reaction rates on the serial composite of two rated open networks yields the serial composite of their underlying cospan morphisms.",
+    "zh": "在开放质量作用反应网络的黑箱化模型中，对两个带速率开放网络的串行复合遗忘速率后，得到它们底层余跨度态射的串行复合。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.forget_tensor": {
+    "en": "In the open mass-action reaction network black-boxing model, forgetting reaction rates on the parallel tensor product of two rated open networks yields the monoidal tensor product of their underlying cospan morphisms.",
+    "zh": "在开放质量作用反应网络的黑箱化模型中，对两个带速率开放网络的并行张量积遗忘速率后，得到它们底层余跨度态射的张量积。"
+  },
+  "ChemPaperLib.Composition.BlackBoxing.blackBox_symmetry": {
+    "en": "In the open mass-action reaction network black-boxing model, boundary states x on X ⊕ Y and y on Y ⊕ X satisfy the black-box relation of the symmetry braiding wire if and only if y equals x with its X and Y concentration and current blocks interchanged.",
+    "zh": "在开放质量作用反应网络的黑箱化模型中，X ⊕ Y 上的边界态 x 与 Y ⊕ X 上的边界态 y 满足对称编织导线的黑箱关系，当且仅当 y 等于将 x 的 X 块与 Y 块浓度和流互换后的结果。"
+  },
+  "ChemPaperLib.Composition.NetworkMorphisms.complex_commutes": {
+    "en": "In the reaction network morphism model, for any network morphism f from A to B and any complex weight vector v on A, pushing forward the complex-to-species stoichiometric map along species agrees with applying the complex map of B to the pushforward of v along complexes.",
+    "zh": "在反应网络态射模型中，对任意从 A 到 B 的网络态射 f 及 A 上的复合物权重向量 v，先作 A 的复合物到物种映射再沿物种前推，等于先将 v 沿复合物前推再作 B 的复合物映射。"
+  },
+  "ChemPaperLib.Composition.NetworkMorphisms.endpoint_commutes": {
+    "en": "In the reaction network morphism model, for any reaction endpoint maps a on A and b on B compatible with a network morphism f and any reaction weight vector v, pushing forward along a and then f.complex equals pushing forward along f.reaction and then b.",
+    "zh": "在反应网络态射模型中，对任意与网络态射 f 相容的反应端点映射 a、b 及反应权重向量 v，先沿 a 再沿复合物映射前推，等于先沿反应映射再沿 b 前推。"
+  },
+  "ChemPaperLib.Composition.NetworkMorphisms.incidence_commutes": {
+    "en": "In the reaction network morphism model, for any network morphism f from A to B and any reaction flux vector v on A, pushing forward the complex incidence map of A along f.complex equals applying the incidence map of B to the pushforward of v along f.reaction.",
+    "zh": "在反应网络态射模型中，对任意从 A 到 B 的网络态射 f 及 A 上的反应通量向量 v，先作 A 的复合物关联映射再沿复合物前推，等于先将 v 沿反应前推再作 B 的关联映射。"
+  },
+  "ChemPaperLib.Composition.NetworkMorphisms.stoichiometry_commutes": {
+    "en": "In the reaction network morphism model, for any network morphism f from A to B and any reaction flux vector v on A, pushing forward the stoichiometric net-change vector of A along f.species equals applying the stoichiometric matrix of B to the pushforward of v along f.reaction.",
+    "zh": "在反应网络态射模型中，对任意从 A 到 B 的网络态射 f 及 A 上的反应通量向量 v，先作 A 的化学计量净变化映射再沿物种前推，等于先将 v 沿反应前推再作 B 的化学计量矩阵。"
+  },
+  "ChemPaperLib.Composition.NetworkMorphisms.pullback_placeInvariant": {
+    "en": "In the reaction network morphism model, pulling back any rational place invariant (left kernel vector) y of the target Petri net B along the species map of a morphism f yields a place invariant of the source Petri net A.",
+    "zh": "在反应网络态射模型中，将目标 Petri 网 B 的任意有理库所不变量（左零空间向量）y 沿态射 f 的物种映射拉回后，仍得到源 Petri 网 A 的库所不变量。"
+  },
+  "ChemPaperLib.Composition.NetworkMorphisms.conserved_on_reachable": {
+    "en": "In the reaction network morphism model, for any rational place invariant y of the target Petri net B, the pulled-back weighted mass y ∘ f.species is identical at any two markings m and n of the source Petri net A whenever n is reachable from m.",
+    "zh": "在反应网络态射模型中，对目标 Petri 网 B 的任意有理库所不变量 y，只要源 Petri 网 A 的标记 n 可从标记 m 到达，拉回加权质量 y ∘ f.species 在 n 与 m 处取值相等。"
+  },
+  "ChemPaperLib.Composition.NetworkMorphisms.monomial_pullback": {
+    "en": "In the reaction network morphism model, evaluating the mass-action monomial of any complex c of A at a pulled-back concentration x ∘ f.species equals evaluating the mass-action monomial of the image complex f.complex(c) in B at x.",
+    "zh": "在反应网络态射模型中，在拉回浓度 x ∘ f.species 处计算 A 中任意复合物 c 的质量作用单项式，等于在 x 处计算 B 中像复合物 f.complex(c) 的质量作用单项式。"
+  },
+  "ChemPaperLib.Composition.NetworkMorphisms.flux_pullback": {
+    "en": "In the reaction network morphism model, pushing forward the mass-action reaction flux vector of A with rates k at a pulled-back concentration x ∘ f.species along f.reaction equals the mass-action flux vector of B with pushed-forward rates at x.",
+    "zh": "在反应网络态射模型中，将速率为 k 的网络 A 在拉回浓度 x ∘ f.species 处的质量作用反应通量沿反应映射前推，等于将速率前推后的网络 B 在 x 处的质量作用通量。"
+  },
+  "ChemPaperLib.Composition.NetworkMorphisms.vectorField_of_flux": {
+    "en": "In the reaction network morphism model, whenever pushing forward the reaction fluxes of A at rates k and concentration x along f.reaction equals the reaction fluxes of B at rates l and concentration z, pushing forward the mass-action vector field of A at x along f.species equals the mass-action vector field of B at z.",
+    "zh": "在反应网络态射模型中，只要将网络 A 在速率 k、浓度 x 处的反应通量沿反应映射前推等于网络 B 在速率 l、浓度 z 处的反应通量，则将 A 在 x 处的质量作用向量场沿物种前推等于 B 在 z 处的质量作用向量场。"
+  },
+  "ChemPaperLib.Composition.NetworkMorphisms.vectorField_pullback": {
+    "en": "In the reaction network morphism model, pushing forward the mass-action vector field of A with rates k at a pulled-back concentration x ∘ f.species along f.species equals the mass-action vector field of B with pushed-forward rates at x.",
+    "zh": "在反应网络态射模型中，将速率为 k 的网络 A 在拉回浓度 x ∘ f.species 处的质量作用向量场沿物种前推，等于将速率前推后的网络 B 在 x 处的质量作用向量场。"
+  },
+  "ChemPaperLib.Composition.NetworkMorphisms.complexBalanced_of_flux": {
+    "en": "In the reaction network morphism model, if z is a strictly positive concentration on B whose reaction fluxes equal the pushforward of the fluxes of A at a complex-balanced concentration x, then z is complex-balanced in B.",
+    "zh": "在反应网络态射模型中，若 B 上的严格正浓度 z 对应的反应通量等于 A 在复合物平衡浓度 x 处反应通量的前推，则 z 在 B 中也是复合物平衡的。"
+  },
+  "ChemPaperLib.Composition.NetworkMorphisms.map_posEquilibrium": {
+    "en": "In the kinetic reaction network morphism model, a species-surjective kinetic morphism from P to Q maps every positive steady state x of P to a positive steady state push(f.species, x) of Q.",
+    "zh": "在动力学反应网络态射模型中，物种满射的动力学态射将源系统 P 的每个正稳态 x 映为目标系统 Q 的正稳态 push(f.species, x)。"
+  },
+  "ChemPaperLib.Composition.NetworkMorphisms.map_complexBalanced": {
+    "en": "In the kinetic reaction network morphism model, a species-surjective kinetic morphism from P to Q maps every complex-balanced steady state x of P to a complex-balanced steady state push(f.species, x) of Q.",
+    "zh": "在动力学反应网络态射模型中，物种满射的动力学态射将源系统 P 的每个复合物平衡稳态 x 映为目标系统 Q 的复合物平衡稳态 push(f.species, x)。"
+  },
+  "ChemPaperLib.Composition.NetworkMorphisms.deficiency_image_balance": {
+    "en": "In the reaction network morphism model, for any reaction-surjective morphism f from A to B, the deficiency of B plus the incidence dimension loss of f equals the deficiency of A plus the stoichiometric dimension loss of f.",
+    "zh": "在反应网络态射模型中，对任意反应满射的网络态射 f，目标网络 B 的亏格加上 f 的关联维数损失等于源网络 A 的亏格加上 f 的化学计量维数损失。"
+  },
+  "ChemPaperLib.Composition.NetworkMorphisms.deficiency_eq_iff": {
+    "en": "In the reaction network morphism model, for any reaction-surjective morphism f from A to B, the deficiencies of A and B are equal if and only if the incidence dimension loss of f equals its stoichiometric dimension loss.",
+    "zh": "在反应网络态射模型中，对任意反应满射的网络态射 f，网络 A 与 B 的亏格相等，当且仅当 f 的关联维数损失等于其化学计量维数损失。"
+  },
+  "ChemPaperLib.Composition.NetworkMorphisms.deficiency_le_iff": {
+    "en": "In the reaction network morphism model, for any reaction-surjective morphism f from A to B, the deficiency of B is less than or equal to the deficiency of A if and only if the stoichiometric dimension loss of f is less than or equal to its incidence dimension loss.",
+    "zh": "在反应网络态射模型中，对任意反应满射的网络态射 f，目标网络 B 的亏格小于等于源网络 A 的亏格，当且仅当 f 的化学计量维数损失小于等于其关联维数损失。"
+  },
+  "ChemPaperLib.Composition.NetworkMorphisms.deficiency_iso": {
+    "en": "In the reaction network morphism model, any isomorphism between two reaction networks A and B preserves network deficiency exactly.",
+    "zh": "在反应网络态射模型中，任意两个反应网络 A 与 B 之间的同构都精确保持网络亏格不变。"
+  },
+  "ChemPaperLib.Composition.NetworkMorphisms.surjective_deficiency_counterexample": {
+    "en": "In the kinetic fork-quotient counterexample of the reaction network morphism model, for any rate vector k, the kinetic morphism from the split fork network to the merged fork network is surjective on species, complexes, and reactions, yet increases network deficiency from 0 to 1.",
+    "zh": "在反应网络态射模型的动力学分叉商反例中，对任意速率向量 k，从分裂分叉网络到合并分叉网络的动力学态射在物种、复合物与反应上均为满射，但网络亏格从 0 增至 1。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.product_outside": {
+    "en": "In the rule-based reaction scheme site-graph model, applying a rule r at an injective match f into a site graph G leaves the internal state unchanged at every vertex j outside the image of f.",
+    "zh": "在基于规则的反应方案位点图模型中，将规则 r 沿单射匹配 f 作用于位点图 G 时，不在 f 值域内的任意顶点 j 的内部状态保持不变。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.rewrite_commutes": {
+    "en": "In the rule-based reaction scheme site-graph model, extending a local rule rewrite along a graph embedding f from G into H commutes with composing the match embedding e with f before rewriting directly in H.",
+    "zh": "在基于规则的反应方案位点图模型中，先在图 G 中沿匹配嵌入 e 改写再沿嵌入 f 延拓到图 H，与先将 e 与 f 复合再直接在 H 中改写相互交换。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.reachable_isLeast": {
+    "en": "In the rule-based reaction scheme site-graph model, the reachable species set generated from a seed set is the least fixed point of the seeded one-step expansion operator.",
+    "zh": "在基于规则的反应方案位点图模型中，从种子物种集生成的可达物种集是带种子单步扩展算子的最小不动点。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.reachable_eq_finite": {
+    "en": "In the rule-based reaction scheme site-graph model, the reachable species set from a seed set equals the countable union over all natural numbers n of the n-fold iterates of the rule-scheme expansion operator applied to the seed.",
+    "zh": "在基于规则的反应方案位点图模型中，从种子集出发的可达物种集等于规则方案扩展算子对种子集作所有自然数 n 次迭代的可数并。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.reachable_iff_derivation": {
+    "en": "In the rule-based reaction scheme site-graph model, a species H belongs to the reachable set from a seed set if and only if there exists a seed species G connected to H by a finite reflexive-transitive chain of single-rule steps.",
+    "zh": "在基于规则的反应方案位点图模型中，物种 H 属于种子集的可达集，当且仅当存在种子物种 G 可经有限步单规则改写链（含零步）到达 H。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.action_coefficient": {
+    "en": "In the rule-based reaction scheme rule-algebra model, the integer coefficient of graph H in the linear action of rule r on a single basis graph G equals the number of pattern-preserving embeddings of the left-hand side of r into G whose rewritten product is H.",
+    "zh": "在基于规则的反应方案规则代数模型中，规则 r 线性作用于单个基图 G 所得结果中图 H 的整数系数，等于 r 左端在 G 中改写结果恰为 H 的保结构嵌入个数。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.step_iff_positive_action": {
+    "en": "In the rule-based reaction scheme rule-algebra model, a single-rule transition step exists from species G to species H if and only if some rule in the scheme maps G to a graph K representing H with a strictly positive action coefficient.",
+    "zh": "在基于规则的反应方案规则代数模型中，从物种 G 到物种 H 存在单步规则跃迁，当且仅当方案中存在某条规则将 G 映为表示 H 的图 K 且其线性作用系数严格大于 0。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.action_mul": {
+    "en": "In the rule-based reaction scheme rule-algebra model, the sequential composition of the linear actions of rules r and s on graphs of vertex set X equals the sum of the actions of their composite rules over all admissible partial overlaps of the two patterns.",
+    "zh": "在基于规则的反应方案规则代数模型中，规则 r 与 s 在顶点集 X 的图上线性作用的串行复合等于它们在所有容许部分重叠下复合规则线性作用之和。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.basis_product": {
+    "en": "In the rule-based reaction scheme rule-algebra model, the product of two basis rule atoms s and r in the abstract rule algebra equals the sum of the basis atoms of their composite rules over all admissible partial overlaps.",
+    "zh": "在基于规则的反应方案规则代数模型中，抽象规则代数中两个基规则原子 s 与 r 的乘积等于它们在所有容许部分重叠下复合规则基原子之和。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.rule_mul_assoc": {
+    "en": "In the rule-based reaction scheme rule-algebra model, multiplication in the abstract rule algebra is associative for all elements a, b, and c.",
+    "zh": "在基于规则的反应方案规则代数模型中，抽象规则代数中的乘法对任意元素 a、b、c 满足结合律。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.represent_atom": {
+    "en": "In the rule-based reaction scheme rule-algebra model, the n-vertex representation sends the basis atom of any rule r to the linear action of r on n-vertex site graphs.",
+    "zh": "在基于规则的反应方案规则代数模型中，n 顶点表示将任意规则 r 的基原子映为 r 在 n 顶点位点图上的线性作用。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.represent_mul": {
+    "en": "In the rule-based reaction scheme rule-algebra model, the n-vertex representation is an algebra homomorphism preserving multiplication of any two rule-algebra elements a and b.",
+    "zh": "在基于规则的反应方案规则代数模型中，n 顶点表示保持任意两个规则代数元素 a 与 b 的乘法，即构成代数同态。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.instance_count": {
+    "en": "In the rule-based reaction scheme site-graph model, the number of grounded reaction instances of rule r on a site graph G equals the number of embeddings of the left-hand side pattern of r into G.",
+    "zh": "在基于规则的反应方案位点图模型中，规则 r 在位点图 G 上的具体反应实例数等于 r 左端模式到 G 的嵌入数。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.embedding_symmetry_factor": {
+    "en": "In the rule-based reaction scheme site-graph model, the number of labelled embeddings of a pattern graph P into a host graph G equals the number of unlabelled image subgraphs of P in G multiplied by the cardinality of the automorphism group of P.",
+    "zh": "在基于规则的反应方案位点图模型中，模式图 P 到宿主图 G 的带标号嵌入数等于 P 在 G 中无标号像子图的个数乘以 P 的自同构群阶数。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.instance_activity": {
+    "en": "In the rule-based reaction scheme site-graph model, the total stochastic activity of the grounded instance network of rule r on graph G with nonnegative per-match rate k at marking x equals the number of left-hand-side embeddings of r into G multiplied by k · x(G).",
+    "zh": "在基于规则的反应方案位点图模型中，单匹配非负速率为 k 的规则 r 在图 G 上实例网络于标记 x 处的总随机活性，等于 r 左端到 G 的嵌入数乘以 k · x(G)。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.dimer_bond": {
+    "en": "In the kinase-dimer example of the rule-based reaction scheme model, for every pair of phosphorylation states a and b, the dimer graph connects the true port of agent 0 to the true port of agent 1 by a bond.",
+    "zh": "在基于规则反应方案模型的激酶二聚体例子中，对任意磷酸化状态对 (a, b)，二聚体图通过化学键将智能体 0 的真端口与智能体 1 的真端口相连。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.dimer_first_overlap_not_admissible": {
+    "en": "In the kinase-dimer example of the rule-based reaction scheme model, overlapping two copies of the bonded dimer rule solely on agent 0 is not admissible because the shared bonding port would require two distinct partners.",
+    "zh": "在基于规则反应方案模型的激酶二聚体例子中，仅在智能体 0 上重叠两份成键二聚体规则不是容许重叠，因为共享成键端口将同时需要两个不同的配对伙伴。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.dimer_reachability": {
+    "en": "In the kinase-dimer example of the rule-based reaction scheme model, the species reachable under the kinase phosphorylation scheme from the unphosphorylated dimer are precisely the four dimer phosphorylation-state combinations indexed by Bool × Bool.",
+    "zh": "在基于规则反应方案模型的激酶二聚体例子中，从去磷酸化二聚体出发在激酶磷酸化方案下可达的物种集合恰好是由 Bool × Bool 索引的全部四种二聚体磷酸化状态组合。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.dimer_reachable_count": {
+    "en": "In the kinase-dimer example of the rule-based reaction scheme model, the cardinality of the species set reachable under the kinase scheme from the unphosphorylated dimer equals 4.",
+    "zh": "在基于规则反应方案模型的激酶二聚体例子中，从去磷酸化二聚体出发在激酶方案下可达物种集合的基数等于 4。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.dimer_embedding_count": {
+    "en": "In the kinase-dimer example of the rule-based reaction scheme model, there are exactly 2 embeddings of the single-agent kinase left-hand side into the unphosphorylated dimer.",
+    "zh": "在基于规则反应方案模型的激酶二聚体例子中，单智能体激酶规则左端到去磷酸化二聚体的嵌入恰好有 2 个。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.dimer_matches_proper": {
+    "en": "In the kinase-dimer example of the rule-based reaction scheme model, every embedding of the single-agent kinase left-hand side into the two-agent unphosphorylated dimer is strictly non-surjective.",
+    "zh": "在基于规则反应方案模型的激酶二聚体例子中，单智能体激酶规则左端到双智能体去磷酸化二聚体的任意嵌入都不是满射。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.dimer_instance_count": {
+    "en": "In the kinase-dimer example of the rule-based reaction scheme model, the number of grounded reaction instances of the kinase rule on the unphosphorylated dimer equals 2.",
+    "zh": "在基于规则反应方案模型的激酶二聚体例子中，激酶规则在去磷酸化二聚体上的具体反应实例数等于 2。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.dimer_activity": {
+    "en": "In the kinase-dimer example of the rule-based reaction scheme model, for any nonnegative rate constant k and marking x, the total stochastic activity of the kinase instance network on the unphosphorylated dimer equals 2 · k · x(dimer false false).",
+    "zh": "在基于规则反应方案模型的激酶二聚体例子中，对任意非负速率常数 k 与标记 x，激酶实例网络在去磷酸化二聚体处的总随机活性等于 2 · k · x(dimer false false)。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.kinase_admissible": {
+    "en": "In the kinase-dimer example of the rule-based reaction scheme model, a partial overlap k of two copies of the single-agent kinase rule is admissible if and only if k is the disjoint overlap.",
+    "zh": "在基于规则反应方案模型的激酶二聚体例子中，两份单智能体激酶规则的部分重叠 k 是容许的，当且仅当 k 是不交重叠。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.kinase_overlaps": {
+    "en": "In the kinase-dimer example of the rule-based reaction scheme model, the coincident overlap of two kinase rules is not admissible, whereas the disjoint overlap of two kinase rules is admissible.",
+    "zh": "在基于规则反应方案模型的激酶二聚体例子中，两份激酶规则的重合重叠不是容许重叠，而它们的不交重叠是容许重叠。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.kinase_square": {
+    "en": "In the kinase-dimer example of the rule-based reaction scheme rule algebra, squaring the basis atom of the kinase rule equals the single basis atom of its disjoint composite rule.",
+    "zh": "在基于规则反应方案模型的激酶二聚体规则代数中，激酶规则基原子的平方等于其不交复合规则的单个基原子。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.dimer_composition": {
+    "en": "In the kinase-dimer example of the rule-based reaction scheme rule algebra, applying the squared kinase action to the unphosphorylated dimer produces the doubly phosphorylated dimer with coefficient 2.",
+    "zh": "在基于规则反应方案模型的激酶二聚体规则代数中，将激酶作用平方作用于去磷酸化二聚体后，双磷酸化二聚体的系数等于 2。"
+  },
+  "ChemPaperLib.Composition.RuleSchemes.dimer_symmetry": {
+    "en": "In the kinase-dimer example of the rule-based reaction scheme model, the unphosphorylated dimer has automorphism group of size 2 and exactly 1 unlabelled self-occurrence.",
+    "zh": "在基于规则反应方案模型的激酶二聚体例子中，去磷酸化二聚体的自同构群阶数为 2，且其自身的无标号像子图恰好有 1 个。"
+  }
+}

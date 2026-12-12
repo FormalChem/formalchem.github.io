@@ -1,0 +1,586 @@
+{
+  "ChemPaperLib.Kinetics.ChainBranching.netRate_continuous": {
+    "en": "In the isothermal chain-branching model, the net branching rate f - g depends continuously on the pair of branching and termination rates (f, g) across ℝ × ℝ.",
+    "zh": "在等温链支化模型中，净支化速率 f - g 在 ℝ × ℝ 上关于支化速率与终止速率对 (f, g) 连续。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.critical_iff": {
+    "en": "In the isothermal chain-branching model, the net branching rate equals zero if and only if the branching rate f equals the termination rate g.",
+    "zh": "在等温链支化模型中，净支化速率为零当且仅当支化速率 f 等于终止速率 g。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.concentration_isSolution": {
+    "en": "For any real initiation rate w, net branching rate r, and initial radical concentration, the closed-form isothermal chain-branching trajectory satisfies the radical balance ODE with the prescribed initial value.",
+    "zh": "对任意实数引发速率 w、净支化速率 r 与初始自由基浓度，等温链支化模型的解析浓度轨线均满足带给定初值的自由基平衡常微分方程。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.solution_iff": {
+    "en": "For any real initiation rate w, net branching rate r, and initial concentration in the isothermal chain-branching model, a trajectory solves the radical balance initial-value problem if and only if it equals the closed-form concentration function.",
+    "zh": "在等温链支化模型中，对任意实数引发速率 w、净支化速率 r 与初始浓度，一条轨线满足自由基平衡初值问题当且仅当它等于解析浓度函数。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.subcritical_formula": {
+    "en": "In the subcritical isothermal chain-branching regime with strictly negative net branching rate r, the radical concentration at every time t equals the steady state plus the initial displacement scaled by exp(r * t).",
+    "zh": "在净支化速率 r 严格为负的亚临界等温链支化区间内，任意时刻 t 的自由基浓度等于稳态值加上初始偏移量乘以 exp(r * t)。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.subcritical_steady_state": {
+    "en": "In the isothermal chain-branching model with positive initiation rate w and branching rate f strictly less than termination rate g, the steady-state concentration equals w / (g - f), is strictly positive, and is the unique zero of the radical rate w + (f - g) * n.",
+    "zh": "在引发速率 w 为正且支化速率 f 严格小于终止速率 g 的等温链支化模型中，稳态浓度等于 w / (g - f)、严格为正，且是自由基净速率 w + (f - g) * n 的唯一零点。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.subcritical_limit": {
+    "en": "In the subcritical isothermal chain-branching regime with strictly negative net branching rate r, the radical concentration converges to the steady-state value as time tends to +∞ for every real initiation rate and initial concentration.",
+    "zh": "在净支化速率 r 严格为负的亚临界等温链支化区间内，对任意实数引发速率与初始浓度，自由基浓度在时间趋于 +∞ 时收敛到稳态值。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.subcritical_monotone": {
+    "en": "In the subcritical isothermal chain-branching regime with strictly negative net branching rate r, the radical concentration is nondecreasing in time whenever the initial concentration is at most the steady state and nonincreasing whenever it is at least the steady state.",
+    "zh": "在净支化速率 r 严格为负的亚临界等温链支化区间内，当初始浓度不超过稳态值时自由基浓度随时间单调不减，当初始浓度不低于稳态值时随时间单调不增。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.critical_growth": {
+    "en": "At the critical isothermal chain-branching boundary r = 0 with strictly positive initiation rate w, the radical concentration grows linearly as initial + w * t for all time t and diverges to +∞ as t tends to +∞.",
+    "zh": "在引发速率 w 严格为正的临界等温链支化边界 r = 0 处，自由基浓度对所有时刻 t 按 initial + w * t 线性增长，并在 t 趋于 +∞ 时发散至 +∞。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.supercritical_growth": {
+    "en": "In the supercritical isothermal chain-branching regime with strictly positive initiation rate w, strictly positive net branching rate r, and nonnegative initial concentration, the radical concentration equals (initial + w / r) * exp(r * t) - w / r for all t, is strictly increasing, and diverges to +∞ as t tends to +∞.",
+    "zh": "在引发速率 w 为正、净支化速率 r 为正且初始浓度非负的超临界等温链支化区间内，自由基浓度对所有 t 等于 (initial + w / r) * exp(r * t) - w / r，严格递增且在 t 趋于 +∞ 时发散至 +∞。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.runaway_iff": {
+    "en": "In the isothermal chain-branching model with strictly positive initiation rate w and nonnegative initial radical concentration, the concentration diverges to +∞ as time tends to +∞ if and only if the net branching rate r satisfies r ≥ 0.",
+    "zh": "在引发速率 w 严格为正且初始自由基浓度非负的等温链支化模型中，自由基浓度随时间趋于 +∞ 发散当且仅当净支化速率 r 满足 r ≥ 0。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.runaway_indicator_discontinuous": {
+    "en": "For strictly positive initiation rate w and nonnegative initial concentration in the isothermal chain-branching model, the indicator function of unbounded long-time radical growth as a function of net branching rate r is discontinuous at r = 0.",
+    "zh": "在引发速率 w 严格为正且初始浓度非负的等温链支化模型中，以净支化速率 r 为自变量的长时间无界增长示性函数在 r = 0 处不连续。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.steadyState_diverges": {
+    "en": "In the isothermal chain-branching model with strictly positive initiation rate w, the subcritical steady-state concentration diverges to +∞ as the net branching rate r approaches 0 from strictly below.",
+    "zh": "在引发速率 w 严格为正的等温链支化模型中，当净支化速率 r 从严格负侧趋近 0 时，亚临界稳态浓度发散至 +∞。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.induction_hits_iff": {
+    "en": "In the isothermal chain-branching model with zero initial radicals, strictly positive initiation rate w, and 1 + r * threshold / w strictly positive, the radical concentration reaches the threshold at time t if and only if t equals the closed-form induction time.",
+    "zh": "在初始自由基为零、引发速率 w 严格为正且 1 + r * threshold / w 严格为正的等温链支化模型中，自由基浓度在时刻 t 达到阈值当且仅当 t 等于解析诱导时间。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.inductionTime_pos": {
+    "en": "In the isothermal chain-branching model with strictly positive initiation rate w, strictly positive threshold, and 1 + r * threshold / w strictly positive, the induction time from zero initial radicals is strictly positive.",
+    "zh": "在引发速率 w 为正、阈值为正且 1 + r * threshold / w 严格为正的等温链支化模型中，从零初始自由基出发的诱导时间严格为正。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.subcritical_threshold_domain": {
+    "en": "In the subcritical isothermal chain-branching regime with strictly positive initiation rate w and strictly negative net branching rate r, the induction-time domain condition 1 + r * threshold / w positive holds if and only if the threshold is strictly less than the steady-state concentration.",
+    "zh": "在引发速率 w 为正且净支化速率 r 严格为负的亚临界等温链支化区间内，诱导时间定义域条件 1 + r * threshold / w 为正成立当且仅当阈值严格小于稳态浓度。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.inductionTime_continuous_at_zero": {
+    "en": "In the isothermal chain-branching model with constant initiation w and any real threshold, the induction time viewed as a function of the net branching rate r is continuous at r = 0.",
+    "zh": "在恒定引发速率 w 与任意实数阈值的等温链支化模型中，将诱导时间视为净支化速率 r 的函数时，它在 r = 0 处连续。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.homogeneous_hits_iff": {
+    "en": "In the source-free isothermal chain-branching model with strictly positive initial concentration strictly below the threshold and strictly positive net branching rate r, the radical concentration reaches the threshold at time t if and only if t equals the homogeneous induction time log(threshold / initial) / r.",
+    "zh": "在无引发源、初始浓度为正且严格低于阈值、净支化速率 r 严格为正的等温链支化模型中，自由基浓度在时刻 t 达到阈值当且仅当 t 等于齐次诱导时间 log(threshold / initial) / r。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.homogeneous_induction_diverges": {
+    "en": "In the source-free isothermal chain-branching model with strictly positive initial concentration strictly below the threshold, the homogeneous induction time diverges to +∞ as the net branching rate r approaches 0 from strictly above.",
+    "zh": "在无引发源且正初始浓度严格低于阈值的等温链支化模型中，当净支化速率 r 从严格正侧趋近 0 时，齐次诱导时间发散至 +∞。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.pressure_stabilization": {
+    "en": "In the pressure-dependent isothermal chain-branching model at fixed composition, evaluating the net pressure rate with quadratic coefficient rates.kr * bath * partner equals b * p - w / p minus the Lindemann collisional deactivation flux at bath concentration bath * p and excited-partner concentration partner * p.",
+    "zh": "在定组分的压力依赖等温链支化模型中，取二次项系数为 rates.kr * bath * partner 的净压力速率等于 b * p - w / p 减去浴气浓度 bath * p 与激发态伙伴浓度 partner * p 处的 Lindemann 碰撞失活通量。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.pressureRate_from_generator": {
+    "en": "In the pressure-dependent isothermal chain-branching model, the quadratic collisional loss term in the net pressure rate equals the first component of the Lindemann falloff generator at bath concentration bath * p acting on the vector (0, partner * p).",
+    "zh": "在压力依赖等温链支化模型中，净压力速率中的二次碰撞损失项等于浴气浓度 bath * p 处的 Lindemann 跌落生成元作用于向量 (0, partner * p) 所得的第一分量。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.two_pressure_limits": {
+    "en": "In the pressure-dependent chain-branching model with strictly positive parameters b, w, k satisfying 27 * w * k² strictly less than 4 * b³, there exist two explosion-limit pressures p1 and p2 with 0 strictly less than p1 strictly less than p2 such that for every positive pressure p the net pressure rate vanishes iff p = p1 or p = p2, is positive iff p lies strictly between p1 and p2, and is negative iff p is strictly below p1 or strictly above p2.",
+    "zh": "在参数 b、w、k 严格为正且满足 27 * w * k² 严格小于 4 * b³ 的压力依赖链支化模型中，存在满足 0 严格小于 p1 严格小于 p2 的两个爆炸极限压力 p1 与 p2，使得对任意正压力 p，净压力速率为零当且仅当 p = p1 或 p = p2，为正当且仅当 p 严格介于 p1 与 p2 之间，为负当且仅当 p 严格低于 p1 或严格高于 p2。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.below_pressure_tip": {
+    "en": "In the pressure-dependent chain-branching model with strictly positive b and k satisfying 4 * b³ strictly less than 27 * w * k², the net pressure rate is strictly negative at every strictly positive pressure p.",
+    "zh": "在参数 b 与 k 严格为正且满足 4 * b³ 严格小于 27 * w * k² 的压力依赖链支化模型中，净压力速率在每个严格正压力 p 处均严格为负。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.at_pressure_tip": {
+    "en": "At the explosion-peninsula tip 4 * b³ = 27 * w * k² of the pressure-dependent chain-branching model with strictly positive b and k, the net pressure rate is nonpositive for every positive pressure p and equals zero if and only if p = 2 * b / (3 * k).",
+    "zh": "在 b 与 k 严格为正的压力依赖链支化模型爆炸半岛顶点 4 * b³ = 27 * w * k² 处，净压力速率对每个正压力 p 均非正，且等于零当且仅当 p = 2 * b / (3 * k)。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.jacobian_mulVec": {
+    "en": "In the coupled radical–precursor chain-branching model, multiplying the 2 × 2 Jacobian with entries u, b, c, v by the state vector (n, s) yields the linear rate vector (u * n + b * s, c * n + v * s).",
+    "zh": "在耦合自由基–前驱体链支化模型中，元素为 u、b、c、v 的 2 × 2 Jacobian 矩阵右乘状态向量 (n, s) 得到线性速率向量 (u * n + b * s, c * n + v * s)。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.trace_det_criterion": {
+    "en": "For the coupled radical–precursor chain-branching Jacobian with strictly positive off-diagonal couplings b and c and arbitrary real diagonals u and v, a strictly positive real eigenvalue exists iff the trace is positive or the determinant is negative, whereas every real eigenvalue is strictly negative iff the trace is negative and the determinant is positive.",
+    "zh": "对非对角耦合项 b 与 c 严格为正、对角项 u 与 v 为任意实数的耦合自由基–前驱体链支化 Jacobian 矩阵，存在严格正实特征值当且仅当迹为正或行列式为负，而所有实特征值均严格为负当且仅当迹为负且行列式为正。"
+  },
+  "ChemPaperLib.Kinetics.ChainBranching.delayed_runaway": {
+    "en": "In the coupled radical–precursor chain-branching model with negative diagonal decay rates u and v, positive couplings b and c, and feedback product b * c strictly exceeding u * v, there exists a coupled trajectory starting at n(0) = 1 and s(0) = 0 whose initial radical derivative is strictly negative yet whose radical concentration diverges to +∞ as time tends to +∞.",
+    "zh": "在对角衰减率 u 与 v 为负、耦合系数 b 与 c 为正且反馈乘积 b * c 严格大于 u * v 的耦合自由基–前驱体链支化模型中，存在一条从 n(0) = 1 与 s(0) = 0 出发的耦合轨线，其初始自由基时间导数严格为负，但自由基浓度随时间趋于 +∞ 发散至 +∞。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.density_rate_scaling": {
+    "en": "In the Kurtz density-dependent stochastic reaction system of strictly positive volume V, dividing the jump propensity of reaction r at molecule count V · c by V recovers the macroscopic concentration rate rate(c, r).",
+    "zh": "在体积 V 严格为正的 Kurtz 密度依赖随机反应系统中，将分子数 V · c 处反应 r 的跳跃倾向除以 V 即还原宏观浓度速率 rate(c, r)。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.density_rate_limit": {
+    "en": "In the Kurtz density-dependent stochastic reaction system over a finite species set, whenever scaled molecule counts n(V) / V converge to concentration c and the macroscopic rate of reaction r is continuous at c, the volume-normalized propensity converges to rate(c, r) as V tends to +∞.",
+    "zh": "在有限物种集合上的 Kurtz 密度依赖随机反应系统中，只要归一化分子数 n(V) / V 收敛到浓度 c 且反应 r 的宏观速率在 c 处连续，体积归一化倾向就在 V 趋于 +∞ 时收敛到 rate(c, r)。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.density_generator_drift": {
+    "en": "In the Kurtz density-dependent stochastic reaction system of strictly positive volume V with finitely many reactions, the volume-normalized jump generator applied to the concentration observable at state V · c equals the deterministic drift vector at concentration c.",
+    "zh": "在体积 V 严格为正且反应数有限的 Kurtz 密度依赖随机反应系统中，状态 V · c 处的体积归一化跳跃生成元作用于浓度可观测量所得结果等于浓度 c 处的确定性漂移向量。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.mass_action_drift": {
+    "en": "For any finite mass-action reaction network N with rate constants k and concentration vector c, the mean-field jump drift with mass-action propensities coincides with the deterministic mass-action vector field of N.",
+    "zh": "对任意有限质量作用反应网络 N、速率常数 k 与浓度向量 c，采用质量作用倾向的平均场跳跃漂移与网络 N 的确定性质量作用向量场完全一致。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.pair_rate_limit": {
+    "en": "For bimolecular pair decay with rate parameter k, whenever molecule counts n(V) satisfy n(V) / V converging to c as volume V tends to +∞, the volume-normalized combinatorial pair propensity converges to k * c² / 2.",
+    "zh": "对速率参数为 k 的双分子成对衰变，只要分子数 n(V) 在体积 V 趋于 +∞ 时满足 n(V) / V 收敛于 c，体积归一化组合对倾向就收敛于 k * c² / 2。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.pair_gillespie_limit": {
+    "en": "In the Gillespie stochastic system for bimolecular pair decay with nonnegative rate constant k, if n(V) / V converges to c as volume V tends to +∞, then the volume-normalized Gillespie reaction rate converges to k * c² / 2.",
+    "zh": "在速率常数 k 非负的双分子成对衰变 Gillespie 随机系统中，若 n(V) / V 在体积 V 趋于 +∞ 时收敛于 c，则体积归一化 Gillespie 反应速率收敛于 k * c² / 2。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.diffusion_psd": {
+    "en": "In the mean-field mass-action fluctuation model over finitely many reactions, whenever every reaction rate at concentration c is nonnegative, the infinitesimal diffusion matrix is positive semidefinite.",
+    "zh": "在有限反应的平均场质量作用涨落模型中，只要浓度 c 处的每条反应速率均非负，无穷小扩散矩阵就半正定。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.diffusion_symmetric": {
+    "en": "In the mean-field mass-action fluctuation model over finitely many reactions, the infinitesimal diffusion matrix at any concentration c is symmetric.",
+    "zh": "在有限反应的平均场质量作用涨落模型中，任意浓度 c 处的无穷小扩散矩阵均对称。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.fluctuation_drift_limit": {
+    "en": "For any drift map F on a real normed space with Fréchet derivative J at concentration c and any fluctuation vector z, the rescaled drift difference √V · (F(c + z / √V) - F(c)) converges to J(z) as volume V tends to +∞.",
+    "zh": "对实赋范空间上在浓度 c 处具有 Fréchet 导数 J 的任意漂移映射 F 及任意涨落向量 z，重标度漂移差 √V · (F(c + z / √V) - F(c)) 在体积 V 趋于 +∞ 时收敛于 J(z)。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.linear_noise_generator_limit": {
+    "en": "In the linear-noise approximation of a finite mean-field reaction network, if the drift has Fréchet derivative J at c and every reaction rate is continuous at c, then for each species pair (i, j) the rescaled quadratic fluctuation generator converges to (J z)_i * z_j + z_i * (J z)_j + D(c)(i, j) as volume V tends to +∞.",
+    "zh": "在有限平均场反应网络的线性噪声近似中，若漂移在 c 处有 Fréchet 导数 J 且各反应速率在 c 处连续，则对每对物种 (i, j)，重标度二次涨落生成元在体积 V 趋于 +∞ 时收敛于 (J z)_i * z_j + z_i * (J z)_j + D(c)(i, j)。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.lyapunov_derivative": {
+    "en": "In the linear-noise covariance model, given fundamental matrix P solving P' = J * P with pointwise right-inverse Q and continuous Q and diffusion matrix D, the variation-of-constants matrix S(u) = P(u) * (S₀ + ∫₀ᵘ Q(s) D(s) Q(s)ᵀ ds) * P(u)ᵀ satisfies the Lyapunov ODE S'(t) = J(t) S(t) + S(t) J(t)ᵀ + D(t) at every time t.",
+    "zh": "在线性噪声协方差模型中，给定满足 P' = J * P 的基本矩阵 P 及其逐点右逆 Q，且 Q 与扩散矩阵 D 连续，则常数变易矩阵 S(u) = P(u) * (S₀ + ∫₀ᵘ Q(s) D(s) Q(s)ᵀ ds) * P(u)ᵀ 在任意时刻 t 均满足 Lyapunov 常微分方程 S'(t) = J(t) S(t) + S(t) J(t)ᵀ + D(t)。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.lyapunov_integral": {
+    "en": "In the linear-noise covariance model, any solution S of the Lyapunov ODE S' = J S + S Jᵀ + D with continuous diffusion matrix D and backward propagator Φ(t, s) satisfying ∂_s Φ(t, s) = -Φ(t, s) J(s) and Φ(t, t) = I equals Φ(t, 0) S(0) Φ(t, 0)ᵀ + ∫₀ᵗ Φ(t, s) D(s) Φ(t, s)ᵀ ds.",
+    "zh": "在线性噪声协方差模型中，对连续扩散矩阵 D 及满足 ∂_s Φ(t, s) = -Φ(t, s) J(s) 与 Φ(t, t) = I 的后向传播子 Φ(t, s)，Lyapunov 方程 S' = J S + S Jᵀ + D 的任意解 S 在时刻 t 均等于 Φ(t, 0) S(0) Φ(t, 0)ᵀ + ∫₀ᵗ Φ(t, s) D(s) Φ(t, s)ᵀ ds。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.gaussian_diffusion_covariance": {
+    "en": "In the mean-field linear-noise approximation with nonnegative reaction rates at concentration c, the centered multivariate Gaussian law with covariance equal to the diffusion matrix has coordinate (i, j) covariance ∑_r rate(c, r) * ν(r, i) * ν(r, j).",
+    "zh": "在浓度 c 处反应速率非负的平均场线性噪声近似中，以扩散矩阵为协方差的零均值多元高斯分布在第 (i, j) 坐标上的协方差等于 ∑_r rate(c, r) * ν(r, i) * ν(r, j)。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.propagated_covariance_psd": {
+    "en": "In the linear-noise covariance integral representation over [0, t] with t ≥ 0, if the initial covariance S₀ is positive semidefinite and the diffusion matrix D(s) is positive semidefinite for every s in [0, t], then the propagated covariance Φ(t, 0) S₀ Φ(t, 0)ᵀ + ∫₀ᵗ Φ(t, s) D(s) Φ(t, s)ᵀ ds is positive semidefinite.",
+    "zh": "在 t ≥ 0 的区间 [0, t] 线性噪声协方差积分表示中，若初始协方差 S₀ 半正定且对 [0, t] 内每个 s 扩散矩阵 D(s) 均半正定，则传播后的协方差 Φ(t, 0) S₀ Φ(t, 0)ᵀ + ∫₀ᵗ Φ(t, s) D(s) Φ(t, s)ᵀ ds 也半正定。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.initial_density_limit": {
+    "en": "In the stochastic first-order decay mean-field setup, for any nonnegative target concentration c, the rounded initial molecule count divided by volume V converges to c as V tends to +∞.",
+    "zh": "在随机一级衰变平均场设定中，对任意非负目标浓度 c，取整后的初始分子数除以体积 V 在 V 趋于 +∞ 时收敛于 c。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.decay_binomial_law": {
+    "en": "In the independent-molecule stochastic first-order decay model with nonnegative rate k and time t ≥ 0, the survivor count among n molecules follows the binomial distribution Bin(n, exp(-k * t)) under the product of exponential clock laws.",
+    "zh": "在衰变速率 k 非负且时刻 t ≥ 0 的独立分子随机一级衰变模型中，在独立指数时钟测度乘积下，n 个分子的存活数服从二项分布 Bin(n, exp(-k * t))。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.decay_moments": {
+    "en": "In the binomial survivor concentration model at volume V, a random count N distributed as Bin(n, p) has scaled mean (n / V) * p and scaled variance (n / V²) * p * (1 - p).",
+    "zh": "在体积为 V 的二项存活浓度模型中，服从 Bin(n, p) 的随机计数 N 经体积缩放后的均值为 (n / V) * p，方差为 (n / V²) * p * (1 - p)。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.square_tail": {
+    "en": "For any nonnegative random variable U with integrable square and any strictly positive threshold ε, the probability that U ≥ ε is at most E[U²] / ε².",
+    "zh": "对任意平方可积的非负随机变量 U 及任意严格正阈值 ε，事件 U ≥ ε 的概率不超过 E[U²] / ε²。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.jump_path_bound": {
+    "en": "In the Kurtz pathwise comparison on [0, T] with T ≥ 0 and L-Lipschitz drift F (L ≥ 0), if X and c solve the stochastic and deterministic integral balances with bounded noise supremum and right-continuous error norm, then the supremum of ‖X - c‖ over [0, T] is at most exp(L * T) * (‖X(0) - c(0)‖ + sup(‖M‖ on [0, T])).",
+    "zh": "在 T ≥ 0 且漂移 F 满足 L-Lipschitz 条件（L ≥ 0）的 [0, T] 区间 Kurtz 逐轨比较中，若 X 与 c 分别满足带噪声与确定性积分平衡方程且噪声上确界有界、误差范数右连续，则 ‖X - c‖ 在 [0, T] 上的上确界不超过 exp(L * T) 乘以 ‖X(0) - c(0)‖ 与 ‖M‖ 在 [0, T] 上确界之和。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.uniform_mean_square": {
+    "en": "In the Kurtz mean-field error estimate on [0, T] with T ≥ 0 and matched initial state, if the pathwise uniform error is almost surely bounded by exp(L * T) times the noise supremum and the mean squared noise supremum is at most C / V, then the mean squared uniform concentration error is at most exp(2 * L * T) * C / V.",
+    "zh": "在 T ≥ 0 且初值相同的 [0, T] 区间 Kurtz 平均场误差估计中，若逐轨一致误差几乎必然不超过 exp(L * T) 乘以噪声上确界且噪声上确界的均方值不超过 C / V，则一致浓度误差的均方值不超过 exp(2 * L * T) * C / V。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.uniform_mean_square_initial": {
+    "en": "In the Kurtz mean-field error estimate on [0, T] with T ≥ 0 and initial discrepancy bound a, if the pathwise uniform error is almost surely at most exp(L * T) * (a + sup(‖M‖ on [0, T])) and the mean squared noise supremum on [0, T] is at most C / V, then the mean squared uniform error is at most 2 * exp(2 * L * T) * (a² + C / V).",
+    "zh": "在 T ≥ 0 且带初值偏差界 a 的 [0, T] 区间 Kurtz 平均场误差估计中，若逐轨一致误差几乎必然不超过 exp(L * T) 乘以 a 与噪声在 [0, T] 上确界之和，且噪声在 [0, T] 上确界的均方值不超过 C / V，则一致误差均方值不超过 2 * exp(2 * L * T) * (a² + C / V)。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.kurtz_probability_bound": {
+    "en": "In the Kurtz mean-field error framework on [0, T] with T ≥ 0 and strictly positive ε, if the squared uniform concentration error is integrable with expectation at most C / V, then the probability that the uniform error on [0, T] is at least ε is at most C / (ε² * V).",
+    "zh": "在 T ≥ 0 且 ε 严格为正的 [0, T] 区间 Kurtz 平均场误差框架中，若一致浓度误差的平方可积且期望不超过 C / V，则 [0, T] 上一致误差不小于 ε 的概率不超过 C / (ε² * V)。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.uniform_rms_rate": {
+    "en": "In the Kurtz mean-field limit, whenever the mean squared uniform concentration error on [0, T] is bounded by C / V for all positive integer volumes V and some C ≥ 0, the root-mean-square uniform error is O(V⁻¹/²) as V tends to +∞.",
+    "zh": "在 Kurtz 平均场极限中，只要对某 C ≥ 0 及所有正整数体积 V，[0, T] 上一致浓度误差的均方值均不超过 C / V，则一致均方根误差在 V 趋于 +∞ 时满足 O(V⁻¹/²)。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.kurtz_uniform_lln": {
+    "en": "In the Kurtz uniform law of large numbers on [0, T] with T ≥ 0 and strictly positive ε, if for every volume V the squared uniform concentration error is integrable and for every positive V its expectation is at most C / V, then the probability that the uniform error is at least ε converges to 0 as V tends to +∞.",
+    "zh": "在 T ≥ 0 且 ε 严格为正的 [0, T] 区间 Kurtz 一致大数定律中，若对每个体积 V 一致浓度误差的平方均可积且对所有正整数 V 其期望不超过 C / V，则一致误差不小于 ε 的概率在 V 趋于 +∞ 时收敛于 0。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.doob_path_square": {
+    "en": "For any square-integrable martingale M with almost surely càdlàg paths and any time horizon T ≥ 0, the squared path supremum on [0, T] is integrable and its expectation is at most 4 times E[‖M(T)‖²].",
+    "zh": "对任意几乎必然右连左极（càdlàg）的平方可积鞅 M 及任意时间范围 T ≥ 0，其在 [0, T] 上路径上确界的平方可积，且期望不超过 4 倍的 E[‖M(T)‖²]。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.poisson_count_moments": {
+    "en": "For any nonnegative rate parameter r in the stochastic reaction count model, the natural-number identity map under the Poisson distribution Po(r) is square-integrable and has both mean and variance equal to r.",
+    "zh": "在随机反应计数模型中，对任意非负速率参数 r，Poisson 分布 Po(r) 下的计数随机变量平方可积，且其均值与方差均等于 r。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.poisson_reaction_covariance": {
+    "en": "For independent Poisson channel counts N_r with means m_r and strictly positive volume V in a finite reaction network, the covariance between the √V-rescaled stoichiometric increments of species i and j equals ∑_r (m_r / V) * ν(r, i) * ν(r, j).",
+    "zh": "在体积 V 严格为正的有限反应网络中，若各通道计数 N_r 为均值为 m_r 的独立 Poisson 随机变量，则物种 i 与 j 经 √V 缩放后的化学计量增量协方差等于 ∑_r (m_r / V) * ν(r, i) * ν(r, j)。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.generator_square": {
+    "en": "In the compensated jump-martingale model at strictly positive volume V, applying the compensated jump generator to the squared-norm test function ‖y‖² at any state x yields (∑_r rate(r) * ‖ν(r)‖²) / V.",
+    "zh": "在体积 V 严格为正的补偿跳跃鞅模型中，将补偿跳跃生成元作用于平方范数检验函数 ‖y‖² 在任意状态 x 处得到 (∑_r rate(r) * ‖ν(r)‖²) / V。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.compensated_jump_variance": {
+    "en": "Under the compensated jump law at strictly positive volume V and horizon T ≥ 0, if the jump noise M starts almost surely at 0, is square-integrable at T, and has integrable integrated channel variance, then E[‖M(T)‖²] equals E[∫₀ᵀ ∑_r rate(s, r) * ‖ν(r)‖² ds] / V.",
+    "zh": "在体积 V 严格为正、时间范围 T ≥ 0 的补偿跳跃律下，若跳跃噪声 M 几乎必然从 0 出发、在时刻 T 平方可积且积分通道方差可积，则 E[‖M(T)‖²] 等于 E[∫₀ᵀ ∑_r rate(s, r) * ‖ν(r)‖² ds] / V。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.jump_noise_bound": {
+    "en": "Under the compensated jump law for a square-integrable càdlàg martingale M starting almost surely at 0 at volume V positive and horizon T ≥ 0, if the expected integrated weighted channel activity on [0, T] is integrable and at most C, then the squared noise supremum on [0, T] is integrable with expectation at most 4 * C / V.",
+    "zh": "在体积 V 为正、时间范围 T ≥ 0 的补偿跳跃律下，若几乎必然从 0 出发的平方可积 càdlàg 鞅 M 在 [0, T] 上的加权通道活度积分可积且期望不超过 C，则噪声在 [0, T] 上确界的平方可积且期望不超过 4 * C / V。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.kurtz_jump_estimates": {
+    "en": "In the Kurtz density-dependent jump-process model on [0, T] with positive volume V, T ≥ 0, positive ε, L-Lipschitz drift, compensated jump martingale M starting almost surely at 0, càdlàg integral-balance process X, continuous ODE solution c, and expected integrated weighted channel activity bounded by C, the mean squared uniform error on [0, T] is at most exp(2 * L * T) * (4 * C) / V and the tail probability of error at least ε is at most exp(2 * L * T) * (4 * C) / (ε² * V).",
+    "zh": "在体积 V 为正、T ≥ 0、ε 为正且满足 L-Lipschitz 漂移、从 0 出发的补偿跳跃鞅 M、càdlàg 积分平衡过程 X、连续确定性解 c 及加权通道活度积分期望界 C 的 Kurtz 密度依赖跳跃过程模型中，[0, T] 上一致误差的均方值不超过 exp(2 * L * T) * (4 * C) / V，且误差不小于 ε 的尾概率不超过 exp(2 * L * T) * (4 * C) / (ε² * V)。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.decay_covariance_ode": {
+    "en": "In the first-order decay linear-noise model with parameters c and k, the explicit decay variance function satisfies the scalar Lyapunov ODE v'(t) = -2 * k * v(t) + k * c * exp(-k * t) for all real t with initial value v(0) = 0.",
+    "zh": "在参数为 c 与 k 的一级衰变线性噪声模型中，显式衰变方差函数对所有实数 t 满足标量 Lyapunov 常微分方程 v'(t) = -2 * k * v(t) + k * c * exp(-k * t) 且初值 v(0) = 0。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.decay_mean_limit": {
+    "en": "For a sequence of binomial survivor counts with initial count rounded from V * c (c ≥ 0) and survival probability p in [0, 1], the expected concentration N(V) / V converges to c * p as volume V tends to +∞.",
+    "zh": "对初始分子数由 V * c（c ≥ 0）取整、存活概率 p 属于 [0, 1] 的二项存活计数序列，期望浓度 N(V) / V 在体积 V 趋于 +∞ 时收敛于 c * p。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.decay_variance_limit": {
+    "en": "For a sequence of binomial survivor counts with initial count rounded from V * c (c ≥ 0) and survival probability p in [0, 1], the volume-scaled concentration variance V * Var(N(V) / V) converges to c * p * (1 - p) as V tends to +∞.",
+    "zh": "对初始分子数由 V * c（c ≥ 0）取整、存活概率 p 属于 [0, 1] 的二项存活计数序列，体积缩放后的浓度方差 V * Var(N(V) / V) 在 V 趋于 +∞ 时收敛于 c * p * (1 - p)。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.decay_variance_bound": {
+    "en": "For any nonnegative concentration c, survival probability p in [0, 1], and strictly positive integer volume V, a binomial survivor count with initial count rounded from V * c has concentration variance at most c / (4 * V).",
+    "zh": "对任意非负浓度 c、存活概率 p 属于 [0, 1] 及正整数体积 V，初始分子数由 V * c 取整的二项存活计数之浓度方差不超过 c / (4 * V)。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.decay_probability_limit": {
+    "en": "For a sequence of binomial survivor counts with initial count rounded from V * c (c ≥ 0), survival probability p in [0, 1], and any strictly positive ε, the probability that |N(V) / V - c * p| ≥ ε converges to 0 as volume V tends to +∞.",
+    "zh": "对初始分子数由 V * c（c ≥ 0）取整、存活概率 p 属于 [0, 1] 的二项存活计数序列及任意严格正数 ε，事件 |N(V) / V - c * p| ≥ ε 的概率在体积 V 趋于 +∞ 时收敛于 0。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.first_order_decay": {
+    "en": "For stochastic first-order molecular decay with c ≥ 0, k ≥ 0, t ≥ 0, and ε strictly positive on the shared product space of independent exponential clocks, the survivor concentration at volume V has exact binomial mean and variance, its mean converges to c * exp(-k * t), its variance is bounded by c / (4 * V) with V * Var converging to the Lyapunov variance, and its deviation probability above ε converges to 0 as V tends to +∞.",
+    "zh": "在 c ≥ 0、k ≥ 0、t ≥ 0 且 ε 严格为正的独立指数时钟公共乘积空间随机一级分子衰变模型中，体积 V 处的存活浓度具有精确二项均值与方差，均值收敛于 c * exp(-k * t)，方差不超过 c / (4 * V) 且 V * Var 收敛于 Lyapunov 方差，偏差不小于 ε 的概率在 V 趋于 +∞ 时收敛于 0。"
+  },
+  "ChemPaperLib.Kinetics.MeanFieldLimit.decay_gaussian_limit": {
+    "en": "For stochastic first-order molecular decay starting with V molecules at k ≥ 0 and t ≥ 0, the rescaled fluctuation √V * (survivorCount(V, k, t) / V - exp(-k * t)) converges in distribution as V tends to +∞ to the centered Gaussian with variance given by the unit-concentration Lyapunov variance.",
+    "zh": "在 k ≥ 0 与 t ≥ 0、初始分子数为 V 的随机一级分子衰变模型中，重标度涨落 √V * (survivorCount(V, k, t) / V - exp(-k * t)) 在 V 趋于 +∞ 时依分布收敛于方差为单位浓度 Lyapunov 方差的零均值高斯分布。"
+  },
+  "ChemPaperLib.Kinetics.DetailedBalance.balanced_iff_directedChannels": {
+    "en": "In a reversible mass-action reaction network N with rate pairs k, a concentration vector x is detailed-balanced if and only if it is channel-detailed-balanced in the expanded directed-channel reaction network under the forward–reverse swap.",
+    "zh": "在带速率对 k 的可逆质量作用反应网络 N 中，浓度向量 x 满足细致平衡当且仅当它在展开后的有向通道反应网络中关于正逆交换满足通道细致平衡。"
+  },
+  "ChemPaperLib.Kinetics.DetailedBalance.velocity_eq_massActionVF": {
+    "en": "In a reversible mass-action reaction network N with rate pairs k, the net species velocity at any concentration vector x equals the mass-action vector field of the corresponding expanded directed-channel network.",
+    "zh": "在带速率对 k 的可逆质量作用反应网络 N 中，任意浓度向量 x 处的净物种变化速率等于对应展开有向通道网络的质量作用向量场。"
+  },
+  "ChemPaperLib.Kinetics.DetailedBalance.balanced_iff_log": {
+    "en": "For any strictly positive concentration vector x in a reversible mass-action network N with rate pairs k, x is detailed-balanced if and only if for every reaction r the log equilibrium constant equals the inner product of log(x) with the reaction's stoichiometric vector.",
+    "zh": "在带速率对 k 的可逆质量作用网络 N 中，对任意严格正浓度向量 x，x 满足细致平衡当且仅当对每条反应 r，对数平衡常数等于 log(x) 与该反应化学计量向量的内积。"
+  },
+  "ChemPaperLib.Kinetics.DetailedBalance.logCycle_iff_potential": {
+    "en": "In a reversible mass-action network N with rate pairs k, the logarithmic Wegscheider cycle condition holds if and only if there exists a species potential u such that each reaction's log equilibrium constant equals the inner product of u with its stoichiometric vector.",
+    "zh": "在带速率对 k 的可逆质量作用网络 N 中，对数 Wegscheider 环路条件成立当且仅当存在物种势函数 u，使得每条反应的对数平衡常数等于 u 与其化学计量向量的内积。"
+  },
+  "ChemPaperLib.Kinetics.DetailedBalance.logCycle_iff_productCycle": {
+    "en": "In a reversible mass-action network N with rate pairs k, the logarithmic Wegscheider cycle condition on the kernel of the stoichiometric map holds if and only if the multiplicative product-cycle condition holds.",
+    "zh": "在带速率对 k 的可逆质量作用网络 N 中，化学计量映射核上的对数 Wegscheider 环路条件成立当且仅当乘积型环路条件成立。"
+  },
+  "ChemPaperLib.Kinetics.DetailedBalance.exists_balanced_iff_productCycle": {
+    "en": "In a reversible mass-action network N with rate pairs k, a strictly positive detailed-balanced equilibrium exists if and only if Wegscheider's product-cycle condition holds for all real stoichiometric cycles.",
+    "zh": "在带速率对 k 的可逆质量作用网络 N 中，存在严格正细致平衡态当且仅当对所有实化学计量环路均满足 Wegscheider 乘积环路条件。"
+  },
+  "ChemPaperLib.Kinetics.DetailedBalance.productCycle_iff_chemicalPotential": {
+    "en": "In a reversible mass-action network N with rate pairs k and strictly positive gas constant and temperature, Wegscheider's product-cycle condition holds if and only if there exist standard chemical potentials μ such that each reaction's log equilibrium constant equals -(1 / (R * T)) times the stoichiometric sum of μ.",
+    "zh": "在气体常数与绝对温度均严格为正的可逆质量作用网络 N 中，Wegscheider 乘积环路条件成立当且仅当存在标准化学势 μ，使得每条反应的对数平衡常数等于 -(1 / (R * T)) 乘以 μ 的化学计量和。"
+  },
+  "ChemPaperLib.Kinetics.DetailedBalance.freeEnergy_nonneg": {
+    "en": "In the reversible mass-action detailed-balance model, the relative Gibbs free energy between any two strictly positive concentration vectors ref and x is nonnegative.",
+    "zh": "在可逆质量作用细致平衡模型中，任意两个严格正浓度向量 ref 与 x 之间的相对 Gibbs 自由能非负。"
+  },
+  "ChemPaperLib.Kinetics.DetailedBalance.dissipation_nonneg": {
+    "en": "In a reversible mass-action network N with rate pairs k, the entropy production rate (dissipation) is nonnegative at every strictly positive concentration vector x.",
+    "zh": "在带速率对 k 的可逆质量作用网络 N 中，熵产生率（耗散）在每个严格正浓度向量 x 处均非负。"
+  },
+  "ChemPaperLib.Kinetics.DetailedBalance.dissipation_eq_zero_iff": {
+    "en": "At any strictly positive concentration vector x in a reversible mass-action network N with rate pairs k, the entropy production rate equals zero if and only if x is detailed-balanced.",
+    "zh": "在带速率对 k 的可逆质量作用网络 N 中，对任意严格正浓度向量 x，熵产生率为零当且仅当 x 满足细致平衡。"
+  },
+  "ChemPaperLib.Kinetics.DetailedBalance.freeEnergy_hasDerivAt": {
+    "en": "In a reversible mass-action network N with a detailed-balanced reference state ref, along any trajectory x that is strictly positive at time t and satisfies the reversible mass-action ODE at t, the time derivative of the relative free energy at t equals minus the dissipation at x(t).",
+    "zh": "在具有细致平衡参考态 ref 的可逆质量作用网络 N 中，沿任意在时刻 t 严格为正且满足可逆质量作用常微分方程的轨线 x，相对自由能在时刻 t 的时间导数等于 x(t) 处耗散的相反数。"
+  },
+  "ChemPaperLib.Kinetics.DetailedBalance.freeEnergy_deriv_neg": {
+    "en": "In a reversible mass-action network N with a detailed-balanced reference state ref, along any trajectory x solving the reversible mass-action ODE at time t with x(t) strictly positive and not detailed-balanced, the time derivative of the relative free energy at t is strictly negative.",
+    "zh": "在具有细致平衡参考态 ref 的可逆质量作用网络 N 中，沿任意在时刻 t 满足可逆质量作用常微分方程、且 x(t) 严格为正但非细致平衡的轨线 x，相对自由能在时刻 t 的时间导数严格为负。"
+  },
+  "ChemPaperLib.Kinetics.DetailedBalance.steady_iff_balanced": {
+    "en": "In a reversible mass-action network N admitting a detailed-balanced reference state ref, a strictly positive concentration vector x has zero net velocity if and only if x is detailed-balanced.",
+    "zh": "在存在细致平衡参考态 ref 的可逆质量作用网络 N 中，严格正浓度向量 x 的净变化速率为零当且仅当 x 满足细致平衡。"
+  },
+  "ChemPaperLib.Kinetics.DetailedBalance.balanced_unique": {
+    "en": "In a reversible mass-action network N with rate pairs k, any two detailed-balanced states lying in the same positive stoichiometric compatibility class are equal.",
+    "zh": "在带速率对 k 的可逆质量作用网络 N 中，位于同一正化学计量相容类内的任意两个细致平衡态必然相等。"
+  },
+  "ChemPaperLib.Kinetics.DetailedBalance.steady_unique": {
+    "en": "In a reversible mass-action network N admitting a detailed-balanced reference state ref, any two steady states lying in the same positive stoichiometric compatibility class are equal.",
+    "zh": "在存在细致平衡参考态 ref 的可逆质量作用网络 N 中，位于同一正化学计量相容类内的任意两个稳态必然相等。"
+  },
+  "ChemPaperLib.Kinetics.DetailedBalance.triangle_product_iff": {
+    "en": "For the unimolecular three-species triangle reaction network with rate pairs rates, Wegscheider's product-cycle condition holds if and only if the product of the three forward rate constants equals the product of the three reverse rate constants.",
+    "zh": "在带速率对 rates 的单分子三物种三角反应网络中，Wegscheider 乘积环路条件成立当且仅当三条正向速率常数之积等于三条逆向速率常数之积。"
+  },
+  "ChemPaperLib.Kinetics.DetailedBalance.triangle_closed_walks": {
+    "en": "For the unimolecular triangle reaction network, whenever Wegscheider's product-cycle condition holds, the associated finite-state Markov generator satisfies the closed-walk cycle criterion of detailed balance.",
+    "zh": "在单分子三角反应网络中，只要 Wegscheider 乘积环路条件成立，对应的有限状态 Markov 生成元就满足细致平衡的闭路环准则。"
+  },
+  "ChemPaperLib.Kinetics.DetailedBalance.triangle_consistent": {
+    "en": "In the unimolecular triangle reaction network with equilibrium constant ratios 2, 3, and 1/6 (third reverse rate equal to 6), there exists a strictly positive detailed-balanced equilibrium.",
+    "zh": "在平衡常数比值为 2、3 与 1/6（第三条逆向速率为 6）的单分子三角反应网络中，存在严格正的细致平衡态。"
+  },
+  "ChemPaperLib.Kinetics.DetailedBalance.triangle_inconsistent": {
+    "en": "In the unimolecular triangle reaction network with the third reverse rate changed from 6 to 5, no detailed-balanced equilibrium exists.",
+    "zh": "在将第三条逆向速率从 6 改为 5 的单分子三角反应网络中，不存在任何细致平衡态。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.product_hasDerivAt": {
+    "en": "Under the autocatalysis ModelAssumptions M, the closed-form batch autocatalysis product trajectory with half-conversion time τ satisfies the logistic ODE b'(t) = M.rate * b(t) * (M.total - b(t)) at every real time t.",
+    "zh": "在自催化 ModelAssumptions M 下，半转化时间为 τ 的间歇自催化产物解析轨线在任意实时刻 t 均满足 logistic 常微分方程 b'(t) = M.rate * b(t) * (M.total - b(t))。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.product_bounds": {
+    "en": "Under the autocatalysis ModelAssumptions M, the batch autocatalysis product concentration with any half-conversion time τ stays strictly between 0 and M.total at every real time t.",
+    "zh": "在自催化 ModelAssumptions M 下，任意半转化时间 τ 的间歇自催化产物浓度在每个实时刻 t 均严格介于 0 与 M.total 之间。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.product_initial": {
+    "en": "Under the autocatalysis ModelAssumptions M, for any initial product concentration b strictly between 0 and M.total, choosing the half-conversion time τ = log((M.total - b) / b) / (M.rate * M.total) evaluates the batch product trajectory at t = 0 to b.",
+    "zh": "在自催化 ModelAssumptions M 下，对任意严格介于 0 与 M.total 之间的初始产物浓度 b，取半转化时间 τ = log((M.total - b) / b) / (M.rate * M.total) 可使间歇产物轨线在 t = 0 处等于 b。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.batch_balance": {
+    "en": "Under the autocatalysis ModelAssumptions M, the batch autocatalysis product trajectory b and remaining substrate a = M.total - b conserve a(t) + b(t) = M.total and satisfy a'(t) = -M.rate * a(t) * b(t) and b'(t) = M.rate * a(t) * b(t) at every time t.",
+    "zh": "在自催化 ModelAssumptions M 下，间歇自催化产物轨线 b 与剩余底物 a = M.total - b 在任意时刻 t 均满足守恒律 a(t) + b(t) = M.total 以及速率方程 a'(t) = -M.rate * a(t) * b(t) 与 b'(t) = M.rate * a(t) * b(t)。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.product_limits": {
+    "en": "Under the autocatalysis ModelAssumptions M, the batch autocatalysis product concentration converges to 0 as time tends to -∞ and to M.total as time tends to +∞.",
+    "zh": "在自催化 ModelAssumptions M 下，间歇自催化产物浓度在时间趋于 -∞ 时收敛于 0，在时间趋于 +∞ 时收敛于 M.total。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.product_strictMono": {
+    "en": "Under the autocatalysis ModelAssumptions M, the batch autocatalysis product concentration is strictly increasing across all real time.",
+    "zh": "在自催化 ModelAssumptions M 下，间歇自催化产物浓度在整个实时间轴上严格递增。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.product_inflection": {
+    "en": "Under the autocatalysis ModelAssumptions M, the batch autocatalysis product concentration equals M.total / 2 if and only if t = τ, and its second time derivative vanishes if and only if t = τ.",
+    "zh": "在自催化 ModelAssumptions M 下，间歇自催化产物浓度等于 M.total / 2 当且仅当 t = τ，且其二阶时间导数为零当且仅当 t = τ。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.product_sigmoidal": {
+    "en": "Under the autocatalysis ModelAssumptions M, the batch autocatalysis product trajectory is strictly convex on (-∞, τ] and strictly concave on [τ, +∞).",
+    "zh": "在自催化 ModelAssumptions M 下，间歇自催化产物轨线在 (-∞, τ] 上严格凸，在 [τ, +∞) 上严格凹。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.fold_order": {
+    "en": "Under the bistable cubic autocatalysis ModelAssumptions M, the lower fold concentration is strictly positive and strictly less than the upper fold concentration.",
+    "zh": "在双稳态三次自催化 ModelAssumptions M 下，下折点浓度严格为正且严格小于上折点浓度。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.field_hasDerivAt": {
+    "en": "Under the cubic autocatalysis ModelAssumptions M, for any feed μ and concentration x, the derivative of the flow-reactor vector field with respect to x equals -3 * (x - lowerFold M) * (x - upperFold M).",
+    "zh": "在三次自催化 ModelAssumptions M 下，对任意进料 μ 与浓度 x，流动反应器向量场关于 x 的导数等于 -3 * (x - lowerFold M) * (x - upperFold M)。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.stationary_slopes": {
+    "en": "Under the cubic autocatalysis ModelAssumptions M, the derivative of the flow-reactor vector field at concentration x vanishes if and only if x equals either the lower fold or the upper fold concentration.",
+    "zh": "在三次自催化 ModelAssumptions M 下，流动反应器向量场在浓度 x 处的导数为零当且仅当 x 等于下折点或上折点浓度。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.hysteresis_width": {
+    "en": "Under the bistable cubic autocatalysis ModelAssumptions M, the difference between the ignition and extinction feed thresholds equals 4 * (radius M)³, and the extinction threshold is strictly less than the ignition threshold.",
+    "zh": "在双稳态三次自催化 ModelAssumptions M 下，着火进料阈值与熄火进料阈值之差等于 4 * (radius M)³，且熄火阈值严格小于着火阈值。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.fold_factorizations": {
+    "en": "Under the cubic autocatalysis ModelAssumptions M, at the ignition feed the vector field factors as -(x - lowerFold M)² * (x - (M.gain / 3 + 2 * radius M)), and at the extinction feed it factors as -(x - upperFold M)² * (x - (M.gain / 3 - 2 * radius M)).",
+    "zh": "在三次自催化 ModelAssumptions M 下，着火进料处的向量场分解为 -(x - lowerFold M)² * (x - (M.gain / 3 + 2 * radius M))，熄火进料处的向量场分解为 -(x - upperFold M)² * (x - (M.gain / 3 - 2 * radius M))。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.extinction_pos_iff": {
+    "en": "Under the cubic autocatalysis ModelAssumptions M, the extinction feed threshold is strictly positive if and only if M.gain² is strictly less than 4 * M.loss.",
+    "zh": "在三次自催化 ModelAssumptions M 下，熄火进料阈值严格为正当且仅当 M.gain² 严格小于 4 * M.loss。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.extinction_eq_zero_iff": {
+    "en": "Under the cubic autocatalysis ModelAssumptions M, the extinction feed threshold equals zero if and only if M.gain² = 4 * M.loss.",
+    "zh": "在三次自催化 ModelAssumptions M 下，熄火进料阈值等于零当且仅当 M.gain² = 4 * M.loss。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.extinction_neg_iff": {
+    "en": "Under the cubic autocatalysis ModelAssumptions M, the extinction feed threshold is strictly negative if and only if 4 * M.loss is strictly less than M.gain².",
+    "zh": "在三次自催化 ModelAssumptions M 下，熄火进料阈值严格为负当且仅当 4 * M.loss 严格小于 M.gain²。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.positive_steady_state": {
+    "en": "Under the cubic autocatalysis ModelAssumptions M, whenever the feed μ is strictly positive, every steady-state concentration x satisfying field M μ x = 0 is strictly positive.",
+    "zh": "在三次自催化 ModelAssumptions M 下，只要进料 μ 严格为正，任意满足 field M μ x = 0 的稳态浓度 x 均严格为正。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.branch_monotonicity": {
+    "en": "Under the cubic autocatalysis ModelAssumptions M, the lower equilibrium branch is strictly increasing on (-∞, ignition M] and the upper equilibrium branch is strictly increasing on [extinction M, +∞).",
+    "zh": "在三次自催化 ModelAssumptions M 下，下平衡分支在 (-∞, ignition M] 上严格递增，上平衡分支在 [extinction M, +∞) 上严格递增。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.branch_separation": {
+    "en": "Under the cubic autocatalysis ModelAssumptions M, for every feed μ strictly between extinction M and ignition M, the lower branch satisfies low M μ strictly less than lowerFold M, lowerFold M strictly less than upperFold M, and upperFold M strictly less than high M μ.",
+    "zh": "在三次自催化 ModelAssumptions M 下，对严格介于 extinction M 与 ignition M 之间的每个进料 μ，均有 low M μ 严格小于 lowerFold M、lowerFold M 严格小于 upperFold M 且 upperFold M 严格小于 high M μ。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.three_steady_states": {
+    "en": "Under the cubic autocatalysis ModelAssumptions M, for every feed μ strictly between extinction M and ignition M, there exists a middle concentration m strictly between lowerFold M and upperFold M such that low M μ, m, and high M μ are strictly ordered across the folds and constitute the exact set of equilibria of field M μ.",
+    "zh": "在三次自催化 ModelAssumptions M 下，对严格介于 extinction M 与 ignition M 之间的每个进料 μ，存在严格介于 lowerFold M 与 upperFold M 之间的中间浓度 m，使得 low M μ、m 与 high M μ 跨折点严格递增并恰好构成 field M μ 的全部平衡点。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.unique_steady_state": {
+    "en": "Under the cubic autocatalysis ModelAssumptions M, whenever the feed μ lies strictly below extinction M or strictly above ignition M, the flow-reactor vector field has a unique real steady state.",
+    "zh": "在三次自催化 ModelAssumptions M 下，只要进料 μ 严格低于 extinction M 或严格高于 ignition M，流动反应器向量场就有唯一实数稳态。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.steady_state_linearization": {
+    "en": "Under the cubic autocatalysis ModelAssumptions M, at any equilibrium x of field M μ the nonlinear remainder field M μ (x + h) - deriv(field M μ)(x) * h is little-o of h as h tends to 0.",
+    "zh": "在三次自催化 ModelAssumptions M 下，在 field M μ 的任意平衡点 x 处，非线性余项 field M μ (x + h) - deriv(field M μ)(x) * h 在 h 趋于 0 时为 h 的高阶无穷小。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.stability_signs": {
+    "en": "Under the cubic autocatalysis ModelAssumptions M, the derivative of the flow-reactor vector field at concentration x is strictly negative iff x lies strictly below lowerFold M or strictly above upperFold M, and is strictly positive iff x lies strictly between lowerFold M and upperFold M.",
+    "zh": "在三次自催化 ModelAssumptions M 下，流动反应器向量场在浓度 x 处的导数严格为负当且仅当 x 严格低于 lowerFold M 或严格高于 upperFold M，严格为正当且仅当 x 严格介于 lowerFold M 与 upperFold M 之间。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.stability_of_equilibrium": {
+    "en": "Under the cubic autocatalysis ModelAssumptions M, an equilibrium x of field M μ is locally asymptotically stable if x lies strictly outside [lowerFold M, upperFold M], and is not Lyapunov stable if x lies strictly inside (lowerFold M, upperFold M).",
+    "zh": "在三次自催化 ModelAssumptions M 下，field M μ 的平衡点 x 若严格位于 [lowerFold M, upperFold M] 之外则局部渐近稳定，若严格位于 (lowerFold M, upperFold M) 之内则非 Lyapunov 稳定。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.three_steady_states_stability": {
+    "en": "Under the cubic autocatalysis ModelAssumptions M, for every feed μ strictly between extinction M and ignition M, there exists a middle equilibrium m strictly between low M μ and high M μ forming the complete three-point equilibrium set, with both outer branches locally asymptotically stable and m Lyapunov unstable.",
+    "zh": "在三次自催化 ModelAssumptions M 下，对严格介于 extinction M 与 ignition M 之间的每个进料 μ，存在严格介于 low M μ 与 high M μ 之间的中间平衡点 m 与两外分支共同构成全部三个平衡点，其中两外分支局部渐近稳定而 m 为 Lyapunov 不稳定。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.basin_convergence": {
+    "en": "Under the cubic autocatalysis ModelAssumptions M, for feed μ strictly between extinction M and ignition M and middle equilibrium m strictly between the two folds, every forward solution y on [0, +∞) is either nondecreasing or nonincreasing on [0, +∞), converges to low M μ if y(0) is strictly below m, and converges to high M μ if y(0) is strictly above m.",
+    "zh": "在三次自催化 ModelAssumptions M 下，对严格介于 extinction M 与 ignition M 之间的进料 μ 及严格介于两折点间的中间平衡点 m，[0, +∞) 上任意前向解 y 均在 [0, +∞) 上单调不减或单调不增，当 y(0) 严格小于 m 时收敛于 low M μ，当 y(0) 严格大于 m 时收敛于 high M μ。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.sweep_equilibria": {
+    "en": "Under the cubic autocatalysis ModelAssumptions M, both the upward and downward quasistatic hysteresis sweep functions evaluate to equilibria of field M μ at every real feed μ.",
+    "zh": "在三次自催化 ModelAssumptions M 下，上行与下行准静态滞后扫描函数在每个实进料 μ 处均取到 field M μ 的平衡点。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.sweep_separation": {
+    "en": "Under the cubic autocatalysis ModelAssumptions M, for every feed μ strictly between extinction M and ignition M, the upward sweep concentration lies strictly below lowerFold M while the downward sweep concentration lies strictly above upperFold M.",
+    "zh": "在三次自催化 ModelAssumptions M 下，对严格介于 extinction M 与 ignition M 之间的每个进料 μ，上行扫描浓度严格低于 lowerFold M，而下行扫描浓度严格高于 upperFold M。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.branches_continuous": {
+    "en": "Under the cubic autocatalysis ModelAssumptions M, both the lower equilibrium branch low M and the upper equilibrium branch high M are continuous on ℝ.",
+    "zh": "在三次自催化 ModelAssumptions M 下，下平衡分支 low M 与上平衡分支 high M 在 ℝ 上均连续。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.ignition_jump": {
+    "en": "Under the cubic autocatalysis ModelAssumptions M, the upward sweep approaches lowerFold M from strictly below ignition M, approaches and equals M.gain / 3 + 2 * radius M at and from strictly above ignition M, and is therefore discontinuous at ignition M.",
+    "zh": "在三次自催化 ModelAssumptions M 下，上行扫描在从严格低于 ignition M 一侧趋近时极限为 lowerFold M，在 ignition M 处及从严格高于它一侧趋近时均为 M.gain / 3 + 2 * radius M，因而在 ignition M 处不连续。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.extinction_jump": {
+    "en": "Under the cubic autocatalysis ModelAssumptions M, the downward sweep approaches upperFold M from strictly above extinction M, approaches and equals M.gain / 3 - 2 * radius M at and from strictly below extinction M, and is therefore discontinuous at extinction M.",
+    "zh": "在三次自催化 ModelAssumptions M 下，下行扫描在从严格高于 extinction M 一侧趋近时极限为 upperFold M，在 extinction M 处及从严格低于它一侧趋近时均为 M.gain / 3 - 2 * radius M，因而在 extinction M 处不连续。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.positive_feed_hysteresis": {
+    "en": "Under the cubic autocatalysis ModelAssumptions M with strictly positive extinction threshold, both thresholds are strictly positive with extinction M strictly below ignition M, every positive feed yields strictly positive upward and downward sweep equilibria, and both sweeps have discontinuities at their respective thresholds with strictly positive landing concentrations.",
+    "zh": "在熄火阈值严格为正的三次自催化 ModelAssumptions M 下，两个阈值均严格为正且 extinction M 严格小于 ignition M，每个正进料对应的上行与下行扫描平衡浓度均严格为正，且两条扫描曲线在各自阈值处均不连续并落入严格正浓度。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.example_folds": {
+    "en": "For the concrete boundary cubic autocatalysis instance exampleModel, the lower and upper fold concentrations equal 1 and 3 and the extinction and ignition feed thresholds equal 0 and 4.",
+    "zh": "对具体的边界三次自催化实例 exampleModel，下折点与上折点浓度分别为 1 与 3，熄火与着火进料阈值分别为 0 与 4。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.example_steady_states": {
+    "en": "For the concrete cubic autocatalysis instance exampleModel at feed 2, the numbers 2 - √3, 2, and 2 + √3 are strictly positive and strictly ordered, and constitute the exact set of equilibria.",
+    "zh": "对具体三次自催化实例 exampleModel 在进料 2 处，2 - √3、2 与 2 + √3 均严格为正、严格递增，并恰好构成全部平衡点。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.positiveFeed_folds": {
+    "en": "For the concrete positive-feed cubic autocatalysis instance positiveFeedModel, the lower and upper folds equal 2 and 4, the extinction and ignition feeds equal 16 and 20, and the hysteresis width equals 4.",
+    "zh": "对具体正进料三次自催化实例 positiveFeedModel，下折点与上折点分别为 2 与 4，熄火与着火进料阈值分别为 16 与 20，滞后宽度等于 4。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.positiveFeed_steady_states": {
+    "en": "For the concrete cubic autocatalysis instance positiveFeedModel, feed 18 lies strictly inside the bistable interval (16, 20), and the strictly positive ordered concentrations 3 - √3, 3, and 3 + √3 form the exact equilibrium set at feed 18.",
+    "zh": "对具体三次自催化实例 positiveFeedModel，进料 18 严格位于双稳区间 (16, 20) 内，且严格为正并递增的 3 - √3、3 与 3 + √3 恰好构成进料 18 处的全部平衡点。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.positiveFeed_stability": {
+    "en": "For the concrete cubic autocatalysis instance positiveFeedModel at feed 18, the outer equilibria 3 - √3 and 3 + √3 are locally asymptotically stable while the middle equilibrium 3 is Lyapunov unstable.",
+    "zh": "对具体三次自催化实例 positiveFeedModel 在进料 18 处，外侧平衡点 3 - √3 与 3 + √3 局部渐近稳定，而中间平衡点 3 为 Lyapunov 不稳定。"
+  },
+  "ChemPaperLib.Kinetics.Autocatalysis.positiveFeed_jumps": {
+    "en": "For the concrete cubic autocatalysis instance positiveFeedModel, the upward sweep approaches 2 from below feed 20 and jumps to 5 at feed 20, while the downward sweep approaches 4 from above feed 16 and jumps to 1 at feed 16.",
+    "zh": "对具体三次自催化实例 positiveFeedModel，上行扫描在进料从下方趋近 20 时极限为 2 并在 20 处跃迁至 5，下行扫描在进料从上方趋近 16 时极限为 4 并在 16 处跃迁至 1。"
+  },
+  "ChemPaperLib.Kinetics.SensitivityControl.jacobian_det_ne_zero": {
+    "en": "Under the metabolic control analysis ModelAssumptions M at a locally asymptotically stable steady state, the reduced production Jacobian matrix has nonzero determinant.",
+    "zh": "在局部渐近稳定稳态处的代谢控制分析 ModelAssumptions M 下，约化生成 Jacobian 矩阵的行列式非零。"
+  },
+  "ChemPaperLib.Kinetics.SensitivityControl.rates_strictDeriv": {
+    "en": "Under the metabolic control analysis ModelAssumptions M, the joint reaction-rate map (e, s) ↦ rates(M.φ, e, s) is strictly Fréchet differentiable at the reference state (M.e, M.s) with differential rateDifferential M.",
+    "zh": "在代谢控制分析 ModelAssumptions M 下，联合反应速率映射 (e, s) ↦ rates(M.φ, e, s) 在参考态 (M.e, M.s) 处严格 Fréchet 可微，其微分为 rateDifferential M。"
+  },
+  "ChemPaperLib.Kinetics.SensitivityControl.concentration_reference": {
+    "en": "Under the metabolic control analysis ModelAssumptions M, the implicitly defined local steady-state concentration branch evaluated at the reference enzyme vector M.e equals the reference concentration vector M.s.",
+    "zh": "在代谢控制分析 ModelAssumptions M 下，隐式定义的局部稳态浓度分支在参考酶向量 M.e 处的取值等于参考浓度向量 M.s。"
+  },
+  "ChemPaperLib.Kinetics.SensitivityControl.flux_chain_rule": {
+    "en": "Under the metabolic control analysis ModelAssumptions M, the steady-state flux sensitivity matrix equals the direct enzyme derivative plus the substrate derivative multiplied by the concentration sensitivity matrix.",
+    "zh": "在代谢控制分析 ModelAssumptions M 下，稳态通量灵敏度矩阵等于直接酶导数矩阵加上底物导数矩阵与浓度灵敏度矩阵之积。"
+  },
+  "ChemPaperLib.Kinetics.SensitivityControl.steady_flux_balance": {
+    "en": "Under the metabolic control analysis ModelAssumptions M, the implicitly defined steady-state flux vector satisfies the stoichiometric balance M.N · flux(M, x) = 0 for all enzyme vectors x in a neighborhood of M.e.",
+    "zh": "在代谢控制分析 ModelAssumptions M 下，隐式定义的稳态通量向量在参考酶向量 M.e 的某个邻域内处处满足化学计量平衡 M.N · flux(M, x) = 0。"
+  },
+  "ChemPaperLib.Kinetics.SensitivityControl.concentration_sensitivity_identity": {
+    "en": "Under the metabolic control analysis ModelAssumptions M, the concentration sensitivity matrix equals -(jacobian M)⁻¹ * M.N * enzymeDerivative M.",
+    "zh": "在代谢控制分析 ModelAssumptions M 下，浓度灵敏度矩阵等于 -(jacobian M)⁻¹ * M.N * enzymeDerivative M。"
+  },
+  "ChemPaperLib.Kinetics.SensitivityControl.flux_sensitivity_identity": {
+    "en": "Under the metabolic control analysis ModelAssumptions M, the steady-state flux sensitivity matrix equals (I - substrateDerivative M * (jacobian M)⁻¹ * M.N) * enzymeDerivative M.",
+    "zh": "在代谢控制分析 ModelAssumptions M 下，稳态通量灵敏度矩阵等于 (I - substrateDerivative M * (jacobian M)⁻¹ * M.N) * enzymeDerivative M。"
+  },
+  "ChemPaperLib.Kinetics.SensitivityControl.fluxControl_normalized_derivative": {
+    "en": "Under the metabolic control analysis ModelAssumptions M, for every reaction k and enzyme i, the derivative at t = 0 of the relative steady-state flux of reaction k under a relative perturbation t to enzyme i equals the flux control coefficient fluxControl M k i.",
+    "zh": "在代谢控制分析 ModelAssumptions M 下，对任意反应 k 与酶 i，对酶 i 施加相对微扰 t 时反应 k 相对稳态通量在 t = 0 处的导数等于通量控制系数 fluxControl M k i。"
+  },
+  "ChemPaperLib.Kinetics.SensitivityControl.concentrationControl_normalized_derivative": {
+    "en": "Under the metabolic control analysis ModelAssumptions M, for every metabolite r and enzyme i, the derivative at t = 0 of the relative steady-state concentration of metabolite r under a relative perturbation t to enzyme i equals the concentration control coefficient concentrationControl M r i.",
+    "zh": "在代谢控制分析 ModelAssumptions M 下，对任意代谢物 r 与酶 i，对酶 i 施加相对微扰 t 时代谢物 r 相对稳态浓度在 t = 0 处的导数等于浓度控制系数 concentrationControl M r i。"
+  },
+  "ChemPaperLib.Kinetics.SensitivityControl.elasticity_normalized_derivative": {
+    "en": "Under the metabolic control analysis ModelAssumptions M, for every reaction i and metabolite m, the derivative at t = 0 of the relative local rate of reaction i under a relative perturbation t to metabolite m with enzymes fixed equals the elasticity coefficient elasticity M i m.",
+    "zh": "在代谢控制分析 ModelAssumptions M 下，对任意反应 i 与代谢物 m，固定酶水平而对代谢物 m 施加相对微扰 t 时反应 i 相对局部速率在 t = 0 处的导数等于弹性系数 elasticity M i m。"
+  },
+  "ChemPaperLib.Kinetics.SensitivityControl.branch_scaling": {
+    "en": "Under the metabolic control analysis ModelAssumptions M, for all common enzyme multipliers t in a neighborhood of 1, the local steady-state concentration remains equal to M.s while every steady-state flux scales homogeneously to t · referenceFlux M.",
+    "zh": "在代谢控制分析 ModelAssumptions M 下，对 1 的某个邻域内所有共同酶倍乘因子 t，局部稳态浓度保持为 M.s 不变，而每条稳态通量均齐次缩放为 t · referenceFlux M。"
+  },
+  "ChemPaperLib.Kinetics.SensitivityControl.flux_control_summation": {
+    "en": "Under the metabolic control analysis ModelAssumptions M, for every reaction k the flux control coefficients summed over all enzymes i equal 1.",
+    "zh": "在代谢控制分析 ModelAssumptions M 下，对每条反应 k，所有酶 i 的通量控制系数之和等于 1。"
+  },
+  "ChemPaperLib.Kinetics.SensitivityControl.concentration_control_summation": {
+    "en": "Under the metabolic control analysis ModelAssumptions M, for every independent metabolite r the concentration control coefficients summed over all enzymes i equal 0.",
+    "zh": "在代谢控制分析 ModelAssumptions M 下，对每种独立代谢物 r，所有酶 i 的浓度控制系数之和等于 0。"
+  },
+  "ChemPaperLib.Kinetics.SensitivityControl.unbranched_flux_summation": {
+    "en": "In an unbranched serial metabolic pathway P satisfying ModelAssumptions with n + 1 reactions, n intermediates, and unit adjacent stoichiometric differences, every reaction shares the common reference throughput referenceFlux P 0 and the normalized flux control coefficients sum to 1.",
+    "zh": "在满足 ModelAssumptions、含 n + 1 条反应与 n 种中间产物且相邻化学计量差为单位值的无分支串联代谢通路 P 中，各反应共享同一参考通量 referenceFlux P 0，且归一化通量控制系数之和等于 1。"
+  },
+  "ChemPaperLib.Kinetics.SensitivityControl.flux_control_connectivity": {
+    "en": "Under the metabolic control analysis ModelAssumptions M, for every reaction k and metabolite m the sum over all enzymes i of fluxControl M k i multiplied by elasticity M i m equals 0.",
+    "zh": "在代谢控制分析 ModelAssumptions M 下，对任意反应 k 与代谢物 m，所有酶 i 上 fluxControl M k i 与 elasticity M i m 乘积之和等于 0。"
+  },
+  "ChemPaperLib.Kinetics.SensitivityControl.concentration_control_connectivity": {
+    "en": "Under the metabolic control analysis ModelAssumptions M, for every pair of metabolites r and m the sum over all enzymes i of concentrationControl M r i multiplied by elasticity M i m equals -1 if r = m and 0 otherwise.",
+    "zh": "在代谢控制分析 ModelAssumptions M 下，对任意代谢物对 r 与 m，所有酶 i 上 concentrationControl M r i 与 elasticity M i m 乘积之和在 r = m 时等于 -1，否则等于 0。"
+  },
+  "ChemPaperLib.Kinetics.SensitivityControl.TwoEnzyme.equilibrium_iff": {
+    "en": "In the two-enzyme linear metabolic pathway with positive parameters p, the reversible first-step rate balances the irreversible second-step drain rate at intermediate concentration s if and only if s equals equilibrium p.",
+    "zh": "在参数 p 严格为正的双酶线性代谢通路中，可逆第一步速率与不可逆第二步消耗速率在中间体浓度 s 处平衡当且仅当 s 等于 equilibrium p。"
+  },
+  "ChemPaperLib.Kinetics.SensitivityControl.TwoEnzyme.stable": {
+    "en": "In the two-enzyme linear metabolic pathway with positive parameters p, the linearized reduced intermediate balance at zero perturbation is locally asymptotically stable.",
+    "zh": "在参数 p 严格为正的双酶线性代谢通路中，零微扰处的线性化约化中间体平衡方程局部渐近稳定。"
+  },
+  "ChemPaperLib.Kinetics.SensitivityControl.TwoEnzyme.steady_state": {
+    "en": "In the two-enzyme linear metabolic pathway model built from positive parameters p, evaluating the steady-state branch at the reference enzyme levels gives intermediate concentration equilibrium p and common flux throughput p on both reactions.",
+    "zh": "在由正参数 p 构造的双酶线性代谢通路模型中，稳态分支在参考酶水平处给出中间体浓度 equilibrium p，且两条反应均具有公共通量 throughput p。"
+  },
+  "ChemPaperLib.Kinetics.SensitivityControl.TwoEnzyme.local_closed_forms": {
+    "en": "In the two-enzyme linear metabolic pathway with positive parameters p, for all enzyme pairs e in a neighborhood of the reference levels, the steady-state intermediate concentration equals e₀ * (p.k₁ * p.x₀) / (e₀ * p.kr + e₁ * p.k₂) and both reaction fluxes equal e₁ * (p.k₂ * s).",
+    "zh": "在参数 p 严格为正的双酶线性代谢通路中，对参考酶水平邻域内的所有酶对 e，稳态中间体浓度等于 e₀ * (p.k₁ * p.x₀) / (e₀ * p.kr + e₁ * p.k₂)，且两条反应通量均等于 e₁ * (p.k₂ * s)。"
+  },
+  "ChemPaperLib.Kinetics.SensitivityControl.TwoEnzyme.elasticities": {
+    "en": "In the two-enzyme linear metabolic pathway with positive parameters p, the intermediate elasticity of the reversible first enzyme equals -reverseLoss p / drainLoss p and the intermediate elasticity of the irreversible drain enzyme equals 1.",
+    "zh": "在参数 p 严格为正的双酶线性代谢通路中，可逆第一步酶对中间体的弹性系数等于 -reverseLoss p / drainLoss p，不可逆消耗酶对中间体的弹性系数等于 1。"
+  },
+  "ChemPaperLib.Kinetics.SensitivityControl.TwoEnzyme.control_identities": {
+    "en": "In the two-enzyme linear metabolic pathway with positive parameters p, the throughput flux control coefficients sum to 1, the intermediate concentration control coefficients sum to 0, the elasticity-weighted flux control sum equals 0, and the elasticity-weighted concentration control sum equals -1.",
+    "zh": "在参数 p 严格为正的双酶线性代谢通路中，通量控制系数之和为 1，中间体浓度控制系数之和为 0，弹性加权通量控制和为 0，弹性加权浓度控制和为 -1。"
+  },
+  "ChemPaperLib.Kinetics.SensitivityControl.TwoEnzyme.controls": {
+    "en": "In the two-enzyme linear metabolic pathway with positive parameters p, the throughput flux control coefficients of enzymes 0 and 1 equal drainLoss p / totalLoss p and reverseLoss p / totalLoss p, while their intermediate concentration control coefficients equal drainLoss p / totalLoss p and -drainLoss p / totalLoss p.",
+    "zh": "在参数 p 严格为正的双酶线性代谢通路中，酶 0 与酶 1 的通量控制系数分别为 drainLoss p / totalLoss p 与 reverseLoss p / totalLoss p，它们对中间体浓度的控制系数分别为 drainLoss p / totalLoss p 与 -drainLoss p / totalLoss p。"
+  },
+  "ChemPaperLib.Kinetics.SensitivityControl.modelAssumptions_nonempty": {
+    "en": "The metabolic control analysis ModelAssumptions structure for two reactions and one independent metabolite is nonempty, as witnessed by the two-enzyme linear pathway.",
+    "zh": "含两条反应与一种独立代谢物的代谢控制分析 ModelAssumptions 结构非空，可由双酶线性通路实例见证。"
+  }
+}

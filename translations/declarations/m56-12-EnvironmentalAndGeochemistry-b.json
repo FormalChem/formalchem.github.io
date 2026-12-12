@@ -1,0 +1,470 @@
+{
+  "ChemPaperLib.EnvironmentalAndGeochemistry.Bioaccumulation.steady_state_iff": {
+    "en": "In the first-order bioaccumulation model with positive elimination rate ke, the net flux ku · source − ke · x vanishes if and only if the organism concentration x equals the steady-state burden (ku / ke) · source.",
+    "zh": "在消除速率 ke 为正的一阶生物蓄积模型中，净通量 ku · source − ke · x 为零当且仅当生物体浓度 x 等于稳态负荷 (ku / ke) · source。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.Bioaccumulation.bcf_at_steady_state": {
+    "en": "In the first-order bioaccumulation model with positive elimination rate ke and positive external source concentration, any steady-state organism concentration x satisfying ku · source − ke · x = 0 has bioconcentration factor x / source equal to the kinetic ratio ku / ke.",
+    "zh": "在消除速率 ke 为正且外部源浓度为正的一阶生物蓄积模型中，满足 ku · source − ke · x = 0 的稳态生物体浓度 x 其生物浓缩因子 x / source 等于动力学比值 ku / ke。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.Bioaccumulation.concentration_solves": {
+    "en": "In the first-order bioaccumulation model with positive elimination rate ke, the closed-form exponential concentration trajectory attains the prescribed initial value at time zero and satisfies the forward uptake-elimination differential balance on all nonnegative times.",
+    "zh": "在消除速率 ke 为正的一阶生物蓄积模型中，闭式指数浓度轨线在零时刻取到给定初值，并在所有非负时刻满足向前的吸收-消除微分平衡方程。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.Bioaccumulation.integrating_factor_constant": {
+    "en": "In the first-order bioaccumulation model with positive elimination rate ke, for any forward solution c and any time t ≥ 0, multiplying the displacement c(t) − steadyState by exp(ke · t) yields the invariant initial displacement c(0) − steadyState.",
+    "zh": "在消除速率 ke 为正的一阶生物蓄积模型中，对任意向前解 c 和任意时刻 t ≥ 0，将偏离量 c(t) − steadyState 乘以 exp(ke · t) 恒等于初始偏离量 c(0) − steadyState。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.Bioaccumulation.solution_unique": {
+    "en": "In the first-order bioaccumulation model with positive elimination rate ke, every forward solution c with initial burden c(0) = initial coincides with the explicit closed-form concentration trajectory for all times t ≥ 0.",
+    "zh": "在消除速率 ke 为正的一阶生物蓄积模型中，每个满足初始负荷 c(0) = initial 的向前解 c 在所有时刻 t ≥ 0 上均与显式闭式浓度轨线一致。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.Bioaccumulation.uptake_from_below": {
+    "en": "In the first-order bioaccumulation model with positive elimination rate ke, starting from an initial concentration strictly below the steady state yields a strictly increasing trajectory that remains strictly below the steady state at every real time.",
+    "zh": "在消除速率 ke 为正的一阶生物蓄积模型中，若初始浓度严格低于稳态值，则浓度轨线严格递增，且在每个实数时刻均严格低于稳态值。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.Bioaccumulation.clearance_from_above": {
+    "en": "In the first-order bioaccumulation model with positive elimination rate ke, starting from an initial concentration strictly above the steady state yields a strictly decreasing trajectory that remains strictly above the steady state at every real time.",
+    "zh": "在消除速率 ke 为正的一阶生物蓄积模型中，若初始浓度严格高于稳态值，则浓度轨线严格递减，且在每个实数时刻均严格高于稳态值。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.Bioaccumulation.tendsto_steady_state": {
+    "en": "In the first-order bioaccumulation model with positive elimination rate ke, the explicit concentration trajectory converges to the steady-state concentration as time tends to plus infinity regardless of the initial burden.",
+    "zh": "在消除速率 ke 为正的一阶生物蓄积模型中，无论初始负荷为何值，显式浓度轨线在时间趋于正无穷时均收敛到稳态浓度。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.Bioaccumulation.depuration": {
+    "en": "In the first-order bioaccumulation model with positive elimination rate ke and zero external source, every forward depuration solution c satisfies c(t) = c(0) · exp(−ke · t) for all times t ≥ 0.",
+    "zh": "在消除速率 ke 为正且外部源浓度为零的一阶生物蓄积模型中，任意向前清除解 c 在所有时刻 t ≥ 0 上满足 c(t) = c(0) · exp(−ke · t)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.Bioaccumulation.depuration_half_life_iff": {
+    "en": "In the first-order bioaccumulation depuration model with positive elimination rate ke, zero external source, and strictly positive initial burden c(0), for any times t ≥ 0 and delay d ≥ 0, the burden halves so that c(t + d) = c(t) / 2 if and only if d equals the half-life ln(2) / ke.",
+    "zh": "在消除速率 ke 为正、外部源为零且初始负荷 c(0) 严格为正的一阶生物蓄积清除模型中，对任意时刻 t ≥ 0 和延迟 d ≥ 0，负荷减半即 c(t + d) = c(t) / 2 当且仅当 d 等于半衰期 ln(2) / ke。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.Bioaccumulation.depuration_at_half_life": {
+    "en": "In the first-order bioaccumulation depuration model with positive elimination rate ke, zero external source, and strictly positive initial burden c(0), advancing from any time t ≥ 0 by one half-life ln(2) / ke exactly halves the concentration to c(t) / 2.",
+    "zh": "在消除速率 ke 为正、外部源为零且初始负荷 c(0) 严格为正的一阶生物蓄积清除模型中，从任意时刻 t ≥ 0 经过一个半衰期 ln(2) / ke 后，浓度恰好减半为 c(t) / 2。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.Bioaccumulation.uptake_after_half_lives": {
+    "en": "In the first-order bioaccumulation model with positive elimination rate ke and zero initial burden, after any natural number n of half-lives the uptake concentration equals the steady-state value multiplied by 1 − 2⁻¹ raised to the power n.",
+    "zh": "在消除速率 ke 为正且初始负荷为零的一阶生物蓄积模型中，经过任意自然数 n 个半衰期后，吸收浓度等于稳态值乘以 1 − (2⁻¹)^n。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.Bioaccumulation.uptake_at_half_life": {
+    "en": "In the first-order bioaccumulation model with positive elimination rate ke and zero initial burden, the concentration reached after one elimination half-life equals exactly half the steady-state concentration.",
+    "zh": "在消除速率 ke 为正且初始负荷为零的一阶生物蓄积模型中，经过一个消除半衰期时达到的浓度恰好等于稳态浓度的一半。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.Bioaccumulation.dietary_bmf": {
+    "en": "In the first-order dietary bioaccumulation model with positive elimination rate ke and positive prey concentration, a steady state kd · prey − ke · pred = 0 implies pred = (kd / ke) · prey, a biomagnification factor equal to kd / ke, and biomagnification above 1 if and only if kd strictly exceeds ke.",
+    "zh": "在消除速率 ke 为正且猎物浓度为正的一阶膳食生物蓄积模型中，稳态条件 kd · prey − ke · pred = 0 蕴含 pred = (kd / ke) · prey、生物放大因子等于 kd / ke，且生物放大因子严格大于 1 当且仅当膳食吸收速率 kd 严格大于消除速率 ke。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.Bioaccumulation.trophic_profile": {
+    "en": "In the first-order dietary bioaccumulation model with positive elimination rate ke, if every trophic transfer satisfies the identical steady-state balance kd · level(n) − ke · level(n + 1) = 0, then trophic level n has concentration (kd / ke)^n · level(0).",
+    "zh": "在消除速率 ke 为正的一阶膳食生物蓄积模型中，若每一级营养传递均满足相同的稳态平衡 kd · level(n) − ke · level(n + 1) = 0，则第 n 个营养级的浓度为 (kd / ke)^n · level(0)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.Bioaccumulation.trophic_amplification_iff": {
+    "en": "In the first-order dietary bioaccumulation model with positive elimination rate ke, positive basal concentration level(0), and identical steady-state balances across trophic transfers, concentration strictly increases with trophic level if and only if the biomagnification factor kd / ke strictly exceeds 1.",
+    "zh": "在消除速率 ke 为正、基础营养级浓度 level(0) 为正且各级营养传递满足相同稳态平衡的一阶膳食生物蓄积模型中，浓度随营养级严格递增当且仅当生物放大因子 kd / ke 严格大于 1。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.Bioaccumulation.equilibrium_bcf": {
+    "en": "In a multi-compartment fugacity equilibrium state coupled to the bioaccumulation model, the organism and water compartments share equal fugacity and their equilibrium bioconcentration factor C(org) / C(water) equals the fugacity capacity ratio Z(org) / Z(water).",
+    "zh": "在与生物蓄积模型耦合的多室逸度平衡态中，生物体与水相具有相等的逸度，且其平衡生物浓缩因子 C(org) / C(water) 等于逸度容量之比 Z(org) / Z(water)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.Bioaccumulation.factor_from_fugacities": {
+    "en": "In the fugacity-based bioaccumulation formulation with strictly positive predator and prey fugacity capacities and positive prey concentration, the concentration factor pred / prey factors as the capacity ratio zPred / zPrey times the fugacity ratio (pred / zPred) / (prey / zPrey).",
+    "zh": "在捕食者与猎物逸度容量均严格为正且猎物浓度为正的逸度生物蓄积表述中，浓度因子 pred / prey 可分解为容量比 zPred / zPrey 与逸度比 (pred / zPred) / (prey / zPrey) 的乘积。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.Bioaccumulation.lipid_bmf_and_fugacity": {
+    "en": "In the fugacity-based bioaccumulation model with equal positive lipid fugacity capacities zPred = zPrey and positive prey concentration, the predator-to-prey fugacity ratio equals the lipid-normalized concentration factor, and predator fugacity strictly exceeds prey fugacity if and only if the biomagnification factor strictly exceeds 1.",
+    "zh": "在捕食者与猎物脂质逸度容量相等且为正（zPred = zPrey）且猎物浓度为正的逸度生物蓄积模型中，捕食者与猎物的逸度比等于脂质归一化浓度因子，且捕食者逸度严格大于猎物逸度当且仅当生物放大因子严格大于 1。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.fractions_sum": {
+    "en": "In the amphoteric surface complexation model for any valid Sites record and strictly positive surface proton activity h, the positively charged, neutral, and negatively charged site fractions sum identically to 1.",
+    "zh": "在给定有效 Sites 参数记录且表面质子活度 h 严格为正的两性表面络合模型中，正电、中性和负电表面位点分数之和恒等于 1。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.fractions_satisfy_mass_action": {
+    "en": "In the amphoteric surface complexation model for any Sites record and any real proton activity h, the defined site fractions satisfy both sequential dissociation mass-action identities ka1 · alphaPlus = h · alphaNeutral and ka2 · alphaNeutral = h · alphaMinus.",
+    "zh": "在给定 Sites 参数记录和任意实数质子活度 h 的两性表面络合模型中，所定义的位点分数满足两个逐级解离质量作用恒等式 ka1 · alphaPlus = h · alphaNeutral 和 ka2 · alphaNeutral = h · alphaMinus。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.speciation_of_mass_action": {
+    "en": "In the amphoteric surface complexation model with a valid Sites record and strictly positive proton activity h, total site balance together with the two sequential dissociation mass-action equations uniquely determines the positive, neutral, and negative site populations as s.total times their respective fractions.",
+    "zh": "在给定有效 Sites 参数记录且质子活度 h 严格为正的两性表面络合模型中，总位点守恒与两个逐级解离质量作用方程唯一确定正电、中性和负电位点数量分别为 s.total 乘以对应位点分数。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.charge_from_populations": {
+    "en": "In the amphoteric surface complexation model with Sites and Gouy-Chapman Parameters records and strictly positive proton activity h, any site populations satisfying site conservation and both dissociation equilibria yield surface charge density chargeOfH equal to F · (plus − minus).",
+    "zh": "在给定 Sites 与 Gouy-Chapman 参数记录且质子活度 h 严格为正的两性表面络合模型中，满足位点守恒及两级解离平衡的位点数量使表面电荷密度 chargeOfH 等于 F · (plus − minus)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.charge_eq_zero_iff_populations_eq": {
+    "en": "In the amphoteric surface complexation model with Sites and Gouy-Chapman Parameters records and strictly positive proton activity h, under site conservation and both dissociation equilibria, the surface charge density vanishes if and only if the positively and negatively charged site populations are equal.",
+    "zh": "在给定 Sites 与 Gouy-Chapman 参数记录且质子活度 h 严格为正的两性表面络合模型中，在位点守恒和两级解离平衡下，表面电荷密度为零当且仅当正电与负电位点数量相等。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.charge_formula": {
+    "en": "In the amphoteric surface complexation model with Sites and Gouy-Chapman Parameters records, the surface charge density at any real proton activity h equals F · total · (h² − ka1 · ka2) / (h² + ka1 · h + ka1 · ka2).",
+    "zh": "在给定 Sites 与 Gouy-Chapman 参数记录的两性表面络合模型中，任意实数质子活度 h 处的表面电荷密度等于 F · total · (h² − ka1 · ka2) / (h² + ka1 · h + ka1 · ka2)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.charge_eq_mean": {
+    "en": "In the amphoteric surface complexation model with Sites and Gouy-Chapman Parameters records and strictly positive proton activity h, the surface charge density equals F · total multiplied by the mean number of bound protons minus 1 from the two-step binding polynomial.",
+    "zh": "在给定 Sites 与 Gouy-Chapman 参数记录且质子活度 h 严格为正的两性表面络合模型中，表面电荷密度等于 F · total 乘以由两步结合多项式给出的平均结合质子数减 1。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.charge_strictMonoOn_h": {
+    "en": "In the amphoteric surface complexation model with valid Sites and Gouy-Chapman Parameters records, the surface charge density chargeOfH is strictly increasing as a function of surface proton activity on all strictly positive values.",
+    "zh": "在给定有效 Sites 与 Gouy-Chapman 参数记录的两性表面络合模型中，表面电荷密度 chargeOfH 在所有严格正的表面质子活度上严格递增。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.charge_bounds": {
+    "en": "In the amphoteric surface complexation model with valid Sites and Gouy-Chapman Parameters records and strictly positive proton activity h, the surface charge density lies strictly inside the open interval from −(F · total) to F · total.",
+    "zh": "在给定有效 Sites 与 Gouy-Chapman 参数记录且质子活度 h 严格为正的两性表面络合模型中，表面电荷密度严格位于从 −(F · total) 到 F · total 的开区间内。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.charge_zero_iff_h": {
+    "en": "In the amphoteric surface complexation model with valid Sites and Gouy-Chapman Parameters records and strictly positive proton activity h, the surface charge density equals zero if and only if h equals the geometric mean √(ka1 · ka2).",
+    "zh": "在给定有效 Sites 与 Gouy-Chapman 参数记录且质子活度 h 严格为正的两性表面络合模型中，表面电荷密度为零当且仅当 h 等于两个解离常数的几何平均值 √(ka1 · ka2)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.surface_fractions_of_mass_action": {
+    "en": "In the amphoteric surface complexation model at any bulk pH and wall potential psi, site conservation together with both dissociation equilibria evaluated at the Boltzmann-corrected surface proton activity determines the normalized site populations plus / total, neutral / total, and minus / total as the respective speciation fractions.",
+    "zh": "在任意体相 pH 和壁面电势 psi 下的两性表面络合模型中，位点守恒以及按玻尔兹曼修正表面质子活度计算的两级解离平衡唯一确定归一化位点分数 plus / total、neutral / total 和 minus / total 等于对应的物种分数。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.siteCharge_formula": {
+    "en": "In the amphoteric surface complexation model at any bulk pH and wall potential psi, the site charge density equals F · total · (h² − ka1 · ka2) / (h² + ka1 · h + ka1 · ka2) evaluated at the Boltzmann-corrected surface proton activity h.",
+    "zh": "在任意体相 pH 和壁面电势 psi 下的两性表面络合模型中，位点电荷密度等于在玻尔兹曼修正表面质子活度 h 处计算的 F · total · (h² − ka1 · ka2) / (h² + ka1 · h + ka1 · ka2)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.siteCharge_strictAnti_ph": {
+    "en": "In the amphoteric surface complexation model with valid Sites and Gouy-Chapman Parameters records at any fixed wall potential psi, the site charge density is strictly decreasing with respect to bulk pH.",
+    "zh": "在给定有效 Sites 与 Gouy-Chapman 参数记录且壁面电势 psi 固定的两性表面络合模型中，位点电荷密度随体相 pH 严格递减。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.siteCharge_strictAnti_potential": {
+    "en": "In the amphoteric surface complexation model with valid Sites and Gouy-Chapman Parameters records at any fixed bulk pH, the site charge density is strictly decreasing with respect to the surface potential psi.",
+    "zh": "在给定有效 Sites 与 Gouy-Chapman 参数记录且体相 pH 固定的两性表面络合模型中，位点电荷密度随表面电势 psi 严格递减。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.fixedPotentialPzc_zero": {
+    "en": "In the amphoteric surface complexation model with valid Sites and Gouy-Chapman Parameters records, the fixed-potential point of zero charge evaluated at zero wall potential equals the intrinsic point of zero charge (pKa1 + pKa2) / 2.",
+    "zh": "在给定有效 Sites 与 Gouy-Chapman 参数记录的两性表面络合模型中，零壁面电势处的固定电势零电荷点等于本征零电荷点 (pKa1 + pKa2) / 2。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.fixedPotential_signs": {
+    "en": "In the amphoteric surface complexation model at any bulk pH and fixed wall potential psi, the site charge is strictly positive, zero, or strictly negative if and only if the bulk pH is strictly below, equal to, or strictly above the fixed-potential point of zero charge, respectively.",
+    "zh": "在任意体相 pH 与固定壁面电势 psi 下的两性表面络合模型中，位点电荷严格为正、为零或严格为负分别当且仅当体相 pH 严格小于、等于或严格大于该电势下的固定电势零电荷点。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.zeroPotential_signs": {
+    "en": "In the amphoteric surface complexation model at zero wall potential and any bulk pH, the site charge is strictly positive, zero, or strictly negative if and only if the bulk pH is strictly below, equal to, or strictly above the intrinsic point of zero charge, respectively.",
+    "zh": "在零壁面电势与任意体相 pH 下的两性表面络合模型中，位点电荷严格为正、为零或严格为负分别当且仅当体相 pH 严格小于、等于或严格大于本征零电荷点。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.grahame_strictMono": {
+    "en": "In the Gouy-Chapman diffuse-layer component of the surface complexation model for any valid Parameters record, the Grahame surface charge density is strictly increasing with respect to surface potential across all real potentials.",
+    "zh": "在给定有效参数记录的表面络合模型 Gouy-Chapman 扩散层部分中，Grahame 表面电荷密度在全体实电势上随表面电势严格递增。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.grahame_surjective": {
+    "en": "In the Gouy-Chapman diffuse-layer component of the surface complexation model for any valid Parameters record, the Grahame surface charge density maps the real line surjectively onto all real charge densities.",
+    "zh": "在给定有效参数记录的表面络合模型 Gouy-Chapman 扩散层部分中，Grahame 表面电荷密度将实数轴满射到全体实数电荷密度。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.existsUnique_potential": {
+    "en": "In the coupled amphoteric surface complexation and Gouy-Chapman diffuse-layer model, for every real bulk pH there exists a unique surface potential psi at which the site charge density equals the Grahame diffuse-layer charge density.",
+    "zh": "在耦合的两性表面络合与 Gouy-Chapman 扩散层模型中，对任意实体相 pH 存在唯一的表面电势 psi，使位点电荷密度等于 Grahame 扩散层电荷密度。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.equilibrium_grahame": {
+    "en": "In the coupled amphoteric surface complexation and Gouy-Chapman diffuse-layer model, at every bulk pH the equilibrium surface charge density equals the Grahame diffuse-layer charge evaluated at the equilibrium surface potential.",
+    "zh": "在耦合的两性表面络合与 Gouy-Chapman 扩散层模型中，每个体相 pH 处的平衡表面电荷密度等于在平衡表面电势处计算的 Grahame 扩散层电荷。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.equilibriumPotential_strictAnti": {
+    "en": "In the coupled amphoteric surface complexation and Gouy-Chapman diffuse-layer model, the equilibrium surface potential is strictly decreasing as a function of bulk pH.",
+    "zh": "在耦合的两性表面络合与 Gouy-Chapman 扩散层模型中，平衡表面电势随体相 pH 严格递减。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.equilibriumCharge_strictAnti": {
+    "en": "In the coupled amphoteric surface complexation and Gouy-Chapman diffuse-layer model, the equilibrium surface charge density is strictly decreasing as a function of bulk pH.",
+    "zh": "在耦合的两性表面络合与 Gouy-Chapman 扩散层模型中，平衡表面电荷密度随体相 pH 严格递减。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.equilibriumCharge_strictMonoOn_bulkH": {
+    "en": "In the coupled amphoteric surface complexation and Gouy-Chapman diffuse-layer model, the equilibrium surface charge density expressed via AcidBase.pH(h) is strictly increasing with respect to strictly positive bulk proton activity h.",
+    "zh": "在耦合的两性表面络合与 Gouy-Chapman 扩散层模型中，通过 AcidBase.pH(h) 表示的平衡表面电荷密度在严格正的体相质子活度 h 上严格递增。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.equilibriumPotential_at_pzc": {
+    "en": "In the coupled amphoteric surface complexation and Gouy-Chapman diffuse-layer model, the equilibrium surface potential equals zero when the bulk pH equals the intrinsic point of zero charge.",
+    "zh": "在耦合的两性表面络合与 Gouy-Chapman 扩散层模型中，当体相 pH 等于本征零电荷点时，平衡表面电势为零。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.equilibriumPotential_signs": {
+    "en": "In the coupled amphoteric surface complexation and Gouy-Chapman diffuse-layer model at any bulk pH, the equilibrium surface potential is strictly positive, zero, or strictly negative if and only if the bulk pH is strictly below, equal to, or strictly above the intrinsic point of zero charge, respectively.",
+    "zh": "在耦合的两性表面络合与 Gouy-Chapman 扩散层模型中，任意体相 pH 处的平衡表面电势严格为正、为零或严格为负分别当且仅当体相 pH 严格小于、等于或严格大于本征零电荷点。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.equilibriumCharge_signs": {
+    "en": "In the coupled amphoteric surface complexation and Gouy-Chapman diffuse-layer model at any bulk pH, the equilibrium surface charge density is strictly positive, zero, or strictly negative if and only if the bulk pH is strictly below, equal to, or strictly above the intrinsic point of zero charge, respectively.",
+    "zh": "在耦合的两性表面络合与 Gouy-Chapman 扩散层模型中，任意体相 pH 处的平衡表面电荷密度严格为正、为零或严格为负分别当且仅当体相 pH 严格小于、等于或严格大于本征零电荷点。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SurfaceComplexation.equilibrium_potential_charge_signs": {
+    "en": "In the coupled amphoteric surface complexation and Gouy-Chapman diffuse-layer model at any bulk pH, the equilibrium surface potential and equilibrium surface charge density share the exact same strict sign or simultaneously vanish.",
+    "zh": "在耦合的两性表面络合与 Gouy-Chapman 扩散层模型中，任意体相 pH 处的平衡表面电势与平衡表面电荷密度具有完全相同的严格正负号或同时为零。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.travelTime_eq": {
+    "en": "In the Streeter-Phelps river oxygen-sag model, the plug-flow travel time for downstream distance x and flow velocity u equals x / u.",
+    "zh": "在河流 Streeter-Phelps 氧垂模型中，下游距离 x 与流速 u 对应的活塞流迁移时间等于 x / u。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.deficit_equal": {
+    "en": "In the Streeter-Phelps river oxygen-sag model when reaeration rate equals deoxygenation rate d, the dissolved oxygen deficit at time t with initial BOD load l and initial deficit z equals (d · l · t + z) · exp(−d · t).",
+    "zh": "在河流 Streeter-Phelps 氧垂模型中，当复氧速率等于耗氧速率 d 时，初始生化需氧量负荷为 l、初始氧亏为 z 的水团在时刻 t 的溶解氧亏等于 (d · l · t + z) · exp(−d · t)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.deficit_distinct": {
+    "en": "In the Streeter-Phelps river oxygen-sag model when reaeration rate a ≠ d, the dissolved oxygen deficit at time t equals (d · l / (a − d)) · (exp(−d · t) − exp(−a · t)) + z · exp(−a · t).",
+    "zh": "在河流 Streeter-Phelps 氧垂模型中，当复氧速率 a ≠ d 时，时刻 t 的溶解氧亏等于 (d · l / (a − d)) · (exp(−d · t) − exp(−a · t)) + z · exp(−a · t)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.deficit_rate_limit": {
+    "en": "In the Streeter-Phelps river oxygen-sag model, as the reaeration rate a approaches the deoxygenation rate d, the unified oxygen deficit function converges continuously to the coincident-rate value (d · l · t + z) · exp(−d · t).",
+    "zh": "在河流 Streeter-Phelps 氧垂模型中，当复氧速率 a 趋近耗氧速率 d 时，统一的氧亏函数连续收敛到等速率公式值 (d · l · t + z) · exp(−d · t)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.deficit_distinct_limit": {
+    "en": "In the Streeter-Phelps river oxygen-sag model, as the reaeration rate a approaches d through values a ≠ d, the distinct-rate oxygen deficit expression converges to the coincident-rate formula (d · l · t + z) · exp(−d · t).",
+    "zh": "在河流 Streeter-Phelps 氧垂模型中，当复氧速率 a 经由 a ≠ d 趋近 d 时，异速率氧亏表达式收敛到等速率公式 (d · l · t + z) · exp(−d · t)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.bod_hasDerivAt": {
+    "en": "In the Streeter-Phelps river oxygen-sag model, the remaining biochemical oxygen demand bod(d, l, t) has time derivative −d · bod(d, l, t) at every real time t.",
+    "zh": "在河流 Streeter-Phelps 氧垂模型中，剩余生化需氧量 bod(d, l, t) 在每个实数时刻 t 对时间的导数等于 −d · bod(d, l, t)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.deficit_hasDerivAt": {
+    "en": "In the Streeter-Phelps river oxygen-sag model, the oxygen deficit has time derivative d · bod(d, l, t) − a · deficit(d, a, l, z, t) at every real time t, balancing biochemical deoxygenation against atmospheric reaeration.",
+    "zh": "在河流 Streeter-Phelps 氧垂模型中，溶解氧亏在每个实数时刻 t 对时间的导数等于 d · bod(d, l, t) − a · deficit(d, a, l, z, t)，体现生化耗氧与大气复氧的平衡。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.deficit_nonneg": {
+    "en": "In the Streeter-Phelps river oxygen-sag model, for any real reaeration rate a, nonnegative deoxygenation rate d ≥ 0, nonnegative initial BOD l ≥ 0, nonnegative initial deficit z ≥ 0, and time t ≥ 0, the oxygen deficit remains nonnegative.",
+    "zh": "在河流 Streeter-Phelps 氧垂模型中，对任意实复氧速率 a、非负耗氧速率 d ≥ 0、非负初始生化需氧量 l ≥ 0、非负初始氧亏 z ≥ 0 及非负时刻 t ≥ 0，溶解氧亏恒非负。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.deficit_pos": {
+    "en": "In the Streeter-Phelps river oxygen-sag model, for any real reaeration rate a, strictly positive deoxygenation rate d, nonnegative initial data l ≥ 0 and z ≥ 0 with at least one strictly positive, the oxygen deficit is strictly positive at every strictly positive time t.",
+    "zh": "在河流 Streeter-Phelps 氧垂模型中，对任意实复氧速率 a、严格为正的耗氧速率 d、非负且至少一项严格为正的初始负荷 l ≥ 0 与初始氧亏 z ≥ 0，任意严格正时刻 t 的溶解氧亏严格为正。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.deficit_recovery": {
+    "en": "In the Streeter-Phelps river oxygen-sag model with strictly positive deoxygenation rate d and reaeration rate a, the oxygen deficit converges to zero as travel time tends to plus infinity for any real initial load l and deficit z.",
+    "zh": "在耗氧速率 d 与复氧速率 a 均严格为正的河流 Streeter-Phelps 氧垂模型中，对任意实初始负荷 l 和初始氧亏 z，当迁移时间趋于正无穷时溶解氧亏收敛到零。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.trajectory_solves": {
+    "en": "In the Streeter-Phelps river oxygen-sag model, the explicit coupled BOD-and-deficit trajectory is a global forward solution of the two-component parcel balance system starting from initial state (l, z).",
+    "zh": "在河流 Streeter-Phelps 氧垂模型中，显式耦合的生化需氧量与氧亏轨线是从初态 (l, z) 出发的双分量水团平衡方程组的全局向前解。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.trajectory_unique": {
+    "en": "In the Streeter-Phelps river oxygen-sag model, every global forward solution y of the parcel balance system with initial state (l, z) agrees with the explicit closed-form trajectory for all times t ≥ 0.",
+    "zh": "在河流 Streeter-Phelps 氧垂模型中，以 (l, z) 为初态的水团平衡方程组的任意全局向前解 y 在所有非负时刻 t ≥ 0 上均与显式闭式轨线一致。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.modelAssumptions_bridge": {
+    "en": "Under the Streeter-Phelps ModelAssumptions record for a river parcel, at every nonnegative downstream distance x ≥ 0 the parcel state at travel time x / u equals the closed-form BOD and oxygen deficit, and its oxygen deficit is nonnegative.",
+    "zh": "在河流 Streeter-Phelps 氧垂模型的 ModelAssumptions 假设记录下，在任意非负下游距离 x ≥ 0 处，水团在迁移时间 x / u 的状态等于闭式生化需氧量与溶解氧亏，且其溶解氧亏非负。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.critical_stationary": {
+    "en": "In the Streeter-Phelps river oxygen-sag model with strictly positive rates d and a, nonnegative initial deficit z ≥ 0, and initially rising condition a · z strictly less than d · l, deoxygenation exactly balances reaeration at the critical time so that d · bod(criticalTime) − a · criticalDeficit = 0.",
+    "zh": "在耗氧速率 d 与复氧速率 a 均严格为正、初始氧亏 z ≥ 0 且满足初始上升条件 a · z 严格小于 d · l 的河流 Streeter-Phelps 氧垂模型中，临界时刻处耗氧与复氧恰好平衡，即 d · bod(criticalTime) − a · criticalDeficit = 0。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.criticalTime_pos": {
+    "en": "In the Streeter-Phelps river oxygen-sag model with strictly positive rates d and a, nonnegative initial deficit z ≥ 0, and a · z strictly less than d · l, the critical travel time of peak oxygen deficit is strictly positive.",
+    "zh": "在耗氧速率 d 与复氧速率 a 均严格为正、初始氧亏 z ≥ 0 且 a · z 严格小于 d · l 的河流 Streeter-Phelps 氧垂模型中，最大氧亏对应的临界迁移时间严格为正。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.criticalDeficit_eq": {
+    "en": "In the Streeter-Phelps river oxygen-sag model with strictly positive rates d and a, nonnegative initial deficit z ≥ 0, and a · z strictly less than d · l, the critical peak oxygen deficit equals (d / a) · l · exp(−d · criticalTime).",
+    "zh": "在耗氧速率 d 与复氧速率 a 均严格为正、初始氧亏 z ≥ 0 且 a · z 严格小于 d · l 的河流 Streeter-Phelps 氧垂模型中，临界峰值氧亏等于 (d / a) · l · exp(−d · criticalTime)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.stationary_iff_criticalTime": {
+    "en": "In the Streeter-Phelps river oxygen-sag model with strictly positive rates d and a, nonnegative initial deficit z ≥ 0, and a · z strictly less than d · l, the time derivative of the oxygen deficit vanishes at a real time t if and only if t equals the critical time.",
+    "zh": "在耗氧速率 d 与复氧速率 a 均严格为正、初始氧亏 z ≥ 0 且 a · z 严格小于 d · l 的河流 Streeter-Phelps 氧垂模型中，溶解氧亏在实数时刻 t 的时间导数为零当且仅当 t 等于临界时间。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.critical_strict_max": {
+    "en": "In the Streeter-Phelps river oxygen-sag model with strictly positive rates d and a, nonnegative initial deficit z ≥ 0, and a · z strictly less than d · l, the oxygen deficit at any real time t ≠ criticalTime is strictly less than the critical deficit.",
+    "zh": "在耗氧速率 d 与复氧速率 a 均严格为正、初始氧亏 z ≥ 0 且 a · z 严格小于 d · l 的河流 Streeter-Phelps 氧垂模型中，任意不同于临界时间的实数时刻 t 处的溶解氧亏均严格小于临界氧亏。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.deficit_strictAnti_of_nonrising": {
+    "en": "In the Streeter-Phelps river oxygen-sag model with strictly positive rates d and a, nonnegative initial data l ≥ 0 and z ≥ 0 with at least one strictly positive, and nonrising condition d · l ≤ a · z, the oxygen deficit is strictly decreasing on all nonnegative times t ≥ 0.",
+    "zh": "在耗氧速率 d 与复氧速率 a 均严格为正、初始负荷 l ≥ 0 与初始氧亏 z ≥ 0 非负且至少一项严格为正、并满足非上升条件 d · l ≤ a · z 的河流 Streeter-Phelps 氧垂模型中，溶解氧亏在所有非负时刻 t ≥ 0 上严格递减。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.deficit_zero_data": {
+    "en": "In the Streeter-Phelps river oxygen-sag model with zero initial BOD load and zero initial oxygen deficit, the oxygen deficit vanishes identically at every real time t for any rates d and a.",
+    "zh": "在初始生化需氧量负荷和初始氧亏均为零的河流 Streeter-Phelps 氧垂模型中，对任意速率 d 和 a，溶解氧亏在所有实数时刻 t 恒为零。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.boundary_max": {
+    "en": "In the Streeter-Phelps river oxygen-sag model with strictly positive rates d and a, nonnegative initial data l ≥ 0 and z ≥ 0, and nonrising condition d · l ≤ a · z, the oxygen deficit never exceeds the initial deficit z at any time t ≥ 0.",
+    "zh": "在耗氧速率 d 与复氧速率 a 均严格为正、初始数据 l ≥ 0 与 z ≥ 0 非负且满足非上升条件 d · l ≤ a · z 的河流 Streeter-Phelps 氧垂模型中，任意非负时刻 t ≥ 0 的溶解氧亏均不超过初始氧亏 z。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.expRatio_deriv": {
+    "en": "In the Streeter-Phelps river oxygen-sag model, the derivative of the continuous exponential divided difference expRatio at any real x equals 1 / 2 when x = 0 and (1 + (x − 1) · exp(x)) / x² when x ≠ 0.",
+    "zh": "在河流 Streeter-Phelps 氧垂模型中，连续延拓的指数差商函数 expRatio 在任意实数 x 处的导数在 x = 0 时等于 1 / 2，在 x ≠ 0 时等于 (1 + (x − 1) · exp(x)) / x²。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.criticalDeficit_load_deriv": {
+    "en": "In the Streeter-Phelps river oxygen-sag model under the interior-peak regime with strictly positive rates d and a, z ≥ 0, and a · z strictly less than d · l, the critical oxygen deficit has derivative d · exp(−d · t) · t · expRatio((d − a) · t) with respect to initial BOD load l, where t is the critical time.",
+    "zh": "在耗氧速率 d 与复氧速率 a 严格为正、z ≥ 0 且满足内部峰值条件 a · z 严格小于 d · l 的河流 Streeter-Phelps 氧垂模型中，临界氧亏关于初始生化需氧量负荷 l 的导数为 d · exp(−d · t) · t · expRatio((d − a) · t)，其中 t 为临界时间。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.criticalDeficit_rate_deriv": {
+    "en": "In the Streeter-Phelps river oxygen-sag model under the interior-peak regime with strictly positive rates d and a, z ≥ 0, and a · z strictly less than d · l, the critical oxygen deficit has derivative −(d · l · exp(−d · t) · t² · deriv expRatio((d − a) · t) + z · t · exp(−a · t)) with respect to the reaeration rate a, including at a = d.",
+    "zh": "在耗氧速率 d 与复氧速率 a 严格为正、z ≥ 0 且满足内部峰值条件 a · z 严格小于 d · l 的河流 Streeter-Phelps 氧垂模型中，临界氧亏关于复氧速率 a 的导数为 −(d · l · exp(−d · t) · t² · deriv expRatio((d − a) · t) + z · t · exp(−a · t))，该式在 a = d 处同样成立。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.criticalDeficit_sensitivity_signs": {
+    "en": "In the Streeter-Phelps river oxygen-sag model under the interior-peak regime with strictly positive rates d and a, z ≥ 0, and a · z strictly less than d · l, the critical oxygen deficit has a strictly positive derivative with respect to initial BOD load l and a strictly negative derivative with respect to reaeration rate a.",
+    "zh": "在耗氧速率 d 与复氧速率 a 严格为正、z ≥ 0 且满足内部峰值条件 a · z 严格小于 d · l 的河流 Streeter-Phelps 氧垂模型中，临界氧亏对初始生化需氧量负荷 l 的导数严格为正，对复氧速率 a 的导数严格为负。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.criticalDeficit_load_strictMono": {
+    "en": "In the Streeter-Phelps river oxygen-sag model with strictly positive rates d and a and nonnegative initial deficit z ≥ 0, the critical oxygen deficit is strictly increasing as a function of initial BOD load l across the interior-peak domain where a · z is strictly less than d · l.",
+    "zh": "在耗氧速率 d 与复氧速率 a 严格为正且初始氧亏 z ≥ 0 的河流 Streeter-Phelps 氧垂模型中，临界氧亏在满足 a · z 严格小于 d · l 的内部峰值域上随初始生化需氧量负荷 l 严格递增。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.criticalDeficit_rate_strictAnti": {
+    "en": "In the Streeter-Phelps river oxygen-sag model with strictly positive deoxygenation rate d and nonnegative initial deficit z ≥ 0, the critical oxygen deficit is strictly decreasing as a function of reaeration rate a across all strictly positive a satisfying a · z strictly less than d · l.",
+    "zh": "在耗氧速率 d 严格为正且初始氧亏 z ≥ 0 的河流 Streeter-Phelps 氧垂模型中，临界氧亏在所有满足严格为正且 a · z 严格小于 d · l 的复氧速率 a 上严格递减。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.downstream_recovery": {
+    "en": "In the Streeter-Phelps river oxygen-sag model with strictly positive deoxygenation rate d, reaeration rate a, and river velocity u, the steady oxygen deficit evaluated at travel time x / u converges to zero as downstream distance x tends to plus infinity.",
+    "zh": "在耗氧速率 d、复氧速率 a 与河流流速 u 均严格为正的河流 Streeter-Phelps 氧垂模型中，在迁移时间 x / u 处计算的稳态溶解氧亏随下游距离 x 趋于正无穷而收敛到零。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.StreeterPhelps.modelAssumptions_nonempty": {
+    "en": "In the Streeter-Phelps river oxygen-sag model, the concrete parameter choice d = 1, a = 2, l = 1, z = 0, u = 1 together with its explicit trajectory inhabits the ModelAssumptions record, proving the assumptions are consistent.",
+    "zh": "在河流 Streeter-Phelps 氧垂模型中，具体参数组合 d = 1、a = 2、l = 1、z = 0、u = 1 及其显式轨线满足 ModelAssumptions 记录，证明模型假设是相容且非空的。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.mineral_eq": {
+    "en": "In the silicate weathering thermostat model for any valid Model record and any real temperature T, the undersaturated mineral dissolution rate equals the Arrhenius rate with effective prefactor amplitude · (1 − saturation), activation energy M.energy, and gas constant M.gas.",
+    "zh": "在给定有效 Model 记录和任意实数温度 T 的硅酸盐风化恒温器模型中，欠饱和矿物溶解速率等于有效指前因子 amplitude · (1 − saturation)、活化能 M.energy 与气体常数 M.gas 对应的阿伦尼乌斯速率。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.flux_eq": {
+    "en": "In the silicate weathering thermostat model for any valid Model record, runoff law r, temperature T, and CO₂ pressure p, the weathering flux equals prefactor · r(T) · exp(−M.energy / (M.gas · T)) · (p / M.pressureRef)^M.beta.",
+    "zh": "在给定有效 Model 记录、径流律 r、温度 T 与 CO₂ 分压 p 的硅酸盐风化恒温器模型中，风化通量等于 prefactor · r(T) · exp(−M.energy / (M.gas · T)) · (p / M.pressureRef)^M.beta。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.flux_pos": {
+    "en": "In the silicate weathering thermostat model for any valid Model record, whenever runoff r(T) and CO₂ pressure p are strictly positive, the silicate weathering flux is strictly positive.",
+    "zh": "在给定有效 Model 记录的硅酸盐风化恒温器模型中，只要径流 r(T) 与 CO₂ 分压 p 均严格为正，硅酸盐风化通量就严格为正。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.flux_differentiableAt": {
+    "en": "In the silicate weathering thermostat model for any valid Model record, if temperature T and CO₂ pressure p are strictly positive and the runoff law r is differentiable at T, then the weathering flux is jointly differentiable in (T, p) at that point.",
+    "zh": "在给定有效 Model 记录的硅酸盐风化恒温器模型中，若温度 T 与 CO₂ 分压 p 严格为正且径流律 r 在 T 处可微，则风化通量作为 (T, p) 的二元函数在该点联合可微。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.flux_temperature_response": {
+    "en": "In the silicate weathering thermostat model for any valid Model record at strictly positive temperature T and CO₂ pressure p, if runoff r(T) is strictly positive and has strictly positive derivative d at T, then the weathering flux at fixed p has a strictly positive temperature derivative at T.",
+    "zh": "在给定有效 Model 记录的硅酸盐风化恒温器模型中，在严格正的温度 T 与 CO₂ 分压 p 处，若径流 r(T) 严格为正且在 T 处具有严格正导数 d，则固定 p 下的风化通量在 T 处对温度具有严格正导数。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.flux_strictMono_temperature": {
+    "en": "In the silicate weathering thermostat model for any valid Model record at any strictly positive CO₂ pressure p, if the runoff law r is strictly positive and strictly increasing on all strictly positive temperatures, then the weathering flux is strictly increasing in temperature on all strictly positive temperatures.",
+    "zh": "在给定有效 Model 记录的硅酸盐风化恒温器模型中，对任意严格正的 CO₂ 分压 p，若径流律 r 在所有严格正温度上严格为正且严格递增，则风化通量在所有严格正温度上随温度严格递增。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.climate_eq": {
+    "en": "In the silicate weathering thermostat model for any valid Model record, reference climate temperature b, and strictly positive CO₂ pressure p, the surface climate temperature equals b + gain · ln(p / M.pressureRef).",
+    "zh": "在给定有效 Model 记录、参考气候温度 b 及严格正 CO₂ 分压 p 的硅酸盐风化恒温器模型中，地表气候温度等于 b + gain · ln(p / M.pressureRef)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.climate_hasDerivAt": {
+    "en": "In the silicate weathering thermostat model for any valid Model record, reference temperature b, and strictly positive CO₂ pressure p, the climate temperature function has derivative gain / p with respect to p.",
+    "zh": "在给定有效 Model 记录、参考温度 b 及严格正 CO₂ 分压 p 的硅酸盐风化恒温器模型中，气候温度函数关于分压 p 的导数等于 gain / p。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.climate_strictMono": {
+    "en": "In the silicate weathering thermostat model for any valid Model record and reference temperature b, the climate temperature is strictly increasing with respect to CO₂ pressure on all strictly positive pressures.",
+    "zh": "在给定有效 Model 记录与参考温度 b 的硅酸盐风化恒温器模型中，气候温度在所有严格正的 CO₂ 分压上严格递增。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.coupled_runoff_response": {
+    "en": "In the silicate weathering thermostat model for any valid Model record and any CO₂ pressure p in the physical domain where both p and climate(b, p) are strictly positive, if runoff r at climate(b, p) is strictly positive with strictly positive derivative d, then the climate-coupled weathering flux has a strictly positive derivative with respect to p.",
+    "zh": "在给定有效 Model 记录的硅酸盐风化恒温器模型中，对物理域（p 与 climate(b, p) 均严格为正）内的任意 CO₂ 分压 p，若径流 r 在 climate(b, p) 处严格为正且导数 d 严格为正，则气候耦合风化通量对 p 具有严格正导数。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.coupled_response": {
+    "en": "In the silicate weathering thermostat model with exponential runoff sensitivity k strictly positive, at every CO₂ pressure p in the physical domain the coupled weathering flux has a strictly positive derivative with respect to p.",
+    "zh": "在指数径流敏感度 k 严格为正的硅酸盐风化恒温器模型中，物理域内每个 CO₂ 分压 p 处的耦合风化通量对 p 均具有严格正导数。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.coupled_runoff_strictMono": {
+    "en": "In the silicate weathering thermostat model for any valid Model record and reference temperature b, if a general runoff law r is strictly positive and strictly increasing on strictly positive temperatures, then the climate-coupled weathering flux is strictly increasing in CO₂ pressure throughout the physical domain.",
+    "zh": "在给定有效 Model 记录与参考温度 b 的硅酸盐风化恒温器模型中，若一般径流律 r 在严格正温度上严格为正且严格递增，则气候耦合风化通量在整个物理域上随 CO₂ 分压严格递增。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.coupled_strictMono": {
+    "en": "In the silicate weathering thermostat model with strictly positive exponential runoff sensitivity k, the coupled weathering flux is strictly increasing with respect to CO₂ pressure throughout the physical domain.",
+    "zh": "在指数径流敏感度 k 严格为正的硅酸盐风化恒温器模型中，耦合风化通量在整个物理域上随 CO₂ 分压严格递增。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.climate_pressureAt": {
+    "en": "In the silicate weathering thermostat model for any valid Model record, reference temperature b, and real target temperature T, evaluating the logarithmic climate law at the inverted pressure pressureAt(b, T) recovers T exactly.",
+    "zh": "在给定有效 Model 记录、参考温度 b 与任意实目标温度 T 的硅酸盐风化恒温器模型中，在反演分压 pressureAt(b, T) 处计算对数气候律恰好还原为 T。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.physical_iff": {
+    "en": "In the silicate weathering thermostat model for any valid Model record and reference temperature b, a CO₂ pressure p belongs to the physical domain (positive pressure and positive absolute temperature) if and only if p strictly exceeds the zero-temperature pressure cutoff pressureAt(b, 0).",
+    "zh": "在给定有效 Model 记录与参考温度 b 的硅酸盐风化恒温器模型中，CO₂ 分压 p 属于物理域（分压与绝对温度均严格为正）当且仅当 p 严格大于零温度截止分压 pressureAt(b, 0)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.existsUnique_steady": {
+    "en": "In the silicate weathering thermostat model with strictly positive exponential runoff sensitivity k and strictly positive volcanic degassing flux F, there exists a unique CO₂ pressure p in the physical domain at which the coupled weathering flux equals F.",
+    "zh": "在指数径流敏感度 k 与火山脱气通量 F 均严格为正的硅酸盐风化恒温器模型中，物理域内存在唯一的 CO₂ 分压 p 使耦合风化通量等于 F。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.coupled_image": {
+    "en": "In the silicate weathering thermostat model with strictly positive exponential runoff sensitivity k, the image of the physical CO₂ pressure domain under the coupled weathering flux is precisely the set of all strictly positive real fluxes.",
+    "zh": "在指数径流敏感度 k 严格为正的硅酸盐风化恒温器模型中，物理 CO₂ 分压域在耦合风化通量映射下的像恰好是全体严格正实数通量的集合。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.degassing_response": {
+    "en": "In the silicate weathering thermostat model with strictly positive exponential runoff sensitivity k, increasing volcanic degassing flux from F to a strictly larger G strictly increases both the steady-state CO₂ pressure and the steady-state surface temperature.",
+    "zh": "在指数径流敏感度 k 严格为正的硅酸盐风化恒温器模型中，将火山脱气通量从 F 提高到严格更大的 G 会使稳态 CO₂ 分压和稳态地表温度均严格升高。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.solar_buffering": {
+    "en": "In the silicate weathering thermostat model with strictly positive exponential runoff sensitivity k and fixed degassing flux F, raising the reference climate temperature from b to a strictly larger c lowers equilibrium CO₂ pressure from p to a strictly smaller q and bounds the equilibrium temperature rise between 0 (inclusive) and the unbuffered rise c − b (strictly below).",
+    "zh": "在指数径流敏感度 k 严格为正且脱气通量 F 固定的硅酸盐风化恒温器模型中，将参考气候温度从 b 升高到严格更大的 c 会使平衡 CO₂ 分压从 p 严格降至 q，且平衡温升介于 0（含）与无缓冲温升 c − b（严格小于）之间。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.sensitivity_threshold": {
+    "en": "In the silicate weathering thermostat model at fixed reference temperature b and degassing flux F, increasing the runoff sensitivity from k to a strictly larger positive value l lowers, preserves, or raises equilibrium CO₂ pressure if and only if the initial equilibrium temperature climate(b, p) is strictly above, equal to, or strictly below the runoff anchor temperature M.runoffRef, respectively.",
+    "zh": "在参考温度 b 与脱气通量 F 固定的硅酸盐风化恒温器模型中，将径流敏感度从 k 增大到严格更大的正值 l 会使平衡 CO₂ 分压降低、不变或升高，分别当且仅当初始平衡温度 climate(b, p) 严格高于、等于或严格低于径流锚定温度 M.runoffRef。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.feedback_jacobian": {
+    "en": "In the silicate weathering thermostat model with strictly positive runoff sensitivity k at a steady state a balancing degassing flux F, the derivative of the net carbon balance F − coupled(p) at a equals minus the derivative of the coupled weathering flux and is strictly negative.",
+    "zh": "在径流敏感度 k 严格为正且处于平衡脱气通量 F 的稳态 a 处的硅酸盐风化恒温器模型中，净碳收支 F − coupled(p) 在 a 处的导数等于耦合风化通量导数的相反数且严格为负。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.linearized_decay": {
+    "en": "In the silicate weathering thermostat model with strictly positive runoff sensitivity k at a steady state a, every solution u of the linearized carbon-balance equation follows u(t) = u(0) · exp(J · t) with negative Jacobian J = deriv(balance) a and converges to zero as time tends to plus infinity.",
+    "zh": "在径流敏感度 k 严格为正且处于稳态 a 处的硅酸盐风化恒温器模型中，线性化碳收支方程的任意解 u 满足 u(t) = u(0) · exp(J · t)（其中负雅可比导数 J = deriv(balance) a），并在时间趋于正无穷时收敛到零。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.lyapunov_descent": {
+    "en": "In the silicate weathering thermostat model with strictly positive runoff sensitivity k and steady state a, for every physical CO₂ pressure p ≠ a the squared-distance Lyapunov time rate 2 · (p − a) · balance(p) is strictly negative.",
+    "zh": "在径流敏感度 k 严格为正且稳态为 a 的硅酸盐风化恒温器模型中，对物理域内任意 p ≠ a，平方距离Lyapunov函数的变化率 2 · (p − a) · balance(p) 严格为负。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.lyapunov_hasDerivAt": {
+    "en": "In the silicate weathering thermostat model, if a pressure trajectory x satisfies the carbon-balance differential equation at time t, then the squared displacement (x(s) − a)² has time derivative 2 · (x(t) − a) · balance(x(t)) at t.",
+    "zh": "在硅酸盐风化恒温器模型中，若分压轨线 x 在时刻 t 满足碳收支微分方程，则平方偏离量 (x(s) − a)² 在时刻 t 的导数为 2 · (x(t) − a) · balance(x(t))。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.physical_forward_solution": {
+    "en": "In the silicate weathering thermostat model with strictly positive runoff sensitivity k and steady state a, from every physical starting CO₂ pressure z there exists a forward carbon-balance trajectory starting at z that stays within the closed interval between a and z and remains in the physical domain for all t ≥ 0.",
+    "zh": "在径流敏感度 k 严格为正且稳态为 a 的硅酸盐风化恒温器模型中，从物理域内任意初始 CO₂ 分压 z 出发都存在一条满足碳收支方程的向前轨线，其在所有时刻 t ≥ 0 均保持在 a 与 z 之间的闭区间及物理域内。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.physical_invariant": {
+    "en": "In the silicate weathering thermostat model with strictly positive runoff sensitivity k and steady state a, any forward solution of the carbon-balance equation starting in the physical CO₂ pressure domain remains in the physical domain for all times t ≥ 0.",
+    "zh": "在径流敏感度 k 严格为正且稳态为 a 的硅酸盐风化恒温器模型中，从物理 CO₂ 分压域出发的任意碳收支向前解在所有时刻 t ≥ 0 均保持在物理域内。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.SilicateWeathering.global_convergence": {
+    "en": "In the silicate weathering thermostat model with strictly positive runoff sensitivity k and steady state a, every forward carbon-balance trajectory starting in the physical domain converges to equilibrium CO₂ pressure a and equilibrium temperature climate(b, a) as time tends to plus infinity.",
+    "zh": "在径流敏感度 k 严格为正且稳态为 a 的硅酸盐风化恒温器模型中，从物理域出发的任意碳收支向前解在时间趋于正无穷时均收敛到平衡 CO₂ 分压 a 与平衡温度 climate(b, a)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume.spread_sqrt_distance": {
+    "en": "In the Gaussian plume dispersion model with strictly positive eddy diffusivity D and wind speed u, the transverse plume spread at any real downwind coordinate x factors as √(2 · D / u) · √x.",
+    "zh": "在涡扩散系数 D 与风速 u 均严格为正的高斯烟羽扩散模型中，任意实下风向坐标 x 处的横向烟羽扩展标准差可分解为 √(2 · D / u) · √x。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume.freePlume_pde": {
+    "en": "Under the Gaussian plume dispersion ModelAssumptions record (positive emission rate Q, wind speed u, and diffusivities Ky, Kz), at every strictly positive downwind distance x and any real source height H and transverse coordinates y and z, the free-space plume satisfies the steady advection-diffusion equation u · ∂C/∂x = Ky · ∂²C/∂y² + Kz · ∂²C/∂z².",
+    "zh": "在高斯烟羽扩散模型的 ModelAssumptions 假设记录（排放率 Q、风速 u 及扩散系数 Ky、Kz 均严格为正）下，在任意严格正下风向距离 x 及任意实源高 H 与横向坐标 y、z 处，自由空间烟羽满足稳态平流-扩散偏微分方程 u · ∂C/∂x = Ky · ∂²C/∂y² + Kz · ∂²C/∂z²。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume.reflectedPlume_pde": {
+    "en": "Under the Gaussian plume dispersion ModelAssumptions record, at every strictly positive downwind distance x and any real source height H and transverse coordinates y and z, the ground-reflected image plume satisfies the same steady advection-diffusion equation u · ∂C/∂x = Ky · ∂²C/∂y² + Kz · ∂²C/∂z².",
+    "zh": "在高斯烟羽扩散模型的 ModelAssumptions 假设记录下，在任意严格正下风向距离 x 及任意实源高 H 与横向坐标 y、z 处，含镜像源的地面反射烟羽满足同一稳态平流-扩散偏微分方程 u · ∂C/∂x = Ky · ∂²C/∂y² + Kz · ∂²C/∂z²。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume.ground_zero_flux": {
+    "en": "In the Gaussian plume dispersion model for any real parameters Q, u, Ky, Kz, H, x, and y, the vertical concentration derivative of the reflected plume vanishes identically on the ground plane z = 0.",
+    "zh": "在任意实参数 Q、u、Ky、Kz、H、x 和 y 的高斯烟羽扩散模型中，反射烟羽在地面 z = 0 处的垂向浓度导数恒为零。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume.kernel_eq_gaussian": {
+    "en": "In the Gaussian plume dispersion model with strictly positive diffusivity D, wind speed u, and downwind distance x, the travel-time transverse heat kernel at offset a and coordinate s equals the normalized Gaussian density with standard deviation spread(D, u, x).",
+    "zh": "在扩散系数 D、风速 u 与下风向距离 x 均严格为正的高斯烟羽扩散模型中，偏移量为 a、坐标为 s 的迁移时间横向热核等于以 spread(D, u, x) 为标准差的归一化高斯密度。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume.centreline_ground": {
+    "en": "Under the Gaussian plume dispersion ModelAssumptions record, at every strictly positive downwind distance x and any real source height H, the ground-level centreline concentration of the reflected plume equals Q / (π · u · spread(Ky, u, x) · spread(Kz, u, x)) · exp(−H² / (2 · spread(Kz, u, x)²)).",
+    "zh": "在高斯烟羽扩散模型的 ModelAssumptions 假设记录下，在任意严格正下风向距离 x 与任意实源高 H 处，反射烟羽的地面中心线浓度等于 Q / (π · u · spread(Ky, u, x) · spread(Kz, u, x)) · exp(−H² / (2 · spread(Kz, u, x)²))。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume.centreline_ground_source": {
+    "en": "Under the Gaussian plume dispersion ModelAssumptions record for a ground-level source H = 0, at every strictly positive downwind distance x the ground-level centreline concentration equals Q / (π · u · spread(Ky, u, x) · spread(Kz, u, x)).",
+    "zh": "在高斯烟羽扩散模型的 ModelAssumptions 假设记录下，对于地面源 H = 0，任意严格正下风向距离 x 处的地面中心线浓度等于 Q / (π · u · spread(Ky, u, x) · spread(Kz, u, x))。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume.centreline_pos": {
+    "en": "Under the Gaussian plume dispersion ModelAssumptions record, at every strictly positive downwind distance x and any real source height H, the ground-level centreline concentration of the reflected plume is strictly positive.",
+    "zh": "在高斯烟羽扩散模型的 ModelAssumptions 假设记录下，在任意严格正下风向距离 x 与任意实源高 H 处，反射烟羽的地面中心线浓度严格为正。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume.crosswind_integral": {
+    "en": "Under the Gaussian plume dispersion ModelAssumptions record, at every strictly positive downwind distance x and any real source height H and height z, integrating the reflected plume over all crosswind coordinates y yields (Q / u) · (kernel(Kz, H, x / u, z) + kernel(Kz, −H, x / u, z)).",
+    "zh": "在高斯烟羽扩散模型的 ModelAssumptions 假设记录下，在任意严格正下风向距离 x 及任意实源高 H 与高度 z 处，将反射烟羽沿全部侧风坐标 y 积分得到 (Q / u) · (kernel(Kz, H, x / u, z) + kernel(Kz, −H, x / u, z))。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume.plane_flux": {
+    "en": "Under the Gaussian plume dispersion ModelAssumptions record, at every strictly positive downwind distance x and any real source height H, the total advective mass flux of the reflected plume integrated over the upper half-plane z ≥ 0 and all crosswind y equals the source emission rate Q.",
+    "zh": "在高斯烟羽扩散模型的 ModelAssumptions 假设记录下，在任意严格正下风向距离 x 与任意实源高 H 处，反射烟羽在上半平面 z ≥ 0 与全部侧风坐标 y 上的总平流质量通量等于源排放率 Q。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume.spreads_proportional": {
+    "en": "In the Gaussian plume dispersion model with strictly positive constant diffusivities Ky and Kz, the vertical spread equals √(Kz / Ky) times the crosswind spread for any real wind speed u and downwind coordinate x.",
+    "zh": "在常扩散系数 Ky 与 Kz 均严格为正的高斯烟羽扩散模型中，对任意实风速 u 与下风向坐标 x，垂向扩展标准差等于 √(Kz / Ky) 乘以侧风扩展标准差。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume.peak_spread_iff": {
+    "en": "In the Gaussian plume dispersion model with strictly positive wind speed u, vertical diffusivity Kz, source height H, and downwind distance x, the vertical spread equals H / √2 if and only if x equals the peak distance H² · u / (4 · Kz).",
+    "zh": "在风速 u、垂向扩散系数 Kz、源高 H 与下风向距离 x 均严格为正的高斯烟羽扩散模型中，垂向扩展标准差等于 H / √2 当且仅当 x 等于峰值距离 H² · u / (4 · Kz)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume.unique_downwind_maximum": {
+    "en": "Under the Gaussian plume dispersion ModelAssumptions record for a strictly positive source height H, the ground-level centreline concentration at any strictly positive downwind distance x ≠ peakDistance is strictly less than its value at peakDistance.",
+    "zh": "在高斯烟羽扩散模型的 ModelAssumptions 假设记录下，对严格正的源高 H，任意不同于峰值距离 peakDistance 的严格正下风向距离 x 处的地面中心线浓度均严格小于 peakDistance 处的浓度。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume.unit_parameter_witness": {
+    "en": "In the Gaussian plume dispersion model, unit parameters Q = u = Ky = Kz = 1 with source height H = 2 satisfy ModelAssumptions, yield peak distance equal to 1, achieve a strict global maximum of ground-level centreline concentration at x = 1 over all strictly positive distances, and have upper half-plane integral equal to 1 at x = 1.",
+    "zh": "在高斯烟羽扩散模型中，单位参数 Q = u = Ky = Kz = 1 与源高 H = 2 满足 ModelAssumptions，其峰值距离为 1，在所有严格正下风向距离中于 x = 1 处取得地面中心线浓度的严格全局最大值，且在 x = 1 处的上半平面积分为 1。"
+  }
+}

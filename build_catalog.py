@@ -582,7 +582,7 @@ def load_catalog(
     entries = entry_records(src, data, entry_zh)
     domains = domain_rows(list(data["domains"]), entries)
     domain_catalog, statements_en, statements_zh = load_domain_catalog(src, translations)
-    return {
+    payload: dict = {
         "project": data.get("project", "FormalChem"),
         "library": data.get("core_library", "ChemPaperLib"),
         "license": data.get("license", "Apache-2.0"),
@@ -590,15 +590,24 @@ def load_catalog(
         "toolchain": data.get("toolchain", ""),
         "repo": REPO_URL,
         "papers_release_url": PAPERS_RELEASE_URL,
-        "entries": entries,
-        "domains": domains,
-        "groups": group_rows(domains),
-        "boards": board_rows(entries),
-        "roadmap": ROADMAP,
-        "catalog": domain_catalog,
-        "declarations": declaration_index(entries),
-        "stats": stats_of(src, entries, domains),
-    }, statements_en, statements_zh
+    }
+    if (src / "docs" / "ASSUMPTION_LEDGER.md").is_file():
+        payload["assumption_ledger_url"] = f"{REPO_URL}/blob/main/docs/ASSUMPTION_LEDGER.md"
+    if (src / "docs" / "zh-CN" / "ASSUMPTION_LEDGER.md").is_file():
+        payload["assumption_ledger_zh_url"] = f"{REPO_URL}/blob/main/docs/zh-CN/ASSUMPTION_LEDGER.md"
+    payload.update(
+        {
+            "entries": entries,
+            "domains": domains,
+            "groups": group_rows(domains),
+            "boards": board_rows(entries),
+            "roadmap": ROADMAP,
+            "catalog": domain_catalog,
+            "declarations": declaration_index(entries),
+            "stats": stats_of(src, entries, domains),
+        }
+    )
+    return payload, statements_en, statements_zh
 
 
 def undisclosed_axioms(src: Path) -> int:

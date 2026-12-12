@@ -148,6 +148,8 @@ export type Payload = {
   toolchain: string
   repo: string
   papers_release_url?: string
+  assumption_ledger_url?: string
+  assumption_ledger_zh_url?: string
   entries: Entry[]
   domains: Domain[]
   groups: Group[]

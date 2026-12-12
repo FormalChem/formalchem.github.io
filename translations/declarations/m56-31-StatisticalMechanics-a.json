@@ -1,0 +1,578 @@
+{
+  "ChemPaperLib.StatisticalMechanics.IsingChain.model_nonempty": {
+    "en": "The periodic one-dimensional Ising chain model assumptions (positive inverse temperature β with real coupling J and field h) are satisfiable.",
+    "zh": "周期一维伊辛链的模型假设（正逆温度 β 以及实数耦合 J 与外场 h）存在可满足的实例。"
+  },
+  "ChemPaperLib.StatisticalMechanics.IsingChain.configuration_count": {
+    "en": "In the periodic one-dimensional Ising chain, the type of n intervening binary spin sites has exact cardinality 2^n for every natural number n.",
+    "zh": "在周期一维伊辛链中，对任意自然数 n，n 个中间二态自旋格点的构型总数恰好为 2^n。"
+  },
+  "ChemPaperLib.StatisticalMechanics.IsingChain.partition_energy_shells": {
+    "en": "In the periodic one-dimensional Ising chain, the canonical partition function for n + 1 sites equals the sum over all realized chain energies E of each microcanonical energy-shell cardinality multiplied by exp(-βE).",
+    "zh": "在周期一维伊辛链中，n + 1 个格点的正则配分函数等于对所有可实现链能量 E 求和的微正则能壳态数乘以 exp(-βE)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.IsingChain.pinned_sum": {
+    "en": "In the periodic one-dimensional Ising chain, summing exp(-βE) over all n intervening spin configurations between fixed endpoint spins i and j equals the (i, j) entry of the (n + 1)-th power of the 2×2 transfer matrix.",
+    "zh": "在周期一维伊辛链中，固定两端自旋 i 和 j 并对全部 n 个中间自旋构型求 exp(-βE) 的和，等于 2×2 转移矩阵的 n + 1 次幂的第 (i, j) 个矩阵元。"
+  },
+  "ChemPaperLib.StatisticalMechanics.IsingChain.partition_trace": {
+    "en": "In the periodic one-dimensional Ising chain, the canonical partition function for n + 1 sites equals the trace of the (n + 1)-th power of the transfer matrix.",
+    "zh": "在周期一维伊辛链中，n + 1 个格点的正则配分函数等于转移矩阵 n + 1 次幂的迹。"
+  },
+  "ChemPaperLib.StatisticalMechanics.IsingChain.spectral_gap": {
+    "en": "For every real β, J, and h in the periodic one-dimensional Ising chain, the smaller transfer-matrix eigenvalue satisfies |λ₋| strictly less than the larger eigenvalue λ₊.",
+    "zh": "在周期一维伊辛链中，对任意实数 β、J 与 h，转移矩阵的较小特征值满足 |λ₋| 严格小于较大特征值 λ₊。"
+  },
+  "ChemPaperLib.StatisticalMechanics.IsingChain.trace_powers": {
+    "en": "For every natural number n in the periodic one-dimensional Ising chain, the trace of the n-th power of the transfer matrix equals λ₊^n + λ₋^n.",
+    "zh": "在周期一维伊辛链中，对任意自然数 n，转移矩阵 n 次幂的迹等于 λ₊^n + λ₋^n。"
+  },
+  "ChemPaperLib.StatisticalMechanics.IsingChain.partition_eigenvalues": {
+    "en": "In the periodic one-dimensional Ising chain, the canonical partition function for n + 1 sites equals λ₊^(n + 1) + λ₋^(n + 1).",
+    "zh": "在周期一维伊辛链中，n + 1 个格点的正则配分函数等于 λ₊^(n + 1) + λ₋^(n + 1)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.IsingChain.characteristic_roots": {
+    "en": "In the periodic one-dimensional Ising chain, a real number x is a root of the transfer matrix's characteristic polynomial if and only if x equals λ₊ or λ₋.",
+    "zh": "在周期一维伊辛链中，实数 x 是转移矩阵特征多项式的根当且仅当 x 等于 λ₊ 或 λ₋。"
+  },
+  "ChemPaperLib.StatisticalMechanics.IsingChain.free_energy_limit": {
+    "en": "Under the periodic one-dimensional Ising chain ModelAssumptions, the free energy per site -β⁻¹ · log(Z_n) / (n + 1) converges to -β⁻¹ · log(λ₊) as n tends to infinity.",
+    "zh": "在周期一维伊辛链的 ModelAssumptions 下，当 n 趋于无穷时，单格点自由能 -β⁻¹ · log(Z_n) / (n + 1) 收敛于 -β⁻¹ · log(λ₊)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.IsingChain.correlation_configuration_sum": {
+    "en": "At zero external field in the periodic one-dimensional Ising chain, the transfer-matrix spin correlation across arcs of lengths r + 1 and k + 1 equals the configuration-sum Gibbs expectation over the two pinned arcs divided by the partition function for r + k + 2 sites.",
+    "zh": "在零外场的周期一维伊辛链中，跨越长度 r + 1 与 k + 1 两段弧的转移矩阵自旋关联等于两段固定端弧上构型加权和之比于 r + k + 2 个格点的配分函数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.IsingChain.finite_correlation": {
+    "en": "At zero external field in the periodic one-dimensional Ising chain, the two-spin correlation for complementary arc lengths r and k equals (tanh(βJ)^r + tanh(βJ)^k) / (1 + tanh(βJ)^(r + k)).",
+    "zh": "在零外场的周期一维伊辛链中，互补弧长为 r 与 k 的两自旋关联等于 (tanh(βJ)^r + tanh(βJ)^k) / (1 + tanh(βJ)^(r + k))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.IsingChain.bulk_correlation": {
+    "en": "At zero external field in the periodic one-dimensional Ising chain, as the complementary arc length k tends to infinity for fixed separation r, the two-spin correlation converges to tanh(βJ)^r.",
+    "zh": "在零外场的周期一维伊辛链中，固定间距 r 并令互补弧长 k 趋于无穷时，两自旋关联收敛于 tanh(βJ)^r。"
+  },
+  "ChemPaperLib.StatisticalMechanics.IsingChain.correlation_decay": {
+    "en": "At zero external field in the periodic one-dimensional Ising chain, the bulk spin correlation tanh(βJ)^r tends to 0 as the separation r tends to infinity.",
+    "zh": "在零外场的周期一维伊辛链中，随着间距 r 趋于无穷，体相自旋关联 tanh(βJ)^r 趋于 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.IsingChain.correlation_length": {
+    "en": "In the periodic one-dimensional Ising chain at zero field, whenever tanh(βJ) ≠ 0, there exists a positive correlation length ξ such that |tanh(βJ)^r| = exp(-r / ξ) for every natural number r.",
+    "zh": "在零外场的周期一维伊辛链中，只要 tanh(βJ) ≠ 0，就存在正关联长度 ξ，使得对任意自然数 r 都有 |tanh(βJ)^r| = exp(-r / ξ)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.IsingChain.free_energy_analytic": {
+    "en": "In the periodic one-dimensional Ising chain, if parameter functions b, j, and h are real-analytic at x with b(x) positive, then the thermodynamic free energy per site y ↦ freeEnergy(b(y), j(y), h(y)) is real-analytic at x.",
+    "zh": "在周期一维伊辛链中，若参数函数 b、j、h 在 x 处实解析且 b(x) 为正，则热力学单格点自由能 y ↦ freeEnergy(b(y), j(y), h(y)) 在 x 处实解析。"
+  },
+  "ChemPaperLib.StatisticalMechanics.IsingChain.zero_field_temperature_analytic": {
+    "en": "For any coupling J and any positive temperature T in the periodic one-dimensional Ising chain, the zero-field free energy per site t ↦ freeEnergy(t⁻¹, J, 0) is real-analytic at T.",
+    "zh": "在周期一维伊辛链中，对任意耦合 J 与任意正温度 T，零场单格点自由能 t ↦ freeEnergy(t⁻¹, J, 0) 在 T 处实解析。"
+  },
+  "ChemPaperLib.StatisticalMechanics.IsingChain.spontaneous_magnetization": {
+    "en": "For any positive inverse temperature β and real coupling J in the periodic one-dimensional Ising chain, the magnetization -d(freeEnergy)/dh vanishes as the external field h approaches 0 from above.",
+    "zh": "在周期一维伊辛链中，对任意正逆温度 β 与实数耦合 J，当外场 h 从上方趋于 0 时，磁化强度 -d(freeEnergy)/dh 收敛于 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BrownianLangevin.model_nonempty": {
+    "en": "The stationary one-dimensional Langevin Brownian motion ModelAssumptions (positive k, T, m, γ, noise strength Γ, and an equilibrium velocity second moment satisfying the moment ODE and equipartition) are satisfiable.",
+    "zh": "平稳一维朗之万布朗运动的 ModelAssumptions（正参数 k、T、m、γ，噪声强度 Γ，以及满足二阶矩微分方程与能量均分的平衡速度二阶矩）存在可满足的实例。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BrownianLangevin.fluctuation_dissipation": {
+    "en": "Under the stationary one-dimensional Langevin Brownian motion ModelAssumptions, the noise intensity satisfies the fluctuation-dissipation relation Γ = γ · (kT / m).",
+    "zh": "在平稳一维朗之万布朗运动的 ModelAssumptions 下，噪声强度满足涨落耗散关系 Γ = γ · (kT / m)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BrownianLangevin.covariance_even": {
+    "en": "Under the stationary one-dimensional Langevin Brownian motion ModelAssumptions, the stationary velocity autocovariance is an even function of lag time t.",
+    "zh": "在平稳一维朗之万布朗运动的 ModelAssumptions 下，平稳速度自协方差是时间滞后 t 的偶函数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BrownianLangevin.covariance_zero": {
+    "en": "Under the stationary one-dimensional Langevin Brownian motion ModelAssumptions, the velocity autocovariance at lag 0 equals the equipartition velocity variance kT / m.",
+    "zh": "在平稳一维朗之万布朗运动的 ModelAssumptions 下，零时间滞后的速度自协方差等于能量均分速度方差 kT / m。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BrownianLangevin.covariance_of_nonneg": {
+    "en": "Under the stationary one-dimensional Langevin Brownian motion ModelAssumptions, for every nonnegative lag t, the velocity autocovariance equals (kT / m) · exp(-γt).",
+    "zh": "在平稳一维朗之万布朗运动的 ModelAssumptions 下，对任意非负滞后时间 t，速度自协方差等于 (kT / m) · exp(-γt)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BrownianLangevin.green_kubo": {
+    "en": "Under the stationary one-dimensional Langevin Brownian motion ModelAssumptions, the Green-Kubo integral diffusivity equals the velocity variance divided by the friction rate γ.",
+    "zh": "在平稳一维朗之万布朗运动的 ModelAssumptions 下，格林-久保积分给出的扩散系数等于速度方差除以摩擦率 γ。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BrownianLangevin.einstein_relation": {
+    "en": "Under the stationary one-dimensional Langevin Brownian motion ModelAssumptions, the diffusivity satisfies the Einstein relation D = kT / (mγ).",
+    "zh": "在平稳一维朗之万布朗运动的 ModelAssumptions 下，扩散系数满足爱因斯坦关系 D = kT / (mγ)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BrownianLangevin.stokes_einstein": {
+    "en": "Under the stationary one-dimensional Langevin Brownian motion ModelAssumptions, if the drag coefficient satisfies Stokes's law mγ = 6πηa, then the diffusivity equals kT / (6πηa).",
+    "zh": "在平稳一维朗之万布朗运动的 ModelAssumptions 下，若阻尼系数满足斯托克斯定律 mγ = 6πηa，则扩散系数等于 kT / (6πηa)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BrownianLangevin.diffusivity_pos": {
+    "en": "Under the stationary one-dimensional Langevin Brownian motion ModelAssumptions, the diffusivity is strictly positive.",
+    "zh": "在平稳一维朗之万布朗运动的 ModelAssumptions 下，扩散系数严格为正。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BrownianLangevin.integrated_covariance": {
+    "en": "Under the stationary one-dimensional Langevin Brownian motion ModelAssumptions, for every nonnegative time t, the integral of the velocity autocovariance from 0 to t equals D · (1 - exp(-γt)).",
+    "zh": "在平稳一维朗之万布朗运动的 ModelAssumptions 下，对任意非负时间 t，速度自协方差在 0 到 t 上的积分等于 D · (1 - exp(-γt))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BrownianLangevin.covariance_slice": {
+    "en": "Under the stationary one-dimensional Langevin Brownian motion ModelAssumptions, for any times 0 ≤ s ≤ t, integrating the velocity autocovariance C(s - u) over u from 0 to t yields D · (1 - exp(-γs)) + D · (1 - exp(-γ(t - s))).",
+    "zh": "在平稳一维朗之万布朗运动的 ModelAssumptions 下，对任意满足 0 ≤ s ≤ t 的时间，速度自协方差 C(s - u) 关于 u 在 0 到 t 上的积分等于 D · (1 - exp(-γs)) + D · (1 - exp(-γ(t - s)))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BrownianLangevin.msd_exact": {
+    "en": "Under the stationary one-dimensional Langevin Brownian motion ModelAssumptions, for every nonnegative time t, the mean-squared displacement equals 2D · (t - (1 - exp(-γt)) / γ).",
+    "zh": "在平稳一维朗之万布朗运动的 ModelAssumptions 下，对任意非负时间 t，均方位移精确等于 2D · (t - (1 - exp(-γt)) / γ)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BrownianLangevin.ballistic_limit": {
+    "en": "Under the stationary one-dimensional Langevin Brownian motion ModelAssumptions, the ratio msd(t) / t² converges to the velocity variance kT / m as t approaches 0 from above.",
+    "zh": "在平稳一维朗之万布朗运动的 ModelAssumptions 下，当 t 从上方趋于 0 时，均方位移与 t² 之比收敛于速度方差 kT / m。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BrownianLangevin.diffusive_limit": {
+    "en": "Under the stationary one-dimensional Langevin Brownian motion ModelAssumptions, the ratio msd(t) / t converges to 2D as t tends to infinity.",
+    "zh": "在平稳一维朗之万布朗运动的 ModelAssumptions 下，当 t 趋于无穷时，均方位移与 t 之比收敛于 2D。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BrownianLangevin.msd_derivative": {
+    "en": "Under the stationary one-dimensional Langevin Brownian motion ModelAssumptions, at every positive time t, the time derivative of the mean-squared displacement equals twice the integral of the velocity autocovariance from 0 to t.",
+    "zh": "在平稳一维朗之万布朗运动的 ModelAssumptions 下，对任意正时间 t，均方位移对时间的导数等于速度自协方差在 0 到 t 上积分的两倍。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BrownianLangevin.asymptotic_slope": {
+    "en": "Under the stationary one-dimensional Langevin Brownian motion ModelAssumptions, twice the integrated velocity autocovariance over 0 to t converges to 2D as t tends to infinity.",
+    "zh": "在平稳一维朗之万布朗运动的 ModelAssumptions 下，当 t 趋于无穷时，速度自协方差在 0 到 t 上积分的两倍收敛于 2D。"
+  },
+  "ChemPaperLib.StatisticalMechanics.BrownianLangevin.random_walk_diffusivity": {
+    "en": "Under the stationary one-dimensional Langevin Brownian motion ModelAssumptions, for any positive step duration τ, a discrete random walk with step length √(2Dτ) and time step τ reproduces the Langevin diffusivity D.",
+    "zh": "在平稳一维朗之万布朗运动的 ModelAssumptions 下，对任意正步长时间 τ，步长为 √(2Dτ)、时间步为 τ 的离散随机游走所得扩散系数恰好等于朗之万扩散系数 D。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EinsteinSolid.modelAssumptions_nonempty": {
+    "en": "The Einstein solid ModelAssumptions (a positive number of sites N and positive constants ℏ, ω, and k_B) are satisfiable.",
+    "zh": "爱因斯坦固体模型的 ModelAssumptions（正格点数 N 以及正参数 ℏ、ω 与 k_B）存在可满足的实例。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EinsteinSolid.occupationShell_card": {
+    "en": "Under the Einstein solid ModelAssumptions, the number of 3N-mode harmonic occupation configurations sharing exactly q excitation quanta equals the binomial coefficient C(q + 3N - 1, q).",
+    "zh": "在爱因斯坦固体模型的 ModelAssumptions 下，3N 个谐振模式共有 q 个激发量子的占据构型数等于组合数 C(q + 3N - 1, q)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EinsteinSolid.occupationShell_entropy": {
+    "en": "Under the Einstein solid ModelAssumptions, the microcanonical Boltzmann entropy of the q-quantum occupation shell equals k_B · log C(q + 3N - 1, q).",
+    "zh": "在爱因斯坦固体模型的 ModelAssumptions 下，总量子数为 q 的微正则占据壳层的玻尔兹曼熵等于 k_B · log C(q + 3N - 1, q)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EinsteinSolid.modeSum_shifted": {
+    "en": "Under the Einstein solid ModelAssumptions, for any positive inverse temperature β, the zero-offset single-mode partition sum equals (1 - exp(-βℏω))⁻¹.",
+    "zh": "在爱因斯坦固体模型的 ModelAssumptions 下，对任意正逆温度 β，扣除零点能的单模配分和等于 (1 - exp(-βℏω))⁻¹。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EinsteinSolid.modeSum_absolute": {
+    "en": "Under the Einstein solid ModelAssumptions, for any positive inverse temperature β, the single-mode partition sum including zero-point energy equals exp(-βℏω / 2) / (1 - exp(-βℏω)).",
+    "zh": "在爱因斯坦固体模型的 ModelAssumptions 下，对任意正逆温度 β，含零点能的单模配分和等于 exp(-βℏω / 2) / (1 - exp(-βℏω))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EinsteinSolid.partition_shifted": {
+    "en": "Under the Einstein solid ModelAssumptions, for any positive inverse temperature β, the 3N-mode canonical partition function without zero-point energy equals ((1 - exp(-βℏω))⁻¹)^(3N).",
+    "zh": "在爱因斯坦固体模型的 ModelAssumptions 下，对任意正逆温度 β，不含零点能的 3N 模正则配分函数等于 ((1 - exp(-βℏω))⁻¹)^(3N)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EinsteinSolid.partition_absolute": {
+    "en": "Under the Einstein solid ModelAssumptions, for any positive inverse temperature β, the 3N-mode canonical partition function including zero-point energy equals (exp(-βℏω / 2) / (1 - exp(-βℏω)))^(3N).",
+    "zh": "在爱因斯坦固体模型的 ModelAssumptions 下，对任意正逆温度 β，含零点能的 3N 模正则配分函数等于 (exp(-βℏω / 2) / (1 - exp(-βℏω)))^(3N)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EinsteinSolid.meanEnergy_shifted": {
+    "en": "Under the Einstein solid ModelAssumptions, for any positive inverse temperature β, the zero-offset canonical mean energy equals 3Nℏω / (exp(βℏω) - 1).",
+    "zh": "在爱因斯坦固体模型的 ModelAssumptions 下，对任意正逆温度 β，不含零点能的正则平均能量等于 3Nℏω / (exp(βℏω) - 1)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EinsteinSolid.meanEnergy_absolute": {
+    "en": "Under the Einstein solid ModelAssumptions, for any positive inverse temperature β, the absolute canonical mean energy equals (3 / 2) Nℏω + 3Nℏω / (exp(βℏω) - 1).",
+    "zh": "在爱因斯坦固体模型的 ModelAssumptions 下，对任意正逆温度 β，含零点能的正则平均能量等于 (3 / 2) Nℏω + 3Nℏω / (exp(βℏω) - 1)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EinsteinSolid.meanEnergy_hasDerivAt_temperature": {
+    "en": "Under the Einstein solid ModelAssumptions, at any positive temperature T, the temperature derivative of the absolute mean energy equals 3 N k_B (θ / T)² exp(θ / T) / (exp(θ / T) - 1)² where θ = ℏω / k_B.",
+    "zh": "在爱因斯坦固体模型的 ModelAssumptions 下，对任意正温度 T，绝对平均能量对温度的导数等于 3 N k_B (θ / T)² exp(θ / T) / (exp(θ / T) - 1)²，其中 θ = ℏω / k_B。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EinsteinSolid.heatCapacity_eq": {
+    "en": "Under the Einstein solid ModelAssumptions, at any positive temperature T, the constant-volume heat capacity equals 3 N k_B (θ / T)² exp(θ / T) / (exp(θ / T) - 1)².",
+    "zh": "在爱因斯坦固体模型的 ModelAssumptions 下，对任意正温度 T，定容热容等于 3 N k_B (θ / T)² exp(θ / T) / (exp(θ / T) - 1)²。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EinsteinSolid.heatCapacity_bounds": {
+    "en": "Under the Einstein solid ModelAssumptions, at every positive temperature T, the heat capacity lies strictly between 0 and the classical Dulong-Petit value 3 N k_B.",
+    "zh": "在爱因斯坦固体模型的 ModelAssumptions 下，对任意正温度 T，热容严格大于 0 且严格小于经典杜隆-珀蒂极限值 3 N k_B。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EinsteinSolid.heatCapacity_tendsto_dulongPetit": {
+    "en": "Under the Einstein solid ModelAssumptions, the heat capacity converges to the Dulong-Petit limit 3 N k_B as the temperature T tends to infinity.",
+    "zh": "在爱因斯坦固体模型的 ModelAssumptions 下，当温度 T 趋于无穷时，热容收敛于杜隆-珀蒂极限 3 N k_B。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EinsteinSolid.heatCapacity_lowTemperature_ratio": {
+    "en": "Under the Einstein solid ModelAssumptions, the ratio of the heat capacity to its leading low-temperature term 3 N k_B (θ / T)² exp(-θ / T) converges to 1 as T approaches 0 from above.",
+    "zh": "在爱因斯坦固体模型的 ModelAssumptions 下，当 T 从上方趋于 0 时，热容与其低温主项 3 N k_B (θ / T)² exp(-θ / T) 之比收敛于 1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EinsteinSolid.heatCapacity_tendsto_zero": {
+    "en": "Under the Einstein solid ModelAssumptions, the heat capacity converges to 0 as the temperature T approaches 0 from above.",
+    "zh": "在爱因斯坦固体模型的 ModelAssumptions 下，当温度 T 从上方趋于 0 时，热容收敛于 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.partition_eq": {
+    "en": "In the Planck blackbody radiation model, for positive β, h, and ν, the single-mode photon partition sum equals (1 - exp(-βhν))⁻¹.",
+    "zh": "在普朗克黑体辐射模型中，对正参数 β、h 与 ν，单模光子配分和等于 (1 - exp(-βhν))⁻¹。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.polarization_pair_partition": {
+    "en": "In the Planck blackbody radiation model, for positive β, h, and ν, summing the two-polarization microcanonical oscillator-shell cardinalities weighted by exp(-βhνn) over all total photon numbers n recovers the square of the single-mode partition function.",
+    "zh": "在普朗克黑体辐射模型中，对正参数 β、h 与 ν，将双偏振微正则谐振壳层态数乘以 exp(-βhνn) 并对全部总光子数 n 求和，等于单模配分函数的平方。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.occupation_eq": {
+    "en": "In the Planck blackbody radiation model, for positive β, h, and ν, the canonical mean photon occupation number equals 1 / (exp(βhν) - 1).",
+    "zh": "在普朗克黑体辐射模型中，对正参数 β、h 与 ν，正则平均光子占据数等于 1 / (exp(βhν) - 1)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.occupation_pos": {
+    "en": "In the Planck blackbody radiation model, for positive β, h, and ν, the mean photon occupation number is strictly positive.",
+    "zh": "在普朗克黑体辐射模型中，对正参数 β、h 与 ν，平均光子占据数严格为正。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.occupation_eq_log_deriv": {
+    "en": "In the Planck blackbody radiation model, for positive β, h, and ν, the mean photon occupation number equals -(1 / (hν)) times the derivative of log(partition) with respect to β.",
+    "zh": "在普朗克黑体辐射模型中，对正参数 β、h 与 ν，平均光子占据数等于 -(1 / (hν)) 乘以单模配分函数对数关于 β 的导数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.rayleigh_jeans_limit": {
+    "en": "In the Planck blackbody radiation model, for positive β and h, the product occupation(β, h, ν) · (βhν) converges to 1 as the frequency ν approaches 0 from above, recovering the Rayleigh-Jeans law.",
+    "zh": "在普朗克黑体辐射模型中，对正参数 β 与 h，当频率 ν 从上方趋于 0 时，occupation(β, h, ν) · (βhν) 收敛于 1，给出瑞利-金斯极限。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.wien_tail": {
+    "en": "In the Planck blackbody radiation model, for positive β and h, the ratio occupation(β, h, ν) / exp(-βhν) converges to 1 as the frequency ν tends to infinity, giving the Wien high-frequency tail.",
+    "zh": "在普朗克黑体辐射模型中，对正参数 β 与 h，当频率 ν 趋于无穷时，occupation(β, h, ν) 与 exp(-βhν) 之比收敛于 1，给出维恩高频尾。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.planck_spectrum": {
+    "en": "In the Planck blackbody radiation model, for positive h, k, T, and ν and any real speed c, the spectral energy density equals (8πhν³ / c³) / (exp(hν / (kT)) - 1).",
+    "zh": "在普朗克黑体辐射模型中，对正参数 h、k、T、ν 及任意实数 c，频谱能量密度等于 (8πhν³ / c³) / (exp(hν / (kT)) - 1)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.spectral_scaling": {
+    "en": "In the Planck blackbody radiation model, for positive h, k, T, and ν and any real c, the spectral energy density factors as (8π k³ T³ / (c³ h²)) times the dimensionless profile x³ / (exp(x) - 1) evaluated at x = hν / (kT).",
+    "zh": "在普朗克黑体辐射模型中，对正参数 h、k、T、ν 及任意实数 c，频谱能量密度可分解为 (8π k³ T³ / (c³ h²)) 乘以无量纲谱形函数 x³ / (exp(x) - 1) 在 x = hν / (kT) 处的值。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.profile_hasDerivAt": {
+    "en": "In the Planck blackbody radiation model, at every positive dimensionless frequency x, the derivative of profile(x) = x³ / (exp(x) - 1) equals x² ((3 - x) exp(x) - 3) / (exp(x) - 1)².",
+    "zh": "在普朗克黑体辐射模型中，对任意正无量纲频率 x，谱形函数 profile(x) = x³ / (exp(x) - 1) 的导数为 x² ((3 - x) exp(x) - 3) / (exp(x) - 1)²。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.wien_root_bounds": {
+    "en": "In the Planck blackbody radiation model, the dimensionless Wien peak root wienRoot lies strictly between 2 and 3.",
+    "zh": "在普朗克黑体辐射模型中，无量纲维恩峰值根 wienRoot 严格介于 2 与 3 之间。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.wien_equation": {
+    "en": "In the Planck blackbody radiation model, the dimensionless Wien peak root satisfies (3 - wienRoot) · exp(wienRoot) = 3.",
+    "zh": "在普朗克黑体辐射模型中，无量纲维恩峰值根满足方程 (3 - wienRoot) · exp(wienRoot) = 3。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.wien_equation_exp_neg": {
+    "en": "In the Planck blackbody radiation model, the dimensionless Wien peak root satisfies the equivalent exponential form wienRoot + 3 · exp(-wienRoot) = 3.",
+    "zh": "在普朗克黑体辐射模型中，无量纲维恩峰值根满足等价形式 wienRoot + 3 · exp(-wienRoot) = 3。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.wien_equation_iff": {
+    "en": "In the Planck blackbody radiation model, a positive real number x satisfies (3 - x) · exp(x) = 3 if and only if x equals wienRoot.",
+    "zh": "在普朗克黑体辐射模型中，正实数 x 满足 (3 - x) · exp(x) = 3 当且仅当 x 等于 wienRoot。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.profile_increases": {
+    "en": "In the Planck blackbody radiation model, the dimensionless spectral profile x³ / (exp(x) - 1) is strictly increasing on the half-open interval (0, wienRoot].",
+    "zh": "在普朗克黑体辐射模型中，无量纲谱形函数 x³ / (exp(x) - 1) 在半开区间 (0, wienRoot] 上严格递增。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.profile_decreases": {
+    "en": "In the Planck blackbody radiation model, the dimensionless spectral profile x³ / (exp(x) - 1) is strictly decreasing on the closed ray [wienRoot, ∞).",
+    "zh": "在普朗克黑体辐射模型中，无量纲谱形函数 x³ / (exp(x) - 1) 在闭射线 [wienRoot, ∞) 上严格递减。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.profile_strict_max": {
+    "en": "In the Planck blackbody radiation model, for every positive x ≠ wienRoot, the dimensionless profile value profile(x) is strictly less than profile(wienRoot).",
+    "zh": "在普朗克黑体辐射模型中，对任意满足 x ≠ wienRoot 的正数 x，无量纲谱形值 profile(x) 严格小于 profile(wienRoot)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.peakFrequency_strictMono": {
+    "en": "In the Planck blackbody radiation model, for positive h and k, the Wien peak frequency (wienRoot · k / h) · T is strictly increasing in temperature T.",
+    "zh": "在普朗克黑体辐射模型中，对正参数 h 与 k，维恩峰值频率 (wienRoot · k / h) · T 关于温度 T 严格递增。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.spectrum_strict_max": {
+    "en": "In the Planck blackbody radiation model, for positive h, k, c, T, and ν with ν ≠ peakFrequency(h, k, T), the spectral energy density at ν is strictly less than its value at the Wien peak frequency.",
+    "zh": "在普朗克黑体辐射模型中，对正参数 h、k、c、T 与 ν，只要 ν ≠ peakFrequency(h, k, T)，频率 ν 处的频谱能量密度严格小于维恩峰值频率处的值。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.bose_kernel_series": {
+    "en": "In the Planck blackbody radiation model, for every positive x, the infinite series ∑ₙ exp(-(n + 1)x) over natural numbers n equals 1 / (exp(x) - 1).",
+    "zh": "在普朗克黑体辐射模型中，对任意正数 x，自然数级数 ∑ₙ exp(-(n + 1)x) 等于 1 / (exp(x) - 1)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.integral_cubic_exp": {
+    "en": "In the Planck blackbody radiation model, for every positive a, the improper integral of x³ · exp(-ax) over (0, ∞) equals 6 / a⁴.",
+    "zh": "在普朗克黑体辐射模型中，对任意正数 a，函数 x³ · exp(-ax) 在 (0, ∞) 上的广义积分等于 6 / a⁴。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.profile_integral_series": {
+    "en": "In the Planck blackbody radiation model, the integral of the dimensionless Planck profile x³ / (exp(x) - 1) over (0, ∞) equals 6 times the infinite sum ∑ₙ 1 / (n + 1)⁴.",
+    "zh": "在普朗克黑体辐射模型中，无量纲普朗克谱形函数 x³ / (exp(x) - 1) 在 (0, ∞) 上的积分等于 6 乘以级数 ∑ₙ 1 / (n + 1)⁴。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.profile_integral": {
+    "en": "In the Planck blackbody radiation model, the integral of the dimensionless Planck profile x³ / (exp(x) - 1) over (0, ∞) evaluates to π⁴ / 15.",
+    "zh": "在普朗克黑体辐射模型中，无量纲普朗克谱形函数 x³ / (exp(x) - 1) 在 (0, ∞) 上的积分等于 π⁴ / 15。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.profile_integral_zeta": {
+    "en": "In the Planck blackbody radiation model, the integral of the dimensionless Planck profile over (0, ∞), cast to the complex numbers, equals 6 · ζ(4).",
+    "zh": "在普朗克黑体辐射模型中，无量纲普朗克谱形函数在 (0, ∞) 上的积分嵌入复数后等于 6 · ζ(4)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.totalDensity_scaling": {
+    "en": "In the Planck blackbody radiation model, for positive h, k, and T and any real c, the total cavity energy density equals (8π k⁴ / (c³ h³)) times the dimensionless profile integral times T⁴.",
+    "zh": "在普朗克黑体辐射模型中，对正参数 h、k、T 及任意实数 c，空腔总能量密度等于 (8π k⁴ / (c³ h³)) 乘以无量纲谱形积分再乘以 T⁴。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.stefan_boltzmann_density": {
+    "en": "In the Planck blackbody radiation model, for positive h, k, and T and any real c, the total cavity energy density obeys the Stefan-Boltzmann law (8π⁵ k⁴ / (15 c³ h³)) · T⁴.",
+    "zh": "在普朗克黑体辐射模型中，对正参数 h、k、T 及任意实数 c，空腔总能量密度满足斯特藩-玻尔兹曼定律 (8π⁵ k⁴ / (15 c³ h³)) · T⁴。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.flux_eq_quarter": {
+    "en": "In the Planck blackbody radiation model, for all real h, k, c, and T, the isotropic radiant flux through a plane equals (c / 4) times the total cavity energy density.",
+    "zh": "在普朗克黑体辐射模型中，对任意实数 h、k、c 与 T，各向同性辐射穿过平面的能流密度等于 (c / 4) 乘以空腔总能量密度。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.stefan_boltzmann_flux": {
+    "en": "In the Planck blackbody radiation model, for positive h, k, c, and T, the isotropic radiant flux equals (2π⁵ k⁴ / (15 c² h³)) · T⁴.",
+    "zh": "在普朗克黑体辐射模型中，对正参数 h、k、c 与 T，各向同性辐射能流密度等于 (2π⁵ k⁴ / (15 c² h³)) · T⁴。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.modelAssumptions_nonempty": {
+    "en": "The Planck blackbody radiation ModelAssumptions (positive h, k, c, T and a cavity mode count agreeing with the two-polarization continuum density on positive frequencies) are satisfiable.",
+    "zh": "普朗克黑体辐射模型的 ModelAssumptions（正参数 h、k、c、T 以及在正频率上与双偏振连续模密度一致的空腔模计数函数）存在可满足的实例。"
+  },
+  "ChemPaperLib.StatisticalMechanics.PlanckRadiation.modelAssumptions_bridge": {
+    "en": "Under the Planck blackbody radiation ModelAssumptions, integrating the supplied cavity mode count times the canonical mean energy per mode over all positive frequencies recovers the Stefan-Boltzmann energy density (8π⁵ k⁴ / (15 c³ h³)) · T⁴.",
+    "zh": "在普朗克黑体辐射模型的 ModelAssumptions 下，将给定的空腔模计数与单模正则平均能量之积在全体正频率上积分，恰好得到斯特藩-玻尔兹曼能量密度 (8π⁵ k⁴ / (15 c³ h³)) · T⁴。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.structureFactor_eq_integral": {
+    "en": "In the homogeneous fluid structure-factor model, the static structure factor S(k) equals 1 + ρ ∫ exp(-i · x·k) (g(x) - 1) dx by definition.",
+    "zh": "在均匀流体静态结构因子模型中，静态结构因子 S(k) 按定义等于 1 + ρ ∫ exp(-i · x·k) (g(x) - 1) dx。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.structureFactor_fourier": {
+    "en": "In the homogeneous fluid structure-factor model, S(k) equals 1 + ρ times the cycle-frequency Fourier transform of the total correlation g - 1 evaluated at (2π)⁻¹ k.",
+    "zh": "在均匀流体静态结构因子模型中，S(k) 等于 1 + ρ 乘以总关联函数 g - 1 在 (2π)⁻¹ k 处的傅里叶变换。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.structureFactor_even": {
+    "en": "In the homogeneous fluid structure-factor model, if the pair distribution function satisfies inversion symmetry g(-x) = g(x) for all x, then S(-k) = S(k) for every wave vector k.",
+    "zh": "在均匀流体静态结构因子模型中，若对分布函数对所有 x 满足反演对称 g(-x) = g(x)，则对任意波矢 k 都有 S(-k) = S(k)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.structureFactor_real": {
+    "en": "In the homogeneous fluid structure-factor model, if g(-x) = g(x) for all x, then the static structure factor S(k) has zero imaginary part for every wave vector k.",
+    "zh": "在均匀流体静态结构因子模型中，若对所有 x 都有 g(-x) = g(x)，则静态结构因子 S(k) 对任意波矢 k 的虚部均为 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.structureFactor_idealGas": {
+    "en": "In the homogeneous fluid structure-factor model, an ideal gas with constant pair distribution g ≡ 1 has static structure factor S(k) = 1 for every density ρ and wave vector k.",
+    "zh": "在均匀流体静态结构因子模型中，对分布函数恒为 1 的理想气体在任意密度 ρ 与波矢 k 下均有静态结构因子 S(k) = 1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.structureFactor_zero": {
+    "en": "In the homogeneous fluid structure-factor model, the zero-wave-vector static structure factor S(0) equals the real number 1 + ρ ∫ (g(x) - 1) dx embedded in the complex numbers.",
+    "zh": "在均匀流体静态结构因子模型中，零波矢静态结构因子 S(0) 等于实数 1 + ρ ∫ (g(x) - 1) dx 嵌入复数后的值。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.structureFactor_tendsto_zeroWave": {
+    "en": "In the homogeneous fluid structure-factor model, if the total correlation g - 1 is integrable on three-dimensional space, then S(k) converges to S(0) as the wave vector k tends to 0.",
+    "zh": "在均匀流体静态结构因子模型中，若总关联函数 g - 1 在三维空间上可积，则当波矢 k 趋于 0 时，S(k) 收敛于 S(0)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.structureFactor_highWave": {
+    "en": "In the homogeneous fluid structure-factor model, the static structure factor S(k) converges to 1 along the cocompact filter as k escapes every bounded region.",
+    "zh": "在均匀流体静态结构因子模型中，当波矢 k 沿余紧滤子逃逸一切有界区域时，静态结构因子 S(k) 收敛于 1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.structureFactor_of_norm_tendsto_atTop": {
+    "en": "In the homogeneous fluid structure-factor model, along any filter on which the wave-vector norm ‖k(i)‖ tends to infinity, S(k(i)) converges to 1.",
+    "zh": "在均匀流体静态结构因子模型中，沿任意使波矢模长 ‖k(i)‖ 趋于无穷的滤子，S(k(i)) 收敛于 1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.pairDistribution_tendsto_one": {
+    "en": "In the homogeneous fluid structure-factor model, if the radial total correlation g(r) - 1 tends to 0 as r tends to infinity, then the pair distribution g(r) tends to 1.",
+    "zh": "在均匀流体静态结构因子模型中，若径向总关联 g(r) - 1 在 r 趋于无穷时趋于 0，则对分布函数 g(r) 趋于 1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.pairDistribution_of_cluster": {
+    "en": "In the homogeneous fluid structure-factor model, for positive density ρ, if the pair density ρ² g(r) tends to ρ² as r tends to infinity, then g(r) tends to 1.",
+    "zh": "在均匀流体静态结构因子模型中，对正密度 ρ，若两体密度 ρ² g(r) 在 r 趋于无穷时趋于 ρ²，则 g(r) 趋于 1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.pairDistribution_of_monotone_tail": {
+    "en": "In the homogeneous fluid structure-factor model, if r² (g(r) - 1) is integrable on (0, ∞) and g is either monotone or antitone on (b, ∞) for some b, then g(r) converges to 1 as r tends to infinity.",
+    "zh": "在均匀流体静态结构因子模型中，若 r² (g(r) - 1) 在 (0, ∞) 上可积且存在 b 使 g 在 (b, ∞) 上单调递增或单调递减，则当 r 趋于无穷时 g(r) 收敛于 1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.canonical_from_shells": {
+    "en": "In the homogeneous fluid structure-factor model, grouping a finite state set by its energy fibers yields the same canonical Boltzmann sum as summing exp(-β E(x)) over all states.",
+    "zh": "在均匀流体静态结构因子模型中，将有限态集按微正则能壳分组加权求和与直接对全部态求 exp(-β E(x)) 之和相等。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.grandPartition_eq_tsum": {
+    "en": "In the homogeneous fluid structure-factor model, the grand partition function equals the infinite series ∑ₙ exp(βμn) Z(n) over all nonnegative particle numbers n.",
+    "zh": "在均匀流体静态结构因子模型中，巨配分函数等于对全部非负粒子数 n 求和的无穷级数 ∑ₙ exp(βμn) Z(n)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.grandPartition_from_shells": {
+    "en": "In the homogeneous fluid structure-factor model, the grand partition function built from finite-sector canonical sums equals the series over n of exp(βμn) times the microcanonical energy-shell sum of sector n.",
+    "zh": "在均匀流体静态结构因子模型中，由有限粒子数扇区正则和构成的巨配分函数等于对 n 求和的 exp(βμn) 乘以第 n 扇区微正则能壳加权和。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.log_grandPartition_hasDerivAt": {
+    "en": "In the homogeneous fluid structure-factor model, under GrandDomain(Z, β, b) and chemical potential μ strictly less than b, the derivative of log(Ξ(μ)) with respect to μ equals β times the mean particle number.",
+    "zh": "在均匀流体静态结构因子模型中，在 GrandDomain(Z, β, b) 条件且化学势 μ 严格小于 b 时，巨配分函数对数 log(Ξ(μ)) 关于 μ 的导数等于 β 乘以平均粒子数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.meanNumber_hasDerivAt": {
+    "en": "In the homogeneous fluid structure-factor model, under GrandDomain(Z, β, b) and chemical potential μ strictly less than b, the derivative of the mean particle number with respect to μ equals β times the particle-number variance.",
+    "zh": "在均匀流体静态结构因子模型中，在 GrandDomain(Z, β, b) 条件且化学势 μ 严格小于 b 时，平均粒子数关于 μ 的导数等于 β 乘以粒子数方差。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.log_grandPartition_secondDeriv": {
+    "en": "In the homogeneous fluid structure-factor model, under GrandDomain(Z, β, b) and chemical potential μ strictly less than b, the second derivative of log(Ξ(μ)) with respect to μ equals β² times the particle-number variance.",
+    "zh": "在均匀流体静态结构因子模型中，在 GrandDomain(Z, β, b) 条件且化学势 μ 严格小于 b 时，log(Ξ(μ)) 关于 μ 的二阶导数等于 β² 乘以粒子数方差。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.fluctuation_response": {
+    "en": "In the homogeneous fluid structure-factor model, under GrandDomain(Z, β, b) with μ strictly less than b and k_B T β = 1, the particle-number variance equals k_B T times the μ-derivative of the mean particle number.",
+    "zh": "在均匀流体静态结构因子模型中，在 GrandDomain(Z, β, b)、μ 严格小于 b 且 k_B T β = 1 的条件下，粒子数方差等于 k_B T 乘以平均粒子数对 μ 的导数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.modelAssumptions_nonempty": {
+    "en": "The homogeneous fluid structure-factor ModelAssumptions (combining positive temperature, Boltzmann constant, density, volume, a GrandDomain, integrable correlation, Gibbs-Duhem response, and the pair-count identity) are satisfiable.",
+    "zh": "均匀流体静态结构因子模型的 ModelAssumptions（包含正温度、玻尔兹曼常数、密度、体积、GrandDomain 条件、可积关联、吉布斯-杜亥姆响应与对计数恒等式）存在可满足的实例。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.compressibility_sum_rule": {
+    "en": "Under the homogeneous fluid structure-factor ModelAssumptions, S(0) equals the relative particle-number variance Var(N) / E[N] (as a complex number), and Var(N) / E[N] equals ρ k_B T κ.",
+    "zh": "在均匀流体静态结构因子模型的 ModelAssumptions 下，S(0) 等于相对粒子数方差 Var(N) / E[N]（嵌入复数），且 Var(N) / E[N] 等于 ρ k_B T κ。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.compressibility_limit": {
+    "en": "Under the homogeneous fluid structure-factor ModelAssumptions, the static structure factor S(k) converges to the compressibility limit ρ k_B T κ as the wave vector k tends to 0.",
+    "zh": "在均匀流体静态结构因子模型的 ModelAssumptions 下，当波矢 k 趋于 0 时，静态结构因子 S(k) 收敛于等温压缩率极限 ρ k_B T κ。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.zeroWave_pos": {
+    "en": "Under the homogeneous fluid structure-factor ModelAssumptions, if the isothermal compressibility κ is strictly positive, then the real part of S(0) is strictly positive.",
+    "zh": "在均匀流体静态结构因子模型的 ModelAssumptions 下，若等温压缩率 κ 严格为正，则 S(0) 的实部严格为正。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.ideal_compressibility": {
+    "en": "Under the homogeneous fluid structure-factor ModelAssumptions, if the isothermal compressibility equals the ideal-gas value κ = 1 / (ρ k_B T), then S(0) = 1.",
+    "zh": "在均匀流体静态结构因子模型的 ModelAssumptions 下，若等温压缩率等于理想气体值 κ = 1 / (ρ k_B T)，则 S(0) = 1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.radial_integrable_iff": {
+    "en": "In the homogeneous fluid structure-factor model, a radial function x ↦ h(‖x‖) is integrable on three-dimensional space if and only if r ↦ r² h(r) is integrable on (0, ∞).",
+    "zh": "在均匀流体静态结构因子模型中，径向函数 x ↦ h(‖x‖) 在三维空间上可积当且仅当 r ↦ r² h(r) 在 (0, ∞) 上可积。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.structureFactor_spherical": {
+    "en": "In the homogeneous fluid structure-factor model, for a radial pair distribution g with r² (g(r) - 1) integrable on (0, ∞) and any wave vector k with positive norm, S(k) equals 1 + 4πρ ∫₀^∞ r² (sin(‖k‖r) / (‖k‖r)) (g(r) - 1) dr.",
+    "zh": "在均匀流体静态结构因子模型中，对满足 r² (g(r) - 1) 在 (0, ∞) 上可积的径向对分布 g 及任意非零波矢 k，S(k) 等于 1 + 4πρ ∫₀^∞ r² (sin(‖k‖r) / (‖k‖r)) (g(r) - 1) dr。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.yukawa_decorrelation": {
+    "en": "In the homogeneous fluid structure-factor model, for any amplitude A and positive correlation length ξ, the Yukawa pair distribution 1 + A · exp(-r / ξ) / r converges to 1 as r tends to infinity.",
+    "zh": "在均匀流体静态结构因子模型中，对任意振幅 A 与正关联长度 ξ，汤川对分布函数 1 + A · exp(-r / ξ) / r 在 r 趋于无穷时收敛于 1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.StructureFactor.yukawa_structureFactor": {
+    "en": "In the homogeneous fluid structure-factor model, for any real ρ and A, positive correlation length ξ, and every wave vector k including k = 0, the Yukawa pair distribution produces the Ornstein-Zernike Lorentzian structure factor 1 + 4πρA / (‖k‖² + ξ⁻²).",
+    "zh": "在均匀流体静态结构因子模型中，对任意实数 ρ、A、正关联长度 ξ 以及任意波矢 k（含 k = 0），汤川对分布对应的静态结构因子为奥恩斯坦-泽尔尼克洛伦兹形式 1 + 4πρA / (‖k‖² + ξ⁻²)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.modelAssumptions_nonempty": {
+    "en": "The two-level spin system ModelAssumptions (a positive spin count N, positive energy gap Δ, and positive Boltzmann constant k) are satisfiable.",
+    "zh": "二能级自旋系统的 ModelAssumptions（正自旋数 N、正能隙 Δ 与正玻尔兹曼常数 k）存在可满足的实例。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.singlePartition_eq": {
+    "en": "In the two-level spin system, for any real gap Δ and inverse temperature β, the single-spin canonical partition function equals 1 + exp(-βΔ).",
+    "zh": "在二能级自旋系统中，对任意实数能隙 Δ 与逆温度 β，单自旋正则配分函数等于 1 + exp(-βΔ)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.partition_eq": {
+    "en": "In the two-level spin system, for any natural number N and real Δ and β, the N-spin canonical partition function equals (1 + exp(-βΔ))^N.",
+    "zh": "在二能级自旋系统中，对任意自然数 N 与实数 Δ、β，N 个独立自旋的正则配分函数等于 (1 + exp(-βΔ))^N。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.level_probabilities": {
+    "en": "In the two-level spin system, the canonical ground-state probability is 1 / (1 + exp(-βΔ)) and the excited-state probability is exp(-βΔ) / (1 + exp(-βΔ)).",
+    "zh": "在二能级自旋系统中，正则基态概率为 1 / (1 + exp(-βΔ))，激发态概率为 exp(-βΔ) / (1 + exp(-βΔ))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.population_ratio": {
+    "en": "In the two-level spin system, the ratio of excited-state probability to ground-state probability equals the Boltzmann factor exp(-βΔ).",
+    "zh": "在二能级自旋系统中，激发态概率与基态概率之比等于玻尔兹曼因子 exp(-βΔ)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.meanEnergy_eq_population": {
+    "en": "In the two-level spin system, the canonical mean energy equals NΔ times the single-spin excited-state probability.",
+    "zh": "在二能级自旋系统中，正则平均能量等于 NΔ 乘以单自旋激发态概率。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.logPartition_hasDerivAt": {
+    "en": "In the two-level spin system, for any N, Δ, and β, the derivative of log(partition) with respect to β equals minus the canonical mean energy.",
+    "zh": "在二能级自旋系统中，对任意 N、Δ 与 β，配分函数对数关于 β 的导数等于负的正则平均能量。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.canonicalEntropy_eq_gibbs": {
+    "en": "In the two-level spin system, the canonical thermodynamic entropy k (log Z + βE) equals the Gibbs-Shannon formula -Nk (p₀ log p₀ + p₁ log p₁).",
+    "zh": "在二能级自旋系统中，正则热力学熵 k (log Z + βE) 等于吉布斯-香农熵公式 -Nk (p₀ log p₀ + p₁ log p₁)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.meanEnergy_temperature_hasDerivAt": {
+    "en": "Under the two-level spin system ModelAssumptions, at every positive temperature T, the temperature derivative of the canonical mean energy equals the Schottky heat capacity.",
+    "zh": "在二能级自旋系统的 ModelAssumptions 下，对任意正温度 T，正则平均能量对温度的导数等于肖特基热容。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.schottky_cosh": {
+    "en": "In the two-level spin system, the dimensionless Schottky heat-capacity function x² exp(x) / (1 + exp(x))² equals (x / (2 cosh(x / 2)))² for every real x.",
+    "zh": "在二能级自旋系统中，无量纲肖特基热容函数 x² exp(x) / (1 + exp(x))² 对任意实数 x 都等于 (x / (2 cosh(x / 2)))²。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.heatCapacity_pos": {
+    "en": "Under the two-level spin system ModelAssumptions, the heat capacity is strictly positive at every positive temperature T.",
+    "zh": "在二能级自旋系统的 ModelAssumptions 下，热容在任意正温度 T 下均严格为正。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.heatCapacity_cold_limit": {
+    "en": "Under the two-level spin system ModelAssumptions, the heat capacity converges to 0 as the temperature T approaches 0 from above.",
+    "zh": "在二能级自旋系统的 ModelAssumptions 下，当温度 T 从上方趋于 0 时，热容收敛于 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.heatCapacity_cold_asymptotic": {
+    "en": "Under the two-level spin system ModelAssumptions, the ratio of the heat capacity to (T_Δ / T)² exp(-T_Δ / T) converges to Nk as T approaches 0 from above, where T_Δ = Δ / k.",
+    "zh": "在二能级自旋系统的 ModelAssumptions 下，当 T 从上方趋于 0 时，热容与 (T_Δ / T)² exp(-T_Δ / T) 之比收敛于 Nk，其中 T_Δ = Δ / k。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.heatCapacity_hot_limit": {
+    "en": "Under the two-level spin system ModelAssumptions, the heat capacity converges to 0 as the temperature T tends to infinity.",
+    "zh": "在二能级自旋系统的 ModelAssumptions 下，当温度 T 趋于无穷时，热容收敛于 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.heatCapacity_hot_asymptotic": {
+    "en": "Under the two-level spin system ModelAssumptions, T² times the heat capacity converges to N k T_Δ² / 4 as the temperature T tends to infinity.",
+    "zh": "在二能级自旋系统的 ModelAssumptions 下，当温度 T 趋于无穷时，T² 与热容之积收敛于 N k T_Δ² / 4。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.schottky_hasDerivAt": {
+    "en": "In the two-level spin system, for every real x, the derivative of the dimensionless Schottky function equals (x exp(x) / (1 + exp(x))³) · peakEquation(x).",
+    "zh": "在二能级自旋系统中，对任意实数 x，无量纲肖特基函数的导数等于 (x exp(x) / (1 + exp(x))³) · peakEquation(x)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.schottky_stationary_iff": {
+    "en": "In the two-level spin system, for any positive x, the derivative of the dimensionless Schottky function vanishes at x if and only if peakEquation(x) = 0.",
+    "zh": "在二能级自旋系统中，对任意正数 x，无量纲肖特基函数的导数在 x 处为零当且仅当 peakEquation(x) = 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.peakEquation_iff_coth": {
+    "en": "In the two-level spin system, for any positive x, peakEquation(x) = 0 holds if and only if x / 2 = cosh(x / 2) / sinh(x / 2).",
+    "zh": "在二能级自旋系统中，对任意正数 x，peakEquation(x) = 0 成立当且仅当 x / 2 = cosh(x / 2) / sinh(x / 2)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.peakEquation_iff_exp": {
+    "en": "In the two-level spin system, for any x strictly greater than 2, peakEquation(x) = 0 holds if and only if exp(x) = (x + 2) / (x - 2).",
+    "zh": "在二能级自旋系统中，对任意严格大于 2 的 x，peakEquation(x) = 0 成立当且仅当 exp(x) = (x + 2) / (x - 2)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.schottky_unique_root": {
+    "en": "In the two-level spin system, peakEquation(x) = 0 has a unique positive root x, and this root lies strictly between 23 / 10 and 5 / 2.",
+    "zh": "在二能级自旋系统中，方程 peakEquation(x) = 0 存在唯一正根 x，且该根严格介于 23 / 10 与 5 / 2 之间。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.schottky_anomaly": {
+    "en": "Under the two-level spin system ModelAssumptions, there exists a root r strictly between 23 / 10 and 5 / 2 of peakEquation such that T* = Δ / (kr) is positive, the heat capacity is strictly increasing on (0, T*] and strictly decreasing on [T*, ∞), and T* is its unique strict global maximum on positive temperatures.",
+    "zh": "在二能级自旋系统的 ModelAssumptions 下，存在严格介于 23 / 10 与 5 / 2 之间的 peakEquation 根 r，使 T* = Δ / (kr) 为正，热容在 (0, T*] 上严格递增、在 [T*, ∞) 上严格递减，且 T* 是其在全体正温度上的唯一严格全局最大值点。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.configuration_energy": {
+    "en": "In the two-level spin system, the additive energy of any N-spin configuration equals the number of excited spins multiplied by the gap Δ.",
+    "zh": "在二能级自旋系统中，任意 N 自旋构型的加和总能量等于激发态自旋个数乘以能隙 Δ。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.multiplicity": {
+    "en": "In the two-level spin system, for any positive gap Δ and natural numbers N and n, the microcanonical energy shell at energy nΔ has exact cardinality C(N, n).",
+    "zh": "在二能级自旋系统中，对任意正能隙 Δ 与自然数 N、n，能量为 nΔ 的微正则能壳态数恰好等于组合数 C(N, n)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.shellEntropy_eq": {
+    "en": "In the two-level spin system, for any positive gap Δ and n ≤ N, the Boltzmann entropy of the n-excitation microcanonical shell equals k · log C(N, n).",
+    "zh": "在二能级自旋系统中，对任意正能隙 Δ 且 n ≤ N，含 n 个激发自旋的微正则能壳玻尔兹曼熵等于 k · log C(N, n)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.multiplicity_symmetric": {
+    "en": "In the two-level spin system, for every n ≤ N, the microcanonical shell multiplicity is symmetric under population inversion: C(N, n) = C(N, N - n).",
+    "zh": "在二能级自旋系统中，对任意 n ≤ N，微正则能壳简并度关于粒子数反转对称，即 C(N, n) = C(N, N - n)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.multiplicity_increasing": {
+    "en": "In the two-level spin system, the shell multiplicity n ↦ C(N, n) is strictly increasing on natural numbers n ≤ ⌊N / 2⌋.",
+    "zh": "在二能级自旋系统中，能壳简并度 n ↦ C(N, n) 在满足 n ≤ ⌊N / 2⌋ 的自然数上严格递增。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.multiplicity_central_max": {
+    "en": "In the two-level spin system, for all natural numbers N and n, the shell multiplicity C(N, n) is at most the central binomial coefficient C(N, ⌊N / 2⌋).",
+    "zh": "在二能级自旋系统中，对任意自然数 N 与 n，能壳简并度 C(N, n) 不超过中心二项式系数 C(N, ⌊N / 2⌋)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.multiplicity_decreasing": {
+    "en": "In the two-level spin system, the shell multiplicity n ↦ C(N, n) is strictly decreasing on natural numbers n in the closed range [N - ⌊N / 2⌋, N].",
+    "zh": "在二能级自旋系统中，能壳简并度 n ↦ C(N, n) 在闭区间 [N - ⌊N / 2⌋, N] 内的自然数上严格递减。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.entropyPerSpin_eq": {
+    "en": "In the two-level spin system, the smooth entropy per spin equals -k (u log u + (1 - u) log(1 - u)) for all real k and u.",
+    "zh": "在二能级自旋系统中，对任意实数 k 与 u，单自旋连续熵等于 -k (u log u + (1 - u) log(1 - u))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.entropyPerSpin_hasDerivAt": {
+    "en": "In the two-level spin system, for any excitation fraction u strictly between 0 and 1, the derivative of the entropy per spin with respect to u equals k · log((1 - u) / u).",
+    "zh": "在二能级自旋系统中，对任意严格介于 0 与 1 之间的激发分数 u，单自旋熵关于 u 的导数等于 k · log((1 - u) / u)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.entropyAtEnergy_hasDerivAt": {
+    "en": "Under the two-level spin system ModelAssumptions, whenever the normalized energy u = E / (NΔ) lies strictly between 0 and 1, the derivative of the extensive entropy S(E) with respect to E equals the inverse temperature (k / Δ) · log((1 - u) / u).",
+    "zh": "在二能级自旋系统的 ModelAssumptions 下，只要归一化能量 u = E / (NΔ) 严格介于 0 与 1 之间，广延熵 S(E) 关于总能量 E 的导数等于逆温度 (k / Δ) · log((1 - u) / u)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.inverseTemperature_eq_entropy_deriv": {
+    "en": "Under the two-level spin system ModelAssumptions, for any excitation fraction u strictly between 0 and 1, the inverse temperature equals (1 / Δ) times the derivative of the entropy per spin at u.",
+    "zh": "在二能级自旋系统的 ModelAssumptions 下，对任意严格介于 0 与 1 之间的激发分数 u，逆温度等于 (1 / Δ) 乘以单自旋熵在 u 处的导数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.temperature_below_half": {
+    "en": "Under the two-level spin system ModelAssumptions, for every excitation fraction u strictly between 0 and 1 / 2, both the inverse temperature and the absolute temperature are strictly positive.",
+    "zh": "在二能级自旋系统的 ModelAssumptions 下，对任意严格介于 0 与 1 / 2 之间的激发分数 u，逆温度与绝对温度均严格为正。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.entropy_maximum": {
+    "en": "Under the two-level spin system ModelAssumptions, at half excitation u = 1 / 2, the inverse temperature is 0, the entropy per spin equals k log 2, and every real u ≠ 1 / 2 has strictly smaller entropy per spin.",
+    "zh": "在二能级自旋系统的 ModelAssumptions 下，在半激发分数 u = 1 / 2 处，逆温度为 0，单自旋熵等于 k log 2，且对任意实数 u ≠ 1 / 2 单自旋熵均严格更小。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.temperature_under_inversion": {
+    "en": "Under the two-level spin system ModelAssumptions, for every population-inverted excitation fraction u strictly between 1 / 2 and 1, both the inverse temperature and the absolute temperature are strictly negative.",
+    "zh": "在二能级自旋系统的 ModelAssumptions 下，对任意处于粒子数反转区间 (1 / 2, 1) 内的激发分数 u，逆温度与绝对温度均严格为负。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TwoLevelSystem.entropyAtEnergy_monotonicity": {
+    "en": "Under the two-level spin system ModelAssumptions, the extensive entropy S(E) is strictly increasing on the closed interval [0, NΔ / 2] and strictly decreasing on the closed interval [NΔ / 2, NΔ].",
+    "zh": "在二能级自旋系统的 ModelAssumptions 下，广延熵 S(E) 在闭区间 [0, NΔ / 2] 上严格递增，在闭区间 [NΔ / 2, NΔ] 上严格递减。"
+  }
+}

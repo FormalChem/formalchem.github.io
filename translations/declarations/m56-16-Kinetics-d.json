@@ -1,0 +1,166 @@
+{
+  "ChemPaperLib.Kinetics.OscillatoryInstability.positive_equilibrium_jacobian": {
+    "en": "Under the homogeneous Brusselator model assumptions (ModelAssumptions), a concentration state is a zero of the dimensionless vector field if and only if it equals the steady state (A, B/A), both steady-state concentrations are strictly positive, and the Fréchet derivative of the polynomial field at that steady state equals the steady-state Jacobian matrix.",
+    "zh": "在均相 Brusselator 模型假设（ModelAssumptions）下，浓度状态为无量纲向量场零点当且仅当它等于稳态 (A, B/A)，该稳态的两个物种浓度均严格为正，且多项式向量场在稳态处的 Fréchet 导数等于稳态 Jacobian 矩阵。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.dimensional_equilibrium": {
+    "en": "In the dimensional Brusselator with positive rate constants k₁, k₂, k₃, k₄ and positive feeds A, B, a concentration pair (x, y) is a zero of the mass-action field if and only if x = (k₁/k₄)A and y = (k₂k₄B)/(k₁k₃A), and both equilibrium concentrations are strictly positive.",
+    "zh": "在速率常数 k₁、k₂、k₃、k₄ 及进料 A、B 均为正的有量纲 Brusselator 中，浓度对 (x, y) 为质量作用向量场零点当且仅当 x = (k₁/k₄)A 且 y = (k₂k₄B)/(k₁k₃A)，且这两个平衡浓度均严格为正。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.nondimensionalization": {
+    "en": "In the dimensional Brusselator with positive rate constants k₃ and k₄, the concentration scale factor s = √(k₃/k₄) is strictly positive and maps the dimensional mass-action field for any real k₁, k₂, A, B, x, y onto the dimensionless Brusselator field at rescaled feeds (sk₁A/k₄, k₂B/k₄) and rescaled time k₄t.",
+    "zh": "在 k₃ 与 k₄ 为正的有量纲 Brusselator 中，浓度缩放因子 s = √(k₃/k₄) 严格为正，且对任意实数 k₁、k₂、A、B、x、y 都将有量纲质量作用向量场映射为重标定进料 (sk₁A/k₄, k₂B/k₄) 与重标定时间 k₄t 下的无量纲 Brusselator 向量场。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.dimensional_threshold": {
+    "en": "In the dimensional Brusselator with positive rate constants k₂, k₃, k₄, the dimensionless Hopf stability margin k₂B/k₄ − (1 + (√(k₃/k₄)k₁A/k₄)²) equals (k₂/k₄) times the dimensional excess B − (k₄/k₂ + k₃k₁²A²/(k₂k₄²)) for all real k₁, A, B.",
+    "zh": "在 k₂、k₃、k₄ 为正的有量纲 Brusselator 中，对任意实数 k₁、A、B，无量纲 Hopf 失稳裕度 k₂B/k₄ − (1 + (√(k₃/k₄)k₁A/k₄)²) 恒等于 (k₂/k₄) 乘以有量纲超额量 B − (k₄/k₂ + k₃k₁²A²/(k₂k₄²))。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.autocatalytic_slice": {
+    "en": "Under the autocatalysis model assumptions (Autocatalysis.ModelAssumptions), restricting the first component of the homogeneous Brusselator field at B = m.loss − 1 to the constant-total-concentration line y = m.gain − z yields a cubic whose derivative at any real x is −3(x − lowerFold m)(x − upperFold m).",
+    "zh": "在自催化模型假设（Autocatalysis.ModelAssumptions）下，将 B = m.loss − 1 处的均相 Brusselator 向量场第一分量限制在总浓度恒定直线 y = m.gain − z 上，所得三次曲线在任意实数 x 处的导数均为 −3(x − lowerFold m)(x − upperFold m)。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.homogeneous_threshold": {
+    "en": "For the homogeneous Brusselator with positive feed A and any real B, the steady-state Jacobian has trace B − (1 + A²) and strictly positive determinant A², the Hopf threshold 1 + A² is strictly below (1 + A)², the linearized system is locally asymptotically stable at the origin if and only if B is strictly less than 1 + A², and whenever B strictly exceeds 1 + A² it is not Lyapunov stable.",
+    "zh": "对于进料 A 为正且 B 为任意实数的均相 Brusselator，稳态 Jacobian 的迹为 B − (1 + A²)、行列式为严格正的 A²，Hopf 阈值 1 + A² 严格小于 (1 + A)²，线性化系统在原点局部渐近稳定当且仅当 B 严格小于 1 + A²，且只要 B 严格大于 1 + A² 系统便不再 Lyapunov 稳定。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.critical_spectrum": {
+    "en": "At the homogeneous Brusselator Hopf threshold B = 1 + A² with positive feed A, a complex number is an eigenvalue of the complexified steady-state Jacobian if and only if it equals A·i or −A·i, and the real parts of both eigenvalue branches cross the imaginary axis with derivative 1/2 with respect to B.",
+    "zh": "在进料 A 为正的均相 Brusselator Hopf 阈值 B = 1 + A² 处，复数 z 是复化稳态 Jacobian 的特征值当且仅当 z = A·i 或 z = −A·i，且两条特征值分支的实部对 B 的导数在该点均为 1/2。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.focus_interval": {
+    "en": "In the homogeneous Brusselator with positive feed A and B strictly between (A − 1)² and (A + 1)², the characteristic discriminant (B − 1 − A²)² − 4A² is strictly negative, so the two eigenvalues form a conjugate pair halfTrace(A, B) ± √(−discriminant(A, B))·i with strictly positive imaginary frequency.",
+    "zh": "在进料 A 为正且 B 严格位于开区间 ((A − 1)², (A + 1)²) 内的均相 Brusselator 中，特征判别式 (B − 1 − A²)² − 4A² 严格为负，两条特征值构成共轭复数对 halfTrace(A, B) ± √(−discriminant(A, B))·i，且虚部频率严格为正。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.translated_field": {
+    "en": "At the homogeneous Brusselator onset B = 1 + A² with positive feed A, translating concentrations by displacements (u, v) from the steady state (A, B/A) expresses the polynomial field exactly as (A²u + A²v + N, −Bu − A²v − N) with nonlinear part N = (B/A)u² + 2Auv + u²v.",
+    "zh": "在进料 A 为正的均相 Brusselator 失稳点 B = 1 + A² 处，按稳态 (A, B/A) 的浓度偏移 (u, v) 平移后，多项式向量场可精确写为 (A²u + A²v + N, −Bu − A²v − N)，其中非线性项 N = (B/A)u² + 2Auv + u²v。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.rotation_coordinates": {
+    "en": "At the homogeneous Brusselator onset B = 1 + A² with positive feed A, transforming displacements into real rotation coordinates (p, q) via x = A + p and y = B/A − p − q/A puts the vector field (w₀, −A(w₀ + w₁)) into the exact normal-form coordinates (−Aq + correction(A, p, q), Ap).",
+    "zh": "在进料 A 为正的均相 Brusselator 失稳点 B = 1 + A² 处，通过 x = A + p 与 y = B/A − p − q/A 转入实旋转坐标 (p, q) 后，变换向量场 (w₀, −A(w₀ + w₁)) 精确化为 (−Aq + correction(A, p, q), Ap)。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.firstLyapunov_value": {
+    "en": "For the homogeneous Brusselator with positive feed A, the first Lyapunov coefficient in real rotation coordinates equals −(2 + A²)/(8A²).",
+    "zh": "对于进料 A 为正的均相 Brusselator，实旋转坐标下的第一 Lyapunov 系数精确等于 −(2 + A²)/(8A²)。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.coefficient_normalization": {
+    "en": "For the homogeneous Brusselator with positive feed A, the conversion factor (1 + A²)/(4A) is strictly positive and relates the real radial first Lyapunov coefficient to the complex-normalized coefficient −(2 + A²)/(2A(1 + A²)) by multiplication.",
+    "zh": "对于进料 A 为正的均相 Brusselator，换算因子 (1 + A²)/(4A) 严格为正，且实径向第一 Lyapunov 系数等于该因子与复归一化系数 −(2 + A²)/(2A(1 + A²)) 的乘积。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.supercritical_crossing": {
+    "en": "For the homogeneous Brusselator with positive feed A, the eigenvalue branch eigenPlus crosses the imaginary axis at B = 1 + A² with real-part derivative 1/2 while the first Lyapunov coefficient is strictly negative, confirming a supercritical Hopf bifurcation.",
+    "zh": "对于进料 A 为正的均相 Brusselator，特征值分支 eigenPlus 在 B = 1 + A² 处以实部导数 1/2 横截穿过虚轴，同时第一 Lyapunov 系数严格为负，表明该分岔为超临界 Hopf 分岔。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.velocity_zero_iff": {
+    "en": "In the planar homogeneous Brusselator with positive feed A and any real B, the pair-valued velocity field vanishes at a concentration pair z if and only if z equals the steady state (A, B/A).",
+    "zh": "在进料 A 为正、B 为任意实数的平面均相 Brusselator 中，二维速度场在浓度对 z 处为零当且仅当 z 等于稳态 (A, B/A)。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.compact_polygon": {
+    "en": "For any admissible Brusselator trapping polygon record P (Polygon A B), the enclosed planar trapping region trappingPolygon P is compact.",
+    "zh": "对任意满足条件的 Brusselator 捕获多边形参数记录 P（Polygon A B），其界定的平面捕获区域 trappingPolygon P 是紧集。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.steadyState_interior": {
+    "en": "For the homogeneous Brusselator with positive feeds A and B and any admissible trapping polygon P (Polygon A B), the steady state (A, B/A) lies in the topological interior of trappingPolygon P.",
+    "zh": "在进料 A 与 B 均为正的均相 Brusselator 中，对任意合法捕获多边形 P（Polygon A B），稳态 (A, B/A) 均位于 trappingPolygon P 的拓扑内部。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.inward_velocity": {
+    "en": "At every point z of a Brusselator trapping polygon P (Polygon A B), the mass-action velocity v points strictly inward on all four boundary faces: v₁ is strictly positive on z₁ = P.left, v₂ is strictly positive on z₂ = P.bottom, v₂ is strictly negative on z₂ = P.top, and v₁ + v₂ is strictly negative on z₁ + z₂ = P.cap.",
+    "zh": "在 Brusselator 捕获多边形 P（Polygon A B）的任意点 z 处，质量作用速度 v 在四条边界上均严格指向内部：z₁ = P.left 上 v₁ 严格为正，z₂ = P.bottom 上 v₂ 严格为正，z₂ = P.top 上 v₂ 严格为负，且 z₁ + z₂ = P.cap 上 v₁ + v₂ 严格为负。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.polygon_invariant": {
+    "en": "Every finite-time solution of the planar homogeneous Brusselator velocity field on the closed interval [0, T] that starts in an admissible trapping polygon P (Polygon A B) remains inside trappingPolygon P for all t in [0, T].",
+    "zh": "平面均相 Brusselator 速度场在闭区间 [0, T] 上的任意解，只要初值位于合法捕获多边形 P（Polygon A B）内，就在整个 [0, T] 期间始终保持在 trappingPolygon P 之内。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.cycleRadius_scaling": {
+    "en": "In the supercritical Brusselator cubic Hopf normal form with positive A and B strictly exceeding 1 + A², the limit-cycle radius cycleRadius(A, B) is strictly positive, scales as (√(−2·firstLyapunov(A)))⁻¹·√(B − (1 + A²)), and is the unique strictly positive zero of the radial flow field radial(A, B, r).",
+    "zh": "在进料 A 为正且 B 严格大于 1 + A² 的超临界 Brusselator 三次 Hopf 范式中，极限环半径 cycleRadius(A, B) 严格为正，按 (√(−2·firstLyapunov(A)))⁻¹·√(B − (1 + A²)) 标度，且对任意严格正的 r 满足 radial(A, B, r) = 0 当且仅当 r = cycleRadius(A, B)。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.radialSolution_solves": {
+    "en": "In the supercritical Brusselator cubic Hopf normal form with positive A, B strictly exceeding 1 + A², and positive initial radius r₀, the explicit formula radialSolution(A, B, r₀) starts at r₀ and satisfies the radial differential equation dr/dt = radial(A, B, r) for all t ≥ 0.",
+    "zh": "在进料 A 为正、B 严格大于 1 + A² 且初始半径 r₀ 为正的超临界 Brusselator 三次 Hopf 范式中，显式解 radialSolution(A, B, r₀) 在 t = 0 处等于 r₀，且对所有 t ≥ 0 满足径向微分方程 dr/dt = radial(A, B, r)。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.radial_exponential_attraction": {
+    "en": "For any forward solution of the supercritical Brusselator Hopf normal-form radial equation on [0, ∞) starting from a strictly positive radius (with positive A and B strictly exceeding 1 + A²), there exists a constant C ≥ 0 such that |r(t) − cycleRadius(A, B)| ≤ C·exp(−(B − (1 + A²))t) for all t ≥ 0.",
+    "zh": "在进料 A 为正且 B 严格大于 1 + A² 的超临界 Brusselator Hopf 范式径向方程中，对任意从严格正半径出发并定义于 [0, ∞) 的前向解 r，存在常数 C ≥ 0 使得对所有 t ≥ 0 均有 |r(t) − cycleRadius(A, B)| ≤ C·exp(−(B − (1 + A²))t)。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.periodic_radius_unique": {
+    "en": "In the supercritical Brusselator Hopf normal-form radial equation with positive A and B strictly exceeding 1 + A², every global periodic solution with strictly positive period T and strictly positive initial value r(0) is identically equal to cycleRadius(A, B) for all real t.",
+    "zh": "在进料 A 为正且 B 严格大于 1 + A² 的超临界 Brusselator Hopf 范式径向方程中，任意具有严格正周期 T 且初值 r(0) 严格为正的全局周期解对一切实数 t 恒等于 cycleRadius(A, B)。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.unit_feed_example": {
+    "en": "For the benchmark homogeneous Brusselator at unit feed A = 1 and critical feed B = 2, the steady-state Jacobian has trace 0 and determinant 1, eigenPlus(1, 2) equals i with real-part derivative 1/2 in B at B = 2, and the first Lyapunov coefficient is −3/8.",
+    "zh": "对于单位进料 A = 1、临界进料 B = 2 的均相 Brusselator 基准算例，稳态 Jacobian 的迹为 0、行列式为 1，eigenPlus(1, 2) 等于 i 且其实部在 B = 2 处对 B 的导数为 1/2，第一 Lyapunov 系数等于 −3/8。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.energy_zero_iff": {
+    "en": "In the homogeneous Brusselator with positive feed A and any real B, the quadratic local Lyapunov energy localEnergy(A, B, z) vanishes at a concentration pair z if and only if z equals the steady state (A, B/A).",
+    "zh": "在进料 A 为正、B 为任意实数的均相 Brusselator 中，局部二次 Lyapunov 能量 localEnergy(A, B, z) 在浓度对 z 处为零当且仅当 z 等于稳态 (A, B/A)。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.displacement_velocity": {
+    "en": "In the homogeneous Brusselator with positive feed A and any real B, writing the velocity w at concentration pair z = (x, y) in displacement coordinates u = x − A and v = x + y − (A + B/A) yields exact components (w₁, w₁ + w₂) = (damping(A, B, x)·u + x²·v, −u).",
+    "zh": "在进料 A 为正、B 为任意实数的均相 Brusselator 中，将浓度对 z = (x, y) 处的速度 w 用偏移坐标 u = x − A 与 v = x + y − (A + B/A) 表示时，精确满足 (w₁, w₁ + w₂) = (damping(A, B, x)·u + x²·v, −u)。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.nonlinear_energy_estimate": {
+    "en": "In the full nonlinear homogeneous Brusselator with positive A and any sign multiplier σ having strictly positive product σ·(B − (1 + A²)), there exist positive constants c and k such that on the energy sublevel localEnergy(A, B, z) ≤ c, the signed energy derivative σ·energyRate is bounded below by k·localEnergy(A, B, z).",
+    "zh": "在进料 A 为正的完整非线性均相 Brusselator 中，对任意满足 σ·(B − (1 + A²)) 严格为正的符号因子 σ，均存在正数 c 与 k，使得在能量下水平集 localEnergy(A, B, z) ≤ c 上带符号能量变化率 σ·energyRate 不小于 k·localEnergy(A, B, z)。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.nonlinear_sink": {
+    "en": "In the subcritical homogeneous Brusselator with positive A and B strictly less than 1 + A², there exist positive constants c and k such that every mass-action trajectory on [0, T] starting with localEnergy(A, B, z(0)) ≤ c decays exponentially as localEnergy(A, B, z(t)) ≤ localEnergy(A, B, z(0))·exp(−kt) throughout [0, T].",
+    "zh": "在进料 A 为正且 B 严格小于 1 + A² 的亚临界均相 Brusselator 中，存在正数 c 与 k，使得 [0, T] 上任意从 localEnergy(A, B, z(0)) ≤ c 出发的质量作用轨线在整个 [0, T] 上均按 localEnergy(A, B, z(t)) ≤ localEnergy(A, B, z(0))·exp(−kt) 指数衰减。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.source_trapping_annulus": {
+    "en": "In the supercritical homogeneous Brusselator with positive A and B strictly exceeding 1 + A², for any point z₀ in an admissible trapping polygon P (Polygon A B) other than the steady state (A, B/A), removing a small open localEnergy sublevel with strictly positive threshold j leaves a compact, equilibrium-free, positively invariant annular subset K of trappingPolygon P containing z₀.",
+    "zh": "在进料 A 为正且 B 严格大于 1 + A² 的超临界均相 Brusselator 中，对合法捕获多边形 P（Polygon A B）内任意不同于稳态 (A, B/A) 的点 z₀，从 trappingPolygon P 中挖去某个严格正阈值 j 对应的局部能量开子水平集后，得到一个包含 z₀、无平衡点且对任意 [0, T] 质量作用轨线正不变的紧环状子集 K。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.normal_cycle": {
+    "en": "In the supercritical Brusselator cubic Hopf normal form with positive A and B strictly exceeding 1 + A², the circular curve cycle(A, B) of radius cycleRadius(A, B) is a nonconstant periodic orbit of normalField(A, B) with positive period 2π/A.",
+    "zh": "在进料 A 为正且 B 严格大于 1 + A² 的超临界 Brusselator 三次 Hopf 范式中，半径为 cycleRadius(A, B) 的圆周曲线 cycle(A, B) 是范式向量场 normalField(A, B) 周期为 2π/A 的非常数周期轨。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.forward_existence": {
+    "en": "From every initial concentration pair x in an admissible Brusselator trapping polygon P (Polygon A B), there exists a global forward solution z of the unmodified mass-action velocity field starting at x and remaining in trappingPolygon P for all t ≥ 0.",
+    "zh": "从合法 Brusselator 捕获多边形 P（Polygon A B）内任意初始浓度对 x 出发，未修正质量作用速度场都存在从 x 开始的全局前向解 z，且对所有 t ≥ 0 始终停留在 trappingPolygon P 内。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.supercritical_periodic_orbit": {
+    "en": "For every supercritical homogeneous Brusselator parameter pair with positive A and B strictly exceeding 1 + A², the full mass-action velocity field admits a nonconstant periodic orbit γ with positive period T whose concentrations remain strictly positive for all real t.",
+    "zh": "对任意进料 A 为正且 B 严格大于 1 + A² 的超临界均相 Brusselator 参数对，完整质量作用速度场都存在一条具有正周期 T 的非常数周期轨 γ，且其两个物种浓度对一切实数 t 均严格为正。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.local_amplitude_equation": {
+    "en": "Along any solution z of the supercritical homogeneous Brusselator at B = 1 + A² + e² (with positive A and e), the time derivative of the corrected squared radius correctedRadiusSq(A, e, scaled(A, e, z(s))) at t equals e²·normalizedRate(A, e, scaled(A, e, z(t))).",
+    "zh": "在 A 与 e 均为正的超临界均相 Brusselator 参数 B = 1 + A² + e² 处，沿任意解 z，修正平方半径 correctedRadiusSq(A, e, scaled(A, e, z(s))) 在 t 处的时间导数精确等于 e²·normalizedRate(A, e, scaled(A, e, z(t)))。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.local_cycle_amplitude": {
+    "en": "For the homogeneous Brusselator with positive A and any positive bracket (a, b) strictly enclosing amplitudeFactor(A), for all B sufficiently close to and strictly above 1 + A² there exists a periodic orbit of the full mass-action field whose amplitude stays strictly between a·√(B − (1 + A²)) and b·√(B − (1 + A²)) for all real t.",
+    "zh": "对于进料 A 为正的均相 Brusselator，给定任意严格包含 amplitudeFactor(A) 的正开区间 (a, b)，只要 B 严格大于 1 + A² 且充分接近 1 + A²，完整质量作用向量场就存在周期轨，其振幅对一切实数 t 均严格介于 a·√(B − (1 + A²)) 与 b·√(B − (1 + A²)) 之间。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.normal_cycle_unique": {
+    "en": "In the supercritical Brusselator cubic Hopf normal form with positive A and B strictly exceeding 1 + A², every nonconstant periodic orbit of normalField(A, B) has image equal to the unique circle of squared radius cycleRadius(A, B)².",
+    "zh": "在进料 A 为正且 B 严格大于 1 + A² 的超临界 Brusselator 三次 Hopf 范式中，范式向量场 normalField(A, B) 的任意非常数周期轨的轨迹集合都恰好等于平方半径为 cycleRadius(A, B)² 的唯一圆周。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.autocatalytic_gain": {
+    "en": "In the homogeneous Brusselator with positive feed A and any real B, holding y fixed at its steady-state value B/A gives the autocatalytic rate x²(B/A) a derivative of 2B at x = A, while the net x-component of the field has derivative B − 1 at x = A.",
+    "zh": "在进料 A 为正、B 为任意实数的均相 Brusselator 中，固定 y 于稳态值 B/A 时，自催化项 x²(B/A) 在 x = A 处对 x 的导数为 2B，而向量场第一分量在 x = A 处的净导数为 B − 1。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.attracting_hopf_branch": {
+    "en": "For the homogeneous Brusselator with positive A and any positive bracket (a, b) strictly enclosing amplitudeFactor(A), for all B sufficiently close to and strictly above 1 + A² the full mass-action field admits a periodic orbit whose transverse Floquet multiplier lies strictly in (0, 1) and whose amplitude lies strictly between a·√(B − (1 + A²)) and b·√(B − (1 + A²)) for all real t.",
+    "zh": "对于进料 A 为正的均相 Brusselator，给定任意严格包含 amplitudeFactor(A) 的正开区间 (a, b)，只要 B 严格大于 1 + A² 且充分接近 1 + A²，完整质量作用向量场就存在周期轨，其横向 Floquet 乘子严格位于开区间 (0, 1) 内，且振幅对一切实数 t 均严格介于 a·√(B − (1 + A²)) 与 b·√(B − (1 + A²)) 之间。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.transverse_variation_after_period": {
+    "en": "Along any periodic orbit γ of period T of the planar homogeneous Brusselator velocity field and any global solution η of its linearized variational equation, the oriented area spanned by the initial velocity and η(T) equals transverseMultiplier(B, γ, T) times the oriented area spanned by the initial velocity and η(0).",
+    "zh": "沿平面均相 Brusselator 速度场的任意周期为 T 的周期轨 γ 以及其线性化变分方程的任意全局解 η，初速度与 η(T) 张成的有向面积等于 transverseMultiplier(B, γ, T) 乘以初速度与 η(0) 张成的有向面积。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.nonlinear_asymptotic_stability": {
+    "en": "In the subcritical homogeneous Brusselator with positive feeds A and B satisfying B strictly less than 1 + A², the steady state p = (A, B/A) is nonlinearly Lyapunov stable for all finite-time mass-action trajectories, and admits a neighborhood in which every initial state has a global forward solution and every forward solution converges to p as t tends to infinity.",
+    "zh": "在进料 A 与 B 均为正且 B 严格小于 1 + A² 的亚临界均相 Brusselator 中，稳态 p = (A, B/A) 对所有有限时间质量作用轨线非线性 Lyapunov 稳定，且存在一个邻域使其中每个初值都具有全局前向解、且所有前向解在 t 趋于正无穷时均收敛于 p。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.nonlinear_source_escape": {
+    "en": "In the supercritical homogeneous Brusselator with positive A and B strictly exceeding 1 + A², there exists a fixed neighborhood U of the steady state (A, B/A) that every forward mass-action trajectory on [0, ∞) starting anywhere other than (A, B/A) exits at some time t ≥ 0.",
+    "zh": "在进料 A 为正且 B 严格大于 1 + A² 的超临界均相 Brusselator 中，存在稳态 (A, B/A) 的一个固定邻域 U，使得定义于 [0, ∞) 且初值不等于 (A, B/A) 的每条前向质量作用轨线都会在某个 t ≥ 0 时刻离开 U。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.spectrum_sides": {
+    "en": "For any complex eigenvalue z of the complexified steady-state Jacobian of the homogeneous Brusselator with positive feed A, B strictly less than 1 + A² implies the real part of z is strictly negative, whereas B strictly exceeding 1 + A² implies the real part of z is strictly positive.",
+    "zh": "对进料 A 为正的均相 Brusselator 复化稳态 Jacobian 的任意复特征值 z，当 B 严格小于 1 + A² 时 z 的实部严格为负，而当 B 严格大于 1 + A² 时 z 的实部严格为正。"
+  },
+  "ChemPaperLib.Kinetics.OscillatoryInstability.normal_radial_stability": {
+    "en": "In the supercritical Brusselator cubic Hopf normal form with positive A and B strictly exceeding 1 + A², the constant state at radius cycleRadius(A, B) is locally asymptotically stable on the whole real line for the scalar radial flow radial(A, B).",
+    "zh": "在进料 A 为正且 B 严格大于 1 + A² 的超临界 Brusselator 三次 Hopf 范式中，半径为 cycleRadius(A, B) 的常值状态对标量径向流 radial(A, B) 在整个实数轴上局部渐近稳定。"
+  }
+}

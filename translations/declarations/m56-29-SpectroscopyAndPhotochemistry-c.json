@@ -1,0 +1,590 @@
+{
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.projection_eigenstate": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, on any joint eigenstate of the orbital, spin, and total squared angular momentum operators where same-axis orbital and spin components commute, the scalar projections L·J and S·J act as multiplication by the rational orbital and spin projection eigenvalues for the given term and doubled total angular momentum j.",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，只要同轴轨道与自旋分量对易，在轨道、自旋及总角动量平方算符的任意共同本征态上，标量投影 L·J 与 S·J 分别等价于乘以给定光谱项与倍化总角动量 j 对应的有理轨道与自旋投影本征值。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.moment_projection": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, on a joint Casimir eigenstate with positive doubled total angular momentum j and commuting same-axis orbital and spin operators, the contracted magnetic moment operator (L + 2S)·J acts as scalar multiplication by the Landé g-factor times J(J + 1).",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，当倍化总角动量 j 为正且同轴轨道与自旋算符对易时，缩并磁矩算符 (L + 2S)·J 在共同 Casimir 本征态上的作用等于乘以 Landé g 因子与 J(J + 1) 的乘积。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.lande_formula": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, for any term and any positive doubled total angular momentum j, the Landé g-factor equals 1 + (J(J + 1) + S(S + 1) − L(L + 1)) / (2 J(J + 1)).",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，对任意光谱项及任意正的倍化总角动量 j，Landé g 因子等于 1 + (J(J + 1) + S(S + 1) − L(L + 1)) / (2 J(J + 1))。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.singlet_twoJ": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, for every singlet term with doubled spin 2S = 0, any allowed doubled total angular momentum j must equal 2L.",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，对每个倍化自旋 2S = 0 的单重态光谱项，任意允许的倍化总角动量 j 都必然等于 2L。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.lande_pure_orbital": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, any allowed positive doubled total angular momentum level of a pure-orbital singlet term with 2S = 0 has Landé g-factor equal to 1.",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，倍化自旋 2S = 0 的纯轨道单重态光谱项中任意允许的正总角动量能级，其 Landé g 因子均等于 1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.lande_pure_spin": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, any allowed positive doubled total angular momentum level of a pure-spin S-term with L = 0 has Landé g-factor equal to 2.",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，轨道角动量 L = 0 的纯自旋 S 光谱项中任意允许的正总角动量能级，其 Landé g 因子均等于 2。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.lande_equal_orbital_spin": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, whenever a term has equal orbital and spin angular momenta (2L = 2S) and positive doubled total angular momentum j, its Landé g-factor equals 3/2.",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，当光谱项满足轨道与自旋角动量相等（2L = 2S）且倍化总角动量 j 为正时，其 Landé g 因子等于 3/2。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.sodium_term_factors": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, the sodium doublet levels ²S₁/₂ (2J = 1), ²P₁/₂ (2J = 1), and ²P₃/₂ (2J = 3) are all admissible and have Landé g-factors 2, 2/3, and 4/3, respectively.",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，钠原子的双重态能级 ²S₁/₂（2J = 1）、²P₁/₂（2J = 1）与 ²P₃/₂（2J = 3）均为允许能级，且其 Landé g 因子分别为 2、2/3 与 4/3。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.singlet_p_d_factors": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, the singlet levels ¹P₁ (2J = 2) and ¹D₂ (2J = 4) are both admissible and each has Landé g-factor equal to 1.",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，单重态能级 ¹P₁（2J = 2）与 ¹D₂（2J = 4）均为允许能级，且二者的 Landé g 因子均为 1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.mem_magneticTwoM": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, an integer m belongs to the doubled magnetic sublevel set for doubled total angular momentum j if and only if −j ≤ m ≤ j and m + j is even.",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，整数 m 属于倍化总角动量 j 对应的倍化磁子能级集合，当且仅当 −j ≤ m ≤ j 且 m + j 为偶数。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.magneticSublevel_count": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, the number of doubled magnetic sublevels for a level with doubled total angular momentum j is exactly j + 1 (that is, 2J + 1).",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，倍化总角动量为 j 的能级所包含的磁子能级总数为 j + 1（即 2J + 1）。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.adjacent_spacing": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, increasing the doubled magnetic quantum number m by 2 (a unit step in M_J) shifts the first-order Zeeman energy by exactly g μ_B B.",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，将倍化磁量子数 m 增加 2（即 M_J 增加 1）会使一阶塞曼能量精确增加 g μ_B B。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.field_scaling": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, scaling the magnetic field B by a real factor a scales the first-order Zeeman energy shift of every magnetic sublevel by the same factor a.",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，将磁场 B 缩放实数倍 a 会使每个磁子能级的一阶塞曼能量位移同比例缩放 a 倍。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.distinct_energy_count": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, whenever the Zeeman spacing g μ_B B is nonzero, a level with doubled total angular momentum j splits into exactly j + 1 distinct sublevel energies.",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，只要塞曼能级间距 g μ_B B 非零，倍化总角动量为 j 的能级就会分裂出恰好 j + 1 个互不相同的子能级能量。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.endpoint_span": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, −j and j both belong to the doubled magnetic sublevel set for doubled total angular momentum j, and the energy span between them equals j g μ_B B.",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，−j 与 j 均属于倍化总角动量 j 的倍化磁子能级集合，且两端能级之间的总能量跨度等于 j g μ_B B。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.zero_center_shift": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, the sum of first-order Zeeman energy shifts over all magnetic sublevels of a level with doubled total angular momentum j is zero.",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，倍化总角动量为 j 的能级所有磁子能级的一阶塞曼能量位移之和为零。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.weak_field_splitting": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, for an LS term and doubled total angular momentum j with nonzero Zeeman spacing g_J μ_B B, the level splits into j + 1 distinct energies and every magnetic sublevel m strictly below j has m + 2 as an adjacent sublevel separated by exactly g_J μ_B B.",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，对塞曼间距 g_J μ_B B 非零的 LS 光谱项与倍化总角动量 j，该能级分裂为 j + 1 个不同能量，且每个严格小于 j 的磁子能级 m 都以 m + 2 为相邻子能级，能量差恰好为 g_J μ_B B。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.transition_frequency": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, adding the dimensionless magnetic line shift times μ_B B / h to the unperturbed frequency ν equals adding the upper-minus-lower Zeeman energy shift divided by h.",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，在未微扰频率 ν 上加上无量纲磁谱线位移与 μ_B B / h 的乘积，等价于加上上下能级塞曼能量位移之差除以 h。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.frequency_count": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, for any nonzero frequency scaling factor, mapping a finite set of dimensionless rational line shifts to physical transition frequencies preserves the cardinality of the set.",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，只要频率缩放因子非零，将有限个无量纲有理谱线位移映射为物理跃迁频率时集合的基数保持不变。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.equal_factor_shifts": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, when upper and lower doubled angular momenta u and l share parity, have positive sum u + l, and share a common Landé factor g, the allowed dimensionless line shifts form the normal triplet −g, 0, and g.",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，当上下能级倍化总角动量 u 与 l 奇偶性相同、u + l 为正且共用同一 Landé 因子 g 时，允许的无量纲谱线位移集合恰为正常三线 −g、0 与 g。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.normal_triplet": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, for same-parity levels with positive u + l, equal Landé factors g, and nonzero product g times frequency scale, the transition frequencies form a distinct three-line normal Zeeman triplet at ν − g·scale, ν, and ν + g·scale.",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，当上下能级同奇偶、u + l 为正、Landé 因子同为 g 且 g 与频率尺度乘积非零时，跃迁频率构成三条互异的正常塞曼三线 ν − g·scale、ν 与 ν + g·scale。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.singlet_triplet": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, any dipole-allowed transition between singlet terms (2S = 0) with positive u + l and nonzero frequency scale splits into exactly three distinct frequencies at ν − scale, ν, and ν + scale.",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，任意两个倍化自旋 2S = 0 的单重态光谱项之间、满足 u + l 为正且频率尺度非零的跃迁，都会分裂为恰好三条不同频率 ν − scale、ν 与 ν + scale。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.sodium_D1_shifts": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, the sodium D₁ transition (²P₁/₂ to ²S₁/₂) produces exactly four distinct dimensionless line shifts: −4/3, −2/3, 2/3, and 4/3.",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，钠 D₁ 跃迁（²P₁/₂ 到 ²S₁/₂）产生恰好四个互异的无量纲谱线位移：−4/3、−2/3、2/3 与 4/3。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.sodium_D2_shifts": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, the sodium D₂ transition (²P₃/₂ to ²S₁/₂) produces exactly six distinct dimensionless line shifts: −5/3, −1, −1/3, 1/3, 1, and 5/3.",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，钠 D₂ 跃迁（²P₃/₂ 到 ²S₁/₂）产生恰好六个互异的无量纲谱线位移：−5/3、−1、−1/3、1/3、1 与 5/3。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.sodium_D1_frequencies": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, for any nonzero scale k = μ_B B / h, the sodium D₁ anomalous Zeeman pattern consists of exactly four distinct frequencies at ν ± (2/3)k and ν ± (4/3)k.",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，对任意非零尺度 k = μ_B B / h，钠 D₁ 反常塞曼谱线由恰好四条不同频率 ν ± (2/3)k 与 ν ± (4/3)k 组成。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ZeemanEffect.sodium_D2_frequencies": {
+    "en": "In the weak-field LS-coupling Zeeman effect model, for any nonzero scale k = μ_B B / h, the sodium D₂ anomalous Zeeman pattern consists of exactly six distinct frequencies at ν ± (1/3)k, ν ± k, and ν ± (5/3)k.",
+    "zh": "在弱场 LS 耦合塞曼效应模型中，对任意非零尺度 k = μ_B B / h，钠 D₂ 反常塞曼谱线由恰好六条不同频率 ν ± (1/3)k、ν ± k 与 ν ± (5/3)k 组成。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.kappa_sq_bounds": {
+    "en": "In the Förster resonance energy transfer model, for any unit donor dipole d, unit acceptor dipole a, and unit separation vector r, the squared dipole orientation factor κ² satisfies 0 ≤ κ² ≤ 4.",
+    "zh": "在 Förster 共振能量转移模型中，对任意单位供体偶极矩 d、单位受体偶极矩 a 与单位分离矢量 r，偶极取向因子平方 κ² 满足 0 ≤ κ² ≤ 4。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.direction_unit": {
+    "en": "In the Förster resonance energy transfer model, the spherical-coordinate dipole direction vector for any polar angle θ and azimuth φ has Euclidean norm equal to 1.",
+    "zh": "在 Förster 共振能量转移模型中，由任意极角 θ 与方位角 φ 构造的球坐标偶极方向矢量具有欧氏范数 1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.kappa_spherical": {
+    "en": "In the Förster resonance energy transfer model, taking the separation vector along the polar axis expresses the orientation factor κ in terms of donor polar angle θ, acceptor polar angle β, and relative azimuth φ as −2 cos θ cos β + sin θ sin β cos φ.",
+    "zh": "在 Förster 共振能量转移模型中，取分离矢量为极轴时，取向因子 κ 用供体极角 θ、受体极角 β 与相对方位角 φ 表示为 −2 cos θ cos β + sin θ sin β cos φ。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.kappa_sq_orthogonal": {
+    "en": "In the Förster resonance energy transfer model, mutually perpendicular donor and acceptor dipoles that are both orthogonal to the separation axis achieve the minimum orientation factor κ² = 0.",
+    "zh": "在 Förster 共振能量转移模型中，彼此正交且均垂直于分离轴的供体与受体偶极矩取到最小取向因子 κ² = 0。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.kappa_sq_collinear": {
+    "en": "In the Förster resonance energy transfer model, donor and acceptor dipoles aligned collinearly with the separation axis achieve the maximum orientation factor κ² = 4.",
+    "zh": "在 Förster 共振能量转移模型中，与分离轴共线排列的供体与受体偶极矩取到最大取向因子 κ² = 4。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.acceptor_mean": {
+    "en": "In the Förster resonance energy transfer model, averaging κ² uniformly over the acceptor solid angle for a fixed donor polar angle θ yields (1 + 3 cos² θ) / 3.",
+    "zh": "在 Förster 共振能量转移模型中，固定供体极角 θ 并对受体立体角均匀平均后，κ² 的条件期望等于 (1 + 3 cos² θ) / 3。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.acceptor_mean_anisotropy": {
+    "en": "In the Förster resonance energy transfer model, the conditional mean of κ² over the isotropic acceptor solid angle for a fixed donor polar angle θ equals (2 + 5 r₀(θ)) / 3 in terms of the limiting fluorescence anisotropy r₀(θ).",
+    "zh": "在 Förster 共振能量转移模型中，固定供体极角 θ 时对受体各向同性立体角平均得到的 κ² 条件均值可用极限荧光各向异性 r₀(θ) 表示为 (2 + 5 r₀(θ)) / 3。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.isotropic_kappa_sq_mean": {
+    "en": "In the Förster resonance energy transfer model, averaging κ² over independent uniform solid angles for both donor and acceptor dipoles gives the isotropic dynamic-averaging value 2/3.",
+    "zh": "在 Förster 共振能量转移模型中，对供体与受体偶极矩各自独立的均匀立体角求平均，得到各向同性动态平均取向因子 κ² = 2/3。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.goldenRate_coupling": {
+    "en": "In the Förster resonance energy transfer model, substituting the inverse-cube point-dipole coupling into the Fermi golden-rule transfer rate yields an inverse sixth-power distance law (g (c κ μ_D μ_A)² / n⁴) / R⁶.",
+    "zh": "在 Förster 共振能量转移模型中，将反三次方点偶极耦合代入费米黄金定则转移速率，得到反六次方距离定律 (g (c κ μ_D μ_A)² / n⁴) / R⁶。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.goldenRate_eq_transferRate": {
+    "en": "In the Förster resonance energy transfer model, for any positive donor lifetime τ and Förster radius R₀ calibrated by R₀⁶ = τ (g (c κ μ_D μ_A)² / n⁴), the golden-rule dipole-coupling rate equals the canonical transfer rate (1 / τ)(R₀ / R)⁶ at every distance R.",
+    "zh": "在 Förster 共振能量转移模型中，对任意正供体寿命 τ 及满足 R₀⁶ = τ (g (c κ μ_D μ_A)² / n⁴) 的标定 Förster 半径 R₀，黄金定则偶极耦合速率在任意距离 R 处均等于标准转移速率 (1 / τ)(R₀ / R)⁶。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.transferRate_scale": {
+    "en": "In the Förster resonance energy transfer model, scaling the donor–acceptor separation R by a factor s divides the energy transfer rate by s⁶.",
+    "zh": "在 Förster 共振能量转移模型中，将供体-受体间距 R 缩放 s 倍会使能量转移速率除以 s⁶。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.transferRate_strictAntiOn": {
+    "en": "In the Förster resonance energy transfer model, for positive donor lifetime τ and positive Förster radius R₀, the energy transfer rate is strictly decreasing as a function of positive distance R.",
+    "zh": "在 Förster 共振能量转移模型中，当供体寿命 τ 与 Förster 半径 R₀ 均为正时，能量转移速率在正距离区间上严格单调递减。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.donorYield_eq": {
+    "en": "In the Förster resonance energy transfer model, for any radiative decay rate k_r and positive unquenched donor lifetime τ, the donor fluorescence quantum yield equals k_r τ.",
+    "zh": "在 Förster 共振能量转移模型中，对任意辐射衰减速率 k_r 与正的未猝灭供体寿命 τ，供体荧光量子产率等于 k_r τ。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.overlap_nonneg": {
+    "en": "In the Förster resonance energy transfer model, the spectral overlap integral J of any donor–acceptor spectrum record is nonnegative.",
+    "zh": "在 Förster 共振能量转移模型中，任意供体-受体光谱记录对应的光谱重叠积分 J 恒非负。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.overlap_pos_iff": {
+    "en": "In the Förster resonance energy transfer model, the spectral overlap integral is strictly positive if and only if the intersection of the donor emission support, the acceptor absorption support, and positive wavelengths has positive Lebesgue measure.",
+    "zh": "在 Förster 共振能量转移模型中，光谱重叠积分严格为正当且仅当供体发射支集、受体吸收支集与正波长区间的交集具有正的 Lebesgue 测度。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.overlap_zero_of_disjoint": {
+    "en": "In the Förster resonance energy transfer model, if the supports of the donor emission spectrum and the acceptor absorption spectrum are disjoint, then the spectral overlap integral vanishes.",
+    "zh": "在 Förster 共振能量转移模型中，若供体发射光谱与受体吸收光谱的支集互不相交，则光谱重叠积分为零。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.radiusSixth_pos": {
+    "en": "In the Förster resonance energy transfer model, the sixth power of the Förster radius R₀⁶ is strictly positive whenever the prefactor C, squared orientation factor, donor quantum yield Φ, spectral overlap J, and refractive index n are all positive.",
+    "zh": "在 Förster 共振能量转移模型中，只要常数因子 C、取向因子平方、供体量子产率 Φ、光谱重叠积分 J 与折射率 n 均为正，Förster 半径的六次方 R₀⁶ 严格为正。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.radiusSixth_orientation_strictMono": {
+    "en": "In the Förster resonance energy transfer model, with positive prefactor C, donor yield Φ, overlap J, and refractive index n, R₀⁶ is strictly increasing in the squared orientation factor κ².",
+    "zh": "在 Förster 共振能量转移模型中，当常数因子 C、供体产率 Φ、重叠积分 J 与折射率 n 均为正时，R₀⁶ 关于取向因子平方 κ² 严格单调递增。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.radiusSixth_yield_strictMono": {
+    "en": "In the Förster resonance energy transfer model, with positive prefactor C, orientation factor, overlap J, and refractive index n, R₀⁶ is strictly increasing in the donor fluorescence quantum yield Φ.",
+    "zh": "在 Förster 共振能量转移模型中，当常数因子 C、取向因子、重叠积分 J 与折射率 n 均为正时，R₀⁶ 关于供体荧光量子产率 Φ 严格单调递增。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.radiusSixth_overlap_strictMono": {
+    "en": "In the Förster resonance energy transfer model, with positive prefactor C, orientation factor, donor yield Φ, and refractive index n, R₀⁶ is strictly increasing in the spectral overlap integral J.",
+    "zh": "在 Förster 共振能量转移模型中，当常数因子 C、取向因子、供体产率 Φ 与折射率 n 均为正时，R₀⁶ 关于光谱重叠积分 J 严格单调递增。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.radiusSixth_index_strictAntiOn": {
+    "en": "In the Förster resonance energy transfer model, with positive prefactor C, orientation factor, donor yield Φ, and overlap J, R₀⁶ is strictly decreasing on positive values of the medium refractive index n.",
+    "zh": "在 Förster 共振能量转移模型中，当常数因子 C、取向因子、供体产率 Φ 与重叠积分 J 均为正时，R₀⁶ 在正介质折射率 n 上严格单调递减。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.foersterRadius_sixth": {
+    "en": "In the Förster resonance energy transfer model, for nonnegative C and k_r and positive lifetime τ, the sixth power of the spectroscopic Förster radius equals C κ² Φ_D J / n⁴.",
+    "zh": "在 Förster 共振能量转移模型中，对非负常数 C 与 k_r 及正寿命 τ，光谱 Förster 半径的六次方等于 C κ² Φ_D J / n⁴。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.spectralRate_factor": {
+    "en": "In the Förster resonance energy transfer model, the wavelength-integrated spectral transfer rate with prefactor g and coupling V factors as the golden-rule rate with effective prefactor g times the spectral overlap integral.",
+    "zh": "在 Förster 共振能量转移模型中，带前因子 g 与耦合 V 的波长积分光谱转移速率可分解为有效前因子为 g 乘以光谱重叠积分的黄金定则速率。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.spectroscopic_transferRate": {
+    "en": "In the Förster resonance energy transfer model, under nonnegative C and k_r, positive lifetime τ, and the strength calibration g(c μ_D μ_A)² = C k_r, the spectroscopic dipole-coupling rate equals the canonical transfer rate determined by the spectroscopic Förster radius.",
+    "zh": "在 Förster 共振能量转移模型中，在非负 C 与 k_r、正寿命 τ 以及强度标定 g(c μ_D μ_A)² = C k_r 条件下，光谱偶极耦合速率等于由光谱 Förster 半径决定的标准转移速率。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.integrated_transfer_probability": {
+    "en": "In the Förster resonance energy transfer model, for positive donor lifetime τ and nonnegative transfer rate k, integrating the quenched exponential transfer-channel flux over all positive times gives the branching probability k / (1/τ + k).",
+    "zh": "在 Förster 共振能量转移模型中，对正供体寿命 τ 与非负转移速率 k，将猝灭指数衰减的转移通道通量在全部正时间上积分得到分支概率 k / (1/τ + k)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.efficiency_from_rates": {
+    "en": "In the Förster resonance energy transfer model, for positive donor lifetime τ and positive separation R, the kinetic branching fraction k_T / (1/τ + k_T) equals the Förster transfer efficiency R₀⁶ / (R₀⁶ + R⁶).",
+    "zh": "在 Förster 共振能量转移模型中，对正供体寿命 τ 与正间距 R，动力学分支比 k_T / (1/τ + k_T) 等于 Förster 转移效率 R₀⁶ / (R₀⁶ + R⁶)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.efficiency_from_lifetime": {
+    "en": "In the Förster resonance energy transfer model, for positive unquenched lifetime τ and positive separation R, the transfer efficiency equals 1 − τ_DA / τ in terms of the quenched donor lifetime τ_DA.",
+    "zh": "在 Förster 共振能量转移模型中，对正的未猝灭寿命 τ 与正间距 R，能量转移效率可用猝灭后的供体寿命 τ_DA 表示为 1 − τ_DA / τ。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.efficiency_bounds": {
+    "en": "In the Förster resonance energy transfer model, for any positive Förster radius R₀ and positive separation R, the transfer efficiency lies strictly between 0 and 1.",
+    "zh": "在 Förster 共振能量转移模型中，对任意正 Förster 半径 R₀ 与正间距 R，能量转移效率严格介于 0 与 1 之间。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.efficiency_half": {
+    "en": "In the Förster resonance energy transfer model, for any positive Förster radius R₀, the transfer efficiency at separation R = R₀ equals exactly 1/2.",
+    "zh": "在 Förster 共振能量转移模型中，对任意正 Förster 半径 R₀，在间距 R = R₀ 处的转移效率恰好等于 1/2。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.efficiency_strictAntiOn": {
+    "en": "In the Förster resonance energy transfer model, for any positive Förster radius R₀, the transfer efficiency is strictly decreasing on the positive distance half-line.",
+    "zh": "在 Förster 共振能量转移模型中，对任意正 Förster 半径 R₀，能量转移效率在正距离半直线上严格单调递减。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.efficiency_zero_limit": {
+    "en": "In the Förster resonance energy transfer model, for any positive Förster radius R₀, the transfer efficiency tends to 1 as the positive separation approaches 0 from above.",
+    "zh": "在 Förster 共振能量转移模型中，对任意正 Förster 半径 R₀，当正间距从上方趋近于 0 时，能量转移效率趋近于 1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.efficiency_infinity_limit": {
+    "en": "In the Förster resonance energy transfer model, for any real parameter R₀, the transfer efficiency tends to 0 as the separation grows to infinity.",
+    "zh": "在 Förster 共振能量转移模型中，对任意实参数 R₀，当间距趋于无穷大时，能量转移效率趋近于 0。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.efficiency_hasDerivAt": {
+    "en": "In the Förster resonance energy transfer model, for positive Förster radius R₀ and any real coordinate x, the transfer efficiency has exact first derivative −6 R₀⁶ x⁵ / (R₀⁶ + x⁶)².",
+    "zh": "在 Förster 共振能量转移模型中，对正 Förster 半径 R₀ 与任意实数 x，转移效率的一阶导数精确等于 −6 R₀⁶ x⁵ / (R₀⁶ + x⁶)²。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.efficiency_second_deriv": {
+    "en": "In the Förster resonance energy transfer model, for positive Förster radius R₀ and any real coordinate x, the second derivative of the transfer efficiency equals 6 R₀⁶ x⁴ (7 x⁶ − 5 R₀⁶) / (R₀⁶ + x⁶)³.",
+    "zh": "在 Förster 共振能量转移模型中，对正 Förster 半径 R₀ 与任意实数 x，转移效率的二阶导数等于 6 R₀⁶ x⁴ (7 x⁶ − 5 R₀⁶) / (R₀⁶ + x⁶)³。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.efficiency_inflection": {
+    "en": "In the Förster resonance energy transfer model, for positive R₀ and positive distance x, the second derivative of the efficiency is negative, zero, or positive if and only if x is strictly less than, equal to, or strictly greater than the inflection radius (5/7)^(1/6) R₀, respectively.",
+    "zh": "在 Förster 共振能量转移模型中，对正 R₀ 与正距离 x，转移效率的二阶导数为负、为零或为正，分别当且仅当 x 严格小于、等于或严格大于拐点半径 (5/7)^(1/6) R₀。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.efficiency_distance_sensitivity_max": {
+    "en": "In the Förster resonance energy transfer model, for positive R₀, the absolute slope of transfer efficiency with respect to linear distance x attains its unique strict global maximum on the positive half-line at the inflection radius (5/7)^(1/6) R₀.",
+    "zh": "在 Förster 共振能量转移模型中，对正 R₀，转移效率关于线性距离 x 的绝对斜率在正半直线上于拐点半径 (5/7)^(1/6) R₀ 处取得唯一的严格全局最大值。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.efficiency_log_deriv": {
+    "en": "In the Förster resonance energy transfer model, for positive R₀ and positive distance R, the absolute derivative of transfer efficiency with respect to the logarithmic distance coordinate u = ln R equals 6 R₀⁶ R⁶ / (R₀⁶ + R⁶)².",
+    "zh": "在 Förster 共振能量转移模型中，对正 R₀ 与正距离 R，转移效率关于对数距离坐标 u = ln R 的绝对导数等于 6 R₀⁶ R⁶ / (R₀⁶ + R⁶)²。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ResonanceEnergyTransfer.efficiency_log_sensitivity_max": {
+    "en": "In the Förster resonance energy transfer model, for positive R₀ and positive distance R, the logarithmic distance sensitivity is at most 3/2 and equals 3/2 if and only if R = R₀.",
+    "zh": "在 Förster 共振能量转移模型中，对正 R₀ 与正距离 R，对数距离灵敏度不超过 3/2，且取等号当且仅当 R = R₀。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ExcitonCoupling.homodimer_eigenstates": {
+    "en": "In the Kasha molecular dimer exciton coupling model, for any site energy E and coupling J, the symmetric and antisymmetric one-excitation states are eigenvectors of the homodimer Hamiltonian with eigenvalues E + J and E − J, respectively.",
+    "zh": "在 Kasha 分子二聚体激子耦合模型中，对任意单体激发能 E 与耦合 J，对称与反对称单激子态是同二聚体哈密顿量的本征矢，对应本征值分别为 E + J 与 E − J。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ExcitonCoupling.exciton_orthonormal": {
+    "en": "In the Kasha molecular dimer exciton coupling model, the symmetric and antisymmetric one-excitation basis states each have unit norm and are mutually orthogonal.",
+    "zh": "在 Kasha 分子二聚体激子耦合模型中，对称与反对称单激子基态各自归一化且彼此正交。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ExcitonCoupling.davydov_splitting": {
+    "en": "In the Kasha molecular dimer exciton coupling model, the Davydov energy splitting between the two homodimer exciton levels equals 2|J|.",
+    "zh": "在 Kasha 分子二聚体激子耦合模型中，同二聚体两个激子能级之间的 Davydov 能量分裂等于 2|J|。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ExcitonCoupling.heterodimer_spectrum": {
+    "en": "In the Kasha molecular dimer exciton coupling model, a real number x lies in the spectrum of the heterodimer Hamiltonian with site energies E₁ and E₂ and coupling J if and only if x = (E₁ + E₂ ± √((E₁ − E₂)² + 4J²)) / 2.",
+    "zh": "在 Kasha 分子二聚体激子耦合模型中，实数 x 属于单体能量为 E₁、E₂ 且耦合为 J 的异二聚体哈密顿量谱，当且仅当 x = (E₁ + E₂ ± √((E₁ − E₂)² + 4J²)) / 2。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ExcitonCoupling.heterodimer_splitting": {
+    "en": "In the Kasha molecular dimer exciton coupling model, the energy separation between the upper and lower heterodimer exciton eigenvalues equals √((E₁ − E₂)² + 4J²), which is always at least 2|J|.",
+    "zh": "在 Kasha 分子二聚体激子耦合模型中，异二聚体上下激子本征值之差等于 √((E₁ − E₂)² + 4J²)，且恒不小于 2|J|。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ExcitonCoupling.transition_dipoles": {
+    "en": "In the Kasha molecular dimer exciton coupling model, the transition dipole moments of the symmetric and antisymmetric exciton states are (a + b) / √2 and (a − b) / √2 for monomer dipoles a and b.",
+    "zh": "在 Kasha 分子二聚体激子耦合模型中，对称与反对称激子态的跃迁偶极矩分别为单体偶极矩 a 与 b 的组合 (a + b) / √2 与 (a − b) / √2。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ExcitonCoupling.dipole_strengths": {
+    "en": "In the Kasha molecular dimer exciton coupling model, when two monomer transition dipoles a and b have equal magnitude, the symmetric and antisymmetric exciton dipole strengths equal ‖a‖² (1 + cos θ) and ‖a‖² (1 − cos θ), where θ is the angle between a and b.",
+    "zh": "在 Kasha 分子二聚体激子耦合模型中，当两个单体跃迁偶极矩 a 与 b 模长相等时，对称与反对称激子态的偶极强度分别为 ‖a‖² (1 + cos θ) 与 ‖a‖² (1 − cos θ)，其中 θ 为 a 与 b 的夹角。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ExcitonCoupling.dipole_strength_sum": {
+    "en": "In the Kasha molecular dimer exciton coupling model, for equal-magnitude monomer dipoles a and b, the sum of unweighted electronic dipole strengths of the symmetric and antisymmetric exciton states is conserved and equals 2‖a‖².",
+    "zh": "在 Kasha 分子二聚体激子耦合模型中，对等模长的单体跃迁偶极矩 a 与 b，对称与反对称激子态的未加权电子偶极强度之和守恒且等于 2‖a‖²。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ExcitonCoupling.parallel_selection": {
+    "en": "In the Kasha molecular dimer exciton coupling model, for identical parallel monomer transition dipoles, the symmetric exciton state carries the entire dipole strength 2‖a‖² while the antisymmetric state has zero transition dipole.",
+    "zh": "在 Kasha 分子二聚体激子耦合模型中，对相同的平行单体跃迁偶极矩，对称激子态承载全部偶极强度 2‖a‖²，而反对称激子态的跃迁偶极矩为零。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ExcitonCoupling.slip_coupling": {
+    "en": "In the Kasha molecular dimer exciton coupling model, for identical parallel dipoles a and unit separation axis, the point-dipole exciton coupling equals (‖a‖² / (4 π ε R³)) (1 − 3 cos² α), where α is the slip angle between a and the separation axis.",
+    "zh": "在 Kasha 分子二聚体激子耦合模型中，对相同平行偶极矩 a 与单位分离轴，点偶极激子耦合等于 (‖a‖² / (4 π ε R³)) (1 − 3 cos² α)，其中 α 为 a 与分离轴之间的滑移角。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ExcitonCoupling.magic_angle_cos_sq": {
+    "en": "In the Kasha molecular dimer exciton coupling model, the acute magic slip angle satisfies cos²(magicAngle) = 1/3.",
+    "zh": "在 Kasha 分子二聚体激子耦合模型中，锐角魔角滑移角满足 cos²(magicAngle) = 1/3。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ExcitonCoupling.magic_angle_degrees": {
+    "en": "In the Kasha molecular dimer exciton coupling model, the exact acute magic slip angle expressed in degrees lies strictly between 54.65° and 54.75°.",
+    "zh": "在 Kasha 分子二聚体激子耦合模型中，以角度表示的精确锐角魔角严格介于 54.65° 与 54.75° 之间。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ExcitonCoupling.zero_coupling_iff": {
+    "en": "In the Kasha molecular dimer exciton coupling model, for positive dielectric permittivity ε, positive separation R, nonzero parallel dipole a, and unit separation axis, the point-dipole coupling vanishes if and only if cos²(angle(a, axis)) = 1/3.",
+    "zh": "在 Kasha 分子二聚体激子耦合模型中，对正介电常数 ε、正间距 R、非零平行偶极矩 a 与单位分离轴，点偶极耦合为零当且仅当 cos²(angle(a, axis)) = 1/3。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ExcitonCoupling.slip_selection": {
+    "en": "In the Kasha molecular dimer exciton coupling model, for positive ε and R, nonzero parallel dipole a, unit separation axis, and acute slip angle α ≤ π/2, the point-dipole coupling is positive, negative, or zero if and only if α is strictly greater than, strictly less than, or equal to the magic angle, respectively.",
+    "zh": "在 Kasha 分子二聚体激子耦合模型中，对正 ε 与 R、非零平行偶极矩 a、单位分离轴及锐角滑移角 α ≤ π/2，点偶极耦合为正、为负或为零，分别当且仅当 α 严格大于、严格小于或等于魔角。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ExcitonCoupling.h_aggregate": {
+    "en": "In the Kasha molecular dimer exciton coupling model, a face-to-face H-aggregate (slip angle π/2) with positive ε and R and nonzero dipole a has positive coupling J = ‖a‖² / (4 π ε R³), placing the optically allowed symmetric state (strength 2‖a‖²) above E and the forbidden antisymmetric state below E.",
+    "zh": "在 Kasha 分子二聚体激子耦合模型中，正 ε 与 R 及非零偶极矩 a 下的面对面 H-聚集体（滑移角 π/2）具有正耦合 J = ‖a‖² / (4 π ε R³)，使光学允许的对称态（强度 2‖a‖²）蓝移至 E 之上而禁阻的反对称态位于 E 之下。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ExcitonCoupling.j_aggregate": {
+    "en": "In the Kasha molecular dimer exciton coupling model, a head-to-tail J-aggregate (slip angle 0) with positive ε and R and nonzero dipole a has negative coupling J = −2‖a‖² / (4 π ε R³), placing the optically allowed symmetric state (strength 2‖a‖²) at E + J strictly below E and the forbidden antisymmetric state above E.",
+    "zh": "在 Kasha 分子二聚体激子耦合模型中，正 ε 与 R 及非零偶极矩 a 下的头尾相接 J-聚集体（滑移角 0）具有负耦合 J = −2‖a‖² / (4 π ε R³)，使光学允许的对称态（强度 2‖a‖²）红移至 E + J 严格低于 E 而禁阻的反对称态高于 E。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ExcitonCoupling.oblique_selection": {
+    "en": "In the Kasha molecular dimer exciton coupling model, for nonzero equal-magnitude monomer dipoles a and b, both exciton bands have strictly positive dipole strength if and only if the inter-dipole angle lies strictly between 0 and π.",
+    "zh": "在 Kasha 分子二聚体激子耦合模型中，对非零等模长的单体偶极矩 a 与 b，两条激子谱带同时具有严格正偶极强度当且仅当两偶极矩夹角严格介于 0 与 π 之间。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ExcitonCoupling.oblique_selection_sine": {
+    "en": "In the Kasha molecular dimer exciton coupling model, for nonzero equal-magnitude monomer dipoles a and b, both exciton bands are optically allowed with strictly positive dipole strength if and only if sin(angle(a, b)) ≠ 0.",
+    "zh": "在 Kasha 分子二聚体激子耦合模型中，对非零等模长的单体偶极矩 a 与 b，两条激子谱带同时光学允许（偶极强度严格为正）当且仅当 sin(angle(a, b)) ≠ 0。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ExcitonCoupling.oblique_intensity_ratio": {
+    "en": "In the Kasha molecular dimer exciton coupling model, for nonzero equal-magnitude monomer dipoles a and b at an oblique angle θ strictly between 0 and π, the ratio of symmetric to antisymmetric exciton dipole strength equals cot²(θ / 2).",
+    "zh": "在 Kasha 分子二聚体激子耦合模型中，对夹角 θ 严格介于 0 与 π 之间的非零等模长单体偶极矩 a 与 b，对称与反对称激子偶极强度之比等于 cot²(θ / 2)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ExcitonCoupling.condon_transition_strength": {
+    "en": "In the Kasha molecular dimer exciton coupling model under the Franck–Condon factorization, coherently combining two site electronic wavefunctions with real mixing weights v yields a polarization-summed vibronic transition strength equal to the squared exciton dipole norm times the squared vibrational overlap between states f and i.",
+    "zh": "在 Franck–Condon 因子分解下的 Kasha 分子二聚体激子耦合模型中，以实混合系数 v 相干叠加两个定域电子波函数后，对三个偏振方向求和的电子-振动跃迁强度等于激子跃迁偶极矩模长平方乘以终态 f 与初态 i 之间的振动重叠平方。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ExcitonCoupling.vibronic_strength_sum": {
+    "en": "In the Kasha molecular dimer exciton coupling model, for a normalized initial vibrational state i and equal-magnitude monomer dipoles a and b, summing the vibronic transition strengths of both exciton bands over any complete final vibrational Hilbert basis recovers the total electronic dipole strength 2‖a‖².",
+    "zh": "在 Kasha 分子二聚体激子耦合模型中，对归一化初态振动波函数 i 与等模长单体偶极矩 a、b，将两条激子谱带的电子-振动跃迁强度对任意完备终态振动 Hilbert 基求和，可精确恢复总电子偶极强度 2‖a‖²。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.placzek_tensor": {
+    "en": "In the Placzek Raman depolarization model, applying the first-order Placzek linear expansion componentwise to a polarizability tensor α along normal coordinate q produces α(0) + q · α′(0).",
+    "zh": "在 Placzek 拉曼退偏模型中，对极化率张量 α 按分量沿简正坐标 q 做一阶 Placzek 线性展开，结果等于 α(0) + q · α′(0)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.component_active_iff": {
+    "en": "In the Placzek Raman depolarization model, for any positive displacement scale q and vibrational level v, the adjacent-level Raman transition matrix element of component (i, j) is nonzero if and only if the (i, j) entry of the derived polarizability tensor α′(0) is nonzero.",
+    "zh": "在 Placzek 拉曼退偏模型中，对任意正位移尺度 q 与振动量子数 v，极化率分量 (i, j) 的相邻能级拉曼跃迁矩阵元非零当且仅当极化率导数张量 α′(0) 的 (i, j) 分量非零。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.mean_rotate": {
+    "en": "In the Placzek Raman depolarization model, the mean polarizability derivative (one-third of the trace) is invariant under conjugation by any orthogonal transformation R.",
+    "zh": "在 Placzek 拉曼退偏模型中，平均极化率导数（张量迹的三分之一）在任意正交变换 R 的共轭作用下保持不变。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.anisotropy_nonneg": {
+    "en": "In the Placzek Raman depolarization model, the squared symmetric anisotropy invariant γ² of any 3×3 polarizability derivative tensor A is nonnegative.",
+    "zh": "在 Placzek 拉曼退偏模型中，任意 3×3 极化率导数张量 A 的对称各向异性不变量平方 γ² 恒非负。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.anisotropy_centered_trace": {
+    "en": "In the Placzek Raman depolarization model, for any symmetric polarizability derivative tensor A, the squared anisotropy invariant equals (3/2) times the trace of (A − mean(A) I)².",
+    "zh": "在 Placzek 拉曼退偏模型中，对任意对称极化率导数张量 A，各向异性不变量平方等于 (3/2) 乘以 (A − mean(A) I)² 的迹。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.anisotropy_rotate": {
+    "en": "In the Placzek Raman depolarization model, the squared anisotropy invariant of a symmetric tensor A is invariant under conjugation by any orthogonal matrix R.",
+    "zh": "在 Placzek 拉曼退偏模型中，对称张量 A 的各向异性不变量平方在任意正交矩阵 R 的共轭作用下保持不变。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.anisotropy_zero_iff_isotropic": {
+    "en": "In the Placzek Raman depolarization model, a symmetric polarizability derivative tensor A has zero anisotropy if and only if it is purely isotropic, namely A = mean(A) I.",
+    "zh": "在 Placzek 拉曼退偏模型中，对称极化率导数张量 A 的各向异性为零当且仅当它是纯各向同性张量，即 A = mean(A) I。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.skewAnisotropy_nonneg": {
+    "en": "In the Placzek Raman depolarization model, the squared antisymmetric (skew) anisotropy invariant δ² of any polarizability derivative tensor A is nonnegative.",
+    "zh": "在 Placzek 拉曼退偏模型中，任意极化率导数张量 A 的反对称各向异性不变量平方 δ² 恒非负。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.reflection_average": {
+    "en": "In the Placzek Raman depolarization model, averaging the squared scattering amplitude over the four Cartesian axis sign-flip configurations eliminates all odd monomials and reduces it to the even quartic form in x, y, and z.",
+    "zh": "在 Placzek 拉曼退偏模型中，将散射振幅平方对四个笛卡尔坐标轴符号翻转构型求平均可消去全部奇次单项式，仅保留关于 x、y、z 的偶四次形式。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.isotropic_fourth_moments": {
+    "en": "In the Placzek Raman depolarization model, the isotropic directional averages of a single squared-component square and a product of two distinct squared components on the unit sphere equal 1/5 and 1/15, respectively.",
+    "zh": "在 Placzek 拉曼退偏模型中，单位球面上单轴分量的四次矩与两不同轴分量平方乘积的各向同性方向平均值分别等于 1/5 与 1/15。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.parallel_invariants": {
+    "en": "In the Placzek Raman depolarization model, 45 times the orientationally averaged parallel Raman scattering power of any tensor A equals 45 mean(A)² + 4 γ²(symPart A).",
+    "zh": "在 Placzek 拉曼退偏模型中，任意张量 A 的取向平均平行拉曼散射功率乘以 45 等于 45 mean(A)² + 4 γ²(symPart A)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.perpendicular_invariants": {
+    "en": "In the Placzek Raman depolarization model, 45 times the orientationally averaged perpendicular Raman scattering power of any tensor A equals 3 γ²(symPart A) + 5 δ²(A).",
+    "zh": "在 Placzek 拉曼退偏模型中，任意张量 A 的取向平均垂直拉曼散射功率乘以 45 等于 3 γ²(symPart A) + 5 δ²(A)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.asymmetric_ratio": {
+    "en": "In the Placzek Raman depolarization model, the linearly polarized depolarization ratio of a general (possibly asymmetric) tensor A equals (3 γ²(symPart A) + 5 δ²(A)) / (45 mean(A)² + 4 γ²(symPart A)).",
+    "zh": "在 Placzek 拉曼退偏模型中，一般（可非对称）张量 A 的线偏振退偏比等于 (3 γ²(symPart A) + 5 δ²(A)) / (45 mean(A)² + 4 γ²(symPart A))。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.linear_ratio_formula": {
+    "en": "In the Placzek Raman depolarization model, for any symmetric polarizability derivative tensor A, the linearly polarized depolarization ratio simplifies to 3 γ² / (45 mean(A)² + 4 γ²).",
+    "zh": "在 Placzek 拉曼退偏模型中，对任意对称极化率导数张量 A，线偏振退偏比化简为 3 γ² / (45 mean(A)² + 4 γ²)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.natural_ratio_formula": {
+    "en": "In the Placzek Raman depolarization model, for any symmetric polarizability derivative tensor A, the natural-light depolarization ratio equals 6 γ² / (45 mean(A)² + 7 γ²).",
+    "zh": "在 Placzek 拉曼退偏模型中，对任意对称极化率导数张量 A，自然光退偏比等于 6 γ² / (45 mean(A)² + 7 γ²)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.active_iff_nonzero": {
+    "en": "In the Placzek Raman depolarization model, a symmetric polarizability derivative tensor A is Raman active (positive parallel scattering power) if and only if A is nonzero.",
+    "zh": "在 Placzek 拉曼退偏模型中，对称极化率导数张量 A 具有拉曼活性（平行散射功率为正）当且仅当 A 非零。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.active_iff_component_transition": {
+    "en": "In the Placzek Raman depolarization model, for a symmetric derived tensor α′(0), positive displacement scale q, and vibrational level v, orientational Raman activity holds if and only if some Cartesian component (i, j) has a nonzero adjacent-level transition matrix element.",
+    "zh": "在 Placzek 拉曼退偏模型中，对对称极化率导数张量 α′(0)、正位移尺度 q 与振动量子数 v，取向拉曼活性成立当且仅当存在某个笛卡尔分量 (i, j) 具有非零的相邻能级跃迁矩阵元。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.linear_bounds": {
+    "en": "In the Placzek Raman depolarization model, every active symmetric polarizability derivative tensor has linearly polarized depolarization ratio in the closed interval from 0 to 3/4.",
+    "zh": "在 Placzek 拉曼退偏模型中，每个拉曼活性的对称极化率导数张量的线偏振退偏比均落在闭区间 0 到 3/4 内。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.linear_zero_iff": {
+    "en": "In the Placzek Raman depolarization model, an active symmetric tensor has linearly polarized depolarization ratio equal to 0 if and only if its anisotropy invariant vanishes.",
+    "zh": "在 Placzek 拉曼退偏模型中，拉曼活性对称张量的线偏振退偏比等于 0 当且仅当其各向异性不变量为零。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.linear_depolarized_iff": {
+    "en": "In the Placzek Raman depolarization model, an active symmetric tensor is depolarized (linearly polarized depolarization ratio equal to 3/4) if and only if its mean polarizability derivative is zero.",
+    "zh": "在 Placzek 拉曼退偏模型中，拉曼活性对称张量为退偏振（线偏振退偏比等于 3/4）当且仅当其平均极化率导数为零。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.linear_polarized_iff": {
+    "en": "In the Placzek Raman depolarization model, an active symmetric tensor is polarized (linearly polarized depolarization ratio strictly less than 3/4) if and only if its mean polarizability derivative is nonzero.",
+    "zh": "在 Placzek 拉曼退偏模型中，拉曼活性对称张量为偏振（线偏振退偏比严格小于 3/4）当且仅当其平均极化率导数非零。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.natural_bounds": {
+    "en": "In the Placzek Raman depolarization model, every active symmetric polarizability derivative tensor has natural-light depolarization ratio in the closed interval from 0 to 6/7.",
+    "zh": "在 Placzek 拉曼退偏模型中，每个拉曼活性的对称极化率导数张量的自然光退偏比均落在闭区间 0 到 6/7 内。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.natural_linear_conversion": {
+    "en": "In the Placzek Raman depolarization model, for any active symmetric tensor A, the natural-light depolarization ratio ρ_n is related to the linear depolarization ratio ρ_l by ρ_n = 2 ρ_l / (1 + ρ_l).",
+    "zh": "在 Placzek 拉曼退偏模型中，对任意拉曼活性对称张量 A，自然光退偏比 ρ_n 与线偏振退偏比 ρ_l 满足换算关系 ρ_n = 2 ρ_l / (1 + ρ_l)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.asymmetric_classification": {
+    "en": "In the Placzek Raman depolarization model, for any tensor A with positive parallel scattering power, the linear depolarization ratio is strictly less than, equal to, or strictly greater than 3/4 if and only if 4 δ²(A) is strictly less than, equal to, or strictly greater than 27 mean(A)², respectively.",
+    "zh": "在 Placzek 拉曼退偏模型中，对任意平行散射功率为正的张量 A，线偏振退偏比严格小于、等于或严格大于 3/4，分别当且仅当 4 δ²(A) 严格小于、等于或严格大于 27 mean(A)²。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.inverse_requires_skew": {
+    "en": "In the Placzek Raman depolarization model, anomalous (inverse) polarization with linear depolarization ratio strictly greater than 3/4 and positive parallel power implies a strictly positive skew anisotropy invariant and a non-symmetric tensor.",
+    "zh": "在 Placzek 拉曼退偏模型中，平行散射功率为正且出现反常（反向）偏振（线偏振退偏比严格大于 3/4）必然要求反对称各向异性严格为正且张量非对称。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.traceless_skew_inverse": {
+    "en": "In the Placzek Raman depolarization model, any traceless tensor with strictly positive skew anisotropy either has positive parallel power with linear depolarization ratio strictly greater than 3/4, or has zero parallel power with infinite extended depolarization ratio.",
+    "zh": "在 Placzek 拉曼退偏模型中，任意无迹且反对称各向异性严格为正的张量，要么具有正平行散射功率且线偏振退偏比严格大于 3/4，要么平行散射功率为零且广义退偏比为无穷大。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.zero_orbit_sum_mean": {
+    "en": "In the Placzek Raman depolarization model, under an orthogonal representation R of a finite point group G, any tensor whose group-orbit sum vanishes has zero mean polarizability derivative.",
+    "zh": "在 Placzek 拉曼退偏模型中，在有限点群 G 的正交表示 R 下，群轨道和为零的任意张量均具有零平均极化率导数。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.character_depolarized": {
+    "en": "In the Placzek Raman depolarization model, an active symmetric tensor transforming under an orthogonal finite point-group representation by a scalar character whose group sum vanishes has zero mean and linear depolarization ratio 3/4.",
+    "zh": "在 Placzek 拉曼退偏模型中，在正交有限点群表示下按群和为零的标量特征标变换的拉曼活性对称张量，其平均极化率导数为零且线偏振退偏比等于 3/4。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.polarized_character_trivial": {
+    "en": "In the Placzek Raman depolarization model, if an active symmetric tensor transforming by a scalar character χ of a point group is polarized (linear ratio strictly below 3/4), then its mean is nonzero, χ is identically 1, and the tensor is totally symmetric.",
+    "zh": "在 Placzek 拉曼退偏模型中，若按点群标量特征标 χ 变换的拉曼活性对称张量为偏振态（线退偏比严格小于 3/4），则其均值非零、特征标 χ 恒等于 1 且该张量全对称。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.polarized_totallySymmetric": {
+    "en": "In the Placzek Raman depolarization model, if an active symmetric tensor lying in an irreducible point-group tensor subspace (pure mode) is polarized (linear ratio strictly below 3/4), then it is totally symmetric and has nonzero mean.",
+    "zh": "在 Placzek 拉曼退偏模型中，若位于不可约点群张量子空间（纯对称模式）中的拉曼活性对称张量为偏振态（线退偏比严格小于 3/4），则它必然全对称且平均极化率导数非零。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.polarized_band_count": {
+    "en": "In the Placzek Raman depolarization model, for a finite family of active symmetric pure-mode tensors under an orthogonal point-group representation where every totally symmetric mode has nonzero mean derivative, the number of polarized bands (linear ratio strictly below 3/4) equals the number of totally symmetric modes.",
+    "zh": "在 Placzek 拉曼退偏模型中，对正交点群表示下一族有限个拉曼活性对称纯模式张量，若每个全对称模式均具非零平均导数，则偏振谱带（线退偏比严格小于 3/4）的数目等于全对称模式的数目。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.ccl4_breathing": {
+    "en": "In the Placzek Raman depolarization model, the isotropic tetrahedral breathing derivative c·I of CCl₄ for any nonzero c is Raman active and completely polarized with linear depolarization ratio 0.",
+    "zh": "在 Placzek 拉曼退偏模型中，对任意非零实数 c，CCl₄ 的各向同性四面体呼吸振动导数 c·I 具有拉曼活性且完全偏振，线偏振退偏比为 0。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.ccl4_traceless_components": {
+    "en": "In the Placzek Raman depolarization model, the representative traceless diagonal E tensor diag(1, −1, 0) and off-diagonal T₂ tensor of CCl₄ are both Raman active and depolarized with linear depolarization ratio 3/4.",
+    "zh": "在 Placzek 拉曼退偏模型中，CCl₄ 的代表性无迹对角 E 张量 diag(1, −1, 0) 与非对角 T₂ 张量均具拉曼活性且呈退偏振态，线偏振退偏比均为 3/4。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.diagonal_fixed": {
+    "en": "In the Placzek Raman depolarization model, any orthogonal diagonal sign-change matrix (such as the symmetry operations of C₂ᵥ) fixes every diagonal polarizability derivative tensor under conjugation.",
+    "zh": "在 Placzek 拉曼退偏模型中，任意正交对角符号翻转矩阵（特别是 C₂ᵥ 点群对称操作）在共轭作用下都保持每个对角极化率导数张量不变。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanDepolarization.water_a1_witnesses": {
+    "en": "In the Placzek Raman depolarization model, the C₂ᵥ-invariant diagonal tensor diag(1, 2, 3) is active and polarized with linear ratio 3/64 strictly between 0 and 3/4, whereas the C₂ᵥ-invariant traceless diagonal tensor diag(1, −1, 0) is active with zero mean and linear ratio 3/4, serving as a counterexample to equating polarized bands with totally symmetric modes without a nonzero-trace assumption.",
+    "zh": "在 Placzek 拉曼退偏模型中，C₂ᵥ 不变对角张量 diag(1, 2, 3) 具拉曼活性且呈偏振态（线退偏比 3/64 严格介于 0 与 3/4 之间），而同样 C₂ᵥ 不变的无迹对角张量 diag(1, −1, 0) 具活性但均值为零且线退偏比为 3/4，构成了缺少非零迹假设时偏振谱带数等于全对称模式数的反例。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.mem_allowedTwoF": {
+    "en": "In the single-nucleus hyperfine structure model, a doubled total angular momentum f belongs to the allowed set for doubled electronic spin j and doubled nuclear spin i if and only if f = |j − i| + 2k for some natural number k ≤ min(j, i).",
+    "zh": "在单核超精细结构模型中，倍化总角动量 f 属于倍化电子角动量 j 与倍化核自旋 i 的允许集合，当且仅当存在自然数 k ≤ min(j, i) 使得 f = |j − i| + 2k。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.card_allowedTwoF": {
+    "en": "In the single-nucleus hyperfine structure model, the number of allowed hyperfine F-levels for doubled electronic angular momentum j and doubled nuclear spin i equals min(j, i) + 1 (that is, 2 min(J, I) + 1).",
+    "zh": "在单核超精细结构模型中，倍化电子角动量 j 与倍化核自旋 i 所对应的允许超精细 F 能级数目等于 min(j, i) + 1（即 2 min(J, I) + 1）。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.allowed_iff_channel": {
+    "en": "In the single-nucleus hyperfine structure model, a doubled total angular momentum f is in the allowed hyperfine ladder for (j, i) if and only if f is the spin of some Clebsch–Gordan coupling channel.",
+    "zh": "在单核超精细结构模型中，倍化总角动量 f 属于 (j, i) 的允许超精细能级阶梯，当且仅当 f 是某个 Clebsch–Gordan 耦合通道的总自旋。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.dimension_sum": {
+    "en": "In the single-nucleus hyperfine structure model, summing the magnetic degeneracy f + 1 (that is, 2F + 1) over all allowed doubled total spins f reproduces the tensor-product dimension (j + 1)(i + 1).",
+    "zh": "在单核超精细结构模型中，对所有允许的倍化总角动量 f 将磁简并度 f + 1（即 2F + 1）求和，精确恢复张量积空间维数 (j + 1)(i + 1)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.coupled_multiplets": {
+    "en": "In the single-nucleus hyperfine structure model, the Clebsch–Gordan tensor multiplets form an internal direct sum decomposition of the product space in which each allowed doubled total spin f corresponds to a multiplet of complex dimension f + 1 whose coupled basis kets are total Casimir eigenstates with eigenvalue F(F + 1).",
+    "zh": "在单核超精细结构模型中，Clebsch–Gordan 张量多重态构成乘积空间的内直和分解，其中每个允许的倍化总角动量 f 对应一个复维数为 f + 1 的多重态，且其耦合基矢均为本征值 F(F + 1) 的总 Casimir 本征态。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.lande_interval": {
+    "en": "In the single-nucleus hyperfine structure model, the magnetic-dipole hyperfine energy difference between successive levels f + 2 and f equals A times the upper total angular momentum (f + 2)/2.",
+    "zh": "在单核超精细结构模型中，相邻超精细能级 f + 2 与 f 之间的磁偶极能量间隔等于磁偶极常数 A 乘以上能级总角动量 (f + 2)/2。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.lande_interval_ratio": {
+    "en": "In the single-nucleus hyperfine structure model, for any nonzero magnetic dipole constant A, the ratio of two adjacent magnetic-dipole hyperfine intervals equals the ratio of their upper total angular momenta (f + 2) / (g + 2).",
+    "zh": "在单核超精细结构模型中，对任意非零磁偶极常数 A，任意两组相邻磁偶极超精细能级间隔之比等于各自上能级总角动量之比 (f + 2) / (g + 2)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.normalized_interval": {
+    "en": "In the single-nucleus hyperfine structure model under ModelAssumptions with 2J ≥ 2 and 2I ≥ 2, dividing the adjacent first-order hyperfine interval by its upper total spin F = (f + 2)/2 yields A + 3B (2F² + 1 − 2(J(J + 1) + I(I + 1))) / (2 · quadrupoleDenom(2J, 2I)).",
+    "zh": "在满足 2J ≥ 2 与 2I ≥ 2 的 ModelAssumptions 下的单核超精细结构模型中，将相邻一阶超精细能级间隔除以上能级总角动量 F = (f + 2)/2 得到 A + 3B (2F² + 1 − 2(J(J + 1) + I(I + 1))) / (2 · quadrupoleDenom(2J, 2I))。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.quadrupole_breaks_interval_rule": {
+    "en": "In the single-nucleus hyperfine structure model under ModelAssumptions with 2J ≥ 2, 2I ≥ 2, and nonzero electric quadrupole constant B, any two distinct adjacent first-order hyperfine intervals violate the Landé interval rule in cross-multiplied form.",
+    "zh": "在满足 2J ≥ 2、2I ≥ 2 且电四极矩常数 B 非零的 ModelAssumptions 下的单核超精细结构模型中，任意两组不同的相邻一阶超精细能级间隔均以交叉相乘形式破坏 Landé 间隔定则。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.dipole_center_of_gravity": {
+    "en": "In the single-nucleus hyperfine structure model, the degeneracy-weighted sum of first-order magnetic-dipole hyperfine energies over all allowed F-levels is zero.",
+    "zh": "在单核超精细结构模型中，对所有允许的 F 能级按简并度加权的一阶磁偶极超精细能量之和为零。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.quadrupole_center_of_gravity": {
+    "en": "In the single-nucleus hyperfine structure model, for 2J ≥ 2 and 2I ≥ 2, the degeneracy-weighted sum of first-order electric-quadrupole hyperfine energies over all allowed F-levels is zero.",
+    "zh": "在单核超精细结构模型中，当 2J ≥ 2 且 2I ≥ 2 时，对所有允许的 F 能级按简并度加权的一阶电四极超精细能量之和为零。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.spins_commute": {
+    "en": "In the single-nucleus hyperfine structure model, every Cartesian component of the electronic angular momentum operator commutes with every Cartesian component of the nuclear spin operator.",
+    "zh": "在单核超精细结构模型中，电子角动量算符的任意笛卡尔分量均与核自旋算符的任意笛卡尔分量对易。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.total_casimir_expansion": {
+    "en": "In the single-nucleus hyperfine structure model, the squared total angular momentum operator (J + I)² expands as J² + I² + 2 J·I.",
+    "zh": "在单核超精细结构模型中，总角动量平方算符 (J + I)² 展开为 J² + I² + 2 J·I。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.spin_dot_from_casimirs": {
+    "en": "In the single-nucleus hyperfine structure model, the scalar spin-coupling operator J·I equals (1/2)((J + I)² − J² − I²).",
+    "zh": "在单核超精细结构模型中，标量自旋耦合算符 J·I 等于 (1/2)((J + I)² − J² − I²)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.spin_dot_eigenvalue": {
+    "en": "In the single-nucleus hyperfine structure model, the scalar operator J·I acts diagonally on every coupled basis ket with eigenvalue (F(F + 1) − J(J + 1) − I(I + 1)) / 2.",
+    "zh": "在单核超精细结构模型中，标量算符 J·I 在每个耦合基矢上均呈对角作用，本征值为 (F(F + 1) − J(J + 1) − I(I + 1)) / 2。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.dipole_hamiltonian_eigenvalue": {
+    "en": "In the single-nucleus hyperfine structure model under ModelAssumptions, the magnetic-dipole Hamiltonian A J·I acts on every coupled basis ket as scalar multiplication by the first-order dipole energy of its F-multiplet.",
+    "zh": "在 ModelAssumptions 下的单核超精细结构模型中，磁偶极哈密顿量 A J·I 在每个耦合基矢上的作用等于乘以所属 F 多重态的一阶磁偶极能量。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.hyperfine_lande_projection": {
+    "en": "In the single-nucleus hyperfine structure model under ModelAssumptions, for any coupled basis ket with positive total spin F, the projected electronic magnetic-moment operator g_J (J·F) acts as multiplication by the hyperfine Landé factor g_F times F(F + 1).",
+    "zh": "在 ModelAssumptions 下的单核超精细结构模型中，对任意总自旋 F 为正的耦合基矢，投影电子磁矩算符 g_J (J·F) 的作用等于乘以超精细 Landé 因子 g_F 与 F(F + 1) 的乘积。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.weak_field_spacing": {
+    "en": "In the single-nucleus hyperfine structure model under ModelAssumptions, for any allowed positive doubled total spin f and magnetic sublevel m strictly below f, a corresponding coupling channel exists with nonzero F(F + 1), m + 2 is an allowed sublevel, and the weak-field Zeeman energy difference between m + 2 and m equals g_F μ_B B.",
+    "zh": "在 ModelAssumptions 下的单核超精细结构模型中，对任意允许的正倍化总自旋 f 及严格小于 f 的磁子能级 m，存在对应耦合通道且 F(F + 1) 非零，m + 2 仍为允许磁子能级，且 m + 2 与 m 之间的弱场塞曼能量差等于 g_F μ_B B。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.nuclear_intertwining": {
+    "en": "In the single-nucleus hyperfine structure model, lifting an electronic transition matrix by the identity on the nuclear spin space intertwines every nuclear observable.",
+    "zh": "在单核超精细结构模型中，通过在核自旋空间上取恒等算符提升得到的电子跃迁矩阵与任意核可观测量均满足交织对易关系。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.uncoupled_fixed_sector": {
+    "en": "In the single-nucleus hyperfine structure model, restricting the uncoupled dipole matrix element to a fixed nuclear spin sector i coincides with the lifted electronic transition operator.",
+    "zh": "在单核超精细结构模型中，将非耦合偶极跃迁矩阵元限制在固定核自旋扇区 i 内时，与提升后的电子跃迁算符完全一致。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.nuclear_selection": {
+    "en": "In the single-nucleus hyperfine structure model, a nonzero uncoupled electronic dipole matrix element requires both the nuclear spin quantum number I and its magnetic projection M_I to remain unchanged.",
+    "zh": "在单核超精细结构模型中，非零的非耦合电子偶极跃迁矩阵元要求核自旋量子数 I 及其磁投影 M_I 均保持不变。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.electric_dipole_selection": {
+    "en": "In the single-nucleus hyperfine structure model, a nonzero coupled electric-dipole (rank-one spherical tensor) matrix element enforces ΔJ ∈ −1, 0, +1 with 0 ↔ 0 forbidden, ΔF ∈ −1, 0, +1 with 0 ↔ 0 forbidden, and ΔM_F ∈ −1, 0, +1.",
+    "zh": "在单核超精细结构模型中，非零的耦合电偶极（一阶球张量）跃迁矩阵元同时强制满足 ΔJ 取 −1、0、+1 且禁阻 0 ↔ 0，ΔF 取 −1、0、+1 且禁阻 0 ↔ 0，以及 ΔM_F 取 −1、0、+1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.hydrogen_ground": {
+    "en": "In the single-nucleus hyperfine structure model, the hydrogen ground state (2J = 1, 2I = 1) has allowed doubled F values 0 and 2 with degeneracies 1 + 3 = 4, dipole energies −3A/4 and A/4, singlet–triplet splitting A, and zero degeneracy-weighted centroid.",
+    "zh": "在单核超精细结构模型中，氢原子基态（2J = 1，2I = 1）的允许倍化总自旋为 0 与 2，简并度之和 1 + 3 = 4，磁偶极能量为 −3A/4 与 A/4，单重-三重分裂为 A，且简并度加权重心为零。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.sodium_intervals": {
+    "en": "In the single-nucleus hyperfine structure model, the sodium-23 ²P₃/₂ level (2J = 3, 2I = 3) has four allowed doubled F values 0, 2, 4, and 6 with degeneracies summing to 16, descending dipole intervals 3A, 2A, and A, and zero degeneracy-weighted energy centroid.",
+    "zh": "在单核超精细结构模型中，钠-23 的 ²P₃/₂ 能级（2J = 3，2I = 3）包含四个允许倍化总自旋 0、2、4、6，简并度之和为 16，降序磁偶极间隔依次为 3A、2A 与 A，且简并度加权能量重心为零。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.sodium_hyperfine_lande": {
+    "en": "In the single-nucleus hyperfine structure model, for every positive doubled total spin f of the sodium-23 ²P₃/₂ level (2J = 3, 2I = 3), the electronic Landé factor 4/3 projects to a common hyperfine Landé factor g_F = 2/3.",
+    "zh": "在单核超精细结构模型中，对钠-23 的 ²P₃/₂ 能级（2J = 3，2I = 3）中每个正倍化总自旋 f，电子 Landé 因子 4/3 投影后均给出共同的超精细 Landé 因子 g_F = 2/3。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.sodium_quadrupole": {
+    "en": "In the single-nucleus hyperfine structure model, for sodium-23 ²P₃/₂ with any nonzero quadrupole constant B, the electric-quadrupole shifts for doubled F = 0, 2, 4, 6 equal 5B/4, B/4, −3B/4, and B/4 with zero degeneracy-weighted centroid, and the first two total intervals break the 2:1 Landé ratio.",
+    "zh": "在单核超精细结构模型中，对电四极矩常数 B 非零的钠-23 ²P₃/₂ 能级，倍化总自旋 F = 0、2、4、6 对应的电四极位移依次为 5B/4、B/4、−3B/4 与 B/4，简并度加权重心为零，且前两个总能级间隔破坏 2:1 的 Landé 比例。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.modelAssumptions_nonempty": {
+    "en": "In the single-nucleus hyperfine structure model, the ModelAssumptions parameter record is nonempty (inhabited by a valid instance).",
+    "zh": "在单核超精细结构模型中，ModelAssumptions 参数记录非空（存在有效实例）。"
+  }
+}

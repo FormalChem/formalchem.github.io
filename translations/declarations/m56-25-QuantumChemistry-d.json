@@ -1,0 +1,526 @@
+{
+  "ChemPaperLib.QuantumChemistry.JahnTeller.tensor_character_split": {
+    "en": "In the Jahn-Teller representation-theory framework, for every finite-dimensional complex group representation ρ and every group element g, the character of the tensor square ρ ⊗ ρ at g equals the sum of its symmetric-square character and its alternating-square character.",
+    "zh": "在 Jahn-Teller 表示论框架下，对任意有限维复群表示 ρ 和任意群元 g，张量平方表示 ρ ⊗ ρ 在 g 处的特征标等于其对称平方特征标与交错平方特征标之和。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.symmetric_square_character": {
+    "en": "In the Jahn-Teller vibronic model, for any d-dimensional orbital matrix representation R and every symmetry operation g, the character of the symmetric-square representation on symmetric d × d tensors at g equals the symmetric-square character formula evaluated on the orbital trace function.",
+    "zh": "在 Jahn-Teller 振电耦合模型中，对任意 d 维轨道矩阵表示 R 及任意对称操作 g，对称 d × d 张量上的对称平方表示在 g 处的特征标等于作用于轨道迹函数的对称平方特征标公式。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.symmetric_square_dimension": {
+    "en": "In the Jahn-Teller vibronic model, for any d-dimensional orbital matrix representation R, the complex dimension of the space of symmetric d × d orbital tensors equals d(d + 1)/2.",
+    "zh": "在 Jahn-Teller 振电耦合模型中，对任意 d 维轨道矩阵表示 R，对称 d × d 轨道张量空间的复维数等于 d(d + 1)/2。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.coupling_multiplicity": {
+    "en": "In the Jahn-Teller vibronic model, the character inner product of a vibrational mode representation Q with the symmetric-square character of an orbital representation R equals the complex dimension of the space of equivariant intertwining maps from Q into the symmetric square of R.",
+    "zh": "在 Jahn-Teller 振电耦合模型中，振动模式表示 Q 的特征标与轨道表示 R 的对称平方特征标的内积，等于从 Q 到 R 的对称平方的等变缠结算子空间的复维数。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.symmetric_square_multiplicity": {
+    "en": "In the Jahn-Teller vibronic model, placing the symmetric-square character of an orbital representation R in the first argument and the mode character Q in the second argument of the character inner product still equals the complex dimension of the space of equivariant intertwining maps from Q into the symmetric square of R.",
+    "zh": "在 Jahn-Teller 振电耦合模型中，将轨道表示 R 的对称平方特征标置于特征标内积的第一位置、振动模式表示 Q 置于第二位置时，其结果仍等于从 Q 到 R 的对称平方的等变缠结算子空间的复维数。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.symmetry_allowed_iff": {
+    "en": "In the Jahn-Teller vibronic model, there exists a nonzero equivariant linear coupling from a vibrational mode representation Q into the symmetric square of an orbital representation R if and only if the real part of the character inner product of Q with the symmetric square of R is strictly positive.",
+    "zh": "在 Jahn-Teller 振电耦合模型中，存在从振动模式表示 Q 到轨道表示 R 的对称平方的非零等变线性耦合，当且仅当 Q 与 R 的对称平方的特征标内积的实部严格大于零。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.nontotal_conjugation_trace": {
+    "en": "In the Jahn-Teller vibronic model, for any orbital matrix representation R and any irreducible mode representation Q not equivalent to the trivial one-dimensional representation, every conjugation-equivariant linear map C from Q into d × d orbital matrices maps every mode vector q to a matrix of trace zero.",
+    "zh": "在 Jahn-Teller 振电耦合模型中，对任意轨道矩阵表示 R 和任意不等价于平凡一维表示的不可约振动模式表示 Q，任何从 Q 到 d × d 轨道矩阵的共轭等变线性映射 C 都将每个模式向量 q 映到迹为零的矩阵。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.nontotal_trace_zero": {
+    "en": "In the Jahn-Teller vibronic model, when the orbital representation R is orthogonal and Q is an irreducible mode representation not equivalent to the trivial representation, every equivariant intertwining map C from Q into the symmetric square of R evaluates to a traceless symmetric matrix at every mode vector q.",
+    "zh": "在 Jahn-Teller 振电耦合模型中，当轨道表示 R 正交且 Q 为不等价于平凡表示的不可约模式表示时，任意从 Q 到 R 的对称平方的等变缠结映射 C 在每个模式向量 q 处均给出无迹对称矩阵。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.nontotal_displacement_lowers_symmetry": {
+    "en": "In the Jahn-Teller vibronic model, for any irreducible mode representation Q not equivalent to the trivial representation and any nonzero displacement vector q, there exists a point-group operation g that moves q away from itself, thereby lowering the molecular symmetry.",
+    "zh": "在 Jahn-Teller 振电耦合模型中，对任意不等价于平凡表示的不可约模式表示 Q 以及任意非零位移向量 q，都存在点群操作 g 使 Q(g)q ≠ q，从而降低分子对称性。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.invariant_tensor_iff_scalar": {
+    "en": "In the Jahn-Teller vibronic model, for an orthogonal orbital representation R whose electronic block is irreducible over the complex numbers, a symmetric d × d tensor A is invariant under the symmetric-square action of every group element g if and only if A is a complex scalar multiple of the identity matrix.",
+    "zh": "在 Jahn-Teller 振电耦合模型中，对复数域上不可约的正交轨道表示 R，对称 d × d 张量 A 在所有群元 g 的对称平方作用下不变，当且仅当 A 是单位矩阵的复标量倍。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.totally_symmetric_multiplicity": {
+    "en": "In the Jahn-Teller vibronic model, for any nonzero-dimensional orthogonal orbital representation R whose electronic block is irreducible over the complex numbers, the space of equivariant intertwining maps from the trivial representation into the symmetric square of R has complex dimension exactly 1.",
+    "zh": "在 Jahn-Teller 振电耦合模型中，对任意非零维且复不可约的正交轨道表示 R，从平凡表示到 R 的对称平方的等变缠结算子空间的复维数恰好为 1。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.c3v_symmetric_square": {
+    "en": "In the C₃ᵥ trigonal-pyramid Jahn-Teller model, the symmetric-square character of the two-dimensional E electronic doublet equals the sum of the totally symmetric A₁ character and the E doublet character.",
+    "zh": "在 C₃ᵥ 三角锥 Jahn-Teller 模型中，二维 E 电子双重态的对称平方特征标等于全对称 A₁ 特征标与 E 双重态特征标之和。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.c3v_coupling_multiplicities": {
+    "en": "In the C₃ᵥ trigonal-pyramid Jahn-Teller model, the symmetric square of the electronic E doublet has character inner product 1 with A₁, 0 with A₂, and 1 with E.",
+    "zh": "在 C₃ᵥ 三角锥 Jahn-Teller 模型中，电子 E 双重态的对称平方与 A₁、A₂ 和 E 不可约表示的特征标内积分别为 1、0 和 1。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.c3v_planar_coupling": {
+    "en": "In the C₃ᵥ trigonal-pyramid Jahn-Teller model, the concrete planar orbital matrix representation admits a space of equivariant linear couplings from a vibrational E doublet of complex dimension exactly 1.",
+    "zh": "在 C₃ᵥ 三角锥 Jahn-Teller 模型中，具体的平面轨道矩阵表示从振动 E 双重态出发的等变线性耦合空间复维数恰好为 1。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.branch_derivative": {
+    "en": "In the Jahn-Teller harmonic-branch model, for every reference energy E, stiffness K, and linear slope s, the adiabatic branch energy E + s q + K q² / 2 has derivative equal to s at displacement q = 0.",
+    "zh": "在 Jahn-Teller 谐振分支模型中，对任意参考能量 E、刚度 K 与线性斜率 s，绝热分支能量 E + s q + K q² / 2 在位移 q = 0 处的导数等于 s。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.projected_branches": {
+    "en": "In the Jahn-Teller projected-Hamiltonian model, for any Hermitian coupling matrix V and every index i, the i-th eigenvector of V is an eigenvector of the projected Hamiltonian at every displacement q with eigenvalue equal to the harmonic branch energy of slope eigenvalue i, whose derivative at q = 0 is that eigenvalue.",
+    "zh": "在 Jahn-Teller 投影哈密顿量模型中，对任意厄米耦合矩阵 V 和每个指标 i，V 的第 i 个特征向量在任意位移 q 下都是投影哈密顿量的特征向量，对应特征值为以该耦合特征值为斜率的谐振分支能量，且该分支在 q = 0 处的导数即为该特征值。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.positive_ray_descent": {
+    "en": "In the Jahn-Teller harmonic-branch model, whenever the stiffness K is strictly positive, the linear slope s is strictly negative, and ε is strictly positive, there exists a displacement q strictly between 0 and ε where the branch energy is strictly lower than its value at q = 0.",
+    "zh": "在 Jahn-Teller 谐振分支模型中，只要刚度 K 严格为正、线性斜率 s 严格为负且 ε 严格为正，就存在严格介于 0 与 ε 之间的位移 q，使该分支能量严格低于 q = 0 处的能量。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.secular_slope": {
+    "en": "In the Jahn-Teller degenerate perturbation model, for a symmetric unperturbed Hamiltonian H and a differentiable eigenbranch (e, u) starting at a nonzero vector in the degenerate E-eigenspace of H, the initial energy slope s is a root of the secular determinant of the perturbation V restricted to that eigenspace.",
+    "zh": "在 Jahn-Teller 简并微扰模型中，对对称未微扰哈密顿量 H 以及从其简并特征空间非零向量出发的可微特征分支 (e, u)，初始能量斜率 s 必为微扰 V 限制在该特征空间上的久期矩阵行列式的根。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.adapted_row_slope": {
+    "en": "In the Jahn-Teller analytic perturbation bridge, for a unit adapted state x in the degenerate subspace D that is an eigenvector of the compressed symmetric perturbation V with real eigenvalue s and an orthonormal basis of the orthogonal complement with eigenvalues gapped away from E, there exists an analytic eigenpair (e, w) near t = 0 with e(0) = E whose first derivative at 0 matches the derivative of the projected harmonic branch of slope s.",
+    "zh": "在 Jahn-Teller 解析微扰桥接定理中，对简并子空间 D 中作为压缩对称微扰 V 实特征值 s 对应特征向量的单位适配态 x，若正交补空间能级均与 E 存在能隙，则在 t = 0 附近存在满足 e(0) = E 的解析特征对 (e, w)，其零点一阶导数与斜率为 s 的投影谐振分支导数一致。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.strict_splitting": {
+    "en": "In the Jahn-Teller vibronic model, any nonzero traceless Hermitian d × d coupling matrix V has a minimum eigenvalue strictly below zero and a maximum eigenvalue strictly above zero, bounding all other eigenvalues and producing a strictly positive splitting gap between them.",
+    "zh": "在 Jahn-Teller 振电耦合模型中，任意非零无迹厄米 d × d 耦合矩阵 V 必存在严格小于零的最小特征值与严格大于零的最大特征值，所有其余特征值均位于两者之间，且二者之差严格为正。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.harmonic_instability": {
+    "en": "In the Jahn-Teller harmonic-branch model, for strictly positive stiffness K and strictly negative slope s, q = 0 is not a local minimum, the displacement -s/K is strictly positive and globally minimizes the branch energy over all real q, and the stabilization energy E - branchEnergy(-s/K) equals the strictly positive value s² / (2K).",
+    "zh": "在 Jahn-Teller 谐振分支模型中，当刚度 K 严格为正且斜率 s 严格为负时，q = 0 不是局部极小点，位移 -s/K 严格为正并在全体实数 q 上全局最小化分支能量，其稳定化能 E - branchEnergy(-s/K) 等于严格为正的 s² / (2K)。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.traceless_dimension": {
+    "en": "In the Jahn-Teller vibronic model, for any orbital representation of degeneracy d ≥ 2, the complex dimension of the traceless symmetric tensor subspace satisfies 2(dim + 1) = d(d + 1) and is at least 2.",
+    "zh": "在 Jahn-Teller 振电耦合模型中，对简并度 d ≥ 2 的任意轨道表示，无迹对称张量子空间的复维数满足 2(dim + 1) = d(d + 1) 且至少为 2。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.splitting_channel_iff": {
+    "en": "In the Jahn-Teller vibronic model for a finite group G and an irreducible orthogonal orbital representation R of nonzero dimension d, the traceless symmetric tensor subspace has strictly positive complex dimension if and only if there exists a non-totally-symmetric irreducible representation of G admitting a nonzero equivariant coupling into the symmetric square of R.",
+    "zh": "在有限群 G 与非零维复不可约正交轨道表示 R 的 Jahn-Teller 振电耦合模型中，无迹对称张量子空间复维数严格为正，当且仅当存在 G 的非全对称不可约表示，允许向 R 的对称平方作非零等变耦合。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.vibrational_selection": {
+    "en": "In the Jahn-Teller vibronic model, an irreducible mode representation Q simultaneously embeds injectively into the vibrational representation vib and admits a nonzero equivariant coupling into the symmetric square of an orbital representation R if and only if the real parts of its character inner products with both vib and the symmetric square of R are strictly positive.",
+    "zh": "在 Jahn-Teller 振电耦合模型中，不可约模式表示 Q 同时单射嵌入分子振动表示 vib 且允许向轨道表示 R 的对称平方作非零等变耦合，当且仅当 Q 与 vib 以及 Q 与 R 的对称平方的特征标内积实部均严格为正。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.jahn_teller_instability": {
+    "en": "Under the Jahn-Teller ModelAssumptions M for an active real distortion direction, the embedded vibrational distortion breaks at least one point-group symmetry, splits the Hermitian coupling eigenvalues into a strictly negative minimum slope s and a strictly positive maximum slope t, makes the s-branch lowest for all q ≥ 0, lowers the energy strictly below M.energy at arbitrarily small positive q, rules out a local minimum at q = 0, and achieves a unique global minimum along the ray at q = -s/M.stiffness with strictly positive stabilization energy s² / (2 M.stiffness).",
+    "zh": "在激活实畸变方向的 Jahn-Teller 模型假设 M 下，嵌入振动空间的畸变向量至少破坏一个点群对称操作，使厄米耦合矩阵分裂出严格为负的最小斜率 s 与严格为正的最大斜率 t，使 s 分支在所有 q ≥ 0 处居于最低并在任意小的正位移处严格低于 M.energy，排除 q = 0 为局部极小点，且在正位移 q = -s/M.stiffness 处达到全射线全局极小，获得严格为正的稳定化能 s² / (2 M.stiffness)。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.orbital_block_properties": {
+    "en": "Under the Jahn-Teller ModelAssumptions M, the real-orbital and orthogonality hypotheses imply that every orbital matrix M.orbital(g) is unitary, the traceless symmetric tensor space has complex dimension at least 2, and a symmetric tensor is invariant under all group elements if and only if it is a scalar multiple of the identity.",
+    "zh": "在 Jahn-Teller 模型假设 M 下，实轨道与正交性条件推出每个轨道矩阵 M.orbital(g) 均为酉矩阵，无迹对称张量空间复维数至少为 2，且对称张量在全体群元下不变当且仅当其为单位矩阵的标量倍。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.real_displacement_ray": {
+    "en": "Under the Jahn-Teller ModelAssumptions M, for every point-group element g and every real amplitude t, scaling the symmetry-transformed physical distortion vector by t remains fixed under the antilinear conjugation M.conjugation.",
+    "zh": "在 Jahn-Teller 模型假设 M 下，对任意点群操作 g 和任意实振幅 t，经对称变换后的物理畸变向量乘以实标量 t 仍在反线性共轭 M.conjugation 的不动实子空间内。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.doublet_covariance": {
+    "en": "In the E ⊗ e linear Jahn-Teller doublet model, conjugating the unit traceless doublet coupling matrix A(q) by a planar rotation of angle θ rotates the two normal coordinates (q₁, q₂) through angle 2θ, while conjugating by the horizontal reflection negates the second coordinate q₂.",
+    "zh": "在 E ⊗ e 线性 Jahn-Teller 双重态模型中，用角度为 θ 的平面旋转对单位无迹双重态耦合矩阵 A(q) 作共轭变换等价于将两个简正坐标 (q₁, q₂) 旋转 2θ，而用反射矩阵共轭则使第二坐标 q₂ 反号。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.doublet_eigenvalues": {
+    "en": "In the E ⊗ e linear Jahn-Teller doublet model with strictly positive coupling F, a real number z is an eigenvalue of the doublet Hamiltonian at displacement q if and only if z equals either E + lowerSheet(K, F, q) or E + upperSheet(K, F, q).",
+    "zh": "在耦合常数 F 严格为正的 E ⊗ e 线性 Jahn-Teller 双重态模型中，实数 z 是位移 q 处双重态哈密顿量的特征值，当且仅当 z 等于 E + lowerSheet(K, F, q) 或 E + upperSheet(K, F, q)。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.doublet_cone": {
+    "en": "In the E ⊗ e linear Jahn-Teller doublet model with strictly positive coupling F, the gap between the upper and lower adiabatic sheets at q equals 2 F times the radial distance of q, so the two sheets touch if and only if q = (0, 0).",
+    "zh": "在耦合常数 F 严格为正的 E ⊗ e 线性 Jahn-Teller 双重态模型中，上下绝热势能面在 q 处的能隙等于 2 F 乘以 q 的径向距离，因此两势能面相交当且仅当 q = (0, 0)。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.doublet_trough": {
+    "en": "In the E ⊗ e linear Jahn-Teller doublet model with strictly positive stiffness K and coupling F, a displacement q globally minimizes the lower adiabatic sheet if and only if its radius equals the strictly positive trough radius F/K, yielding a strictly positive stabilization energy F² / (2K) below the conical intersection.",
+    "zh": "在刚度 K 与耦合 F 均严格为正的 E ⊗ e 线性 Jahn-Teller 双重态模型中，位移 q 使下绝热势能面全局最小当且仅当其半径等于严格为正的槽底半径 F/K，相对锥形交叉点获得严格为正的稳定化能 F² / (2K)。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.linear_bend_parity": {
+    "en": "In the linear-molecule Jahn-Teller exception model, any linear doublet coupling C on a two-dimensional transverse bending coordinate that is invariant under an axial half-turn (q ↦ -q) must vanish identically, whereas the two quadratic bending combinations x² - y² and 2xy are even under the same half-turn.",
+    "zh": "在线性分子 Jahn-Teller 例外模型中，二维横向弯曲坐标上在轴向半周旋转（q ↦ -q）下保持不变的任意线性双重态耦合 C 必恒为零，而两个二次弯曲组合 x² - y² 与 2xy 在该半周旋转下均为偶函数。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.FreeOrbit.noncommuting_of_degenerate": {
+    "en": "In the free-orbit Jahn-Teller representation framework, any complex irreducible orbital representation R of dimension at least 2 forces the point group G to be non-abelian, so there exist group elements g and h with g h ≠ h g.",
+    "zh": "在自由轨道 Jahn-Teller 表示论框架中，任意维数至少为 2 的复不可约轨道表示 R 必使点群 G 为非阿贝尔群，即存在群元 g 和 h 满足 g h ≠ h g。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.FreeOrbit.rigid_multiplicities": {
+    "en": "In the free-orbit Jahn-Teller model for a faithful non-abelian 3D point group T, every one-dimensional irrep has multiplicity at most 1 in both the polar and axial rigid-motion representations, and every irrep i satisfies degree(i) times the sum of its polar and axial multiplicities ≤ 6 and that sum strictly below 3 times degree(i).",
+    "zh": "在忠实非阿贝尔三维点群 T 的自由轨道 Jahn-Teller 模型中，每个一维不可约表示在极矢量和轴矢量刚体运动表示中的重数均不超过 1，且对每个不可约表示 i，其维数与极、轴重数之和的乘积不超过 6，该重数之和严格小于其维数的 3 倍。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.FreeOrbit.regular_site_embedding": {
+    "en": "In the free-orbit Jahn-Teller model, whenever a nuclear site x has trivial stabilizer under the point group G, there exists an injective equivariant intertwining map from the complex left regular representation of G into the nuclear site permutation representation.",
+    "zh": "在自由轨道 Jahn-Teller 模型中，只要核位点 x 在点群 G 下的稳定子群平凡，就存在从 G 的复左正则表示到核位点置换表示的单射等变缠结映射。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.FreeOrbit.regular_cartesian_embedding": {
+    "en": "In the free-orbit Jahn-Teller model, whenever a nuclear site x has trivial stabilizer under the point group G, there exists an injective equivariant intertwining map from three copies of the left regular representation into the molecular Cartesian displacement representation.",
+    "zh": "在自由轨道 Jahn-Teller 模型中，只要核位点 x 在点群 G 下的稳定子群平凡，就存在从左正则表示的三重副本到分子笛卡尔位移表示的单射等变缠结映射。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.FreeOrbit.regular_cartesian_character": {
+    "en": "In the free-orbit Jahn-Teller model, for any 3D spatial representation T and every group element g, the character of the tensor product of the left regular representation with the polar vector representation equals 3 times the left regular character at g.",
+    "zh": "在自由轨道 Jahn-Teller 模型中，对任意三维空间表示 T 和任意群元 g，左正则表示与极矢量表示张量积的特征标在 g 处等于左正则特征标的 3 倍。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.FreeOrbit.cartesian_multiplicity": {
+    "en": "In the free-orbit Jahn-Teller model, whenever a nuclear site x has trivial stabilizer, every irreducible representation i of the point group G occurs in the Cartesian displacement representation with multiplicity at least 3 times its degree.",
+    "zh": "在自由轨道 Jahn-Teller 模型中，只要存在稳定子群平凡的核位点 x，点群 G 的每个不可约表示 i 在笛卡尔位移表示中的重数至少为其维数的 3 倍。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.FreeOrbit.vibrational_character": {
+    "en": "In the free-orbit Jahn-Teller model for an orthogonal 3D point-group action T on a nonlinear covariant nuclear configuration r, the character of the internal vibrational quotient representation at every group element g equals the site permutation character times the polar character minus the polar and axial characters.",
+    "zh": "在非线性协变核构型 r 的正交三维点群作用 T 下的自由轨道 Jahn-Teller 模型中，内振动商表示在任意群元 g 处的特征标等于核位点置换特征标与极矢量特征标的乘积减去极矢量与轴矢量特征标。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.FreeOrbit.vibrational_multiplicity": {
+    "en": "In the free-orbit Jahn-Teller model for a faithful orthogonal non-abelian 3D point group acting on a nonlinear nuclear configuration with a free orbit, every irreducible representation i occurs in the internal vibrational representation with strictly positive multiplicity at least 3 times its degree minus the sum of its polar and axial multiplicities.",
+    "zh": "在作用于含自由轨道的非线性核构型的忠实正交非阿贝尔三维点群自由轨道 Jahn-Teller 模型中，每个不可约表示 i 在内振动表示中的重数均严格为正，且不小于其维数的 3 倍减去极矢量与轴矢量重数之和。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.FreeOrbit.geometry_selection": {
+    "en": "In the free-orbit Jahn-Teller model, for any faithful orthogonal 3D point group acting on a nonlinear nuclear configuration with a free orbit and any complex-irreducible orthogonal orbital representation R of degeneracy d ≥ 2, there exists a non-totally-symmetric irrep that embeds injectively into the internal vibrations and admits a nonzero equivariant coupling into the symmetric square of R.",
+    "zh": "在自由轨道 Jahn-Teller 模型中，对作用于含自由轨道非线性核构型的任意忠实正交三维点群，以及简并度 d ≥ 2 的任意复不可约正交轨道表示 R，必存在非全对称不可约表示既单射嵌入内振动表示，又允许向 R 的对称平方作非零等变耦合。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.FreeOrbit.real_geometry_selection": {
+    "en": "In the free-orbit Jahn-Teller model, for any faithful orthogonal 3D point group acting on a nonlinear nuclear configuration with a free orbit and any real-irreducible orbital representation R of degeneracy d ≥ 2, there exists a non-totally-symmetric complex irrep that embeds injectively into the internal vibrations and admits a nonzero equivariant coupling into the symmetric square of the complexification of R.",
+    "zh": "在自由轨道 Jahn-Teller 模型中，对作用于含自由轨道非线性核构型的任意忠实正交三维点群，以及简并度 d ≥ 2 的任意实不可约轨道表示 R，必存在非全对称复不可约表示既单射嵌入内振动表示，又允许向 R 的复化对称平方作非零等变耦合。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Triangle.equilateral_nonlinear": {
+    "en": "In the C₃ᵥ equilateral-triangle Jahn-Teller model, every pair of distinct nuclear sites has squared Euclidean separation equal to 2, and the cross product of the two edge vectors from site 0 is nonzero, confirming nonlinear geometry.",
+    "zh": "在 C₃ᵥ 等边三角形 Jahn-Teller 模型中，任意两个不同核位点之间的欧氏距离平方均为 2，且从位点 0 出发的两条边向量的叉积非零，证实构型为非线性。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Triangle.spatial_permutation": {
+    "en": "In the C₃ᵥ equilateral-triangle Jahn-Teller model, for every group element g in C₃ᵥ, the integer 3D spatial symmetry matrix spatialInt(g) equals the permutation matrix of the site permutation sites(g).",
+    "zh": "在 C₃ᵥ 等边三角形 Jahn-Teller 模型中，对 C₃ᵥ 中的每个群元 g，整数三维空间对称矩阵 spatialInt(g) 等于核位点置换 sites(g) 对应的置换矩阵。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Triangle.cartesian_action": {
+    "en": "In the C₃ᵥ equilateral-triangle Jahn-Teller model, for every g in C₃ᵥ, vector v, and site i, the matrix c3vSpatial(g) acts on v identically to the real polar representation and maps the position of site i to the position of the permuted site sites(g)(i).",
+    "zh": "在 C₃ᵥ 等边三角形 Jahn-Teller 模型中，对任意群元 g、向量 v 与核位点 i，矩阵 c3vSpatial(g) 对 v 的作用与实极矢量表示完全一致，并将位点 i 的位置映到置换后位点 sites(g)(i) 的位置。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Triangle.rigid_independent": {
+    "en": "In the C₃ᵥ equilateral-triangle Jahn-Teller model, the sum of a rigid translation by t and an infinitesimal rigid rotation by w vanishes identically if and only if both t = 0 and w = 0.",
+    "zh": "在 C₃ᵥ 等边三角形 Jahn-Teller 模型中，刚体平移位移 translation(t) 与无穷小刚体转动位移 rotation(w) 之和为零，当且仅当 t = 0 且 w = 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Triangle.internal_dimension": {
+    "en": "In the C₃ᵥ equilateral-triangle Jahn-Teller model, the real subspace of internal vibrational displacements has dimension exactly 3.",
+    "zh": "在 C₃ᵥ 等边三角形 Jahn-Teller 模型中，实内振动位移子空间的维数恰好为 3。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Triangle.shape_equivariant": {
+    "en": "In the C₃ᵥ equilateral-triangle Jahn-Teller model over any field k, the shape parametrization of internal displacements is equivariant with respect to the polar action of C₃ᵥ on coordinates and the nuclear displacement action.",
+    "zh": "在任意域 k 上的 C₃ᵥ 等边三角形 Jahn-Teller 模型中，内位移的形状参数化映射对 C₃ᵥ 在坐标上的极矢量作用与核位移作用是等变的。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Triangle.internal_invariant": {
+    "en": "In the C₃ᵥ equilateral-triangle Jahn-Teller model, the real internal displacement subspace is closed under the nuclear symmetry action of every element g in C₃ᵥ.",
+    "zh": "在 C₃ᵥ 等边三角形 Jahn-Teller 模型中，实内位移子空间在 C₃ᵥ 每个群元 g 的核对称作用下保持封闭不变。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Triangle.internal_iff_orthogonal": {
+    "en": "In the C₃ᵥ equilateral-triangle Jahn-Teller model, a real nuclear displacement D lies in the internal subspace if and only if it is orthogonal under the equal-mass Cartesian pairing to every rigid translation and every rigid rotation.",
+    "zh": "在 C₃ᵥ 等边三角形 Jahn-Teller 模型中，实核位移 D 属于内位移子空间，当且仅当它在等质量笛卡尔内积下与所有刚体平移和刚体转动正交。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Triangle.rigid_actions": {
+    "en": "In the C₃ᵥ equilateral-triangle Jahn-Teller model, for every g in C₃ᵥ, the nuclear symmetry action transforms a rigid translation by the polar action on its vector t and transforms a rigid rotation by the axial action on its angular vector w.",
+    "zh": "在 C₃ᵥ 等边三角形 Jahn-Teller 模型中，对任意群元 g，核对称作用按极矢量表示变换刚体平移向量 t，并按轴矢量表示变换刚体转动角向量 w。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Triangle.displacement_characters": {
+    "en": "In the C₃ᵥ equilateral-triangle Jahn-Teller model, across the three conjugacy classes of C₃ᵥ, the polar character is (3, 0, 1) = A₁ + E, the axial character is det times polar = (3, 0, -1) = A₂ + E, the nine-dimensional nuclear character is polar squared = (9, 0, 1), and subtracting the rigid characters leaves the polar character.",
+    "zh": "在 C₃ᵥ 等边三角形 Jahn-Teller 模型中，在 C₃ᵥ 的三个共轭类上，极矢量特征标为 (3, 0, 1) = A₁ + E，轴矢量特征标为行列式乘以极矢量即 (3, 0, -1) = A₂ + E，九维核位移特征标为极矢量特征标平方即 (9, 0, 1)，且核位移特征标减去刚体特征标后恰好等于极矢量特征标。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Triangle.internal_character": {
+    "en": "In the C₃ᵥ equilateral-triangle Jahn-Teller model, for every g in C₃ᵥ, the complex internal vibrational character takes values (3, 0, 1) on the conjugacy classes and equals the total nuclear displacement character minus the polar and axial rigid-motion characters.",
+    "zh": "在 C₃ᵥ 等边三角形 Jahn-Teller 模型中，对任意群元 g，复内振动特征标在各共轭类上取值为 (3, 0, 1)，且等于总核位移特征标减去极矢量与轴矢量刚体运动特征标。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Triangle.mode_dimensions": {
+    "en": "In the C₃ᵥ equilateral-triangle Jahn-Teller model, the real breathing-mode subspace has dimension 1 and the real doublet-modes subspace has dimension 2.",
+    "zh": "在 C₃ᵥ 等边三角形 Jahn-Teller 模型中，实呼吸模式子空间的维数为 1，实双重态模式子空间的维数为 2。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Triangle.internal_normal_coordinates": {
+    "en": "In the C₃ᵥ equilateral-triangle Jahn-Teller model, a real nuclear displacement D lies in the internal subspace if and only if it decomposes uniquely as the shape image of a uniform breathing amplitude plus the framed two-component E-doublet amplitude.",
+    "zh": "在 C₃ᵥ 等边三角形 Jahn-Teller 模型中，实核位移 D 属于内位移子空间，当且仅当它唯一地表示为均匀呼吸振幅与标架化二维 E 双重态振幅之和的形状像。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Triangle.breathing_radial": {
+    "en": "In the C₃ᵥ equilateral-triangle Jahn-Teller model, the breathing displacement of amplitude b displaces each nuclear site i along each Cartesian axis j by 3 b times its position relative to the centroid coordinate 1/3.",
+    "zh": "在 C₃ᵥ 等边三角形 Jahn-Teller 模型中，振幅为 b 的呼吸模式在每个核位点 i 的各笛卡尔分量 j 上的位移等于 3 b 乘以该位点相对于质心坐标 1/3 的偏移。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Triangle.breathing_fixed": {
+    "en": "In the C₃ᵥ equilateral-triangle Jahn-Teller model, every displacement in the breathing-mode subspace is fixed pointwise by the nuclear symmetry action of every element g in C₃ᵥ.",
+    "zh": "在 C₃ᵥ 等边三角形 Jahn-Teller 模型中，呼吸模式子空间中的每个位移在 C₃ᵥ 任意群元 g 的核对称作用下均保持不动。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Triangle.doublet_invariant": {
+    "en": "In the C₃ᵥ equilateral-triangle Jahn-Teller model, the real two-dimensional doublet-modes subspace is invariant under the nuclear symmetry action of every element g in C₃ᵥ.",
+    "zh": "在 C₃ᵥ 等边三角形 Jahn-Teller 模型中，实二维双重态模式子空间在 C₃ᵥ 每个群元 g 的核对称作用下保持不变。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Triangle.active_multiplicities": {
+    "en": "In the C₃ᵥ equilateral-triangle Jahn-Teller model, the E-mode character has inner product 1 with both the complex internal vibrational character and the symmetric-square character of the E modes themselves.",
+    "zh": "在 C₃ᵥ 等边三角形 Jahn-Teller 模型中，E 模式特征标与复内振动特征标的内积以及与其自身对称平方特征标的内积均为 1。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Triangle.geometry_selection": {
+    "en": "In the C₃ᵥ equilateral-triangle Jahn-Teller model, there exist a nonzero injective equivariant embedding of the E mode representation into the complex internal vibrations and a nonzero equivariant coupling from those modes into the symmetric square of the electronic orbitals.",
+    "zh": "在 C₃ᵥ 等边三角形 Jahn-Teller 模型中，存在从 E 模式表示到复内振动表示的非零单射等变嵌入，以及从该模式到电子轨道对称平方的非零等变耦合。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Triangle.real_internal_iff": {
+    "en": "In the C₃ᵥ equilateral-triangle Jahn-Teller model, a complex internal displacement D in the range of shape is fixed by nuclearConjugation if and only if D is the complexification of a real displacement B in the internal subspace.",
+    "zh": "在 C₃ᵥ 等边三角形 Jahn-Teller 模型中，形状映射值域内的复内位移 D 在核共轭 nuclearConjugation 下不变，当且仅当 D 是实内位移子空间中某个位移 B 的复化。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Triangle.nonlinear_instability": {
+    "en": "In the C₃ᵥ equilateral-triangle Jahn-Teller model with strictly positive stiffness K and coupling F, the concrete molecule instance realizes a nonzero real E-doublet distortion that breaks C₃ᵥ symmetry and yields an orbital branch with strictly negative initial slope s whose energy drops strictly below the unperturbed energy at arbitrarily small positive displacements.",
+    "zh": "在刚度 K 与耦合 F 均严格为正的 C₃ᵥ 等边三角形 Jahn-Teller 模型中，具体分子实例给出一个破坏 C₃ᵥ 对称性的非零实 E 双重态畸变，使某一轨道分支具有严格为负的初始斜率 s，且在任意小的正位移处能量均严格低于未微扰能量。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.OrbitStabilizer.permutation_character": {
+    "en": "In the orbit-stabilizer Jahn-Teller framework, the character of the site permutation representation on X at any point-group element g equals the number of nuclear sites x in X fixed by g.",
+    "zh": "在轨道-稳定子 Jahn-Teller 框架中，核位点集合 X 上的置换表示在任意点群操作 g 处的特征标等于被 g 固定的核位点个数。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.OrbitStabilizer.orbit_induced_character": {
+    "en": "In the orbit-stabilizer Jahn-Teller framework, for a transitive nuclear orbit X generated from site x with coset representatives s, the character of the Cartesian displacement representation at every g equals the character induced from the polar representation restricted to the stabilizer of x.",
+    "zh": "在轨道-稳定子 Jahn-Teller 框架中，对由核位点 x 经陪集代表 s 生成的传递核轨道 X，笛卡尔位移表示在任意群元 g 处的特征标等于将极矢量表示限制到 x 稳定子群后的诱导特征标。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.OrbitStabilizer.orbit_reciprocity": {
+    "en": "In the orbit-stabilizer Jahn-Teller framework, for a transitive nuclear orbit X of site x, Frobenius reciprocity equates the multiplicity of every irrep i in the Cartesian displacement representation to the stabilizer character average of i against the polar representation on the stabilizer of x.",
+    "zh": "在轨道-稳定子 Jahn-Teller 框架中，对核位点 x 的传递轨道 X，Frobenius 互反律给出每个不可约表示 i 在笛卡尔位移表示中的重数等于 i 与极矢量表示在 x 稳定子群上的特征标平均。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.OrbitStabilizer.single_orbit": {
+    "en": "In the orbit-stabilizer Jahn-Teller framework, for any single nuclear orbit Y of a site x in a possibly intransitive molecule, there exists a choice of orbit transporters expressing the Cartesian character on Y as an induced stabilizer character, and the multiplicity of every irrep i on Y equals the corresponding stabilizer average.",
+    "zh": "在轨道-稳定子 Jahn-Teller 框架中，对未必传递的分子中任一核位点 x 的单条轨道 Y，总存在轨道转移映射将 Y 上的笛卡尔特征标表为稳定子群诱导特征标，且每个不可约表示 i 在 Y 上的重数等于对应的稳定子群平均。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.OrbitStabilizer.vibration_multiplicity": {
+    "en": "In the orbit-stabilizer Jahn-Teller framework for an orthogonal 3D point group acting on a nonlinear covariant nuclear configuration r, the multiplicity of every irrep i in the internal vibrations equals the sum over all nuclear orbits of the stabilizer inner products between i and the polar character, minus the polar and axial multiplicities of i.",
+    "zh": "在正交三维点群作用于非线性协变核构型 r 的轨道-稳定子 Jahn-Teller 框架中，每个不可约表示 i 在内振动表示中的重数等于对所有核轨道的稳定子群上 i 与极矢量特征标内积之和，再减去 i 的极矢量与轴矢量重数。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.RealDoublet.operator_coordinates": {
+    "en": "In the real-doublet Jahn-Teller model, a real 2 × 2 matrix A is symmetric and traceless if and only if there exists a unique real pair p whose traceless symmetric doublet operator equals A.",
+    "zh": "在实双重态 Jahn-Teller 模型中，实 2 × 2 矩阵 A 对称且无迹，当且仅当存在唯一实数对 p 使无迹对称双重态算符 operator(p) 等于 A。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.RealDoublet.split_of_nonzero": {
+    "en": "In the real-doublet Jahn-Teller model, for every strictly positive stiffness K and every nonzero real coupling coordinate pair p, the full Splits instability predicate holds along the ray defined by p.",
+    "zh": "在实双重态 Jahn-Teller 模型中，对任意严格为正的刚度 K 与任意非零实耦合坐标对 p，沿 p 所定义射线的完整分裂失稳谓词 Splits 均成立。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.RealDoublet.equivariant_displacement": {
+    "en": "In the real-doublet Jahn-Teller model, any nonzero real intertwining map C from a mode representation Q into the covariant traceless symmetric operator representation selects a nonzero real displacement q with C(q) ≠ 0, linear scaling along the ray, group covariance, and full harmonic splitting Splits for any strictly positive stiffness K.",
+    "zh": "在实双重态 Jahn-Teller 模型中，从模式表示 Q 到协变无迹对称算符表示的任意非零实缠结映射 C 都能选出非零实位移 q，满足 C(q) ≠ 0、沿射线线性齐次、群协变，且对任意严格为正的刚度 K 成立完整谐振分裂性质 Splits。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.RealDoublet.conjugate_pair_direction": {
+    "en": "In the real-doublet Jahn-Teller model, for any nonzero complex vector v, there exists a complex phase scalar c and a nonzero real vector q such that every component of q equals c v + conj(c v).",
+    "zh": "在实双重态 Jahn-Teller 模型中，对任意非零复向量 v，存在复相位标量 c 与非零实向量 q，使得 q 的每个分量均等于 c v + conj(c v)。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.RealDoublet.conjugate_pair_splitting": {
+    "en": "In the real-doublet Jahn-Teller model, if a real equivariant doublet coupling C acts nontrivially on at least one of two real modes u and w embedded injectively via J into nuclear coordinates as the real and imaginary parts of a complex mode v, then a suitable real combination q of v and its conjugate yields a nonzero covariant splitting ray satisfying Splits for every strictly positive stiffness K.",
+    "zh": "在实双重态 Jahn-Teller 模型中，若实等变双重态耦合 C 对通过单射 J 嵌入核坐标并构成复模式 v 实虚部的两个实模式 u、w 至少其一非零，则存在由 v 与其共轭线性组合得到的非零实位移 q，在任意严格为正的刚度 K 下构成协变分裂射线并满足 Splits。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.RealDoublet.cyclic_order": {
+    "en": "In the C₃ cyclic-doublet Jahn-Teller model, the cyclic threefold rotation group C₃ has cardinality 3.",
+    "zh": "在 C₃ 循环双重态 Jahn-Teller 模型中，三重循环旋转群 C₃ 的阶数为 3。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.RealDoublet.cyclic_real_irreducible": {
+    "en": "In the C₃ cyclic-doublet Jahn-Teller model, the two-dimensional real rotation representation realPlane of C₃ is irreducible over the real numbers.",
+    "zh": "在 C₃ 循环双重态 Jahn-Teller 模型中，群 C₃ 的二维实旋转表示 realPlane 在实数域上是不可约的。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.RealDoublet.complexification_action": {
+    "en": "In the C₃ cyclic-doublet Jahn-Teller model, for every g in C₃ and every real planar vector q, the complexified representation complexPlane acts on the embedded vector q identically to the real rotation representation realPlane.",
+    "zh": "在 C₃ 循环双重态 Jahn-Teller 模型中，对任意群元 g 和实平面向量 q，复化表示 complexPlane 在实向量嵌入上的作用与实旋转表示 realPlane 完全一致。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.RealDoublet.cyclic_complex_decomposition": {
+    "en": "In the C₃ cyclic-doublet Jahn-Teller model, complexPlane diagonalizes into two distinct complex-conjugate one-dimensional eigenlines whose generator phases are non-real conjugates, and every complex 2-vector expands uniquely in this conjugate eigenline basis.",
+    "zh": "在 C₃ 循环双重态 Jahn-Teller 模型中，复化表示 complexPlane 分解为两条互为复共轭的一维特征直线，其生成元相位互不相等且互为共轭，且每个二维复向量都可在这组共轭特征基下唯一展开。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.RealDoublet.cyclic_coupling_covariant": {
+    "en": "In the C₃ cyclic-doublet Jahn-Teller model, for any coupling parameter pair p, group element g in C₃, and real coordinate q, the traceless doublet operator built from matrixElements transforms covariantly under conjugation by the threefold planar rotation matrix.",
+    "zh": "在 C₃ 循环双重态 Jahn-Teller 模型中，对任意耦合参数对 p、群元 g 和实坐标 q，由 matrixElements 构造的无迹双重态算符在三重平面旋转矩阵共轭下满足协变关系。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.RealDoublet.cyclic_internal_splitting": {
+    "en": "In the C₃ cyclic-doublet Jahn-Teller model, for any nonzero real coupling pair p and strictly positive stiffness K, the real internal distortion obtained by averaging the conjugate complex eigenmodes is a nonzero C₃-covariant equilateral-triangle doublet displacement that scales linearly and satisfies Splits.",
+    "zh": "在 C₃ 循环双重态 Jahn-Teller 模型中，对任意非零实耦合参数对 p 与严格为正的刚度 K，将一对共轭复本征模式取等权平均得到的实畸变是等边三角形中的非零 C₃ 协变双重态内位移，沿射线线性缩放并满足 Splits。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Tetrahedral.orthogonal": {
+    "en": "In the T_d tetrahedral Jahn-Teller model, for every tetrahedral symmetry operation g in T_d, the 3 × 3 spatial matrix spatial(g) is orthogonal, satisfying transpose equal to inverse.",
+    "zh": "在 T_d 正四面体 Jahn-Teller 模型中，对 T_d 中的每个对称操作 g，三维空间矩阵 spatial(g) 均满足正交性，即其转置等于其逆。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Tetrahedral.position_covariant": {
+    "en": "In the T_d tetrahedral Jahn-Teller model, for every symmetry operation g in T_d and every nuclear site x of the five-atom tetrahedron, acting by g on the site index gives the same position vector as multiplying position(x) by spatial(g).",
+    "zh": "在 T_d 正四面体 Jahn-Teller 模型中，对任意对称操作 g 和五原子四面体的任意核位点 x，对位点施加群作用后的位置向量等于用空间矩阵 spatial(g) 乘以原位置向量 position(x)。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Tetrahedral.nonlinear": {
+    "en": "In the T_d tetrahedral Jahn-Teller model, the five-site tetrahedral nuclear position configuration is nonlinear.",
+    "zh": "在 T_d 正四面体 Jahn-Teller 模型中，五位点正四面体核位置构型是非线性的。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Tetrahedral.stabilizer_orders": {
+    "en": "In the T_d tetrahedral Jahn-Teller model, the stabilizer subgroup in T_d has order 6 for each of the four outer vertex sites and order 24 for the central site.",
+    "zh": "在 T_d 正四面体 Jahn-Teller 模型中，四个外顶点位点在 T_d 中的稳定子群阶数均为 6，中心位点的稳定子群阶数为 24。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Tetrahedral.no_free_orbit": {
+    "en": "In the T_d tetrahedral Jahn-Teller model, no nuclear site of the five-atom tetrahedron has a trivial stabilizer under T_d, proving that this molecule has no free orbit.",
+    "zh": "在 T_d 正四面体 Jahn-Teller 模型中，五原子四面体不存在稳定子群平凡的核位点，证明该分子不含自由轨道。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Tetrahedral.faithful": {
+    "en": "In the T_d tetrahedral Jahn-Teller model, the 3D spatial matrix representation spatial of T_d is injective (faithful).",
+    "zh": "在 T_d 正四面体 Jahn-Teller 模型中，T_d 的三维空间矩阵表示 spatial 是单射的（忠实表示）。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Tetrahedral.regular_vertices": {
+    "en": "In the T_d tetrahedral Jahn-Teller model, every pair of distinct outer tetrahedral vertices u ≠ v has squared Euclidean distance equal to 8, confirming a regular tetrahedron.",
+    "zh": "在 T_d 正四面体 Jahn-Teller 模型中，任意两个不同外顶点 u ≠ v 之间的欧氏距离平方均为 8，证实其为正四面体。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Tetrahedral.full_vertex_symmetry": {
+    "en": "In the T_d tetrahedral Jahn-Teller model, any 3 × 3 spatial matrix A that permutes the four vertex position vectors according to a group element g in T_d must equal spatial(g).",
+    "zh": "在 T_d 正四面体 Jahn-Teller 模型中，任何按 T_d 群元 g 置换四个顶点位置向量的三维空间矩阵 A 必等于 spatial(g)。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Tetrahedral.vibration_decomposition": {
+    "en": "In the T_d tetrahedral Jahn-Teller model, for every g in T_d, the complex internal vibrational character decomposes as A₁ + E + 2 T₂.",
+    "zh": "在 T_d 正四面体 Jahn-Teller 模型中，对任意群元 g，复内振动特征标分解为 A₁ + E + 2 T₂。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Tetrahedral.symmetric_square_decomposition": {
+    "en": "In the T_d tetrahedral Jahn-Teller model, for every g in T_d, the symmetric-square character of the electronic E doublet decomposes as A₁ + E.",
+    "zh": "在 T_d 正四面体 Jahn-Teller 模型中，对任意群元 g，电子 E 双重态的对称平方特征标分解为 A₁ + E。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Tetrahedral.doublet_irreducible": {
+    "en": "In the T_d tetrahedral Jahn-Teller model, the complex two-dimensional E doublet representation eDoublet of T_d is irreducible.",
+    "zh": "在 T_d 正四面体 Jahn-Teller 模型中，T_d 的复二维 E 双重态表示 eDoublet 是不可约的。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Tetrahedral.polar_irreducible": {
+    "en": "In the T_d tetrahedral Jahn-Teller model, the complex three-dimensional polar vector representation t₂ of T_d is simple (irreducible).",
+    "zh": "在 T_d 正四面体 Jahn-Teller 模型中，T_d 的复三维极矢量表示 t₂ 是单表示（不可约）。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Tetrahedral.active_embeddings": {
+    "en": "In the T_d tetrahedral Jahn-Teller model, the E doublet is not equivalent to the trivial representation, embeds injectively into the internal vibrational representation via a nonzero intertwiner, and embeds injectively into the symmetric square of the E electronic orbitals via a nonzero intertwiner.",
+    "zh": "在 T_d 正四面体 Jahn-Teller 模型中，E 双重态不等价于平凡表示，既通过非零单射缠结映射嵌入内振动表示，又通过非零单射缠结映射嵌入电子 E 轨道的对称平方。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Tetrahedral.real_dimensions": {
+    "en": "In the T_d tetrahedral Jahn-Teller model, the real Cartesian displacement space has dimension 15, the rigid-motion subspace has dimension 6, and the real internal vibrational quotient has dimension 9.",
+    "zh": "在 T_d 正四面体 Jahn-Teller 模型中，实笛卡尔位移空间维数为 15，刚体运动子空间维数为 6，实内振动商空间维数为 9。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Tetrahedral.internalMode_injective": {
+    "en": "In the T_d tetrahedral Jahn-Teller model, the real E-mode embedding internalMode from two normal coordinates into the nine-dimensional internal vibrational quotient is injective.",
+    "zh": "在 T_d 正四面体 Jahn-Teller 模型中，从二维简正坐标到九维实内振动商空间的实 E 模式嵌入 internalMode 是单射的。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Tetrahedral.strain_covariant": {
+    "en": "In the T_d tetrahedral Jahn-Teller model, for every g in T_d and every real E-mode coordinate q, the real Cartesian action of g on strain(q) equals strain evaluated at the real orbital action realOrbitals(g) applied to q.",
+    "zh": "在 T_d 正四面体 Jahn-Teller 模型中，对任意群元 g 和实 E 模式坐标 q，群元 g 对 strain(q) 的实笛卡尔作用等于将实轨道表示 realOrbitals(g) 作用于 q 后再取 strain。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Tetrahedral.internalMode_equivariant": {
+    "en": "In the T_d tetrahedral Jahn-Teller model, for every g in T_d and every real E-mode coordinate q, the real internal vibrational representation transforms internalMode(q) identically to applying realOrbitals(g) to q before embedding.",
+    "zh": "在 T_d 正四面体 Jahn-Teller 模型中，对任意群元 g 和实 E 模式坐标 q，实内振动表示对 internalMode(q) 的作用与先用 realOrbitals(g) 变换 q 再嵌入的结果一致。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Tetrahedral.derivative_covariant": {
+    "en": "In the T_d tetrahedral Jahn-Teller model, for every coupling constant F, group element g in T_d, and real coordinate q, the linear vibronic derivative matrix transforms covariantly under orthogonal conjugation by realOrbitals(g).",
+    "zh": "在 T_d 正四面体 Jahn-Teller 模型中，对任意耦合常数 F、群元 g 与实坐标 q，线性振电导数矩阵在实轨道矩阵 realOrbitals(g) 的正交共轭下满足协变关系。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Tetrahedral.internal_splitting": {
+    "en": "In the T_d tetrahedral Jahn-Teller model with strictly positive stiffness K and nonzero coupling F, the canonical real E-mode ray internalMode(![1, 0]) is nonzero, scales linearly in both displacement and vibronic derivative matrix, and satisfies the full real-doublet Splits instability predicate at coupling (F, 0).",
+    "zh": "在刚度 K 严格为正且耦合 F 非零的 T_d 正四面体 Jahn-Teller 模型中，标准实 E 模式射线 internalMode(![1, 0]) 非零，位移与振电导数矩阵均沿射线线性缩放，并在耦合 (F, 0) 处满足完整实双重态分裂性质 Splits。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.Tetrahedral.real_vibration_decomposition": {
+    "en": "In the T_d tetrahedral Jahn-Teller model, for every g in T_d, the character of the real nine-dimensional internal vibrational representation equals the same A₁ + E + 2 T₂ decomposition as in the complex calculation.",
+    "zh": "在 T_d 正四面体 Jahn-Teller 模型中，对任意群元 g，实九维内振动表示的特征标与复数计算一致，分解为 A₁ + E + 2 T₂。"
+  },
+  "ChemPaperLib.QuantumChemistry.JahnTeller.modelAssumptions_nonempty": {
+    "en": "The Jahn-Teller ModelAssumptions structure is nonempty, witnessed concretely by the C₃ᵥ equilateral-triangle two-dimensional electronic doublet model.",
+    "zh": "Jahn-Teller 模型假设结构 ModelAssumptions 非空，由 C₃ᵥ 等边三角形二维电子双重态模型给出具体见证。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.nilpotent_cluster": {
+    "en": "Under the single-reference coupled-cluster ModelAssumptions M, the occupation-basis matrix coords(M.T) of the pure-excitation cluster operator is nilpotent of index at most the number of virtual spin-orbitals plus 1.",
+    "zh": "在单参考耦合簇模型假设 M 下，纯激发簇算符的占据表象矩阵 coords(M.T) 幂零，其幂零指数不超过虚自旋轨道数加 1。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.finite_exponential": {
+    "en": "Under the single-reference coupled-cluster ModelAssumptions M, the matrix exponential exp(coords(M.T)) truncates exactly to the finite Taylor polynomial of degree at most the number of virtual spin-orbitals.",
+    "zh": "在单参考耦合簇模型假设 M 下，矩阵指数 exp(coords(M.T)) 精确截断为次数不超过虚自旋轨道数的有限泰勒多项式。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.exponential_inverse": {
+    "en": "Under the single-reference coupled-cluster ModelAssumptions M, exp(coords(M.T)) and exp(-coords(M.T)) are two-sided matrix inverses of each other.",
+    "zh": "在单参考耦合簇模型假设 M 下，exp(coords(M.T)) 与 exp(-coords(M.T)) 互为双侧矩阵逆。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.adjoint_reference": {
+    "en": "Under the single-reference coupled-cluster ModelAssumptions M, the Hilbert-space adjoint of the pure-excitation cluster operator M.T annihilates the reference determinant ket(M.ref).",
+    "zh": "在单参考耦合簇模型假设 M 下，纯激发簇算符 M.T 的希尔伯特空间伴随算符将参考行列式态 ket(M.ref) 湮灭为零。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.intermediate_normalization": {
+    "en": "Under the single-reference coupled-cluster ModelAssumptions M, the exponential coupled-cluster wavefunction satisfies intermediate normalization, having real inner product exactly 1 with the reference determinant ket(M.ref).",
+    "zh": "在单参考耦合簇模型假设 M 下，指数耦合簇波函数满足中间归一化条件，其与参考行列式态 ket(M.ref) 的实内积恰好为 1。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.norm_strict": {
+    "en": "Under the single-reference coupled-cluster ModelAssumptions M, whenever M.T acts nontrivially on the reference determinant ket(M.ref), the squared Hilbert norm of the exponential coupled-cluster wavefunction is strictly greater than 1.",
+    "zh": "在单参考耦合簇模型假设 M 下，只要簇算符 M.T 对参考行列式态 ket(M.ref) 的作用非零，指数耦合簇波函数的希尔伯特范数平方就严格大于 1。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.exact_bch": {
+    "en": "Under the single-reference coupled-cluster ModelAssumptions M, the similarity-transformed Hamiltonian exp(-T) H exp(T) equals the finite Baker-Campbell-Hausdorff nested-commutator expansion summed through order twice the number of virtual spin-orbitals.",
+    "zh": "在单参考耦合簇模型假设 M 下，相似变换哈密顿量 exp(-T) H exp(T) 精确等于嵌套对易子 Baker-Campbell-Hausdorff 展开求和至虚自旋轨道数两倍阶。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.eigenstate_iff_projected": {
+    "en": "Under the single-reference coupled-cluster ModelAssumptions M, the exponential coupled-cluster state is an eigenstate of M.H with eigenvalue E if and only if the projected coupled-cluster energy equals E and every excited-determinant column entry of the similarity-transformed Hamiltonian vanishes.",
+    "zh": "在单参考耦合簇模型假设 M 下，指数耦合簇态是 M.H 对应特征值 E 的本征态，当且仅当投影耦合簇能量等于 E 且相似变换哈密顿量在所有激发行列式上的参考列矩阵元均为零。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.eigenstate_energy": {
+    "en": "Under the single-reference coupled-cluster ModelAssumptions M, if the exponential coupled-cluster state is an eigenstate of M.H with eigenvalue E, then E equals both the projected coupled-cluster energy and the reference component of M.H acting on that state.",
+    "zh": "在单参考耦合簇模型假设 M 下，若指数耦合簇态是 M.H 对应特征值 E 的本征态，则 E 同时等于投影耦合簇能量以及 M.H 作用于该态后的参考行列式分量。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.two_body_bch": {
+    "en": "Under the single-reference coupled-cluster ModelAssumptions M, whenever M.H is represented by a TwoBodyExpansion B of creation and annihilation words of length at most 4, the Baker-Campbell-Hausdorff expansion of the similarity-transformed Hamiltonian terminates exactly at fourth order and every nested commutator of order k ≥ 5 vanishes.",
+    "zh": "在单参考耦合簇模型假设 M 下，只要 M.H 可表为由长度不超过 4 的产生湮灭算符词构成的二体展开 TwoBodyExpansion B，相似变换哈密顿量的 Baker-Campbell-Hausdorff 展开便精确在四阶截断，且所有阶数 k ≥ 5 的嵌套对易子均为零。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.similarity_linear_coefficient": {
+    "en": "In the coupled-cluster Møller-Plesset perturbation model for MollerPlesset.ModelAssumptions P, any left and right operator power series L and R with constant term 1 and linear terms -U and U yield a first-order coefficient of L (F + λ V) R equal to linearResidual(P, U), independent of higher-order terms in L and R.",
+    "zh": "在 MollerPlesset.ModelAssumptions P 对应的耦合簇 Møller-Plesset 微扰模型中，任意常数项为 1、一次项分别为 -U 与 U 的左右算符幂级数 L 与 R，其乘积 L (F + λ V) R 的一阶系数等于 linearResidual(P, U)，与 L 和 R 的高阶项无关。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.first_order_amplitudes": {
+    "en": "In the coupled-cluster Møller-Plesset perturbation model with positive orbital gap PositiveGap(P.ε), the first-order residual linearResidual(P, U) vanishes on all excited determinants x if and only if each excited-reference amplitude U(x, 0) equals the fluctuation matrix element divided by the reference-minus-excited Fock energy difference.",
+    "zh": "在具有正轨道能隙 PositiveGap(P.ε) 的耦合簇 Møller-Plesset 微扰模型中，一阶残差 linearResidual(P, U) 在所有激发行列式 x 上为零，当且仅当每个激发-参考振幅 U(x, 0) 等于涨落势矩阵元除以参考与激发 Fock 能量之差。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.second_order_correlation": {
+    "en": "In the coupled-cluster Møller-Plesset perturbation model with positive orbital gap PositiveGap(P.ε), whenever first- and second-order operators U and Q satisfy intermediate normalization (vanishing reference diagonal entries) and U solves the first-order excited residual equations, the reference diagonal entry of F Q + V U equals the MP2 correlation energy.",
+    "zh": "在具有正轨道能隙 PositiveGap(P.ε) 的耦合簇 Møller-Plesset 微扰模型中，只要一阶与二阶算符 U、Q 满足中间归一化（参考对角元为零）且 U 满足所有一阶激发残差方程，F Q + V U 的参考对角元即等于 MP2 关联能。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.formal_mp2": {
+    "en": "Under the coupled-cluster PerturbationModelAssumptions S, if the first-order similarity-transformed Hamiltonian coefficient vanishes on every excited determinant, then the second-order coefficient of H multiplied by S.rightSeries at the reference diagonal equals the MP2 correlation energy of S.model.",
+    "zh": "在耦合簇微扰模型假设 PerturbationModelAssumptions S 下，若相似变换哈密顿量的一阶系数在所有激发行列式上为零，则 H 乘以 S.rightSeries 的二阶系数在参考对角元处等于 S.model 的 MP2 关联能。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.disjoint_commute": {
+    "en": "In the non-interacting fragment coupled-cluster model, every local operator A on the first fragment tensored with the identity on the second commutes with the identity on the first tensored with any local operator B on the second.",
+    "zh": "在无相互作用片段耦合簇模型中，第一片段上的任意局部算符 A 与第二片段单位算符的克罗内克积，与第一片段单位算符和第二片段任意局部算符 B 的克罗内克积相互对易。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.product_exponential": {
+    "en": "In the non-interacting fragment coupled-cluster model for ModelAssumptions M and N, the exponential of the additive cluster sum fragmentSum(T_M, T_N) factors as the matrix product of the two commuting fragment exponentials.",
+    "zh": "在对应模型假设 M 与 N 的无相互作用片段耦合簇模型中，加和簇算符 fragmentSum(T_M, T_N) 的矩阵指数分解为两个对易片段算符矩阵指数的乘积。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.fragment_separation": {
+    "en": "In the non-interacting fragment coupled-cluster model for ModelAssumptions M and N, the combined cluster exponential equals the Kronecker product of the individual fragment exponentials and the similarity-transformed combined Hamiltonian separates into the additive fragment sum of the individual similarity-transformed Hamiltonians.",
+    "zh": "在对应模型假设 M 与 N 的无相互作用片段耦合簇模型中，复合簇指数等于两片段指数的克罗内克积，且复合相似变换哈密顿量分离为两片段各自相似变换哈密顿量的片段加和。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.fragment_truncation": {
+    "en": "In the non-interacting fragment coupled-cluster model for ModelAssumptions M and N, if each fragment cluster operator is truncated to excitation ranks between lower and 2, then their additive fragment sum is likewise truncated to combined excitation ranks between lower and 2.",
+    "zh": "在对应模型假设 M 与 N 的无相互作用片段耦合簇模型中，若两片段的簇算符均截断在激发阶数 lower 至 2 之间，则其片段加和簇算符同样截断在组合激发阶数 lower 至 2 之间。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.fragment_projected_solution": {
+    "en": "In the non-interacting fragment coupled-cluster model for ModelAssumptions M and N with strictly positive lower rank bound, if each fragment cluster operator solves its particle-conserving projected coupled-cluster equations for ranks between lower and 2, then their fragment sum solves the combined projected coupled-cluster equations in the same rank window.",
+    "zh": "在最小激发阶数 lower 严格为正且满足模型假设 M 与 N 的无相互作用片段耦合簇模型中，若两片段簇算符各自求解粒子数守恒的 lower 至 2 阶投影耦合簇方程，则其片段加和同样求解复合体系同阶数窗口内的投影耦合簇方程。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.additive_correlation": {
+    "en": "In the non-interacting fragment coupled-cluster model for ModelAssumptions M and N, the correlation energy of the combined dimer equals the exact sum of the individual fragment correlation energies.",
+    "zh": "在对应模型假设 M 与 N 的无相互作用片段耦合簇模型中，复合二聚体的关联能精确等于两个独立片段关联能之和。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.size_extensivity": {
+    "en": "In the non-interacting fragment coupled-cluster model for ModelAssumptions M and N with lower equal to 1 (CCSD) or 2 (CCD) and FragmentSolutionAssumptions a and b, the combined fragment-sum cluster operator preserves the truncation rank window, solves the combined projected amplitude equations, and yields a total coupled-cluster energy equal to the sum of the two fragment energies.",
+    "zh": "在满足模型假设 M、N 及片段解假设 a、b 且 lower 为 1（CCSD）或 2（CCD）的无相互作用片段耦合簇模型中，片段加和簇算符保持截断阶数窗口、求解复合投影振幅方程，并给出等于两片段能量之和的总耦合簇能量（尺寸广延性）。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.pair_root_properties": {
+    "en": "In the pair-excitation coupled-cluster and CI model under PairModelAssumptions P, for every strictly positive integer k, the lower quadratic root pairRoot(k, P.gap, P.v) is strictly negative and satisfies E (E - P.gap) = k P.v².",
+    "zh": "在满足对激发模型假设 PairModelAssumptions P 的耦合簇与组态相互作用模型中，对任意正整数 k，下二次根 pairRoot(k, P.gap, P.v) 严格为负并满足 E (E - P.gap) = k P.v²。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.pair_ci_ground": {
+    "en": "In the pair-excitation coupled-cluster and CI model under PairModelAssumptions P, for every strictly positive integer k, pairRoot(k, P.gap, P.v) is the lowest eigenvalue of the k-leaf pair-CI Hamiltonian matrix pairCI(k, P.gap, P.v).",
+    "zh": "在满足对激发模型假设 PairModelAssumptions P 的耦合簇与组态相互作用模型中，对任意正整数 k，pairRoot(k, P.gap, P.v) 是 k 叶对激发 CI 哈密顿矩阵 pairCI(k, P.gap, P.v) 的最低特征值。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.cid_is_compression": {
+    "en": "In the pair-excitation coupled-cluster and CI model under PairModelAssumptions P, restricting the non-interacting dimer Hamiltonian to the retained reference-plus-double-excitation basis produces the exact two-leaf CID matrix pairCI(2, P.gap, P.v).",
+    "zh": "在满足对激发模型假设 PairModelAssumptions P 的耦合簇与组态相互作用模型中，将无相互作用二聚体哈密顿量限制在保留参考态与双激发态子空间上，恰好得到二叶 CID 矩阵 pairCI(2, P.gap, P.v)。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.pair_cluster_restriction": {
+    "en": "In the pair-excitation coupled-cluster and CI model, for every real amplitude t, scaling the two-electron occupied-to-virtual CAR transfer operator pairTransfer by t is a valid pure-excitation Cluster operator whose restriction to the two-state pair occupation basis equals the reduced CCD matrix pairCluster(t).",
+    "zh": "在对激发耦合簇与组态相互作用模型中，对任意实振幅 t，将双电子占据到虚轨道的 CAR 转移算符 pairTransfer 缩放 t 倍构成合法纯激发簇算符，且其在两态对占据基上的限制恰好等于约化 CCD 矩阵 pairCluster(t)。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.pair_ccd_dimer": {
+    "en": "In the pair-excitation coupled-cluster and CI model under PairModelAssumptions P, the non-interacting dimer CCD state with monomer amplitude t = E / P.v generates the disconnected quadruple excitation coefficient t², satisfies the exact full-dimer Schrödinger equation at energy 2 E, and has projected CCD energy equal to 2 E.",
+    "zh": "在满足对激发模型假设 PairModelAssumptions P 的耦合簇与组态相互作用模型中，以单体振幅 t = E / P.v 构造的无相互作用二聚体 CCD 态自动生成非连通四激发系数 t²，以能量 2 E 精确满足完整二聚体薛定谔方程，且投影 CCD 能量等于 2 E。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.cid_strictly_above_ccd": {
+    "en": "In the pair-excitation coupled-cluster and CI model under PairModelAssumptions P, twice the exact monomer ground energy (the dimer CCD energy) is strictly lower than the dimer CID ground energy pairRoot(2, P.gap, P.v), demonstrating the size-consistency failure of CID.",
+    "zh": "在满足对激发模型假设 PairModelAssumptions P 的耦合簇与组态相互作用模型中，二倍单体精确基态能量（即二聚体 CCD 能量）严格低于二聚体 CID 基态能量 pairRoot(2, P.gap, P.v)，严格证明 CID 破坏尺寸一致性。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.pair_dimer_ground": {
+    "en": "In the pair-excitation coupled-cluster and CI model under PairModelAssumptions P, twice the monomer ground energy pairRoot(1, P.gap, P.v) is the exact lowest eigenvalue of the full tensor-product dimer Hamiltonian.",
+    "zh": "在满足对激发模型假设 PairModelAssumptions P 的耦合簇与组态相互作用模型中，二倍单体基态能量 pairRoot(1, P.gap, P.v) 是完整张量积二聚体哈密顿量的精确最低特征值。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.pair_ccd_monomer": {
+    "en": "In the pair-excitation coupled-cluster and CI model under PairModelAssumptions P, the monomer ground energy E = pairRoot(1, P.gap, P.v) is the lowest eigenvalue of the monomer Hamiltonian, and the CCD state with amplitude E / P.v is its exact eigenvector, solves the projected CCD amplitude equation, and reproduces the exact energy E.",
+    "zh": "在满足对激发模型假设 PairModelAssumptions P 的耦合簇与组态相互作用模型中，单体基态能量 E = pairRoot(1, P.gap, P.v) 是单体哈密顿量的最低特征值，振幅为 E / P.v 的 CCD 态是其精确本征向量、满足投影 CCD 振幅方程并给出精确能量 E。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.cisd_retained_space": {
+    "en": "In the pair-excitation coupled-cluster and CI model with single excitations included, a dimer basis pair (i, j) lies in the image of the retained CISD indexing map if and only if the sum of its two monomer excitation ranks is at most 2.",
+    "zh": "在包含单激发的对激发耦合簇与组态相互作用模型中，二聚体基态对 (i, j) 落在保留 CISD 指标映射的值域中，当且仅当两单体激发阶数之和不超过 2。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.cisd_size_failure": {
+    "en": "In the pair-excitation coupled-cluster and CI model under PairModelAssumptions P with single excitations included, the monomer ground energy equals pairRoot(1, P.gap, P.v), the retained dimer CISD principal submatrix has lowest eigenvalue pairRoot(2, P.gap, P.v), and twice the monomer ground energy is strictly below the dimer CISD ground energy.",
+    "zh": "在满足对激发模型假设 PairModelAssumptions P 且包含单激发的耦合簇与组态相互作用模型中，单体基态能量等于 pairRoot(1, P.gap, P.v)，保留二聚体 CISD 主子矩阵的最低特征值为 pairRoot(2, P.gap, P.v)，且二倍单体基态能量严格低于二聚体 CISD 基态能量。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoupledCluster.modelAssumptions_nonempty": {
+    "en": "The single-reference coupled-cluster ModelAssumptions structure is nonempty for 2 spin-orbitals.",
+    "zh": "双自旋轨道的单参考耦合簇模型假设结构 ModelAssumptions 非空。"
+  }
+}

@@ -1,0 +1,574 @@
+{
+  "ChemPaperLib.Structure.SachsTheorem.charPoly_monic": {
+    "en": "In the Sachs molecular-graph characteristic-polynomial model, the characteristic polynomial of the real adjacency matrix of any finite simple graph is monic.",
+    "zh": "在 Sachs 分子图特征多项式模型中，任意有限简单图的实邻接矩阵特征多项式均为首一多项式。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.charPoly_natDegree": {
+    "en": "In the Sachs molecular-graph characteristic-polynomial model, the degree of the adjacency characteristic polynomial of any finite simple graph equals its number of vertices.",
+    "zh": "在 Sachs 分子图特征多项式模型中，任意有限简单图的邻接特征多项式次数等于其顶点数。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.sachs_coeff_eq_sum_principalMinor": {
+    "en": "In the Sachs molecular-graph model, for any finite simple graph on n vertices and any integer k ≤ n, the coefficient of λ^(n−k) in the adjacency characteristic polynomial equals (−1)^k times the sum of all k × k principal minors of the adjacency matrix.",
+    "zh": "在 Sachs 分子图模型中，对任意 n 个顶点的有限简单图及任意整数 k ≤ n，邻接特征多项式中 λ^(n−k) 项的系数等于 (−1)^k 乘以邻接矩阵所有 k × k 主子式之和。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.principalMinor_eq_leibniz": {
+    "en": "In the Sachs molecular-graph model, the principal minor of the real adjacency matrix on any vertex subset s equals the signed Leibniz sum over all permutations σ of s of the products of adjacency entries A(σ(v), v).",
+    "zh": "在 Sachs 分子图模型中，实邻接矩阵在任意顶点子集 s 上的主子式等于对 s 上所有置换 σ 的带符号 Leibniz 求和，每项为置换符号与各顶点邻接元 A(σ(v), v) 乘积之积。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.leibniz_fixedPoint_term_zero": {
+    "en": "In the Sachs molecular-graph model, any permutation of a vertex subset that fixes at least one vertex contributes zero to the Leibniz expansion of the corresponding adjacency principal minor.",
+    "zh": "在 Sachs 分子图模型中，顶点子集上任意至少含有一个不动点的置换在对应邻接主子式的 Leibniz 展开中贡献为零。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.sign_eq_of_fixedPointFree": {
+    "en": "In the Sachs sign-rule lemma for finite simple graphs, the sign of any fixed-point-free permutation on a finite set of cardinality k with p disjoint cycles equals (−1)^(k−p).",
+    "zh": "在有限简单图的 Sachs 符号规则引理中，有限集（基数为 k）上任意含 p 个不相交轮换的无不动点置换的符号等于 (−1)^(k−p)。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.components_card": {
+    "en": "In the Sachs elementary-figure model, the number of undirected components associated with any vertex permutation equals the number of cycles in its cycle type.",
+    "zh": "在 Sachs 基本图形模型中，任意顶点置换对应的无向连通分量个数等于其轮换型中的轮换个数。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.mem_sachsFigures_iff": {
+    "en": "In the Sachs molecular-graph model, a finite collection of undirected cycle-direction pairs belongs to the spanning Sachs figures of a graph if and only if it arises from pairwise disjoint cyclic permutations whose supports partition all vertices and each step traverses an edge of the graph.",
+    "zh": "在 Sachs 分子图模型中，有限个无向轮换方向对构成的集合属于图的生成 Sachs 图形，当且仅当它来自一组两两不相交的轮换置换，其支集划分全部顶点且每一步均沿图的边移动。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.directions_card_of_cycle": {
+    "en": "In the Sachs elementary-figure model, any cyclic permutation of a finite vertex set has exactly one undirected direction when its support has cardinality 2 and exactly two directions otherwise.",
+    "zh": "在 Sachs 基本图形模型中，有限顶点集上的任意轮换置换当其支集大小为 2 时恰好有 1 个方向，否则恰好有 2 个方向。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.orientation_count": {
+    "en": "In the Sachs elementary-figure model, the number of independent orientation assignments for any spanning Sachs figure F of a finite simple graph equals 2^(c(F)), where c(F) is the number of polygon components of length at least three.",
+    "zh": "在 Sachs 基本图形模型中，有限简单图的任意生成 Sachs 图形 F 的独立定向方案数等于 2^(c(F))，其中 c(F) 为长度至少为 3 的多边形分量个数。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.orientation_fiber_card": {
+    "en": "In the Sachs elementary-figure model, the number of oriented spanning figures whose underlying undirected components equal a given Sachs figure F is 2^(c(F)), where c(F) is the cycle count of F.",
+    "zh": "在 Sachs 基本图形模型中，底层无向分量等于给定 Sachs 图形 F 的有向生成图形个数为 2^(c(F))，其中 c(F) 为 F 的多边形圈数。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.signed_det_eq_oriented": {
+    "en": "In the Sachs molecular-graph model, (−1)^n times the determinant of the real adjacency matrix of an n-vertex simple graph equals the sum over all oriented spanning figures p of (−1) raised to the number of components of p.",
+    "zh": "在 Sachs 分子图模型中，n 个顶点简单图的实邻接矩阵行列式乘以 (−1)^n 等于对所有有向生成图形 p 求 (−1) 的分量个数次幂之和。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.signed_det_eq_figures": {
+    "en": "In the Sachs molecular-graph model, (−1)^n times the determinant of the real adjacency matrix of an n-vertex simple graph equals the sum over all undirected spanning Sachs figures F of (−1)^|F| × 2^(c(F)).",
+    "zh": "在 Sachs 分子图模型中，n 个顶点简单图的实邻接矩阵行列式乘以 (−1)^n 等于对所有无向生成 Sachs 图形 F 求 (−1)^|F| × 2^(c(F)) 之和。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.sachs_coeff": {
+    "en": "In Sachs's coefficient theorem for finite simple molecular graphs, for any k ≤ n the coefficient of λ^(n−k) in the adjacency characteristic polynomial equals the sum over all k-vertex induced subgraphs and their spanning Sachs figures F of (−1)^|F| × 2^(c(F)).",
+    "zh": "在有限简单分子图的 Sachs 系数定理中，对任意 k ≤ n，邻接特征多项式中 λ^(n−k) 项的系数等于对所有 k 顶点导出子图及其生成 Sachs 图形 F 求 (−1)^|F| × 2^(c(F)) 之和。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.sachsPolynomial_eq_charPoly": {
+    "en": "In the Sachs molecular-graph model, the polynomial assembled directly from the weighted Sachs elementary-figure sums equals the adjacency characteristic polynomial of the graph.",
+    "zh": "在 Sachs 分子图模型中，直接由加权 Sachs 基本图形之和拼装出的 Sachs 多项式等于图的邻接特征多项式。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.cycleCount_zero_iff_square": {
+    "en": "In the Sachs elementary-figure model, the undirected components of a vertex permutation contain zero polygon cycles of length at least three if and only if the permutation is an involution satisfying p² = 1.",
+    "zh": "在 Sachs 基本图形模型中，顶点置换的无向分量中长度至少为 3 的多边形圈数为零，当且仅当该置换满足 p² = 1（即对合）。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.perfect_matching_count": {
+    "en": "In the Sachs molecular-graph model, the number of perfect matchings of a finite simple graph equals the number of edge-supported involutions of its vertex set.",
+    "zh": "在 Sachs 分子图模型中，有限简单图的完美匹配总数等于其顶点集上沿边支撑的对合置换个数。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.acyclic_figure": {
+    "en": "In the Sachs molecular-graph model, every spanning Sachs figure F of an acyclic finite simple graph has zero polygon cycles and satisfies n = 2|F|, where n is the vertex count.",
+    "zh": "在 Sachs 分子图模型中，无环有限简单图的每个生成 Sachs 图形 F 都满足多边形圈数为零且顶点数 n = 2|F|。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.forest_coeff_even": {
+    "en": "In the Sachs molecular-graph model, for any acyclic finite simple graph (forest) on n vertices and any j with 2j ≤ n, the coefficient of λ^(n−2j) in the adjacency characteristic polynomial equals (−1)^j times the number of j-edge matchings.",
+    "zh": "在 Sachs 分子图模型中，对任意 n 个顶点的无环有限简单图（森林）及满足 2j ≤ n 的任意 j，邻接特征多项式中 λ^(n−2j) 项的系数等于 (−1)^j 乘以含 j 条边的匹配数。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.forest_coeff_odd": {
+    "en": "In the Sachs molecular-graph model, for any acyclic finite simple graph (forest) on n vertices and any odd k ≤ n, the coefficient of λ^(n−k) in the adjacency characteristic polynomial is zero.",
+    "zh": "在 Sachs 分子图模型中，对任意 n 个顶点的无环有限简单图（森林）及任意奇数 k ≤ n，邻接特征多项式中 λ^(n−k) 项的系数为零。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.constant_coeff_eq_det_neg": {
+    "en": "In the Sachs molecular-graph model, the constant term of the adjacency characteristic polynomial of any finite simple graph equals the determinant of the negated real adjacency matrix.",
+    "zh": "在 Sachs 分子图模型中，任意有限简单图的邻接特征多项式常数项等于负实邻接矩阵的行列式。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.det_neg_eq_perfect_matchings_add_cycles": {
+    "en": "In the Sachs molecular-graph model, for any simple graph on 2j vertices, the determinant of the negated adjacency matrix equals (−1)^j times the number of perfect matchings (Kekulé structures) plus the signed sum of (−1)^|F| × 2^(c(F)) over spanning Sachs figures F containing at least one cycle.",
+    "zh": "在 Sachs 分子图模型中，对任意含 2j 个顶点的简单图，负邻接矩阵的行列式等于 (−1)^j 乘以完美匹配（Kekulé 结构）总数，加上所有至少含一个多边形圈的生成 Sachs 图形 F 的 (−1)^|F| × 2^(c(F)) 之和。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.forest_det_neg_eq_perfect_matchings": {
+    "en": "In the Sachs molecular-graph model, for any acyclic simple graph (forest) on 2j vertices, the determinant of the negated adjacency matrix equals (−1)^j times the number of j-edge perfect matchings.",
+    "zh": "在 Sachs 分子图模型中，对任意含 2j 个顶点的无环简单图（森林），负邻接矩阵的行列式等于 (−1)^j 乘以 j 边完美匹配数。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.coeff_leading_eq_one": {
+    "en": "In the Sachs molecular-graph model, the leading λ^n coefficient of the adjacency characteristic polynomial of any n-vertex finite simple graph equals 1.",
+    "zh": "在 Sachs 分子图模型中，任意 n 顶点有限简单图的邻接特征多项式首项 λ^n 系数等于 1。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.coeff_sub_one_eq_zero": {
+    "en": "In the Sachs molecular-graph model, for any nonempty finite simple graph on n vertices, the λ^(n−1) coefficient of the adjacency characteristic polynomial equals 0.",
+    "zh": "在 Sachs 分子图模型中，对任意非空 n 顶点有限简单图，邻接特征多项式的 λ^(n−1) 项系数等于 0。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.coeff_sub_two_eq_neg_card_edges": {
+    "en": "In the Sachs molecular-graph model, for any finite simple graph with at least 2 vertices, the λ^(n−2) coefficient of the adjacency characteristic polynomial equals minus the number of edges.",
+    "zh": "在 Sachs 分子图模型中，对任意至少有 2 个顶点的有限简单图，邻接特征多项式的 λ^(n−2) 项系数等于边数的相反数。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.coeff_sub_three_eq_neg_twice_triangles": {
+    "en": "In the Sachs molecular-graph model, for any finite simple graph with at least 3 vertices, the λ^(n−3) coefficient of the adjacency characteristic polynomial equals −2 times the number of triangles (3-cliques).",
+    "zh": "在 Sachs 分子图模型中，对任意至少有 3 个顶点的有限简单图，邻接特征多项式的 λ^(n−3) 项系数等于 −2 乘以三角形（3-团）个数。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.charpoly_neg_eq": {
+    "en": "In the Sachs molecular-graph model, for any bipartite (alternant) finite simple graph, the negated adjacency matrix has the same characteristic polynomial as the adjacency matrix.",
+    "zh": "在 Sachs 分子图模型中，对任意二部（交替）有限简单图，负邻接矩阵与原邻接矩阵具有相同的特征多项式。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.bipartite_coeff_odd_eq_zero": {
+    "en": "In the Sachs molecular-graph model, for any bipartite (alternant) finite simple graph on n vertices and any odd k ≤ n, the λ^(n−k) coefficient of the adjacency characteristic polynomial equals 0.",
+    "zh": "在 Sachs 分子图模型中，对任意 n 顶点的二部（交替）有限简单图及任意奇数 k ≤ n，邻接特征多项式的 λ^(n−k) 项系数等于 0。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.bipartite_roots_symmetric": {
+    "en": "In the Sachs molecular-graph model, for any bipartite (alternant) finite simple graph, negating every root preserves the multiset of adjacency characteristic-polynomial eigenvalues.",
+    "zh": "在 Sachs 分子图模型中，对任意二部（交替）有限简单图，将每个特征根取相反数保持邻接特征多项式特征根多重集不变。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.triangle_charPoly": {
+    "en": "In the Sachs molecular-graph model, the adjacency characteristic polynomial of the 3-cycle graph is X³ − 3X − 2.",
+    "zh": "在 Sachs 分子图模型中，3 元环图的邻接特征多项式为 X³ − 3X − 2。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.butadiene_charPoly": {
+    "en": "In the Sachs molecular-graph model, the adjacency characteristic polynomial of the 4-vertex butadiene path graph is X⁴ − 3X² + 1.",
+    "zh": "在 Sachs 分子图模型中，4 顶点丁二烯路径图的邻接特征多项式为 X⁴ − 3X² + 1。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.cyclobutadiene_charPoly": {
+    "en": "In the Sachs molecular-graph model, the adjacency characteristic polynomial of the 4-vertex cyclobutadiene cycle graph is X⁴ − 4X².",
+    "zh": "在 Sachs 分子图模型中，4 顶点环丁二烯环图的邻接特征多项式为 X⁴ − 4X²。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.benzene_charPoly": {
+    "en": "In the Sachs molecular-graph model, the adjacency characteristic polynomial of the 6-vertex benzene cycle graph is X⁶ − 6X⁴ + 9X² − 4.",
+    "zh": "在 Sachs 分子图模型中，6 顶点苯环图的邻接特征多项式为 X⁶ − 6X⁴ + 9X² − 4。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.benzene_perfect_matchings": {
+    "en": "In the Sachs molecular-graph model, the 6-vertex benzene cycle graph has exactly 2 perfect matchings (Kekulé structures).",
+    "zh": "在 Sachs 分子图模型中，6 顶点苯环图恰好有 2 个完美匹配（Kekulé 结构）。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.integral_sq_div_sq_add_sq": {
+    "en": "In the Coulson integral identity for the Sachs molecular-graph model, for every real number a the improper Lebesgue integral over ℝ of a² / (y² + a²) with respect to y equals π|a|.",
+    "zh": "在 Sachs 分子图模型的 Coulson 积分恒等式中，对任意实数 a，函数 a² / (y² + a²) 关于 y 在全体实数上的 Lebesgue 积分等于 π|a|。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.integrable_sq_div_sq_add_sq": {
+    "en": "In the Coulson integral setup for the Sachs molecular-graph model, for every real number a the function y ↦ a² / (y² + a²) is Lebesgue integrable over ℝ.",
+    "zh": "在 Sachs 分子图模型的 Coulson 积分框架中，对任意实数 a，函数 y ↦ a² / (y² + a²) 在全体实数上 Lebesgue 可积。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.coulson_integral_identity": {
+    "en": "In the Coulson integral formula for the Sachs molecular-graph model, the total π-electron energy of any finite simple graph equals (1/π) times the integral over y ∈ ℝ of the sum over all adjacency eigenvalues λᵢ of λᵢ² / (y² + λᵢ²).",
+    "zh": "在 Sachs 分子图模型的 Coulson 积分公式中，任意有限简单图的总 π 电子能量等于 1/π 乘以对全部邻接特征值 λᵢ 求 λᵢ² / (y² + λᵢ²) 之和在 y ∈ ℝ 上的积分。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.coulson_summand_re": {
+    "en": "In the Coulson logarithmic-derivative derivation for the Sachs molecular-graph model, for any real a and nonzero real y the real part of 1 − iy / (iy − a) equals a² / (y² + a²).",
+    "zh": "在 Sachs 分子图模型的 Coulson 对数导数推导中，对任意实数 a 与非零实数 y，复数 1 − iy / (iy − a) 的实部等于 a² / (y² + a²)。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.coulson_logDeriv_re": {
+    "en": "In the Coulson resolvent identity for the Sachs molecular-graph model, for any finite simple graph on n vertices and any nonzero real y, the real part of n − ∑ᵢ iy / (iy − λᵢ) equals ∑ᵢ λᵢ² / (y² + λᵢ²).",
+    "zh": "在 Sachs 分子图模型的 Coulson 预解式恒等式中，对任意 n 顶点有限简单图及任意非零实数 y，复数 n − ∑ᵢ iy / (iy − λᵢ) 的实部等于 ∑ᵢ λᵢ² / (y² + λᵢ²)。"
+  },
+  "ChemPaperLib.Structure.SachsTheorem.coulson_integral_sachsPolynomial": {
+    "en": "In the Coulson–Sachs integral theorem for finite simple molecular graphs, the total π-electron energy equals (1/π) times the integral over y ∈ ℝ of the real part of n − iy · P'(iy) / P(iy), where P is the complexified Sachs polynomial of the graph.",
+    "zh": "在有限简单分子图的 Coulson–Sachs 积分定理中，图的总 π 电子能量等于 1/π 乘以 n − iy · P'(iy) / P(iy) 的实部在 y ∈ ℝ 上的积分，其中 P 为该图 Sachs 多项式的复化形式。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.character_conjugate": {
+    "en": "In the finite-group complex character-table model, the character of any finite-dimensional complex representation is a class function, satisfying χ(hgh⁻¹) = χ(g) for all group elements g and h.",
+    "zh": "在有限群复特征标表模型中，任意有限维复表示的特征标都是类函数，对所有群元 g、h 满足 χ(hgh⁻¹) = χ(g)。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.character_identity": {
+    "en": "In the finite-group complex character-table model, evaluating the character of any finite-dimensional complex representation at the group identity yields the complex dimension of the representation space.",
+    "zh": "在有限群复特征标表模型中，任意有限维复表示的特征标在群单位元处的取值等于该表示空间的复维数。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.character_inverse": {
+    "en": "In the finite-group complex character-table model, for any finite-dimensional complex representation and any group element g, the character at g⁻¹ equals the complex conjugate of the character at g.",
+    "zh": "在有限群复特征标表模型中，对任意有限维复表示及任意群元 g，特征标在 g⁻¹ 处的取值等于其在 g 处取值的复共轭。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.character_multiplicity": {
+    "en": "In the finite-group complex character-table model, the character inner product of two finite-dimensional complex representations ρ and σ equals the complex dimension of the space of G-equivariant intertwining maps from ρ to σ.",
+    "zh": "在有限群复特征标表模型中，两个有限维复表示 ρ 与 σ 的特征标内积等于从 ρ 到 σ 的 G 等变缠绕映射空间的复维数。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.first_orthogonality": {
+    "en": "In the first orthogonality relation of the finite-group complex character-table model, the character inner product of two irreducible complex representations equals 1 if they are equivalent and 0 otherwise.",
+    "zh": "在有限群复特征标表模型的第一正交关系中，两个不可约复表示的特征标内积在二者等价时等于 1，否则等于 0。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.irreducible_criterion": {
+    "en": "In the finite-group complex character-table model, a finite-dimensional complex representation is simple (irreducible) if and only if the character inner product of its character with itself equals 1.",
+    "zh": "在有限群复特征标表模型中，有限维复表示为单表示（不可约）当且仅当其特征标与自身的内积等于 1。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.irrep_index_eq_iff": {
+    "en": "In the finite-group complex character-table model, two irreducible finite-dimensional complex representations receive the same irreducible-representation index if and only if they are equivalent.",
+    "zh": "在有限群复特征标表模型中，两个不可约有限维复表示具有相同的不可约表示索引当且仅当它们等价。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.row_orthogonality": {
+    "en": "In the finite-group complex character-table model, the character inner product of any two indexed irreducible-character rows i and j equals 1 when i = j and 0 when i ≠ j.",
+    "zh": "在有限群复特征标表模型中，任意两行索引不可约特征标 i 与 j 的特征标内积在 i = j 时等于 1，在 i ≠ j 时等于 0。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.class_function_expansion": {
+    "en": "In the finite-group complex character-table model, every complex-valued class function on conjugacy classes expands as a linear combination of the indexed irreducible characters with its Fourier inner-product coefficients.",
+    "zh": "在有限群复特征标表模型中，共轭类上的每个复值类函数均可按其 Fourier 内积系数展开为各索引不可约特征标的线性组合。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.character_basis_apply": {
+    "en": "In the finite-group complex character-table model, the i-th basis vector of the irreducible-character basis of class functions evaluates to the i-th indexed irreducible character.",
+    "zh": "在有限群复特征标表模型中，类函数空间不可约特征标基的第 i 个基向量即为第 i 个索引不可约特征标。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.number_of_irreps": {
+    "en": "In the finite-group complex character-table model, the number of isomorphism classes of irreducible complex representations of a finite group equals the number of its conjugacy classes.",
+    "zh": "在有限群复特征标表模型中，有限群不可约复表示同构类的个数等于该群共轭类的个数。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.second_orthogonality": {
+    "en": "In the second orthogonality relation of the finite-group complex character-table model, summing conj(χᵢ(k)) · χᵢ(l) over all irreducible characters i yields |G| / |k| if conjugacy classes k and l coincide and 0 otherwise.",
+    "zh": "在有限群复特征标表模型的第二正交关系中，对所有不可约特征标 i 求 conj(χᵢ(k)) · χᵢ(l) 之和，当共轭类 k 与 l 相同时等于 |G| / |k|，否则等于 0。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.projector_formula": {
+    "en": "In the finite-group complex character-table model, the isotypic projection operator for irreducible index i on a representation ρ equals (dᵢ / |G|) times the sum over g ∈ G of conj(χᵢ(g)) · ρ(g), where dᵢ is the dimension of the model irrep.",
+    "zh": "在有限群复特征标表模型中，表示 ρ 上对应不可约索引 i 的同型投影算符等于 (dᵢ / |G|) 乘以对所有 g ∈ G 求 conj(χᵢ(g)) · ρ(g) 之和，其中 dᵢ 为模型不可约表示的维数。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.projector_equivariant": {
+    "en": "In the finite-group complex character-table model, every isotypic projection operator on a finite-dimensional complex representation commutes with the action of every group element.",
+    "zh": "在有限群复特征标表模型中，有限维复表示上的每个同型投影算符都与任意群元的作用可交换。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.projector_on_irrep": {
+    "en": "In the finite-group complex character-table model, the i-th isotypic projector acts on an irreducible representation ρ as the identity operator if i equals the index of ρ and as zero otherwise.",
+    "zh": "在有限群复特征标表模型中，第 i 个同型投影算符作用在不可约表示 ρ 上时，若 i 等于 ρ 的索引则为恒等算符，否则为零算符。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.projector_on_subrepresentation": {
+    "en": "In the finite-group complex character-table model, on the image u(w) of any equivariant map u from an irreducible representation σ into ρ, the i-th isotypic projector fixes u(w) if i equals the index of σ and annihilates it otherwise.",
+    "zh": "在有限群复特征标表模型中，对从不可约表示 σ 到 ρ 的任意等变映射 u 的像 u(w)，第 i 个同型投影算符在 i 等于 σ 的索引时保持 u(w) 不变，否则将其映为零。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.projector_range": {
+    "en": "In the finite-group complex character-table model, the image of the i-th isotypic projection operator on any finite-dimensional complex representation equals its i-th isotypic subspace.",
+    "zh": "在有限群复特征标表模型中，任意有限维复表示上第 i 个同型投影算符的值域等于其第 i 个同型子空间。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.projector_idempotent": {
+    "en": "In the finite-group complex character-table model, every isotypic projection operator on a finite-dimensional complex representation is idempotent (Pᵢ² = Pᵢ).",
+    "zh": "在有限群复特征标表模型中，有限维复表示上的每个同型投影算符都是幂等的（Pᵢ² = Pᵢ）。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.projector_orthogonal": {
+    "en": "In the finite-group complex character-table model, any two distinct isotypic projection operators Pᵢ and Pⱼ (with i ≠ j) on a finite-dimensional complex representation satisfy Pᵢ Pⱼ = 0.",
+    "zh": "在有限群复特征标表模型中，有限维复表示上任意两个不同索引（i ≠ j）的同型投影算符满足 Pᵢ Pⱼ = 0。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.projector_complete": {
+    "en": "In the finite-group complex character-table model, the isotypic projection operators over all irreducible representation indices sum to the identity operator on any finite-dimensional complex representation.",
+    "zh": "在有限群复特征标表模型中，任意有限维复表示上所有不可约表示索引对应的同型投影算符之和等于恒等算符。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.regular_character": {
+    "en": "In the finite-group complex character-table model, the character of the left regular representation equals the group order |G| at the identity element and 0 at every non-identity element.",
+    "zh": "在有限群复特征标表模型中，左正则表示的特征标在群单位元处等于群阶 |G|，在所有非单位元处等于 0。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.character_decomposition": {
+    "en": "In the finite-group complex character-table model, the character of any finite-dimensional complex representation ρ at g equals the sum over all irreducible indices i of the intertwining multiplicity dim Hom_G(model i, ρ) times χᵢ(g).",
+    "zh": "在有限群复特征标表模型中，任意有限维复表示 ρ 在群元 g 处的特征标等于对所有不可约索引 i 求缠绕重数 dim Hom_G(model i, ρ) 与 χᵢ(g) 乘积之和。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.regular_multiplicity": {
+    "en": "In the finite-group complex character-table model, the character inner product of any irreducible character χᵢ with the regular-representation character equals the dimension of the i-th irreducible representation.",
+    "zh": "在有限群复特征标表模型中，任意不可约特征标 χᵢ 与正则表示特征标的内积等于第 i 个不可约表示的维数。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.regular_decomposition": {
+    "en": "In the finite-group complex character-table model, the regular-representation character at any element g equals the sum over all irreducible indices i of dᵢ · χᵢ(g), where dᵢ is the dimension of the i-th irrep.",
+    "zh": "在有限群复特征标表模型中，正则表示在任意群元 g 处的特征标等于对所有不可约索引 i 求 dᵢ · χᵢ(g) 之和，其中 dᵢ 为第 i 个不可约表示的维数。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.sum_squared_dimensions": {
+    "en": "In the finite-group complex character-table model, the sum of the squared complex dimensions of all irreducible representations of a finite group equals the order of the group.",
+    "zh": "在有限群复特征标表模型中，有限群所有不可约复表示的维数平方和等于该群的阶。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.c3v_faithful": {
+    "en": "In the trigonal-pyramidal C₃ᵥ point-group character-table example, the spatial realization mapping the abstract group C₃ᵥ into O(3) is injective (faithful).",
+    "zh": "在三角锥 C₃ᵥ 点群特征标表示例中，将抽象群 C₃ᵥ 映入 O(3) 的空间实现映射是单射（忠实表示）。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.c3v_nonabelian": {
+    "en": "In the trigonal-pyramidal C₃ᵥ point-group model, the threefold rotation r 1 and the vertical reflection sr 0 do not commute, showing that C₃ᵥ is non-abelian.",
+    "zh": "在三角锥 C₃ᵥ 点群模型中，三重旋转 r 1 与竖直镜面反射 sr 0 不可交换，从而 C₃ᵥ 是非阿贝尔群。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.c3v_mirror": {
+    "en": "In the trigonal-pyramidal C₃ᵥ spatial realization, the vertical mirror operation sr 0 acts as the orthogonal reflection across the plane with unit normal mirrorNormal.",
+    "zh": "在三角锥 C₃ᵥ 空间实现中，竖直镜面操作 sr 0 表现为以单位向量 mirrorNormal 为法向量的正交反射矩阵。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.c3v_mirror_trace": {
+    "en": "In the trigonal-pyramidal C₃ᵥ spatial realization, the 3 × 3 matrix representing the vertical mirror operation sr 0 has trace equal to 1.",
+    "zh": "在三角锥 C₃ᵥ 空间实现中，表示竖直镜面操作 sr 0 的 3 × 3 矩阵的迹等于 1。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.c3v_axis_unit": {
+    "en": "In the trigonal-pyramidal C₃ᵥ spatial realization, the principal threefold symmetry axis along the body diagonal (1, 1, 1) is normalized to a unit vector.",
+    "zh": "在三角锥 C₃ᵥ 空间实现中，沿体对角线 (1, 1, 1) 方向的主三重对称轴为单位向量。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.c3v_rotation": {
+    "en": "In the trigonal-pyramidal C₃ᵥ spatial realization, the group generator r 1 acts as the 3D proper rotation by angle 2π/3 about the principal axis.",
+    "zh": "在三角锥 C₃ᵥ 空间实现中，群生成元 r 1 表现为绕主轴旋转 2π/3 角度的三维真旋转矩阵。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.c3v_generators": {
+    "en": "In the trigonal-pyramidal C₃ᵥ spatial realization, every element's orthogonal matrix equals either a power (0, 1, or 2) of the 2π/3 principal-axis rotation or the vertical mirror reflection composed with such a power.",
+    "zh": "在三角锥 C₃ᵥ 空间实现中，每个群元的正交矩阵都等于绕主轴 2π/3 旋转的 0、1 或 2 次幂，或竖直镜面反射与该旋转幂的复合。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.c3v_invariant_plane": {
+    "en": "In the trigonal-pyramidal C₃ᵥ integer representation, the 2-dimensional plane perpendicular to the principal axis spanned by (1, 0, −1) and (0, 1, −1) is invariant under every C₃ᵥ operation and intertwines with planarInt.",
+    "zh": "在三角锥 C₃ᵥ 整数表示中，由 (1, 0, −1) 与 (0, 1, −1) 张成的垂直于主轴的二维平面在每个 C₃ᵥ 操作下不变，并与二维表示 planarInt 缠绕。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.c3v_conjugacy_classes": {
+    "en": "In the trigonal-pyramidal C₃ᵥ character-table model, two elements of C₃ᵥ are conjugate if and only if they share the same chemical column label among identity, threefold rotations, and vertical mirrors.",
+    "zh": "在三角锥 C₃ᵥ 特征标表模型中，C₃ᵥ 中两个元素共轭当且仅当它们在单位元、三重旋转与竖直镜面三个化学列标签中属于同一列。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.c3v_character_entries": {
+    "en": "In the trigonal-pyramidal C₃ᵥ character-table model, the character of each explicit representation A₁, A₂, and E at any group element g equals the corresponding entry of the 3 × 3 matrix c3vTable indexed by the conjugacy-class column of g.",
+    "zh": "在三角锥 C₃ᵥ 特征标表模型中，三个显式表示 A₁、A₂ 与 E 在任意群元 g 处的特征标等于 3 × 3 特征标矩阵 c3vTable 在 g 所属共轭类列上的对应元素。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.c3v_rows_orthonormal": {
+    "en": "In the trigonal-pyramidal C₃ᵥ character-table model, the characters of the three explicit representations A₁, A₂, and E are pairwise orthonormal under the group character inner product.",
+    "zh": "在三角锥 C₃ᵥ 特征标表模型中，三个显式表示 A₁、A₂ 与 E 的特征标在群特征标内积下两两标准正交。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.c3v_rows_irreducible": {
+    "en": "In the trigonal-pyramidal C₃ᵥ character-table model, each of the three tabulated representations A₁, A₂, and E is simple (irreducible).",
+    "zh": "在三角锥 C₃ᵥ 特征标表模型中，表中列出的三个表示 A₁、A₂ 与 E 各自均为单表示（不可约）。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.c3v_degree_sum": {
+    "en": "In the trigonal-pyramidal C₃ᵥ character-table model, the sum of the squared dimensions of A₁, A₂, and E equals the order 6 of C₃ᵥ.",
+    "zh": "在三角锥 C₃ᵥ 特征标表模型中，A₁、A₂ 与 E 三个表示的维数平方和等于群 C₃ᵥ 的阶 6。"
+  },
+  "ChemPaperLib.Structure.CharacterTables.c3v_table_exhaustive": {
+    "en": "In the trigonal-pyramidal C₃ᵥ character-table model, every finite-dimensional irreducible complex representation of C₃ᵥ is isomorphic to one of the three tabulated representations A₁, A₂, or E.",
+    "zh": "在三角锥 C₃ᵥ 特征标表模型中，C₃ᵥ 的每个有限维不可约复表示都同构于表中 A₁、A₂ 或 E 三个表示之一。"
+  },
+  "ChemPaperLib.Structure.ChiralityCriterion.properSubgroup_eq_intersection": {
+    "en": "In the rigid-configuration chirality model in O(3), the subgroup of proper rotations of any orthogonal point group G equals the pullback of SO(3) along the inclusion of G into O(3).",
+    "zh": "在 O(3) 刚性构型手性模型中，任意正交点群 G 的真旋转子群等于 SO(3) 沿 G 到 O(3) 包含映射的原像。"
+  },
+  "ChemPaperLib.Structure.ChiralityCriterion.improper_mul_improper": {
+    "en": "In the O(3) chirality model, the product of any two improper orthogonal operations (each having determinant −1) lies in the proper rotation subgroup SO(3).",
+    "zh": "在 O(3) 手性模型中，任意两个非真正交操作（行列式均为 −1）的乘积属于真旋转子群 SO(3)。"
+  },
+  "ChemPaperLib.Structure.ChiralityCriterion.proper_mul_improper": {
+    "en": "In the O(3) chirality model, composing a proper rotation in SO(3) with an improper orthogonal operation of determinant −1 yields an improper operation of determinant −1.",
+    "zh": "在 O(3) 手性模型中，SO(3) 中的真旋转与行列式为 −1 的非真正交操作复合仍得到行列式为 −1 的非真操作。"
+  },
+  "ChemPaperLib.Structure.ChiralityCriterion.improper_mul_proper": {
+    "en": "In the O(3) chirality model, composing an improper orthogonal operation of determinant −1 with a proper rotation in SO(3) yields an improper operation of determinant −1.",
+    "zh": "在 O(3) 手性模型中，行列式为 −1 的非真正交操作与 SO(3) 中的真旋转复合仍得到行列式为 −1 的非真操作。"
+  },
+  "ChemPaperLib.Structure.ChiralityCriterion.normal_index_two_of_improper": {
+    "en": "In the O(3) chirality model, whenever an orthogonal point group G contains at least one improper element of determinant −1, its proper-rotation subgroup is normal in G and has index 2.",
+    "zh": "在 O(3) 手性模型中，只要正交点群 G 至少含有一个行列式为 −1 的非真元素，其真旋转子群就是 G 的正规子群且指数为 2。"
+  },
+  "ChemPaperLib.Structure.ChiralityCriterion.card_eq_twice_proper": {
+    "en": "In the O(3) chirality model, any finite orthogonal point group G containing an improper element of determinant −1 has order equal to twice the order of its proper-rotation subgroup.",
+    "zh": "在 O(3) 手性模型中，任意含有行列式为 −1 非真元素的有限正交点群 G 的阶等于其真旋转子群阶的 2 倍。"
+  },
+  "ChemPaperLib.Structure.ChiralityCriterion.superimposable_image_iff": {
+    "en": "In the centroid-centred rigid labelled-configuration chirality model, the image of a configuration C under any fixed improper orthogonal operation S (det S = −1) is superimposable on C by a proper rotation and label-preserving bijection if and only if C's symmetry group contains an improper element of determinant −1.",
+    "zh": "在质心中心化的刚性带标号构型手性模型中，构型 C 在任意给定非真正交操作 S（det S = −1）下的像可通过真旋转与保标号双射与 C 重合，当且仅当 C 的对称群含有行列式为 −1 的非真元素。"
+  },
+  "ChemPaperLib.Structure.ChiralityCriterion.achiral_iff_exists_improper": {
+    "en": "In the centroid-centred rigid labelled-configuration chirality model, a configuration C is achiral if and only if its orthogonal symmetry group contains an improper operation of determinant −1.",
+    "zh": "在质心中心化的刚性带标号构型手性模型中，构型 C 为非手性当且仅当其正交对称群含有行列式为 −1 的非真操作。"
+  },
+  "ChemPaperLib.Structure.ChiralityCriterion.chiral_iff_symmetryGroup_le_SO3": {
+    "en": "In the centroid-centred rigid labelled-configuration chirality model, a configuration C is chiral if and only if its entire orthogonal symmetry group is contained in the proper rotation group SO(3).",
+    "zh": "在质心中心化的刚性带标号构型手性模型中，构型 C 为手性当且仅当其整个正交对称群包含于真旋转群 SO(3) 中。"
+  },
+  "ChemPaperLib.Structure.ChiralityCriterion.tetrahedron_edge_squared": {
+    "en": "In the regular-tetrahedron chirality example, every pair of distinct vertices among the four tetrahedral ligand sites has squared Euclidean distance equal to 8.",
+    "zh": "在正四面体手性示例中，四个四面体配体位点中任意两个不同顶点之间的欧氏距离平方均等于 8。"
+  },
+  "ChemPaperLib.Structure.ChiralityCriterion.tetrahedron_orientation": {
+    "en": "In the regular-tetrahedron chirality example, the signed stereochemical orientation determinant of the four tetrahedral ligand vertices equals −16.",
+    "zh": "在正四面体手性示例中，四个四面体配体顶点的带符号立体化学定向行列式等于 −16。"
+  },
+  "ChemPaperLib.Structure.ChiralityCriterion.tetrahedron_affineIndependent": {
+    "en": "In the regular-tetrahedron chirality example, the four tetrahedral ligand vertices in ℝ³ are affinely independent (noncoplanar).",
+    "zh": "在正四面体手性示例中，ℝ³ 中的四个四面体配体顶点仿射无关（不共面）。"
+  },
+  "ChemPaperLib.Structure.ChiralityCriterion.tetrahedron_affineSpan": {
+    "en": "In the regular-tetrahedron chirality example, the affine span of the four tetrahedral ligand vertices is the entire three-dimensional Euclidean space ℝ³.",
+    "zh": "在正四面体手性示例中，四个四面体配体顶点的仿射张成空间为整个三维欧氏空间 ℝ³。"
+  },
+  "ChemPaperLib.Structure.ChiralityCriterion.distinct_labels_symmetryGroup": {
+    "en": "In the regular-tetrahedron chirality model, when all four ligand labels are pairwise distinct (injective), the symmetry group of the tetrahedral configuration is trivial.",
+    "zh": "在正四面体手性模型中，当四个配体标号两两不同（单射）时，该四面体构型的对称群为平凡群。"
+  },
+  "ChemPaperLib.Structure.ChiralityCriterion.distinct_labels_chiral": {
+    "en": "In the regular-tetrahedron chirality model, any tetrahedral configuration whose four ligand labels are pairwise distinct is chiral.",
+    "zh": "在正四面体手性模型中，任意四个配体标号两两不同的四面体构型均为手性构型。"
+  },
+  "ChemPaperLib.Structure.ChiralityCriterion.edgeReflection_apply": {
+    "en": "In the regular-tetrahedron chirality model, for any two distinct vertices i and j, the orthogonal reflection across the perpendicular bisector of edge ij maps any vector x to x − (((vᵢ − vⱼ) · x) / 4) · (vᵢ − vⱼ).",
+    "zh": "在正四面体手性模型中，对任意两个不同顶点 i 与 j，关于边 ij 垂直平分面的正交反射将任意向量 x 映为 x − (((vᵢ − vⱼ) · x) / 4) · (vᵢ − vⱼ)。"
+  },
+  "ChemPaperLib.Structure.ChiralityCriterion.edgeReflection_permutes_vertices": {
+    "en": "In the regular-tetrahedron chirality model, the orthogonal reflection across the perpendicular bisector of any edge ij swaps vertices i and j while fixing the remaining two tetrahedral vertices.",
+    "zh": "在正四面体手性模型中，关于任意边 ij 垂直平分面的正交反射交换顶点 i 与 j，并固定其余两个四面体顶点。"
+  },
+  "ChemPaperLib.Structure.ChiralityCriterion.improper_tetrahedral_permutation_odd": {
+    "en": "In the regular-tetrahedron chirality model, any improper orthogonal transformation of determinant −1 that permutes the four tetrahedral vertices induces an odd permutation of sign −1.",
+    "zh": "在正四面体手性模型中，任意置换四个四面体顶点的行列式为 −1 的非真正交变换均诱导出符号为 −1 的奇置换。"
+  },
+  "ChemPaperLib.Structure.ChiralityCriterion.equal_labels_reflection_mem": {
+    "en": "In the regular-tetrahedron chirality model, whenever two distinct vertices i and j carry identical ligand labels, the edge reflection swapping i and j belongs to the configuration's symmetry group and has determinant −1.",
+    "zh": "在正四面体手性模型中，只要两个不同顶点 i 与 j 带有相同配体标号，交换 i 与 j 的边反射即属于该构型的对称群且其行列式为 −1。"
+  },
+  "ChemPaperLib.Structure.ChiralityCriterion.equal_labels_achiral": {
+    "en": "In the regular-tetrahedron chirality model, any tetrahedral configuration having at least two distinct vertices with equal ligand labels is achiral.",
+    "zh": "在正四面体手性模型中，任意至少有两个不同顶点带有相同配体标号的四面体构型均为非手性构型。"
+  },
+  "ChemPaperLib.Structure.McClelland.energy_eq_twice_positive_sum": {
+    "en": "In the McClelland π-electron graph-energy model for any finite simple graph, the total graph energy equals twice the sum of all strictly positive adjacency eigenvalues.",
+    "zh": "在有限简单图的 McClelland π 电子图能量模型中，图的总能量等于所有严格正的邻接特征值之和的 2 倍。"
+  },
+  "ChemPaperLib.Structure.McClelland.energy_le_upperBound": {
+    "en": "In McClelland's sharp upper bound for finite simple graphs with m edges and n vertices, the total π-electron graph energy satisfies E(G) ≤ √(2mn).",
+    "zh": "在含 m 条边和 n 个顶点的有限简单图 McClelland 紧上界定理中，图的总 π 电子能量满足 E(G) ≤ √(2mn)。"
+  },
+  "ChemPaperLib.Structure.McClelland.upperBound_le_twice_sqrt": {
+    "en": "In the McClelland graph-energy bound model, for all natural numbers m and n the sharp upper bound √(2mn) is at most the weaker bound 2√(mn).",
+    "zh": "在 McClelland 图能量界模型中，对任意自然数 m 与 n，紧上界 √(2mn) 不超过较弱上界 2√(mn)。"
+  },
+  "ChemPaperLib.Structure.McClelland.upperBound_strictMono_edges": {
+    "en": "In the McClelland graph-energy bound model, for any positive vertex count n the sharp upper bound √(2mn) is strictly increasing as a function of the edge count m.",
+    "zh": "在 McClelland 图能量界模型中，对任意正顶点数 n，紧上界 √(2mn) 作为边数 m 的函数严格递增。"
+  },
+  "ChemPaperLib.Structure.McClelland.upperBound_strictMono_vertices": {
+    "en": "In the McClelland graph-energy bound model, for any positive edge count m the sharp upper bound √(2mn) is strictly increasing as a function of the vertex count n.",
+    "zh": "在 McClelland 图能量界模型中，对任意正边数 m，紧上界 √(2mn) 作为顶点数 n 的函数严格递增。"
+  },
+  "ChemPaperLib.Structure.McClelland.energy_eq_upperBound_iff_abs": {
+    "en": "In the McClelland graph-energy model, a finite simple graph attains the sharp upper bound E(G) = √(2mn) if and only if all of its adjacency eigenvalues have the same absolute value.",
+    "zh": "在 McClelland 图能量模型中，有限简单图达到紧上界 E(G) = √(2mn) 当且仅当其所有邻接特征值的绝对值相等。"
+  },
+  "ChemPaperLib.Structure.McClelland.energy_eq_upperBound_iff_magnitude": {
+    "en": "In the McClelland graph-energy model, a finite simple graph on n vertices with m edges attains E(G) = √(2mn) if and only if every adjacency eigenvalue has absolute value equal to √(2m/n).",
+    "zh": "在 McClelland 图能量模型中，含 n 个顶点与 m 条边的有限简单图达到 E(G) = √(2mn) 当且仅当每个邻接特征值的绝对值均等于 √(2m/n)。"
+  },
+  "ChemPaperLib.Structure.McClelland.energy_eq_upperBound_iff_regular": {
+    "en": "In the McClelland graph-energy model, a finite simple graph attains the sharp upper bound E(G) = √(2mn) if and only if it is either 0-regular (edgeless) or 1-regular (a perfect matching).",
+    "zh": "在 McClelland 图能量模型中，有限简单图达到紧上界 E(G) = √(2mn) 当且仅当它是 0-正则图（无边图）或 1-正则图（完美匹配）。"
+  },
+  "ChemPaperLib.Structure.McClelland.energy_eq_upperBound_iff_square": {
+    "en": "In the McClelland graph-energy model, a finite simple graph attains the sharp upper bound E(G) = √(2mn) if and only if the square of its real adjacency matrix equals either the zero matrix or the identity matrix.",
+    "zh": "在 McClelland 图能量模型中，有限简单图达到紧上界 E(G) = √(2mn) 当且仅当其实邻接矩阵的平方等于零矩阵或单位矩阵。"
+  },
+  "ChemPaperLib.Structure.McClelland.lowerBound_le_energy": {
+    "en": "In McClelland's determinant lower bound for any finite simple graph on n vertices with m edges, the total graph energy is at least √(2m + n(n − 1) · |det A|^(2/n)).",
+    "zh": "在有限简单图的 McClelland 行列式下界定理中，含 n 个顶点与 m 条边的图总能量不小于 √(2m + n(n − 1) · |det A|^(2/n))。"
+  },
+  "ChemPaperLib.Structure.McClelland.ethylene_energy": {
+    "en": "In the McClelland graph-energy model, the 2-vertex single-edge ethylene graph has total π-electron energy 2 and attains the sharp upper bound √(2 × 1 × 2).",
+    "zh": "在 McClelland 图能量模型中，2 顶点单边乙烯分子图的总 π 电子能量为 2，且恰好达到紧上界 √(2 × 1 × 2)。"
+  },
+  "ChemPaperLib.Structure.McClelland.allyl_spectrum": {
+    "en": "In the McClelland graph-energy model, the multiset of adjacency eigenvalues of the 3-vertex allyl path graph consists of 0, √2, and −√2.",
+    "zh": "在 McClelland 图能量模型中，3 顶点烯丙基路径图的邻接特征值多重集由 0、√2 与 −√2 组成。"
+  },
+  "ChemPaperLib.Structure.McClelland.allyl_acyclic_strict": {
+    "en": "In the McClelland graph-energy model, the 3-vertex allyl path graph is acyclic with 2 edges, has total energy 2√2, and strictly falls below its McClelland upper bound √(2 × 2 × 3).",
+    "zh": "在 McClelland 图能量模型中，3 顶点烯丙基路径图是含 2 条边的无环图，其总能量为 2√2，且严格小于 McClelland 上界 √(2 × 2 × 3)。"
+  },
+  "ChemPaperLib.Structure.DegreeBoundedTrees.finite_tree_iso_class": {
+    "en": "In the degree-four unlabelled alkane-tree enumeration model, the set of isomorphism classes of trees on n vertices with maximum degree at most 4 is finite for every natural number n.",
+    "zh": "在最大度为 4 的无标号烷烃树计数模型中，对任意自然数 n，n 个顶点且最大度不超过 4 的树的同构类集合是有限集。"
+  },
+  "ChemPaperLib.Structure.DegreeBoundedTrees.planted_coeff": {
+    "en": "In the Pólya–Otter degree-four tree enumeration model, for every natural number n the coefficient of X^(n+1) in the planted generating series equals the number of planted alkyl-radical trees on n + 1 vertices.",
+    "zh": "在 Pólya–Otter 最大度为 4 的树计数模型中，对任意自然数 n，植根生成级数中 X^(n+1) 项的系数等于 n + 1 个顶点的植根烷基自由基树个数。"
+  },
+  "ChemPaperLib.Structure.DegreeBoundedTrees.planted_cycle_index": {
+    "en": "In the Pólya–Otter degree-four tree enumeration model, the planted tree generating series T(X) satisfies Pólya's S₃ cycle-index functional equation T(X) = X · (1 + T(X) + (1/2)(T(X)² + T(X²)) + (1/6)(T(X)³ + 3 T(X) T(X²) + 2 T(X³))).",
+    "zh": "在 Pólya–Otter 最大度为 4 的树计数模型中，植根树生成级数 T(X) 满足 Pólya 的 S₃ 轮换指标函数方程 T(X) = X · (1 + T(X) + (1/2)(T(X)² + T(X²)) + (1/6)(T(X)³ + 3 T(X) T(X²) + 2 T(X³)))。"
+  },
+  "ChemPaperLib.Structure.DegreeBoundedTrees.vertex_cycle_index": {
+    "en": "In the Pólya–Otter degree-four tree enumeration model, letting a = 1 + T(X), the vertex-rooted generating series satisfies the S₄ cycle-index identity V(X) = X · (1/24)(a⁴ + 6 a² a(X²) + 3 a(X²)² + 8 a a(X³) + 6 a(X⁴)).",
+    "zh": "在 Pólya–Otter 最大度为 4 的树计数模型中，记 a = 1 + T(X)，顶点定根生成级数满足 S₄ 轮换指标恒等式 V(X) = X · (1/24)(a⁴ + 6 a² a(X²) + 3 a(X²)² + 8 a a(X³) + 6 a(X⁴))。"
+  },
+  "ChemPaperLib.Structure.DegreeBoundedTrees.free_coeff": {
+    "en": "In the Pólya–Otter degree-four tree enumeration model, for every natural number n the coefficient of X^(n+1) in the free alkane-tree series equals the X^(n+1) coefficient of the canonical center-inventory polynomial.",
+    "zh": "在 Pólya–Otter 最大度为 4 的树计数模型中，对任意自然数 n，自由烷烃树级数中 X^(n+1) 项的系数等于典范中心清单多项式的 X^(n+1) 项系数。"
+  },
+  "ChemPaperLib.Structure.DegreeBoundedTrees.otter_dissymmetry": {
+    "en": "In Otter's dissymmetry theorem for degree-four unlabelled trees, the free-tree generating series equals the vertex-rooted series minus the edge correction (1/2)(T(X)² − T(X²)).",
+    "zh": "在最大度为 4 无标号树的 Otter 不对称定理中，自由树生成级数等于顶点定根级数减去边修正项 (1/2)(T(X)² − T(X²))。"
+  },
+  "ChemPaperLib.Structure.DegreeBoundedTrees.planted_first_ten": {
+    "en": "In the Pólya–Otter degree-four tree enumeration model, the first ten coefficients of the planted alkyl-radical tree series (orders 1 through 10) are 1, 1, 2, 4, 8, 17, 39, 89, 211, and 507.",
+    "zh": "在 Pólya–Otter 最大度为 4 的树计数模型中，植根烷基自由基树生成级数的前 10 项系数（1 至 10 阶）依次为 1, 1, 2, 4, 8, 17, 39, 89, 211, 507。"
+  },
+  "ChemPaperLib.Structure.DegreeBoundedTrees.free_first_ten": {
+    "en": "In the Pólya–Otter degree-four tree enumeration model, the first ten coefficients of the free unlabelled alkane-tree series (orders 1 through 10) are 1, 1, 1, 2, 3, 5, 9, 18, 35, and 75.",
+    "zh": "在 Pólya–Otter 最大度为 4 的树计数模型中，自由无标号烷烃树生成级数的前 10 项系数（1 至 10 阶）依次为 1, 1, 1, 2, 3, 5, 9, 18, 35, 75。"
+  },
+  "ChemPaperLib.Structure.DegreeBoundedTrees.butane_dissymmetry": {
+    "en": "In the Pólya–Otter degree-four tree enumeration model at order 4, there are 4 vertex-rooted shapes, the Otter edge correction subtracts 2, and the free alkane-tree count equals 2 (n-butane and isobutane).",
+    "zh": "在 Pólya–Otter 最大度为 4 的树计数模型 4 阶情形中，顶点定根构型数为 4，Otter 边修正项减去 2，自由烷烃树计数等于 2（正丁烷与异丁烷）。"
+  },
+  "ChemPaperLib.Structure.DegreeBoundedTrees.free_card_centered": {
+    "en": "In the Pólya–Otter degree-four tree enumeration model, for every natural number n the coefficient of X^(n+1) in the free-tree generating series equals the cardinality of the canonical center-form unlabelled trees of order n + 1.",
+    "zh": "在 Pólya–Otter 最大度为 4 的树计数模型中，对任意自然数 n，自由树生成级数的 X^(n+1) 项系数等于 n + 1 阶典范中心形式无标号树的基数。"
+  },
+  "ChemPaperLib.Structure.DegreeBoundedTrees.otter_count": {
+    "en": "In the Pólya–Otter degree-four tree enumeration model, for every natural number n (including n = 0) the number of canonical unlabelled trees of order n equals the X^n coefficient of vertexSeries − (1/2)(T(X)² − T(X²)).",
+    "zh": "在 Pólya–Otter 最大度为 4 的树计数模型中，对任意自然数 n（含 n = 0），n 阶典范无标号树的个数等于 vertexSeries − (1/2)(T(X)² − T(X²)) 的 X^n 项系数。"
+  },
+  "ChemPaperLib.Structure.DegreeBoundedTrees.planted_supermultiplicative": {
+    "en": "In the Pólya–Otter degree-four tree asymptotic model, the planted alkyl-radical counts satisfy the shifted supermultiplicative inequality radical(m) · radical(n) ≤ 6 · radical(m + n + 1) for all natural numbers m and n.",
+    "zh": "在 Pólya–Otter 最大度为 4 树的渐近模型中，植根烷基自由基计数对所有自然数 m、n 满足移位超可乘不等式 radical(m) · radical(n) ≤ 6 · radical(m + n + 1)。"
+  },
+  "ChemPaperLib.Structure.DegreeBoundedTrees.planted_exponential_bound": {
+    "en": "In the Pólya–Otter degree-four tree asymptotic model, the number of planted alkyl-radical trees of order n is uniformly bounded above by 2 · (10/3)^n for every natural number n.",
+    "zh": "在 Pólya–Otter 最大度为 4 树的渐近模型中，对任意自然数 n，n 阶植根烷基自由基树个数一致满足上界 radical(n) ≤ 2 · (10/3)^n。"
+  },
+  "ChemPaperLib.Structure.DegreeBoundedTrees.planted_growth": {
+    "en": "In the Pólya–Otter degree-four tree asymptotic model, there exists a real exponential growth constant α strictly greater than 1 and at most 10/3 such that radical(n)^(1/n) converges to α as n tends to infinity.",
+    "zh": "在 Pólya–Otter 最大度为 4 树的渐近模型中，存在严格大于 1 且不超过 10/3 的实指数增长常数 α，使得当 n 趋于无穷时 radical(n)^(1/n) 收敛于 α。"
+  },
+  "ChemPaperLib.Structure.DegreeBoundedTrees.otter_growth": {
+    "en": "In Otter's asymptotic growth theorem for degree-four unlabelled trees, there exists a common real exponential growth constant α strictly between 1 and 4 such that both the planted and free tree counts' n-th roots converge to α as n tends to infinity.",
+    "zh": "在最大度为 4 无标号树的 Otter 渐近增长定理中，存在严格介于 1 与 4 之间的公共实指数增长常数 α，使得当 n 趋于无穷时植根树与自由树计数的 n 次方根均收敛于 α。"
+  },
+  "ChemPaperLib.Structure.ColourRefinement.refinement_projects": {
+    "en": "In the one-dimensional Weisfeiler–Leman colour-refinement model for finite simple graphs, any two vertices receiving the same colour at round k + 1 already had the same colour at round k.",
+    "zh": "在有限简单图的一维 Weisfeiler–Leman 颜色精化模型中，任意两个在第 k + 1 轮获得相同颜色的顶点在第 k 轮也具有相同颜色。"
+  },
+  "ChemPaperLib.Structure.ColourRefinement.classes_increase_iff": {
+    "en": "In the one-dimensional Weisfeiler–Leman colour-refinement model, the number of colour classes strictly increases from round k to round k + 1 if and only if the vertex colour partition changes between rounds k and k + 1.",
+    "zh": "在一维 Weisfeiler–Leman 颜色精化模型中，从第 k 轮到第 k + 1 轮颜色类数目严格增加，当且仅当第 k 轮与第 k + 1 轮的顶点颜色划分不同。"
+  },
+  "ChemPaperLib.Structure.ColourRefinement.stable_by_order_sub_one": {
+    "en": "In the one-dimensional Weisfeiler–Leman colour-refinement model for any finite simple graph on n vertices, the vertex colour partition stabilizes by round n − 1 and remains identical for every round m ≥ n − 1.",
+    "zh": "在任意 n 顶点有限简单图的一维 Weisfeiler–Leman 颜色精化模型中，顶点颜色划分至多在第 n − 1 轮稳定，且对所有 m ≥ n − 1 保持不变。"
+  },
+  "ChemPaperLib.Structure.ColourRefinement.stable_equitable": {
+    "en": "In the one-dimensional Weisfeiler–Leman colour-refinement model, once the colour partition stabilizes between rounds k and k + 1, any two vertices of the same round-k colour have identical multisets of round-k neighbour colours.",
+    "zh": "在一维 Weisfeiler–Leman 颜色精化模型中，一旦颜色划分在第 k 轮与第 k + 1 轮之间稳定，则第 k 轮同色的任意两个顶点具有完全相同的第 k 轮邻域颜色多重集。"
+  },
+  "ChemPaperLib.Structure.ColourRefinement.stable_neighbour_counts": {
+    "en": "In the one-dimensional Weisfeiler–Leman colour-refinement model, at stabilization round n − 1 any two vertices of the same colour have the exact same number of neighbours of every given colour.",
+    "zh": "在一维 Weisfeiler–Leman 颜色精化模型中，在稳定轮次 n − 1 时，任意两个同色顶点对每种给定颜色都具有完全相同的邻居数目。"
+  },
+  "ChemPaperLib.Structure.ColourRefinement.colours_iso": {
+    "en": "In the one-dimensional Weisfeiler–Leman colour-refinement model, every graph isomorphism e between finite simple graphs G and H preserves vertex colours at every refinement round k.",
+    "zh": "在一维 Weisfeiler–Leman 颜色精化模型中，有限简单图 G 与 H 之间的任意图同构 e 在每一精化轮次 k 都保持顶点颜色不变。"
+  },
+  "ChemPaperLib.Structure.ColourRefinement.histogram_iso": {
+    "en": "In the one-dimensional Weisfeiler–Leman colour-refinement model, isomorphic finite simple graphs produce identical colour-multiplicity histograms at every refinement round k.",
+    "zh": "在一维 Weisfeiler–Leman 颜色精化模型中，同构的有限简单图在每个精化轮次 k 都产生相同的颜色重数直方图。"
+  },
+  "ChemPaperLib.Structure.ColourRefinement.stableHistogram_iso": {
+    "en": "In the one-dimensional Weisfeiler–Leman colour-refinement model, isomorphic finite simple graphs have identical stabilized colour histograms.",
+    "zh": "在一维 Weisfeiler–Leman 颜色精化模型中，同构的有限简单图具有相同的稳定颜色直方图。"
+  },
+  "ChemPaperLib.Structure.ColourRefinement.trees_iso_of_stableHistogram_eq": {
+    "en": "In the one-dimensional Weisfeiler–Leman colour-refinement completeness theorem for trees, any two finite trees with the same stabilized colour histogram are isomorphic.",
+    "zh": "在树的一维 Weisfeiler–Leman 颜色精化完备性定理中，任意两棵具有相同稳定颜色直方图的有限树必然同构。"
+  },
+  "ChemPaperLib.Structure.ColourRefinement.cycleSix_regular": {
+    "en": "In the one-dimensional Weisfeiler–Leman counterexample on 6 vertices, the 6-cycle graph (C₆) is 2-regular.",
+    "zh": "在 6 顶点一维 Weisfeiler–Leman 反例中，6 元环图（C₆）是 2-正则图。"
+  },
+  "ChemPaperLib.Structure.ColourRefinement.twoTriangles_regular": {
+    "en": "In the one-dimensional Weisfeiler–Leman counterexample on 6 vertices, the disjoint union of two triangles (2K₃) is 2-regular.",
+    "zh": "在 6 顶点一维 Weisfeiler–Leman 反例中，两个不相交三角形的并图（2K₃）是 2-正则图。"
+  },
+  "ChemPaperLib.Structure.ColourRefinement.cycleSix_twoTriangles_colours": {
+    "en": "In the one-dimensional Weisfeiler–Leman counterexample on 6 vertices, every vertex of the 6-cycle C₆ and every vertex of the two-triangle graph 2K₃ receive the exact same colour at every refinement round k.",
+    "zh": "在 6 顶点一维 Weisfeiler–Leman 反例中，6 元环 C₆ 的任意顶点与双三角形图 2K₃ 的任意顶点在每个精化轮次 k 都获得完全相同的颜色。"
+  },
+  "ChemPaperLib.Structure.ColourRefinement.cycleSix_twoTriangles_stable_zero": {
+    "en": "In the one-dimensional Weisfeiler–Leman counterexample on 6 vertices, the colour partitions of both C₆ and 2K₃ already stabilize at round 0 and remain unchanged at every round k.",
+    "zh": "在 6 顶点一维 Weisfeiler–Leman 反例中，C₆ 与 2K₃ 的颜色划分在第 0 轮即已稳定，并在任意轮次 k 保持不变。"
+  },
+  "ChemPaperLib.Structure.ColourRefinement.cycleSix_twoTriangles_histogram": {
+    "en": "In the one-dimensional Weisfeiler–Leman counterexample on 6 vertices, the 6-cycle C₆ and the disjoint union of two triangles 2K₃ have identical stabilized colour histograms.",
+    "zh": "在 6 顶点一维 Weisfeiler–Leman 反例中，6 元环 C₆ 与两个不相交三角形的并图 2K₃ 具有相同的稳定颜色直方图。"
+  },
+  "ChemPaperLib.Structure.ColourRefinement.cycleSix_twoTriangles_not_iso": {
+    "en": "In the one-dimensional Weisfeiler–Leman counterexample on 6 vertices, the 6-cycle C₆ and the disjoint union of two triangles 2K₃ are not isomorphic, proving 1-WL does not distinguish all non-isomorphic graphs.",
+    "zh": "在 6 顶点一维 Weisfeiler–Leman 反例中，6 元环 C₆ 与两个不相交三角形的并图 2K₃ 不同构，从而证明一维 WL 无法区分所有非同构图。"
+  }
+}

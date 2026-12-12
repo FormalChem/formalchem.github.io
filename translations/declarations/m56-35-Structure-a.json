@@ -1,0 +1,546 @@
+{
+  "ChemPaperLib.Structure.AdjacencySpectrum.adjacency_hermitian": {
+    "en": "The real adjacency matrix of any simple molecular graph is Hermitian (symmetric).",
+    "zh": "任意简单分子图的实邻接矩阵都是厄米特（对称）矩阵。"
+  },
+  "ChemPaperLib.Structure.AdjacencySpectrum.rayleigh_one": {
+    "en": "Evaluating the adjacency Rayleigh quotient of a finite molecular graph at the all-ones vector gives its average vertex degree.",
+    "zh": "有限分子图的邻接瑞利商在全 1 向量处的值等于该图的平均顶点度。"
+  },
+  "ChemPaperLib.Structure.AdjacencySpectrum.adjacency_irreducible": {
+    "en": "If a finite molecular graph is connected, its real adjacency matrix is irreducible in the Perron–Frobenius sense.",
+    "zh": "若有限分子图连通，则其实邻接矩阵在 Perron–Frobenius 意义下不可约。"
+  },
+  "ChemPaperLib.Structure.AdjacencySpectrum.radius_mem_spectrum": {
+    "en": "For every nonempty finite molecular graph, the adjacency spectral radius belongs to the real spectrum of its adjacency matrix.",
+    "zh": "对任意非空有限分子图，邻接谱半径属于其实邻接矩阵的实谱。"
+  },
+  "ChemPaperLib.Structure.AdjacencySpectrum.norm_eigenvalue_le_radius": {
+    "en": "For every nonempty finite molecular graph, every complex eigenvalue z of its adjacency matrix satisfies ‖z‖ ≤ radius G.",
+    "zh": "对任意非空有限分子图，其邻接矩阵的任意复特征值 z 均满足 ‖z‖ ≤ 谱半径。"
+  },
+  "ChemPaperLib.Structure.AdjacencySpectrum.radius_le_maxDegree": {
+    "en": "For every nonempty finite molecular graph, the adjacency spectral radius is at most the maximum vertex degree.",
+    "zh": "对任意非空有限分子图，其邻接谱半径不超过最大顶点度。"
+  },
+  "ChemPaperLib.Structure.AdjacencySpectrum.norm_eigenvalue_le_maxDegree": {
+    "en": "For every nonempty finite molecular graph, every complex eigenvalue z of its adjacency matrix satisfies ‖z‖ ≤ G.maxDegree.",
+    "zh": "对任意非空有限分子图，其邻接矩阵的任意复特征值 z 的模 ‖z‖ 不超过最大顶点度。"
+  },
+  "ChemPaperLib.Structure.AdjacencySpectrum.radius_eq_maxDegree_iff": {
+    "en": "For a nonempty connected finite molecular graph, the adjacency spectral radius equals the maximum vertex degree if and only if the graph is regular of that degree.",
+    "zh": "对非空连通有限分子图，其邻接谱半径等于最大顶点度当且仅当该图以最大度正则。"
+  },
+  "ChemPaperLib.Structure.AdjacencySpectrum.maxDegree_mem_spectrum_iff": {
+    "en": "For a nonempty connected finite molecular graph, the maximum vertex degree belongs to the real adjacency spectrum if and only if the graph is regular of that degree.",
+    "zh": "对非空连通有限分子图，最大顶点度属于实邻接谱当且仅当该图以最大度正则。"
+  },
+  "ChemPaperLib.Structure.AdjacencySpectrum.rayleigh_le_radius": {
+    "en": "For a nonempty finite molecular graph, the adjacency Rayleigh quotient at any nonzero real vector x is at most the spectral radius.",
+    "zh": "对非空有限分子图，任意非零实向量 x 处的邻接瑞利商均不超过其谱半径。"
+  },
+  "ChemPaperLib.Structure.AdjacencySpectrum.rayleigh_eq_radius_iff": {
+    "en": "For a nonempty finite molecular graph and any nonzero real vector x, the adjacency Rayleigh quotient equals the spectral radius if and only if x is an eigenvector for the spectral radius.",
+    "zh": "对非空有限分子图及任意非零实向量 x，邻接瑞利商等于谱半径当且仅当 x 是对应于谱半径的特征向量。"
+  },
+  "ChemPaperLib.Structure.AdjacencySpectrum.averageDegree_le_radius": {
+    "en": "For every nonempty finite molecular graph, the average vertex degree is at most the adjacency spectral radius.",
+    "zh": "对任意非空有限分子图，其平均顶点度不超过邻接谱半径。"
+  },
+  "ChemPaperLib.Structure.AdjacencySpectrum.averageDegree_lt_radius_of_nonregular": {
+    "en": "For a nonempty finite molecular graph that is not regular of its maximum degree, the average vertex degree is strictly less than the adjacency spectral radius.",
+    "zh": "对非空且不以最大度正则的有限分子图，其平均顶点度严格小于邻接谱半径。"
+  },
+  "ChemPaperLib.Structure.AdjacencySpectrum.bipartite_of_neg_radius_mem_spectrum": {
+    "en": "If a nonempty connected finite molecular graph has the negated spectral radius in its real adjacency spectrum, then the graph is bipartite.",
+    "zh": "若非空连通有限分子图的负谱半径属于其实邻接谱，则该分子图是二部图。"
+  },
+  "ChemPaperLib.Structure.AdjacencySpectrum.exists_sign_conjugation": {
+    "en": "If a finite molecular graph is bipartite, there exists a real diagonal involution D with D² = I whose conjugation negates the adjacency matrix (D A D = −A).",
+    "zh": "若有限分子图是二部图，则存在满足 D² = I 的实对角对合矩阵 D，使得共轭变换将其邻接矩阵反号（D A D = −A）。"
+  },
+  "ChemPaperLib.Structure.AdjacencySpectrum.roots_symmetric_of_bipartite": {
+    "en": "If a finite molecular graph is bipartite, negating the multiset of characteristic polynomial roots of its real adjacency matrix leaves that multiset unchanged.",
+    "zh": "若有限分子图是二部图，则其实邻接矩阵特征多项式的根多重集在取负号下保持不变。"
+  },
+  "ChemPaperLib.Structure.AdjacencySpectrum.bipartite_iff_symmetric_spectrum": {
+    "en": "A nonempty connected finite molecular graph is bipartite if and only if the multiset of characteristic polynomial roots of its real adjacency matrix is symmetric under negation.",
+    "zh": "非空连通有限分子图是二部图，当且仅当其实邻接矩阵特征多项式的根多重集关于取负号对称。"
+  },
+  "ChemPaperLib.Structure.AdjacencySpectrum.even_closed_walk_of_neg_radius_mem_spectrum": {
+    "en": "If a nonempty connected finite molecular graph has the negated spectral radius in its real adjacency spectrum, then every closed walk in the graph has even length.",
+    "zh": "若非空连通有限分子图的负谱半径属于其实邻接谱，则该图中的每条闭合游走都具有偶数长度。"
+  },
+  "ChemPaperLib.Structure.AdjacencySpectrum.sum_eigenvalues_eq_zero": {
+    "en": "The sum of all real eigenvalues of the Hermitian adjacency matrix of a finite molecular graph equals zero.",
+    "zh": "有限分子图的厄米特邻接矩阵的所有实特征值之和等于零。"
+  },
+  "ChemPaperLib.Structure.AdjacencySpectrum.sum_sq_eigenvalues_eq_trace_sq": {
+    "en": "The sum of squares of the real eigenvalues of the Hermitian adjacency matrix of a finite molecular graph equals the trace of the squared adjacency matrix.",
+    "zh": "有限分子图的厄米特邻接矩阵的实特征值平方和等于其邻接矩阵平方的迹。"
+  },
+  "ChemPaperLib.Structure.AdjacencySpectrum.trace_sq_eq_twice_card_edges": {
+    "en": "The trace of the squared real adjacency matrix of a finite molecular graph equals twice the number of its edges.",
+    "zh": "有限分子图的实邻接矩阵平方的迹等于其边数的两倍。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.rotation_mul": {
+    "en": "In the 3D point-group operation model, composing two Rodrigues rotations about the same unit axis u adds their rotation angles α and β.",
+    "zh": "在三维点群操作模型中，绕同一单位轴 u 的两次 Rodrigues 旋转复合等于按角度之和 α + β 旋转。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.rotation_orthogonal": {
+    "en": "In the 3D point-group operation model, every Rodrigues rotation about a unit axis u satisfies Rᵀ R = I.",
+    "zh": "在三维点群操作模型中，绕单位轴 u 的任意 Rodrigues 旋转矩阵均满足正交条件 Rᵀ R = I。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.det_eq_one_or_neg_one": {
+    "en": "Every 3D orthogonal point-group transformation Q in O(3) has determinant either 1 or −1.",
+    "zh": "O(3) 中每个三维正交点群变换 Q 的行列式要么为 1，要么为 −1。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.det_rotation": {
+    "en": "In the 3D point-group operation model, every Rodrigues rotation about a unit axis u has determinant 1.",
+    "zh": "在三维点群操作模型中，绕单位轴 u 的任意 Rodrigues 旋转的行列式恒为 1。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.reflection_orthogonal": {
+    "en": "In the 3D point-group operation model, the reflection matrix across the plane normal to a unit axis u satisfies σᵀ σ = I.",
+    "zh": "在三维点群操作模型中，垂直于单位轴 u 的镜面反射矩阵满足正交条件 σᵀ σ = I。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.det_reflection": {
+    "en": "In the 3D point-group operation model, the reflection matrix across the plane normal to a unit axis u has determinant −1.",
+    "zh": "在三维点群操作模型中，垂直于单位轴 u 的镜面反射矩阵的行列式恒为 −1。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.inversion_orthogonal": {
+    "en": "In the 3D point-group operation model, the spatial inversion matrix −I satisfies (−I)ᵀ (−I) = I.",
+    "zh": "在三维点群操作模型中，空间反演矩阵 −I 满足正交条件 (−I)ᵀ (−I) = I。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.det_inversion": {
+    "en": "In the 3D point-group operation model, the spatial inversion matrix −I has determinant −1.",
+    "zh": "在三维点群操作模型中，空间反演矩阵 −I 的行列式为 −1。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.improperRotation_orthogonal": {
+    "en": "In the 3D point-group operation model, every improper rotation S(u, θ) about a unit axis u satisfies Sᵀ S = I.",
+    "zh": "在三维点群操作模型中，绕单位轴 u 的任意非真旋转（旋转-反射）矩阵 S(u, θ) 均满足正交条件 Sᵀ S = I。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.det_improperRotation": {
+    "en": "In the 3D point-group operation model, every improper rotation S(u, θ) about a unit axis u has determinant −1.",
+    "zh": "在三维点群操作模型中，绕单位轴 u 的任意非真旋转矩阵 S(u, θ) 的行列式恒为 −1。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.orthogonal_preserves_dot": {
+    "en": "Every 3D orthogonal point-group operation Q in O(3) preserves the Euclidean dot product (Q x) · (Q y) = x · y for all coordinate vectors x and y.",
+    "zh": "O(3) 中任意三维正交点群操作 Q 都保持所有坐标向量 x、y 的欧氏点积 (Q x) · (Q y) = x · y。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.orthogonal_preserves_norm": {
+    "en": "Every 3D orthogonal point-group operation Q in O(3) preserves the Euclidean norm ‖Q x‖ = ‖x‖ of every 3D coordinate vector x.",
+    "zh": "O(3) 中任意三维正交点群操作 Q 都保持任意三维坐标向量 x 的欧氏范数 ‖Q x‖ = ‖x‖。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.orthogonal_preserves_distance": {
+    "en": "Every 3D orthogonal point-group operation Q in O(3) preserves the Euclidean interatomic distance between any two 3D coordinate vectors x and y.",
+    "zh": "O(3) 中任意三维正交点群操作 Q 都保持任意两个三维坐标向量 x、y 之间的欧氏距离。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.inverse_eq_transpose": {
+    "en": "For every 3D orthogonal point-group operation Q in O(3), the matrix of its group inverse Q⁻¹ equals its transpose Qᵀ.",
+    "zh": "对 O(3) 中任意三维正交点群操作 Q，其群逆元 Q⁻¹ 的矩阵等于其转置矩阵 Qᵀ。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.mem_properRotations": {
+    "en": "An element Q of a spatial point group G ≤ O(3) belongs to its proper-rotation subgroup if and only if det(Q) = 1.",
+    "zh": "空间点群 G ≤ O(3) 中的元素 Q 属于其真旋转子群，当且仅当其行列式 det(Q) = 1。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.properRotations_normal": {
+    "en": "For any spatial point group G ≤ O(3), the subgroup of proper (orientation-preserving) rotations is normal in G.",
+    "zh": "对任意空间点群 G ≤ O(3)，其真旋转（保定向）子群是 G 的正规子群。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.properRotations_index": {
+    "en": "In any spatial point group G ≤ O(3), the proper-rotation subgroup has index either 1 or 2.",
+    "zh": "在任意空间点群 G ≤ O(3) 中，真旋转子群的指数必为 1 或 2。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.trace_identity": {
+    "en": "In the 3D point-group representation, the trace (character) of the identity operation equals 3.",
+    "zh": "在三维点群表示中，恒等操作的迹（特征标）等于 3。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.trace_inversion": {
+    "en": "In the 3D point-group representation, the trace (character) of the spatial inversion operation equals −3.",
+    "zh": "在三维点群表示中，空间反演操作的迹（特征标）等于 −3。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.trace_reflection": {
+    "en": "In the 3D point-group representation, the trace (character) of a mirror reflection normal to any unit axis u equals 1.",
+    "zh": "在三维点群表示中，垂直于任意单位轴 u 的镜面反射操作的迹（特征标）等于 1。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.trace_rotation": {
+    "en": "In the 3D point-group representation, the trace (character) of a proper rotation by angle θ about a unit axis u equals 1 + 2 cos θ.",
+    "zh": "在三维点群表示中，绕单位轴 u 旋转角 θ 的真旋转操作的迹（特征标）等于 1 + 2 cos θ。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.trace_improperRotation": {
+    "en": "In the 3D point-group representation, the trace (character) of an improper rotation by angle θ about a unit axis u equals −1 + 2 cos θ.",
+    "zh": "在三维点群表示中，绕单位轴 u 旋转角 θ 的非真旋转操作的迹（特征标）等于 −1 + 2 cos θ。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.trace_similarity": {
+    "en": "In the 3D point-group matrix model, similarity conjugation P⁻¹ A P by any invertible 3×3 matrix P preserves the trace of any 3×3 matrix A.",
+    "zh": "在三维点群矩阵模型中，任意可逆 3×3 矩阵 P 对任意 3×3 矩阵 A 所作的相似变换 P⁻¹ A P 保持其迹不变。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.trace_conjugate": {
+    "en": "In the 3D orthogonal group O(3), any two conjugate point-group operations Q and P⁻¹ Q P have the same trace.",
+    "zh": "在三维正交群 O(3) 中，任意共轭的点群操作 Q 与 P⁻¹ Q P 具有相同的迹。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.rotation_pow": {
+    "en": "In the 3D point-group operation model, raising a Rodrigues rotation by angle θ about a unit axis u to any natural power n yields the rotation by angle n θ.",
+    "zh": "在三维点群操作模型中，绕单位轴 u 旋转角 θ 的 Rodrigues 旋转矩阵的任意自然数次幂 n 等于绕同轴旋转角 n θ 的矩阵。"
+  },
+  "ChemPaperLib.Structure.PointGroupOperations.cyclic_rotation_pow": {
+    "en": "In the 3D point-group operation model, for any unit axis u, positive natural number n, and integer k, the n-th power of the rotation by angle 2πk/n equals the identity matrix.",
+    "zh": "在三维点群操作模型中，对任意单位轴 u、正自然数 n 及整数 k，旋转角为 2πk/n 的旋转矩阵的 n 次幂等于单位矩阵。"
+  },
+  "ChemPaperLib.Structure.CanonicalLabelling.ec_zero": {
+    "en": "In the Morgan canonical labelling model, the round-0 extended connectivity of any vertex in a finite molecular graph equals its vertex degree.",
+    "zh": "在 Morgan 规范标记模型中，有限分子图任意顶点在第 0 轮的扩展连通度等于该顶点的度。"
+  },
+  "ChemPaperLib.Structure.CanonicalLabelling.ec_succ": {
+    "en": "In the Morgan canonical labelling model, the extended connectivity of a vertex at round k + 1 equals the sum of the round-k extended connectivities of its neighbors.",
+    "zh": "在 Morgan 规范标记模型中，任意顶点在第 k + 1 轮的扩展连通度等于其所有邻接顶点在第 k 轮的扩展连通度之和。"
+  },
+  "ChemPaperLib.Structure.CanonicalLabelling.refine_iso": {
+    "en": "Any isomorphism φ between finite molecular graphs G and H preserves 1-WL color refinement at every round k and every vertex v.",
+    "zh": "有限分子图 G 与 H 之间的任意图同构 φ 在每一轮 k 及每个顶点 v 上都保持一维 Weisfeiler–Lehman 颜色细化不变。"
+  },
+  "ChemPaperLib.Structure.CanonicalLabelling.ec_iso": {
+    "en": "Any isomorphism φ between finite molecular graphs G and H preserves Morgan extended connectivity at every round k and every vertex v.",
+    "zh": "有限分子图 G 与 H 之间的任意图同构 φ 在每一轮 k 及每个顶点 v 上都保持 Morgan 扩展连通度不变。"
+  },
+  "ChemPaperLib.Structure.CanonicalLabelling.colorPartition_succ_le": {
+    "en": "In 1-WL canonical labelling of a finite molecular graph, the color partition at round k + 1 is always a refinement of the color partition at round k.",
+    "zh": "在有限分子图的 1-WL 规范标记中，第 k + 1 轮的颜色划分始终是第 k 轮颜色划分的细化。"
+  },
+  "ChemPaperLib.Structure.CanonicalLabelling.numClasses_monotone": {
+    "en": "In 1-WL canonical labelling of a finite molecular graph, the number of occupied color classes is monotonically nondecreasing with the refinement round.",
+    "zh": "在有限分子图的 1-WL 规范标记中，非空颜色类的数量随细化轮次单调不减。"
+  },
+  "ChemPaperLib.Structure.CanonicalLabelling.numClasses_le_card": {
+    "en": "In 1-WL canonical labelling of a finite molecular graph, the number of occupied color classes at any round k is at most the number of vertices.",
+    "zh": "在有限分子图的 1-WL 规范标记中，任意第 k 轮的非空颜色类数量不超过顶点数。"
+  },
+  "ChemPaperLib.Structure.CanonicalLabelling.numClasses_eq_iff": {
+    "en": "In 1-WL canonical labelling of a finite molecular graph, the number of color classes at round k + 1 equals that at round k if and only if the induced vertex partitions are identical.",
+    "zh": "在有限分子图的 1-WL 规范标记中，第 k + 1 轮与第 k 轮的颜色类数量相等当且仅当两轮诱导的顶点划分完全相同。"
+  },
+  "ChemPaperLib.Structure.CanonicalLabelling.stable_of_numClasses_eq": {
+    "en": "In 1-WL canonical labelling of a finite molecular graph, once the number of color classes stops increasing between rounds k and k + 1, the color partition remains identical for all rounds m ≥ k.",
+    "zh": "在有限分子图的 1-WL 规范标记中，一旦第 k 轮与第 k + 1 轮的颜色类数量相等，则所有 m ≥ k 轮的颜色划分均与第 k 轮相同。"
+  },
+  "ChemPaperLib.Structure.CanonicalLabelling.exists_stable_round": {
+    "en": "On any nonempty finite molecular graph, 1-WL color refinement stabilizes at some round k strictly less than the vertex count, with identical partitions for all m ≥ k.",
+    "zh": "对任意非空有限分子图，1-WL 颜色细化必在某个严格小于顶点数的轮次 k 处稳定，并对所有 m ≥ k 保持相同划分。"
+  },
+  "ChemPaperLib.Structure.CanonicalLabelling.same_orbit_same_color": {
+    "en": "In 1-WL canonical labelling of a finite molecular graph, any two vertices lying in the same automorphism orbit receive the exact same color at every round k.",
+    "zh": "在有限分子图的 1-WL 规范标记中，位于同一自同构轨道上的任意两个顶点在每一轮 k 都获得完全相同的颜色。"
+  },
+  "ChemPaperLib.Structure.CanonicalLabelling.regular_same_color": {
+    "en": "In a d-regular finite molecular graph, 1-WL color refinement assigns the exact same color to every pair of vertices at every round k.",
+    "zh": "在任意 d-正则有限分子图中，1-WL 颜色细化在每一轮 k 都会给任意两个顶点赋予完全相同的颜色。"
+  },
+  "ChemPaperLib.Structure.CanonicalLabelling.triangleSquare_regular": {
+    "en": "The disjoint union of a triangle (3-clique) and a square (4-cycle) used in the canonical labelling counterexample is 2-regular.",
+    "zh": "规范标记反例中所用的三角形（3-团）与正方形（4-圈）的不交并图是 2-正则图。"
+  },
+  "ChemPaperLib.Structure.CanonicalLabelling.triangleSquare_counterexample": {
+    "en": "In the disjoint union of a triangle and a square, a triangle vertex and a square vertex receive identical 1-WL colors at every round k, yet no graph automorphism maps one to the other.",
+    "zh": "在三角形与正方形的不交并图中，三角形顶点与正方形顶点在所有轮次 k 上都具有相同的 1-WL 颜色，但不存在将一个映射到另一个的图自同构。"
+  },
+  "ChemPaperLib.Structure.AlkaneIsomers.cycle_sum_two": {
+    "en": "In the alkane isomer cycle-index model over any commutative semiring, the unnormalized S₂ cycle-index sum over two interchangeable edge halves equals s(1)² + s(2).",
+    "zh": "在任意交换半环上的烷烃异构体循环指标模型中，两个可互换边半部的未归一化 S₂ 循环指标和等于 s(1)² + s(2)。"
+  },
+  "ChemPaperLib.Structure.AlkaneIsomers.cycle_sum_three": {
+    "en": "In the alkane isomer cycle-index model over any commutative semiring, the unnormalized S₃ cycle-index sum at a planted carbon equals s(1)³ + 3 s(1) s(2) + 2 s(3).",
+    "zh": "在任意交换半环上的烷烃异构体循环指标模型中，植根碳原子处的未归一化 S₃ 循环指标和等于 s(1)³ + 3 s(1) s(2) + 2 s(3)。"
+  },
+  "ChemPaperLib.Structure.AlkaneIsomers.cycle_sum_four": {
+    "en": "In the alkane isomer cycle-index model over any commutative semiring, the unnormalized S₄ cycle-index sum at a distinguished carbon vertex equals s(1)⁴ + 6 s(1)² s(2) + 3 s(2)² + 8 s(1) s(3) + 6 s(4).",
+    "zh": "在任意交换半环上的烷烃异构体循环指标模型中，指定碳顶点处的未归一化 S₄ 循环指标和等于 s(1)⁴ + 6 s(1)² s(2) + 3 s(2)² + 8 s(1) s(3) + 6 s(4)。"
+  },
+  "ChemPaperLib.Structure.AlkaneIsomers.graded_burnside": {
+    "en": "In the alkane isomer enumeration model, the degree-n coefficient of the unnormalized S_k cycle-index sum evaluated on a finite size-graded branch type equals k! times the number of unordered k-branch orbits of total size n.",
+    "zh": "在烷烃异构体计数模型中，将未归一化 S_k 循环指标和作用于有限分次支链类型后，其 n 次项系数等于 k! 乘以总大小为 n 的无序 k-支链轨道数。"
+  },
+  "ChemPaperLib.Structure.AlkaneIsomers.cycleCoeff_eq_coeff": {
+    "en": "In the alkane isomer dynamic-programming model, the recursive coefficient function cycleCoeff a js n equals the degree-n coefficient of the product of branch inventories indexed by the cycle lengths js.",
+    "zh": "在烷烃异构体动态规划模型中，递归系数函数 cycleCoeff a js n 等于按循环长度列表 js 取乘积的支链母函数的 n 次项系数。"
+  },
+  "ChemPaperLib.Structure.AlkaneIsomers.radical_zero": {
+    "en": "In the rooted alkyl radical enumeration, the base count at zero carbons equals 1, representing the empty hydrogen branch.",
+    "zh": "在植根烷基计数模型中，零碳处的基数 radical 0 等于 1，代表空的氢支链占位。"
+  },
+  "ChemPaperLib.Structure.AlkaneIsomers.radical_recurrence": {
+    "en": "For every natural number n, six times the rooted alkyl radical count radical(n + 1) equals the degree-n coefficient of the S₃ planted-tree numerator built from radical 0 through radical n.",
+    "zh": "对任意自然数 n，植根烷基计数 radical(n + 1) 的 6 倍等于由 radical 0 至 radical n 构造的 S₃ 植根树分子多项式的 n 次项系数。"
+  },
+  "ChemPaperLib.Structure.AlkaneIsomers.radical_divisibility": {
+    "en": "For every natural number n, 6 divides the degree-n coefficient of the S₃ planted-tree numerator polynomial built from radical 0 through radical n.",
+    "zh": "对任意自然数 n，由 radical 0 至 radical n 构造的 S₃ 植根树分子多项式的 n 次项系数必能被 6 整除。"
+  },
+  "ChemPaperLib.Structure.AlkaneIsomers.radical_initial": {
+    "en": "The rooted alkyl radical counts for 0 through 7 carbon atoms are [1, 1, 1, 2, 4, 8, 17, 39].",
+    "zh": "含 0 至 7 个碳原子的植根烷基计数依次为 [1, 1, 1, 2, 4, 8, 17, 39]。"
+  },
+  "ChemPaperLib.Structure.AlkaneIsomers.card_planted": {
+    "en": "For every natural number n, the cardinality of the recursively constructed unlabelled planted-tree species Planted n equals radical n.",
+    "zh": "对任意自然数 n，递归构造的无标记植根树物种 Planted n 的基数恰好等于 radical n。"
+  },
+  "ChemPaperLib.Structure.AlkaneIsomers.vertex_recurrence": {
+    "en": "For every natural number n, 24 times the vertex-rooted alkane count vertexCount(n + 1) equals the degree-n coefficient of the unnormalized S₄ cycle-index polynomial applied to the radical table up to size n.",
+    "zh": "对任意自然数 n，顶点植根烷烃计数 vertexCount(n + 1) 的 24 倍等于将未归一化 S₄ 循环指标多项式作用于至多 n 碳烷基表所得的 n 次项系数。"
+  },
+  "ChemPaperLib.Structure.AlkaneIsomers.edge_recurrence": {
+    "en": "For every natural number n, twice the edge-rooted alkane count edgeCount n equals the degree-n coefficient of s(1)² + s(2) applied to the nonempty-branch radical table.",
+    "zh": "对任意自然数 n，边植根烷烃计数 edgeCount n 的 2 倍等于将 s(1)² + s(2) 作用于非空支链烷基表所得的 n 次项系数。"
+  },
+  "ChemPaperLib.Structure.AlkaneIsomers.symmetry_recurrence": {
+    "en": "For every natural number n, the symmetric-edge alkane count symmetricCount n equals the degree-n coefficient of the nonempty-branch inventory evaluated at x².",
+    "zh": "对任意自然数 n，对称边烷烃计数 symmetricCount n 等于在 x² 处求值的非空支链母函数的 n 次项系数。"
+  },
+  "ChemPaperLib.Structure.AlkaneIsomers.alkane_initial": {
+    "en": "The alkane constitutional isomer counts for 1 through 10 carbon atoms are [1, 1, 1, 2, 3, 5, 9, 18, 35, 75].",
+    "zh": "含 1 至 10 个碳原子的烷烃构造异构体数量依次为 [1, 1, 1, 2, 3, 5, 9, 18, 35, 75]。"
+  },
+  "ChemPaperLib.Structure.AlkaneIsomers.center_dissimilarity": {
+    "en": "At every height cutoff h, the rational polynomial centerInventory h satisfies the Pólya–Otter dissimilarity identity relating center-counted trees to vertex-rooted, edge-rooted, and symmetric-edge inventories of heightInventory h.",
+    "zh": "在任意高度截断 h 下，有理多项式 centerInventory h 满足 Pólya–Otter 差异恒等式，将按中心计数的自由树与 heightInventory h 的顶点植根、边植根及对称边母函数联系起来。"
+  },
+  "ChemPaperLib.Structure.AlkaneIsomers.height_stabilizes": {
+    "en": "In the bounded-height alkane generating polynomial, whenever n ≤ h, the degree-n coefficient of heightInventory h equals radical n.",
+    "zh": "在有界高度烷烃生成多项式中，只要 n ≤ h，heightInventory h 的 n 次项系数就稳定等于 radical n。"
+  },
+  "ChemPaperLib.Structure.AlkaneIsomers.alkane_eq_center_coeff": {
+    "en": "In the alkane isomer enumeration model, whenever n ≤ h, the signed Pólya–Otter isomer count alkane n equals the degree-n coefficient of centerInventory h.",
+    "zh": "在烷烃异构体计数模型中，只要 n ≤ h，带符号的 Pólya–Otter 异构体计数 alkane n 就等于 centerInventory h 的 n 次项系数。"
+  },
+  "ChemPaperLib.Structure.AlkaneIsomers.alkane_nonneg": {
+    "en": "For every natural number n, the signed Pólya–Otter alkane isomer count alkane n is nonnegative (0 ≤ alkane n).",
+    "zh": "对任意自然数 n，由 Pólya–Otter 差异公式给出的烷烃异构体计数 alkane n 恒非负（0 ≤ alkane n）。"
+  },
+  "ChemPaperLib.Structure.ValenceConstraints.handshaking": {
+    "en": "In the heavy-atom valence-constraint model, the sum of all heavy-atom coordination degrees equals twice the number of σ bonds.",
+    "zh": "在重原子价态约束模型中，所有重原子的配位度之和等于 σ 键数的两倍。"
+  },
+  "ChemPaperLib.Structure.ValenceConstraints.carbon_maxDegree_le_four": {
+    "en": "Under ModelAssumptions with uniform valence 4, the maximum heavy-atom degree of a carbon skeleton graph is at most 4.",
+    "zh": "在统一价态为 4 的 ModelAssumptions 下，碳骨架图的最大重原子度不超过 4。"
+  },
+  "ChemPaperLib.Structure.ValenceConstraints.valence_balance": {
+    "en": "Under ModelAssumptions for any assigned vertex valence function, the number of implicit hydrogens plus twice the number of σ bonds equals the sum of all assigned valences.",
+    "zh": "在满足给定顶点价态函数的 ModelAssumptions 下，隐式氢原子数加上两倍 σ 键数等于所有顶点指定价态之和。"
+  },
+  "ChemPaperLib.Structure.ValenceConstraints.implicitHydrogens_eq": {
+    "en": "Under ModelAssumptions for any assigned vertex valence function, the number of implicit hydrogens equals the total assigned valence minus twice the number of σ bonds.",
+    "zh": "在满足给定顶点价态函数的 ModelAssumptions 下，隐式氢原子数等于总指定价态减去两倍 σ 键数。"
+  },
+  "ChemPaperLib.Structure.ValenceConstraints.carbon_edge_bound": {
+    "en": "Under ModelAssumptions with uniform carbon valence 4, the number of σ bonds in a carbon skeleton is at most twice the number of carbon atoms.",
+    "zh": "在统一碳价态为 4 的 ModelAssumptions 下，碳骨架中的 σ 键数不超过碳原子数的两倍。"
+  },
+  "ChemPaperLib.Structure.ValenceConstraints.carbon_hydrogens_even": {
+    "en": "Under ModelAssumptions with uniform carbon valence 4, the number of implicit hydrogens on any single-bonded carbon skeleton is even.",
+    "zh": "在统一碳价态为 4 的 ModelAssumptions 下，任意单键碳骨架上的隐式氢原子数必为偶数。"
+  },
+  "ChemPaperLib.Structure.ValenceConstraints.tree_edge_count": {
+    "en": "If the heavy-atom skeleton graph in the valence-constraint model is a tree, then its edge count plus 1 equals its vertex count.",
+    "zh": "在价态约束模型中，若重原子骨架图是树，则其边数加 1 等于顶点数。"
+  },
+  "ChemPaperLib.Structure.ValenceConstraints.alkane_formula": {
+    "en": "Under ModelAssumptions with uniform carbon valence 4, an acyclic connected (tree) carbon skeleton with n carbons has exactly 2n + 2 implicit hydrogens.",
+    "zh": "在统一碳价态为 4 的 ModelAssumptions 下，含 n 个碳的树状碳骨架恰好带有 2n + 2 个隐式氢原子。"
+  },
+  "ChemPaperLib.Structure.ValenceConstraints.connected_vertex_bound": {
+    "en": "In the valence-constraint model, any connected heavy-atom skeleton graph satisfies |V| ≤ |E| + 1.",
+    "zh": "在价态约束模型中，任意连通重原子骨架图均满足顶点数 |V| ≤ 边数 |E| + 1。"
+  },
+  "ChemPaperLib.Structure.ValenceConstraints.connectedCycleRank_eq_cycleRank": {
+    "en": "For a connected heavy-atom skeleton graph, the natural-number connectedCycleRank (cast to integers) agrees with MolecularGraph.cycleRank.",
+    "zh": "对连通重原子骨架图，自然数定义的 connectedCycleRank 转为整数后与 MolecularGraph.cycleRank 相等。"
+  },
+  "ChemPaperLib.Structure.ValenceConstraints.connectedCycleRank_zero_iff_tree": {
+    "en": "A connected heavy-atom skeleton graph has connectedCycleRank equal to 0 if and only if it is a tree.",
+    "zh": "连通重原子骨架图的 connectedCycleRank 等于 0，当且仅当该图是树。"
+  },
+  "ChemPaperLib.Structure.ValenceConstraints.carbon_hydrogens_add_twice_rank": {
+    "en": "Under ModelAssumptions with uniform carbon valence 4 on a connected skeleton of n carbons, the implicit hydrogen count plus twice the cycle rank equals 2n + 2.",
+    "zh": "在统一碳价态为 4 的 ModelAssumptions 下，含 n 个碳的连通骨架中，隐式氢数加上两倍环秩等于 2n + 2。"
+  },
+  "ChemPaperLib.Structure.ValenceConstraints.carbon_hydrogens_of_rank": {
+    "en": "Under ModelAssumptions with uniform carbon valence 4 on a connected skeleton of n carbons, the implicit hydrogen count equals 2n + 2 minus twice the cycle rank.",
+    "zh": "在统一碳价态为 4 的 ModelAssumptions 下，含 n 个碳的连通骨架的隐式氢数等于 2n + 2 减去两倍环秩。"
+  },
+  "ChemPaperLib.Structure.ValenceConstraints.sum_incidentExcess": {
+    "en": "In the organic valence model with multiple bonds, the sum of incident excess bond orders over all heavy atoms equals twice the sum of excess bond orders over all edges.",
+    "zh": "在含多重键的有机价态模型中，所有重原子关联的超额键级之和等于所有边上超额键级之和的两倍。"
+  },
+  "ChemPaperLib.Structure.ValenceConstraints.organic_formula_balance": {
+    "en": "Under OrganicModelAssumptions on a connected C/N/O/X molecular graph, twice the degree of unsaturation plus the counts of hydrogens and halogens equals 2 C + 2 + N.",
+    "zh": "在连通 C/N/O/X 分子图满足 OrganicModelAssumptions 时，两倍不饱和度加上氢原子数与卤素原子数等于 2 C + 2 + N。"
+  },
+  "ChemPaperLib.Structure.ValenceConstraints.twice_dbe_eq": {
+    "en": "Under OrganicModelAssumptions on a connected C/N/O/X molecular graph, twice the degree of unsaturation equals 2 C + 2 + N − H − X.",
+    "zh": "在连通 C/N/O/X 分子图满足 OrganicModelAssumptions 时，两倍不饱和度等于 2 C + 2 + N − H − X。"
+  },
+  "ChemPaperLib.Structure.ValenceConstraints.nitrogen_rule": {
+    "en": "Under OrganicModelAssumptions on a connected C/N/O/X molecular graph, the number of nitrogen atoms is odd if and only if the combined number of hydrogens and halogens is odd.",
+    "zh": "在连通 C/N/O/X 分子图满足 OrganicModelAssumptions 时，氮原子数为奇数当且仅当氢原子数与卤素原子数之和为奇数。"
+  },
+  "ChemPaperLib.Structure.ValenceConstraints.modelAssumptions_nonempty": {
+    "en": "The valence-constraint ModelAssumptions record is nonempty, witnessed by the edgeless single-carbon graph with valence 4.",
+    "zh": "价态约束记录 ModelAssumptions 非空，可由价态为 4 的单碳无边图作为见证。"
+  },
+  "ChemPaperLib.Structure.MolecularSpanningTrees.treeCount_pos_iff_connected": {
+    "en": "In the Kirchhoff molecular spanning-tree model on a finite vertex set, the spanning-tree count is positive if and only if the molecular graph is connected.",
+    "zh": "在有限顶点集的 Kirchhoff 分子生成树模型中，生成树数量为正当且仅当该分子图连通。"
+  },
+  "ChemPaperLib.Structure.MolecularSpanningTrees.treeCount_of_isTree": {
+    "en": "In the Kirchhoff molecular spanning-tree model, any molecular graph that is already a tree has spanning-tree count equal to 1.",
+    "zh": "在 Kirchhoff 分子生成树模型中，本身已是树的分子图其生成树数量恰好等于 1。"
+  },
+  "ChemPaperLib.Structure.MolecularSpanningTrees.oriented_treeCount_eq": {
+    "en": "For a finite nonempty molecular graph with linearly ordered vertices, the spanning-tree count of its canonically oriented incidence graph equals treeCount G.",
+    "zh": "对顶点线性有序的非空有限分子图，其规范定向关联图的生成树计数等于无向图的 treeCount G。"
+  },
+  "ChemPaperLib.Structure.MolecularSpanningTrees.oriented_laplacian_eq": {
+    "en": "For a finite molecular graph with linearly ordered vertices, the incidence Laplacian of its canonically oriented graph equals the unweighted real graph Laplacian.",
+    "zh": "对顶点线性有序的有限分子图，其规范定向图的关联拉普拉斯矩阵等于无权实图拉普拉斯矩阵。"
+  },
+  "ChemPaperLib.Structure.MolecularSpanningTrees.principal_minor_eq_treeCount": {
+    "en": "For a molecular graph on Fin (n + 1), every principal minor obtained by deleting row i and column i of its real Laplacian equals its spanning-tree count.",
+    "zh": "对 Fin (n + 1) 上的分子图，从其实拉普拉斯矩阵删去第 i 行和第 i 列所得的任意主子式都等于其生成树数量。"
+  },
+  "ChemPaperLib.Structure.MolecularSpanningTrees.cofactor_eq_treeCount": {
+    "en": "For a molecular graph on Fin (n + 1), every (i, j) cofactor of its real Laplacian matrix equals its spanning-tree count.",
+    "zh": "对 Fin (n + 1) 上的分子图，其实拉普拉斯矩阵的任意 (i, j) 代数余子式都等于其生成树数量。"
+  },
+  "ChemPaperLib.Structure.MolecularSpanningTrees.charpoly_derivative_at_zero": {
+    "en": "For a molecular graph on Fin (n + 1), the derivative of its Laplacian characteristic polynomial det(XI − L) at zero equals (−1)^n times the sum of all principal minors.",
+    "zh": "对 Fin (n + 1) 上的分子图，其拉普拉斯特征多项式 det(XI − L) 在零处的导数等于 (−1)^n 乘以所有主子式之和。"
+  },
+  "ChemPaperLib.Structure.MolecularSpanningTrees.charpoly_coeff_one": {
+    "en": "For a molecular graph on Fin (n + 1), the linear coefficient of its Laplacian characteristic polynomial det(XI − L) equals (−1)^n (n + 1) times its spanning-tree count.",
+    "zh": "对 Fin (n + 1) 上的分子图，其拉普拉斯特征多项式 det(XI − L) 的一次项系数等于 (−1)^n (n + 1) 乘以生成树数量。"
+  },
+  "ChemPaperLib.Structure.MolecularSpanningTrees.abs_charpoly_coeff_one": {
+    "en": "For a molecular graph on Fin (n + 1), the absolute value of the linear coefficient of its Laplacian characteristic polynomial equals (n + 1) times its spanning-tree count.",
+    "zh": "对 Fin (n + 1) 上的分子图，其拉普拉斯特征多项式一次项系数的绝对值等于 (n + 1) 乘以生成树数量。"
+  },
+  "ChemPaperLib.Structure.MolecularSpanningTrees.reverse_charpoly_coeff_one": {
+    "en": "For a molecular graph on Fin (n + 1), the linear coefficient of the reversed Laplacian characteristic polynomial det(L − XI) equals −((n + 1) · treeCount M).",
+    "zh": "对 Fin (n + 1) 上的分子图，反号拉普拉斯特征多项式 det(L − XI) 的一次项系数等于 −((n + 1) · treeCount M)。"
+  },
+  "ChemPaperLib.Structure.MolecularSpanningTrees.adjugate_eq_treeCount": {
+    "en": "For any finite molecular graph, every entry (j, i) of the adjugate of its real Laplacian matrix equals its spanning-tree count.",
+    "zh": "对任意有限分子图，其实拉普拉斯矩阵的伴随矩阵的每个 (j, i) 元素都等于该图的生成树数量。"
+  },
+  "ChemPaperLib.Structure.MolecularSpanningTrees.lapMatrix_charpoly_coeff_one": {
+    "en": "For any finite molecular graph (including the empty graph), the linear coefficient of its real Laplacian characteristic polynomial equals (−1)^(|V| − 1) · |V| · treeCount G.",
+    "zh": "对任意有限分子图（含空图），其实拉普拉斯特征多项式的一次项系数等于 (−1)^(|V| − 1) · |V| · treeCount G。"
+  },
+  "ChemPaperLib.Structure.MolecularSpanningTrees.abs_lapMatrix_charpoly_coeff_one": {
+    "en": "For any finite molecular graph, the absolute value of the linear coefficient of its real Laplacian characteristic polynomial equals |V| · treeCount G.",
+    "zh": "对任意有限分子图，其实拉普拉斯特征多项式一次项系数的绝对值等于顶点数 |V| 乘以生成树数量。"
+  },
+  "ChemPaperLib.Structure.MolecularSpanningTrees.delete_isTree_iff_not_isBridge": {
+    "en": "In a connected finite unicyclic molecular graph (|E| = |V|), deleting an edge e produces a spanning tree if and only if e is not a bridge.",
+    "zh": "在连通有限单环分子图（|E| = |V|）中，删去一条边 e 得到生成树当且仅当 e 不是桥。"
+  },
+  "ChemPaperLib.Structure.MolecularSpanningTrees.delete_isTree_iff_mem_cycle": {
+    "en": "In a connected finite unicyclic molecular graph (|E| = |V|) containing a cycle p, deleting an edge e produces a spanning tree if and only if e belongs to the edges of p.",
+    "zh": "在含环 p 的连通有限单环分子图（|E| = |V|）中，删去一条边 e 得到生成树当且仅当 e 属于环 p 的边。"
+  },
+  "ChemPaperLib.Structure.MolecularSpanningTrees.unicyclic_cycle_edges_unique": {
+    "en": "In a connected finite unicyclic molecular graph (|E| = |V|), any two cycles traverse the exact same set of edges.",
+    "zh": "在连通有限单环分子图（|E| = |V|）中，任意两个环经过的边集合完全相同。"
+  },
+  "ChemPaperLib.Structure.MolecularSpanningTrees.treeCount_eq_cycle_length": {
+    "en": "In a connected finite unicyclic molecular graph (|E| = |V|) containing a cycle p, the spanning-tree count equals the cycle length p.length.",
+    "zh": "在含环 p 的连通有限单环分子图（|E| = |V|）中，其生成树数量等于环长 p.length。"
+  },
+  "ChemPaperLib.Structure.MolecularSpanningTrees.cycleRank_one_iff": {
+    "en": "For a connected finite molecular graph, MolecularGraph.cycleRank equals 1 if and only if the edge count equals the vertex count.",
+    "zh": "对连通有限分子图，MolecularGraph.cycleRank 等于 1 当且仅当其边数等于顶点数。"
+  },
+  "ChemPaperLib.Structure.MolecularSpanningTrees.exists_cycle_of_cycleRank_one": {
+    "en": "Every connected finite molecular graph of cycle rank 1 contains a cycle p of length at least 3 whose length equals the spanning-tree count.",
+    "zh": "任意环秩为 1 的连通有限分子图都存在一条长度至少为 3 的环 p，且其生成树数量等于 p 的长度。"
+  },
+  "ChemPaperLib.Structure.MolecularSpanningTrees.treeCount_cycleGraph": {
+    "en": "In the Kirchhoff molecular spanning-tree model, every cycle graph on n + 3 vertices has exactly n + 3 spanning trees.",
+    "zh": "在 Kirchhoff 分子生成树模型中，任意 n + 3 个顶点的圈图恰好有 n + 3 棵生成树。"
+  },
+  "ChemPaperLib.Structure.MolecularSpanningTrees.cyclopropane_treeCount": {
+    "en": "In the Kirchhoff molecular spanning-tree model, the 3-vertex cyclopropane ring graph has exactly 3 spanning trees.",
+    "zh": "在 Kirchhoff 分子生成树模型中，三元环丙烷图的生成树数量恰好为 3。"
+  },
+  "ChemPaperLib.Structure.MolecularSpanningTrees.cyclohexane_treeCount": {
+    "en": "In the Kirchhoff molecular spanning-tree model, the 6-vertex cyclohexane ring graph C6 has exactly 6 spanning trees.",
+    "zh": "在 Kirchhoff 分子生成树模型中，六元环己烷图 C6 的生成树数量恰好为 6。"
+  },
+  "ChemPaperLib.Structure.MolecularSpanningTrees.methylcyclopropane_treeCount": {
+    "en": "In the Kirchhoff molecular spanning-tree model, the 4-vertex methylcyclopropane carbon skeleton has exactly 3 spanning trees.",
+    "zh": "在 Kirchhoff 分子生成树模型中，四碳甲基环丙烷骨架的生成树数量恰好为 3。"
+  },
+  "ChemPaperLib.Structure.ConnectivityIndex.randicIndex_nonneg": {
+    "en": "For every finite molecular graph, the Randić connectivity index is nonnegative (0 ≤ randicIndex G).",
+    "zh": "对任意有限分子图，其 Randić 连通性指数恒非负（0 ≤ randicIndex G）。"
+  },
+  "ChemPaperLib.Structure.ConnectivityIndex.randicIndex_le_active": {
+    "en": "For every finite molecular graph, the Randić connectivity index is at most half the number of nonisolated (active) vertices.",
+    "zh": "对任意有限分子图，其 Randić 连通性指数不超过非孤立（活跃）顶点数的一半。"
+  },
+  "ChemPaperLib.Structure.ConnectivityIndex.randicIndex_le_half": {
+    "en": "For every finite molecular graph, the Randić connectivity index is at most half the total number of vertices.",
+    "zh": "对任意有限分子图，其 Randić 连通性指数不超过总顶点数的一半。"
+  },
+  "ChemPaperLib.Structure.ConnectivityIndex.randicIndex_eq_active_iff": {
+    "en": "The Randić connectivity index of a finite molecular graph equals half its nonisolated vertex count if and only if all reachable vertices have equal degree (every component is regular).",
+    "zh": "有限分子图的 Randić 连通性指数等于非孤立顶点数的一半，当且仅当任意彼此可达的顶点具有相同的度（各连通分量均正则）。"
+  },
+  "ChemPaperLib.Structure.ConnectivityIndex.randicIndex_eq_half_iff": {
+    "en": "The Randić connectivity index of a finite molecular graph equals half its total vertex count if and only if every vertex has positive degree and all reachable vertices have equal degree.",
+    "zh": "有限分子图的 Randić 连通性指数等于总顶点数的一半，当且仅当每个顶点的度均为正且任意彼此可达的顶点具有相同的度。"
+  },
+  "ChemPaperLib.Structure.ConnectivityIndex.randicIndex_iso": {
+    "en": "Isomorphic finite molecular graphs have identical Randić connectivity indices.",
+    "zh": "同构的有限分子图具有完全相同的 Randić 连通性指数。"
+  },
+  "ChemPaperLib.Structure.ConnectivityIndex.randicIndex_components": {
+    "en": "The Randić connectivity index of a finite molecular graph equals the sum of the Randić connectivity indices of its connected components.",
+    "zh": "有限分子图的 Randić 连通性指数等于其各个连通分量的 Randić 连通性指数之和。"
+  },
+  "ChemPaperLib.Structure.ConnectivityIndex.randicIndex_disjointUnion": {
+    "en": "The Randić connectivity index of the disjoint union of two finite molecular graphs G and H equals randicIndex G + randicIndex H.",
+    "zh": "两个有限分子图 G 与 H 的不交并的 Randić 连通性指数等于 randicIndex G + randicIndex H。"
+  },
+  "ChemPaperLib.Structure.ConnectivityIndex.randicIndex_tree_upper": {
+    "en": "For every molecular tree with at least 3 vertices, the Randić connectivity index is at most (|V| − 3) / 2 + √2.",
+    "zh": "对任意顶点数至少为 3 的分子树，其 Randić 连通性指数不超过 (|V| − 3) / 2 + √2。"
+  },
+  "ChemPaperLib.Structure.ConnectivityIndex.randicIndex_path": {
+    "en": "For every path graph (linear alkane chain) on n ≥ 3 vertices, the Randić connectivity index equals (n − 3) / 2 + √2.",
+    "zh": "对任意 n ≥ 3 个顶点的路图（直链烷烃骨架），其 Randić 连通性指数等于 (n − 3) / 2 + √2。"
+  },
+  "ChemPaperLib.Structure.ConnectivityIndex.randicIndex_tree_upper_eq_iff": {
+    "en": "A molecular tree with at least 3 vertices attains the upper bound (|V| − 3) / 2 + √2 for the Randić connectivity index if and only if it is isomorphic to the path graph on |V| vertices.",
+    "zh": "顶点数至少为 3 的分子树的 Randić 连通性指数达到上界 (|V| − 3) / 2 + √2，当且仅当它与 |V| 顶点路图同构。"
+  },
+  "ChemPaperLib.Structure.ConnectivityIndex.path_three_counterexample": {
+    "en": "The 3-vertex path graph (propane skeleton) has Randić connectivity index equal to √2, which strictly exceeds (3 − 1) / 2 = 1.",
+    "zh": "3 顶点路图（丙烷骨架）的 Randić 连通性指数等于 √2，严格大于 (3 − 1) / 2 = 1。"
+  },
+  "ChemPaperLib.Structure.ConnectivityIndex.randicIndex_star": {
+    "en": "For every star graph on a finite vertex set V, the Randić connectivity index equals √(|V| − 1).",
+    "zh": "对有限顶点集 V 上的任意星图，其 Randić 连通性指数等于 √(|V| − 1)。"
+  },
+  "ChemPaperLib.Structure.ConnectivityIndex.randicIndex_tree_lower": {
+    "en": "For every molecular tree with at least 2 vertices, the Randić connectivity index is at least √(|V| − 1).",
+    "zh": "对任意顶点数至少为 2 的分子树，其 Randić 连通性指数至少为 √(|V| − 1)。"
+  },
+  "ChemPaperLib.Structure.ConnectivityIndex.randicIndex_isopentane": {
+    "en": "The 5-vertex isopentane (2-methylbutane) skeleton has Randić connectivity index equal to 2 / √3 + 1 / √6 + 1 / √2.",
+    "zh": "五碳异戊烷（2-甲基丁烷）骨架的 Randić 连通性指数等于 2 / √3 + 1 / √6 + 1 / √2。"
+  },
+  "ChemPaperLib.Structure.ConnectivityIndex.pentane_branching_order": {
+    "en": "Among the three pentane carbon skeletons on 5 vertices, the Randić connectivity index strictly increases from neopentane (star graph) to isopentane to n-pentane (path graph).",
+    "zh": "在五碳戊烷的三种碳骨架中，Randić 连通性指数按新戊烷（星图）、异戊烷、正戊烷（路图）的顺序严格递增。"
+  }
+}

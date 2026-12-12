@@ -1,0 +1,606 @@
+{
+  "ChemPaperLib.PolymerAndSoftMatter.GaussianChainSpring.modelAssumptions_nonempty": {
+    "en": "There exists at least one valid ModelAssumptions record for the Gaussian chain entropic spring model.",
+    "zh": "高斯链熵弹簧模型至少存在一个合法的 ModelAssumptions 记录。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.GaussianChainSpring.density_pos": {
+    "en": "Under the Gaussian chain entropic spring ModelAssumptions, the three-dimensional end-to-end probability density at any radius r is strictly positive.",
+    "zh": "在高斯链熵弹簧模型的 ModelAssumptions 下，任意端到端半径 r 处的三维概率密度均严格为正。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.GaussianChainSpring.spherical_density": {
+    "en": "Under the Gaussian chain entropic spring ModelAssumptions, multiplying the end-to-end probability density at radius r by the spherical shell factor 4πr² equals the radial density for M.segments segments of length M.length.",
+    "zh": "在高斯链熵弹簧模型的 ModelAssumptions 下，半径 r 处的端到端概率密度乘以球壳因子 4πr² 等于段数为 M.segments、段长为 M.length 时的径向概率密度。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.GaussianChainSpring.density_normalized": {
+    "en": "Under the Gaussian chain entropic spring ModelAssumptions, integrating 4πr² times the end-to-end probability density over the open half-line (0, ∞) equals 1.",
+    "zh": "在高斯链熵弹簧模型的 ModelAssumptions 下，4πr² 与端到端概率密度的乘积在开半直线 (0, ∞) 上的积分等于 1。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.GaussianChainSpring.gaussian_mean_square": {
+    "en": "Under the Gaussian chain entropic spring ModelAssumptions, the radial second moment of r² integrated over (0, ∞) equals M.segments · M.length².",
+    "zh": "在高斯链熵弹簧模型的 ModelAssumptions 下，r² 在 (0, ∞) 上关于径向分布的二阶矩等于 M.segments · M.length²。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.GaussianChainSpring.gaussian_matches_chain": {
+    "en": "Under the Gaussian chain entropic spring ModelAssumptions, the Gaussian radial second moment of r² over (0, ∞) equals the discrete freely jointed chain mean squared endpoint length for M.segments segments of length M.length.",
+    "zh": "在高斯链熵弹簧模型的 ModelAssumptions 下，r² 在 (0, ∞) 上的高斯径向二阶矩等于段数为 M.segments、段长为 M.length 的离散自由连接链端到端距离平方均值。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.GaussianChainSpring.multiplicity_eq": {
+    "en": "Under the Gaussian chain entropic spring ModelAssumptions, the conformational multiplicity at end-to-end distance r equals 6^(M.segments) times the Gaussian probability density at r.",
+    "zh": "在高斯链熵弹簧模型的 ModelAssumptions 下，端到端距离 r 处的构象多重度等于 6^(M.segments) 乘以 r 处的高斯概率密度。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.GaussianChainSpring.entropy_eq": {
+    "en": "Under the Gaussian chain entropic spring ModelAssumptions, the conformational entropy at extension r equals the zero-extension entropy minus 3 M.kB r² / (2 M.segments M.length²).",
+    "zh": "在高斯链熵弹簧模型的 ModelAssumptions 下，伸长量 r 处的构象熵等于零伸长构象熵减去 3 M.kB r² / (2 M.segments M.length²)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.GaussianChainSpring.stretching_work": {
+    "en": "Under the Gaussian chain entropic spring ModelAssumptions, the free-energy work required to stretch the chain from zero extension to r at temperature T equals 3 M.kB T r² / (2 M.segments M.length²).",
+    "zh": "在高斯链熵弹簧模型的 ModelAssumptions 下，在温度 T 下将链从零伸长拉伸到 r 所需的自由能功等于 3 M.kB T r² / (2 M.segments M.length²)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.GaussianChainSpring.stretching_work_pos": {
+    "en": "Under the Gaussian chain entropic spring ModelAssumptions, for any positive temperature T and nonzero extension r ≠ 0, the free energy at r is strictly greater than at zero extension.",
+    "zh": "在高斯链熵弹簧模型的 ModelAssumptions 下，对任意正温度 T 与非零伸长量 r ≠ 0，伸长至 r 时的自由能严格大于零伸长时的自由能。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.GaussianChainSpring.freeEnergy_hasDerivAt": {
+    "en": "Under the Gaussian chain entropic spring ModelAssumptions, at any temperature T and extension r, the free energy is differentiable in r with derivative 3 M.kB T r / (M.segments M.length²).",
+    "zh": "在高斯链熵弹簧模型的 ModelAssumptions 下，在任意温度 T 与伸长量 r 处，自由能对 r 可微且导数为 3 M.kB T r / (M.segments M.length²)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.GaussianChainSpring.force_eq": {
+    "en": "Under the Gaussian chain entropic spring ModelAssumptions, the entropic restoring force at temperature T and extension r equals 3 M.kB T r / (M.segments M.length²).",
+    "zh": "在高斯链熵弹簧模型的 ModelAssumptions 下，在温度 T 与伸长量 r 处的熵弹性恢复力等于 3 M.kB T r / (M.segments M.length²)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.GaussianChainSpring.stiffness_eq": {
+    "en": "Under the Gaussian chain entropic spring ModelAssumptions, the entropic spring stiffness at temperature T equals 3 M.kB T / (M.segments M.length²).",
+    "zh": "在高斯链熵弹簧模型的 ModelAssumptions 下，温度 T 下的熵弹簧劲度系数等于 3 M.kB T / (M.segments M.length²)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.GaussianChainSpring.force_linear": {
+    "en": "Under the Gaussian chain entropic spring ModelAssumptions, the entropic restoring force at temperature T and extension r obeys Hooke's law as stiffness(T) · r.",
+    "zh": "在高斯链熵弹簧模型的 ModelAssumptions 下，温度 T 与伸长量 r 处的熵弹性恢复力满足胡克定律，等于劲度系数与 r 的乘积。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.GaussianChainSpring.stiffness_decreases": {
+    "en": "For two Gaussian chain entropic spring ModelAssumptions records sharing the same kB and segment length, if the second has strictly more segments and T is positive, then the longer chain has strictly smaller entropic spring stiffness.",
+    "zh": "对两个具有相同 kB 与段长的高斯链熵弹簧 ModelAssumptions 记录，若后者段数严格更多且温度 T 为正，则更长链的熵弹簧劲度系数严格更小。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.GaussianChainSpring.force_temperature_hasDerivAt": {
+    "en": "Under the Gaussian chain entropic spring ModelAssumptions, at any temperature T and extension r, the entropic restoring force is differentiable in temperature with derivative 3 M.kB r / (M.segments M.length²).",
+    "zh": "在高斯链熵弹簧模型的 ModelAssumptions 下，在任意温度 T 与伸长量 r 处，熵弹性恢复力对温度可微且导数为 3 M.kB r / (M.segments M.length²)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.GaussianChainSpring.force_temperature_deriv_pos": {
+    "en": "Under the Gaussian chain entropic spring ModelAssumptions, at any temperature T and any positive extension r, the temperature derivative of the entropic restoring force is strictly positive.",
+    "zh": "在高斯链熵弹簧模型的 ModelAssumptions 下，在任意温度 T 与任意正伸长量 r 处，熵弹性恢复力对温度的导数严格为正。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.GaussianChainSpring.force_temperature_strictMono": {
+    "en": "Under the Gaussian chain entropic spring ModelAssumptions, for any positive extension r, the entropic restoring force is strictly increasing as a function of temperature.",
+    "zh": "在高斯链熵弹簧模型的 ModelAssumptions 下，对任意正伸长量 r，熵弹性恢复力是关于温度的严格递增函数。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RadiusOfGyration.radiusSq_eq_ordered_pairs": {
+    "en": "In the polymer radius-of-gyration model, for any positive monomer count N and monomer position configuration r, the squared radius of gyration equals 1 / (2N²) times the sum of squared separations ‖r_i − r_j‖² over all ordered pairs.",
+    "zh": "在高分子回转半径模型中，对任意正单体数 N 与单体位置构型 r，回转半径的平方等于 1 / (2N²) 乘以所有有序单体对间距平方 ‖r_i − r_j‖² 之和。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RadiusOfGyration.radiusSq_eq_unordered_pairs": {
+    "en": "In the polymer radius-of-gyration model, for any positive monomer count N and monomer position configuration r, the squared radius of gyration equals 1 / N² times the sum of squared separations ‖r_i − r_j‖² over unordered pairs with i strictly preceding j.",
+    "zh": "在高分子回转半径模型中，对任意正单体数 N 与单体位置构型 r，回转半径的平方等于 1 / N² 乘以所有满足 i 严格小于 j 的无序单体对间距平方 ‖r_i − r_j‖² 之和。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RadiusOfGyration.gaussianRadiusSq_eq": {
+    "en": "In the continuous Gaussian chain radius-of-gyration model, for any positive chain length N and any real segment length b, the mean-square radius of gyration equals N b² / 6.",
+    "zh": "在连续高斯链回转半径模型中，对任意正链长 N 与任意实段长 b，均方回转半径等于 N b² / 6。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RadiusOfGyration.gaussian_radius_endpoint_ratio": {
+    "en": "In the continuous Gaussian chain radius-of-gyration model, for positive chain length N and positive segment length b, the ratio of the mean-square radius of gyration to the mean-square end-to-end separation equals 1/6.",
+    "zh": "在连续高斯链回转半径模型中，对正链长 N 与正段长 b，均方回转半径与均方端到端距离之比等于 1/6。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RadiusOfGyration.gaussianRadius_eq": {
+    "en": "In the continuous Gaussian chain radius-of-gyration model, for positive chain length N and any real segment length b, the root-mean-square radius of gyration equals √(N b² / 6).",
+    "zh": "在连续高斯链回转半径模型中，对正链长 N 与任意实段长 b，均方根回转半径等于 √(N b² / 6)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RadiusOfGyration.gaussianRadius_strictMonoOn": {
+    "en": "In the continuous Gaussian chain radius-of-gyration model, for any positive segment length b, the radius of gyration is strictly increasing in the chain length N on the open half-line (0, ∞).",
+    "zh": "在连续高斯链回转半径模型中，对任意正段长 b，回转半径在开半直线 (0, ∞) 上关于链长 N 严格递增。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RadiusOfGyration.gaussianRadius_scale": {
+    "en": "In the continuous Gaussian chain radius-of-gyration model, for positive N, nonnegative scale factor c ≥ 0, and any real b, scaling the chain length by c multiplies the radius of gyration by √c.",
+    "zh": "在连续高斯链回转半径模型中，对正链长 N、非负缩放因子 c ≥ 0 与任意实段长 b，将链长缩放 c 倍会使回转半径乘以 √c。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RadiusOfGyration.gaussianRadius_div_sqrt": {
+    "en": "In the continuous Gaussian chain radius-of-gyration model, for positive chain length N and nonnegative segment length b ≥ 0, dividing the radius of gyration by √N equals the constant b / √6.",
+    "zh": "在连续高斯链回转半径模型中，对正链长 N 与非负段长 b ≥ 0，回转半径除以 √N 恒等于常数 b / √6。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RadiusOfGyration.bead_last": {
+    "en": "In the discrete freely jointed chain radius-of-gyration model with N bonds of length b, every Cartesian coordinate of the last bead along any path equals the corresponding endpoint coordinate.",
+    "zh": "在段长为 b、含 N 个键的离散自由连接链回转半径模型中，任意路径上最后一个珠子的各笛卡尔坐标均等于链端点的对应坐标。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RadiusOfGyration.bead_pair_mean_square": {
+    "en": "In the discrete freely jointed chain radius-of-gyration model with N bonds of length b, for any bead indices i ≤ j, the path-averaged squared separation between beads i and j equals (j − i) b².",
+    "zh": "在段长为 b、含 N 个键的离散自由连接链回转半径模型中，对任意满足 i ≤ j 的珠子索引，两珠子间距离平方的路径均值等于 (j − i) b²。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RadiusOfGyration.discrete_radiusSq_mean": {
+    "en": "In the discrete freely jointed chain radius-of-gyration model with N bonds and N + 1 beads of length b, including N = 0, the path-averaged squared radius of gyration equals N(N + 2) b² / (6(N + 1)).",
+    "zh": "在段长为 b、含 N 个键与 N + 1 个珠子（含 N = 0）的离散自由连接链回转半径模型中，回转半径平方的路径均值等于 N(N + 2) b² / (6(N + 1))。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RadiusOfGyration.discrete_radius_endpoint_ratio_tendsto": {
+    "en": "In the discrete freely jointed chain radius-of-gyration model with positive bond length b, the ratio of the path-averaged squared radius of gyration to the mean-square end-to-end distance converges to 1/6 as the bond count N tends to infinity.",
+    "zh": "在正键长 b 的离散自由连接链回转半径模型中，回转半径平方路径均值与均方端到端距离之比在键数 N 趋于无穷时收敛到 1/6。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.PersistenceLength.discrete_tangent_correlation": {
+    "en": "For a discrete wormlike-chain persistence-length ModelAssumptions record over a nonempty finite azimuth set with step cosine α, the expected tangent projection across Nat.dist i j bonds from any state q equals α^(Nat.dist i j).",
+    "zh": "对定义在非空有限方位角集上、单步夹角余弦为 α 的离散蠕虫状链持续长度 ModelAssumptions 记录，从任意状态 q 出发相隔 Nat.dist i j 个键的期望切向投影等于 α^(Nat.dist i j)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.PersistenceLength.uniform_mesh_correlation": {
+    "en": "For a discrete wormlike-chain persistence-length ModelAssumptions record with positive step count n and exponential mesh cosine exp(−(L/n)/p), the expected tangent projection after n steps from any state q equals exp(−L/p).",
+    "zh": "对正步数 n 且采用指数网格余弦 exp(−(L/n)/p) 的离散蠕虫状链持续长度 ModelAssumptions 记录，从任意状态 q 出发经过 n 步后的期望切向投影等于 exp(−L/p)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.PersistenceLength.discrete_continuum_limit": {
+    "en": "In the wormlike-chain persistence-length model, for any nonnegative contour separation s ≥ 0 and persistence length p, the discrete mesh correlation exp(−b/p)^(⌊s/b⌋) converges to exp(−s/p) as the bond length b approaches 0 from above.",
+    "zh": "在蠕虫状链持续长度模型中，对任意非负轮廓间距 s ≥ 0 与持续长度 p，当键长 b 从上方趋于 0 时，离散网格关联 exp(−b/p)^(⌊s/b⌋) 收敛到 exp(−s/p)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.PersistenceLength.chain_continuum_limit": {
+    "en": "Along any filter where bond lengths b_i approach 0 from above and each index carries a discrete wormlike-chain ModelAssumptions record with cosine exp(−b_i/p), the expected tangent projection over ⌊s/b_i⌋ steps converges to exp(−s/p) for any nonnegative s ≥ 0.",
+    "zh": "沿任意使键长 b_i 从上方趋于 0 的滤子，若每个指标配备余弦为 exp(−b_i/p) 的离散蠕虫状链 ModelAssumptions 记录，则对任意非负 s ≥ 0，跨越 ⌊s/b_i⌋ 步的期望切向投影收敛到 exp(−s/p)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.PersistenceLength.linear_calibration_limit": {
+    "en": "In the wormlike-chain persistence-length model, for any contour length L and persistence length p, the first-order calibrated uniform-mesh correlation (1 − (L/n)/p)^n converges to exp(−L/p) as n tends to infinity.",
+    "zh": "在蠕虫状链持续长度模型中，对任意轮廓长度 L 与持续长度 p，一阶线性标定的均匀网格关联 (1 − (L/n)/p)^n 在 n 趋于无穷时收敛到 exp(−L/p)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.PersistenceLength.semigroup_characterization": {
+    "en": "In the wormlike-chain persistence-length model, any correlation function C continuous on [0, ∞) with C(0) = 1, multiplicative semigroup law C(x + t) = C(x) C(t) for x, t ≥ 0, and right derivative −1/p at 0 equals exp(−s/p) for every s ≥ 0.",
+    "zh": "在蠕虫状链持续长度模型中，若关联函数 C 在 [0, ∞) 上连续、满足 C(0) = 1、对所有 x, t ≥ 0 满足半群律 C(x + t) = C(x) C(t) 且在 0 处的右导数为 −1/p，则对所有 s ≥ 0 有 C(s) = exp(−s/p)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.PersistenceLength.endpoint_meanSquare_eq": {
+    "en": "For any probability-space random tangent process u on [0, L] (with L ≥ 0) satisfying pathwise coordinate integrability, joint pair integrability, and exponential tangent correlation exp(−|s − t|/p) on [0, L] × [0, L], the expected squared end-to-end length equals the wormlike-chain meanSquare(L, p) double integral.",
+    "zh": "对定义在概率空间上、区间 [0, L]（L ≥ 0）上的随机切向量过程 u，若满足逐路径分量可积、联合对可积以及在 [0, L] × [0, L] 上具有指数切向关联 exp(−|s − t|/p)，则端到端距离平方的期望等于蠕虫状链模型二重积分 meanSquare(L, p)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.PersistenceLength.kratky_porod_formula": {
+    "en": "In the Kratky–Porod wormlike-chain model, for positive contour length L and positive persistence length p, the mean-square end-to-end distance equals 2pL(1 − (p/L)(1 − exp(−L/p))).",
+    "zh": "在 Kratky–Porod 蠕虫状链模型中，对正轮廓长度 L 与正持续长度 p，均方端到端距离等于 2pL(1 − (p/L)(1 − exp(−L/p)))。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.PersistenceLength.strictMono_length": {
+    "en": "In the Kratky–Porod wormlike-chain model, for any positive persistence length p, the mean-square end-to-end distance is strictly increasing in contour length L on the closed half-line [0, ∞).",
+    "zh": "在 Kratky–Porod 蠕虫状链模型中，对任意正持续长度 p，均方端到端距离在闭半直线 [0, ∞) 上关于轮廓长度 L 严格递增。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.PersistenceLength.meanSquare_pos": {
+    "en": "In the Kratky–Porod wormlike-chain model, for any positive contour length L and positive persistence length p, the mean-square end-to-end distance is strictly positive.",
+    "zh": "在 Kratky–Porod 蠕虫状链模型中，对任意正轮廓长度 L 与正持续长度 p，均方端到端距离严格为正。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.PersistenceLength.strictMono_persistence": {
+    "en": "In the Kratky–Porod wormlike-chain model, for any positive contour length L, the mean-square end-to-end distance is strictly increasing in persistence length p on the open half-line (0, ∞).",
+    "zh": "在 Kratky–Porod 蠕虫状链模型中，对任意正轮廓长度 L，均方端到端距离在开半直线 (0, ∞) 上关于持续长度 p 严格递增。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.PersistenceLength.coil_error": {
+    "en": "In the Kratky–Porod wormlike-chain model, for any positive contour length L and positive persistence length p, the coil-limit deficit 2pL − meanSquare(L, p) lies strictly between 0 and 2p².",
+    "zh": "在 Kratky–Porod 蠕虫状链模型中，对任意正轮廓长度 L 与正持续长度 p，线团极限偏差 2pL − meanSquare(L, p) 严格介于 0 与 2p² 之间。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.PersistenceLength.meanSquare_lt_min": {
+    "en": "In the Kratky–Porod wormlike-chain model, for any positive contour length L and positive persistence length p, the mean-square end-to-end distance is strictly less than min(L², 2pL).",
+    "zh": "在 Kratky–Porod 蠕虫状链模型中，对任意正轮廓长度 L 与正持续长度 p，均方端到端距离严格小于 min(L², 2pL)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.PersistenceLength.rod_bounds": {
+    "en": "In the Kratky–Porod wormlike-chain model, for any positive contour length L and positive persistence length p, the normalized end-to-end ratio meanSquare(L, p) / L² satisfies 1 − (L/p)/3 ≤ meanSquare(L, p) / L² ≤ 1.",
+    "zh": "在 Kratky–Porod 蠕虫状链模型中，对任意正轮廓长度 L 与正持续长度 p，归一化均方端到端距离 meanSquare(L, p) / L² 满足 1 − (L/p)/3 ≤ meanSquare(L, p) / L² ≤ 1。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.PersistenceLength.rod_limit": {
+    "en": "In the Kratky–Porod wormlike-chain model, along any filter where L and p are eventually positive and L/p converges to 0, the normalized ratio meanSquare(L, p) / L² converges to 1.",
+    "zh": "在 Kratky–Porod 蠕虫状链模型中，沿任意使 L 与 p 最终为正且 L/p 收敛到 0 的滤子，归一化比值 meanSquare(L, p) / L² 收敛到 1。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.PersistenceLength.coil_limit": {
+    "en": "In the Kratky–Porod wormlike-chain model, along any filter where L and p are eventually positive and L/p tends to infinity, the ratio meanSquare(L, p) / (2pL) converges to 1.",
+    "zh": "在 Kratky–Porod 蠕虫状链模型中，沿任意使 L 与 p 最终为正且 L/p 趋于无穷的滤子，比值 meanSquare(L, p) / (2pL) 收敛到 1。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.PersistenceLength.kuhn_chain_limit": {
+    "en": "In the Kratky–Porod wormlike-chain model, for any positive persistence length p, the ratio of meanSquare(2Np, p) to the freely jointed chain mean-square endpoint length of N Kuhn segments of length 2p converges to 1 as N tends to infinity.",
+    "zh": "在 Kratky–Porod 蠕虫状链模型中，对任意正持续长度 p，轮廓长度为 2Np 时的均方端到端距离与 N 个长度为 2p 的 Kuhn 链段自由连接链均方端到端距离之比在 N 趋于无穷时收敛到 1。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.PersistenceLength.modelAssumptions_nonempty": {
+    "en": "There exists at least one valid discrete wormlike-chain persistence-length ModelAssumptions record over ℝ with trivial azimuth type Unit and step cosine 1/2.",
+    "zh": "在 ℝ 上以平凡方位角类型 Unit 与单步余弦 1/2 构造的离散蠕虫状链持续长度 ModelAssumptions 记录至少存在一个。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.overlapVolume_eq_disk_integral": {
+    "en": "In the Asakura–Oosawa depletion interaction model, for exclusion sphere radius a and center-to-center distance r ≤ 2a, the overlap volume equals twice the disk integral of π(a² − z²) from z = r/2 to a.",
+    "zh": "在 Asakura–Oosawa 排空相互作用模型中，对排空球半径 a 与满足 r ≤ 2a 的中心距 r，两球重叠体积等于 π(a² − z²) 从 z = r/2 到 a 的圆盘积分的两倍。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.overlapVolume_factored": {
+    "en": "In the Asakura–Oosawa depletion interaction model, for exclusion radius a and separation r ≤ 2a, the sphere overlap volume factors as (π/12)(2a − r)²(4a + r).",
+    "zh": "在 Asakura–Oosawa 排空相互作用模型中，对排空半径 a 与中心距 r ≤ 2a，两球重叠体积可因式分解为 (π/12)(2a − r)²(4a + r)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.overlapVolume_normalized": {
+    "en": "In the Asakura–Oosawa depletion interaction model, for positive exclusion radius a and separation r ≤ 2a, the overlap volume equals (4π/3)a³(1 − 3r/(4a) + r³/(16a³)).",
+    "zh": "在 Asakura–Oosawa 排空相互作用模型中，对正排空半径 a 与中心距 r ≤ 2a，重叠体积等于 (4π/3)a³(1 − 3r/(4a) + r³/(16a³))。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.overlapVolume_zero": {
+    "en": "In the Asakura–Oosawa depletion interaction model, whenever the center-to-center separation satisfies r ≥ 2a, the exclusion-sphere overlap volume equals 0.",
+    "zh": "在 Asakura–Oosawa 排空相互作用模型中，只要中心距满足 r ≥ 2a，排空球重叠体积即等于 0。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.pressure_eq_number_density": {
+    "en": "In the Asakura–Oosawa depletion interaction model under an OsmoticVirial.ModelAssumptions record m, the ideal depletant osmotic pressure at Avogadro constant N_A and number density n equals n · (m.R / N_A) · m.T.",
+    "zh": "在 OsmoticVirial.ModelAssumptions 记录 m 下的 Asakura–Oosawa 排空相互作用模型中，阿伏伽德罗常数为 N_A、数密度为 n 时的理想排空剂渗透压等于 n · (m.R / N_A) · m.T。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.potential_neg": {
+    "en": "In the Asakura–Oosawa depletion interaction model, for positive osmotic pressure p, positive colloid radius R, and separation r in the half-open interval [2R, 2(R + σ)), the depletion potential is strictly negative.",
+    "zh": "在 Asakura–Oosawa 排空相互作用模型中，对正渗透压 p、正胶体半径 R 以及落在半开区间 [2R, 2(R + σ)) 内的中心距 r，排空势能严格为负。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.potential_zero_of_gap": {
+    "en": "In the Asakura–Oosawa depletion interaction model, for any osmotic pressure p and surface-to-surface gap h ≥ 2σ, the depletion potential at separation 2R + h equals 0.",
+    "zh": "在 Asakura–Oosawa 排空相互作用模型中，对任意渗透压 p 与表面间隙 h ≥ 2σ，中心距 2R + h 处的排空势能等于 0。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.potential_continuous": {
+    "en": "In the Asakura–Oosawa depletion interaction model, for any osmotic pressure p, colloid radius R, and depletant radius σ, the depletion potential is continuous everywhere in the center-to-center separation.",
+    "zh": "在 Asakura–Oosawa 排空相互作用模型中，对任意渗透压 p、胶体半径 R 与排空剂半径 σ，排空势能关于中心距处处连续。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.potential_continuousAt_cutoff": {
+    "en": "In the Asakura–Oosawa depletion interaction model, for any p, R, and σ, the depletion potential written as a function of surface gap h is continuous at the cutoff h = 2σ.",
+    "zh": "在 Asakura–Oosawa 排空相互作用模型中，对任意 p、R 与 σ，以表面间隙 h 表示的排空势能在截断处 h = 2σ 连续。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.radialForce_neg": {
+    "en": "In the Asakura–Oosawa depletion interaction model, for positive osmotic pressure p, positive colloid radius R, and separation r in the open interval (2R, 2(R + σ)), the radial depletion force −V'(r) is strictly negative.",
+    "zh": "在 Asakura–Oosawa 排空相互作用模型中，对正渗透压 p、正胶体半径 R 与开区间 (2R, 2(R + σ)) 内的中心距 r，径向排空力 −V'(r) 严格为负。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.potential_strictMono_distance": {
+    "en": "In the Asakura–Oosawa depletion interaction model, for positive osmotic pressure p and positive colloid radius R, the depletion potential is strictly increasing in center-to-center separation on the closed interval [2R, 2(R + σ)].",
+    "zh": "在 Asakura–Oosawa 排空相互作用模型中，对正渗透压 p 与正胶体半径 R，排空势能在闭区间 [2R, 2(R + σ)] 上关于中心距严格递增。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.depth_strictMono_concentration": {
+    "en": "Under an OsmoticVirial.ModelAssumptions record m, for positive N_A, positive colloid radius R, and separation r in [2R, 2(R + σ)), the Asakura–Oosawa depletion well depth is strictly increasing in depletant number density n.",
+    "zh": "在 OsmoticVirial.ModelAssumptions 记录 m 下，对正的 N_A、正胶体半径 R 与 [2R, 2(R + σ)) 内的中心距 r，Asakura–Oosawa 排空势阱深度关于排空剂数密度 n 严格递增。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.potential_strictAnti_concentration": {
+    "en": "Under an OsmoticVirial.ModelAssumptions record m, for positive N_A, positive colloid radius R, and separation r in [2R, 2(R + σ)), the Asakura–Oosawa depletion potential is strictly decreasing in depletant number density n.",
+    "zh": "在 OsmoticVirial.ModelAssumptions 记录 m 下，对正的 N_A、正胶体半径 R 与 [2R, 2(R + σ)) 内的中心距 r，Asakura–Oosawa 排空势能关于排空剂数密度 n 严格递减。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.depth_linear_concentration": {
+    "en": "Under an OsmoticVirial.ModelAssumptions record m, the Asakura–Oosawa depletion well depth scales linearly with depletant number density n as n times the unit-density depth.",
+    "zh": "在 OsmoticVirial.ModelAssumptions 记录 m 下，Asakura–Oosawa 排空势阱深度与排空剂数密度 n 成线性关系，等于 n 乘以单位数密度下的势阱深度。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.attraction_range": {
+    "en": "In the Asakura–Oosawa depletion interaction model, for positive osmotic pressure p and positive colloid radius R, the set of nonnegative surface gaps h where the depletion potential is nonzero equals the half-open interval [0, 2σ).",
+    "zh": "在 Asakura–Oosawa 排空相互作用模型中，对正渗透压 p 与正胶体半径 R，使排空势能非零的非负表面间隙 h 的集合恰好等于半开区间 [0, 2σ)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.ideal_attraction_range": {
+    "en": "Under an OsmoticVirial.ModelAssumptions record m with positive N_A, positive depletant number density n, and positive colloid radius R, the set of nonnegative surface gaps with nonzero Asakura–Oosawa depletion potential equals [0, 2σ).",
+    "zh": "在 OsmoticVirial.ModelAssumptions 记录 m 下，若 N_A、排空剂数密度 n 与胶体半径 R 均为正，则使 Asakura–Oosawa 排空势能非零的非负表面间隙集合等于 [0, 2σ)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.range_from_diffusion": {
+    "en": "Under a StokesEinstein.ModelAssumptions record s with positive pressure p and positive colloid radius R, setting the Asakura–Oosawa depletant exclusion radius to s.a equates the nonzero attraction gap range to [0, 2 R_H), where R_H is the Einstein radius recovered from the Stokes–Einstein diffusion coefficient.",
+    "zh": "在 StokesEinstein.ModelAssumptions 记录 s 下，对正渗透压 p 与正胶体半径 R，将 Asakura–Oosawa 排空剂排空半径取为 s.a 时，非零排空吸引力的表面间隙范围等于 [0, 2 R_H)，其中 R_H 是由 Stokes–Einstein 扩散系数反推的爱因斯坦流体力学半径。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.contact_depth": {
+    "en": "In the Asakura–Oosawa depletion interaction model, for any pressure p, colloid radius R, and nonnegative depletant radius σ ≥ 0, the depletion well depth at contact r = 2R equals 2pπσ²(R + 2σ/3).",
+    "zh": "在 Asakura–Oosawa 排空相互作用模型中，对任意渗透压 p、胶体半径 R 与非负排空剂半径 σ ≥ 0，接触处 r = 2R 的排空势阱深度等于 2pπσ²(R + 2σ/3)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.contact_depth_thin_limit": {
+    "en": "In the Asakura–Oosawa depletion interaction model, at fixed positive pressure p and positive colloid radius R, the contact well depth divided by 2pπσ²R converges to 1 as the depletant radius σ approaches 0 from above.",
+    "zh": "在 Asakura–Oosawa 排空相互作用模型中，在固定正渗透压 p 与正胶体半径 R 下，当排空剂半径 σ 从上方趋于 0 时，接触势阱深度除以 2pπσ²R 收敛到 1。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids.vdw_sphere_inv_first_power": {
+    "en": "In the DLVO colloidal stability model, for any nonzero surface separation h ≠ 0, multiplying the sphere-sphere Derjaguin van der Waals energy by h equals the constant −A_H R / 12.",
+    "zh": "在 DLVO 胶体稳定性模型中，对任意非零表面间距 h ≠ 0，球-球 Derjaguin 范德华相互作用能乘以 h 恒等于常数 −A_H R / 12。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids.vdw_planar_inv_second_power": {
+    "en": "In the DLVO colloidal stability model, for any nonzero separation h ≠ 0, multiplying the planar plate-plate van der Waals energy by h² equals the constant −A_H / (12π).",
+    "zh": "在 DLVO 胶体稳定性模型中，对任意非零间距 h ≠ 0，平板-平板范德华相互作用能乘以 h² 恒等于常数 −A_H / (12π)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids.potential_hasDerivAt": {
+    "en": "In the DLVO colloidal stability model, at any nonzero separation h ≠ 0, the total DLVO potential −a/h + B exp(−κh) is differentiable with derivative a/h² − Bκ exp(−κh).",
+    "zh": "在 DLVO 胶体稳定性模型中，在任意非零间距 h ≠ 0 处，总 DLVO 势能 −a/h + B exp(−κh) 可微且导数为 a/h² − Bκ exp(−κh)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids.signSlope_hasDerivAt": {
+    "en": "In the DLVO colloidal stability model, at any separation h, the slope-sign test function g(h) = a − Bκh² exp(−κh) is differentiable with derivative Bκh exp(−κh)(κh − 2).",
+    "zh": "在 DLVO 胶体稳定性模型中，在任意间距 h 处，斜率符号判别函数 g(h) = a − Bκh² exp(−κh) 可微且导数为 Bκh exp(−κh)(κh − 2)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids.potential_deriv": {
+    "en": "In the DLVO colloidal stability model, at any nonzero separation h ≠ 0, the derivative of the total DLVO potential equals a/h² − Bκ exp(−κh).",
+    "zh": "在 DLVO 胶体稳定性模型中，在任意非零间距 h ≠ 0 处，总 DLVO 势能的导数等于 a/h² − Bκ exp(−κh)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids.potential_deriv_eq_signSlope": {
+    "en": "In the DLVO colloidal stability model, at any nonzero separation h ≠ 0, the derivative of the total DLVO potential equals the slope-sign test function g(h) divided by h².",
+    "zh": "在 DLVO 胶体稳定性模型中，在任意非零间距 h ≠ 0 处，总 DLVO 势能的导数等于斜率符号判别函数 g(h) 除以 h²。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids.signSlope_continuous": {
+    "en": "In the DLVO colloidal stability model, the slope-sign test function g(h) = a − Bκh² exp(−κh) is continuous everywhere on ℝ for all parameters a, B, and κ.",
+    "zh": "在 DLVO 胶体稳定性模型中，对任意参数 a、B 与 κ，斜率符号判别函数 g(h) = a − Bκh² exp(−κh) 在整个实数轴上连续。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids.potential_continuousOn": {
+    "en": "In the DLVO colloidal stability model, the total DLVO potential is continuous on every subset of ℝ that does not contain h = 0.",
+    "zh": "在 DLVO 胶体稳定性模型中，总 DLVO 势能在不包含 h = 0 的任意实数子集上连续。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids.potential_le_bound": {
+    "en": "In the DLVO colloidal stability model, for nonnegative dispersion amplitude a ≥ 0, positive inverse Debye length κ, and positive separation h, the DLVO potential satisfies V(h) ≤ (B − a e κ) exp(−κh).",
+    "zh": "在 DLVO 胶体稳定性模型中，对非负色散系数 a ≥ 0、正逆德拜长度 κ 与正间距 h，总势能满足上界 V(h) ≤ (B − a e κ) exp(−κh)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids.potential_neg_of_lt_critical": {
+    "en": "In the DLVO colloidal stability model, for positive a and κ with repulsion amplitude B strictly less than the critical threshold e a κ, the DLVO potential is strictly negative for every positive separation h.",
+    "zh": "在 DLVO 胶体稳定性模型中，对正的 a 与 κ，当排斥幅值 B 严格小于临界相切阈值 e a κ 时，总势能在所有正间距 h 处严格为负。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids.critical_tangency": {
+    "en": "In the DLVO colloidal stability model, for positive κ at the critical repulsion amplitude B = e a κ, both the DLVO potential and its derivative vanish at separation h = 1/κ.",
+    "zh": "在 DLVO 胶体稳定性模型中，对正的 κ，在临界排斥幅值 B = e a κ 处，总势能及其导数在间距 h = 1/κ 处同时为零。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids.potential_tendsto_atBot": {
+    "en": "In the DLVO colloidal stability model, for any positive dispersion amplitude a, the total DLVO potential diverges to −∞ as surface separation h approaches 0 from above.",
+    "zh": "在 DLVO 胶体稳定性模型中，对任意正色散系数 a，当表面间距 h 从上方趋于 0 时，总 DLVO 势能发散到 −∞。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids.potential_tendsto_zero_atTop": {
+    "en": "In the DLVO colloidal stability model, for any positive inverse Debye length κ, the total DLVO potential converges to 0 as surface separation h tends to infinity.",
+    "zh": "在 DLVO 胶体稳定性模型中，对任意正逆德拜长度 κ，当表面间距 h 趋于无穷时，总 DLVO 势能收敛到 0。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids.potential_eventually_neg_atTop": {
+    "en": "In the DLVO colloidal stability model, for positive a and κ, the total DLVO potential is strictly negative for all sufficiently large separations h.",
+    "zh": "在 DLVO 胶体稳定性模型中，对正的 a 与 κ，总 DLVO 势能在所有足够大的间距 h 处严格为负。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids.signSlope_deriv": {
+    "en": "In the DLVO colloidal stability model, for any separation h, the derivative of the slope-sign test function g(h) equals Bκh exp(−κh)(κh − 2).",
+    "zh": "在 DLVO 胶体稳定性模型中，对任意间距 h，斜率符号判别函数 g(h) 的导数等于 Bκh exp(−κh)(κh − 2)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids.exists_primary_barrier_secondary_min": {
+    "en": "In the DLVO colloidal stability model, for positive a, B, and κ with B strictly greater than e²aκ/4, there exist a primary local maximum h_max in (0, 2/κ) and a secondary local minimum h_min strictly above 2/κ where V' vanishes, with V strictly increasing on (0, h_max], strictly decreasing on [h_max, h_min], strictly increasing on [h_min, ∞), V(h_min) strictly negative, and V(h_max) strictly positive if and only if B is strictly greater than e a κ.",
+    "zh": "在 DLVO 胶体稳定性模型中，对正的 a、B、κ 且 B 严格大于 e²aκ/4，存在位于 (0, 2/κ) 的主局部极大值点 h_max 与严格大于 2/κ 的次局部极小值点 h_min 使 V' 为零，势能 V 在 (0, h_max] 严格递增、在 [h_max, h_min] 严格递减、在 [h_min, ∞) 严格递增，V(h_min) 严格为负，且 V(h_max) 严格为正当且仅当 B 严格大于 e a κ。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids.debyeLength_sq_symmetric": {
+    "en": "In the DLVO colloidal stability model, for positive permittivity ε, positive thermal energy, and nonnegative concentration c ≥ 0, the squared inverse Debye length of a symmetric z:z electrolyte equals 2 q_e² z² c / (ε k_B T).",
+    "zh": "在 DLVO 胶体稳定性模型中，对正介电常数 ε、正热能与非负浓度 c ≥ 0，对称 z:z 电解质的逆德拜长度平方等于 2 q_e² z² c / (ε k_B T)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids.tanh_tendsto_one_atTop": {
+    "en": "In the DLVO colloidal stability model, the hyperbolic tangent function converges to 1 as its argument tends to infinity, establishing high-potential saturation of the Gouy–Chapman factor.",
+    "zh": "在 DLVO 胶体稳定性模型中，双曲正切函数在自变量趋于无穷时收敛到 1，表明 Gouy–Chapman 因子在高电位下趋于饱和。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids.gamma0_tendsto_one": {
+    "en": "In the DLVO colloidal stability model, for positive elementary charge q_e, positive thermal energy, and positive valence z, the Gouy–Chapman charge factor γ₀ converges to 1 as the surface potential tends to infinity.",
+    "zh": "在 DLVO 胶体稳定性模型中，对正基本电荷 q_e、正热能与正价态 z，Gouy–Chapman 表面电荷因子 γ₀ 在表面电位趋于无穷时收敛到 1。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids.cccConc_proportional": {
+    "en": "In the DLVO colloidal stability model, for nonzero q_e, colloid radius R, Hamaker constant A_H, and counterion valence z, the critical coagulation concentration equals (72 ε k_B T C₀² / (q_e² e² R²)) · (γ₀⁴ / (A_H² z⁶)).",
+    "zh": "在 DLVO 胶体稳定性模型中，对非零 q_e、胶体半径 R、Hamaker 常数 A_H 与反离子价态 z，临界聚沉浓度等于 (72 ε k_B T C₀² / (q_e² e² R²)) · (γ₀⁴ / (A_H² z⁶))。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids.cccConc_inv_sixth_power": {
+    "en": "In the DLVO colloidal stability model, the critical coagulation concentration at counterion valence z equals the monovalent critical coagulation concentration divided by z⁶.",
+    "zh": "在 DLVO 胶体稳定性模型中，价态为 z 的反离子对应的临界聚沉浓度等于一价反离子临界聚沉浓度除以 z⁶。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids.cccConc_valence_ratio": {
+    "en": "In the DLVO colloidal stability model at a common surface charge factor γ₀, the Schulze–Hardy critical coagulation concentrations for z = 2 and z = 3 equal 1/64 and 1/729 of the z = 1 value, respectively.",
+    "zh": "在相同表面电荷因子 γ₀ 下的 DLVO 胶体稳定性模型中，二价与三价反离子的 Schulze–Hardy 临界聚沉浓度分别等于一价值的 1/64 与 1/729。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids.cccConc_satisfies_tangency": {
+    "en": "In the DLVO colloidal stability model, for positive ε, thermal energy, q_e, R, A_H, and z, the squared symmetric-electrolyte inverse Debye length evaluated at the critical coagulation concentration equals the squared tangency screening parameter (C₀ γ₀² / (z² e A_H R / 12))².",
+    "zh": "在 DLVO 胶体稳定性模型中，对正的 ε、热能、q_e、R、A_H 与 z，对称电解质在临界聚沉浓度处的逆德拜长度平方恰好等于临界相切屏蔽参数的平方 (C₀ γ₀² / (z² e A_H R / 12))²。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids.stickingProbability_mem_Icc": {
+    "en": "In the DLVO colloidal stability model, for any nonnegative barrier height V_max ≥ 0 and positive thermal energy, the Boltzmann sticking probability exp(−V_max / (k_B T)) lies in the closed interval [0, 1].",
+    "zh": "在 DLVO 胶体稳定性模型中，对任意非负势垒高度 V_max ≥ 0 与正热能，玻尔兹曼粘附概率 exp(−V_max / (k_B T)) 落在闭区间 [0, 1] 内。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.DLVOColloids.coagulation_bridge": {
+    "en": "In the DLVO colloidal stability model, for nonnegative barrier height V_max ≥ 0, positive thermal energy, and positive barrierless Smoluchowski kernel K, the effective coagulation rate p · K lies in [0, K] and equals K if and only if V_max = 0.",
+    "zh": "在 DLVO 胶体稳定性模型中，对非负势垒高度 V_max ≥ 0、正热能与正无垒 Smoluchowski 核 K，有效聚沉速率 p · K 落在 [0, K] 内，且等于 K 当且仅当 V_max = 0。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.isoSinAverage_eq": {
+    "en": "In the Onsager hard-rod nematic transition model, the isotropic orientational average of |sin γ| over the unit sphere equals π/4.",
+    "zh": "在 Onsager 硬棒向列相转变模型中，|sin γ| 在单位球面上的各向同性取向均值等于 π/4。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.onsager_second_virial": {
+    "en": "In the Onsager hard-rod nematic transition model for rods of length L, diameter D, and number density ρ, the isotropic |sin γ| average equals π/4, the second virial coefficient equals (1/2)(2L²D) times that average and simplifies to (π/4)L²D, and the dimensionless concentration equals B₂ρ.",
+    "zh": "在棒长 L、直径 D、数密度 ρ 的 Onsager 硬棒向列相转变模型中，|sin γ| 的各向同性均值为 π/4，第二维里系数等于 (1/2)(2L²D) 乘以该均值并化简为 (π/4)L²D，且无量纲浓度等于 B₂ρ。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.kernel_P2_coefficient": {
+    "en": "In the Onsager hard-rod nematic transition model, the second Legendre coefficient (5/2) ∫₀^π sin²γ P₂(cos γ) dγ of the excluded-volume kernel equals −5π/32.",
+    "zh": "在 Onsager 硬棒向列相转变模型中，排斥体积核的第二勒让德展开系数 (5/2) ∫₀^π sin²γ P₂(cos γ) dγ 等于 −5π/32。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.cubic_invariant": {
+    "en": "In the Onsager hard-rod nematic transition model, the cubic orientational invariant ∫₋₁¹ P₂(x)³ dx over [−1, 1] equals 4/35.",
+    "zh": "在 Onsager 硬棒向列相转变模型中，区间 [−1, 1] 上的三次取向不变量 ∫₋₁¹ P₂(x)³ dx 等于 4/35。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.cubic_invariant_pos": {
+    "en": "In the Onsager hard-rod nematic transition model, the cubic orientational invariant ∫₋₁¹ P₂(x)³ dx is strictly positive.",
+    "zh": "在 Onsager 硬棒向列相转变模型中，三次取向不变量 ∫₋₁¹ P₂(x)³ dx 严格为正。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.entropy_zero": {
+    "en": "In the Onsager hard-rod nematic transition model, the orientational entropy loss of the P₂ trial family equals 0 at amplitude λ = 0.",
+    "zh": "在 Onsager 硬棒向列相转变模型中，P₂ 试探族在幅值 λ = 0 处的取向熵损失等于 0。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.entropy_nonneg": {
+    "en": "In the Onsager hard-rod nematic transition model, the orientational entropy loss of the P₂ trial family is nonnegative for every admissible amplitude λ in the open interval (−1, 2).",
+    "zh": "在 Onsager 硬棒向列相转变模型中，对开区间 (−1, 2) 内的任意容许幅值 λ，P₂ 试探族的取向熵损失非负。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.entropy_pos": {
+    "en": "In the Onsager hard-rod nematic transition model, the orientational entropy loss of the P₂ trial family is strictly positive for every nonzero admissible amplitude λ in (−1, 2).",
+    "zh": "在 Onsager 硬棒向列相转变模型中，对开区间 (−1, 2) 内的任意非零容许幅值 λ，P₂ 试探族的取向熵损失严格为正。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.entropy_eq_zero_iff": {
+    "en": "In the Onsager hard-rod nematic transition model, for any admissible amplitude λ in (−1, 2), the orientational entropy loss vanishes if and only if λ = 0.",
+    "zh": "在 Onsager 硬棒向列相转变模型中，对开区间 (−1, 2) 内的任意容许幅值 λ，取向熵损失为零当且仅当 λ = 0。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.landau_entropy": {
+    "en": "In the Onsager hard-rod nematic transition model, the orientational entropy loss of the P₂ trial family obeys the Landau expansion λ²/10 − λ³/105 + o(λ³) near λ = 0.",
+    "zh": "在 Onsager 硬棒向列相转变模型中，P₂ 试探族的取向熵损失在 λ = 0 附近满足朗道展开 λ²/10 − λ³/105 + o(λ³)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.landau_expansion": {
+    "en": "In the Onsager hard-rod nematic transition model at dimensionless concentration c, the P₂ trial excess free energy obeys the Landau expansion ((4 − c)/40)λ² − λ³/105 + o(λ³) near λ = 0.",
+    "zh": "在无量纲浓度为 c 的 Onsager 硬棒向列相转变模型中，P₂ 试探族的超额自由能在 λ = 0 附近满足朗道展开 ((4 − c)/40)λ² − λ³/105 + o(λ³)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.packing_from_kernel": {
+    "en": "In the Onsager hard-rod nematic transition model, the P₂ trial excess free energy equals the orientational entropy loss plus (4c/π)(−5π/32)(λ/5)², expressing the packing term via the P₂ kernel coefficient and order parameter λ/5.",
+    "zh": "在 Onsager 硬棒向列相转变模型中，P₂ 试探族的超额自由能等于取向熵损失加上 (4c/π)(−5π/32)(λ/5)²，从而将堆积项直接表示为 P₂ 核系数与序参量 λ/5 的贡献。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.spinodal_coefficient_zero_iff": {
+    "en": "In the Onsager hard-rod nematic transition model, the Landau quadratic coefficient (4 − c)/40 equals 0 if and only if the dimensionless concentration c equals 4.",
+    "zh": "在 Onsager 硬棒向列相转变模型中，朗道二次项系数 (4 − c)/40 等于 0 当且仅当无量纲浓度 c 等于 4。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.spinodal_critical_density": {
+    "en": "In the Onsager hard-rod nematic transition model, for positive rod length L and positive diameter D, the dimensionless concentration evaluated at the spinodal number density 16 / (π L² D) equals 4.",
+    "zh": "在 Onsager 硬棒向列相转变模型中，对正棒长 L 与正直径 D，旋节线临界数密度 16 / (π L² D) 对应的无量纲浓度等于 4。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.isotropic_unstable": {
+    "en": "In the Onsager hard-rod nematic transition model, whenever the dimensionless concentration satisfies c ≥ 4, the P₂ trial excess free energy is strictly negative for all sufficiently small positive amplitudes λ.",
+    "zh": "在 Onsager 硬棒向列相转变模型中，只要无量纲浓度满足 c ≥ 4，P₂ 试探族的超额自由能在所有充分小的正幅值 λ 处均严格为负。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.isotropic_locally_stable": {
+    "en": "In the Onsager hard-rod nematic transition model, whenever the dimensionless concentration c is strictly less than 4, the P₂ trial excess free energy is strictly positive for all sufficiently small nonzero amplitudes λ.",
+    "zh": "在 Onsager 硬棒向列相转变模型中，只要无量纲浓度 c 严格小于 4，P₂ 试探族的超额自由能在所有充分小的非零幅值 λ 处均严格为正。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.coexistence": {
+    "en": "In the Onsager hard-rod nematic transition model, there exist a coexistence concentration c_IN strictly in (0, 4) and a positive nematic amplitude λ* in a closed window [lo, hi] strictly inside (0, 1) where the excess free energy vanishes at 0 and λ* and stays nonnegative throughout [lo, hi].",
+    "zh": "在 Onsager 硬棒向列相转变模型中，存在严格落在 (0, 4) 内的共存浓度 c_IN 与严格包含于 (0, 1) 的闭窗口 [lo, hi] 内的正向列相幅值 λ*，使得超额自由能在 0 与 λ* 处均为零且在整个 [lo, hi] 上非负。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.first_order_below_spinodal": {
+    "en": "In the Onsager hard-rod nematic transition model, there exist a concentration c strictly below 4 and a positive amplitude λ whose P₂ trial excess free energy is strictly less than the isotropic value at λ = 0.",
+    "zh": "在 Onsager 硬棒向列相转变模型中，存在严格小于 4 的浓度 c 与正幅值 λ，使其 P₂ 试探超额自由能严格低于 λ = 0 处的各向同性态值。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.order_parameter_jump": {
+    "en": "In the Onsager hard-rod nematic transition model, there exist a coexistence concentration c_IN strictly in (0, 4) and an amplitude λ* with strictly positive order parameter S = λ*/5 whose excess free energy equals the zero isotropic value.",
+    "zh": "在 Onsager 硬棒向列相转变模型中，存在严格落在 (0, 4) 内的共存浓度 c_IN 与具有严格正序参量 S = λ*/5 的幅值 λ*，其超额自由能与各向同性态一样为零。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.transitionConcentration_pos": {
+    "en": "In the Onsager hard-rod nematic transition model, the selected isotropic–nematic transition concentration c_IN is strictly positive.",
+    "zh": "在 Onsager 硬棒向列相转变模型中，所选定的各向同性–向列相转变浓度 c_IN 严格为正。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.transitionConcentration_lt_spinodal": {
+    "en": "In the Onsager hard-rod nematic transition model, the selected isotropic–nematic transition concentration c_IN is strictly less than the spinodal value 4.",
+    "zh": "在 Onsager 硬棒向列相转变模型中，所选定的各向同性–向列相转变浓度 c_IN 严格小于旋节线浓度 4。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.transition_density_gives_concentration": {
+    "en": "In the Onsager hard-rod nematic transition model, for positive rod length L and positive diameter D, evaluating the dimensionless concentration at the transition number density reproduces the transition concentration c_IN.",
+    "zh": "在 Onsager 硬棒向列相转变模型中，对正棒长 L 与正直径 D，在转变数密度处计算的无量纲浓度恰好等于转变浓度 c_IN。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.transition_volume_fraction_eq": {
+    "en": "In the Onsager hard-rod nematic transition model, for positive rod length L and positive diameter D, the transition volume fraction equals both (π/4)D²L times the transition number density and c_IN · (D/L).",
+    "zh": "在 Onsager 硬棒向列相转变模型中，对正棒长 L 与正直径 D，转变体积分数既等于 (π/4)D²L 乘以转变数密度，也等于 c_IN · (D/L)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.transition_volume_fraction_strictAnti": {
+    "en": "In the Onsager hard-rod nematic transition model, the transition volume fraction c_IN / α is strictly decreasing in the rod aspect ratio α = L/D on the open half-line (0, ∞).",
+    "zh": "在 Onsager 硬棒向列相转变模型中，转变体积分数 c_IN / α 在开半直线 (0, ∞) 上关于棒长径比 α = L/D 严格递减。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.transition_density_scaling": {
+    "en": "In the Onsager hard-rod nematic transition model, for positive rod length L and positive diameter D, the transition number density equals (4 c_IN / π) · (L² D)⁻¹.",
+    "zh": "在 Onsager 硬棒向列相转变模型中，对正棒长 L 与正直径 D，转变数密度等于 (4 c_IN / π) · (L² D)⁻¹。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.transition_density_strictAnti_length": {
+    "en": "In the Onsager hard-rod nematic transition model, at fixed positive rod diameter D, the transition number density is strictly decreasing in the rod length L on the open half-line (0, ∞).",
+    "zh": "在 Onsager 硬棒向列相转变模型中，在固定正棒直径 D 下，转变数密度在开半直线 (0, ∞) 上关于棒长 L 严格递减。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OnsagerNematic.transition_density_strictAnti_diameter": {
+    "en": "In the Onsager hard-rod nematic transition model, at fixed positive rod length L, the transition number density is strictly decreasing in the rod diameter D on the open half-line (0, ∞).",
+    "zh": "在 Onsager 硬棒向列相转变模型中，在固定正棒长 L 下，转变数密度在开半直线 (0, ∞) 上关于棒直径 D 严格递减。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.bjerrumLength_pos": {
+    "en": "In the Manning counterion condensation model, for positive permittivity ε, positive thermal energy, and nonzero elementary charge e ≠ 0, the Bjerrum length is strictly positive.",
+    "zh": "在 Manning 反离子凝聚模型中，对正介电常数 ε、正热能与非零基本电荷 e ≠ 0，Bjerrum 长度严格为正。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.coulombPotential_bjerrumLength": {
+    "en": "In the Manning counterion condensation model, for nonzero elementary charge e, permittivity ε, and thermal energy, the Coulomb potential of charge product e² evaluated at the Bjerrum length equals the thermal energy.",
+    "zh": "在 Manning 反离子凝聚模型中，对非零基本电荷 e、介电常数 ε 与热能，电荷乘积 e² 在 Bjerrum 长度处的库仑势能恰好等于热能。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.manningParameter_pos": {
+    "en": "In the Manning counterion condensation model, for positive permittivity ε, positive thermal energy, nonzero elementary charge e ≠ 0, and positive bare charge spacing b, the Manning parameter ξ = ℓ_B / b is strictly positive.",
+    "zh": "在 Manning 反离子凝聚模型中，对正介电常数 ε、正热能、非零基本电荷 e ≠ 0 与正裸电荷间距 b，Manning 参数 ξ = ℓ_B / b 严格为正。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.configIntegral_converges_of_lt_one": {
+    "en": "In the Manning counterion condensation model, for coupling parameter α strictly less than 1 and outer cutoff R, the radial configurational integral converges to R^(2(1 − α)) / (2(1 − α)) as the inner cutoff δ approaches 0 from above.",
+    "zh": "在 Manning 反离子凝聚模型中，对严格小于 1 的耦合参数 α 与外截断 R，当内截断 δ 从上方趋于 0 时，径向构型积分收敛到 R^(2(1 − α)) / (2(1 − α))。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.configIntegral_diverges_of_eq_one": {
+    "en": "In the Manning counterion condensation model, at critical coupling α = 1 with positive outer cutoff R, the radial configurational integral diverges to +∞ as the inner cutoff δ approaches 0 from above.",
+    "zh": "在 Manning 反离子凝聚模型中，在临界耦合 α = 1 且外截断 R 为正时，当内截断 δ 从上方趋于 0 时，径向构型积分发散到 +∞。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.configIntegral_diverges_of_one_lt": {
+    "en": "In the Manning counterion condensation model, for coupling parameter α strictly greater than 1 and positive outer cutoff R, the radial configurational integral diverges to +∞ as the inner cutoff δ approaches 0 from above.",
+    "zh": "在 Manning 反离子凝聚模型中，对严格大于 1 的耦合参数 α 与正外截断 R，当内截断 δ 从上方趋于 0 时，径向构型积分发散到 +∞。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.configIntegral_diverges_of_one_le": {
+    "en": "In the Manning counterion condensation model, for any coupling parameter α ≥ 1 and positive outer cutoff R, the radial configurational integral diverges to +∞ as the inner cutoff δ approaches 0 from above.",
+    "zh": "在 Manning 反离子凝聚模型中，对任意满足 α ≥ 1 的耦合参数与正外截断 R，当内截断 δ 从上方趋于 0 时，径向构型积分发散到 +∞。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.condensedFraction_of_le_one": {
+    "en": "In the Manning counterion condensation model, whenever zξ ≤ 1, the condensed counterion fraction equals 0.",
+    "zh": "在 Manning 反离子凝聚模型中，只要满足 zξ ≤ 1，凝聚反离子分数即等于 0。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.condensedFraction_of_one_lt": {
+    "en": "In the Manning counterion condensation model, whenever zξ is strictly greater than 1, the condensed counterion fraction equals (1/z)(1 − 1/(zξ)).",
+    "zh": "在 Manning 反离子凝聚模型中，只要 zξ 严格大于 1，凝聚反离子分数即等于 (1/z)(1 − 1/(zξ))。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.condensedFraction_monovalent": {
+    "en": "In the Manning counterion condensation model, for monovalent counterions (z = 1) with Manning parameter ξ strictly greater than 1, the condensed fraction equals 1 − 1/ξ.",
+    "zh": "在 Manning 反离子凝聚模型中，对一价反离子（z = 1）且 Manning 参数 ξ 严格大于 1 时，凝聚分数等于 1 − 1/ξ。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.condensedFraction_monovalent_spacing": {
+    "en": "In the Manning counterion condensation model, for monovalent counterions with positive bare charge spacing b strictly less than the Bjerrum length ℓ_B, the condensed fraction equals 1 − b/ℓ_B.",
+    "zh": "在 Manning 反离子凝聚模型中，对一价反离子且正裸电荷间距 b 严格小于 Bjerrum 长度 ℓ_B 时，凝聚分数等于 1 − b/ℓ_B。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.effectiveManning_of_le_one": {
+    "en": "In the Manning counterion condensation model, whenever zξ ≤ 1, the effective Manning parameter equals the bare parameter ξ.",
+    "zh": "在 Manning 反离子凝聚模型中，只要满足 zξ ≤ 1，有效 Manning 参数即等于裸参数 ξ。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.effectiveManning_of_one_lt": {
+    "en": "In the Manning counterion condensation model, whenever zξ is strictly greater than 1, the effective Manning parameter saturates at 1/z.",
+    "zh": "在 Manning 反离子凝聚模型中，只要 zξ 严格大于 1，有效 Manning 参数即饱和于 1/z。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.effectiveManning_indep_above": {
+    "en": "In the Manning counterion condensation model, any two bare Manning parameters ξ₁ and ξ₂ with both zξ₁ and zξ₂ strictly greater than 1 produce the same effective Manning parameter.",
+    "zh": "在 Manning 反离子凝聚模型中，任意两个使 zξ₁ 与 zξ₂ 均严格大于 1 的裸 Manning 参数 ξ₁、ξ₂ 给出相同的有效 Manning 参数。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.effectiveSpacing_of_le_one": {
+    "en": "In the Manning counterion condensation model, for positive bare spacing b and positive Bjerrum length ℓ_B satisfying z(ℓ_B / b) ≤ 1, the effective charge spacing equals the bare spacing b.",
+    "zh": "在 Manning 反离子凝聚模型中，对正裸电荷间距 b 与正 Bjerrum 长度 ℓ_B，只要满足 z(ℓ_B / b) ≤ 1，有效电荷间距即等于裸间距 b。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.effectiveSpacing_of_one_lt": {
+    "en": "In the Manning counterion condensation model, for positive counterion valence z and z(ℓ_B / b) strictly greater than 1, the effective charge spacing saturates at zℓ_B.",
+    "zh": "在 Manning 反离子凝聚模型中，对正反离子价态 z 且满足 z(ℓ_B / b) 严格大于 1 时，有效电荷间距饱和于 zℓ_B。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.effectiveSpacing_monovalent_eq_bjerrum": {
+    "en": "In the Manning counterion condensation model, for monovalent counterions (z = 1) with ℓ_B / b strictly greater than 1, the effective charge spacing equals the Bjerrum length ℓ_B.",
+    "zh": "在 Manning 反离子凝聚模型中，对一价反离子（z = 1）且满足 ℓ_B / b 严格大于 1 时，有效电荷间距等于 Bjerrum 长度 ℓ_B。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.effectiveSpacing_indep_above": {
+    "en": "In the Manning counterion condensation model, for positive counterion valence z and any two bare spacings b₁ and b₂ with both z(ℓ_B / b₁) and z(ℓ_B / b₂) strictly greater than 1, the effective charge spacing is identical.",
+    "zh": "在 Manning 反离子凝聚模型中，对正反离子价态 z 与任意两个使 z(ℓ_B / b₁) 和 z(ℓ_B / b₂) 均严格大于 1 的裸间距 b₁、b₂，有效电荷间距完全相同。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.condensedFraction_strictMonoOn": {
+    "en": "In the Manning counterion condensation model, for positive counterion valence z, the condensed counterion fraction is strictly increasing in the Manning parameter ξ on the open half-line (1/z, ∞).",
+    "zh": "在 Manning 反离子凝聚模型中，对正反离子价态 z，凝聚反离子分数在开半直线 (1/z, ∞) 上关于 Manning 参数 ξ 严格递增。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.condensedFraction_tendsto_threshold": {
+    "en": "In the Manning counterion condensation model, for positive counterion valence z and threshold ξ₀ satisfying zξ₀ = 1, the condensed counterion fraction converges to 0 as ξ approaches ξ₀.",
+    "zh": "在 Manning 反离子凝聚模型中，对正反离子价态 z 与满足 zξ₀ = 1 的阈值点 ξ₀，当 ξ 趋于 ξ₀ 时，凝聚反离子分数收敛到 0。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.condensedFraction_tendsto_threshold_right": {
+    "en": "In the Manning counterion condensation model, for positive counterion valence z and threshold ξ₀ satisfying zξ₀ = 1, the condensed counterion fraction converges to 0 as ξ approaches ξ₀ from above.",
+    "zh": "在 Manning 反离子凝聚模型中，对正反离子价态 z 与满足 zξ₀ = 1 的阈值点 ξ₀，当 ξ 从上方趋于 ξ₀ 时，凝聚反离子分数收敛到 0。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.condensedFraction_tendsto_atTop": {
+    "en": "In the Manning counterion condensation model, for positive counterion valence z, the condensed counterion fraction converges to 1/z as the Manning parameter ξ tends to infinity.",
+    "zh": "在 Manning 反离子凝聚模型中，对正反离子价态 z，当 Manning 参数 ξ 趋于无穷时，凝聚反离子分数收敛到 1/z。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.osmoticCoefficient_of_le_one": {
+    "en": "In the Manning counterion condensation model, whenever zξ ≤ 1, the osmotic coefficient equals 1 − (1/2)zξ.",
+    "zh": "在 Manning 反离子凝聚模型中，只要满足 zξ ≤ 1，渗透系数即等于 1 − (1/2)zξ。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.osmoticCoefficient_of_one_lt": {
+    "en": "In the Manning counterion condensation model, whenever zξ is strictly greater than 1, the osmotic coefficient equals 1 / (2zξ).",
+    "zh": "在 Manning 反离子凝聚模型中，只要 zξ 严格大于 1，渗透系数即等于 1 / (2zξ)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.osmoticCoefficient_threshold_eq_half": {
+    "en": "In the Manning counterion condensation model, at the condensation threshold zξ = 1, the osmotic coefficient equals 1/2.",
+    "zh": "在 Manning 反离子凝聚模型中，在凝聚阈值 zξ = 1 处，渗透系数等于 1/2。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.osmoticCoefficient_tendsto_threshold": {
+    "en": "In the Manning counterion condensation model, for positive counterion valence z and threshold ξ₀ satisfying zξ₀ = 1, the osmotic coefficient converges to 1/2 as ξ approaches ξ₀.",
+    "zh": "在 Manning 反离子凝聚模型中，对正反离子价态 z 与满足 zξ₀ = 1 的阈值点 ξ₀，当 ξ 趋于 ξ₀ 时，渗透系数收敛到 1/2。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.osmoticCoefficient_strictAntiOn": {
+    "en": "In the Manning counterion condensation model, for positive counterion valence z, the osmotic coefficient is strictly decreasing in the Manning parameter ξ on the open half-line (0, ∞).",
+    "zh": "在 Manning 反离子凝聚模型中，对正反离子价态 z，渗透系数在开半直线 (0, ∞) 上关于 Manning 参数 ξ 严格递减。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.osmoticCoefficient_mem_Ioo": {
+    "en": "In the Manning counterion condensation model, for positive counterion valence z and positive Manning parameter ξ, the osmotic coefficient lies strictly in the open interval (0, 1).",
+    "zh": "在 Manning 反离子凝聚模型中，对正反离子价态 z 与正 Manning 参数 ξ，渗透系数严格落在开区间 (0, 1) 内。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.freeCounterionOsmotic_eq_half": {
+    "en": "In the Manning counterion condensation model, for positive counterion valence z and zξ strictly greater than 1, the osmotic coefficient evaluated at the effective Manning parameter equals 1/2.",
+    "zh": "在 Manning 反离子凝聚模型中，对正反离子价态 z 且满足 zξ 严格大于 1 时，以有效 Manning 参数计算的自由反离子渗透系数等于 1/2。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.freeCounterionOsmotic_indep_above": {
+    "en": "In the Manning counterion condensation model, for positive counterion valence z and any two parameters ξ₁ and ξ₂ with both zξ₁ and zξ₂ strictly greater than 1, the osmotic coefficient at the effective Manning parameter takes the same value.",
+    "zh": "在 Manning 反离子凝聚模型中，对正反离子价态 z 与任意两个使 zξ₁ 和 zξ₂ 均严格大于 1 的参数 ξ₁、ξ₂，以有效 Manning 参数计算的渗透系数取值相同。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.osmoticPressurePerLength_eq": {
+    "en": "In the Manning counterion condensation model, for positive z, ℓ_B, and b satisfying z(ℓ_B / b) strictly greater than 1, the osmotic pressure per unit rod length equals 1 / (2zℓ_B).",
+    "zh": "在 Manning 反离子凝聚模型中，对正的 z、ℓ_B 与 b 且满足 z(ℓ_B / b) 严格大于 1 时，单位棒长渗透压等于 1 / (2zℓ_B)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.ManningCondensation.osmoticPressurePerLength_indep_of_b": {
+    "en": "In the Manning counterion condensation model, for positive z, ℓ_B, b₁, and b₂ with both z(ℓ_B / b₁) and z(ℓ_B / b₂) strictly greater than 1, the osmotic pressure per unit rod length is independent of the bare charge spacing.",
+    "zh": "在 Manning 反离子凝聚模型中，对正的 z、ℓ_B、b₁ 与 b₂ 且满足 z(ℓ_B / b₁) 和 z(ℓ_B / b₂) 均严格大于 1 时，单位棒长渗透压与裸电荷间距无关。"
+  }
+}

@@ -1,0 +1,482 @@
+{
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.exterior_poissonBoltzmann": {
+    "en": "In the finite-ion-size Debye-Huckel electrolyte model, for any amplitude, screening parameter κ, ion-size parameter a, and strictly positive radius r, the reduced exterior potential u(r) = r φ(r) satisfies the radial Poisson-Boltzmann equation u″(r) = κ² u(r).",
+    "zh": "在有限离子尺寸 Debye-Huckel 电解质模型中，对任意振幅、屏蔽参数 κ、离子尺寸参数 a 及严格为正的半径 r，约化外部电势 u(r) = r φ(r) 满足径向 Poisson-Boltzmann 方程 u″(r) = κ² u(r)。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.exterior_field_matching": {
+    "en": "In the finite-ion-size Debye-Huckel model with strictly positive contact radius a and nonnegative screening parameter κ, the exterior potential matches the Coulomb radial slope −q/(4π ε a²) at r = a if and only if its amplitude equals q/(4π ε (1 + κ a)).",
+    "zh": "在接触半径 a 严格为正且屏蔽参数 κ 非负的有限离子尺寸 Debye-Huckel 模型中，外部电势在 r = a 处的径向导数等于库仑斜率 −q/(4π ε a²)，当且仅当其振幅等于 q/(4π ε (1 + κ a))。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.finiteChargingEnergy_eq": {
+    "en": "In the finite-ion-size Debye-Huckel model with strictly positive permittivity ε, nonnegative screening parameter κ, and strictly positive ion-size parameter a, the finite-size reversible charging energy for charge q equals the point-ion charging energy divided by 1 + κ a.",
+    "zh": "在介电常数 ε 严格为正、屏蔽参数 κ 非负且离子尺寸参数 a 严格为正的有限离子尺寸 Debye-Huckel 模型中，电荷 q 的有限尺寸可逆充电能等于点离子充电能除以 1 + κ a。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.finiteChargingEnergy_screening_factor": {
+    "en": "In the finite-ion-size Debye-Huckel model with strictly positive permittivity ε, nonnegative screening parameter κ, and strictly positive contact radius a, the finite-size charging energy of charge q equals −q²/(8π ε) multiplied by the screening factor κ/(1 + κ a).",
+    "zh": "在介电常数 ε 严格为正、屏蔽参数 κ 非负且接触半径 a 严格为正的有限离子尺寸 Debye-Huckel 模型中，电荷 q 的有限尺寸充电能等于 −q²/(8π ε) 乘以屏蔽因子 κ/(1 + κ a)。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.log10_extendedMeanActivity": {
+    "en": "In the extended Debye-Huckel activity-coefficient model, the base-10 logarithm of the extended mean activity coefficient equals the extended log-mean expression for any real slope A₁₀, screening factor B, ion size a, ion charges zp and zm, and ionic strength I.",
+    "zh": "在扩展 Debye-Huckel 活度系数模型中，对任意实数斜率 A₁₀、屏蔽因子 B、离子尺寸 a、离子电荷 zp 与 zm 及离子强度 I，扩展平均活度系数的以 10 为底对数等于扩展对数平均表达式。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.singleIon_charging_law": {
+    "en": "In the finite-ion-size Debye-Huckel model with strictly positive permittivity ε and contact radius a, dividing the finite-size charging work for ion charge e z at screening parameter κ = B √I by thermal energy yields −A z² √I / (1 + B a √I), where A and B are the Debye-Huckel limiting coefficient and screening scale.",
+    "zh": "在介电常数 ε 与接触半径 a 严格为正的有限离子尺寸 Debye-Huckel 模型中，将离子电荷 e z 在屏蔽参数 κ = B √I 下的有限尺寸充电功除以热能，等于 −A z² √I / (1 + B a √I)，其中 A 和 B 分别为 Debye-Huckel 极限系数和屏蔽尺度。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.log_mean_from_charging": {
+    "en": "In the finite-ion-size Debye-Huckel model for an electroneutral binary salt with strictly positive permittivity ε, contact radius a, stoichiometric numbers np and nm, positive cation charge zp, negative anion charge zm, and np zp + nm zm = 0, the natural logarithm of the stoichiometric mean of the two charging-derived single-ion activities equals the extended log-mean law.",
+    "zh": "在介电常数 ε、接触半径 a 及化学计量数 np、nm 严格为正，阳离子电荷 zp 为正、阴离子电荷 zm 为负且满足电中性 np zp + nm zm = 0 的有限离子尺寸 Debye-Huckel 模型中，由可逆充电得到的两单离子活度系数的化学计量几何平均的自然对数等于扩展对数平均律。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.meanActivity_from_charging": {
+    "en": "In the finite-ion-size Debye-Huckel model for an electroneutral binary salt with strictly positive permittivity ε, contact radius a, and stoichiometric numbers np and nm, the stoichiometric mean of the two charging-derived single-ion activities equals the extended Debye-Huckel mean activity coefficient parametrized by the base-10 slope A / ln(10).",
+    "zh": "在介电常数 ε、接触半径 a 及化学计量数 np、nm 严格为正的电中性二元盐有限离子尺寸 Debye-Huckel 模型中，由可逆充电得到的两单离子活度系数的化学计量几何平均等于以十进斜率 A / ln(10) 参数化的扩展 Debye-Huckel 平均活度系数。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.neutral_mean_squared_charge": {
+    "en": "For any electroneutral binary electrolyte with strictly positive stoichiometric numbers np and nm, positive cation charge zp, negative anion charge zm, and np zp + nm zm = 0, the stoichiometrically weighted mean squared charge (np zp² + nm zm²)/(np + nm) equals |zp zm|.",
+    "zh": "对任意满足化学计量数 np、nm 严格为正、阳离子电荷 zp 为正、阴离子电荷 zm 为负且电中性 np zp + nm zm = 0 的二元电解质，化学计量加权均方电荷 (np zp² + nm zm²)/(np + nm) 等于 |zp zm|。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.log10_mean_of_singleIon_laws": {
+    "en": "In the extended Debye-Huckel model for an electroneutral binary salt, if strictly positive cation and anion activity coefficients each satisfy the base-10 single-ion extended law, then the base-10 logarithm of their stoichiometric mean activity coefficient equals the extended log-mean law.",
+    "zh": "在电中性二元盐的扩展 Debye-Huckel 模型中，若严格为正的阳离子与阴离子活度系数各自满足以 10 为底的单离子扩展律，则其化学计量平均活度系数的以 10 为底对数等于扩展对数平均律。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.meanActivity_gauge_invariant": {
+    "en": "In the Debye-Huckel electrolyte model for any electroneutral binary salt with np zp + nm zm = 0 and strictly positive single-ion activities, multiplying the cation and anion activities by exp(shift · zp) and exp(shift · zm) leaves the stoichiometric mean activity coefficient unchanged.",
+    "zh": "在满足电中性 np zp + nm zm = 0 且单离子活度系数严格为正的 Debye-Huckel 电解质模型中，将阳离子与阴离子活度分别乘以 exp(shift · zp) 与 exp(shift · zm) 不改变化学计量平均活度系数。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.extendedLogMean_hasDerivAt": {
+    "en": "In the extended Debye-Huckel model with strictly positive screening factor B, ion size a, and ionic strength I, the derivative of the extended log-mean activity with respect to I equals −A |zp zm| / (2 √I (1 + B a √I)²).",
+    "zh": "在屏蔽因子 B、离子尺寸 a 与离子强度 I 均严格为正的扩展 Debye-Huckel 模型中，扩展对数平均活度对离子强度 I 的导数等于 −A |zp zm| / (2 √I (1 + B a √I)²)。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.extendedLogMean_deriv_neg": {
+    "en": "In the extended Debye-Huckel model with strictly positive A, B, a, and I and nonzero ion charges zp and zm, the derivative of the extended log-mean activity with respect to ionic strength I is strictly negative.",
+    "zh": "在参数 A、B、a 与离子强度 I 均严格为正且离子电荷 zp、zm 均非零的扩展 Debye-Huckel 模型中，扩展对数平均活度对离子强度 I 的导数严格为负。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.extendedLogMean_strictAntiOn": {
+    "en": "In the extended Debye-Huckel model with strictly positive A, B, and a and nonzero ion charges zp and zm, the extended log-mean activity is strictly decreasing as a function of ionic strength on the open interval of strictly positive strengths.",
+    "zh": "在参数 A、B、a 严格为正且离子电荷 zp、zm 非零的扩展 Debye-Huckel 模型中，扩展对数平均活度在严格正离子强度的开区间上严格递减。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.extendedMeanActivity_hasDerivAt": {
+    "en": "In the extended Debye-Huckel model with strictly positive screening factor B, ion size a, and ionic strength I, the derivative of the extended mean activity coefficient with respect to I equals the coefficient itself times ln(10) · (−A |zp zm| / (2 √I (1 + B a √I)²)).",
+    "zh": "在屏蔽因子 B、离子尺寸 a 与离子强度 I 均严格为正的扩展 Debye-Huckel 模型中，扩展平均活度系数对离子强度 I 的导数等于该活度系数本身乘以 ln(10) · (−A |zp zm| / (2 √I (1 + B a √I)²))。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.extendedMeanActivity_deriv_neg": {
+    "en": "In the extended Debye-Huckel model with strictly positive A, B, a, and I and nonzero ion charges zp and zm, the derivative of the extended mean activity coefficient with respect to ionic strength I is strictly negative.",
+    "zh": "在参数 A、B、a 与离子强度 I 均严格为正且离子电荷 zp、zm 非零的扩展 Debye-Huckel 模型中，扩展平均活度系数对离子强度 I 的导数严格为负。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.extendedMeanActivity_strictAntiOn": {
+    "en": "In the extended Debye-Huckel model with strictly positive A, B, and a and nonzero ion charges zp and zm, the extended mean activity coefficient is strictly decreasing on the open interval of strictly positive ionic strengths.",
+    "zh": "在参数 A、B、a 严格为正且离子电荷 zp、zm 非零的扩展 Debye-Huckel 模型中，扩展平均活度系数在严格正离子强度的开区间上严格递减。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.extendedMeanActivity_bounds": {
+    "en": "In the extended Debye-Huckel model with strictly positive A, B, a, and ionic strength I and nonzero ion charges zp and zm, the extended mean activity coefficient lies strictly between 0 and 1.",
+    "zh": "在参数 A、B、a 与离子强度 I 均严格为正且离子电荷 zp、zm 非零的扩展 Debye-Huckel 模型中，扩展平均活度系数严格介于 0 与 1 之间。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.extendedMeanActivity_tendsto_one": {
+    "en": "In the extended Debye-Huckel model, for any real parameters A, B, a, zp, and zm, the extended mean activity coefficient tends to 1 as ionic strength approaches 0 from above.",
+    "zh": "在扩展 Debye-Huckel 模型中，对任意实数参数 A、B、a、zp 与 zm，当离子强度从右侧趋于 0 时，扩展平均活度系数趋于 1。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.extendedLogMean_tendsto_atTop": {
+    "en": "In the extended Debye-Huckel model with strictly positive screening factor B and ion size a, the extended log-mean activity approaches the finite horizontal asymptote −A |zp zm| / (B a) as ionic strength tends to positive infinity.",
+    "zh": "在屏蔽因子 B 与离子尺寸 a 严格为正的扩展 Debye-Huckel 模型中，当离子强度趋于正无穷时，扩展对数平均活度趋近于有限水平渐近值 −A |zp zm| / (B a)。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.log_ratio_tendsto_one": {
+    "en": "In the extended Debye-Huckel model with nonzero slope A and nonzero ion charges zp and zm, the ratio of the extended log-mean activity to the Debye-Huckel limiting log-mean activity tends to 1 as ionic strength approaches 0 from above.",
+    "zh": "在斜率 A 与离子电荷 zp、zm 均非零的扩展 Debye-Huckel 模型中，当离子强度从右侧趋于 0 时，扩展对数平均活度与 Debye-Huckel 极限对数平均活度之比趋于 1。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.finiteSizeCorrection_eq": {
+    "en": "In the extended Debye-Huckel model with strictly positive B and a and nonnegative ionic strength I, the difference between the extended and limiting log-mean activities equals A |zp zm| B a I / (1 + B a √I).",
+    "zh": "在参数 B、a 严格为正且离子强度 I 非负的扩展 Debye-Huckel 模型中，扩展对数平均活度与极限对数平均活度之差等于 A |zp zm| B a I / (1 + B a √I)。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.finiteSizeCorrection_pos": {
+    "en": "In the extended Debye-Huckel model with strictly positive A, B, a, and I and nonzero ion charges zp and zm, the finite-size correction separating the extended log-mean activity from the limiting law is strictly positive.",
+    "zh": "在参数 A、B、a 与离子强度 I 均严格为正且离子电荷 zp、zm 非零的扩展 Debye-Huckel 模型中，扩展对数平均活度高于极限律的有限尺寸校正项严格为正。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.limitingActivity_lt_extended": {
+    "en": "In the extended Debye-Huckel model with strictly positive A, B, a, and I and nonzero ion charges zp and zm, the Debye-Huckel limiting-law mean activity coefficient is strictly less than the extended mean activity coefficient.",
+    "zh": "在参数 A、B、a 与离子强度 I 均严格为正且离子电荷 zp、zm 非零的扩展 Debye-Huckel 模型中，Debye-Huckel 极限律平均活度系数严格小于扩展平均活度系数。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.finiteSizeCorrection_div_strength_tendsto": {
+    "en": "In the extended Debye-Huckel model with strictly positive B and a, the finite-size log-mean correction divided by ionic strength I converges to A |zp zm| B a as I approaches 0 from above.",
+    "zh": "在参数 B 与 a 严格为正的扩展 Debye-Huckel 模型中，当离子强度 I 从右侧趋于 0 时，有限尺寸对数平均校正项除以 I 的商收敛于 A |zp zm| B a。"
+  },
+  "ChemPaperLib.AnalyticalChemistry.ActivityCoefficientsDebyeHuckel.finiteSizeCorrection_strictMonoOn_size": {
+    "en": "In the extended Debye-Huckel model with strictly positive A, B, and ionic strength I and nonzero ion charges zp and zm, the finite-size log-mean correction is strictly increasing as a function of the ion-size parameter a on the open interval of positive sizes.",
+    "zh": "在参数 A、B 与离子强度 I 严格为正且离子电荷 zp、zm 非零的扩展 Debye-Huckel 模型中，有限尺寸对数平均校正项在正离子尺寸开区间上关于离子尺寸参数 a 严格递增。"
+  },
+  "ChemPaperLib.Biochemistry.EnzymeInhibitionKinetics.velocity_of_species_balance": {
+    "en": "In the rapid-equilibrium mixed enzyme inhibition model with strictly positive K, Ki, and Ki′ and nonnegative substrate S and inhibitor I, solving total enzyme conservation together with the ES, EI, and ESI binding equilibria gives turnover rate kcat · [ES] equal to the mixed-inhibition velocity with V = kcat · Et and association constants Ki⁻¹ and Ki′⁻¹.",
+    "zh": "在解离常数 K、Ki、Ki′ 严格为正且底物 S 与抑制剂 I 非负的快速平衡混合型酶抑制模型中，联立总酶守恒与 ES、EI、ESI 结合平衡可得催化速率 kcat · [ES] 等于以 V = kcat · Et、结合常数 Ki⁻¹ 与 Ki′⁻¹ 表示的混合抑制速率。"
+  },
+  "ChemPaperLib.Biochemistry.EnzymeInhibitionKinetics.mixedVelocity_eq_rate": {
+    "en": "For any Michaelis-Menten parameter record P and nonnegative substrate S, inhibitor I, and association constants a and b, the mixed-inhibition velocity with vmax P and P.K_M equals the standard inhibited Michaelis-Menten rate with binding ratios I a and I b.",
+    "zh": "对任意 Michaelis-Menten 参数记录 P 及非负底物 S、抑制剂 I 与结合常数 a、b，以 vmax P 与 P.K_M 参数化的混合抑制速率等于结合比分别为 I a 与 I b 的标准受抑制 Michaelis-Menten 速率。"
+  },
+  "ChemPaperLib.Biochemistry.EnzymeInhibitionKinetics.mixed_apparent_parameters": {
+    "en": "In the mixed enzyme inhibition model with nonnegative inhibitor concentration I and ES-binding association constant b, the reaction velocity rewrites in Michaelis-Menten form with apparent maximum velocity V/(1 + I b) and apparent constant ((1 + I a)/(1 + I b)) K.",
+    "zh": "在抑制剂浓度 I 与酶-底物复合物结合常数 b 均非负的混合型酶抑制模型中，反应速率可改写为表观最大速率为 V/(1 + I b)、表观常数为 ((1 + I a)/(1 + I b)) K 的 Michaelis-Menten 形式。"
+  },
+  "ChemPaperLib.Biochemistry.EnzymeInhibitionKinetics.uncompetitive_parameters": {
+    "en": "In uncompetitive enzyme inhibition (a = 0) with nonnegative inhibitor concentration I and ES-binding constant b, the apparent Michaelis constant scales to K/(1 + I b) while the apparent catalytic efficiency ratio V_app / K_app remains equal to the uninhibited ratio V / K.",
+    "zh": "在抑制剂浓度 I 与结合常数 b 非负的反竞争性酶抑制（a = 0）模型中，表观 Michaelis 常数按 K/(1 + I b) 缩放，而表观催化效率比 V_app / K_app 保持等于无抑制时的 V / K。"
+  },
+  "ChemPaperLib.Biochemistry.EnzymeInhibitionKinetics.competitive_reduction": {
+    "en": "In the mixed enzyme inhibition model for a Michaelis-Menten parameter record P with nonnegative S and I and strictly positive Ki, setting a = Ki⁻¹ and b = 0 reduces the mixed velocity to the pure competitive inhibition rate with ratio I / Ki.",
+    "zh": "在底物 S、抑制剂 I 非负且 Ki 严格为正的混合型酶抑制模型中，对 Michaelis-Menten 参数记录 P 取 a = Ki⁻¹、b = 0 时，混合抑制速率退化为结合比 I / Ki 的纯竞争性抑制速率。"
+  },
+  "ChemPaperLib.Biochemistry.EnzymeInhibitionKinetics.noncompetitive_reduction": {
+    "en": "In the mixed enzyme inhibition model for a Michaelis-Menten parameter record P with nonnegative S and I and strictly positive Ki, setting equal affinities a = b = Ki⁻¹ reduces the velocity to pure noncompetitive inhibition where vmax P is scaled by 1/(1 + I / Ki) and P.K_M is unchanged.",
+    "zh": "在底物 S、抑制剂 I 非负且 Ki 严格为正的混合型酶抑制模型中，对 Michaelis-Menten 参数记录 P 取相等亲和力 a = b = Ki⁻¹ 时，速率退化为纯非竞争性抑制，即 vmax P 按 1/(1 + I / Ki) 缩放而 P.K_M 保持不变。"
+  },
+  "ChemPaperLib.Biochemistry.EnzymeInhibitionKinetics.uncompetitive_reduction": {
+    "en": "In the mixed enzyme inhibition model for a Michaelis-Menten parameter record P with nonnegative S and I and strictly positive Ki′, setting a = 0 and b = Ki′⁻¹ reduces the velocity to pure uncompetitive inhibition where both vmax P and P.K_M are divided by 1 + I / Ki′.",
+    "zh": "在底物 S、抑制剂 I 非负且 Ki′ 严格为正的混合型酶抑制模型中，对 Michaelis-Menten 参数记录 P 取 a = 0、b = Ki′⁻¹ 时，速率退化为纯反竞争性抑制，即 vmax P 与 P.K_M 同除以 1 + I / Ki′。"
+  },
+  "ChemPaperLib.Biochemistry.EnzymeInhibitionKinetics.mixedVelocity_continuousAt": {
+    "en": "In the mixed enzyme inhibition model with strictly positive K and nonnegative S, I, a, and b, the mixed-inhibition velocity is jointly continuous in the pair of association constants (a, b), including at zero where a binding site is absent.",
+    "zh": "在常数 K 严格为正且 S、I、a、b 均非负的混合型酶抑制模型中，混合抑制速率关于结合常数对 (a, b) 联合连续，包括某结合位点缺失（取零）的边界点。"
+  },
+  "ChemPaperLib.Biochemistry.EnzymeInhibitionKinetics.competitive_limit": {
+    "en": "In the mixed enzyme inhibition model for a Michaelis-Menten parameter record P with nonnegative S and I and strictly positive Ki, the mixed velocity with affinities Ki⁻¹ and Ki′⁻¹ converges to the pure competitive inhibition rate as Ki′ tends to positive infinity.",
+    "zh": "在底物 S、抑制剂 I 非负且 Ki 严格为正的混合型酶抑制模型中，当 Ki′ 趋于正无穷时，亲和力为 Ki⁻¹ 与 Ki′⁻¹ 的混合抑制速率收敛于纯竞争性抑制速率。"
+  },
+  "ChemPaperLib.Biochemistry.EnzymeInhibitionKinetics.uncompetitive_limit": {
+    "en": "In the mixed enzyme inhibition model for a Michaelis-Menten parameter record P with nonnegative S and I and strictly positive Ki′, the mixed velocity with affinities Ki⁻¹ and Ki′⁻¹ converges to the pure uncompetitive inhibition rate as Ki tends to positive infinity.",
+    "zh": "在底物 S、抑制剂 I 非负且 Ki′ 严格为正的混合型酶抑制模型中，当 Ki 趋于正无穷时，亲和力为 Ki⁻¹ 与 Ki′⁻¹ 的混合抑制速率收敛于纯反竞争性抑制速率。"
+  },
+  "ChemPaperLib.Biochemistry.EnzymeInhibitionKinetics.uncompetitive_lineweaver_burk": {
+    "en": "In uncompetitive enzyme inhibition with strictly positive V and substrate concentration S, the reciprocal velocity 1/v is an affine Lineweaver-Burk function of 1/S with constant slope K/V independent of inhibitor concentration I and intercept 1/V + (b/V) I.",
+    "zh": "在最大速率 V 与底物浓度 S 均严格为正的反竞争性酶抑制模型中，倒数速率 1/v 是 1/S 的仿射 Lineweaver-Burk 直线，其斜率 K/V 不随抑制剂浓度 I 变化，截距为 1/V + (b/V) I。"
+  },
+  "ChemPaperLib.Biochemistry.EnzymeInhibitionKinetics.uncompetitive_intercept_strictMono": {
+    "en": "In uncompetitive enzyme inhibition with strictly positive maximum velocity V and ES-binding constant b, the Lineweaver-Burk vertical intercept 1/V + (b/V) I is strictly increasing as a function of inhibitor concentration I.",
+    "zh": "在最大速率 V 与酶-底物复合物结合常数 b 均严格为正的反竞争性酶抑制模型中，Lineweaver-Burk 纵截距 1/V + (b/V) I 关于抑制剂浓度 I 严格递增。"
+  },
+  "ChemPaperLib.Biochemistry.EnzymeInhibitionKinetics.plot_coordinates": {
+    "en": "In the mixed enzyme inhibition model with strictly positive V and substrate concentration S, the reciprocal velocity 1/v equals the Dixon line coordinate and the ratio S/v equals the Cornish-Bowden line coordinate for every inhibitor concentration I and association constants a and b.",
+    "zh": "在最大速率 V 与底物浓度 S 均严格为正的混合型酶抑制模型中，对任意抑制剂浓度 I 与结合常数 a、b，倒数速率 1/v 等于 Dixon 直线纵坐标，比值 S/v 等于 Cornish-Bowden 直线纵坐标。"
+  },
+  "ChemPaperLib.Biochemistry.EnzymeInhibitionKinetics.plot_affine_forms": {
+    "en": "In the mixed enzyme inhibition model, both the Dixon line and the Cornish-Bowden line are affine functions of inhibitor concentration I, with slopes ((K/S) a + b)/V and (K a + S b)/V and intercepts (K/S + 1)/V and (K + S)/V respectively.",
+    "zh": "在混合型酶抑制模型中，Dixon 直线与 Cornish-Bowden 直线均为抑制剂浓度 I 的仿射函数，其斜率分别为 ((K/S) a + b)/V 与 (K a + S b)/V，截距分别为 (K/S + 1)/V 与 (K + S)/V。"
+  },
+  "ChemPaperLib.Biochemistry.EnzymeInhibitionKinetics.dixon_parallel_iff": {
+    "en": "In the mixed enzyme inhibition model with strictly positive V, K, and two distinct strictly positive substrate concentrations S ≠ T, the two Dixon lines fail to intersect for every real inhibitor concentration I if and only if free-enzyme inhibitor binding is absent (a = 0).",
+    "zh": "在参数 V、K 及两个互异底物浓度 S ≠ T 均严格为正的混合型酶抑制模型中，两条 Dixon 直线对任意实数抑制剂浓度 I 均不相交，当且仅当游离酶无抑制剂结合（a = 0）。"
+  },
+  "ChemPaperLib.Biochemistry.EnzymeInhibitionKinetics.cornishBowden_parallel_iff": {
+    "en": "In the mixed enzyme inhibition model with strictly positive V and distinct substrate concentrations S ≠ T, the two Cornish-Bowden lines fail to intersect for every real inhibitor concentration I if and only if enzyme-substrate-complex binding is absent (b = 0).",
+    "zh": "在最大速率 V 严格为正且两底物浓度 S ≠ T 互异的混合型酶抑制模型中，两条 Cornish-Bowden 直线对任意实数抑制剂浓度 I 均不相交，当且仅当酶-底物复合物无抑制剂结合（b = 0）。"
+  },
+  "ChemPaperLib.Biochemistry.EnzymeInhibitionKinetics.dixon_intersection": {
+    "en": "In the mixed enzyme inhibition model with strictly positive V, K, Ki, and distinct strictly positive substrate concentrations S ≠ T, a point (I, y) lies on both Dixon lines for free-enzyme affinity a = Ki⁻¹ if and only if I = −Ki and y = (1 − Ki b)/V.",
+    "zh": "在参数 V、K、Ki 及互异底物浓度 S ≠ T 均严格为正的混合型酶抑制模型中，当游离酶亲和力为 a = Ki⁻¹ 时，点 (I, y) 同时位于两条 Dixon 直线上，当且仅当 I = −Ki 且 y = (1 − Ki b)/V。"
+  },
+  "ChemPaperLib.Biochemistry.EnzymeInhibitionKinetics.cornishBowden_intersection": {
+    "en": "In the mixed enzyme inhibition model with strictly positive V and Ki′ and distinct substrate concentrations S ≠ T, a point (I, y) lies on both Cornish-Bowden lines for ES-complex affinity b = Ki′⁻¹ if and only if I = −Ki′ and y = (K/V)(1 − Ki′ a).",
+    "zh": "在参数 V、Ki′ 严格为正且底物浓度 S ≠ T 互异的混合型酶抑制模型中，当酶-底物复合物亲和力为 b = Ki′⁻¹ 时，点 (I, y) 同时位于两条 Cornish-Bowden 直线上，当且仅当 I = −Ki′ 且 y = (K/V)(1 − Ki′ a)。"
+  },
+  "ChemPaperLib.Biochemistry.EnzymeInhibitionKinetics.dixon_ordinate_signs": {
+    "en": "In the mixed enzyme inhibition model with strictly positive V, Ki, and Ki′, the Dixon intersection ordinate equals 1/V for competitive inhibition (b = 0), equals 0 for equal affinities (Ki = Ki′), is strictly positive if and only if Ki is less than Ki′, and is strictly negative if and only if Ki′ is less than Ki.",
+    "zh": "在参数 V、Ki、Ki′ 均严格为正的混合型酶抑制模型中，Dixon 交点纵坐标在竞争性抑制（b = 0）时等于 1/V，在等亲和力（Ki = Ki′）时等于 0，严格为正当且仅当 Ki 小于 Ki′，严格为负当且仅当 Ki′ 小于 Ki。"
+  },
+  "ChemPaperLib.Biochemistry.EnzymeInhibitionKinetics.observed_abscissae": {
+    "en": "In the mixed enzyme inhibition model with strictly positive V, K, and distinct strictly positive substrate concentrations S ≠ T, optional values D and C characterize the exact intersection abscissae of the Dixon and Cornish-Bowden line pairs (or none when parallel) if and only if D = bindingAbscissa a and C = bindingAbscissa b.",
+    "zh": "在参数 V、K 及互异底物浓度 S ≠ T 均严格为正的混合型酶抑制模型中，可选值 D 与 C 恰好刻画 Dixon 与 Cornish-Bowden 直线对的交点横坐标（平行时为空），当且仅当 D = bindingAbscissa a 且 C = bindingAbscissa b。"
+  },
+  "ChemPaperLib.Biochemistry.EnzymeInhibitionKinetics.classification_and_recovery": {
+    "en": "In the mixed enzyme inhibition model with strictly positive V, K, S, T (S ≠ T) and nonnegative affinities a and b not both zero, the observed Dixon and Cornish-Bowden intersection abscissae D and C uniquely recover a and b and determine a unique physical inhibition regime matching the plot diagnosis.",
+    "zh": "在参数 V、K、S、T（S ≠ T）严格为正且非负亲和力 a、b 不全为零的混合型酶抑制模型中，由观测到的 Dixon 与 Cornish-Bowden 交点横坐标 D、C 可唯一还原 a 与 b，并唯一确定与作图诊断一致的物理抑制类型。"
+  },
+  "ChemPaperLib.Foundations.WeylInequalities.weyl_upper": {
+    "en": "For any two finite Hermitian matrices A and B of dimension d with zero-based decreasing eigenvalues and indices i and j satisfying i + j less than d, the (i + j)-th eigenvalue of A + B is at most the sum of the i-th eigenvalue of A and the j-th eigenvalue of B.",
+    "zh": "对任意两个 d 维有限 Hermite 矩阵 A 与 B（特征值按零基递减排列）及满足 i + j 小于 d 的下标 i、j，A + B 的第 (i + j) 个特征值不超过 A 的第 i 个特征值与 B 的第 j 个特征值之和。"
+  },
+  "ChemPaperLib.Foundations.WeylInequalities.eigenvalue_neg": {
+    "en": "For any finite Hermitian matrix A with zero-based decreasing eigenvalues, the i-th eigenvalue of −A equals the negation of the reverse-indexed eigenvalue of A, preserving multiplicities.",
+    "zh": "对任意特征值按零基递减排列的有限 Hermite 矩阵 A，−A 的第 i 个特征值等于 A 在反转下标处的特征值的相反数（计入重数）。"
+  },
+  "ChemPaperLib.Foundations.WeylInequalities.weyl_lower": {
+    "en": "For any two finite Hermitian matrices A and B of dimension d with zero-based decreasing eigenvalues and indices i and j satisfying d − 1 ≤ i + j, the sum of the i-th eigenvalue of A and the j-th eigenvalue of B is at most the (i + j − (d − 1))-th eigenvalue of A + B.",
+    "zh": "对任意两个 d 维有限 Hermite 矩阵 A 与 B（特征值按零基递减排列）及满足 d − 1 ≤ i + j 的下标 i、j，A 的第 i 个特征值与 B 的第 j 个特征值之和不超过 A + B 的第 (i + j − (d − 1)) 个特征值。"
+  },
+  "ChemPaperLib.Foundations.WeylInequalities.weyl_perturbation_bounds": {
+    "en": "For any two finite Hermitian matrices A and B of dimension d with decreasing eigenvalues, every k-th eigenvalue of A + B lies between the k-th eigenvalue of A plus the smallest eigenvalue of B and the k-th eigenvalue of A plus the largest eigenvalue of B.",
+    "zh": "对任意两个特征值按递减排列的 d 维有限 Hermite 矩阵 A 与 B，A + B 的每个第 k 个特征值都介于 A 的第 k 个特征值加 B 的最小特征值与加 B 的最大特征值之间。"
+  },
+  "ChemPaperLib.Foundations.WeylInequalities.weyl_monotone": {
+    "en": "For any finite Hermitian matrix A and positive semidefinite perturbation B, every ordered decreasing eigenvalue of A is less than or equal to the corresponding ordered eigenvalue of A + B.",
+    "zh": "对任意有限 Hermite 矩阵 A 与半正定扰动矩阵 B，A 的每个按递减排列的特征值均不超过 A + B 对应的特征值。"
+  },
+  "ChemPaperLib.Foundations.WeylInequalities.weyl_perturbation_norm": {
+    "en": "For any two finite Hermitian matrices A and B, the absolute difference between the k-th decreasing eigenvalue of A + B and the k-th decreasing eigenvalue of A is at most the Euclidean operator norm of B.",
+    "zh": "对任意两个有限 Hermite 矩阵 A 与 B，A + B 与 A 的第 k 个递减特征值之差的绝对值不超过 B 的欧氏算子范数。"
+  },
+  "ChemPaperLib.Foundations.WeylInequalities.operatorNorm_eq_max_abs_eigenvalue": {
+    "en": "For any finite Hermitian matrix A on a nonempty index set, its Euclidean operator norm equals the maximum of the absolute values of its decreasingly ordered eigenvalues.",
+    "zh": "对任意非空指标集上的有限 Hermite 矩阵 A，其欧氏算子范数等于所有递减排列特征值绝对值的最大值。"
+  },
+  "ChemPaperLib.Foundations.WeylInequalities.lidskii_trace": {
+    "en": "For any two finite Hermitian matrices A and B, the sum of all ordered eigenvalues of A + B equals the sum of the paired sums of the ordered eigenvalues of A and B.",
+    "zh": "对任意两个有限 Hermite 矩阵 A 与 B，A + B 的全部有序特征值之和等于 A 与 B 对应有序特征值之和的总和。"
+  },
+  "ChemPaperLib.Foundations.WeylInequalities.ky_fan_maximum": {
+    "en": "For any finite Hermitian matrix A of dimension d and any k ≤ d, the sum of the k largest eigenvalues of A is the greatest value of the sum of Rayleigh quotients over all orthonormal k-frames.",
+    "zh": "对任意 d 维有限 Hermite 矩阵 A 与任意 k ≤ d，A 的前 k 个最大特征值之和是所有标准正交 k 标架上 Rayleigh 商之和的最大值。"
+  },
+  "ChemPaperLib.Foundations.WeylInequalities.ky_fan_sum_le": {
+    "en": "For any two finite Hermitian matrices A and B of dimension d and any k ≤ d, the sum of the k largest eigenvalues of A + B is at most the sum of the k largest eigenvalues of A plus the sum of the k largest eigenvalues of B.",
+    "zh": "对任意两个 d 维有限 Hermite 矩阵 A 与 B 与任意 k ≤ d，A + B 的前 k 个最大特征值之和不超过 A 与 B 各自前 k 个最大特征值之和的和。"
+  },
+  "ChemPaperLib.Foundations.WeylInequalities.lidskii_upper_majorization": {
+    "en": "For any two finite Hermitian matrices A and B of dimension d, the decreasing eigenvalues of A + B are majorized from above by the coordinatewise sum of the decreasing eigenvalues of A and B, with prefix sums bounded for all k ≤ d and full sums equal.",
+    "zh": "对任意两个 d 维有限 Hermite 矩阵 A 与 B，A + B 的递减特征值被 A 与 B 递减特征值的逐位之和优超：对所有 k ≤ d 前缀和不超过后者，且全和相等。"
+  },
+  "ChemPaperLib.Foundations.WeylInequalities.wielandt_sum_le": {
+    "en": "For any two finite Hermitian matrices A and B and any finite subset s of eigenvalue indices, the sum of the decreasing eigenvalues of A + B over s is at most the sum of the eigenvalues of A over s plus the sum of the |s| largest eigenvalues of B.",
+    "zh": "对任意两个有限 Hermite 矩阵 A 与 B 及任意特征值下标有限子集 s，A + B 在 s 上的递减特征值之和不超过 A 在 s 上的特征值之和加上 B 的前 |s| 个最大特征值之和。"
+  },
+  "ChemPaperLib.Foundations.WeylInequalities.lidskii_lower_majorization": {
+    "en": "For any two finite Hermitian matrices A and B, the sum of oppositely paired decreasing eigenvalues λ_i(A) + λ_(rev i)(B) over every index subset s is at most the sum of the |s| largest eigenvalues of A + B, with full sums equal.",
+    "zh": "对任意两个有限 Hermite 矩阵 A 与 B，反向配对特征值 λ_i(A) + λ_(rev i)(B) 在任意下标子集 s 上的和不超过 A + B 的前 |s| 个最大特征值之和，且全和相等。"
+  },
+  "ChemPaperLib.Foundations.WeylInequalities.lidskii_lower_prefix": {
+    "en": "For any two finite Hermitian matrices A and B of dimension d and any k ≤ d, the sum of the first k oppositely paired eigenvalues λ_i(A) + λ_(rev i)(B) is at most the sum of the k largest eigenvalues of A + B.",
+    "zh": "对任意两个 d 维有限 Hermite 矩阵 A 与 B 及任意 k ≤ d，前 k 个反向配对特征值 λ_i(A) + λ_(rev i)(B) 之和不超过 A + B 的前 k 个最大特征值之和。"
+  },
+  "ChemPaperLib.Foundations.CollatzWielandt.inf_maxQuotient_eq_radius": {
+    "en": "In the Collatz-Wielandt spectral-radius theory for any finite entrywise nonnegative matrix A on a nonempty index set, the infimum of the upper Collatz-Wielandt quotient over all strictly positive vectors equals the spectral radius of A.",
+    "zh": "在非空指标集上有限非负矩阵的 Collatz-Wielandt 谱半径理论中，上 Collatz-Wielandt 商在所有严格正向量上的下确界等于矩阵 A 的谱半径。"
+  },
+  "ChemPaperLib.Foundations.CollatzWielandt.quotient_bounds": {
+    "en": "For any finite entrywise nonnegative matrix A on a nonempty index set and any strictly positive test vector x, the spectral radius of A is bounded below by the minimum Collatz-Wielandt quotient at x and bounded above by the maximum Collatz-Wielandt quotient at x.",
+    "zh": "对非空指标集上任意有限非负矩阵 A 与任意严格正测试向量 x，A 的谱半径介于 x 处的最小与最大 Collatz-Wielandt 商之间。"
+  },
+  "ChemPaperLib.Foundations.CollatzWielandt.isGreatest_supportMinQuotient": {
+    "en": "For any finite entrywise nonnegative matrix A on a nonempty index set, the spectral radius of A is the greatest element of the set of support-restricted minimum Collatz-Wielandt quotients over all nonzero nonnegative vectors.",
+    "zh": "对非空指标集上任意有限非负矩阵 A，A 的谱半径是所有非零非负向量在正支撑集上的最小 Collatz-Wielandt 商集合中的最大值。"
+  },
+  "ChemPaperLib.Foundations.CollatzWielandt.sup_supportMinQuotient_eq_radius": {
+    "en": "In the general Collatz-Wielandt lower variational formula for any finite entrywise nonnegative matrix A (including reducible matrices), the supremum of the support-restricted minimum quotient over all nonzero nonnegative vectors equals the spectral radius of A.",
+    "zh": "在适用于任意有限非负矩阵（含可约矩阵）的一般下 Collatz-Wielandt 变分公式中，所有非零非负向量在正支撑集上最小商的上确界等于矩阵 A 的谱半径。"
+  },
+  "ChemPaperLib.Foundations.CollatzWielandt.positive_eigenvector_eq_radius": {
+    "en": "For any finite entrywise nonnegative matrix A with a strictly positive eigenvector v and eigenvalue r, both the minimum and maximum Collatz-Wielandt quotients at v equal r, and r equals the spectral radius of A.",
+    "zh": "对任意拥有严格正特征向量 v 及特征值 r 的有限非负矩阵 A，v 处的最小与最大 Collatz-Wielandt 商均等于 r，且 r 等于 A 的谱半径。"
+  },
+  "ChemPaperLib.Foundations.CollatzWielandt.positive_eigenvector_extrema": {
+    "en": "For any finite entrywise nonnegative matrix A that admits a strictly positive eigenvector, the spectral radius of A is both the greatest minimum quotient and the least maximum quotient over all strictly positive vectors.",
+    "zh": "对任意存在严格正特征向量的有限非负矩阵 A，其谱半径既是所有严格正向量上最小 Collatz-Wielandt 商的最大值，也是最大 Collatz-Wielandt 商的最小值。"
+  },
+  "ChemPaperLib.Foundations.CollatzWielandt.irreducible_attainment": {
+    "en": "For any finite entrywise nonnegative irreducible matrix A, there exists a strictly positive Perron eigenvector attaining the spectral radius in both quotients, so the spectral radius is simultaneously the maximum of lower quotients and the minimum of upper quotients over strictly positive vectors.",
+    "zh": "对任意有限不可约非负矩阵 A，存在一个严格正的 Perron 特征向量使上下商均取到谱半径，从而谱半径同时是所有严格正向量上下商的最大值与上商的最小值。"
+  },
+  "ChemPaperLib.Foundations.CollatzWielandt.irreducible_quotient_formulas": {
+    "en": "For any finite entrywise nonnegative irreducible matrix A, both the supremum of the minimum Collatz-Wielandt quotient and the infimum of the maximum Collatz-Wielandt quotient over strictly positive vectors equal the spectral radius of A.",
+    "zh": "对任意有限不可约非负矩阵 A，所有严格正向量上最小 Collatz-Wielandt 商的上确界与最大 Collatz-Wielandt 商的下确界均等于 A 的谱半径。"
+  },
+  "ChemPaperLib.Foundations.CollatzWielandt.diagonal_counterexample": {
+    "en": "The 2-by-2 nonnegative reducible diagonal matrix diag(1, 0) has spectral radius 1 yet gives minimum Collatz-Wielandt quotient 0 for every strictly positive vector, so its supremum over strictly positive vectors is 0 rather than the spectral radius.",
+    "zh": "二阶非负可约对角矩阵 diag(1, 0) 的谱半径为 1，但对每个严格正向量其最小 Collatz-Wielandt 商均为 0，因此最小商在严格正向量上的上确界为 0 而非谱半径。"
+  },
+  "ChemPaperLib.Foundations.AlgebraicConnectivity.laplacian_posSemidef": {
+    "en": "For any finite undirected graph G, the graph Laplacian matrix G.laplacian is real positive semidefinite.",
+    "zh": "对任意有限无向图 G，其图 Laplacian 矩阵 G.laplacian 是实半正定矩阵。"
+  },
+  "ChemPaperLib.Foundations.AlgebraicConnectivity.laplacian_one": {
+    "en": "For any finite undirected graph G, the constant all-ones vertex vector lies in the kernel of the graph Laplacian matrix G.laplacian.",
+    "zh": "对任意有限无向图 G，全 1 常向量位于图 Laplacian 矩阵 G.laplacian 的核空间中。"
+  },
+  "ChemPaperLib.Foundations.AlgebraicConnectivity.laplacian_energy": {
+    "en": "For any finite undirected graph G and real vertex vector x, the Laplacian quadratic form x · (G.laplacian x) equals half the sum over all edges of the squared endpoint differences counted in both orientations.",
+    "zh": "对任意有限无向图 G 与实顶点向量 x，图 Laplacian 二次型 x · (G.laplacian x) 等于按两个方向计数的全部边两端点差值平方和的一半。"
+  },
+  "ChemPaperLib.Foundations.AlgebraicConnectivity.zero_multiplicity": {
+    "en": "For any finite undirected graph G, the real dimension of the kernel of the graph Laplacian equals the number of connected components of G.",
+    "zh": "对任意有限无向图 G，图 Laplacian 核空间的实维数等于图 G 的连通分量个数。"
+  },
+  "ChemPaperLib.Foundations.AlgebraicConnectivity.zero_eigenvalue_count": {
+    "en": "For any finite undirected graph G, the spectral multiplicity of 0 among the Hermitian eigenvalues of the graph Laplacian equals the number of connected components of G.",
+    "zh": "对任意有限无向图 G，零在图 Laplacian 的 Hermite 特征值谱中的重数等于图 G 的连通分量个数。"
+  },
+  "ChemPaperLib.Foundations.AlgebraicConnectivity.zero_is_eigenvalue": {
+    "en": "For any finite undirected graph G with at least two vertices, 0 is an eigenvalue of the graph Laplacian linear operator.",
+    "zh": "对任意至少有两个顶点的有限无向图 G，0 是图 Laplacian 线性算子的特征值。"
+  },
+  "ChemPaperLib.Foundations.AlgebraicConnectivity.poincare": {
+    "en": "For any finite undirected graph G with at least two vertices and any zero-sum real vertex vector x, the algebraic connectivity λ₂(G) times the squared Euclidean norm x · x is at most the Laplacian quadratic form x · (G.laplacian x).",
+    "zh": "对任意至少有两个顶点的有限无向图 G 及任意分量和为零的实顶点向量 x，代数连通度 λ₂(G) 乘以欧氏范数平方 x · x 不超过 Laplacian 二次型 x · (G.laplacian x)。"
+  },
+  "ChemPaperLib.Foundations.AlgebraicConnectivity.exists_fiedler": {
+    "en": "Every finite undirected graph G with at least two vertices admits at least one Fiedler vector (a nonzero zero-sum eigenvector for λ₂(G)).",
+    "zh": "每个至少有两个顶点的有限无向图 G 都至少存在一个 Fiedler 向量（即对应 λ₂(G) 的非零零和特征向量）。"
+  },
+  "ChemPaperLib.Foundations.AlgebraicConnectivity.rayleigh_fiedler": {
+    "en": "For any finite undirected graph G with at least two vertices, the Laplacian Rayleigh quotient of any Fiedler vector x equals the algebraic connectivity λ₂(G).",
+    "zh": "对任意至少有两个顶点的有限无向图 G，任意 Fiedler 向量 x 的 Laplacian Rayleigh 商等于代数连通度 λ₂(G)。"
+  },
+  "ChemPaperLib.Foundations.AlgebraicConnectivity.rayleigh_eq_iff_fiedler": {
+    "en": "For any finite undirected graph G with at least two vertices and any nonzero zero-sum real vertex vector x, the Laplacian Rayleigh quotient of x equals λ₂(G) if and only if x is a Fiedler vector of G.",
+    "zh": "对任意至少有两个顶点的有限无向图 G 及任意非零零和实顶点向量 x，x 的 Laplacian Rayleigh 商等于 λ₂(G) 当且仅当 x 是 G 的 Fiedler 向量。"
+  },
+  "ChemPaperLib.Foundations.AlgebraicConnectivity.rayleigh_minimum": {
+    "en": "For any finite undirected graph G with at least two vertices, the algebraic connectivity λ₂(G) is the least element of the set of Laplacian Rayleigh quotients over all nonzero zero-sum real vertex vectors.",
+    "zh": "对任意至少有两个顶点的有限无向图 G，代数连通度 λ₂(G) 是所有非零零和实顶点向量的 Laplacian Rayleigh 商集合中的最小值。"
+  },
+  "ChemPaperLib.Foundations.AlgebraicConnectivity.lambdaTwo_eq_inf": {
+    "en": "For any finite undirected graph G with at least two vertices, the algebraic connectivity λ₂(G) equals the infimum of the Laplacian Rayleigh quotient over all nonzero zero-sum real vertex vectors.",
+    "zh": "对任意至少有两个顶点的有限无向图 G，代数连通度 λ₂(G) 等于所有非零零和实顶点向量的 Laplacian Rayleigh 商的下确界。"
+  },
+  "ChemPaperLib.Foundations.AlgebraicConnectivity.connected_iff_lambdaTwo_pos": {
+    "en": "A finite undirected graph G with at least two vertices is connected if and only if its algebraic connectivity λ₂(G) is strictly positive.",
+    "zh": "至少有两个顶点的有限无向图 G 连通，当且仅当其代数连通度 λ₂(G) 严格为正。"
+  },
+  "ChemPaperLib.Foundations.AlgebraicConnectivity.lambdaTwo_mono": {
+    "en": "For any finite undirected graphs G and H on the same vertex set with at least two vertices, if the edges of G inject into those of H preserving endpoints up to orientation, then λ₂(G) ≤ λ₂(H).",
+    "zh": "对同一至少含两顶点的顶点集上的任意有限无向图 G 与 H，若 G 的边可保持端点（允许翻转方向）单射嵌入 H，则 λ₂(G) ≤ λ₂(H)。"
+  },
+  "ChemPaperLib.Foundations.AlgebraicConnectivity.spectral_cut_bound": {
+    "en": "For any finite undirected graph G with at least two vertices and any nonempty proper vertex subset s with nonempty complement sᶜ, the algebraic connectivity λ₂(G) is at most |V| / (|s| |sᶜ|) times the cut size of s.",
+    "zh": "对任意至少有两个顶点的有限无向图 G 及任意非空真顶点子集 s（补集 sᶜ 非空），代数连通度 λ₂(G) 不超过 |V| / (|s| |sᶜ|) 乘以割集大小 cutSize G s。"
+  },
+  "ChemPaperLib.Foundations.AlgebraicConnectivity.fiedler_signs": {
+    "en": "For any finite undirected graph G with at least two vertices, every Fiedler vector x takes both at least one strictly positive value and at least one strictly negative value.",
+    "zh": "对任意至少有两个顶点的有限无向图 G，每个 Fiedler 向量 x 都同时取到至少一个严格正值与至少一个严格负值。"
+  },
+  "ChemPaperLib.Foundations.AlgebraicConnectivity.fiedler_nodal_domains": {
+    "en": "For any connected finite undirected graph G with at least two vertices and any Fiedler vector x, both weak nodal subgraphs induced by vertices with x(v) ≥ 0 and by vertices with x(v) ≤ 0 are connected.",
+    "zh": "对任意至少有两个顶点的连通有限无向图 G 及任意 Fiedler 向量 x，由满足 x(v) ≥ 0 与 x(v) ≤ 0 的顶点分别诱导的两个弱节点子图均连通。"
+  },
+  "ChemPaperLib.Foundations.AlgebraicConnectivity.isFiedler_of_eigen": {
+    "en": "For any connected finite undirected graph G with at least two vertices, every nonzero eigenvector of the graph Laplacian with eigenvalue λ₂(G) is automatically orthogonal to the constants and hence a Fiedler vector.",
+    "zh": "对任意至少有两个顶点的连通有限无向图 G，图 Laplacian 对应特征值 λ₂(G) 的任意非零特征向量自动与常向量正交，从而必为 Fiedler 向量。"
+  },
+  "ChemPaperLib.Foundations.AlgebraicConnectivity.pathThree_lambdaTwo": {
+    "en": "In the algebraic connectivity benchmark for the three-vertex path graph P₃, the algebraic connectivity λ₂(P₃) equals 1.",
+    "zh": "在三顶点路径图 P₃ 的代数连通度基准算例中，代数连通度 λ₂(P₃) 等于 1。"
+  },
+  "ChemPaperLib.Foundations.AlgebraicConnectivity.pathThree_fiedler_zero": {
+    "en": "For the three-vertex path graph P₃, the canonical vector (1, 0, −1) is a Fiedler vector whose middle-vertex entry equals 0.",
+    "zh": "对三顶点路径图 P₃，典范向量 (1, 0, −1) 是 Fiedler 向量，且其中间顶点处的分量为 0。"
+  },
+  "ChemPaperLib.Foundations.AlgebraicConnectivity.pathThree_middle_zero": {
+    "en": "For the three-vertex path graph P₃, every Fiedler vector vanishes at the middle vertex.",
+    "zh": "对三顶点路径图 P₃，任意 Fiedler 向量在中间顶点处均取值为 0。"
+  },
+  "ChemPaperLib.Foundations.AlgebraicConnectivity.pathThree_cut_gap": {
+    "en": "For the three-vertex path graph P₃, the minimum normalized cut ratio 3 / (|s| |sᶜ|) · cutSize(P₃, s) over all nontrivial vertex cuts is 3/2, which strictly exceeds the algebraic connectivity λ₂(P₃).",
+    "zh": "对三顶点路径图 P₃，所有非平凡顶点割的归一化割比 3 / (|s| |sᶜ|) · cutSize(P₃, s) 的最小值为 3/2，严格大于代数连通度 λ₂(P₃)。"
+  },
+  "ChemPaperLib.Foundations.LogarithmicNorm.tendsto_measure": {
+    "en": "In any real normed unital algebra with unit of norm 1, the Dahlquist-Lozinskii difference quotient (‖1 + h A‖ − 1)/h converges to the logarithmic norm measure(A) as h approaches 0 from above.",
+    "zh": "在单位元范数为 1 的任意实赋范含幺代数中，当 h 从右侧趋于 0 时，Dahlquist-Lozinskii 差商 (‖1 + h A‖ − 1)/h 收敛于对数范数 measure(A)。"
+  },
+  "ChemPaperLib.Foundations.LogarithmicNorm.abs_measure_le": {
+    "en": "In any real normed unital algebra with unit of norm 1, the absolute value of the logarithmic norm of any element A is at most the norm ‖A‖.",
+    "zh": "在单位元范数为 1 的任意实赋范含幺代数中，任意元素 A 的对数范数的绝对值不超过其范数 ‖A‖。"
+  },
+  "ChemPaperLib.Foundations.LogarithmicNorm.measure_smul": {
+    "en": "In any real normed unital algebra with unit of norm 1, the logarithmic norm is positively homogeneous: measure(a A) = a · measure(A) for every real scalar a ≥ 0.",
+    "zh": "在单位元范数为 1 的任意实赋范含幺代数中，对数范数满足正齐次性：对任意非负实标量 a ≥ 0，有 measure(a A) = a · measure(A)。"
+  },
+  "ChemPaperLib.Foundations.LogarithmicNorm.measure_add_le": {
+    "en": "In any real normed unital algebra with unit of norm 1, the logarithmic norm is subadditive: measure(A + B) ≤ measure(A) + measure(B) for all elements A and B.",
+    "zh": "在单位元范数为 1 的任意实赋范含幺代数中，对数范数满足次可加性：对任意元素 A、B，有 measure(A + B) ≤ measure(A) + measure(B)。"
+  },
+  "ChemPaperLib.Foundations.LogarithmicNorm.measure_scalar_one": {
+    "en": "In any real normed unital algebra with unit of norm 1, the logarithmic norm of any real scalar multiple c · 1 of the identity equals c.",
+    "zh": "在单位元范数为 1 的任意实赋范含幺代数中，单位元的任意实标量倍 c · 1 的对数范数等于 c。"
+  },
+  "ChemPaperLib.Foundations.LogarithmicNorm.measure_add_scalar_one": {
+    "en": "In any real normed unital algebra with unit of norm 1, shifting an element A by c · 1 shifts its logarithmic norm additively: measure(A + c · 1) = measure(A) + c for every real c.",
+    "zh": "在单位元范数为 1 的任意实赋范含幺代数中，将元素 A 平移 c · 1 会使其对数范数相应平移：对任意实数 c，有 measure(A + c · 1) = measure(A) + c。"
+  },
+  "ChemPaperLib.Foundations.LogarithmicNorm.solution_upper": {
+    "en": "In Dahlquist's upper evolution bound for a continuous linear operator A on a nontrivial real normed space, any trajectory x solving x′(s) = A(x(s)) with one-sided derivatives on the closed interval [0, t] (t ≥ 0) satisfies ‖x(t)‖ ≤ exp(t · measure(A)) ‖x(0)‖.",
+    "zh": "在非平凡实赋范空间上有界线性算子 A 的 Dahlquist 演化上界中，任意在闭区间 [0, t]（t ≥ 0）上以单侧导数满足 x′(s) = A(x(s)) 的轨线 x 均满足 ‖x(t)‖ ≤ exp(t · measure(A)) ‖x(0)‖。"
+  },
+  "ChemPaperLib.Foundations.LogarithmicNorm.solution_lower": {
+    "en": "In Dahlquist's lower evolution bound for a continuous linear operator A on a nontrivial real normed space, any trajectory x solving x′(s) = A(x(s)) on the closed interval [0, t] (t ≥ 0) satisfies exp(−t · measure(−A)) ‖x(0)‖ ≤ ‖x(t)‖.",
+    "zh": "在非平凡实赋范空间上有界线性算子 A 的 Dahlquist 演化下界中，任意在闭区间 [0, t]（t ≥ 0）上满足 x′(s) = A(x(s)) 的轨线 x 均满足 exp(−t · measure(−A)) ‖x(0)‖ ≤ ‖x(t)‖。"
+  },
+  "ChemPaperLib.Foundations.LogarithmicNorm.norm_exp_le": {
+    "en": "In any complete real normed unital algebra with unit of norm 1, the norm of the exponential exp(t A) is at most exp(t · measure(A)) for every real t ≥ 0.",
+    "zh": "在单位元范数为 1 的任意完备实赋范含幺代数中，对任意非负实数 t ≥ 0，指数算子 exp(t A) 的范数不超过 exp(t · measure(A))。"
+  },
+  "ChemPaperLib.Foundations.LogarithmicNorm.strict_contraction": {
+    "en": "In any complete real normed unital algebra with unit of norm 1, whenever the logarithmic norm measure(A) is strictly negative and t is strictly positive, ‖exp(t A)‖ is at most exp(t · measure(A)) which is strictly less than 1.",
+    "zh": "在单位元范数为 1 的任意完备实赋范含幺代数中，只要对数范数 measure(A) 严格为负且 t 严格为正，则 ‖exp(t A)‖ 不超过 exp(t · measure(A)) 且该上界严格小于 1。"
+  },
+  "ChemPaperLib.Foundations.LogarithmicNorm.solution_tendsto_zero": {
+    "en": "For a continuous linear operator A with strictly negative logarithmic norm on a nontrivial real normed space, every trajectory solving x′(s) = A(x(s)) on the closed ray [0, ∞) converges to 0 as time tends to positive infinity.",
+    "zh": "对非平凡实赋范空间上对数范数严格为负的有界线性算子 A，任意在半闭射线 [0, ∞) 上满足 x′(s) = A(x(s)) 的轨线当时间趋于正无穷时收敛于 0。"
+  },
+  "ChemPaperLib.Foundations.LogarithmicNorm.eigenvalue_re_le": {
+    "en": "For any continuous complex-linear operator A on a nontrivial complex normed space, the real part of every complex eigenvalue of A is at most the logarithmic norm measure(A).",
+    "zh": "对非平凡复赋范空间上任意有界复线性算子 A，A 的每个复特征值的实部不超过其对数范数 measure(A)。"
+  },
+  "ChemPaperLib.Foundations.LogarithmicNorm.euler_norm_sq": {
+    "en": "For any continuous linear operator A on a nontrivial real inner product space, any vector x, and any real step size h, the squared norm of the Euler step (1 + h A) x equals ‖x‖² + 2 h (x, A x) + h² ‖A x‖².",
+    "zh": "对非平凡实内积空间上任意有界线性算子 A、任意向量 x 与任意实步长 h，欧拉步 (1 + h A) x 的欧氏范数平方等于 ‖x‖² + 2 h (x, A x) + h² ‖A x‖²。"
+  },
+  "ChemPaperLib.Foundations.LogarithmicNorm.measure_eq_rayleigh": {
+    "en": "For any continuous linear operator A on a nontrivial real inner product space, the Euclidean logarithmic norm measure(A) equals the supremum of the quadratic form (x, A x) over the unit sphere.",
+    "zh": "对非平凡实内积空间上任意有界线性算子 A，其欧氏对数范数 measure(A) 等于二次型 (x, A x) 在单位球面上的上确界。"
+  },
+  "ChemPaperLib.Foundations.LogarithmicNorm.measure_isGreatest_symmetricPart": {
+    "en": "For any finite real square matrix A on a nonempty index set, its Euclidean logarithmic norm is the greatest real eigenvalue of its symmetric part (A + Aᵀ)/2.",
+    "zh": "对非空指标集上任意有限实方阵 A，其欧氏对数范数是其对称部分 (A + Aᵀ)/2 的最大实特征值。"
+  },
+  "ChemPaperLib.Foundations.LogarithmicNorm.measure_linfty": {
+    "en": "For any finite real square matrix A on a nonempty index set equipped with the ℓ∞ operator norm, its logarithmic norm equals the maximum over rows i of the signed diagonal entry A_ii plus the sum of absolute off-diagonal entries |A_ij| (j ≠ i).",
+    "zh": "对非空指标集上赋 ℓ∞ 算子范数的任意有限实方阵 A，其对数范数等于各行 i 的带符号对角元 A_ii 加上非对角元绝对值之和 |A_ij|（j ≠ i）的最大值。"
+  },
+  "ChemPaperLib.Foundations.LogarithmicNorm.measure_l1": {
+    "en": "For any finite real square matrix A on a nonempty index set, its ℓ¹ logarithmic norm (expressed as the ℓ∞ logarithmic norm of Aᵀ) equals the maximum over columns j of the signed diagonal entry A_jj plus the sum of absolute off-diagonal entries |A_ij| (i ≠ j).",
+    "zh": "对非空指标集上任意有限实方阵 A，其 ℓ¹ 对数范数（即转置矩阵 Aᵀ 的 ℓ∞ 对数范数）等于各列 j 的带符号对角元 A_jj 加上非对角元绝对值之和 |A_ij|（i ≠ j）的最大值。"
+  },
+  "ChemPaperLib.Foundations.HoffmanWielandt.overlap_doublyStochastic": {
+    "en": "In the Hoffman-Wielandt spectral coupling framework for any two finite unitary matrices U and V, the matrix of squared transition moduli |(U* V)_ij|² is doubly stochastic.",
+    "zh": "在 Hoffman-Wielandt 谱耦合框架中，对任意两个有限酉矩阵 U 与 V，由过渡矩阵元素模平方 |(U* V)_ij|² 构成的矩阵是双随机矩阵。"
+  },
+  "ChemPaperLib.Foundations.HoffmanWielandt.trace_mul_eq_overlap_sum": {
+    "en": "For any two finite Hermitian matrices A and B, the trace of A B equals the overlap-weighted double sum of products of the real eigenvalues of A and B using the squared unitary eigenbasis overlap matrix.",
+    "zh": "对任意两个有限 Hermite 矩阵 A 与 B，乘积 A B 的迹等于以酉特征基模平方重叠矩阵为权重的 A 与 B 实特征值乘积的二重和。"
+  },
+  "ChemPaperLib.Foundations.HoffmanWielandt.frobenius_sq_eq_overlap_sum": {
+    "en": "For any two finite Hermitian matrices A and B, the squared Frobenius distance ‖A − B‖² equals the overlap-weighted double sum of squared eigenvalue differences (λ_i(A) − λ_j(B))² across their unitary eigenbases.",
+    "zh": "对任意两个有限 Hermite 矩阵 A 与 B，Frobenius 距离平方 ‖A − B‖² 等于以两酉特征基重叠矩阵为权重的特征值差平方 (λ_i(A) − λ_j(B))² 的二重和。"
+  },
+  "ChemPaperLib.Foundations.HoffmanWielandt.doublyStochastic_rearrangement": {
+    "en": "In the Hoffman-Wielandt rearrangement inequality for any finite doubly stochastic matrix D and any two real lists f and g varying in the same order (Monovary f g), the D-weighted product sum is at most the diagonal sum of f_i g_i.",
+    "zh": "在 Hoffman-Wielandt 重排不等式中，对任意有限双随机矩阵 D 及任意两个同序变化的实数组 f、g（Monovary f g），以 D 加权的乘积二重和不超过对角乘积和 ∑ f_i g_i。"
+  },
+  "ChemPaperLib.Foundations.HoffmanWielandt.doublyStochastic_maximum": {
+    "en": "For any two finite real lists f and g varying in the same order (Monovary f g), the diagonal product sum ∑ f_i g_i is the greatest value of the doubly-stochastic-weighted product sum over all doubly stochastic matrices, including on an empty index set.",
+    "zh": "对任意两个同序变化的有限实数组 f、g（Monovary f g），对角乘积和 ∑ f_i g_i 是所有双随机矩阵加权乘积和集合中的最大值（含空指标集情形）。"
+  },
+  "ChemPaperLib.Foundations.HoffmanWielandt.optimal_matching": {
+    "en": "For any two finite Hermitian matrices A and B and any permutation σ of the spectrum indices, pairing their ascending eigenvalues in identical order minimizes the sum of squared eigenvalue displacements among all permutations.",
+    "zh": "对任意两个有限 Hermite 矩阵 A 与 B 及任意谱下标置换 σ，将两者的升序特征值按相同顺序配对在所有置换中使特征值位移平方和达到最小。"
+  },
+  "ChemPaperLib.Foundations.HoffmanWielandt.hoffman_wielandt_sq": {
+    "en": "In the squared Hoffman-Wielandt inequality for any two finite Hermitian matrices A and B, the sum of squared differences between their ascendingly ordered eigenvalues is at most the squared Frobenius norm ‖A − B‖².",
+    "zh": "在任意两个有限 Hermite 矩阵 A 与 B 的平方 Hoffman-Wielandt 不等式中，两者升序特征值之差的平方和不超过 Frobenius 范数平方 ‖A − B‖²。"
+  },
+  "ChemPaperLib.Foundations.HoffmanWielandt.hoffman_wielandt_eq_iff": {
+    "en": "In the squared Hoffman-Wielandt bound for finite Hermitian matrices A and B, equality holds if and only if their eigenbasis overlap matrix is a convex combination of permutation matrices whose positively weighted permutations all pair the eigenvalues of A and B in the same order.",
+    "zh": "在有限 Hermite 矩阵 A 与 B 的平方 Hoffman-Wielandt 界中，等号成立当且仅当两者的特征基重叠矩阵可表示为置换矩阵的凸组合，且所有正权重置换均使 A 与 B 的特征值同序配对。"
+  },
+  "ChemPaperLib.Foundations.HoffmanWielandt.hoffman_wielandt": {
+    "en": "In the Hoffman-Wielandt perturbation bound for any two finite Hermitian matrices A and B, the Euclidean distance between their ascendingly sorted spectra is at most the Frobenius distance ‖A − B‖.",
+    "zh": "在任意两个有限 Hermite 矩阵 A 与 B 的 Hoffman-Wielandt 扰动界中，两者升序特征值谱之间的欧氏距离不超过矩阵的 Frobenius 距离 ‖A − B‖。"
+  },
+  "ChemPaperLib.Foundations.HoffmanWielandt.sortedSpectrum_lipschitz": {
+    "en": "In the Hoffman-Wielandt spectral stability theorem, the map sending a finite Hermitian matrix to its ascendingly sorted Euclidean spectrum is 1-Lipschitz with respect to the Frobenius metric.",
+    "zh": "在 Hoffman-Wielandt 谱稳定性定理中，将有限 Hermite 矩阵映为其升序欧氏特征值谱的映射关于 Frobenius 度量是 1-Lipschitz 连续的。"
+  },
+  "ChemPaperLib.Foundations.HoffmanWielandt.weyl_coordinate_bound": {
+    "en": "For any two finite Hermitian matrices A and B and any spectrum index i, the absolute difference between their i-th ascending eigenvalues is at most the Euclidean operator norm of A − B.",
+    "zh": "对任意两个有限 Hermite 矩阵 A 与 B 及任意谱下标 i，两者第 i 个升序特征值之差的绝对值不超过 A − B 的欧氏算子范数。"
+  }
+}

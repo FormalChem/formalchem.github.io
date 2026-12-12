@@ -1,0 +1,478 @@
+{
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.ofNetwork_iso": {
+    "en": "In the symmetric monoidal category of open reaction networks, any boundary-preserving isomorphism between two open networks N and M from A to B descends to equality of their arrows.",
+    "zh": "在开放反应网络的对称幺半群范畴中，从边界 A 到 B 的两个开放网络 N 与 M 之间任意保边界同构都会导出它们对应态射的相等。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.multiplication_assoc": {
+    "en": "In the symmetric monoidal category of open reaction networks, the Frobenius multiplication on every boundary object X is associative up to the monoidal associator.",
+    "zh": "在开放反应网络的对称幺半群范畴中，任意边界对象 X 上的 Frobenius 乘法在幺半群结合子意义下满足结合律。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.multiplication_left_unit": {
+    "en": "In the symmetric monoidal category of open reaction networks, composing the Frobenius unit on the left factor with the multiplication on boundary object X equals the left unitor isomorphism.",
+    "zh": "在开放反应网络的对称幺半群范畴中，在左因子上施加 Frobenius 单位再与边界对象 X 的乘法复合，等于左单位子同构。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.multiplication_right_unit": {
+    "en": "In the symmetric monoidal category of open reaction networks, composing the Frobenius unit on the right factor with the multiplication on boundary object X equals the right unitor isomorphism.",
+    "zh": "在开放反应网络的对称幺半群范畴中，在右因子上施加 Frobenius 单位再与边界对象 X 的乘法复合，等于右单位子同构。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.multiplication_comm": {
+    "en": "In the symmetric monoidal category of open reaction networks, precomposing the Frobenius multiplication on boundary object X with the symmetry braiding leaves the multiplication unchanged.",
+    "zh": "在开放反应网络的对称幺半群范畴中，在边界对象 X 的 Frobenius 乘法前复合对称编织态射后乘法保持不变。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.comultiplication_assoc": {
+    "en": "In the symmetric monoidal category of open reaction networks, the Frobenius comultiplication on every boundary object X is coassociative up to the monoidal associator.",
+    "zh": "在开放反应网络的对称幺半群范畴中，任意边界对象 X 上的 Frobenius 余乘法在幺半群结合子意义下满足余结合律。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.comultiplication_left_counit": {
+    "en": "In the symmetric monoidal category of open reaction networks, postcomposing the Frobenius comultiplication on boundary object X with the counit on the left factor equals the inverse left unitor.",
+    "zh": "在开放反应网络的对称幺半群范畴中，在边界对象 X 的 Frobenius 余乘法之后于左因子上复合余单位，等于左单位子的逆。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.comultiplication_right_counit": {
+    "en": "In the symmetric monoidal category of open reaction networks, postcomposing the Frobenius comultiplication on boundary object X with the counit on the right factor equals the inverse right unitor.",
+    "zh": "在开放反应网络的对称幺半群范畴中，在边界对象 X 的 Frobenius 余乘法之后于右因子上复合余单位，等于右单位子的逆。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.comultiplication_comm": {
+    "en": "In the symmetric monoidal category of open reaction networks, postcomposing the Frobenius comultiplication on boundary object X with the symmetry braiding leaves the comultiplication unchanged.",
+    "zh": "在开放反应网络的对称幺半群范畴中，在边界对象 X 的 Frobenius 余乘法之后复合对称编织态射后余乘法保持不变。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.special": {
+    "en": "In the symmetric monoidal category of open reaction networks, the Frobenius structure on every boundary object X is special, meaning comultiplication followed by multiplication equals the identity arrow on X.",
+    "zh": "在开放反应网络的对称幺半群范畴中，任意边界对象 X 上的 Frobenius 结构满足特殊律，即先余乘法再乘法等于 X 上的恒等态射。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.frobenius_left": {
+    "en": "In the symmetric monoidal category of open reaction networks, every boundary object X satisfies the left Frobenius law equating comultiplication on the left factor, reassociation, and multiplication on the right factor with multiplication followed by comultiplication.",
+    "zh": "在开放反应网络的对称幺半群范畴中，任意边界对象 X 满足左 Frobenius 律，即左因子余乘法、结合子与右因子乘法的复合等于先乘法再余乘法。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.frobenius_right": {
+    "en": "In the symmetric monoidal category of open reaction networks, every boundary object X satisfies the right Frobenius law equating comultiplication on the right factor, inverse reassociation, and multiplication on the left factor with multiplication followed by comultiplication.",
+    "zh": "在开放反应网络的对称幺半群范畴中，任意边界对象 X 满足右 Frobenius 律，即右因子余乘法、逆结合子与左因子乘法的复合等于先乘法再余乘法。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.arrow_eq_iff": {
+    "en": "In the symmetric monoidal category of open reaction networks, two open-network cospans N and M from A to B represent the same arrow if and only if there exists a boundary-fixing relabeling isomorphism between them.",
+    "zh": "在开放反应网络的对称幺半群范畴中，从 A 到 B 的两个开放网络 cospan N 与 M 表示同一态射，当且仅当它们之间存在保持两端边界不变的重标记同构。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.ofNetwork_comp": {
+    "en": "Embedding open reaction networks with embedded boundaries into the symmetric monoidal category of open reaction networks preserves serial composition along a shared boundary Y.",
+    "zh": "将带嵌入边界的开放反应网络嵌入到开放反应网络的对称幺半群范畴中，保持沿共享边界 Y 的串行复合。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.ofNetwork_identity": {
+    "en": "Embedding the identity open reaction network on boundary object X into the symmetric monoidal category of open reaction networks yields the categorical identity arrow on X.",
+    "zh": "将边界对象 X 上的恒等开放反应网络嵌入到开放反应网络的对称幺半群范畴中，得到 X 上的范畴恒等态射。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.ofNetwork_tensor": {
+    "en": "Embedding open reaction networks with embedded boundaries into the symmetric monoidal category of open reaction networks preserves parallel tensor composition.",
+    "zh": "将带嵌入边界的开放反应网络嵌入到开放反应网络的对称幺半群范畴中，保持并行张量复合。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.pentagon": {
+    "en": "In the symmetric monoidal category of open reaction networks, the monoidal associator satisfies the pentagon coherence identity for every quadruple of boundary objects W, X, Y, and Z.",
+    "zh": "在开放反应网络的对称幺半群范畴中，幺半群结合子对任意四个边界对象 W、X、Y、Z 满足五边形相干恒等式。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.triangle": {
+    "en": "In the symmetric monoidal category of open reaction networks, the associator and left and right unitors satisfy the triangle coherence identity for every pair of boundary objects X and Y.",
+    "zh": "在开放反应网络的对称幺半群范畴中，结合子与左右单位子对任意一对边界对象 X、Y 满足三角形相干恒等式。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.hexagon_forward": {
+    "en": "In the symmetric monoidal category of open reaction networks, the associator and symmetry braiding satisfy the forward hexagon coherence identity for every triple of boundary objects X, Y, and Z.",
+    "zh": "在开放反应网络的对称幺半群范畴中，结合子与对称编织对任意三个边界对象 X、Y、Z 满足正向六边形相干恒等式。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.hexagon_reverse": {
+    "en": "In the symmetric monoidal category of open reaction networks, the inverse associator and symmetry braiding satisfy the reverse hexagon coherence identity for every triple of boundary objects X, Y, and Z.",
+    "zh": "在开放反应网络的对称幺半群范畴中，逆结合子与对称编织对任意三个边界对象 X、Y、Z 满足反向六边形相干恒等式。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.symmetry": {
+    "en": "In the symmetric monoidal category of open reaction networks, composing the braiding from X ⊗ Y to Y ⊗ X with the braiding from Y ⊗ X to X ⊗ Y equals the identity arrow on X ⊗ Y.",
+    "zh": "在开放反应网络的对称幺半群范畴中，从 X ⊗ Y 到 Y ⊗ X 的编织态射与从 Y ⊗ X 到 X ⊗ Y 的编织态射复合等于 X ⊗ Y 上的恒等态射。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.multiplication_tensor": {
+    "en": "In the symmetric monoidal category of open reaction networks, the Frobenius multiplication on a tensor product X ⊗ Y equals the canonical middle-four interchange followed by the tensor product of the multiplications on X and Y.",
+    "zh": "在开放反应网络的对称幺半群范畴中，张量积 X ⊗ Y 上的 Frobenius 乘法等于典范中间四元交换态射与 X、Y 上各自乘法之张量积的复合。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.comultiplication_tensor": {
+    "en": "In the symmetric monoidal category of open reaction networks, the Frobenius comultiplication on a tensor product X ⊗ Y equals the tensor product of the comultiplications on X and Y followed by the inverse middle-four interchange.",
+    "zh": "在开放反应网络的对称幺半群范畴中，张量积 X ⊗ Y 上的 Frobenius 余乘法等于 X、Y 上各自余乘法之张量积与逆中间四元交换态射的复合。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.unit_tensor": {
+    "en": "In the symmetric monoidal category of open reaction networks, the Frobenius unit on a tensor product X ⊗ Y equals the inverse left unitor on the monoidal unit followed by the tensor product of the units on X and Y.",
+    "zh": "在开放反应网络的对称幺半群范畴中，张量积 X ⊗ Y 上的 Frobenius 单位等于幺半群单位上的逆左单位子与 X、Y 上各自单位之张量积的复合。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.counit_tensor": {
+    "en": "In the symmetric monoidal category of open reaction networks, the Frobenius counit on a tensor product X ⊗ Y equals the tensor product of the counits on X and Y followed by the left unitor on the monoidal unit.",
+    "zh": "在开放反应网络的对称幺半群范畴中，张量积 X ⊗ Y 上的 Frobenius 余单位等于 X、Y 上各自余单位之张量积与幺半群单位上左单位子的复合。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.unit_empty": {
+    "en": "In the symmetric monoidal category of open reaction networks, the Frobenius unit on the empty monoidal unit object equals the identity arrow on that monoidal unit.",
+    "zh": "在开放反应网络的对称幺半群范畴中，空幺半群单位对象上的 Frobenius 单位等于该幺半群单位上的恒等态射。"
+  },
+  "ChemPaperLib.Composition.SymmetricMonoidalNetworks.counit_empty": {
+    "en": "In the symmetric monoidal category of open reaction networks, the Frobenius counit on the empty monoidal unit object equals the identity arrow on that monoidal unit.",
+    "zh": "在开放反应网络的对称幺半群范畴中，空幺半群单位对象上的 Frobenius 余单位等于该幺半群单位上的恒等态射。"
+  },
+  "ChemPaperLib.Composition.PlaceInvariants.isLeftKernel_intCast_iff": {
+    "en": "For a finite Petri net N and any integer place-weight vector w, casting w to rational weights gives a left kernel vector of the rational incidence matrix if and only if w is an integer P-invariant of N.",
+    "zh": "对于有限 Petri 网 N 与任意整数库所权重向量 w，将 w 嵌入有理数后落入有理关联矩阵的左核，当且仅当 w 是 N 的整数 P 不变量。"
+  },
+  "ChemPaperLib.Composition.PlaceInvariants.weightedMass_fire_change": {
+    "en": "In a finite Petri net N, firing a single transition t from marking m to marking n changes the rational weighted species mass of y by the t-th entry of y multiplied on the right by the rational incidence matrix.",
+    "zh": "在有限 Petri 网 N 中，从标识 m 激发单个变迁 t 到达标识 n 时，权重向量 y 对应的有理加权物种质量改变量等于 y 右乘有理关联矩阵后的第 t 个分量。"
+  },
+  "ChemPaperLib.Composition.PlaceInvariants.weightedMass_fire": {
+    "en": "In a finite Petri net N, if a rational weight vector y lies in the left kernel of the rational incidence matrix, then every single transition firing from marking m to n preserves the weighted mass of y.",
+    "zh": "在有限 Petri 网 N 中，若有理权重向量 y 位于有理关联矩阵的左核内，则从标识 m 到 n 的任意单步变迁激发都保持 y 的加权质量不变。"
+  },
+  "ChemPaperLib.Composition.PlaceInvariants.weightedMass_fires": {
+    "en": "In a finite Petri net N, if a rational weight vector y lies in the left kernel of the rational incidence matrix, then every executable transition sequence from marking m to n preserves the weighted mass of y.",
+    "zh": "在有限 Petri 网 N 中，若有理权重向量 y 位于有理关联矩阵的左核内，则从标识 m 到 n 的任意可执行变迁序列都保持 y 的加权质量不变。"
+  },
+  "ChemPaperLib.Composition.PlaceInvariants.weightedMass_reachable": {
+    "en": "In a finite Petri net N, if a rational weight vector y lies in the left kernel of the rational incidence matrix, then any marking n reachable from m has the same weighted mass under y as m.",
+    "zh": "在有限 Petri 网 N 中，若有理权重向量 y 位于有理关联矩阵的左核内，则任意可从 m 到达的标识 n 在 y 下的加权质量都等于 m 的加权质量。"
+  },
+  "ChemPaperLib.Composition.PlaceInvariants.IsPSemiflow.conserved": {
+    "en": "In a finite Petri net N, any rational P-semiflow y (nonnegative, nonzero left kernel vector) assigns the same weighted species mass to every marking n reachable from an initial marking m.",
+    "zh": "在有限 Petri 网 N 中，任意有理 P 半流 y（非负、非零的左核向量）对所有可从初始标识 m 到达的标识 n 赋予相同的加权物种质量。"
+  },
+  "ChemPaperLib.Composition.PlaceInvariants.isLeftKernel_iff_conserved": {
+    "en": "For a finite Petri net N and rational place-weight vector y, y belongs to the left kernel of the rational incidence matrix if and only if the weighted mass of y is conserved across all pairs of markings a and b with b reachable from a.",
+    "zh": "对于有限 Petri 网 N 与有理库所权重向量 y，y 属于有理关联矩阵的左核，当且仅当对任意满足 b 可从 a 到达的标识对 a 与 b，y 的加权质量都守恒。"
+  },
+  "ChemPaperLib.Composition.PlaceInvariants.conservationSpace_eq_ker": {
+    "en": "For a finite Petri net N, the rational conservation space of place weights orthogonal to all transition columns equals the linear-map kernel of the transposed rational incidence matrix.",
+    "zh": "对于有限 Petri 网 N，与所有变迁列正交的有理库所权重守恒空间等于转置有理关联矩阵所诱导线性映射的核。"
+  },
+  "ChemPaperLib.Composition.PlaceInvariants.finrank_conservationSpace_add_rank": {
+    "en": "For a finite Petri net N over a finite place set P, the rational dimension of the conservation space plus the rank of the rational incidence matrix equals the cardinality of P.",
+    "zh": "对于定义在有限库所集 P 上的有限 Petri 网 N，守恒空间的有理维数加上有理关联矩阵的秩等于库所集 P 的基数。"
+  },
+  "ChemPaperLib.Composition.PlaceInvariants.conservative_iff_positive_leftKernel": {
+    "en": "A finite Petri net N is conservative if and only if there exists a strictly positive rational place-weight vector y lying in the left kernel of its rational incidence matrix.",
+    "zh": "有限 Petri 网 N 是守恒的，当且仅当存在一个严格正的有理库所权重向量 y 落入其有理关联矩阵的左核。"
+  },
+  "ChemPaperLib.Composition.PlaceInvariants.reachable_place_le": {
+    "en": "In a finite Petri net N with a strictly positive rational left kernel vector y, for every marking n reachable from m and every place p, the token count n(p) is ≤ the initial weighted mass of m divided by y(p).",
+    "zh": "在具有严格正有理左核向量 y 的有限 Petri 网 N 中，对任意可从 m 到达的标识 n 及任意库所 p，令牌数 n(p) ≤ 初始标识 m 的加权质量除以 y(p)。"
+  },
+  "ChemPaperLib.Composition.PlaceInvariants.IsConservative.structurallyBounded": {
+    "en": "Every conservative finite Petri net N is structurally bounded, admitting a single natural-number upper bound on all place token counts across all markings reachable from any given initial marking.",
+    "zh": "每个守恒的有限 Petri 网 N 都是结构有界的，即对任意给定初始标识，存在统一的自然数上界约束所有可达标识中各库所的令牌数。"
+  },
+  "ChemPaperLib.Composition.PlaceInvariants.modelAssumptions_bridge": {
+    "en": "Under the place-invariant ModelAssumptions record (a finite Petri net, an observed marking reachable from an initial marking, and a strictly positive balanced rational weight vector), the observed marking preserves the initial weighted mass and every place count is ≤ the initial weighted mass divided by that place's weight.",
+    "zh": "在库所不变量 ModelAssumptions 前提记录（有限 Petri 网、可从初始标识到达的观测标识以及严格正的平衡有理权重向量）下，观测标识保持初始加权质量，且每个库所的令牌数 ≤ 初始加权质量除以该库所权重。"
+  },
+  "ChemPaperLib.Composition.PlaceInvariants.modelAssumptions_nonempty": {
+    "en": "The place-invariant ModelAssumptions record is inhabited on single-place, single-transition finite Petri nets.",
+    "zh": "单库所、单变迁有限 Petri 网上的库所不变量 ModelAssumptions 前提记录非空。"
+  },
+  "ChemPaperLib.Composition.TInvariants.mem_integerKernel_iff": {
+    "en": "For a finite Petri net N and any integer transition vector x, membership of x in the integer kernel submodule of the incidence matrix holds if and only if x is a T-invariant of N.",
+    "zh": "对于有限 Petri 网 N 与任意整数变迁向量 x，x 属于关联矩阵的整数核子模，当且仅当 x 是 N 的 T 不变量。"
+  },
+  "ChemPaperLib.Composition.TInvariants.stateEquation": {
+    "en": "In a finite Petri net N, along any executable transition sequence σ taking marking m to n, the signed marking of n equals the signed marking of m plus the incidence matrix applied to the integer Parikh count vector of σ.",
+    "zh": "在有限 Petri 网 N 中，沿任意从标识 m 激发到 n 的可执行变迁序列 σ，标识 n 的带符号向量等于标识 m 的带符号向量加上关联矩阵作用于 σ 的整数 Parikh 计数向量。"
+  },
+  "ChemPaperLib.Composition.TInvariants.reachable_stateEquation": {
+    "en": "In a finite Petri net N, whenever marking n is reachable from m, there exists an executable firing sequence σ from m to n satisfying the signed Petri net state equation with the integer Parikh vector of σ.",
+    "zh": "在有限 Petri 网 N 中，只要标识 n 可从 m 到达，就存在一条从 m 到 n 的可执行激发序列 σ，使得标识差满足以 σ 的整数 Parikh 向量表示的带符号状态方程。"
+  },
+  "ChemPaperLib.Composition.TInvariants.cycle_isTInvariant": {
+    "en": "In a finite Petri net N, the integer Parikh count vector of any executable cyclic firing sequence σ returning from marking m to m is a T-invariant of N.",
+    "zh": "在有限 Petri 网 N 中，任意从标识 m 出发并回到 m 的可执行循环激发序列 σ，其整数 Parikh 计数向量都是 N 的 T 不变量。"
+  },
+  "ChemPaperLib.Composition.TInvariants.parikh_firingWord": {
+    "en": "For any natural-number transition multiplicity vector x in a finite Petri net, the Parikh count vector of the canonical firing word built from x equals x.",
+    "zh": "在有限 Petri 网中，对任意自然数变迁重数向量 x，由 x 构造的典范激发词的 Parikh 计数向量恰好等于 x。"
+  },
+  "ChemPaperLib.Composition.TInvariants.fires_from_input": {
+    "en": "For any finite Petri net N and transition sequence σ, starting from the marking obtained by applying the input matrix of N to the Parikh vector of σ allows σ to execute completely to some marking n.",
+    "zh": "对任意有限 Petri 网 N 与变迁序列 σ，从输入矩阵作用于 σ 的 Parikh 向量所得标识出发，序列 σ 必可按顺序完整激发至某一标识 n。"
+  },
+  "ChemPaperLib.Composition.TInvariants.fires_firingWord_of_invariant": {
+    "en": "For any finite Petri net N and natural-number transition count vector x whose integer cast is a T-invariant, the canonical firing word of x executes as an explicit cycle starting and ending at the marking N.input applied to x.",
+    "zh": "对任意有限 Petri 网 N 及整数嵌入后为 T 不变量的自然数变迁计数向量 x，x 的典范激发词从标识 N.input 乘以 x 出发执行一个显式循环并回到同一标识。"
+  },
+  "ChemPaperLib.Composition.TInvariants.cyclicallyRealizable_iff": {
+    "en": "In a finite Petri net N, a natural-number transition count vector x is cyclically realizable by a returning firing sequence if and only if its integer cast is a T-invariant of N.",
+    "zh": "在有限 Petri 网 N 中，自然数变迁计数向量 x 可被某条回到起点的循环激发序列实现，当且仅当其整数嵌入是 N 的 T 不变量。"
+  },
+  "ChemPaperLib.Composition.TInvariants.isTSemiflow_iff_nonempty_cycle": {
+    "en": "In a finite Petri net N, an integer transition vector x is a T-semiflow if and only if there exist a marking m and a nonempty cyclic firing sequence σ from m to m whose integer Parikh vector equals x.",
+    "zh": "在有限 Petri 网 N 中，整数变迁向量 x 是 T 半流，当且仅当存在标识 m 与非空循环激发序列 σ（从 m 回到 m），使 σ 的整数 Parikh 向量等于 x。"
+  },
+  "ChemPaperLib.Composition.TInvariants.consistent_iff_positive_integer_kernel": {
+    "en": "A finite Petri net N is consistent (admitting a single cyclic firing sequence containing every transition) if and only if there exists a strictly positive integer T-invariant vector x of N.",
+    "zh": "有限 Petri 网 N 是一致的（存在包含全部变迁的单一循环激发序列），当且仅当 N 存在严格正的整数 T 不变量向量 x。"
+  },
+  "ChemPaperLib.Composition.TInvariants.consistent_iff_positive_rational_kernel": {
+    "en": "A finite Petri net N is consistent if and only if there exists a strictly positive rational transition vector q annihilated by the rational-cast incidence matrix of N.",
+    "zh": "有限 Petri 网 N 是一致的，当且仅当存在严格正的有理变迁向量 q 被 N 的有理化关联矩阵所零化。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.mem_ofMatrix": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, a signal pair (x, y) belongs to the linear relation of a matrix A if and only if y equals A applied to x.",
+    "zh": "在域 K 上的信号流图线性关系模型中，信号对 (x, y) 属于矩阵 A 诱导的线性关系，当且仅当 y 等于 A 作用于 x。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.mem_identity": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, a signal pair (x, y) belongs to the identity linear relation on m wires if and only if y equals x.",
+    "zh": "在域 K 上的信号流图线性关系模型中，信号对 (x, y) 属于 m 条导线上的恒等线性关系，当且仅当 y 等于 x。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.mem_comp": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, a signal pair (x, z) belongs to the serial composite of linear relations R and S if and only if there exists an intermediate signal y with (x, y) in R and (y, z) in S.",
+    "zh": "在域 K 上的信号流图线性关系模型中，信号对 (x, z) 属于线性关系 R 与 S 的串行复合，当且仅当存在中间信号 y 满足 (x, y) 在 R 中且 (y, z) 在 S 中。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.mem_tensor": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, an appended pair (Fin.append x u, Fin.append y v) belongs to the parallel tensor of linear relations R and S if and only if (x, y) belongs to R and (u, v) belongs to S.",
+    "zh": "在域 K 上的信号流图线性关系模型中，拼接信号对 (Fin.append x u, Fin.append y v) 属于线性关系 R 与 S 的并行张量，当且仅当 (x, y) 属于 R 且 (u, v) 属于 S。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.mem_braiding": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, the pair (Fin.append x u, y) belongs to the (m, n) braiding relation if and only if y equals Fin.append u x.",
+    "zh": "在域 K 上的信号流图线性关系模型中，信号对 (Fin.append x u, y) 属于 (m, n) 编织线性关系，当且仅当 y 等于 Fin.append u x。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.comp_assoc": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, serial composition of three compatible linear relations R, S, and T is strictly associative.",
+    "zh": "在域 K 上的信号流图线性关系模型中，三个可复合线性关系 R、S、T 的串行复合严格满足结合律。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.identity_comp": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, precomposing any linear relation R with the identity relation on its input arity m equals R.",
+    "zh": "在域 K 上的信号流图线性关系模型中，将输入元数 m 上的恒等关系与任意线性关系 R 串行前复合等于 R。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.comp_identity": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, postcomposing any linear relation R with the identity relation on its output arity n equals R.",
+    "zh": "在域 K 上的信号流图线性关系模型中，将任意线性关系 R 与输出元数 n 上的恒等关系串行后复合等于 R。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.ofMatrix_mul": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, the linear relation of a matrix product B * A equals the serial composite of the relation of A followed by the relation of B.",
+    "zh": "在域 K 上的信号流图线性关系模型中，矩阵乘积 B * A 诱导的线性关系等于 A 的线性关系与 B 的线性关系的串行复合。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.ofMatrix_injective": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, the map sending each n-by-m matrix over K to its linear relation is injective.",
+    "zh": "在域 K 上的信号流图线性关系模型中，将域 K 上每个 n×m 矩阵映射到其线性关系的映射是单射。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.ofMatrix_one": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, the linear relation induced by the m-by-m identity matrix equals the identity relation on m wires.",
+    "zh": "在域 K 上的信号流图线性关系模型中，m×m 单位矩阵诱导的线性关系等于 m 条导线上的恒等线性关系。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.tensor_comp": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, parallel tensor product of linear relations satisfies the functorial interchange law with serial composition.",
+    "zh": "在域 K 上的信号流图线性关系模型中，线性关系的并行张量积与串行复合满足函子交换律。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.tensor_identity": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, the parallel tensor of the identity relations on m wires and n wires equals the identity relation on m + n wires.",
+    "zh": "在域 K 上的信号流图线性关系模型中，m 条导线与 n 条导线上恒等关系的并行张量等于 m + n 条导线上的恒等关系。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.braiding_involution": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, composing the (m, n) braiding relation with the (n, m) braiding relation equals the identity relation on m + n wires.",
+    "zh": "在域 K 上的信号流图线性关系模型中，将 (m, n) 编织关系与 (n, m) 编织关系串行复合等于 m + n 条导线上的恒等关系。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.braiding_naturality": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, the braiding relation is natural with respect to the parallel tensor product of any two linear relations R and S.",
+    "zh": "在域 K 上的信号流图线性关系模型中，编织线性关系对任意两个线性关系 R 与 S 的并行张量积满足自然性。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.mem_feedback": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, a signal pair (x, y) belongs to the k-wire feedback trace of R if and only if there exists a k-wire loop signal z such that (Fin.append x z, Fin.append y z) belongs to R.",
+    "zh": "在域 K 上的信号流图线性关系模型中，信号对 (x, y) 属于线性关系 R 的 k 导线反馈迹，当且仅当存在 k 导线回路信号 z 使得 (Fin.append x z, Fin.append y z) 属于 R。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.feedback_yanking": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, applying the k-wire feedback trace to the (k, k) braiding relation yields the identity relation on k wires.",
+    "zh": "在域 K 上的信号流图线性关系模型中，对 (k, k) 编织线性关系施加 k 导线反馈迹得到 k 条导线上的恒等关系（拉直公理）。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.feedback_tightening": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, precomposing and postcomposing the external wires of a traced linear relation R with P and Q commutes with taking the k-wire feedback trace.",
+    "zh": "在域 K 上的信号流图线性关系模型中，在被求迹线性关系 R 的外部导线上前复合 P 与后复合 Q，可与 k 导线反馈迹交换。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.mem_castRel": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, a pair (x, y) belongs to an arity-cast linear relation castRel hm hn R if and only if the index-cast pair (x ∘ Fin.cast hm, y ∘ Fin.cast hn) belongs to R.",
+    "zh": "在域 K 上的信号流图线性关系模型中，信号对 (x, y) 属于元数转换后的线性关系 castRel hm hn R，当且仅当下标转换后的信号对 (x ∘ Fin.cast hm, y ∘ Fin.cast hn) 属于 R。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.feedback_vanishing_zero": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, taking the zero-wire feedback trace of any linear relation R returns R unchanged.",
+    "zh": "在域 K 上的信号流图线性关系模型中，对任意线性关系 R 施加零导线反馈迹后 R 保持不变（零元消失公理）。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.feedback_vanishing": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, applying a nested feedback trace over l wires and then k wires equals a single feedback trace over k + l wires after reassociating the port arities.",
+    "zh": "在域 K 上的信号流图线性关系模型中，先对 l 条导线再对 k 条导线嵌套施加反馈迹，等于重结合端口元数后对 k + l 条导线施加单次反馈迹（消失公理）。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.feedback_superposing": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, taking the parallel tensor of S with the feedback trace of R equals the feedback trace of the arity-reassociated tensor of S and R.",
+    "zh": "在域 K 上的信号流图线性关系模型中，将 S 与 R 的反馈迹并行张量，等于对重结合元数后的 S 与 R 之张量施加反馈迹（叠加公理）。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.feedback_sliding": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, sliding a linear relation S of arity l to k from the output side to the input side of the feedback loop of R yields the same traced linear relation.",
+    "zh": "在域 K 上的信号流图线性关系模型中，将从 l 到 k 元数的线性关系 S 沿 R 的反馈回路从输出端滑移到输入端得到相同的反馈迹线性关系（滑移公理）。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.mem_cap": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, a pair (e, Fin.append x y) belongs to the k-wire cap coevaluation relation if and only if the two k-wire signals x and y are equal.",
+    "zh": "在域 K 上的信号流图线性关系模型中，信号对 (e, Fin.append x y) 属于 k 导线帽（余求值）线性关系，当且仅当两条 k 导线信号 x 与 y 相等。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.mem_cup": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, a pair (Fin.append x y, e) belongs to the k-wire cup evaluation relation if and only if the two k-wire signals x and y are equal.",
+    "zh": "在域 K 上的信号流图线性关系模型中，信号对 (Fin.append x y, e) 属于 k 导线杯（求值）线性关系，当且仅当两条 k 导线信号 x 与 y 相等。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.feedback_cup_cap": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, a pair (x, y) belongs to the feedback trace of R if and only if there exist three k-wire signals a, b, and c linked in sequence by the cap, R, and the cup.",
+    "zh": "在域 K 上的信号流图线性关系模型中，信号对 (x, y) 属于 R 的反馈迹，当且仅当存在三条 k 导线信号 a、b、c 依次通过帽、R 与杯相连接。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.feedback_as_comp": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, the feedback trace of any linear relation R factors as the serial composition of an identity tensored with a cap, R tensored with a bypass identity wire, and an identity tensored with a cup.",
+    "zh": "在域 K 上的信号流图线性关系模型中，任意线性关系 R 的反馈迹可分解为恒等与帽的张量、R 与旁路恒等导线的张量以及恒等与杯的张量三者的串行复合。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.blockMatrix_mulVec": {
+    "en": "In the signal-flow-graph model over a field K, multiplying a four-block matrix with blocks A, B, C, and D by an appended signal vector Fin.append x z yields Fin.append (A *ᵥ x + B *ᵥ z) (C *ᵥ x + D *ᵥ z).",
+    "zh": "在域 K 上的信号流图模型中，由子块 A、B、C、D 构成的分块矩阵右乘拼接信号向量 Fin.append x z，等于 Fin.append (A *ᵥ x + B *ᵥ z) (C *ᵥ x + D *ᵥ z)。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.feedback_ofMatrix": {
+    "en": "In the signal-flow-graph linear-relation model over a field K, whenever det(1 − D) is a unit in K, the feedback trace of the linear relation of the four-block matrix (A, B; C, D) equals the linear relation of the Schur-complement transfer matrix A + B (1 − D)⁻¹ C.",
+    "zh": "在域 K 上的信号流图线性关系模型中，只要 det(1 − D) 在 K 中可逆，分块矩阵 (A, B; C, D) 线性关系的反馈迹就等于闭环 Schur 补传递矩阵 A + B (1 − D)⁻¹ C 的线性关系。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.eval_wires_substitute": {
+    "en": "In the signal-flow-graph model over a field K, evaluating the wiring relation of a substituted port diagram with pasted Boolean assignments equals evaluating the outer wiring diagram after updating slot i with the inner diagram's Boolean evaluation.",
+    "zh": "在域 K 上的信号流图模型中，对经端口替换并粘贴布尔赋值的布线图求值所得线性关系，等于先求内层布线图布尔值并更新外层第 i 槽位后再求值所得线性关系。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.Realization.projection": {
+    "en": "For any finite-wire realization F of a linear relation R in the signal-flow-graph model over a field K, (x, y) belongs to R if and only if there exists an internal wire vector w solving F.equations *ᵥ Fin.append x (Fin.append y w) = 0.",
+    "zh": "在域 K 上的信号流图模型中，对线性关系 R 的任意有限导线实现 F，(x, y) 属于 R 当且仅当存在内部导线向量 w 满足齐次残差方程 F.equations *ᵥ Fin.append x (Fin.append y w) = 0。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.Realization.asFeedback": {
+    "en": "For any finite-wire realization F of a linear relation R in the signal-flow-graph model over a field K, R equals the feedback trace of the linear relation induced by the four-block matrix (F.A, F.B; F.C, F.D).",
+    "zh": "在域 K 上的信号流图模型中，线性关系 R 的任意有限导线实现 F 都将 R 表示为分块矩阵 (F.A, F.B; F.C, F.D) 所诱导线性关系的反馈迹。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.eval_elimination": {
+    "en": "For every finite signal flow graph g over a field K, an input-output pair (x, y) belongs to eval g if and only if there exists an internal wire vector w solving the homogeneous wire equations of its compiled realization.",
+    "zh": "对域 K 上的每个有限信号流图 g，输入输出信号对 (x, y) 属于 eval g 当且仅当存在内部导线向量 w 满足其编译实现的齐次导线方程组。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.eval_transfer": {
+    "en": "For any finite signal flow graph g over a field K whose realized internal pivot 1 − D has unit determinant, eval g equals the linear relation of its Schur-complement transfer matrix A + B (1 − D)⁻¹ C.",
+    "zh": "对域 K 上任意内部枢轴矩阵 1 − D 行列式可逆的有限信号流图 g，其求值关系 eval g 等于 Schur 补传递矩阵 A + B (1 − D)⁻¹ C 所诱导的线性关系。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.modelAssumptions_bridge": {
+    "en": "Under the signal-flow-graph ModelAssumptions record (a finite diagram over K together with an invertible realized internal pivot 1 − D), evaluating the diagram yields the linear relation of its Schur-complement transfer matrix A + B (1 − D)⁻¹ C.",
+    "zh": "在信号流图 ModelAssumptions 前提记录（域 K 上的有限信号流图及其可逆的内部枢轴条件 det(1 − D) 可逆）下，对该图求值得到其 Schur 补传递矩阵 A + B (1 − D)⁻¹ C 的线性关系。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.arity_strict": {
+    "en": "In the signal-flow-graph arity category over a field K, the monoidal associator, left unitor, and right unitor are equality-transport isomorphisms induced by natural-number addition, making the monoidal structure strict.",
+    "zh": "在域 K 上的信号流图元数范畴中，幺半群结合子与左右单位子均是由自然数加法恒等式诱导的等式迁移同构，从而该幺半群结构是严格的。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.SFG.rewrite_sound": {
+    "en": "In the signal-flow-graph syntax over a field K, every categorical rewrite step between two diagrams f and g preserves their evaluated linear-relation semantics.",
+    "zh": "在域 K 上的信号流图语法中，两个图 f 与 g 之间的任意范畴重写步骤都保持它们求值所得的线性关系语义不变。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.SFG.semanticsFunctor_eval": {
+    "en": "For the signal-flow-graph semantics functor from quotiented diagram syntax to the arity category over a field K, mapping the equivalence class of any diagram f yields eval f.",
+    "zh": "对于域 K 上从商化信号流图语法范畴到元数范畴的语义函子，将任意图 f 的等价类映射过去恰好得到 eval f。"
+  },
+  "ChemPaperLib.Composition.SignalFlowGraphs.modelAssumptions_nonempty": {
+    "en": "The signal-flow-graph ModelAssumptions record is inhabited for single-input, single-output diagrams over the rational field ℚ.",
+    "zh": "有理数域 ℚ 上单输入、单输出图的信号流图 ModelAssumptions 前提记录非空。"
+  },
+  "ChemPaperLib.Composition.DecoratedCospans.Pushout.glue": {
+    "en": "In the decorated-cospan seam pushout gluing two sets along a shared interface Y via legs o and i, the left and right pushout inclusions identify o(y) with i(y) for every y in Y.",
+    "zh": "在装饰 cospan 框架中沿共享接口 Y 通过腿映射 o 与 i 粘合两集合的推出中，对任意 y ∈ Y，左推出包含映射下的 o(y) 与右推出包含映射下的 i(y) 相等。"
+  },
+  "ChemPaperLib.Composition.DecoratedCospans.Pushout.hom_ext": {
+    "en": "For a decorated-cospan seam pushout Pushout o i, two functions f and g into any codomain T are equal whenever they agree on all elements from the left inclusion and all elements from the right inclusion.",
+    "zh": "对于装饰 cospan 的接缝推出 Pushout o i，两个映到任意目标类型 T 的函数 f 与 g 只要在左包含与右包含的所有像点上取值一致就必然相等。"
+  },
+  "ChemPaperLib.Composition.DecoratedCospans.Pushout.universal": {
+    "en": "For a decorated-cospan seam pushout Pushout o i, any pair of maps f from N to T and g from M to T agreeing on o(y) and i(y) for every y in Y induces a unique mediating function from Pushout o i to T compatible with both inclusions.",
+    "zh": "对于装饰 cospan 的接缝推出 Pushout o i，任意一对满足对所有 y ∈ Y 均有 f(o(y)) = g(i(y)) 的映射 f 与 g，都唯一诱导出一个与左右包含均相容的中介函数从 Pushout o i 映到 T。"
+  },
+  "ChemPaperLib.Composition.DecoratedCospans.Cospan.comp_dec": {
+    "en": "In the decorated-cospan framework for a lax monoidal decoration F, the decoration of the serial composite of two decorated cospans a and b equals the overlay of a.dec and b.dec transported along the left and right pushout inclusions.",
+    "zh": "在宽松幺半群装饰函子 F 的装饰 cospan 框架中，两个装饰 cospan a 与 b 串行复合后的装饰等于各自装饰沿左右推出包含迁移后再叠加的结果。"
+  },
+  "ChemPaperLib.Composition.DecoratedCospans.Hom.comp_assoc": {
+    "en": "In the category of F-decorated cospan isomorphism classes, serial composition of any three composable decorated cospan morphisms a, b, and c is associative.",
+    "zh": "在 F 装饰 cospan 同构类范畴中，任意三个可复合装饰 cospan 态射 a、b、c 的串行复合满足结合律。"
+  },
+  "ChemPaperLib.Composition.DecoratedCospans.Hom.id_comp": {
+    "en": "In the category of F-decorated cospan isomorphism classes, for a finite input boundary X, precomposing any morphism a with the identity decorated cospan on X equals a.",
+    "zh": "在 F 装饰 cospan 同构类范畴中，对有限输入边界 X，将 X 上的恒等装饰 cospan 与任意态射 a 前复合等于 a。"
+  },
+  "ChemPaperLib.Composition.DecoratedCospans.Hom.comp_id": {
+    "en": "In the category of F-decorated cospan isomorphism classes, for a finite output boundary Y, postcomposing any morphism a with the identity decorated cospan on Y equals a.",
+    "zh": "在 F 装饰 cospan 同构类范畴中，对有限输出边界 Y，将任意态射 a 与 Y 上的恒等装饰 cospan 后复合等于 a。"
+  },
+  "ChemPaperLib.Composition.DecoratedCospans.Hom.tensor_comp": {
+    "en": "In the symmetric monoidal category of F-decorated cospan isomorphism classes, serial composition and parallel tensor product of decorated cospan morphisms satisfy the middle-four interchange law.",
+    "zh": "在 F 装饰 cospan 同构类的对称幺半群范畴中，装饰 cospan 态射的串行复合与并行张量积满足中间四元交换律。"
+  },
+  "ChemPaperLib.Composition.DecoratedCospans.Change.onHom_tensor": {
+    "en": "In the decorated-cospan framework, a monoidal natural transformation α between decoration functors F and G induces a morphism map on decorated cospan classes that preserves parallel tensor products.",
+    "zh": "在装饰 cospan 框架中，装饰函子 F 与 G 之间的幺半群自然变换 α 在装饰 cospan 态射类上诱导的映射保持并行张量积。"
+  },
+  "ChemPaperLib.Composition.DecoratedCospans.Change.onHom_id": {
+    "en": "In the decorated-cospan framework, a monoidal natural transformation α between decoration functors F and G maps the identity decorated cospan morphism on every boundary object X to the identity on its image boundary.",
+    "zh": "在装饰 cospan 框架中，装饰函子 F 与 G 之间的幺半群自然变换 α 将每个边界对象 X 上的恒等装饰 cospan 态射映到其像边界上的恒等态射。"
+  },
+  "ChemPaperLib.Composition.DecoratedCospans.Change.onHom_comp": {
+    "en": "In the decorated-cospan framework, a monoidal natural transformation α between decoration functors F and G preserves serial composition of decorated cospan morphisms.",
+    "zh": "在装饰 cospan 框架中，装饰函子 F 与 G 之间的幺半群自然变换 α 保持装饰 cospan 态射的串行复合。"
+  },
+  "ChemPaperLib.Composition.DecoratedCospans.decorate_cospan": {
+    "en": "In the decorated-cospan framework, the embedding functor from bare finite cospans into F-decorated cospans acts on any representative cospan by preserving its apex and legs while equipping the apex with the empty F-decoration.",
+    "zh": "在装饰 cospan 框架中，从裸有限 cospan 嵌入到 F 装饰 cospan 的函子在任意代表元上保持顶点与两端腿映射不变，并为顶点赋予空的 F 装饰。"
+  },
+  "ChemPaperLib.Composition.DecoratedCospans.decorate_strong": {
+    "en": "In the decorated-cospan framework, for every decoration functor F and pair of bare boundary objects X and Y, the unit and binary lax-monoidal comparison maps of the bare-to-decorated embedding functor are isomorphisms.",
+    "zh": "在装饰 cospan 框架中，对任意装饰函子 F 及任意一对裸边界对象 X、Y，裸 cospan 到装饰 cospan 嵌入函子的单位比较态射与二元比较态射都是同构。"
+  },
+  "ChemPaperLib.Composition.DecoratedCospans.graph_comp_edges": {
+    "en": "In the directed-multigraph decorated-cospan instance, serially composing two open graphs retains every directed edge from both components with both endpoints mapped into the glued pushout vertex set.",
+    "zh": "在有向多重图装饰 cospan 实例中，两个开放图串行复合后保留两部分的全部有向边，并将每条边的两个端点映射到粘合后的推出顶点集中。"
+  },
+  "ChemPaperLib.Composition.DecoratedCospans.ofNetwork_identity": {
+    "en": "Embedding the identity open reaction network on any finite boundary X into the network-decorated cospan category produces the identity decorated cospan isomorphism class on X.",
+    "zh": "将任意有限边界 X 上的恒等开放反应网络嵌入网络装饰 cospan 范畴，得到 X 上的恒等装饰 cospan 同构类。"
+  },
+  "ChemPaperLib.Composition.DecoratedCospans.ofNetwork_tensor": {
+    "en": "Embedding open reaction networks into the network-decorated cospan category preserves parallel tensor products of networks at the level of isomorphism classes.",
+    "zh": "将开放反应网络嵌入网络装饰 cospan 范畴，在同构类层面上保持网络的并行张量积。"
+  },
+  "ChemPaperLib.Composition.DecoratedCospans.ofNetwork_comp": {
+    "en": "Embedding open reaction networks into the network-decorated cospan category preserves serial composition of networks at the level of isomorphism classes.",
+    "zh": "将开放反应网络嵌入网络装饰 cospan 范畴，在同构类层面上保持网络的串行复合。"
+  },
+  "ChemPaperLib.Composition.HypergraphCategory.unit_object_operations": {
+    "en": "In any hypergraph category H on a symmetric monoidal category C, the Frobenius multiplication and comultiplication on the tensor unit object equal the forward and inverse left unitor isomorphisms, respectively.",
+    "zh": "在对称幺半群范畴 C 上的任意超图范畴 H 中，张量单位对象上的 Frobenius 乘法与余乘法分别等于左单位子同构及其逆。"
+  },
+  "ChemPaperLib.Composition.HypergraphCategory.split_merge_positive": {
+    "en": "In any hypergraph category, splitting an object X into k + 1 wires and immediately merging those k + 1 wires back into X equals the identity morphism on X for every natural number k.",
+    "zh": "在任意超图范畴中，对任意自然数 k，将对象 X 拆分为 k + 1 条导线后立即重新合并回 X 等于 X 上的恒等态射。"
+  },
+  "ChemPaperLib.Composition.HypergraphCategory.spider_fusion": {
+    "en": "In any hypergraph category, composing an m-to-(k + 1) spider with a (k + 1)-to-n spider along any positive number k + 1 of parallel wires fuses them into a single m-to-n spider.",
+    "zh": "在任意超图范畴中，沿任意正数 k + 1 条并行导线将一个 m 到 k + 1 蜘蛛与一个 k + 1 到 n 蜘蛛复合，会融合成单个 m 到 n 蜘蛛。"
+  },
+  "ChemPaperLib.Composition.HypergraphCategory.map_spider": {
+    "en": "Every hypergraph functor F between hypergraph categories H and K carries every m-to-n spider on an object X (including zero-leg creation and discard) to the m-to-n spider on F(X), conjugated by the wire-bundle comparison isomorphisms.",
+    "zh": "超图范畴 H 与 K 之间的任意超图函子 F 在导线束比较同构的共轭下，将对象 X 上的每个 m 到 n 蜘蛛（包括零腿生成与丢弃）映到像对象 F(X) 上的 m 到 n 蜘蛛。"
+  },
+  "ChemPaperLib.Composition.HypergraphCategory.diagram_eq_iff": {
+    "en": "In the finite-cospan hypergraph category FinCospan, two finite-apex cospan diagrams between boundary objects X and Y are equal morphisms if and only if there exists a bijection between their apices commuting with both boundary legs.",
+    "zh": "在有限 cospan 超图范畴 FinCospan 中，边界对象 X 与 Y 之间的两个有限顶点 cospan 图表示同一态射，当且仅当两者的顶点之间存在与两端边界腿均交换的双射。"
+  },
+  "ChemPaperLib.Composition.HypergraphCategory.exists_diagram": {
+    "en": "Every morphism between boundary objects X and Y in the finite-cospan hypergraph category FinCospan can be represented by a cospan diagram with a finite apex P and legs from X and Y into P.",
+    "zh": "在有限 cospan 超图范畴 FinCospan 中，边界对象 X 与 Y 之间的每个态射都可表示为一个具有有限顶点 P 及从 X、Y 映入 P 的腿映射的 cospan 图。"
+  },
+  "ChemPaperLib.Composition.HypergraphCategory.diagram_eq_junction_iff": {
+    "en": "In the finite-cospan hypergraph category FinCospan, a finite-apex cospan diagram equals the connected junction morphism between X and Y if and only if its apex P is both nonempty and a subsingleton.",
+    "zh": "在有限 cospan 超图范畴 FinCospan 中，一个有限顶点 cospan 图等于 X 与 Y 之间的连通汇接态射，当且仅当其顶点 P 既非空又至多含一个元素（即单元素集）。"
+  },
+  "ChemPaperLib.Composition.HypergraphCategory.junction_fusion": {
+    "en": "In the finite-cospan hypergraph category FinCospan, composing the junction from X to Y with the junction from Y to Z yields the junction from X to Z whenever the shared interface Y is nonempty.",
+    "zh": "在有限 cospan 超图范畴 FinCospan 中，只要共享接口 Y 非空，从 X 到 Y 的汇接态射与从 Y 到 Z 的汇接态射复合就等于从 X 到 Z 的汇接态射。"
+  },
+  "ChemPaperLib.Composition.HypergraphCategory.exists_numbering": {
+    "en": "Every object X in the finite-cospan hypergraph category FinCospan is isomorphic to a numbered finite-port interface ports n for some natural number n.",
+    "zh": "在有限 cospan 超图范畴 FinCospan 中，每个对象 X 都与某个自然数 n 对应的编号有限端口接口 ports n 同构。"
+  },
+  "ChemPaperLib.Composition.HypergraphCategory.numbered_frobenius_maps": {
+    "en": "In the strict numbered-cospan hypergraph model on CospanPROP, the Frobenius multiplication and comultiplication on n ports are given by the cospan diagrams pairing the block-folding map with the identity in opposite directions, while the unit and counit pair the empty-ordinal map with the identity in opposite directions.",
+    "zh": "在 CospanPROP 上的严格编号 cospan 超图模型中，n 端口上的 Frobenius 乘法与余乘法由成块折叠映射与恒等映射按相反方向配对的 cospan 图给出，而单位与余单位由空序数唯一映射与恒等映射按相反方向配对给出。"
+  },
+  "ChemPaperLib.Composition.HypergraphCategory.finite_cospans_form_strict_hypergraph": {
+    "en": "The numbered finite-set cospan PROP CospanPROP admits a full strict hypergraph category structure.",
+    "zh": "编号有限集 cospan PROP 模型 CospanPROP 上存在完整的严格超图范畴结构。"
+  }
+}

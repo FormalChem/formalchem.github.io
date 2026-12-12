@@ -1,0 +1,546 @@
+{
+  "ChemPaperLib.Structure.MatchingPolynomial.matchingCount_eq_edge_sets": {
+    "en": "In the molecular-graph matching polynomial model, for every natural number k, the Sachs k-matching count of a finite simple graph G equals the number of k-edge subsets of G whose endpoint pairs are pairwise disjoint.",
+    "zh": "在分子图匹配多项式模型中，对任意自然数 k，有限简单图 G 的 Sachs k-匹配计数等于 G 中端点对两两不相交的 k 元边子集的个数。"
+  },
+  "ChemPaperLib.Structure.MatchingPolynomial.matchingCount_zero": {
+    "en": "In the molecular-graph matching polynomial model, every finite simple graph G has exactly 1 matching of size 0, corresponding to the empty edge set.",
+    "zh": "在分子图匹配多项式模型中，任意有限简单图 G 恰好有 1 个大小为 0 的匹配，对应空边集。"
+  },
+  "ChemPaperLib.Structure.MatchingPolynomial.matchingCount_one": {
+    "en": "In the molecular-graph matching polynomial model, the number of 1-edge matchings of a finite simple graph G equals the total number of edges in G.",
+    "zh": "在分子图匹配多项式模型中，有限简单图 G 的 1-边匹配数等于 G 的总边数。"
+  },
+  "ChemPaperLib.Structure.MatchingPolynomial.matchingCount_eq_zero_of_lt": {
+    "en": "In the molecular-graph matching polynomial model, if the number of vertices of a finite simple graph G is strictly less than 2k, then the k-matching count of G is 0.",
+    "zh": "在分子图匹配多项式模型中，若有限简单图 G 的顶点数严格小于 2k，则 G 的 k-匹配计数为 0。"
+  },
+  "ChemPaperLib.Structure.MatchingPolynomial.matchingPoly_eq_sum": {
+    "en": "In the molecular-graph matching polynomial model, the matching (acyclic) polynomial of an n-vertex finite simple graph G equals the sum over k from 0 to ⌊n/2⌋ of (-1)^k times the k-matching count of G multiplied by X^(n - 2k).",
+    "zh": "在分子图匹配多项式模型中，n 顶点有限简单图 G 的匹配（无环）多项式等于 k 从 0 到 ⌊n/2⌋ 上 (-1)^k 乘以 G 的 k-匹配计数再乘以 X^(n - 2k) 的和。"
+  },
+  "ChemPaperLib.Structure.MatchingPolynomial.matchingPoly_eq_of_matchingCounts": {
+    "en": "In the molecular-graph matching polynomial model, if two finite simple graphs G and H on possibly different vertex types have the same vertex count n and equal k-matching counts for all k ≤ ⌊n/2⌋, then they have the same matching polynomial.",
+    "zh": "在分子图匹配多项式模型中，若两个有限简单图 G 与 H（允许顶点类型不同）具有相同的顶点数 n，且对所有 k ≤ ⌊n/2⌋ 都有相同的 k-匹配计数，则它们的匹配多项式相等。"
+  },
+  "ChemPaperLib.Structure.MatchingPolynomial.matchingPoly_coeff_even": {
+    "en": "In the molecular-graph matching polynomial model, for every natural number k with 2k ≤ n on an n-vertex simple graph G, the coefficient of X^(n - 2k) in the matching polynomial of G equals (-1)^k times the k-matching count of G.",
+    "zh": "在分子图匹配多项式模型中，对 n 顶点简单图 G 及满足 2k ≤ n 的任意自然数 k，G 的匹配多项式中 X^(n - 2k) 项的系数等于 (-1)^k 乘以 G 的 k-匹配计数。"
+  },
+  "ChemPaperLib.Structure.MatchingPolynomial.matchingPoly_coeff_odd": {
+    "en": "In the molecular-graph matching polynomial model, for every odd natural number j ≤ n on an n-vertex simple graph G, the coefficient of X^(n - j) in the matching polynomial of G is 0.",
+    "zh": "在分子图匹配多项式模型中，对 n 顶点简单图 G 及满足 j ≤ n 的任意奇数 j，G 的匹配多项式中 X^(n - j) 项的系数为 0。"
+  },
+  "ChemPaperLib.Structure.MatchingPolynomial.matchingPoly_natDegree": {
+    "en": "In the molecular-graph matching polynomial model, the degree of the matching polynomial of a finite simple graph G equals the number of vertices of G.",
+    "zh": "在分子图匹配多项式模型中，有限简单图 G 的匹配多项式的次数等于 G 的顶点数。"
+  },
+  "ChemPaperLib.Structure.MatchingPolynomial.matchingPoly_monic": {
+    "en": "In the molecular-graph matching polynomial model, the matching polynomial of every finite simple graph G is monic.",
+    "zh": "在分子图匹配多项式模型中，任意有限简单图 G 的匹配多项式都是首一多项式。"
+  },
+  "ChemPaperLib.Structure.MatchingPolynomial.matchingPoly_eval_neg": {
+    "en": "In the molecular-graph matching polynomial model, evaluating the matching polynomial of an n-vertex simple graph G at -x equals (-1)^n times its value at x for every real number x.",
+    "zh": "在分子图匹配多项式模型中，对任意实数 x，n 顶点简单图 G 的匹配多项式在 -x 处的取值等于 (-1)^n 乘以它在 x 处的取值。"
+  },
+  "ChemPaperLib.Structure.MatchingPolynomial.matchingPoly_eq_charPoly_of_isAcyclic": {
+    "en": "In the molecular-graph matching polynomial model, under ModelAssumptions requiring that G is acyclic (a forest), the matching polynomial of G equals the adjacency characteristic polynomial of G.",
+    "zh": "在分子图匹配多项式模型中，在要求 G 无环（为森林）的 ModelAssumptions 条件下，G 的匹配多项式等于 G 的邻接特征多项式。"
+  },
+  "ChemPaperLib.Structure.MatchingPolynomial.matchingPoly_delete_edge": {
+    "en": "In the molecular-graph matching polynomial model, for any edge uv of a finite simple graph G, the matching polynomial of G equals the matching polynomial of G minus edge uv minus the matching polynomial of the subgraph induced by removing both endpoints u and v.",
+    "zh": "在分子图匹配多项式模型中，对有限简单图 G 的任意一条边 uv，G 的匹配多项式等于删去边 uv 所得图的匹配多项式减去删去端点 u 和 v 后导出子图的匹配多项式。"
+  },
+  "ChemPaperLib.Structure.MatchingPolynomial.matchingCount_delete_edge": {
+    "en": "In the molecular-graph matching polynomial model, for any edge uv of a finite simple graph G and any natural number k, the (k + 1)-matching count of G equals the (k + 1)-matching count of G minus edge uv plus the k-matching count of the subgraph induced by removing both u and v.",
+    "zh": "在分子图匹配多项式模型中，对有限简单图 G 的任意一条边 uv 及任意自然数 k，G 的 (k + 1)-匹配数等于删去边 uv 所得图的 (k + 1)-匹配数加上删去 u 和 v 后导出子图的 k-匹配数。"
+  },
+  "ChemPaperLib.Structure.MatchingPolynomial.matchingPoly_delete_vertex": {
+    "en": "In the molecular-graph matching polynomial model, for any vertex v of a finite simple graph G, the matching polynomial of G equals X times the matching polynomial of G minus v, minus the sum over all neighbors w of v of the matching polynomial of G minus both v and w.",
+    "zh": "在分子图匹配多项式模型中，对有限简单图 G 的任意顶点 v，G 的匹配多项式等于 X 乘以删去 v 后导出子图的匹配多项式，减去对 v 的所有邻点 w 求和的删去 v 与 w 后导出子图的匹配多项式。"
+  },
+  "ChemPaperLib.Structure.MatchingPolynomial.matchingPoly_disjoint_union": {
+    "en": "In the molecular-graph matching polynomial model, the matching polynomial of the disjoint union G ⊕ H of two finite simple graphs equals the product of the matching polynomials of G and H.",
+    "zh": "在分子图匹配多项式模型中，两个有限简单图的不交并 G ⊕ H 的匹配多项式等于 G 与 H 各自匹配多项式的乘积。"
+  },
+  "ChemPaperLib.Structure.MatchingPolynomial.butane_matchingPoly": {
+    "en": "In the molecular-graph matching polynomial model, the matching polynomial of the 4-vertex path graph representing n-butane equals X⁴ - 3X² + 1.",
+    "zh": "在分子图匹配多项式模型中，表示正丁烷的 4 顶点路径图的匹配多项式等于 X⁴ - 3X² + 1。"
+  },
+  "ChemPaperLib.Structure.MatchingPolynomial.triangle_matchingPoly": {
+    "en": "In the molecular-graph matching polynomial model, the matching polynomial of the 3-vertex cycle graph (triangle) equals X³ - 3X.",
+    "zh": "在分子图匹配多项式模型中，3 顶点圈图（三角形）的匹配多项式等于 X³ - 3X。"
+  },
+  "ChemPaperLib.Structure.MatchingPolynomial.triangle_matchingPoly_ne_charPoly": {
+    "en": "In the molecular-graph matching polynomial model, the 3-vertex cycle graph provides a cyclic counterexample showing that the matching polynomial does not equal the adjacency characteristic polynomial in general.",
+    "zh": "在分子图匹配多项式模型中，3 顶点圈图给出了含环反例，表明匹配多项式一般不等于邻接特征多项式。"
+  },
+  "ChemPaperLib.Structure.MatchingPolynomial.isobutane_matchingPoly": {
+    "en": "In the molecular-graph matching polynomial model, the matching polynomial of the 4-vertex star graph representing isobutane equals X⁴ - 3X².",
+    "zh": "在分子图匹配多项式模型中，表示异丁烷的 4 顶点星图的匹配多项式等于 X⁴ - 3X²。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.scalar_coulson": {
+    "en": "In the Coulson π-electron energy integral model, for every real number a, dividing the real-line integral of log(1 + y²a²)/y² by 2π equals |a|.",
+    "zh": "在 Coulson π 电子能量积分模型中，对任意实数 a，将 log(1 + y²a²)/y² 在实数轴上的积分除以 2π 等于 |a|。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.det_eq_prod": {
+    "en": "In the Coulson π-electron energy integral model, for any real symmetric (Hermitian) matrix A and real number y, the determinant of I + y²A² equals the product over all eigenvalues λ_j of A of (1 + y²λ_j²).",
+    "zh": "在 Coulson π 电子能量积分模型中，对任意实对称（Hermite）矩阵 A 及实数 y，矩阵 I + y²A² 的行列式等于对 A 的全部特征值 λ_j 求积的 (1 + y²λ_j²)。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.one_le_det": {
+    "en": "In the Coulson π-electron energy integral model, for any real symmetric (Hermitian) matrix A and real number y, the determinant of I + y²A² is at least 1.",
+    "zh": "在 Coulson π 电子能量积分模型中，对任意实对称（Hermite）矩阵 A 及实数 y，矩阵 I + y²A² 的行列式满足不小于 1（即 1 ≤ det(I + y²A²)）。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.integrable_log_det": {
+    "en": "In the Coulson π-electron energy integral model, for every real symmetric (Hermitian) matrix A, the function mapping y to log(det(I + y²A²))/y² is Lebesgue integrable over the real line.",
+    "zh": "在 Coulson π 电子能量积分模型中，对任意实对称（Hermite）矩阵 A，将 y 映为 log(det(I + y²A²))/y² 的函数在实数轴上 Lebesgue 可积。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.matrix_coulson": {
+    "en": "In the Coulson π-electron energy integral model, for every real symmetric (Hermitian) matrix A, the sum of absolute values of its eigenvalues equals 1/(2π) times the real-line integral of log(det(I + y²A²))/y².",
+    "zh": "在 Coulson π 电子能量积分模型中，对任意实对称（Hermite）矩阵 A，其特征值绝对值之和等于 1/(2π) 乘以 log(det(I + y²A²))/y² 在实数轴上的积分。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.graph_coulson": {
+    "en": "In the Coulson π-electron energy integral model, the total π-electron energy of any finite simple graph G equals 1/(2π) times the real-line integral of log(det(I + y²A_G²))/y², where A_G is the real adjacency matrix of G.",
+    "zh": "在 Coulson π 电子能量积分模型中，任意有限简单图 G 的总 π 电子能量等于 1/(2π) 乘以 log(det(I + y²A_G²))/y² 在实数轴上的积分，其中 A_G 为 G 的实邻接矩阵。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.occupation_at_half_filling": {
+    "en": "In the Coulson π-electron energy integral model, if the root multiset of the adjacency characteristic polynomial of a finite simple graph G is invariant under negation, then the half-filled orbital occupations sum to the number of vertices of G.",
+    "zh": "在 Coulson π 电子能量积分模型中，若有限简单图 G 的邻接特征多项式的根多重集在取负运算下保持不变，则半满轨道占据数之和等于 G 的顶点数。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.half_filling_of_symmetric": {
+    "en": "In the Coulson π-electron energy integral model, if the adjacency characteristic polynomial of G has a negation-symmetric root multiset, then the total π-electron energy of G equals twice the sum of its strictly positive adjacency eigenvalues.",
+    "zh": "在 Coulson π 电子能量积分模型中，若图 G 的邻接特征多项式具有取负对称的根多重集，则 G 的总 π 电子能量等于其所有严格正邻接特征值之和的 2 倍。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.occupied_energy_coulson": {
+    "en": "In the Coulson π-electron energy integral model, given a ModelAssumptions record specifying a uniform Hückel site energy, a strictly negative hopping parameter, orbital levels, and a symmetric spectrum for G, the half-filled π-binding energy divided by the magnitude of the hopping parameter equals the real Coulson integral.",
+    "zh": "在 Coulson π 电子能量积分模型中，在给定包含均匀 Hückel 格点能、严格负跃迁参数、轨道能级与对称谱的 ModelAssumptions 记录条件下，半满 π 结合能除以跃迁参数绝对值等于实 Coulson 积分。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.half_filling_of_bipartite": {
+    "en": "In the Coulson π-electron energy integral model, if a finite simple graph G is bipartite, then its total π-electron energy equals twice the sum of its strictly positive adjacency eigenvalues.",
+    "zh": "在 Coulson π 电子能量积分模型中，若有限简单图 G 为二分图，则其总 π 电子能量等于其所有严格正邻接特征值之和的 2 倍。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.det_eq_normSq": {
+    "en": "In the Coulson π-electron energy integral model, for any real matrix A and real number y, the determinant of I + y²A² equals the squared complex modulus of det(I - i·y·A).",
+    "zh": "在 Coulson π 电子能量积分模型中，对任意实矩阵 A 及实数 y，矩阵 I + y²A² 的行列式等于复行列式 det(I - i·y·A) 模长的平方。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.imaginary_det_eq_evenSum": {
+    "en": "In the Coulson π-electron energy integral model, if an n-vertex graph G satisfies HasEvenCoefficients with sequence c, then for every real y the complex determinant det(I - i·y·A_G) equals the real even-power sum of c_k·y^(2k) for k from 0 to ⌊n/2⌋.",
+    "zh": "在 Coulson π 电子能量积分模型中，若 n 顶点图 G 关于系数序列 c 满足 HasEvenCoefficients，则对任意实数 y，复行列式 det(I - i·y·A_G) 等于 k 从 0 到 ⌊n/2⌋ 上 c_k·y^(2k) 的实偶次幂和。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.det_eq_evenSum_sq": {
+    "en": "In the Coulson π-electron energy integral model, if an n-vertex graph G satisfies HasEvenCoefficients with sequence c, then for every real y the determinant of I + y²A_G² equals the square of the even-power sum of c_k·y^(2k) up to k = ⌊n/2⌋.",
+    "zh": "在 Coulson π 电子能量积分模型中，若 n 顶点图 G 关于序列 c 满足 HasEvenCoefficients，则对任意实数 y，det(I + y²A_G²) 等于 k 至 ⌊n/2⌋ 的偶次幂和 c_k·y^(2k) 的平方。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.forest_even_coefficients": {
+    "en": "In the Coulson π-electron energy integral model, every acyclic finite simple graph (forest) G satisfies HasEvenCoefficients with its matching-count sequence k ↦ matchingCount G k.",
+    "zh": "在 Coulson π 电子能量积分模型中，任意无环有限简单图（森林）G 关于其匹配计数序列 k ↦ matchingCount G k 满足 HasEvenCoefficients。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.forest_det": {
+    "en": "In the Coulson π-electron energy integral model, for every acyclic n-vertex graph G and real number y, det(I + y²A_G²) equals the square of the even-power sum of matchingCount(G, k)·y^(2k) for k from 0 to ⌊n/2⌋.",
+    "zh": "在 Coulson π 电子能量积分模型中，对任意无环 n 顶点图 G 及实数 y，det(I + y²A_G²) 等于 k 从 0 到 ⌊n/2⌋ 上 matchingCount(G, k)·y^(2k) 的偶次幂和的平方。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.even_coulson": {
+    "en": "In the Coulson π-electron energy integral model, if an n-vertex graph G satisfies HasEvenCoefficients with sequence c, then its total π-electron energy equals 1/π times the real-line integral of log(evenSum(c, ⌊n/2⌋, y))/y².",
+    "zh": "在 Coulson π 电子能量积分模型中，若 n 顶点图 G 关于序列 c 满足 HasEvenCoefficients，则其总 π 电子能量等于 1/π 乘以 log(evenSum(c, ⌊n/2⌋, y))/y² 在实数轴上的积分。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.forest_coulson": {
+    "en": "In the Coulson π-electron energy integral model, for every acyclic n-vertex graph (forest) G, the total π-electron energy equals 1/π times the real-line integral of log(evenSum(matchingCount G, ⌊n/2⌋, y))/y².",
+    "zh": "在 Coulson π 电子能量积分模型中，对任意无环 n 顶点图（森林）G，其总 π 电子能量等于 1/π 乘以 log(evenSum(matchingCount G, ⌊n/2⌋, y))/y² 在实数轴上的积分。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.even_coefficients_of_symmetric": {
+    "en": "In the Coulson π-electron energy integral model, if an n-vertex graph G has a negation-symmetric spectrum and its (n - 2k)-th characteristic coefficient equals (-1)^k times absCoeff(G, k) for every k with 2k ≤ n, then G satisfies HasEvenCoefficients with absCoeff G.",
+    "zh": "在 Coulson π 电子能量积分模型中，若 n 顶点图 G 具有取负对称谱，且对所有满足 2k ≤ n 的 k 其特征多项式的 n - 2k 次系数等于 (-1)^k 乘以 absCoeff(G, k)，则 G 关于 absCoeff G 满足 HasEvenCoefficients。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.symmetric_det": {
+    "en": "In the Coulson π-electron energy integral model, for any n-vertex graph G with a negation-symmetric spectrum and any real y, det(I + y²A_G²) equals the square of the even-power sum with coefficients (-1)^k times the (n - 2k)-th characteristic coefficient of G.",
+    "zh": "在 Coulson π 电子能量积分模型中，对任意具有取负对称谱的 n 顶点图 G 及实数 y，det(I + y²A_G²) 等于以 (-1)^k 乘以 G 的特征多项式 n - 2k 次系数为系数的偶次幂和的平方。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.forest_absCoeff": {
+    "en": "In the Coulson π-electron energy integral model, for every acyclic finite simple graph G and natural number k, the absolute even characteristic coefficient absCoeff(G, k) equals the k-matching count of G.",
+    "zh": "在 Coulson π 电子能量积分模型中，对任意无环有限简单图 G 及自然数 k，特征多项式的绝对偶次系数 absCoeff(G, k) 等于 G 的 k-匹配计数。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.energy_mono": {
+    "en": "In the Coulson π-electron energy integral model, if two graphs G and H both satisfy HasEvenCoefficients with their respective absCoeff sequences and absCoeff(G, k) ≤ absCoeff(H, k) for all k, then piEnergy G ≤ piEnergy H.",
+    "zh": "在 Coulson π 电子能量积分模型中，若两个图 G 与 H 均关于各自的 absCoeff 序列满足 HasEvenCoefficients，且对所有 k 都有 absCoeff(G, k) ≤ absCoeff(H, k)，则 piEnergy G ≤ piEnergy H。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.energy_strictMono": {
+    "en": "In the Coulson π-electron energy integral model, if G and H both satisfy HasEvenCoefficients with their absCoeff sequences, absCoeff(G, k) ≤ absCoeff(H, k) for all k, and there exists at least one k where absCoeff(G, k) is strictly less than absCoeff(H, k), then piEnergy G is strictly less than piEnergy H.",
+    "zh": "在 Coulson π 电子能量积分模型中，若图 G 与 H 均关于各自的 absCoeff 序列满足 HasEvenCoefficients，对所有 k 有 absCoeff(G, k) ≤ absCoeff(H, k)，且存在至少一个 k 使 absCoeff(G, k) 严格小于 absCoeff(H, k)，则 piEnergy G 严格小于 piEnergy H。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.forest_energy_mono": {
+    "en": "In the Coulson π-electron energy integral model, if two forests G and H satisfy the coefficientwise matching preorder MatchingLE G H, then piEnergy G ≤ piEnergy H.",
+    "zh": "在 Coulson π 电子能量积分模型中，若两个森林图 G 与 H 满足逐项匹配计数偏序 MatchingLE G H，则 piEnergy G ≤ piEnergy H。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.forest_energy_strictMono": {
+    "en": "In the Coulson π-electron energy integral model, if two forests G and H satisfy MatchingLE G H and there exists k ≥ 1 such that matchingCount(G, k) is strictly less than matchingCount(H, k), then piEnergy G is strictly less than piEnergy H.",
+    "zh": "在 Coulson π 电子能量积分模型中，若两个森林图 G 与 H 满足 MatchingLE G H，且存在 k ≥ 1 使 matchingCount(G, k) 严格小于 matchingCount(H, k)，则 piEnergy G 严格小于 piEnergy H。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.star_four_charPoly": {
+    "en": "In the Coulson π-electron energy integral model, the adjacency characteristic polynomial of the 4-vertex star graph equals X⁴ - 3X².",
+    "zh": "在 Coulson π 电子能量积分模型中，4 顶点星图的邻接特征多项式等于 X⁴ - 3X²。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.star_four_matchings": {
+    "en": "In the Coulson π-electron energy integral model, for every natural number k, the k-matching count of the 4-vertex star graph is 1 when k = 0, 3 when k = 1, and 0 for all k ≥ 2.",
+    "zh": "在 Coulson π 电子能量积分模型中，对任意自然数 k，4 顶点星图的 k-匹配数在 k = 0 时为 1，在 k = 1 时为 3，在所有 k ≥ 2 时为 0。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.path_four_matchings": {
+    "en": "In the Coulson π-electron energy integral model, for every natural number k, the k-matching count of the 4-vertex path graph is 1 when k = 0, 3 when k = 1, 1 when k = 2, and 0 for all k ≥ 3.",
+    "zh": "在 Coulson π 电子能量积分模型中，对任意自然数 k，4 顶点路径图的 k-匹配数在 k = 0 时为 1，在 k = 1 时为 3，在 k = 2 时为 1，在所有 k ≥ 3 时为 0。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.star_path_matching_order": {
+    "en": "In the Coulson π-electron energy integral model, the 4-vertex star graph precedes the 4-vertex path graph in the matching-count preorder MatchingLE and has strictly fewer 2-edge matchings than the 4-vertex path graph.",
+    "zh": "在 Coulson π 电子能量积分模型中，4 顶点星图在匹配计数偏序 MatchingLE 下不大于 4 顶点路径图，且其 2-边匹配数严格小于 4 顶点路径图。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.star_energy_lt_path": {
+    "en": "In the Coulson π-electron energy integral model, the total π-electron energy of the 4-vertex star graph is strictly less than that of the 4-vertex path graph.",
+    "zh": "在 Coulson π 电子能量积分模型中，4 顶点星图的总 π 电子能量严格小于 4 顶点路径图的总 π 电子能量。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.star_four_roots": {
+    "en": "In the Coulson π-electron energy integral model, the root multiset of the adjacency characteristic polynomial of the 4-vertex star graph consists of 0, 0, √3, and -√3.",
+    "zh": "在 Coulson π 电子能量积分模型中，4 顶点星图邻接特征多项式的根多重集由 0、0、√3 与 -√3 组成。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.path_four_roots": {
+    "en": "In the Coulson π-electron energy integral model, the root multiset of the adjacency characteristic polynomial of the 4-vertex path graph consists of (√5 + 1)/2, -(√5 + 1)/2, (√5 - 1)/2, and -(√5 - 1)/2.",
+    "zh": "在 Coulson π 电子能量积分模型中，4 顶点路径图邻接特征多项式的根多重集由 (√5 + 1)/2、-(√5 + 1)/2、(√5 - 1)/2 与 -(√5 - 1)/2 组成。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.ethylene_roots": {
+    "en": "In the Coulson π-electron energy integral model, the root multiset of the adjacency characteristic polynomial of the 2-vertex path graph (ethylene) consists of 1 and -1.",
+    "zh": "在 Coulson π 电子能量积分模型中，2 顶点路径图（乙烯）邻接特征多项式的根多重集由 1 与 -1 组成。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.star_four_energy": {
+    "en": "In the Coulson π-electron energy integral model, the total π-electron energy of the 4-vertex star graph equals 2√3.",
+    "zh": "在 Coulson π 电子能量积分模型中，4 顶点星图的总 π 电子能量等于 2√3。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.path_four_energy": {
+    "en": "In the Coulson π-electron energy integral model, the total π-electron energy of the 4-vertex path graph equals 2√5.",
+    "zh": "在 Coulson π 电子能量积分模型中，4 顶点路径图的总 π 电子能量等于 2√5。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.ethylene_energy": {
+    "en": "In the Coulson π-electron energy integral model, the total π-electron energy of the 2-vertex path graph (ethylene) equals 2.",
+    "zh": "在 Coulson π 电子能量积分模型中，2 顶点路径图（乙烯）的总 π 电子能量等于 2。"
+  },
+  "ChemPaperLib.Structure.CoulsonFormula.modelAssumptions_nonempty": {
+    "en": "In the Coulson π-electron energy integral model, the ModelAssumptions structure is nonempty for the 2-vertex path graph representing ethylene.",
+    "zh": "在 Coulson π 电子能量积分模型中，针对表示乙烯的 2 顶点路径图，ModelAssumptions 结构非空。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.mirror_fibre": {
+    "en": "In the stereoisomer orbit-counting model, under ModelAssumptions requiring that the proper-rotation subgroup H has index 2 in G, for any improper operation t ∉ H and configuration x, the fibre of forgetOrientation over the full G-orbit of x consists of the H-orbit of x and the H-orbit of t·x.",
+    "zh": "在立体异构体轨道计数模型中，在要求真旋转子群 H 在 G 中指数为 2 的 ModelAssumptions 条件下，对任意非真操作 t ∉ H 与构型 x，forgetOrientation 在 x 的全群 G-轨道上的纤维由 x 的 H-轨道和 t·x 的 H-轨道组成。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.mirror_eq_iff": {
+    "en": "In the stereoisomer orbit-counting model, under ModelAssumptions requiring H to have index 2 in G, for any improper operation t ∉ H and configuration x, the H-orbit of t·x equals the H-orbit of x if and only if there exists an improper operation g ∉ H fixing x.",
+    "zh": "在立体异构体轨道计数模型中，在要求 H 在 G 中指数为 2 的 ModelAssumptions 条件下，对任意非真操作 t ∉ H 与构型 x，t·x 的 H-轨道与 x 的 H-轨道重合当且仅当存在某个非真操作 g ∉ H 固定 x。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.mirror_multiplicity": {
+    "en": "In the stereoisomer orbit-counting model, under ModelAssumptions requiring H to have index 2 in G, the rotational fibre multiplicity above the full G-orbit of a configuration x equals 1 if some improper operation g ∉ H fixes x, and 2 otherwise.",
+    "zh": "在立体异构体轨道计数模型中，在要求 H 在 G 中指数为 2 的 ModelAssumptions 条件下，构型 x 的全群 G-轨道上方的旋转纤维重数在存在固定 x 的非真操作 g ∉ H 时为 1，否则为 2。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.orbit_decomposition": {
+    "en": "In the stereoisomer orbit-counting model, under ModelAssumptions requiring H to have index 2 in G, the number of H-orbits equals achiralCount plus twice pairCount, and the number of G-orbits equals achiralCount plus pairCount.",
+    "zh": "在立体异构体轨道计数模型中，在要求 H 在 G 中指数为 2 的 ModelAssumptions 条件下，H-轨道总数等于非手性构型数 achiralCount 加上 2 倍对映体对数 pairCount，且 G-轨道总数等于 achiralCount 加上 pairCount。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.stereoisomer_counts": {
+    "en": "In the stereoisomer orbit-counting model, under ModelAssumptions requiring H to have index 2 in G, pairCount equals orbitCount(H) minus orbitCount(G), achiralCount equals twice orbitCount(G) minus orbitCount(H), and the count of chiral rotational isomers 2·pairCount equals 2·(orbitCount(H) - orbitCount(G)).",
+    "zh": "在立体异构体轨道计数模型中，在要求 H 在 G 中指数为 2 的 ModelAssumptions 条件下，对映体对数 pairCount 等于 H-轨道数减去 G-轨道数，非手性数 achiralCount 等于 2 倍 G-轨道数减去 H-轨道数，且手性旋转异构体总数 2·pairCount 等于 2·(H-轨道数 - G-轨道数)。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.improper_burnside": {
+    "en": "In the stereoisomer orbit-counting model, under ModelAssumptions requiring H to have index 2 in G, the sum of fixed-point counts over all improper operations g ∉ H equals |H| times achiralCount, and achiralCount equals that sum divided by |H|.",
+    "zh": "在立体异构体轨道计数模型中，在要求 H 在 G 中指数为 2 的 ModelAssumptions 条件下，所有非真操作 g ∉ H 的不动点数之和等于 |H| 乘以非手性数 achiralCount，且 achiralCount 等于该总和除以 |H|。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.chiral_stereoisomer_count": {
+    "en": "In the stereoisomer orbit-counting model, under ModelAssumptions requiring H to have index 2 in G, the number of rotational H-orbits whose full G-orbit has fibre multiplicity 2 equals 2·(orbitCount(H) - orbitCount(G)).",
+    "zh": "在立体异构体轨道计数模型中，在要求 H 在 G 中指数为 2 的 ModelAssumptions 条件下，其对应全群 G-轨道纤维重数为 2 的旋转 H-轨道总数等于 2·(H-轨道数 - G-轨道数)。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.spatial_model": {
+    "en": "In the stereoisomer orbit-counting model, any spatial point group G inside O(3) that contains an improper operation of determinant -1 supplies ModelAssumptions for its subgroup of proper rotations.",
+    "zh": "在立体异构体轨道计数模型中，O(3) 中任意包含一个行列式为 -1 的非真操作的空间点群 G，其真旋转子群自动满足 ModelAssumptions。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.tetrahedral_achiral_iff": {
+    "en": "In the stereoisomer orbit-counting model, a ligand labelling f of the four vertices of a regular tetrahedron is spatially achiral if and only if f is not injective (at least two ligands share a colour).",
+    "zh": "在立体异构体轨道计数模型中，正四面体四个顶点的配体标记 f 在空间上是非手性的，当且仅当 f 不是单射（即至少有两个位点配体相同）。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.octahedral_determinant": {
+    "en": "In the stereoisomer orbit-counting model, for every element p of the full octahedral symmetry group octFull, its orientation character equals the determinant of its signed 3×3 Cartesian matrix.",
+    "zh": "在立体异构体轨道计数模型中，对全八面体对称群 octFull 中的任意元素 p，其定向特征标等于它对应的带符号 3×3 笛卡尔矩阵的行列式。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.octahedral_conjugacy": {
+    "en": "In the stereoisomer orbit-counting model, two elements p and q of the full octahedral group octFull are conjugate in octFull if and only if they have the same octahedralClassSignature.",
+    "zh": "在立体异构体轨道计数模型中，全八面体群 octFull 中的两个元素 p 与 q 在 octFull 中共轭，当且仅当它们具有相同的 octahedralClassSignature。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.group_orders": {
+    "en": "In the stereoisomer orbit-counting model, the tetrahedral rotation group has order 12, the full tetrahedral group S_4 has order 24, the octahedral rotation group has order 24, and the full octahedral group has order 48.",
+    "zh": "在立体异构体轨道计数模型中，四面体真旋转群的阶为 12，全四面体对称群 S_4 的阶为 24，八面体真旋转群的阶为 24，全八面体对称群的阶为 48。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.octRotationGroup_characterization": {
+    "en": "In the stereoisomer orbit-counting model, a permutation p of the six octahedral sites belongs to octRotationGroup if and only if p lies in octFull and its signed Cartesian matrix has determinant 1.",
+    "zh": "在立体异构体轨道计数模型中，六个八面体位点的置换 p 属于 octRotationGroup，当且仅当 p 属于 octFull 且其带符号笛卡尔矩阵的行列式为 1。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.octRotationGroup_order": {
+    "en": "In the stereoisomer orbit-counting model, the octahedral rotation subgroup octRotationGroup embedded in S_6 has cardinality 24.",
+    "zh": "在立体异构体轨道计数模型中，嵌入 S_6 的八面体旋转子群 octRotationGroup 的阶为 24。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.rotation_indices": {
+    "en": "In the stereoisomer orbit-counting model, both the tetrahedral rotation subgroup tetraRot and the octahedral rotation subgroup octRot satisfy ModelAssumptions (each has index 2 in its full symmetry group).",
+    "zh": "在立体异构体轨道计数模型中，四面体旋转子群 tetraRot 与八面体旋转子群 octRot 均满足 ModelAssumptions（在各自的全对称群中指数均为 2）。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.tetra_rotation_index": {
+    "en": "In the stereoisomer orbit-counting model, the cycle index of the tetrahedral rotation group on four sites equals (1/12)·(s_1⁴ + 8·s_1·s_3 + 3·s_2²).",
+    "zh": "在立体异构体轨道计数模型中，四位点四面体真旋转群的轮换指标等于 (1/12)·(s_1⁴ + 8·s_1·s_3 + 3·s_2²)。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.tetra_full_index": {
+    "en": "In the stereoisomer orbit-counting model, the cycle index of the full tetrahedral group S_4 on four sites equals (1/24)·(s_1⁴ + 8·s_1·s_3 + 3·s_2² + 6·s_1²·s_2 + 6·s_4).",
+    "zh": "在立体异构体轨道计数模型中，四位点全四面体对称群 S_4 的轮换指标等于 (1/24)·(s_1⁴ + 8·s_1·s_3 + 3·s_2² + 6·s_1²·s_2 + 6·s_4)。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.oct_rotation_index": {
+    "en": "In the stereoisomer orbit-counting model, the cycle index of the octahedral rotation group on six sites equals (1/24)·(s_1⁶ + 6·s_1²·s_4 + 3·s_1²·s_2² + 8·s_3² + 6·s_2³).",
+    "zh": "在立体异构体轨道计数模型中，六位点八面体真旋转群的轮换指标等于 (1/24)·(s_1⁶ + 6·s_1²·s_4 + 3·s_1²·s_2² + 8·s_3² + 6·s_2³)。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.oct_full_index": {
+    "en": "In the stereoisomer orbit-counting model, the cycle index of the full octahedral group on six sites equals (1/48)·(s_1⁶ + 6·s_1²·s_4 + 3·s_1²·s_2² + 8·s_3² + 6·s_2³ + s_2³ + 6·s_2·s_4 + 3·s_1⁴·s_2 + 8·s_6 + 6·s_1²·s_2²).",
+    "zh": "在立体异构体轨道计数模型中，六位点全八面体对称群的轮换指标等于 (1/48)·(s_1⁶ + 6·s_1²·s_4 + 3·s_1²·s_2² + 8·s_3² + 6·s_2³ + s_2³ + 6·s_2·s_4 + 3·s_1⁴·s_2 + 8·s_6 + 6·s_1²·s_2²)。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.tetra_reflection_index": {
+    "en": "In the stereoisomer orbit-counting model, averaging the cycle monomials over the twelve improper permutations of S_4 normalized by 1/12 yields (1/2)·(s_1²·s_2 + s_4).",
+    "zh": "在立体异构体轨道计数模型中，对 S_4 中十二个非真置换的轮换单项式取以 1/12 归一化的平均等于 (1/2)·(s_1²·s_2 + s_4)。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.composition_coefficient": {
+    "en": "In the stereoisomer orbit-counting model, for any finite group G acting on a finite site set S and any ligand composition d, the coefficient of the monomial of degree d in the Pólya power-sum inventory equals the number of G-orbits of colourings of S having composition d.",
+    "zh": "在立体异构体轨道计数模型中，对任意有限群 G 在有限位点集 S 上的作用及任意配体组成 d，Pólya 幂和清单多项式中次数为 d 的单项式系数等于组成为 d 的 S 上着色的 G-轨道数。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.tetrahedral_compositions": {
+    "en": "In the stereoisomer orbit-counting model, the tetrahedral rotation, full-symmetry, achiral, and enantiomeric-pair counts are (1, 1, 1, 0) for each of the compositions [4], [3, 1], [2, 2], and [2, 1, 1], and (2, 1, 0, 1) for [1, 1, 1, 1].",
+    "zh": "在立体异构体轨道计数模型中，四面体在组成 [4]、[3, 1]、[2, 2] 与 [2, 1, 1] 下的旋转轨道数、全对称轨道数、非手性数与对映体对数均为 (1, 1, 1, 0)，而在组成 [1, 1, 1, 1] 下为 (2, 1, 0, 1)。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.octahedral_binary": {
+    "en": "In the stereoisomer orbit-counting model, for every m ∈ Fin 7, an octahedral complex with binary ligand composition [6 - m, m] has equal rotation, full-symmetry, and achiral counts given by binaryCounts(m) (namely 1, 1, 2, 2, 2, 1, 1) and 0 enantiomeric pairs.",
+    "zh": "在立体异构体轨道计数模型中，对任意 m ∈ Fin 7，二元配体组成为 [6 - m, m] 的八面体配合物的旋转轨道数、全对称轨道数与非手性数均等于 binaryCounts(m)（依次为 1, 1, 2, 2, 2, 1, 1），且对映体对数为 0。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.octahedral_multiligand": {
+    "en": "In the stereoisomer orbit-counting model, the octahedral rotation, full-symmetry, achiral, and enantiomeric-pair counts are (6, 5, 4, 1) for composition [2, 2, 2], (8, 6, 4, 2) for [2, 2, 1, 1], and (30, 15, 0, 15) for [1, 1, 1, 1, 1, 1].",
+    "zh": "在立体异构体轨道计数模型中，八面体在组成 [2, 2, 2] 下的旋转轨道数、全对称轨道数、非手性数与对映体对数为 (6, 5, 4, 1)，在 [2, 2, 1, 1] 下为 (8, 6, 4, 2)，在 [1, 1, 1, 1, 1, 1] 下为 (30, 15, 0, 15)。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.tetrahedral_spatial_fibre": {
+    "en": "In the stereoisomer orbit-counting model, for any colouring f of the four tetrahedral sites with a finite colour type C, the rotational fibre multiplicity above the full S_4-orbit of f equals 1 if and only if the corresponding labelled tetrahedron is spatially achiral.",
+    "zh": "在立体异构体轨道计数模型中，对任意有限颜色类型 C 上的四面体四位点着色 f，f 的全 S_4-轨道上方的旋转纤维重数等于 1 当且仅当对应的标记四面体在空间上是非手性的。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.octahedral_all_cis_pair": {
+    "en": "In the stereoisomer orbit-counting model, the explicit all-cis octahedral colouring allCis has composition [2, 2, 2], places no identical ligands at opposite vertices, and has rotational fibre multiplicity 2 (forming a chiral enantiomeric pair).",
+    "zh": "在立体异构体轨道计数模型中，显式构造的全顺式八面体着色 allCis 具有组成 [2, 2, 2]，任意一对相对顶点上的配体均不相同，且其旋转纤维重数为 2（构成一对对映异构体）。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.tetrahedral_palette": {
+    "en": "In the stereoisomer orbit-counting model, for any unrestricted palette of k colours on the four tetrahedral sites, there are (k⁴ + 11k²)/12 rotational orbits, C(k + 3, 4) full-symmetry orbits, (k³ + k)/2 achiral patterns, and C(k, 4) enantiomeric pairs.",
+    "zh": "在立体异构体轨道计数模型中，对四面体四位点上使用 k 种无限制颜色的着色，其旋转轨道数为 (k⁴ + 11k²)/12，全对称轨道数为 C(k + 3, 4)，非手性构型数为 (k³ + k)/2，对映体对数为 C(k, 4)。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.octahedral_binary_geometry": {
+    "en": "In the stereoisomer orbit-counting model, for two binary octahedral colourings f and g having the same count (either 2 or 3) of a ligand colour c, f and g lie in the same octahedral rotation orbit if and only if they agree on whether colour c occupies a pair of opposite vertices (distinguishing cis/trans and fac/mer).",
+    "zh": "在立体异构体轨道计数模型中，若两个二元八面体着色 f 与 g 含有相同个数（2 个或 3 个）的配体颜色 c，则 f 与 g 位于同一八面体旋转轨道中当且仅当颜色 c 在两者中是否占据一对相对顶点的性质一致（从而区分顺/反异构与面/经异构）。"
+  },
+  "ChemPaperLib.Structure.StereoisomerCounting.octahedral_binary_total": {
+    "en": "In the stereoisomer orbit-counting model, unrestricted binary colourings of the six octahedral sites yield 10 rotational orbits, 10 full-symmetry orbits, 10 achiral patterns, and 0 enantiomeric pairs.",
+    "zh": "在立体异构体轨道计数模型中，六位点八面体的无限制二元着色共有 10 个旋转轨道、10 个全对称轨道、10 个非手性构型与 0 对对映体。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.parse_canonString": {
+    "en": "In the linear-time labelled tree isomorphism model, for every rooted k-labelled tree t and suffix token list xs, scanning with afterClose from depth 0 over the tail of canonString(t) ++ xs returns some xs.",
+    "zh": "在线性时间标记树同构模型中，对任意有根 k-标记树 t 与后缀词元列表 xs，从深度 0 开始对 canonString(t) ++ xs 的尾部运行 afterClose 返回 some xs。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.canonString_prefix_free": {
+    "en": "In the linear-time labelled tree isomorphism model, canonical bracket words of rooted k-labelled trees are prefix-free: if canonString(s) ++ xs = canonString(t) ++ ys, then canonString(s) = canonString(t) and xs = ys.",
+    "zh": "在线性时间标记树同构模型中，有根 k-标记树的规范括号词是无前缀的：若 canonString(s) ++ xs = canonString(t) ++ ys，则 canonString(s) = canonString(t) 且 xs = ys。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.rootedIso_iff_canonString": {
+    "en": "In the linear-time labelled tree isomorphism model, two finite rooted k-labelled trees s and t are rooted-isomorphic if and only if their canonical bracket words canonString(s) and canonString(t) are equal.",
+    "zh": "在线性时间标记树同构模型中，两棵有限有根 k-标记树 s 与 t 有根同构当且仅当它们的规范括号词 canonString(s) 与 canonString(t) 相等。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.canonString_length": {
+    "en": "In the linear-time labelled tree isomorphism model, the length of the canonical bracket word canonString(t) of any finite rooted k-labelled tree t equals 3 times the number of vertices of t.",
+    "zh": "在线性时间标记树同构模型中，任意有限有根 k-标记树 t 的规范括号词 canonString(t) 的长度等于 t 的顶点数的 3 倍。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.avoid_iff_reachable_induce": {
+    "en": "In the linear-time labelled tree isomorphism model, for vertices x ≠ v and y ≠ v of a graph G, there exists a walk from x to y avoiding v if and only if x and y are reachable from each other in the subgraph of G induced by vertices distinct from v.",
+    "zh": "在线性时间标记树同构模型中，对图 G 中满足 x ≠ v 且 y ≠ v 的顶点，存在避开 v 的从 x 到 y 的途径当且仅当 x 与 y 在 G 删去 v 后的导出子图中相互可达。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.isCentroid_iff": {
+    "en": "In the linear-time labelled tree isomorphism model, a vertex v of an n-vertex graph G is a centroid if and only if every branch of G away from v has cardinality at most ⌊n/2⌋.",
+    "zh": "在线性时间标记树同构模型中，n 顶点图 G 的顶点 v 是重心当且仅当删去 v 后 G 的每个分支的顶点数都不超过 ⌊n/2⌋。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.centroid_exists": {
+    "en": "In the linear-time labelled tree isomorphism model, every finite tree G possesses at least one centroid vertex.",
+    "zh": "在线性时间标记树同构模型中，任意有限树 G 都至少存在一个重心顶点。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.centroids_adjacent": {
+    "en": "In the linear-time labelled tree isomorphism model, any two distinct centroids v and w of a finite tree G must be adjacent in G.",
+    "zh": "在线性时间标记树同构模型中，有限树 G 的任意两个不同重心 v 与 w 在 G 中必然相邻。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.centroid_card": {
+    "en": "In the linear-time labelled tree isomorphism model, the set of centroids of any finite tree G has cardinality either 1 or 2.",
+    "zh": "在线性时间标记树同构模型中，任意有限树 G 的重心集合的基数必为 1 或 2。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.centroid_edge_halves": {
+    "en": "In the linear-time labelled tree isomorphism model, if a finite n-vertex tree G has two distinct centroids v and w, then 2 divides n and deleting the edge vw leaves each of v and w in a connected component of exact size n/2.",
+    "zh": "在线性时间标记树同构模型中，若 n 顶点有限树 G 具有两个不同重心 v 与 w，则 2 整除 n，且删去边 vw 后 v 与 w 各自所在的连通分量大小均恰好为 n/2。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.centroid_edge_components": {
+    "en": "In the linear-time labelled tree isomorphism model, when a finite tree G has two distinct centroids v and w, deleting the edge vw puts v and w into distinct connected components that exhaust all connected components of the cut graph.",
+    "zh": "在线性时间标记树同构模型中，当有限树 G 有两个不同重心 v 与 w 时，删去边 vw 后 v 与 w 分别位于不同的连通分量中，且这两个分量穷尽割开后图的全部连通分量。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.centroid_iso": {
+    "en": "In the linear-time labelled tree isomorphism model, for any graph isomorphism e between finite graphs G and H and any vertex r of G, e(r) is a centroid of H if and only if r is a centroid of G.",
+    "zh": "在线性时间标记树同构模型中，对有限图 G 与 H 之间的任意图同构 e 及 G 的任意顶点 r，e(r) 是 H 的重心当且仅当 r 是 G 的重心。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.centroids_map": {
+    "en": "In the linear-time labelled tree isomorphism model, any graph isomorphism e from a finite graph G to H maps the finite set of centroids of G exactly onto the finite set of centroids of H.",
+    "zh": "在线性时间标记树同构模型中，从有限图 G 到 H 的任意图同构 e 将 G 的重心有限集精确映为 H 的重心有限集。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.Pointed.iso_iff_rootedIso": {
+    "en": "In the linear-time labelled tree isomorphism model, two pointed finite k-labelled trees P and Q (carrying ModelAssumptions records) admit a root- and label-preserving graph isomorphism if and only if their unfolded rooted trees P.asTree and Q.asTree are rooted-isomorphic.",
+    "zh": "在线性时间标记树同构模型中，两棵带根有限 k-标记树 P 与 Q（携带 ModelAssumptions 记录）之间存在保根且保标记的图同构，当且仅当它们展开所得的有根树 P.asTree 与 Q.asTree 有根同构。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.centroid_iff_minimizes": {
+    "en": "In the linear-time labelled tree isomorphism model, a vertex v of a finite tree G is a centroid if and only if v minimizes the maximum component size maxCompSize(G, v) among all vertices of G.",
+    "zh": "在线性时间标记树同构模型中，有限树 G 的顶点 v 是重心当且仅当 v 在 G 的所有顶点中使删点后最大连通分量大小 maxCompSize(G, v) 达到最小。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.rootAt_size": {
+    "en": "In the linear-time labelled tree isomorphism model, for a finite k-labelled tree T satisfying ModelAssumptions and any root vertex r, the unfolded rooted tree rootAt(T, r) has size equal to the vertex count of T.",
+    "zh": "在线性时间标记树同构模型中，对满足 ModelAssumptions 的有限 k-标记树 T 及任意根顶点 r，展开得到的有根树 rootAt(T, r) 的大小等于 T 的顶点数。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.rootAt_iso_iff": {
+    "en": "In the linear-time labelled tree isomorphism model, for two finite k-labelled trees T and U satisfying ModelAssumptions with roots r and s, rootAt(T, r) and rootAt(U, s) are rooted-isomorphic if and only if there is a label-preserving graph isomorphism from T to U sending r to s.",
+    "zh": "在线性时间标记树同构模型中，对满足 ModelAssumptions 的两棵有限 k-标记树 T、U 及其根 r、s，rootAt(T, r) 与 rootAt(U, s) 有根同构当且仅当存在将 r 映为 s 的保标记图同构。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.unrootedCanon_attained": {
+    "en": "In the linear-time labelled tree isomorphism model, for every finite k-labelled tree T satisfying ModelAssumptions, there exists a centroid r of T whose rooted canonical word canonString(rootAt(T, r)) attains the unrooted canonical word unrootedCanon(T).",
+    "zh": "在线性时间标记树同构模型中，对任意满足 ModelAssumptions 的有限 k-标记树 T，存在 T 的一个重心 r 使得以 r 为根的规范词 canonString(rootAt(T, r)) 达到无根规范词 unrootedCanon(T)。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.labelledTreeIso_iff_unrootedCanon": {
+    "en": "In the linear-time labelled tree isomorphism model, two finite k-labelled trees T and U satisfying ModelAssumptions are label-preserving graph-isomorphic if and only if their unrooted canonical words unrootedCanon(T) and unrootedCanon(U) are equal.",
+    "zh": "在线性时间标记树同构模型中，满足 ModelAssumptions 的两棵有限 k-标记树 T 与 U 之间存在保标记图同构，当且仅当它们的无根规范词 unrootedCanon(T) 与 unrootedCanon(U) 相等。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.refinement_of_equal_words": {
+    "en": "In the linear-time labelled tree isomorphism model, if two finite k-labelled trees T and U satisfying ModelAssumptions have equal unrooted canonical words, then their underlying graphs produce identical 1-WL colour-refinement histograms at every round.",
+    "zh": "在线性时间标记树同构模型中，若满足 ModelAssumptions 的两棵有限 k-标记树 T 与 U 具有相同的无根规范词，则它们的底层图在每一轮 1-WL 颜色细化中产生完全相同的直方图。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.butane_isobutane_distinguished": {
+    "en": "In the linear-time labelled tree isomorphism model, the carbon-skeleton trees of n-butane (4-vertex path) and isobutane (4-vertex star) have distinct unrooted canonical words and distinct stable 1-WL colour-refinement histograms.",
+    "zh": "在线性时间标记树同构模型中，正丁烷（4 顶点路径）与异丁烷（4 顶点星图）的碳骨架树具有不同的无根规范词，且其稳定 1-WL 颜色细化直方图也不相同。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.butane_reindexing": {
+    "en": "In the linear-time labelled tree isomorphism model, swapping vertices 0 and 1 of the n-butane tree maps its centroid set onto that of the reindexed butane tree while leaving the unrooted canonical word unchanged.",
+    "zh": "在线性时间标记树同构模型中，对正丁烷树交换顶点 0 与 1 会将其重心集映为重编号丁烷树的重心集，同时保持无根规范词不变。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.Radix.sortTuples_spec": {
+    "en": "In the linear-time labelled tree isomorphism model, the variable-length radix sort sortTuples produces a permutation of its input list of Fin (A + 1) key-value pairs that is pairwise sorted under the sentinel-terminated lexicographic order with sentinel A + 1.",
+    "zh": "在线性时间标记树同构模型中，变长基数排序 sortTuples 返回输入 Fin (A + 1) 键值对列表的一个置换，该列表在以 A + 1 为哨兵终止符的字典序下成对有序。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.Radix.tupleSteps_bound": {
+    "en": "In the linear-time labelled tree isomorphism model, the unit-cost work count tupleSteps of radix-sorting a list xs of variable-length tuples over Fin (A + 1) is bounded above by 11·(A + 2) + 34·(total tuple length) + 16·|xs| + 1.",
+    "zh": "在线性时间标记树同构模型中，对 Fin (A + 1) 上变长元组列表 xs 进行基数排序的单位代价工作量 tupleSteps 不超过 11·(A + 2) + 34·(元组总长度) + 16·|xs| + 1。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.AHU.levelRanks_spec": {
+    "en": "In the linear-time labelled tree isomorphism model, for any list ts of rooted k-labelled trees, the AHU bottom-up level-ranking function levelRanks permutes ts, assigns integer ranks strictly less than |ts|, and satisfies rank(p) ≤ rank(q) if and only if canonString(p) ≤ canonString(q) for all entries p and q.",
+    "zh": "在线性时间标记树同构模型中，对任意有根 k-标记树列表 ts，AHU 自底向上层级定秩函数 levelRanks 是 ts 的置换，分配严格小于 |ts| 的整数秩，且对所有条目 p、q 满足 rank(p) ≤ rank(q) 当且仅当 canonString(p) ≤ canonString(q)。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.AHU.rootIDs_eq_iff": {
+    "en": "In the linear-time labelled tree isomorphism model, the pair of AHU root identifiers rootIDs(s, t) assigned to two rooted k-labelled trees s and t are equal if and only if canonString(s) = canonString(t).",
+    "zh": "在线性时间标记树同构模型中，AHU 算法为两棵有根 k-标记树 s 与 t 分配的根标识符对 rootIDs(s, t) 相等，当且仅当 canonString(s) = canonString(t)。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.AHU.canonicalWord_eq": {
+    "en": "In the linear-time labelled tree isomorphism model, the executable AHU canonical-word emitter canonicalWord(t) agrees exactly with the specification canonString(t) for every rooted k-labelled tree t.",
+    "zh": "在线性时间标记树同构模型中，对任意有根 k-标记树 t，可执行 AHU 规范词输出函数 canonicalWord(t) 与规范定义 canonString(t) 完全一致。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.AHU.childRankEntries_eq": {
+    "en": "In the linear-time labelled tree isomorphism model, the total number of child-rank entries processed by the AHU algorithm across all levels of a rooted k-labelled tree t equals size(t) - 1.",
+    "zh": "在线性时间标记树同构模型中，AHU 算法在有根 k-标记树 t 的所有层级中处理的子结点秩条目总数等于 size(t) - 1。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.AHU.canonicalWordWithSteps_correct": {
+    "en": "In the linear-time labelled tree isomorphism model, the word component returned by the step-instrumented AHU algorithm canonicalWordWithSteps(t) equals canonString(t) for every rooted k-labelled tree t.",
+    "zh": "在线性时间标记树同构模型中，对任意有根 k-标记树 t，带步数计量的 AHU 算法 canonicalWordWithSteps(t) 返回的规范词分量等于 canonString(t)。"
+  },
+  "ChemPaperLib.Structure.TreeIsomorphism.AHU.ahuSteps_linear": {
+    "en": "In the linear-time labelled tree isomorphism model, the total unit-cost step count ahuSteps(t) of the AHU canonical-word algorithm on any rooted k-labelled tree t satisfies ahuSteps(t) ≤ (11k + 214)·size(t).",
+    "zh": "在线性时间标记树同构模型中，AHU 规范词算法在任意有根 k-标记树 t 上的总单位代价步数满足 ahuSteps(t) ≤ (11k + 214)·size(t)。"
+  },
+  "ChemPaperLib.Structure.HosoyaIndex.hosoyaIndex_eq_sum_matchingCount": {
+    "en": "In the Hosoya topological index model, the Hosoya index Z(G) of an n-vertex finite simple graph G equals the sum of its k-matching counts over k from 0 to ⌊n/2⌋.",
+    "zh": "在 Hosoya 拓扑指标模型中，n 顶点有限简单图 G 的 Hosoya 指标 Z(G) 等于 k 从 0 到 ⌊n/2⌋ 上其 k-匹配计数的总和。"
+  },
+  "ChemPaperLib.Structure.HosoyaIndex.matchingGeneratingPoly_eval_one": {
+    "en": "In the Hosoya topological index model, evaluating the unsigned matching generating polynomial of a finite simple graph G at 1 equals the Hosoya index Z(G).",
+    "zh": "在 Hosoya 拓扑指标模型中，有限简单图 G 的无符号匹配生成多项式在 1 处的取值等于其 Hosoya 指标 Z(G)。"
+  },
+  "ChemPaperLib.Structure.HosoyaIndex.card_edges_add_one_le": {
+    "en": "In the Hosoya topological index model, for every finite simple graph G, the number of edges of G plus 1 is at most the Hosoya index Z(G).",
+    "zh": "在 Hosoya 拓扑指标模型中，对任意有限简单图 G，G 的边数加 1 不超过其 Hosoya 指标 Z(G)。"
+  },
+  "ChemPaperLib.Structure.HosoyaIndex.one_le_hosoyaIndex": {
+    "en": "In the Hosoya topological index model, the Hosoya index Z(G) of every finite simple graph G is at least 1.",
+    "zh": "在 Hosoya 拓扑指标模型中，任意有限简单图 G 的 Hosoya 指标 Z(G) 至少为 1。"
+  },
+  "ChemPaperLib.Structure.HosoyaIndex.hosoyaIndex_bot": {
+    "en": "In the Hosoya topological index model, the edgeless graph on any finite vertex set has Hosoya index equal to 1.",
+    "zh": "在 Hosoya 拓扑指标模型中，任意有限顶点集上的无边图的 Hosoya 指标等于 1。"
+  },
+  "ChemPaperLib.Structure.HosoyaIndex.hosoyaIndex_eq_one_iff": {
+    "en": "In the Hosoya topological index model, a finite simple graph G has Hosoya index equal to 1 if and only if G is the edgeless graph.",
+    "zh": "在 Hosoya 拓扑指标模型中，有限简单图 G 的 Hosoya 指标等于 1 当且仅当 G 是无边图。"
+  },
+  "ChemPaperLib.Structure.HosoyaIndex.hosoyaIndex_iso": {
+    "en": "In the Hosoya topological index model, any graph isomorphism between two finite simple graphs G and H preserves the Hosoya index, so Z(G) = Z(H).",
+    "zh": "在 Hosoya 拓扑指标模型中，两个有限简单图 G 与 H 之间的任意图同构都保持 Hosoya 指标不变，即 Z(G) = Z(H)。"
+  },
+  "ChemPaperLib.Structure.HosoyaIndex.matchingPoly_eval_I": {
+    "en": "In the Hosoya topological index model, evaluating the real matching polynomial of an n-vertex simple graph G at the imaginary unit i equals i^n times the Hosoya index Z(G).",
+    "zh": "在 Hosoya 拓扑指标模型中，n 顶点简单图 G 的实匹配多项式在虚数单位 i 处的取值等于 i^n 乘以其 Hosoya 指标 Z(G)。"
+  },
+  "ChemPaperLib.Structure.HosoyaIndex.hosoyaIndex_delete_edge": {
+    "en": "In the Hosoya topological index model, for any edge vw of a finite simple graph G, the Hosoya index Z(G) equals the Hosoya index of G minus edge vw plus the Hosoya index of G with both endpoints v and w deleted.",
+    "zh": "在 Hosoya 拓扑指标模型中，对有限简单图 G 的任意一条边 vw，G 的 Hosoya 指标 Z(G) 等于删去边 vw 所得图的 Hosoya 指标加上删去端点 v 与 w 所得图的 Hosoya 指标。"
+  },
+  "ChemPaperLib.Structure.HosoyaIndex.hosoyaIndex_delete_vertex": {
+    "en": "In the Hosoya topological index model, for any vertex v of a finite simple graph G, Z(G) equals the Hosoya index of G minus v plus the sum over all neighbors w of v of the Hosoya index of G minus both v and w.",
+    "zh": "在 Hosoya 拓扑指标模型中，对有限简单图 G 的任意顶点 v，Z(G) 等于删去 v 所得图的 Hosoya 指标加上对 v 的所有邻点 w 求和的删去 v 与 w 所得图的 Hosoya 指标。"
+  },
+  "ChemPaperLib.Structure.HosoyaIndex.hosoyaIndex_leaf": {
+    "en": "In the Hosoya topological index model, if vertex v of a finite simple graph G is a leaf whose unique neighbor is w, then Z(G) equals Z(G minus v) plus Z(G minus both v and w).",
+    "zh": "在 Hosoya 拓扑指标模型中，若有限简单图 G 的顶点 v 是以 w 为唯一邻点的叶顶点，则 Z(G) 等于删去 v 所得图的 Hosoya 指标加上删去 v 与 w 所得图的 Hosoya 指标。"
+  },
+  "ChemPaperLib.Structure.HosoyaIndex.hosoyaIndex_disjoint_union": {
+    "en": "In the Hosoya topological index model, the Hosoya index of the disjoint union G ⊕ H of two finite simple graphs equals the product Z(G)·Z(H).",
+    "zh": "在 Hosoya 拓扑指标模型中，两个有限简单图的不交并 G ⊕ H 的 Hosoya 指标等于乘积 Z(G)·Z(H)。"
+  },
+  "ChemPaperLib.Structure.HosoyaIndex.hosoyaIndex_connectedComponents": {
+    "en": "In the Hosoya topological index model, the Hosoya index of any finite simple graph G equals the product of the Hosoya indices of all its connected components.",
+    "zh": "在 Hosoya 拓扑指标模型中，任意有限简单图 G 的 Hosoya 指标等于其全部连通分量各自 Hosoya 指标的乘积。"
+  },
+  "ChemPaperLib.Structure.HosoyaIndex.hosoyaIndex_path": {
+    "en": "In the Hosoya topological index model, for every natural number n, the Hosoya index of the n-vertex path graph equals the (n + 1)-th Fibonacci number F_(n + 1).",
+    "zh": "在 Hosoya 拓扑指标模型中，对任意自然数 n，n 顶点路径图的 Hosoya 指标等于第 n + 1 个 Fibonacci 数 F_(n + 1)。"
+  },
+  "ChemPaperLib.Structure.HosoyaIndex.hosoyaIndex_cycle": {
+    "en": "In the Hosoya topological index model, for every natural number n ≥ 3, the Hosoya index of the n-vertex cycle graph equals the Lucas number F_(n + 1) + F_(n - 1).",
+    "zh": "在 Hosoya 拓扑指标模型中，对任意满足 n ≥ 3 的自然数 n，n 顶点圈图的 Hosoya 指标等于 Lucas 数 F_(n + 1) + F_(n - 1)。"
+  },
+  "ChemPaperLib.Structure.HosoyaIndex.hosoyaIndex_star": {
+    "en": "In the Hosoya topological index model, the Hosoya index of the star graph centered at any vertex v on an n-vertex finite set equals n.",
+    "zh": "在 Hosoya 拓扑指标模型中，n 顶点有限集上以任意顶点 v 为中心的星图的 Hosoya 指标等于 n。"
+  },
+  "ChemPaperLib.Structure.HosoyaIndex.hosoyaIndex_le_fib_of_isAcyclic": {
+    "en": "In the Hosoya topological index model, every acyclic finite simple graph (forest) G on n vertices has Hosoya index at most the (n + 1)-th Fibonacci number F_(n + 1).",
+    "zh": "在 Hosoya 拓扑指标模型中，任意 n 顶点无环有限简单图（森林）G 的 Hosoya 指标不超过第 n + 1 个 Fibonacci 数 F_(n + 1)。"
+  },
+  "ChemPaperLib.Structure.HosoyaIndex.hosoyaIndex_tree_bounds": {
+    "en": "In the Hosoya topological index model, for every n-vertex finite tree G, the Hosoya index Z(G) satisfies the tight two-sided bound n ≤ Z(G) ≤ F_(n + 1).",
+    "zh": "在 Hosoya 拓扑指标模型中，对任意 n 顶点有限树 G，其 Hosoya 指标 Z(G) 满足紧双侧界 n ≤ Z(G) ≤ F_(n + 1)。"
+  },
+  "ChemPaperLib.Structure.HosoyaIndex.hosoyaIndex_star_lt_path": {
+    "en": "In the Hosoya topological index model, whenever the vertex count n satisfies 4 ≤ n, the Hosoya index of the n-vertex star graph is strictly less than that of the n-vertex path graph.",
+    "zh": "在 Hosoya 拓扑指标模型中，只要顶点数 n 满足 4 ≤ n，n 顶点星图的 Hosoya 指标严格小于 n 顶点路径图的 Hosoya 指标。"
+  },
+  "ChemPaperLib.Structure.HosoyaIndex.butane_isomers": {
+    "en": "In the Hosoya topological index model, the two C_4 alkane isomers have Hosoya index 5 for n-butane (4-vertex path) and 4 for isobutane (4-vertex star).",
+    "zh": "在 Hosoya 拓扑指标模型中，两种 C_4 烷烃异构体的 Hosoya 指标分别为正丁烷（4 顶点路径）等于 5、异丁烷（4 顶点星图）等于 4。"
+  },
+  "ChemPaperLib.Structure.HosoyaIndex.pentane_isomers": {
+    "en": "In the Hosoya topological index model, the three C_5 alkane isomers have Hosoya index 8 for n-pentane (5-vertex path), 7 for isopentane (2-methylbutane), and 5 for neopentane (5-vertex star).",
+    "zh": "在 Hosoya 拓扑指标模型中，三种 C_5 烷烃异构体的 Hosoya 指标分别为正戊烷（5 顶点路径）等于 8、异戊烷（2-甲基丁烷）等于 7、新戊烷（5 顶点星图）等于 5。"
+  }
+}

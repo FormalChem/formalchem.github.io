@@ -1,0 +1,502 @@
+{
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.connectivity_apply": {
+    "en": "In the Rouse polymer dynamics model, applying the N-bead free-end connectivity matrix to any bead-coordinate vector x yields 2 x_i minus its clamped left and right neighbor coordinates at every bead index i.",
+    "zh": "在劳斯聚合物动力学模型中，将 N 珠自由端连接矩阵作用于任意珠子坐标向量 x，在每个珠子索引 i 处均得到 2 x_i 减去其截断左邻与右邻坐标之和。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.cosine_eigenvector": {
+    "en": "In the Rouse polymer dynamics model, each discrete cosine mode vector p (for 0 ≤ p strictly less than N) is an eigenvector of the N-bead free-end connectivity matrix with eigenvalue 4 sin²(pπ / (2N)).",
+    "zh": "在劳斯聚合物动力学模型中，每个离散余弦模态向量 p（满足 0 ≤ p 且 p 严格小于 N）都是 N 珠自由端连接矩阵的特征向量，其特征值为 4 sin²(pπ / (2N))。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.eigenvalue_zero": {
+    "en": "In the Rouse polymer dynamics model, the zeroth connectivity eigenvalue of an N-bead chain equals 0 for every natural number N.",
+    "zh": "在劳斯聚合物动力学模型中，对任意自然数 N，N 珠链的第零阶连接特征值恒等于 0。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.mode_zero": {
+    "en": "In the Rouse polymer dynamics model, the zeroth cosine mode vector has component 1 at every bead index i, representing uniform rigid translation of the N-bead chain.",
+    "zh": "在劳斯聚合物动力学模型中，第零阶余弦模态向量在每个珠子索引 i 处的分量均为 1，对应 N 珠链的整体刚性平移。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.eigenvalue_strictMono": {
+    "en": "In the Rouse polymer dynamics model, the connectivity eigenvalues of an N-bead chain are strictly increasing as a function of the mode index p across 0 ≤ p strictly less than N.",
+    "zh": "在劳斯聚合物动力学模型中，N 珠链的连接特征值在 0 ≤ p 且 p 严格小于 N 的模态索引上严格递增。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.eigenvalue_lt_four": {
+    "en": "In the Rouse polymer dynamics model, every connectivity eigenvalue of an N-bead chain with mode index 0 ≤ p strictly less than N is strictly less than 4.",
+    "zh": "在劳斯聚合物动力学模型中，N 珠链中所有满足 0 ≤ p 且 p 严格小于 N 的连接特征值都严格小于 4。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.cosine_orthogonal": {
+    "en": "In the Rouse polymer dynamics model, any two distinct cosine mode vectors p ≠ q of an N-bead chain have zero Euclidean dot product.",
+    "zh": "在劳斯聚合物动力学模型中，N 珠链的任意两个不同余弦模态向量（p ≠ q）的欧几里得内积为零。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.mode_ne_zero": {
+    "en": "In the Rouse polymer dynamics model, every cosine mode vector p of an N-bead chain (for 0 ≤ p strictly less than N) is nonzero.",
+    "zh": "在劳斯聚合物动力学模型中，N 珠链的每个余弦模态向量 p（满足 0 ≤ p 且 p 严格小于 N）均为非零向量。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.cosine_modes_span": {
+    "en": "In the Rouse polymer dynamics model, the N discrete cosine mode vectors span the entire N-dimensional real bead-coordinate space.",
+    "zh": "在劳斯聚合物动力学模型中，N 个离散余弦模态向量张成整个 N 维实珠子坐标空间。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.eigenvalue_pos": {
+    "en": "In the Rouse polymer dynamics model, every internal mode with 0 strictly less than p and p strictly less than N has a strictly positive connectivity eigenvalue.",
+    "zh": "在劳斯聚合物动力学模型中，每个满足 0 严格小于 p 且 p 严格小于 N 的内部模态都具有严格为正的连接特征值。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.spring_eq": {
+    "en": "In the Rouse polymer dynamics model built on GaussianChainSpring.ModelAssumptions M at temperature T, the local bead-to-bead spring constant equals 3 k_B T / b², where b is the segment length.",
+    "zh": "在基于 GaussianChainSpring.ModelAssumptions 参数 M 与温度 T 的劳斯聚合物动力学模型中，局部相邻珠子弹簧常数等于 3 k_B T / b²，其中 b 为链段长度。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.modal_drift": {
+    "en": "In the Rouse polymer dynamics model, projecting the overdamped bead drift (-k / ζ)(connectivity · x) onto any cosine mode p yields (-k / ζ) times the p-th eigenvalue times the projection of x onto mode p.",
+    "zh": "在劳斯聚合物动力学模型中，将过阻尼珠子漂移项 (-k / ζ)(连接矩阵 · x) 投影到任意余弦模态 p 上，等于 (-k / ζ) 乘以第 p 阶特征值再乘以 x 在模态 p 上的投影。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.longest_relaxation": {
+    "en": "In the Rouse polymer dynamics model with positive spring constant k and positive bead friction ζ, every internal mode p (with 0 strictly less than p and p strictly less than N) has coordinate relaxation time less than or equal to the first-mode relaxation time.",
+    "zh": "在弹簧常数 k 和珠子摩擦系数 ζ 均为正的劳斯聚合物动力学模型中，每个内部模态 p（满足 0 严格小于 p 且 p 严格小于 N）的坐标弛豫时间均小于或等于第一阶模态的弛豫时间。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.mode_trajectory": {
+    "en": "In the Rouse polymer dynamics model, starting from any scalar multiple of cosine mode p (including p = 0), exponential decay at rate (-k / ζ) times the p-th eigenvalue is a global forward solution of the overdamped bead equation.",
+    "zh": "在劳斯聚合物动力学模型中，从余弦模态 p（含 p = 0）的任意标量倍出发，以 (-k / ζ) 乘以第 p 阶特征值为速率的指数衰减轨迹是过阻尼珠子方程的全局前向解。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.relaxation_rate": {
+    "en": "In the Rouse polymer dynamics model with positive k, positive bead friction ζ, and internal mode 0 strictly less than p strictly less than N, the modal decay rate (-k / ζ) times the p-th eigenvalue equals -1 divided by the p-th coordinate relaxation time.",
+    "zh": "在弹簧常数 k 为正、珠子摩擦系数 ζ 为正且内部模态满足 0 严格小于 p 且 p 严格小于 N 的劳斯聚合物动力学模型中，模态衰减速率 (-k / ζ) 乘以第 p 阶特征值等于第 p 阶坐标弛豫时间的负倒数。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.relaxation_spectrum_limit": {
+    "en": "In the Rouse polymer dynamics model, for any fixed positive mode index p, positive spring constant k, and bead friction ζ, the p-th coordinate relaxation time divided by N² converges to (ζ / (k π²)) / p² as bead count N tends to infinity.",
+    "zh": "在劳斯聚合物动力学模型中，对任意固定正模态索引 p、正弹簧常数 k 与珠子摩擦系数 ζ，当珠子数 N 趋于无穷大时，第 p 阶坐标弛豫时间除以 N² 收敛到 (ζ / (k π²)) / p²。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.longest_relaxation_limit": {
+    "en": "In the Rouse polymer dynamics model under GaussianChainSpring.ModelAssumptions M at positive temperature T and bead friction ζ, the longest coordinate relaxation time divided by N² converges to ζ b² / (3 π² k_B T) as N tends to infinity.",
+    "zh": "在满足 GaussianChainSpring.ModelAssumptions 参数 M、正温度 T 与珠子摩擦系数 ζ 的劳斯聚合物动力学模型中，当珠子数 N 趋于无穷大时，最长坐标弛豫时间除以 N² 收敛到 ζ b² / (3 π² k_B T)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.center_of_mass_diffusion": {
+    "en": "In the Rouse polymer dynamics model with positive bead count N, dividing the trace of the diagonal bead-increment covariance matrix (entries 2 k_B T dt / ζ) by N² equals 2 (k_B T / (N ζ)) dt.",
+    "zh": "在珠子数 N 为正的劳斯聚合物动力学模型中，将对角珠子位移增量协方差矩阵（对角元为 2 k_B T dt / ζ）的迹除以 N²，等于 2 (k_B T / (N ζ)) dt。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.center_of_mass_variance": {
+    "en": "In the Rouse polymer dynamics model on a probability space with positive bead count N and square-integrable bead displacements having diagonal covariance 2 k_B T dt / ζ, the variance of the center-of-mass displacement equals 2 (k_B T / (N ζ)) dt.",
+    "zh": "在概率空间上的劳斯聚合物动力学模型中，若珠子数 N 为正且平方可积的珠子位移具有对角协方差 2 k_B T dt / ζ，则质心位移的方差等于 2 (k_B T / (N ζ)) dt。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.mode_time_correlation": {
+    "en": "In the Rouse polymer dynamics model, if initial mode coordinates are orthonormal in L² and the accumulated thermal noise is uncorrelated with initial coordinates, then the propagated mode coordinate exp(-t / τ_p) X₀_p + noise_p has two-time correlation exp(-t / τ_p) for p = q and 0 otherwise.",
+    "zh": "在劳斯聚合物动力学模型中，若初始模态坐标在 L² 中标准正交且累积热噪声与初始坐标不相关，则演化后的模态坐标 exp(-t / τ_p) X₀_p + noise_p 与初始坐标的双时关联在 p = q 时为 exp(-t / τ_p)，否则为 0。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.shear_autocorrelation": {
+    "en": "In the Rouse polymer dynamics model on the product of two independent copies of a mode probability space whose internal modes (1 ≤ p, q strictly less than N) have diagonal two-time correlation exp(-t / τ_p), the weighted shear-stress autocorrelation equals the discrete Rouse stress relaxation modulus.",
+    "zh": "在两个独立同分布模态概率空间的乘积空间上的劳斯聚合物动力学模型中，若内部模态（1 ≤ p, q 且均严格小于 N）具有对角双时关联 exp(-t / τ_p)，则加权剪切应力自关联等于离散劳斯应力弛豫模量。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.stress_relaxation_sum": {
+    "en": "In the Rouse polymer dynamics model, the discrete N-bead stress relaxation modulus at weight w, relaxation times τ, and time t equals w times the sum over 1 ≤ p strictly less than N of exp((-2 / τ_p) t).",
+    "zh": "在劳斯聚合物动力学模型中，权重为 w、弛豫时间为 τ 的 N 珠离散应力弛豫模量在时刻 t 等于 w 乘以 1 ≤ p 且 p 严格小于 N 上 exp((-2 / τ_p) t) 的和。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.viscosity_integral": {
+    "en": "In the Rouse polymer dynamics model, whenever all internal-mode relaxation times τ_p (for 1 ≤ p strictly less than N) are strictly positive, integrating the stress relaxation modulus over positive time yields w times the sum of τ_p / 2.",
+    "zh": "在劳斯聚合物动力学模型中，只要所有内部模态弛豫时间 τ_p（1 ≤ p 且 p 严格小于 N）严格为正，将应力弛豫模量在正时间轴上积分即得 w 乘以 τ_p / 2 之和。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.inverse_spectrum_limit": {
+    "en": "In the Rouse polymer dynamics model, the scaled inverse-eigenvalue sum over internal modes 1 ≤ p strictly less than N of (eigenvalue(N, p) · N²)⁻¹ converges to 1/6 as bead count N tends to infinity.",
+    "zh": "在劳斯聚合物动力学模型中，内部模态 1 ≤ p 且 p 严格小于 N 上 (eigenvalue(N, p) · N²)⁻¹ 的和在珠子数 N 趋于无穷大时收敛到 1/6。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.viscosity_per_bead_limit": {
+    "en": "In the Rouse polymer dynamics model at fixed bead density (mode weight thermalStress / N) with positive k and positive bead friction ζ, the zero-shear viscosity per bead converges to thermalStress · ζ / (12 k) as N tends to infinity.",
+    "zh": "在固定珠子密度（模态权重为 thermalStress / N）、弹簧常数 k 为正且珠子摩擦系数 ζ 为正的劳斯聚合物动力学模型中，当珠子数 N 趋于无穷大时，每珠零剪切黏度收敛到 thermalStress · ζ / (12 k)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.maxwell_transform": {
+    "en": "In the Rouse polymer dynamics model, for any real frequency ω and positive stress relaxation time s, multiplying iω by the one-sided Fourier integral of exp((-s⁻¹ - iω) t) over positive t yields storageKernel(ωs) + i · lossKernel(ωs).",
+    "zh": "在劳斯聚合物动力学模型中，对任意实频率 ω 与正应力弛豫时间 s，将 iω 乘以 exp((-s⁻¹ - iω) t) 在正实轴上的单边傅里叶积分，得到 storageKernel(ωs) + i · lossKernel(ωs)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.storage_terminal": {
+    "en": "In the Rouse polymer dynamics model, the finite-chain storage modulus divided by ω² converges to w times the sum of s_p² over 1 ≤ p strictly less than N as nonzero frequency ω approaches 0.",
+    "zh": "在劳斯聚合物动力学模型中，当非零频率 ω 趋于 0 时，有限链储能模量除以 ω² 收敛到 w 乘以 1 ≤ p 且 p 严格小于 N 上 s_p² 之和。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.loss_terminal": {
+    "en": "In the Rouse polymer dynamics model, the finite-chain loss modulus divided by ω converges to w times the sum of s_p over 1 ≤ p strictly less than N as nonzero frequency ω approaches 0.",
+    "zh": "在劳斯聚合物动力学模型中，当非零频率 ω 趋于 0 时，有限链损耗模量除以 ω 收敛到 w 乘以 1 ≤ p 且 p 严格小于 N 上 s_p 之和。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.discrete_terminal_moduli": {
+    "en": "In the Rouse polymer dynamics model with N strictly greater than 1 and positive w, k, and bead friction ζ, both the terminal storage coefficient c and the stress-relaxation viscosity η are strictly positive, G'(ω)/ω² approaches c, and G''(ω)/ω approaches η as nonzero ω tends to 0.",
+    "zh": "在珠子数 N 严格大于 1 且权重 w、弹簧常数 k 与摩擦系数 ζ 均为正的劳斯聚合物动力学模型中，末端储能系数 c 与应力弛豫黏度 η 均严格为正，且当非零频率 ω 趋于 0 时，G'(ω)/ω² 趋于 c，G''(ω)/ω 趋于 η。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.quartic_integrals": {
+    "en": "In the Rouse polymer dynamics model's continuum viscoelastic analysis, both improper integrals of 1 / (1 + x⁴) and x² / (1 + x⁴) over the positive real line equal π / (2 √2).",
+    "zh": "在劳斯聚合物动力学模型的连续黏弹性分析中，1 / (1 + x⁴) 与 x² / (1 + x⁴) 在正实轴上的反常积分均等于 π / (2 √2)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RouseDynamics.continuum_dynamic_moduli": {
+    "en": "In the continuum Rouse polymer dynamics model at positive frequency ω and positive longest stress relaxation time s_R, integrating either the storage kernel or the loss kernel of ω s_R / p² over positive real mode coordinate p yields √ω √s_R · π / (2 √2).",
+    "zh": "在连续劳斯聚合物动力学模型中，对正频率 ω 与正最长应力弛豫时间 s_R，将 ω s_R / p² 的储能核或损耗核在正实模态坐标 p 上积分，均得到 √ω √s_R · π / (2 √2)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.modelAssumptions_nonempty": {
+    "en": "The RubberElasticity.ModelAssumptions parameter record for the affine network model of rubber elasticity is inhabited by at least one valid parameter set.",
+    "zh": "橡胶弹性仿射网络模型的 RubberElasticity.ModelAssumptions 参数记录至少存在一组满足全部正性前提的有效实例。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.shearModulus_pos": {
+    "en": "In the affine network model of rubber elasticity under RubberElasticity.ModelAssumptions M, the shear modulus ν k_B T is strictly positive at every strictly positive temperature T.",
+    "zh": "在满足 RubberElasticity.ModelAssumptions 参数 M 的橡胶弹性仿射网络模型中，对任意严格为正的温度 T，剪切模量 ν k_B T 严格为正。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.shearModulus_eq_molar": {
+    "en": "In the affine network model of rubber elasticity under RubberElasticity.ModelAssumptions M, the molecular shear modulus ν k_B T equals the molar shear modulus ρ R T / M_c at every real temperature T.",
+    "zh": "在满足 RubberElasticity.ModelAssumptions 参数 M 的橡胶弹性仿射网络模型中，对任意实温度 T，分子表达的剪切模量 ν k_B T 等于摩尔表达的剪切模量 ρ R T / M_c。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.shearModulus_strictMono_density": {
+    "en": "In the affine network model of rubber elasticity with positive k_B and positive temperature T, the shear modulus ν k_B T is strictly increasing in the elastically active strand number density ν.",
+    "zh": "在玻尔兹曼常数 k_B 与温度 T 均为正的橡胶弹性仿射网络模型中，剪切模量 ν k_B T 随弹性活性链段数密度 ν 严格递增。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.networkEnergy_eq_neoHookean": {
+    "en": "In the affine network model of rubber elasticity under RubberElasticity.ModelAssumptions M, the ensemble-averaged Helmholtz free energy change per unit reference volume at principal stretches (a, b, c) equals the neo-Hookean energy (G / 2)(a² + b² + c² - 3) with G = ν k_B T.",
+    "zh": "在满足 RubberElasticity.ModelAssumptions 参数 M 的橡胶弹性仿射网络模型中，主伸长比为 (a, b, c) 时单位参考体积的系综平均亥姆霍兹自由能变化等于剪切模量为 G = ν k_B T 的新胡克能量 (G / 2)(a² + b² + c² - 3)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.neoHookean_nonneg": {
+    "en": "In the affine network model of rubber elasticity with positive shear modulus G and positive volume-preserving principal stretches a, b, c satisfying a b c = 1, the neo-Hookean strain energy is nonnegative.",
+    "zh": "在剪切模量 G 为正且正主伸长比 a、b、c 满足体积守恒条件 a b c = 1 的橡胶弹性仿射网络模型中，新胡克应变能非负。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.neoHookean_eq_zero_iff": {
+    "en": "In the affine network model of rubber elasticity with positive shear modulus G and positive volume-preserving stretches satisfying a b c = 1, the neo-Hookean strain energy equals 0 if and only if a = 1, b = 1, and c = 1.",
+    "zh": "在剪切模量 G 为正且正主伸长比满足 a b c = 1 的橡胶弹性仿射网络模型中，新胡克应变能等于 0 当且仅当 a = 1、b = 1 且 c = 1。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.networkEnergy_minimum": {
+    "en": "In the affine network model of rubber elasticity under RubberElasticity.ModelAssumptions M at positive temperature T and positive volume-preserving stretches a b c = 1, the network free energy change is nonnegative and vanishes if and only if a = b = c = 1.",
+    "zh": "在满足 RubberElasticity.ModelAssumptions 参数 M、正温度 T 及体积守恒正伸长比 a b c = 1 的橡胶弹性仿射网络模型中，网络自由能变化非负，且其为零当且仅当 a = b = c = 1。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.uniaxial_incompressible": {
+    "en": "In the affine network model of rubber elasticity, for any positive axial stretch x, the transverse stretch 1 / √x is strictly positive and satisfies the incompressibility constraint x · (1 / √x)² = 1.",
+    "zh": "在橡胶弹性仿射网络模型中，对任意正轴向伸长比 x，横向伸长比 1 / √x 严格为正且满足不可压缩条件 x · (1 / √x)² = 1。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.neoHookean_uniaxial": {
+    "en": "In the affine network model of rubber elasticity, evaluating the neo-Hookean strain energy at any positive axial stretch x and equal incompressible transverse stretches 1 / √x gives the uniaxial energy (G / 2)(x² + 2 x⁻¹ - 3).",
+    "zh": "在橡胶弹性仿射网络模型中，对任意正轴向伸长比 x 与相等不可压缩横向伸长比 1 / √x，新胡克应变能化简为单轴能量 (G / 2)(x² + 2 x⁻¹ - 3)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.uniaxialEnergy_hasDerivAt": {
+    "en": "In the affine network model of rubber elasticity, at every positive axial stretch x, the derivative of the uniaxial strain energy with respect to x equals the nominal (engineering) stress G(x - x⁻²).",
+    "zh": "在橡胶弹性仿射网络模型中，在每个正轴向伸长比 x 处，单轴应变能对 x 的导数等于名义（工程）应力 G(x - x⁻²)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.trueStress_eq": {
+    "en": "In the affine network model of rubber elasticity, at every positive axial stretch x, the true (Cauchy) stress x times nominal stress equals G(x² - x⁻¹).",
+    "zh": "在橡胶弹性仿射网络模型中，在每个正轴向伸长比 x 处，真（柯西）应力等于 G(x² - x⁻¹)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.nominalStress_hasDerivAt": {
+    "en": "In the affine network model of rubber elasticity, at every positive axial stretch x, the derivative of the nominal uniaxial stress with respect to x equals G(1 + 2 / x³).",
+    "zh": "在橡胶弹性仿射网络模型中，在每个正轴向伸长比 x 处，单轴名义应力对 x 的导数等于 G(1 + 2 / x³)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.nominalStress_strictMonoOn": {
+    "en": "In the affine network model of rubber elasticity with positive shear modulus G, the nominal uniaxial stress is strictly increasing on the positive real line (0, ∞).",
+    "zh": "在剪切模量 G 为正的橡胶弹性仿射网络模型中，单轴名义应力在正实轴 (0, ∞) 上严格递增。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.trueStress_strictMonoOn": {
+    "en": "In the affine network model of rubber elasticity with positive shear modulus G, the true uniaxial stress is strictly increasing on the positive real line (0, ∞).",
+    "zh": "在剪切模量 G 为正的橡胶弹性仿射网络模型中，单轴真应力在正实轴 (0, ∞) 上严格递增。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.nominalStress_sign": {
+    "en": "In the affine network model of rubber elasticity with positive G and positive stretch x, nominal stress is positive if and only if x strictly exceeds 1, zero if and only if x = 1, and negative if and only if x lies in the open interval (0, 1).",
+    "zh": "在剪切模量 G 为正且伸长比 x 为正的橡胶弹性仿射网络模型中，名义应力为正当且仅当 x 严格大于 1，为零当且仅当 x = 1，为负当且仅当 x 位于开区间 (0, 1) 内。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.trueStress_sign": {
+    "en": "In the affine network model of rubber elasticity with positive G and positive stretch x, true stress is positive if and only if x strictly exceeds 1, zero if and only if x = 1, and negative if and only if x lies in the open interval (0, 1).",
+    "zh": "在剪切模量 G 为正且伸长比 x 为正的橡胶弹性仿射网络模型中，真应力为正当且仅当 x 严格大于 1，为零当且仅当 x = 1，为负当且仅当 x 位于开区间 (0, 1) 内。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.uniaxialEnergy_strictConvexOn": {
+    "en": "In the affine network model of rubber elasticity with positive shear modulus G, the uniaxial strain energy is strictly convex on the positive stretch interval (0, ∞).",
+    "zh": "在剪切模量 G 为正的橡胶弹性仿射网络模型中，单轴应变能在正伸长比区间 (0, ∞) 上严格凸。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.youngModulus": {
+    "en": "In the affine network model of rubber elasticity, the derivative of the nominal uniaxial stress at the unstrained state x = 1 equals 3G, establishing the incompressible Young's modulus E = 3G.",
+    "zh": "在橡胶弹性仿射网络模型中，名义单轴应力在未变形状态 x = 1 处的导数等于 3G，即不可压缩弹性体的杨氏模量 E = 3G。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.poissonRatio": {
+    "en": "In the affine network model of rubber elasticity, the negative derivative of the incompressible transverse stretch with respect to axial stretch at x = 1 equals 1/2, giving the infinitesimal Poisson's ratio.",
+    "zh": "在橡胶弹性仿射网络模型中，不可压缩横向伸长比对轴向伸长比在 x = 1 处的负导数等于 1/2，即小变形泊松比为 1/2。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.hookean_limit": {
+    "en": "In the affine network model of rubber elasticity with positive shear modulus G, the ratio of nominal stress at stretch 1 + ε to 3 G ε converges to 1 as nonzero strain ε approaches 0.",
+    "zh": "在剪切模量 G 为正的橡胶弹性仿射网络模型中，当非零应变 ε 趋于 0 时，伸长比 1 + ε 处的名义应力与 3 G ε 之比收敛到 1。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.molar_scaling": {
+    "en": "In the affine network model of rubber elasticity at any positive stretch x, the molar modulus, nominal stress, and true stress all scale linearly with T / M_c with prefactors ρ R, ρ R (x - x⁻²), and ρ R (x² - x⁻¹) respectively.",
+    "zh": "在橡胶弹性仿射网络模型中，对任意正伸长比 x，摩尔剪切模量、名义应力与真应力均与 T / M_c 成正比，比例系数分别为 ρ R、ρ R (x - x⁻²) 与 ρ R (x² - x⁻¹)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.modulus_temperature_strictMono": {
+    "en": "In the affine network model of rubber elasticity with positive mass density ρ, gas constant R, and strand molar mass M_c, the molar shear modulus ρ R T / M_c is strictly increasing in temperature T.",
+    "zh": "在质量密度 ρ、气体常数 R 与链段摩尔质量 M_c 均为正的橡胶弹性仿射网络模型中，摩尔剪切模量 ρ R T / M_c 随温度 T 严格递增。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.modulus_molarMass_strictAntiOn": {
+    "en": "In the affine network model of rubber elasticity with positive mass density ρ, gas constant R, and temperature T, the molar shear modulus ρ R T / M_c is strictly decreasing in strand molar mass M_c on (0, ∞).",
+    "zh": "在质量密度 ρ、气体常数 R 与温度 T 均为正的橡胶弹性仿射网络模型中，摩尔剪切模量 ρ R T / M_c 在 (0, ∞) 上随链段摩尔质量 M_c 严格递减。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.stress_temperature_strictMono": {
+    "en": "In the affine network model of rubber elasticity with positive ρ, R, M_c and tensile stretch x strictly greater than 1, both nominal and true stresses are strictly increasing in temperature T.",
+    "zh": "在质量密度 ρ、气体常数 R、链段摩尔质量 M_c 均为正且拉伸比 x 严格大于 1 的橡胶弹性仿射网络模型中，名义应力与真应力均随温度 T 严格递增。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.stress_molarMass_strictAntiOn": {
+    "en": "In the affine network model of rubber elasticity with positive ρ, R, T and tensile stretch x strictly greater than 1, both nominal and true stresses are strictly decreasing in strand molar mass M_c on (0, ∞).",
+    "zh": "在质量密度 ρ、气体常数 R、温度 T 均为正且拉伸比 x 严格大于 1 的橡胶弹性仿射网络模型中，名义应力与真应力在 (0, ∞) 上均随链段摩尔质量 M_c 严格递减。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.uniaxialEntropy_eq": {
+    "en": "In the affine network model of rubber elasticity, the uniaxial entropy per reference volume equals the relaxed thermal entropy at temperature T minus the temperature-independent elastic factor uniaxialEnergy(ν k_B, x).",
+    "zh": "在橡胶弹性仿射网络模型中，单位参考体积的单轴熵等于温度 T 处的松弛热熵减去与温度无关的弹性项 uniaxialEnergy(ν k_B, x)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.adiabatic_extension_heats": {
+    "en": "In the affine network model of rubber elasticity, if the relaxed thermal entropy is strictly increasing on (0, ∞), then any reversible adiabatic extension (constant uniaxial entropy) from relaxed state (T₀, 1) to positive temperature T₁ and stretch x strictly greater than 1 raises the temperature so T₀ is strictly less than T₁.",
+    "zh": "在橡胶弹性仿射网络模型中，若松弛热熵在 (0, ∞) 上严格递增，则从松弛态 (T₀, 1) 经可逆绝热拉伸（单轴熵守恒）到达正温度 T₁ 与严格大于 1 的伸长比 x 时必导致升温，即 T₀ 严格小于 T₁。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.MarkHouwink.floryFox_scaling": {
+    "en": "In the Mark-Houwink intrinsic viscosity model, substituting the coil size law R = b (M / M_ref)^ν (for positive M and M_ref) into the Flory-Fox formula Φ R³ / M yields the power law K M^(3ν - 1) with prefactor K = Φ b³ / M_ref^(3ν).",
+    "zh": "在马克-霍温克特性黏度模型中，将线团尺寸标度律 R = b (M / M_ref)^ν（M 与 M_ref 为正）代入弗洛里-福克斯公式 Φ R³ / M，即得幂律 K M^(3ν - 1)，其中系数 K = Φ b³ / M_ref^(3ν)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.MarkHouwink.theta_exponent": {
+    "en": "In the Mark-Houwink intrinsic viscosity model, the theta-solvent coil exponent ν = 1/2 yields Mark-Houwink exponent a = 3ν - 1 = 1/2.",
+    "zh": "在马克-霍温克特性黏度模型中，θ 溶剂线团标度指数 ν = 1/2 对应的马克-霍温克指数 a = 3ν - 1 = 1/2。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.MarkHouwink.gaussian_theta_viscosity": {
+    "en": "In the Mark-Houwink intrinsic viscosity model, evaluating the Flory-Fox relation with the Gaussian radius of gyration for positive mass M, positive reference mass M_ref, and nonnegative bond length b yields intrinsic viscosity with exponent 1/2 and prefactor Φ (b / √6)³ / M_ref^(3/2).",
+    "zh": "在马克-霍温克特性黏度模型中，对正分子量 M、正参考质量 M_ref 与非负键长 b，将高斯回转半径代入弗洛里-福克斯关系可得到指数为 1/2、前因子为 Φ (b / √6)³ / M_ref^(3/2) 的特性黏度。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.MarkHouwink.good_solvent_exponent": {
+    "en": "In the Mark-Houwink intrinsic viscosity model, the Flory good-solvent coil exponent ν = 3/5 yields Mark-Houwink exponent a = 3ν - 1 = 4/5.",
+    "zh": "在马克-霍温克特性黏度模型中，良溶剂弗洛里线团指数 ν = 3/5 对应的马克-霍温克指数 a = 3ν - 1 = 4/5。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.MarkHouwink.exponent_range_iff": {
+    "en": "In the Mark-Houwink intrinsic viscosity model, the Mark-Houwink exponent 3ν - 1 lies in the closed interval [1/2, 4/5] if and only if the coil size exponent ν lies in the closed interval [1/2, 3/5].",
+    "zh": "在马克-霍温克特性黏度模型中，马克-霍温克指数 3ν - 1 属于闭区间 [1/2, 4/5] 当且仅当线团尺寸指数 ν 属于闭区间 [1/2, 3/5]。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.MarkHouwink.exponent_strictMono": {
+    "en": "In the Mark-Houwink intrinsic viscosity model, the Mark-Houwink exponent a = 3ν - 1 is strictly increasing as a function of the coil size exponent ν across all real numbers.",
+    "zh": "在马克-霍温克特性黏度模型中，马克-霍温克指数 a = 3ν - 1 在全体实数上随线团尺寸指数 ν 严格递增。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.MarkHouwink.viscosity_strictMonoOn": {
+    "en": "In the Mark-Houwink intrinsic viscosity model with positive prefactor K and positive exponent a, the intrinsic viscosity K M^a is strictly increasing in molar mass M on (0, ∞).",
+    "zh": "在系数 K 与指数 a 均为正的马克-霍温克特性黏度模型中，特性黏度 K M^a 在正实轴 (0, ∞) 上随分子量 M 严格递增。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.MarkHouwink.log_viscosity": {
+    "en": "In the Mark-Houwink intrinsic viscosity model, for any positive prefactor K, positive molar mass M, and real exponent a, log(K M^a) equals log K + a log M.",
+    "zh": "在马克-霍温克特性黏度模型中，对任意正系数 K、正分子量 M 与实指数 a，特性黏度的对数 log(K M^a) 等于 log K + a log M。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.MarkHouwink.Sample.sum_weight": {
+    "en": "In the Mark-Houwink intrinsic viscosity model, the mass-fraction weights of any finite nonempty polymer sample s with positive counts and positive masses sum to 1.",
+    "zh": "在马克-霍温克特性黏度模型中，任意具有正计数和正分子量的有限非空聚合物样品 s 的质量分数权重之和等于 1。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.MarkHouwink.Sample.mixture_eq_iff": {
+    "en": "In the Mark-Houwink intrinsic viscosity model for a finite nonempty sample s with nonzero K, nonzero exponent a, and positive effective mass m, the mass-fraction weighted intrinsic viscosity equals K m^a if and only if m equals the sample's viscosity-average molar mass of order a.",
+    "zh": "在马克-霍温克特性黏度模型中，对有限非空样品 s 及非零系数 K、非零指数 a 与正有效分子量 m，质量分数加权特性黏度等于 K m^a 当且仅当 m 等于样品的 a 阶黏均分子量。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.MarkHouwink.Sample.moment_from_counts": {
+    "en": "In the Mark-Houwink intrinsic viscosity model for a finite nonempty sample s, the mass-weighted moment of order a equals the count-weighted sum of M_i^(1 + a) divided by total mass for every real a.",
+    "zh": "在马克-霍温克特性黏度模型中，对有限非空样品 s 与任意实数 a，质量加权 a 阶矩等于计数加权的 M_i^(1 + a) 之和除以总质量。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.MarkHouwink.Sample.average_one": {
+    "en": "In the Mark-Houwink intrinsic viscosity model, the viscosity-average molar mass of any finite nonempty polymer sample s at exponent a = 1 equals its weight-average molar mass.",
+    "zh": "在马克-霍温克特性黏度模型中，任意有限非空聚合物样品 s 在指数 a = 1 处的黏均分子量等于其重均分子量。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.MarkHouwink.Sample.average_neg_one": {
+    "en": "In the Mark-Houwink intrinsic viscosity model, the viscosity-average molar mass of any finite nonempty polymer sample s evaluated at exponent a = -1 equals its number-average molar mass.",
+    "zh": "在马克-霍温克特性黏度模型中，任意有限非空聚合物样品 s 在指数 a = -1 处的黏均分子量等于其数均分子量。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.MarkHouwink.Sample.average_zero": {
+    "en": "In the Mark-Houwink intrinsic viscosity model, the viscosity-average molar mass of any finite nonempty polymer sample s at exponent a = 0 equals its mass-weighted geometric mean molar mass.",
+    "zh": "在马克-霍温克特性黏度模型中，任意有限非空聚合物样品 s 在指数 a = 0 处的黏均分子量等于其质量加权几何平均分子量。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.MarkHouwink.Sample.tendsto_average_zero": {
+    "en": "In the Mark-Houwink intrinsic viscosity model, for any finite nonempty polymer sample s, the power-mean formula (moment a)^(1/a) converges to the mass-weighted geometric mean as nonzero exponent a approaches 0.",
+    "zh": "在马克-霍温克特性黏度模型中，对任意有限非空聚合物样品 s，当非零指数 a 趋于 0 时，幂平均公式 (moment a)^(1/a) 收敛到其质量加权几何平均分子量。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.MarkHouwink.Sample.average_of_monodisperse": {
+    "en": "In the Mark-Houwink intrinsic viscosity model, if a finite nonempty polymer sample s is monodisperse, then its viscosity-average molar mass equals the common species mass s.mass i for every index i and every real exponent a.",
+    "zh": "在马克-霍温克特性黏度模型中，若有限非空聚合物样品 s 为单分散样品，则对任意组分索引 i 和任意实指数 a，其黏均分子量均等于共同分子量 s.mass i。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.MarkHouwink.Sample.strictMono_average": {
+    "en": "In the Mark-Houwink intrinsic viscosity model, for any finite nonempty polymer sample s that is not monodisperse, the viscosity-average molar mass is strictly increasing across all real exponents a.",
+    "zh": "在马克-霍温克特性黏度模型中，对任意非单分散的有限非空聚合物样品 s，其黏均分子量在全体实指数 a 上严格递增。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.MarkHouwink.Sample.monotone_average": {
+    "en": "In the Mark-Houwink intrinsic viscosity model, for every finite nonempty polymer sample s, the viscosity-average molar mass is nondecreasing across all real exponents a.",
+    "zh": "在马克-霍温克特性黏度模型中，对每个有限非空聚合物样品 s，其黏均分子量在全体实指数 a 上单调不减。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.MarkHouwink.Sample.average_eq_iff_monodisperse": {
+    "en": "In the Mark-Houwink intrinsic viscosity model for a finite nonempty sample s and any two exponents x strictly less than y, the viscosity-average molar masses at x and y are equal if and only if s is monodisperse.",
+    "zh": "在马克-霍温克特性黏度模型中，对有限非空样品 s 与任意两个满足 x 严格小于 y 的指数，两者对应的黏均分子量相等当且仅当样品 s 是单分散的。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.MarkHouwink.Sample.average_hierarchy": {
+    "en": "In the Mark-Houwink intrinsic viscosity model for any finite nonempty sample s and exponent a in the half-open interval (0, 1], the averages obey numberAverage ≤ geometricMean ≤ viscosityAverage a ≤ weightAverage.",
+    "zh": "在马克-霍温克特性黏度模型中，对任意有限非空样品 s 及属于半开区间 (0, 1] 的指数 a，各平均分子量满足数均 ≤ 质量加权几何平均 ≤ a 阶黏均 ≤ 重均。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.MarkHouwink.Sample.endpoint_equalities": {
+    "en": "In the Mark-Houwink intrinsic viscosity model for a finite nonempty sample s and exponent a in (0, 1], numberAverage equals viscosityAverage a if and only if s is monodisperse, whereas viscosityAverage a equals weightAverage if and only if a = 1 or s is monodisperse.",
+    "zh": "在马克-霍温克特性黏度模型中，对有限非空样品 s 及 (0, 1] 中的指数 a，数均分子量等于 a 阶黏均分子量当且仅当样品单分散，而 a 阶黏均分子量等于重均分子量当且仅当 a = 1 或样品单分散。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.MarkHouwink.binary_counterexample": {
+    "en": "In the Mark-Houwink intrinsic viscosity model, the explicit binary mixture of four chains of mass 1 and one chain of mass 4 has numberAverage = 8/5, geometricMean = 2, and weightAverage = 5/2, satisfying strict inequalities 8/5 strictly less than 2 strictly less than 5/2.",
+    "zh": "在马克-霍温克特性黏度模型中，由 4 条质量为 1 的链与 1 条质量为 4 的链构成的二元混合物反例满足数均 8/5、几何平均 2、重均 5/2，且严格满足 8/5 严格小于 2 严格小于 5/2。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.MarkHouwink.binary_right_limit": {
+    "en": "In the Mark-Houwink intrinsic viscosity model, for the explicit binary mixture counterexample there exists a right-hand limit L of (moment a)^(1/a) as a approaches 0 from above that lies strictly between its number-average and weight-average molar masses.",
+    "zh": "在马克-霍温克特性黏度模型中，对上述显式二元混合物反例，当指数 a 从右侧趋于 0 时 (moment a)^(1/a) 存在右极限 L，且该极限严格介于其数均与重均分子量之间。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryExponent.modelAssumptions_nonempty": {
+    "en": "The FloryExponent.ModelAssumptions parameter record (positive thermal energy, segment length b, and excluded volume v) for the Flory excluded-volume polymer model is inhabited.",
+    "zh": "弗洛里排除体积聚合物模型的 FloryExponent.ModelAssumptions 参数记录（含正热能、正链段长度 b 与正排除体积 v）非空。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryExponent.elasticEnergy_eq_stretching_work": {
+    "en": "In the Flory excluded-volume polymer model under FloryExponent.ModelAssumptions M, when M matches a GaussianChainSpring.ModelAssumptions G via thermalEnergy = G.kB · T and b = G.length, the Flory elastic energy at G.segments equals the Gaussian chain stretching work relative to R = 0.",
+    "zh": "在满足 FloryExponent.ModelAssumptions 参数 M 的弗洛里排除体积聚合物模型中，当 M 通过 thermalEnergy = G.kB · T 且 b = G.length 与 GaussianChainSpring.ModelAssumptions 参数 G 对齐时，链段数为 G.segments 的弗洛里弹性能等于高斯链相对 R = 0 的拉伸功。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryExponent.floryRadius_pos": {
+    "en": "In the Flory excluded-volume polymer model under FloryExponent.ModelAssumptions M, the Flory equilibrium coil radius is strictly positive for every positive dimension d and positive segment count N.",
+    "zh": "在满足 FloryExponent.ModelAssumptions 参数 M 的弗洛里排除体积聚合物模型中，对任意正空间维数 d 与正链段数 N，弗洛里平衡线团半径严格为正。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryExponent.floryRadius_balance": {
+    "en": "In the Flory excluded-volume polymer model under FloryExponent.ModelAssumptions M, for positive dimension d and positive segment count N, raising the Flory radius to the power d + 2 equals (d v b² / 3) N³.",
+    "zh": "在满足 FloryExponent.ModelAssumptions 参数 M 的弗洛里排除体积聚合物模型中，对正维数 d 与正链段数 N，弗洛里半径的 d + 2 次幂等于 (d v b² / 3) N³。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryExponent.freeEnergy_strictConvexOn": {
+    "en": "In the Flory excluded-volume polymer model under FloryExponent.ModelAssumptions M, for positive dimension d and positive segment count N, the total Flory free energy is strictly convex in coil radius R on (0, ∞).",
+    "zh": "在满足 FloryExponent.ModelAssumptions 参数 M 的弗洛里排除体积聚合物模型中，对正维数 d 与正链段数 N，总弗洛里自由能在正半径区间 (0, ∞) 上关于线团半径 R 严格凸。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryExponent.critical_iff": {
+    "en": "In the Flory excluded-volume polymer model under FloryExponent.ModelAssumptions M with positive d, N, and R, the derivative of the total Flory free energy with respect to R vanishes if and only if R equals the Flory radius.",
+    "zh": "在满足 FloryExponent.ModelAssumptions 参数 M 且 d、N、R 均为正的弗洛里排除体积聚合物模型中，总弗洛里自由能对半径 R 的导数为零当且仅当 R 等于弗洛里半径。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryExponent.freeEnergy_strict_minimum": {
+    "en": "In the Flory excluded-volume polymer model under FloryExponent.ModelAssumptions M with positive d and N, the total Flory free energy at the Flory radius is strictly less than its value at every other positive radius R ≠ floryRadius.",
+    "zh": "在满足 FloryExponent.ModelAssumptions 参数 M 且 d 与 N 均为正的弗洛里排除体积聚合物模型中，总弗洛里自由能在弗洛里半径处的值严格小于任何其他正半径 R ≠ floryRadius 处的值。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryExponent.gaussian_freeEnergy_strict_minimum": {
+    "en": "In the three-dimensional Flory excluded-volume polymer model under matched FloryExponent.ModelAssumptions M and GaussianChainSpring.ModelAssumptions G, the three-dimensional Flory radius strictly minimizes the sum of GaussianChainSpring.freeEnergy and interactionEnergy over all positive radii R.",
+    "zh": "在参数匹配的 FloryExponent.ModelAssumptions 参数 M 与 GaussianChainSpring.ModelAssumptions 参数 G 下的三维弗洛里排除体积聚合物模型中，三维弗洛里半径在全体正半径 R 上严格最小化 GaussianChainSpring.freeEnergy 与排除体积相互作用能之和。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryExponent.floryExponent_dimensions": {
+    "en": "In the Flory excluded-volume polymer model, the Flory exponent 3 / (d + 2) evaluates to 1 in d = 1, 3/4 in d = 2, 3/5 in d = 3, and 1/2 in d = 4.",
+    "zh": "在弗洛里排除体积聚合物模型中，弗洛里指数 3 / (d + 2) 在 d = 1、2、3、4 维时分别等于 1、3/4、3/5 和 1/2。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryExponent.floryRadius_three": {
+    "en": "In the Flory excluded-volume polymer model under FloryExponent.ModelAssumptions M, the three-dimensional Flory radius equals (v b²)^(1/5) N^(3/5) for every real segment count N.",
+    "zh": "在满足 FloryExponent.ModelAssumptions 参数 M 的弗洛里排除体积聚合物模型中，对任意实数链段数 N，三维弗洛里半径等于 (v b²)^(1/5) N^(3/5)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryExponent.swelling_power_law": {
+    "en": "In the Flory excluded-volume polymer model under FloryExponent.ModelAssumptions M, for every positive segment count N, the three-dimensional swelling ratio relative to the ideal Gaussian radius b √N equals (v / b³)^(1/5) N^(1/10).",
+    "zh": "在满足 FloryExponent.ModelAssumptions 参数 M 的弗洛里排除体积聚合物模型中，对任意正链段数 N，三维溶胀比（相对于理想高斯半径 b √N）等于 (v / b³)^(1/5) N^(1/10)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryExponent.swelling_eq_fixman": {
+    "en": "In the Flory excluded-volume polymer model under FloryExponent.ModelAssumptions M, for every positive segment count N, the three-dimensional swelling ratio equals the Fixman parameter z = (v / b³) √N raised to the 1/5 power.",
+    "zh": "在满足 FloryExponent.ModelAssumptions 参数 M 的弗洛里排除体积聚合物模型中，对任意正链段数 N，三维溶胀比等于菲克斯曼参数 z = (v / b³) √N 的 1/5 次幂。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryExponent.swelling_tendsto_atTop": {
+    "en": "In the Flory excluded-volume polymer model under FloryExponent.ModelAssumptions M, the three-dimensional swelling ratio diverges to +∞ as segment count N tends to +∞.",
+    "zh": "在满足 FloryExponent.ModelAssumptions 参数 M 的弗洛里排除体积聚合物模型中，当链段数 N 趋于正无穷大时，三维溶胀比发散到正无穷大。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryExponent.swelling_eventually_gt_one": {
+    "en": "In the Flory excluded-volume polymer model under FloryExponent.ModelAssumptions M, the three-dimensional swelling ratio is eventually strictly greater than 1 for all sufficiently large segment counts N.",
+    "zh": "在满足 FloryExponent.ModelAssumptions 参数 M 的弗洛里排除体积聚合物模型中，对所有充分大的链段数 N，三维溶胀比最终严格大于 1。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryExponent.idealEnergyRatio_eq_fixman": {
+    "en": "In the Flory excluded-volume polymer model under FloryExponent.ModelAssumptions M, for every positive segment count N, the ratio of three-dimensional interaction energy to elastic energy evaluated at the ideal Gaussian radius equals (2/3) times the Fixman parameter.",
+    "zh": "在满足 FloryExponent.ModelAssumptions 参数 M 的弗洛里排除体积聚合物模型中，对任意正链段数 N，在理想高斯半径处计算的三维排除体积相互作用能与弹性能之比等于 2/3 乘以菲克斯曼参数。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryExponent.crossoverLength_formula": {
+    "en": "In the Flory excluded-volume polymer model under FloryExponent.ModelAssumptions M, the crossover segment count separating ideal and swollen regimes equals (9/4) b⁶ / v².",
+    "zh": "在满足 FloryExponent.ModelAssumptions 参数 M 的弗洛里排除体积聚合物模型中，分隔理想态与溶胀态的交叉链段数等于 (9/4) b⁶ / v²。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryExponent.idealEnergyRatio_at_crossover": {
+    "en": "In the Flory excluded-volume polymer model under FloryExponent.ModelAssumptions M, the ratio of interaction energy to elastic energy at the ideal Gaussian radius equals exactly 1 when N equals the crossover length.",
+    "zh": "在满足 FloryExponent.ModelAssumptions 参数 M 的弗洛里排除体积聚合物模型中，当链段数 N 等于交叉长度时，理想高斯半径处的相互作用能与弹性能之比恰好等于 1。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryExponent.crossover_regimes": {
+    "en": "In the Flory excluded-volume polymer model under FloryExponent.ModelAssumptions M, for every positive chain length N, the ideal-radius energy ratio is strictly less than 1, equal to 1, or strictly greater than 1 if and only if N is strictly less than, equal to, or strictly greater than the crossover length respectively.",
+    "zh": "在满足 FloryExponent.ModelAssumptions 参数 M 的弗洛里排除体积聚合物模型中，对任意正链长 N，理想半径能量比严格小于 1、等于 1 或严格大于 1，分别当且仅当 N 严格小于、等于或严格大于交叉长度。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.modelAssumptions_nonempty": {
+    "en": "The FloryRehnerSwelling.ModelAssumptions parameter record for the Flory-Rehner network swelling model is inhabited by at least one valid parameter set.",
+    "zh": "弗洛里-雷纳网络溶胀模型的 FloryRehnerSwelling.ModelAssumptions 参数记录至少存在一组满足全部正性前提的有效实例。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.coupling_monomer_count": {
+    "en": "In the Flory-Rehner network swelling model, for a strand of N monomers each of molar mass M₀, the dimensionless elastic coupling parameter V ρ / (N M₀) equals (V ρ / M₀) / N.",
+    "zh": "在弗洛里-雷纳网络溶胀模型中，对于由 N 个摩尔质量为 M₀ 的单体组成的链段，无量纲弹性耦合参数 V ρ / (N M₀) 等于 (V ρ / M₀) / N。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.affine_energy_from_network": {
+    "en": "In the Flory-Rehner network swelling model, for any RubberElasticity.ModelAssumptions M and positive temperature T, normalizing the isotropic affine network energy at stretch (1 + n)^(1/3) by RT / V and subtracting the junction entropy term (a / 2) log(1 + n) reproduces the dimensionless Flory-Rehner elastic energy.",
+    "zh": "在弗洛里-雷纳网络溶胀模型中，对任意 RubberElasticity.ModelAssumptions 参数 M 与正温度 T，将各向同性伸长比 (1 + n)^(1/3) 处的仿射网络能量以 RT / V 无量纲化并减去交联点熵项 (a / 2) log(1 + n)，即得无量纲弗洛里-雷纳弹性能。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.mixingEnergy_hasDerivAt": {
+    "en": "In the Flory-Rehner network swelling model, at every positive dimensionless solvent uptake n, the derivative of the dimensionless mixing free energy with respect to n equals the mixing solvent chemical potential evaluated at polymer volume fraction (1 + n)⁻¹.",
+    "zh": "在弗洛里-雷纳网络溶胀模型中，在每个正无量纲溶剂吸收量 n 处，无量纲混合自由能对 n 的导数等于聚合物体积分数 (1 + n)⁻¹ 处的混合溶剂化学势。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.elasticEnergy_hasDerivAt": {
+    "en": "In the Flory-Rehner network swelling model, at every positive dimensionless solvent uptake n, the derivative of the dimensionless elastic free energy with respect to n equals a times the elastic solvent chemical potential at polymer volume fraction (1 + n)⁻¹.",
+    "zh": "在弗洛里-雷纳网络溶胀模型中，在每个正无量纲溶剂吸收量 n 处，无量纲弹性自由能对 n 的导数等于耦合系数 a 乘以聚合物体积分数 (1 + n)⁻¹ 处的弹性溶剂化学势。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.totalEnergy_hasDerivAt": {
+    "en": "In the Flory-Rehner network swelling model, at every positive dimensionless solvent uptake n, the derivative of the total dimensionless free energy with respect to n equals the Flory-Rehner solvent chemical potential residual at polymer volume fraction (1 + n)⁻¹.",
+    "zh": "在弗洛里-雷纳网络溶胀模型中，在每个正无量纲溶剂吸收量 n 处，无量纲总自由能对 n 的导数等于聚合物体积分数 (1 + n)⁻¹ 处的弗洛里-雷纳溶剂化学势残差。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.stationary_iff": {
+    "en": "In the Flory-Rehner network swelling model at any positive dimensionless solvent uptake n, the total free energy has zero derivative with respect to n if and only if log(1 - φ) + φ + χ φ² + a(φ^(1/3) - φ / 2) = 0 for φ = (1 + n)⁻¹.",
+    "zh": "在弗洛里-雷纳网络溶胀模型中，在任意正无量纲溶剂吸收量 n 处，总自由能对 n 的导数为零当且仅当 φ = (1 + n)⁻¹ 满足 log(1 - φ) + φ + χ φ² + a(φ^(1/3) - φ / 2) = 0。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.molarTotalEnergy_hasDerivAt": {
+    "en": "In the Flory-Rehner network swelling model with positive dry volume D, positive solvent molar volume V, and positive absorbed solvent moles n₁, the derivative of the molar total free energy with respect to n₁ equals RT times the Flory-Rehner residual at polymer fraction (1 + n₁ V / D)⁻¹.",
+    "zh": "在干网络体积 D、溶剂摩尔体积 V 与吸收溶剂摩尔数 n₁ 均为正的弗洛里-雷纳网络溶胀模型中，摩尔总自由能对 n₁ 的导数等于 RT 乘以聚合物体积分数 (1 + n₁ V / D)⁻¹ 处的弗洛里-雷纳残差。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.model_pressure_balance": {
+    "en": "In the Flory-Rehner network swelling model under FloryRehnerSwelling.ModelAssumptions M and positive absorbed solvent moles n₁, stationarity of the molar total free energy holds if and only if the mixing osmotic pressure and elastic osmotic pressure sum to 0.",
+    "zh": "在满足 FloryRehnerSwelling.ModelAssumptions 参数 M 且吸收溶剂摩尔数 n₁ 为正的弗洛里-雷纳网络溶胀模型中，摩尔总自由能驻定当且仅当混合渗透压与弹性渗透压之和为零。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.mixingDensity_from_chains": {
+    "en": "In the Flory-Rehner network swelling model, subtracting the free-chain translational entropy term (x / N) log x from the Flory-Huggins mixing free energy for any chain length N yields the network mixing free energy density independent of N.",
+    "zh": "在弗洛里-雷纳网络溶胀模型中，对任意链长 N，从弗洛里-哈金斯混合自由能中减去自由链平动熵项 (x / N) log x 均得到与 N 无关的网络混合自由能密度。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.normalized_residual_strictAntiOn": {
+    "en": "In the Flory-Rehner network swelling model with χ ≤ 1/2 and positive elastic coupling a, the normalized solvent chemical potential residual residual(χ, a, x) / x^(1/3) is strictly decreasing in polymer volume fraction x on the open interval (0, 1).",
+    "zh": "在交互参数 χ ≤ 1/2 且弹性耦合系数 a 为正的弗洛里-雷纳网络溶胀模型中，归一化溶剂化学势残差 residual(χ, a, x) / x^(1/3) 在开区间 (0, 1) 上随聚合物体积分数 x 严格递减。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.existsUnique_equilibrium": {
+    "en": "In the Flory-Rehner network swelling model with χ ≤ 1/2 and positive elastic coupling a, there exists a unique polymer volume fraction x in the open interval (0, 1) where the solvent chemical potential residual vanishes.",
+    "zh": "在交互参数 χ ≤ 1/2 且弹性耦合系数 a 为正的弗洛里-雷纳网络溶胀模型中，在开区间 (0, 1) 内存在唯一的聚合物体积分数 x 使溶剂化学势残差为零。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.equilibrium_spec": {
+    "en": "In the Flory-Rehner network swelling model with χ ≤ 1/2 and positive elastic coupling a, the chosen equilibrium polymer volume fraction lies in the open interval (0, 1) and solves residual(χ, a, x) = 0.",
+    "zh": "在交互参数 χ ≤ 1/2 且弹性耦合系数 a 为正的弗洛里-雷纳网络溶胀模型中，所定义的平衡聚合物体积分数位于开区间 (0, 1) 内且满足方程 residual(χ, a, x) = 0。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.stable_equilibrium": {
+    "en": "In the Flory-Rehner network swelling model with χ ≤ 1/2 and positive elastic coupling a, any equilibrium root x in (0, 1) has strictly negative residual derivative with respect to x, confirming local thermodynamic stability.",
+    "zh": "在交互参数 χ ≤ 1/2 且弹性耦合系数 a 为正的弗洛里-雷纳网络溶胀模型中，开区间 (0, 1) 内的任意平衡根 x 处残差对 x 的导数严格为负，表明该平衡态局部热力学稳定。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.stable_branch_interaction_derivative": {
+    "en": "In the Flory-Rehner network swelling model, along any differentiable branch f(χ) of locally stable interior equilibrium roots in (0, 1), the derivative d = f'(χ) equals -(f(χ))² / (∂residual/∂x) and is strictly positive.",
+    "zh": "在弗洛里-雷纳网络溶胀模型中，沿任意位于 (0, 1) 内的局部稳定平衡根可微分支 f(χ)，导数 d = f'(χ) 等于 -(f(χ))² / (∂residual/∂x) 且严格为正。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.equilibrium_strictMonoOn_interaction": {
+    "en": "In the Flory-Rehner network swelling model with positive elastic coupling a, the equilibrium polymer volume fraction is strictly increasing in the Flory-Huggins interaction parameter χ on the half-infinite interval (-∞, 1/2].",
+    "zh": "在弹性耦合系数 a 为正的弗洛里-雷纳网络溶胀模型中，平衡聚合物体积分数在区间 (-∞, 1/2] 上随弗洛里-哈金斯交互参数 χ 严格递增。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.equilibrium_strictMonoOn_coupling": {
+    "en": "In the Flory-Rehner network swelling model with χ ≤ 1/2, the equilibrium polymer volume fraction is strictly increasing in the elastic coupling parameter a on the positive real line (0, ∞).",
+    "zh": "在交互参数 χ ≤ 1/2 的弗洛里-雷纳网络溶胀模型中，平衡聚合物体积分数在正实轴 (0, ∞) 上随弹性耦合参数 a 严格递增。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.swellingRatio_strictAntiOn_interaction": {
+    "en": "In the Flory-Rehner network swelling model with positive elastic coupling a, the equilibrium volume swelling ratio (reciprocal polymer fraction) is strictly decreasing in χ on (-∞, 1/2].",
+    "zh": "在弹性耦合系数 a 为正的弗洛里-雷纳网络溶胀模型中，平衡体积溶胀比（平衡聚合物体积分数的倒数）在区间 (-∞, 1/2] 上随 χ 严格递减。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.good_solvent_scaling": {
+    "en": "In the Flory-Rehner network swelling model in a good solvent (χ strictly less than 1/2), the equilibrium polymer fraction at coupling N⁻¹ multiplied by N^(3/5) converges to (1 / (1/2 - χ))^(3/5) as N tends to +∞.",
+    "zh": "在良溶剂（χ 严格小于 1/2）的弗洛里-雷纳网络溶胀模型中，当 N 趋于正无穷大时，耦合参数为 N⁻¹ 时的平衡聚合物体积分数乘以 N^(3/5) 收敛到 (1 / (1/2 - χ))^(3/5)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.theta_solvent_scaling": {
+    "en": "In the Flory-Rehner network swelling model at the theta point (χ = 1/2), the equilibrium polymer fraction at coupling N⁻¹ multiplied by N^(3/8) converges to 3^(3/8) as N tends to +∞.",
+    "zh": "在 θ 溶剂（χ = 1/2）的弗洛里-雷纳网络溶胀模型中，当 N 趋于正无穷大时，耦合参数为 N⁻¹ 时的平衡聚合物体积分数乘以 N^(3/8) 收敛到 3^(3/8)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.good_solvent_scaling_monomer_count": {
+    "en": "In the Flory-Rehner network swelling model with χ strictly less than 1/2 and positive V, ρ, M₀, the equilibrium polymer fraction at physical strand monomer count N multiplied by N^(3/5) converges to (V ρ / (M₀ (1/2 - χ)))^(3/5) as natural number N tends to ∞.",
+    "zh": "在良溶剂（χ 严格小于 1/2）且 V、ρ、M₀ 均为正的弗洛里-雷纳网络溶胀模型中，当自然数链段单体数 N 趋于无穷大时，平衡聚合物体积分数乘以 N^(3/5) 收敛到 (V ρ / (M₀ (1/2 - χ)))^(3/5)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.theta_solvent_scaling_monomer_count": {
+    "en": "In the Flory-Rehner network swelling model at the theta point χ = 1/2 with positive V, ρ, and M₀, the equilibrium polymer fraction at physical strand monomer count N multiplied by N^(3/8) converges to (3 V ρ / M₀)^(3/8) as natural number N tends to ∞.",
+    "zh": "在 θ 溶剂（χ = 1/2）且 V、ρ、M₀ 均为正的弗洛里-雷纳网络溶胀模型中，当自然数链段单体数 N 趋于无穷大时，平衡聚合物体积分数乘以 N^(3/8) 收敛到 (3 V ρ / M₀)^(3/8)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.good_solvent_swelling_scaling": {
+    "en": "In the Flory-Rehner network swelling model in a good solvent (χ strictly less than 1/2), the equilibrium swelling ratio at coupling N⁻¹ divided by N^(3/5) converges to ((1 / (1/2 - χ))^(3/5))⁻¹ as N tends to +∞.",
+    "zh": "在良溶剂（χ 严格小于 1/2）的弗洛里-雷纳网络溶胀模型中，当 N 趋于正无穷大时，耦合参数为 N⁻¹ 时的平衡溶胀比除以 N^(3/5) 收敛到 ((1 / (1/2 - χ))^(3/5))⁻¹。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.half_fraction_witness": {
+    "en": "In the Flory-Rehner network swelling model, there exists a strictly positive elastic coupling a for an athermal network (χ = 0) whose equilibrium polymer fraction is 1/2, volume swelling ratio is 2, and total free energy derivative vanishes at uptake n = 1.",
+    "zh": "在弗洛里-雷纳网络溶胀模型中，对无热网络（χ = 0）存在严格为正的弹性耦合系数 a，使得平衡聚合物体积分数等于 1/2、体积溶胀比等于 2，且总自由能在溶剂吸收量 n = 1 处导数为零。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.unit_coupling_witness": {
+    "en": "In the Flory-Rehner network swelling model at unit elastic coupling a = 1, the athermal network (χ = 0) has strictly lower equilibrium polymer volume fraction and strictly higher volume swelling ratio than the theta network (χ = 1/2).",
+    "zh": "在单位弹性耦合系数 a = 1 的弗洛里-雷纳网络溶胀模型中，无热网络（χ = 0）的平衡聚合物体积分数严格低于 θ 网络（χ = 1/2），而其平衡体积溶胀比严格高于 θ 网络。"
+  }
+}

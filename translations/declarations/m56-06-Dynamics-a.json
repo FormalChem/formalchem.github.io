@@ -1,0 +1,578 @@
+{
+  "ChemPaperLib.Dynamics.DetailedBalance.density_action": {
+    "en": "For a finite-state continuous-time Markov chain generator Q in detailed balance with weights π, applying Q on the right to the density-weighted vector i ↦ π(i)f(i) yields π(j) times the backward generator action (Qf)(j) at every state j.",
+    "zh": "对满足与权重 π 细致平衡的有限状态连续时间马尔可夫链生成元 Q，将密度加权向量 i ↦ π(i)f(i) 右乘 Q 在每个状态 j 处都等于 π(j) 乘以后向作用 (Qf)(j)。"
+  },
+  "ChemPaperLib.Dynamics.DetailedBalance.detailedBalance_stationary": {
+    "en": "Any strictly positive, normalized probability distribution π satisfying detailed balance with a finite-state continuous-time Markov chain generator Q is a stationary distribution of Q.",
+    "zh": "任意与有限状态连续时间马尔可夫链生成元 Q 满足细致平衡且处处严格为正的归一化概率分布 π 都是 Q 的平稳分布。"
+  },
+  "ChemPaperLib.Dynamics.DetailedBalance.selfAdjoint": {
+    "en": "Under detailed balance between a continuous-time Markov chain generator Q and weights π, the generator is self-adjoint with respect to the π-weighted inner product on all real-valued observables.",
+    "zh": "在连续时间马尔可夫链生成元 Q 与权重 π 满足细致平衡的条件下，Q 关于 π 加权内积对所有实值可观测量都是自伴的。"
+  },
+  "ChemPaperLib.Dynamics.DetailedBalance.dirichlet_identity": {
+    "en": "For a continuous-time Markov chain generator Q in detailed balance with π, the π-weighted quadratic form ⟨f, Qf⟩_π equals minus one half of the double sum over all state pairs (i, j) of π(i) Q(i, j) (f(i) − f(j))².",
+    "zh": "对与 π 满足细致平衡的连续时间马尔可夫链生成元 Q，π 加权二次型 ⟨f, Qf⟩_π 等于负二分之一乘以所有状态对 (i, j) 上 π(i) Q(i, j) (f(i) − f(j))² 的双重和。"
+  },
+  "ChemPaperLib.Dynamics.DetailedBalance.negative_semidefinite": {
+    "en": "For a finite-state continuous-time Markov chain generator Q in detailed balance with strictly positive weights π, the π-weighted Dirichlet form satisfies ⟨f, Qf⟩_π ≤ 0 for every real observable f.",
+    "zh": "对与处处严格为正的权重 π 满足细致平衡的有限状态连续时间马尔可夫链生成元 Q，对每个实值可观测量 f 其 π 加权二次型均满足 ⟨f, Qf⟩_π ≤ 0。"
+  },
+  "ChemPaperLib.Dynamics.DetailedBalance.kernel_iff_constant": {
+    "en": "For an irreducible finite-state continuous-time Markov chain generator Q in detailed balance with strictly positive weights π, a real observable f satisfies Qf = 0 if and only if f is constant across all states.",
+    "zh": "对与处处严格为正的权重 π 满足细致平衡的不可约有限状态连续时间马尔可夫链生成元 Q，实值可观测量 f 满足 Qf = 0 当且仅当 f 在所有状态上取常值。"
+  },
+  "ChemPaperLib.Dynamics.DetailedBalance.stationary_unique": {
+    "en": "Under the detailed-balance continuous-time Markov chain ModelAssumptions (irreducible generator with strictly positive, normalized reversible law π), any normalized signed vector μ satisfying μQ = 0 must equal π.",
+    "zh": "在细致平衡连续时间马尔可夫链的 ModelAssumptions（不可约生成元及处处为正的归一化可逆分布 π）下，任意满足 μQ = 0 且分量和为 1 的带符号向量 μ 必等于 π。"
+  },
+  "ChemPaperLib.Dynamics.DetailedBalance.path_balance": {
+    "en": "Under detailed balance between a continuous-time Markov chain generator Q and weights π, for any finite walk from state i to state j (even with zero-rate steps), π(i) times the forward path weight equals π(j) times the reverse path weight.",
+    "zh": "在连续时间马尔可夫链生成元 Q 与权重 π 满足细致平衡的条件下，对任意从状态 i 到状态 j 的有限游走（即使包含零速率步），π(i) 乘以正向路径权重等于 π(j) 乘以反向路径权重。"
+  },
+  "ChemPaperLib.Dynamics.DetailedBalance.detailedBalance_cycleCriterion": {
+    "en": "If a continuous-time Markov chain generator Q satisfies detailed balance with strictly positive weights π, then Q satisfies Kolmogorov's cycle criterion that every positive-rate closed walk has equal forward and reverse rate products.",
+    "zh": "若连续时间马尔可夫链生成元 Q 与处处严格为正的权重 π 满足细致平衡，则 Q 满足 Kolmogorov 环路判据，即每条正速率闭合游走的正向与反向速率乘积相等。"
+  },
+  "ChemPaperLib.Dynamics.DetailedBalance.path_ratio_independent": {
+    "en": "For an irreducible continuous-time Markov chain generator Q with symmetric positive-rate support satisfying Kolmogorov's cycle criterion, any two positive-rate walks between the same endpoints i and j have the same ratio of forward to reverse path weights.",
+    "zh": "对具有对称正速率支集且满足 Kolmogorov 环路判据的不可约连续时间马尔可夫链生成元 Q，任意两条同起点 i 与终点 j 的正速率游走具有相同的正反向路径权重之比。"
+  },
+  "ChemPaperLib.Dynamics.DetailedBalance.cycleCriterion_iff_exists": {
+    "en": "On a nonempty finite state space, an irreducible continuous-time Markov chain generator Q with symmetric support satisfies Kolmogorov's cycle criterion if and only if there exists a strictly positive, normalized probability law π in detailed balance with Q.",
+    "zh": "在非空有限状态空间上，具有对称支集的不可约连续时间马尔可夫链生成元 Q 满足 Kolmogorov 环路判据，当且仅当存在处处严格为正且归一化的概率分布 π 与 Q 满足细致平衡。"
+  },
+  "ChemPaperLib.Dynamics.DetailedBalance.stationary_detailedBalance_of_cycleCriterion": {
+    "en": "On a nonempty finite state space, if an irreducible continuous-time Markov chain generator Q has symmetric support and satisfies Kolmogorov's cycle criterion, then every normalized stationary vector μ with μQ = 0 satisfies detailed balance with Q.",
+    "zh": "在非空有限状态空间上，若具有对称支集的不可约连续时间马尔可夫链生成元 Q 满足 Kolmogorov 环路判据，则每个满足 μQ = 0 且分量和为 1 的平稳向量 μ 都与 Q 满足细致平衡。"
+  },
+  "ChemPaperLib.Dynamics.DetailedBalance.selfAdjoint_iff": {
+    "en": "A finite-state continuous-time Markov chain generator Q is self-adjoint with respect to the π-weighted inner product for all real observables if and only if Q and π satisfy detailed balance.",
+    "zh": "有限状态连续时间马尔可夫链生成元 Q 对所有实值可观测量关于 π 加权内积自伴，当且仅当 Q 与 π 满足细致平衡。"
+  },
+  "ChemPaperLib.Dynamics.DetailedBalance.transition_rowStochastic": {
+    "en": "For every finite-state continuous-time Markov chain generator Q and every nonnegative time t ≥ 0, the transition matrix exp(tQ) is row-stochastic.",
+    "zh": "对任意有限状态连续时间马尔可夫链生成元 Q 及任意非负时间 t ≥ 0，转移矩阵 exp(tQ) 都是行随机矩阵。"
+  },
+  "ChemPaperLib.Dynamics.DetailedBalance.spectral_decomposition": {
+    "en": "Every finite-state continuous-time Markov chain generator Q in detailed balance with strictly positive weights π is real-similar to a diagonal matrix whose diagonal eigenvalues are all nonpositive (≤ 0).",
+    "zh": "每个与处处严格为正的权重 π 满足细致平衡的有限状态连续时间马尔可夫链生成元 Q 都实相似于一个对角元全部非正（≤ 0）的对角矩阵。"
+  },
+  "ChemPaperLib.Dynamics.DetailedBalance.spectrum_real_nonpositive": {
+    "en": "For a finite-state continuous-time Markov chain generator Q in detailed balance with strictly positive weights π, every complex spectral value z of Q has zero imaginary part and nonpositive real part (Re z ≤ 0).",
+    "zh": "对与处处严格为正的权重 π 满足细致平衡的有限状态连续时间马尔可夫链生成元 Q，其每个复谱值 z 的虚部均为零且实部非正（Re z ≤ 0）。"
+  },
+  "ChemPaperLib.Dynamics.DetailedBalance.positive_spectral_gap": {
+    "en": "Under the detailed-balance Markov chain ModelAssumptions on a state space with at least two states, there exists a strictly positive spectral gap such that minus the gap is a complex eigenvalue of Q and every nonzero complex eigenvalue z of Q satisfies Re z ≤ minus the gap.",
+    "zh": "在至少有两个状态且满足细致平衡马尔可夫链 ModelAssumptions 的条件下，存在严格为正的谱隙，使得负谱隙是 Q 的复特征值，且 Q 的每个非零复特征值 z 都满足 Re z ≤ 负谱隙。"
+  },
+  "ChemPaperLib.Dynamics.DetailedBalance.transition_tendsto": {
+    "en": "Under the detailed-balance continuous-time Markov chain ModelAssumptions, for any normalized initial signed vector μ with sum 1, the evolved law μ exp(tQ) converges to the reversible equilibrium distribution π as t tends to plus infinity.",
+    "zh": "在细致平衡连续时间马尔可夫链的 ModelAssumptions 下，对任意分量和为 1 的初始带符号向量 μ，当时间 t 趋于正无穷时，演化分布 μ exp(tQ) 收敛于可逆平衡分布 π。"
+  },
+  "ChemPaperLib.Dynamics.DetailedBalance.modelAssumptions_nonempty": {
+    "en": "The detailed-balance continuous-time Markov chain ModelAssumptions record is inhabited, as witnessed by the zero generator and unit distribution on a single-state space.",
+    "zh": "细致平衡连续时间马尔可夫链的 ModelAssumptions 前提记录非空，可由单状态空间上的零生成元与单位分布作为实例见证。"
+  },
+  "ChemPaperLib.Dynamics.LaSalle.invariantCore_greatest": {
+    "en": "For any real-time continuous flow φ and subset S of a state space, the two-sided invariant core of S is the greatest φ-invariant subset contained in S.",
+    "zh": "对状态空间上的任意实时间连续流 φ 及子集 S，S 的双侧不变核是包含于 S 内的最大 φ-不变子集。"
+  },
+  "ChemPaperLib.Dynamics.LaSalle.energy_antitone": {
+    "en": "Along any forward solution of an autonomous differential equation x' = f(x) on [0, ∞) where a differentiable Lyapunov observable V has nonpositive orbital derivative (≤ 0), the composition t ↦ V(x(t)) is nonincreasing on [0, ∞).",
+    "zh": "沿自治微分方程 x' = f(x) 在 [0, ∞) 上的任意前向解，若可微 Lyapunov 可观测量 V 的轨道导数处处非正（≤ 0），则复合函数 t ↦ V(x(t)) 在 [0, ∞) 上单调不增。"
+  },
+  "ChemPaperLib.Dynamics.LaSalle.sublevel_forwardInvariant": {
+    "en": "Under the LaSalle complete-flow ModelAssumptions for a vector field f, if a differentiable Lyapunov function V has nonpositive orbital derivative everywhere, then every sublevel set V(x) ≤ c is forward invariant under the flow.",
+    "zh": "在向量场 f 的 LaSalle 完备流 ModelAssumptions 下，若可微 Lyapunov 函数 V 处处具有非正轨道导数，则每个下水平集 V(x) ≤ c 在流作用下都是前向不变的。"
+  },
+  "ChemPaperLib.Dynamics.LaSalle.omega_connected": {
+    "en": "For any real-time continuous flow whose forward orbit from an initial state z remains inside a compact set K for all t ≥ 0, the omega-limit set of z is connected.",
+    "zh": "对任意实时间连续流，若从初始状态 z 出发的前向轨道对所有 t ≥ 0 都停留在紧集 K 内，则 z 的 ω-极限集是连通的。"
+  },
+  "ChemPaperLib.Dynamics.LaSalle.omega_energy_constant": {
+    "en": "Under the LaSalle complete-flow ModelAssumptions, if a forward orbit stays in a compact set K and a differentiable observable V has nonpositive orbital derivative along that forward orbit, then V converges to a real limit L as t → ∞ and equals L identically on the omega-limit set.",
+    "zh": "在 LaSalle 完备流 ModelAssumptions 下，若某前向轨道停留在紧集 K 内且可微可观测量 V 沿该前向轨道的轨道导数非正，则当 t → ∞ 时 V 收敛于某实极限 L，且在 ω-极限集上恒等于 L。"
+  },
+  "ChemPaperLib.Dynamics.LaSalle.laSalle_invariance": {
+    "en": "Under the LaSalle complete-flow ModelAssumptions, for a forward orbit confined to a compact set K along which a differentiable Lyapunov function V has nonpositive orbital derivative, its omega-limit set W is connected, compact, two-sided invariant, contained in the invariant core M of the zero-dissipation subset of K, and the orbit's distance to M tends to 0 as t → ∞.",
+    "zh": "在 LaSalle 完备流 ModelAssumptions 下，对停留在紧集 K 内且可微 Lyapunov 函数 V 沿其轨道导数非正的前向轨道，其 ω-极限集 W 连通、紧致、双侧不变，包含于 K 中零耗散子集的不变核 M 内，且当 t → ∞ 时轨道到 M 的距离趋于 0。"
+  },
+  "ChemPaperLib.Dynamics.LaSalle.bounded_orbit_approaches_invariantCore": {
+    "en": "In a proper normed state space under the LaSalle complete-flow ModelAssumptions, any bounded forward orbit along which a differentiable Lyapunov function V has nonpositive orbital derivative approaches the two-sided invariant core of the global zero-orbital-derivative set as t → ∞.",
+    "zh": "在满足 LaSalle 完备流 ModelAssumptions 的真赋范状态空间中，任意沿其可微 Lyapunov 函数 V 轨道导数非正的有界前向轨道，当 t → ∞ 时都趋近于全局零轨道导数集的双侧不变核。"
+  },
+  "ChemPaperLib.Dynamics.LaSalle.lyapunov_asymptotic_stability": {
+    "en": "Under the LaSalle complete-flow ModelAssumptions, a differentiable positive-definite Lyapunov function V at p with compact sublevel sets and strictly negative orbital derivative away from p implies that p is an equilibrium, the invariant core of the zero-derivative set is the singleton of p, p is Lyapunov stable, and every trajectory converges to p as t → ∞.",
+    "zh": "在 LaSalle 完备流 ModelAssumptions 下，若可微函数 V 在 p 处正定、所有下水平集紧致且在 p 之外轨道导数严格为负，则 p 是平衡点，零轨道导数集的不变核恰为单点集 p，p 满足 Lyapunov 稳定性，且每条轨道在 t → ∞ 时都收敛于 p。"
+  },
+  "ChemPaperLib.Dynamics.LaSalle.orbit_globalForward": {
+    "en": "Under the LaSalle complete-flow ModelAssumptions for a finite-dimensional autonomous vector field F, every full flow orbit starting at z defines a global forward solution of F from z.",
+    "zh": "在有限维自治向量场 F 的 LaSalle 完备流 ModelAssumptions 下，从任意状态 z 出发的完备流轨道都是 F 以 z 为初值的全局前向解。"
+  },
+  "ChemPaperLib.Dynamics.LaSalle.sublevel_asymptoticallyStable": {
+    "en": "Under the LaSalle complete-flow ModelAssumptions for a locally Lipschitz finite-dimensional vector field F, a differentiable positive-definite Lyapunov function V at p with compact sublevels and strictly negative orbital derivative away from p ensures that every nonnegative sublevel set V(x) ≤ c (c ≥ 0) has p locally asymptotically stable within it and globally attractive for all forward solutions.",
+    "zh": "在局部 Lipschitz 有限维向量场 F 的 LaSalle 完备流 ModelAssumptions 下，若可微函数 V 在 p 处正定、下水平集紧致且在 p 之外轨道导数严格为负，则对任意 c ≥ 0，p 在下水平集 V(x) ≤ c 内局部渐近稳定且所有前向解全局收敛于 p。"
+  },
+  "ChemPaperLib.Dynamics.LaSalle.quadratic_positiveDefinite": {
+    "en": "For any real symmetric positive-definite matrix P, the quadratic Lyapunov form x ↦ xᵀPx is positive definite at the origin 0.",
+    "zh": "对任意实对称正定矩阵 P，二次型 Lyapunov 函数 x ↦ xᵀPx 在原点 0 处正定。"
+  },
+  "ChemPaperLib.Dynamics.LaSalle.quadratic_orbitalDerivative": {
+    "en": "Whenever real matrices A, P, and Q satisfy the matrix Lyapunov equation AᵀP + PA = −Q, the orbital derivative of the quadratic form x ↦ xᵀPx along the linear vector field x ↦ Ax equals −xᵀQx at every state x.",
+    "zh": "只要实矩阵 A、P、Q 满足矩阵 Lyapunov 方程 AᵀP + PA = −Q，二次型 x ↦ xᵀPx 沿线性向量场 x ↦ Ax 的轨道导数在每个状态 x 处都等于 −xᵀQx。"
+  },
+  "ChemPaperLib.Dynamics.LaSalle.quadratic_orbitalDerivative_neg": {
+    "en": "If real matrices A, P, and Q satisfy AᵀP + PA = −Q with Q positive definite, then the orbital derivative of the quadratic form x ↦ xᵀPx along x ↦ Ax is strictly negative at every nonzero state x ≠ 0.",
+    "zh": "若实矩阵 A、P、Q 满足 AᵀP + PA = −Q 且 Q 正定，则二次型 x ↦ xᵀPx 沿线性向量场 x ↦ Ax 的轨道导数在每个非零状态 x ≠ 0 处都严格为负。"
+  },
+  "ChemPaperLib.Dynamics.LaSalle.quadratic_bounds": {
+    "en": "For every positive-definite real matrix P, there exist strictly positive constants a and b such that a‖x‖² ≤ xᵀPx ≤ b‖x‖² for all coordinate vectors x.",
+    "zh": "对每个实正定矩阵 P，存在严格为正的常数 a 和 b，使得对所有坐标向量 x 均有 a‖x‖² ≤ xᵀPx ≤ b‖x‖²。"
+  },
+  "ChemPaperLib.Dynamics.LaSalle.quadratic_compact_sublevel": {
+    "en": "For every positive-definite real matrix P and every real threshold c, the quadratic Lyapunov sublevel set xᵀPx ≤ c is compact.",
+    "zh": "对每个实正定矩阵 P 与任意实阈值 c，二次型 Lyapunov 下水平集 xᵀPx ≤ c 都是紧集。"
+  },
+  "ChemPaperLib.Dynamics.LaSalle.quadratic_confinement": {
+    "en": "If positive-definite real matrices P and Q satisfy the Lyapunov equation AᵀP + PA = −Q, then every quadratic sublevel set of P is forward invariant for the linear flow exp(tA), the origin is Lyapunov stable, and every trajectory exp(tA)z converges to 0 as t → ∞.",
+    "zh": "若实正定矩阵 P 与 Q 满足 Lyapunov 方程 AᵀP + PA = −Q，则 P 的每个二次下水平集在线性流 exp(tA) 下前向不变，原点满足 Lyapunov 稳定，且每条轨道 exp(tA)z 在 t → ∞ 时都收敛于 0。"
+  },
+  "ChemPaperLib.Dynamics.LaSalle.quadratic_exponential_decay": {
+    "en": "If positive-definite real matrices P and Q satisfy the Lyapunov equation AᵀP + PA = −Q, then there exist strictly positive constants C and k independent of the initial state such that ‖exp(tA)z‖ ≤ C‖z‖ exp(−kt) for all states z and all t ≥ 0.",
+    "zh": "若实正定矩阵 P 与 Q 满足 Lyapunov 方程 AᵀP + PA = −Q，则存在与初始状态无关的严格正数 C 和 k，使得对所有状态 z 与所有 t ≥ 0 均有 ‖exp(tA)z‖ ≤ C‖z‖ exp(−kt)。"
+  },
+  "ChemPaperLib.Dynamics.LaSalle.modelAssumptions_nonempty": {
+    "en": "The LaSalle complete-flow ModelAssumptions record is inhabited, as witnessed by the one-dimensional identity linear vector field.",
+    "zh": "LaSalle 完备流的 ModelAssumptions 前提记录非空，可由一维单位线性向量场作为实例见证。"
+  },
+  "ChemPaperLib.Dynamics.BendixsonDulac.divergence_rescale": {
+    "en": "At any planar point z where a scalar Dulac multiplier B and a planar vector field F are differentiable, the divergence of the rescaled field BF equals B(z) times the divergence of F at z plus the Lie derivative of B along F at z.",
+    "zh": "在标量 Dulac 乘子 B 与平面向量场 F 均可微的任意平面点 z 处，重标度向量场 BF 的散度等于 B(z) 乘以 F 在 z 处的散度加上 B 沿 F 在 z 处的李导数。"
+  },
+  "ChemPaperLib.Dynamics.BendixsonDulac.rescaled_fluxDensity_zero": {
+    "en": "Along any planar trajectory γ of a vector field F and for any scalar multiplier B, the outward flux density of the rescaled field BF across γ vanishes identically at every time t.",
+    "zh": "沿平面向量场 F 的任意轨道 γ 且对任意标量乘子 B，重标度向量场 BF 穿过 γ 的外法向通量密度在每个时刻 t 都恒等于零。"
+  },
+  "ChemPaperLib.Dynamics.BendixsonDulac.fluxDensity_zero": {
+    "en": "Along any planar trajectory γ of a vector field F, the outward flux density of F across γ is zero at every time t.",
+    "zh": "沿平面向量场 F 的任意轨道 γ，向量场 F 穿过 γ 的外法向通量密度在每个时刻 t 都为零。"
+  },
+  "ChemPaperLib.Dynamics.BendixsonDulac.rescaled_boundaryFlux_zero": {
+    "en": "For any planar trajectory γ of a vector field F, any scalar multiplier B, and any time T, the integrated boundary flux of the rescaled field BF along γ from 0 to T equals zero.",
+    "zh": "对平面向量场 F 的任意轨道 γ、任意标量乘子 B 与任意时间 T，重标度向量场 BF 沿 γ 在 0 到 T 上的积分边界通量等于零。"
+  },
+  "ChemPaperLib.Dynamics.BendixsonDulac.boundaryFlux_zero": {
+    "en": "For any planar trajectory γ of a vector field F and any time T, the integrated boundary flux of F along γ from 0 to T equals zero.",
+    "zh": "对平面向量场 F 的任意轨道 γ 与任意时间 T，向量场 F 沿 γ 在 0 到 T 上的积分边界通量等于零。"
+  },
+  "ChemPaperLib.Dynamics.BendixsonDulac.divergence_continuousOn": {
+    "en": "For any continuously differentiable (C¹) planar vector field F on an open set U, the planar divergence of F is continuous on U.",
+    "zh": "对开集 U 上任意连续可微（C¹）的平面向量场 F，其平面散度在 U 上连续。"
+  },
+  "ChemPaperLib.Dynamics.BendixsonDulac.green_rectangle": {
+    "en": "For any globally C¹ planar vector field F and any axis-aligned rectangle [a₁, b₁] × [a₂, b₂] with a ≤ b, the area integral of the divergence of F over the rectangle equals the net outward flux across its four boundary edges.",
+    "zh": "对任意全局 C¹ 平面向量场 F 及满足 a ≤ b 的轴对齐矩形 [a₁, b₁] × [a₂, b₂]，F 的散度在矩形上的面积积分等于穿过其四条边界的净外通量。"
+  },
+  "ChemPaperLib.Dynamics.BendixsonDulac.greenInterior_flux_ne_zero": {
+    "en": "Given a C¹ planar test field G on an open set U and a GreenInterior enclosure I of a periodic orbit γ, if the divergence of G is nonnegative on I's interior and strictly positive at some interior point (or nonpositive and strictly negative at some interior point), then the boundary flux of G over one simple lap of γ is nonzero.",
+    "zh": "给定开集 U 上的 C¹ 平面测试场 G 以及周期轨道 γ 的 GreenInterior 包围区域 I，若 G 的散度在 I 的内部非负且在某内点严格为正（或非正且在某内点严格为负），则 G 沿 γ 单圈的边界通量非零。"
+  },
+  "ChemPaperLib.Dynamics.BendixsonDulac.bendixson_flux_obstruction": {
+    "en": "Under a PlanarRegionGreenModel on U, no C¹ planar vector field F can admit a periodic orbit contained in U if there exists a C¹ test field G on U whose boundary flux vanishes over every positive duration along that orbit and whose divergence has one weak sign on U while being strictly nonzero somewhere in every nonempty open subset of U.",
+    "zh": "在区域 U 满足 PlanarRegionGreenModel 的条件下，若 U 上存在 C¹ 测试场 G 使其沿某周期轨道在任意正时长上的边界通量为零，且其散度在 U 上保持同号并在 U 的每个非空开子集内至少有一点严格非零，则 U 上任意 C¹ 平面向量场 F 都不能有完全落入 U 内的该周期轨道。"
+  },
+  "ChemPaperLib.Dynamics.BendixsonDulac.bendixson_no_periodicOrbit": {
+    "en": "By Bendixson's criterion under a PlanarRegionGreenModel on U, a C¹ planar vector field F whose divergence is strictly positive throughout U or strictly negative throughout U has no periodic orbit lying entirely in U.",
+    "zh": "根据区域 U 满足 PlanarRegionGreenModel 时的 Bendixson 判据，若 C¹ 平面向量场 F 的散度在 U 上处处严格为正或处处严格为负，则 F 不存在完全位于 U 内的周期轨道。"
+  },
+  "ChemPaperLib.Dynamics.BendixsonDulac.dulac_no_periodicOrbit": {
+    "en": "By Dulac's criterion under a PlanarRegionGreenModel on U, if there is a C¹ scalar multiplier B on U such that the divergence of BF is strictly positive throughout U or strictly negative throughout U, then a C¹ planar vector field F has no periodic orbit lying entirely in U.",
+    "zh": "根据区域 U 满足 PlanarRegionGreenModel 时的 Dulac 判据，若 U 上存在 C¹ 标量乘子 B 使得 BF 的散度在 U 上处处严格为正或处处严格为负，则 C¹ 平面向量场 F 不存在完全位于 U 内的周期轨道。"
+  },
+  "ChemPaperLib.Dynamics.BendixsonDulac.massAction_rescaled_divergence": {
+    "en": "For the two-species mass-action planar field (xy(1 − x), xy(1 − y)) rescaled by the reciprocal Dulac multiplier B(x, y) = 1/(xy), the divergence equals −2 at every point of the open positive quadrant.",
+    "zh": "对双物种质量作用平面向量场 (xy(1 − x), xy(1 − y)) 乘以倒数 Dulac 乘子 B(x, y) = 1/(xy) 后，重标度场的散度在开正象限内每一点都等于 −2。"
+  },
+  "ChemPaperLib.Dynamics.BendixsonDulac.massAction_no_periodicOrbit": {
+    "en": "Assuming a PlanarRegionGreenModel on the open positive quadrant, Dulac's criterion with multiplier 1/(xy) rules out any periodic orbit of the two-species mass-action field (xy(1 − x), xy(1 − y)) inside the positive quadrant.",
+    "zh": "在开正象限满足 PlanarRegionGreenModel 的假设下，利用乘子 1/(xy) 的 Dulac 判据排除了双物种质量作用场 (xy(1 − x), xy(1 − y)) 在正象限内的任何周期轨道。"
+  },
+  "ChemPaperLib.Dynamics.BendixsonDulac.massAction_no_periodicOrbit_of_descent": {
+    "en": "Independently of Green's theorem or any Jordan-domain model, a direct Lyapunov descent argument rules out any periodic orbit of the two-species mass-action field (xy(1 − x), xy(1 − y)) contained in the open positive quadrant.",
+    "zh": "不依赖 Green 定理或任何 Jordan 区域模型，通过直接 Lyapunov 下降论证即可排除双物种质量作用场 (xy(1 − x), xy(1 − y)) 在开正象限内的任何周期轨道。"
+  },
+  "ChemPaperLib.Dynamics.BendixsonDulac.omegaSet_equilibrium_or_connections": {
+    "en": "Assuming the finite-equilibrium PoincareBendixsonTrichotomy on U, if a forward planar trajectory in U has a nonempty compact omega-limit set inside U containing only finitely many equilibria and U admits no periodic orbits of F, then the omega-limit set is either a single equilibrium or a connecting limit set.",
+    "zh": "在区域 U 上满足有限平衡点 PoincareBendixsonTrichotomy 假设的条件下，若 U 内某前向平面轨道具有包含于 U 的非空紧致 ω-极限集且其中仅有有限个平衡点，同时 F 在 U 内无周期轨道，则该 ω-极限集要么是单个平衡点，要么是连接极限集。"
+  },
+  "ChemPaperLib.Dynamics.BendixsonDulac.omegaSet_singleton_of_no_connections": {
+    "en": "Under the same PoincareBendixsonTrichotomy and no-periodic-orbit hypotheses on U, if in addition the omega-limit set contains no homoclinic or heteroclinic connecting orbit, then the omega-limit set reduces to a single equilibrium of F.",
+    "zh": "在区域 U 上满足前述 PoincareBendixsonTrichotomy 与无周期轨道假设的基础上，若 ω-极限集还不包含任何同宿或异宿连接轨道，则该 ω-极限集必退化为 F 的单个平衡点。"
+  },
+  "ChemPaperLib.Dynamics.KamkeComparison.quasimonotone_of_offDiagonal": {
+    "en": "Every differentiable vector field on ℝⁿ whose Jacobian has nonnegative off-diagonal entries everywhere satisfies the Kamke quasimonotonicity (cooperative) condition.",
+    "zh": "ℝⁿ 上任意雅可比矩阵非对角元处处非负的可微向量场都满足 Kamke 拟单调（合作）条件。"
+  },
+  "ChemPaperLib.Dynamics.KamkeComparison.offDiagonal_of_quasimonotone": {
+    "en": "Every differentiable vector field on ℝⁿ that satisfies the Kamke quasimonotonicity condition has nonnegative off-diagonal Jacobian entries at every point.",
+    "zh": "ℝⁿ 上任意满足 Kamke 拟单调条件的可微向量场，其雅可比矩阵在每一点的非对角元都非负。"
+  },
+  "ChemPaperLib.Dynamics.KamkeComparison.quasimonotone_iff_offDiagonal": {
+    "en": "A differentiable vector field on ℝⁿ is Kamke quasimonotone if and only if all off-diagonal entries of its Jacobian matrix are nonnegative everywhere.",
+    "zh": "ℝⁿ 上的可微向量场满足 Kamke 拟单调条件，当且仅当其雅可比矩阵的所有非对角元处处非负。"
+  },
+  "ChemPaperLib.Dynamics.KamkeComparison.strict_comparison": {
+    "en": "For a Kamke quasimonotone vector field f on ℝⁿ, if a subsolution x satisfies x' ≤ f(x) and a strict supersolution y satisfies f(y) strictly below y' in every coordinate on [0, T] with x(0) strictly below y(0) in every coordinate, then x(t) remains strictly below y(t) in every coordinate throughout [0, T].",
+    "zh": "对 ℝⁿ 上的 Kamke 拟单调向量场 f，若在 [0, T] 上下解 x 满足 x' ≤ f(x)、严格上解 y 在每个坐标上满足 f(y) 严格小于 y'，且 x(0) 在每个坐标上严格小于 y(0)，则对所有 t ∈ [0, T]，x(t) 在每个坐标上都保持严格小于 y(t)。"
+  },
+  "ChemPaperLib.Dynamics.KamkeComparison.kamke_comparison": {
+    "en": "For a globally Lipschitz, Kamke quasimonotone vector field f on ℝⁿ, if x' ≤ f(x) and f(y) ≤ y' hold on [0, ∞) with x(0) ≤ y(0) coordinatewise, then x(t) ≤ y(t) coordinatewise for every t ≥ 0.",
+    "zh": "对 ℝⁿ 上全局 Lipschitz 且满足 Kamke 拟单调条件的向量场 f，若在 [0, ∞) 上有 x' ≤ f(x)、f(y) ≤ y' 且初值按坐标满足 x(0) ≤ y(0)，则对所有 t ≥ 0 均有 x(t) ≤ y(t)。"
+  },
+  "ChemPaperLib.Dynamics.KamkeComparison.solutions_ordered": {
+    "en": "For a globally Lipschitz, Kamke quasimonotone vector field on ℝⁿ, forward solutions on [0, ∞) preserve coordinatewise order: initial states u ≤ v imply x(t) ≤ y(t) for all t ≥ 0.",
+    "zh": "对 ℝⁿ 上全局 Lipschitz 的 Kamke 拟单调向量场，[0, ∞) 上的前向解保持按坐标偏序：若初值满足 u ≤ v，则对所有 t ≥ 0 均有 x(t) ≤ y(t)。"
+  },
+  "ChemPaperLib.Dynamics.KamkeComparison.solutions_ordered_of_offDiagonal": {
+    "en": "For a C¹ cooperative vector field on ℝⁿ with nonnegative off-diagonal Jacobian entries, any two forward solution segments on [0, T] starting from ordered initial states u ≤ v satisfy x(t) ≤ y(t) for all t ∈ [0, T].",
+    "zh": "对 ℝⁿ 上非对角雅可比元非负的 C¹ 合作向量场，任意两条在 [0, T] 上从有序初值 u ≤ v 出发的前向解段都对所有 t ∈ [0, T] 满足 x(t) ≤ y(t)。"
+  },
+  "ChemPaperLib.Dynamics.KamkeComparison.metzler_exp_monotone": {
+    "en": "For any Metzler matrix A (with nonnegative off-diagonal entries) and any nonnegative time t ≥ 0, multiplication by the matrix exponential exp(tA) is monotone with respect to the coordinatewise order on ℝⁿ.",
+    "zh": "对任意 Metzler 矩阵 A（所有非对角元非负）及任意非负时间 t ≥ 0，左乘矩阵指数 exp(tA) 关于 ℝⁿ 上的按坐标偏序单调保序。"
+  },
+  "ChemPaperLib.Dynamics.KamkeComparison.metzler_exp_nonnegative": {
+    "en": "For any Metzler matrix A and any nonnegative time t ≥ 0, the linear semigroup exp(tA) maps every coordinatewise nonnegative vector v ≥ 0 to a coordinatewise nonnegative vector exp(tA)v ≥ 0.",
+    "zh": "对任意 Metzler 矩阵 A 及任意非负时间 t ≥ 0，线性半群 exp(tA) 将每个按坐标非负的向量 v ≥ 0 映射为按坐标非负的向量 exp(tA)v ≥ 0。"
+  },
+  "ChemPaperLib.Dynamics.KamkeComparison.limits_ordered": {
+    "en": "If two ℝⁿ-valued trajectories satisfy x(t) ≤ y(t) coordinatewise for all t ≥ 0 and converge to limits p and q as t → ∞, then their limits satisfy p ≤ q coordinatewise.",
+    "zh": "若两条 ℝⁿ 值轨道对所有 t ≥ 0 按坐标满足 x(t) ≤ y(t) 且在 t → ∞ 时分别收敛于 p 和 q，则其极限也按坐标满足 p ≤ q。"
+  },
+  "ChemPaperLib.Dynamics.KamkeComparison.omega_upper_witness": {
+    "en": "If two trajectories satisfy x(t) ≤ y(t) for all t ≥ 0 and the upper trajectory y is bounded on [0, ∞), then every omega-limit point p of x is coordinatewise dominated by some omega-limit point q of y (p ≤ q).",
+    "zh": "若两条轨道对所有 t ≥ 0 满足 x(t) ≤ y(t) 且上轨道 y 在 [0, ∞) 上有界，则 x 的每个 ω-极限点 p 都被 y 的某个 ω-极限点 q 按坐标控制（p ≤ q）。"
+  },
+  "ChemPaperLib.Dynamics.KamkeComparison.omega_lower_witness": {
+    "en": "If two trajectories satisfy x(t) ≤ y(t) for all t ≥ 0 and the lower trajectory x is bounded on [0, ∞), then every omega-limit point q of y coordinatewise dominates some omega-limit point p of x (p ≤ q).",
+    "zh": "若两条轨道对所有 t ≥ 0 满足 x(t) ≤ y(t) 且下轨道 x 在 [0, ∞) 上有界，则 y 的每个 ω-极限点 q 都按坐标控制 x 的某个 ω-极限点 p（p ≤ q）。"
+  },
+  "ChemPaperLib.Dynamics.KamkeComparison.omega_coordinate_extrema": {
+    "en": "For two bounded trajectories satisfying x(t) ≤ y(t) for all t ≥ 0, in every coordinate i both the infimum and the supremum over the omega-limit set of x are less than or equal to the corresponding infimum and supremum over the omega-limit set of y.",
+    "zh": "对两条在 [0, ∞) 上有界且对所有 t ≥ 0 满足 x(t) ≤ y(t) 的轨道，在每个坐标 i 上，x 的 ω-极限集的坐标下确界与上确界分别小于或等于 y 的 ω-极限集的对应下确界与上确界。"
+  },
+  "ChemPaperLib.Dynamics.KamkeComparison.omega_sup_le_inf_of_convergence": {
+    "en": "For two convergent trajectories satisfying x(t) ≤ y(t) for all t ≥ 0, in every coordinate i the supremum over the omega-limit set of x is less than or equal to the infimum over the omega-limit set of y.",
+    "zh": "对两条收敛且对所有 t ≥ 0 满足 x(t) ≤ y(t) 的轨道，在每个坐标 i 上，x 的 ω-极限集的坐标上确界小于或等于 y 的 ω-极限集的坐标下确界。"
+  },
+  "ChemPaperLib.Dynamics.HartmanGrobman.Conjugates.symm": {
+    "en": "In Hartman–Grobman topological conjugacy of real-time flows, if a homeomorphism h conjugates flow Φ to flow Ψ, then its inverse h⁻¹ conjugates Ψ back to Φ.",
+    "zh": "在 Hartman–Grobman 实时间流的拓扑共轭中，若同胚 h 将流 Φ 共轭到流 Ψ，则其逆同胚 h⁻¹ 将 Ψ 共轭回 Φ。"
+  },
+  "ChemPaperLib.Dynamics.HartmanGrobman.Conjugates.trans": {
+    "en": "In Hartman–Grobman topological conjugacy of real-time flows, if h conjugates Φ to Ψ and k conjugates Ψ to Θ, then their composition k ∘ h conjugates Φ to Θ.",
+    "zh": "在 Hartman–Grobman 实时间流的拓扑共轭中，若 h 将 Φ 共轭到 Ψ 且 k 将 Ψ 共轭到 Θ，则复合映射 k ∘ h 将 Φ 共轭到 Θ。"
+  },
+  "ChemPaperLib.Dynamics.HartmanGrobman.Conjugates.image_orbit": {
+    "en": "If a homeomorphism h topologically conjugates real-time flow Φ to flow Ψ, then for any time subset I and state x, h maps the Φ-orbit segment of x over I onto the Ψ-orbit segment of h(x) over the same time set I.",
+    "zh": "若同胚 h 将实时间流 Φ 拓扑共轭到流 Ψ，则对任意时间子集 I 与状态 x，h 将 x 在 I 上的 Φ-轨道段精确映为 h(x) 在同一时间集 I 上的 Ψ-轨道段。"
+  },
+  "ChemPaperLib.Dynamics.HartmanGrobman.Conjugates.equilibrium_iff": {
+    "en": "Under a time-preserving topological conjugacy h between flows Φ and Ψ, a state x is an equilibrium of Φ for all times if and only if h(x) is an equilibrium of Ψ for all times.",
+    "zh": "在流 Φ 与 Ψ 的保时间拓扑共轭 h 下，状态 x 对所有时间都是 Φ 的平衡点，当且仅当 h(x) 对所有时间都是 Ψ 的平衡点。"
+  },
+  "ChemPaperLib.Dynamics.HartmanGrobman.Conjugates.returnTime_iff": {
+    "en": "Under a time-preserving topological conjugacy h between flows Φ and Ψ, a real time t is a return time for Φ at x (Φ(t, x) = x) if and only if t is a return time for Ψ at h(x).",
+    "zh": "在流 Φ 与 Ψ 的保时间拓扑共轭 h 下，实数 t 是 Φ 在 x 处的回归时间（Φ(t, x) = x），当且仅当 t 是 Ψ 在 h(x) 处的回归时间。"
+  },
+  "ChemPaperLib.Dynamics.HartmanGrobman.Conjugates.leastPeriod_iff": {
+    "en": "Under a time-preserving topological conjugacy h between flows Φ and Ψ, a positive real number T is the least positive period of x under Φ if and only if T is the least positive period of h(x) under Ψ.",
+    "zh": "在流 Φ 与 Ψ 的保时间拓扑共轭 h 下，正实数 T 是 x 在 Φ 下的最小正周期，当且仅当 T 是 h(x) 在 Ψ 下的最小正周期。"
+  },
+  "ChemPaperLib.Dynamics.HartmanGrobman.Conjugates.positiveElapsedTime": {
+    "en": "Under a time-preserving topological conjugacy h from flow Φ to flow Ψ, for any state x and ordered times a strictly less than b, the elapsed duration b − a is strictly positive and Ψ carries h(Φ(a, x)) to h(Φ(b, x)) in time b − a.",
+    "zh": "在从流 Φ 到流 Ψ 的保时间拓扑共轭 h 下，对任意状态 x 及满足 a 严格小于 b 的时刻，经历时长 b − a 严格为正，且 Ψ 在时间 b − a 内将 h(Φ(a, x)) 映为 h(Φ(b, x))。"
+  },
+  "ChemPaperLib.Dynamics.HartmanGrobman.Conjugates.image_limitSet": {
+    "en": "Under a time-preserving topological conjugacy h from flow Φ to flow Ψ, for any time filter f and state subset s, h maps the Φ-limit set of s along f onto the Ψ-limit set of h(s) along f.",
+    "zh": "在从流 Φ 到流 Ψ 的保时间拓扑共轭 h 下，对任意时间滤子 f 与状态子集 s，h 将 s 沿 f 的 Φ-极限集映为 h(s) 沿 f 的 Ψ-极限集。"
+  },
+  "ChemPaperLib.Dynamics.HartmanGrobman.conjugate_scalarDecay": {
+    "en": "In a proper normed space E, every exponentially contracting flow φ (with positive decay rate α) is topologically conjugate via a homeomorphism of E to the standard scalar decay flow (t, x) ↦ exp(−t)x.",
+    "zh": "在真赋范空间 E 中，每个具有正衰减率 α 的指数收缩流 φ 都通过 E 的某个自同胚拓扑共轭于标准标量衰减流 (t, x) ↦ exp(−t)x。"
+  },
+  "ChemPaperLib.Dynamics.HartmanGrobman.conjugate_of_contracts": {
+    "en": "Any two exponentially contracting flows φ and ψ on finite-dimensional real normed spaces E and F of equal dimension are topologically conjugate via a homeomorphism from E to F.",
+    "zh": "维数相等的有限维实赋范空间 E 与 F 上的任意两个指数收缩流 φ 和 ψ 都通过从 E 到 F 的某个同胚相互拓扑共轭。"
+  },
+  "ChemPaperLib.Dynamics.HartmanGrobman.conjugate_of_split_dimensions": {
+    "en": "Two real hyperbolic linear product flows presented in split stable-unstable matrix coordinates with HyperbolicSplitting certificates are topologically conjugate whenever their stable dimensions match and their unstable dimensions match.",
+    "zh": "两个以分裂稳定-不稳定矩阵坐标给出并具备 HyperbolicSplitting 证书的实双曲线性乘积流，只要它们的稳定维数相等且不稳定维数相等，就相互拓扑共轭。"
+  },
+  "ChemPaperLib.Dynamics.HartmanGrobman.existsUnique_bounded_semiconjugacy": {
+    "en": "On a product of complete normed spaces with a split hyperbolic linear isomorphism S × U having contraction bound q on S and U⁻¹, if T is a homeomorphism differing from S × U by a bounded continuous map and g is bounded continuous with Lipschitz constant k satisfying q + k strictly less than 1, then there exists a unique bounded continuous map u such that id + u semiconjugates T to (S × U) + g.",
+    "zh": "在完备赋范空间乘积上，设分裂双曲线性同构 S × U 的稳定块 S 与不稳定逆块 U⁻¹ 的范数均不超过 q；若同胚 T 与 S × U 之差为有界连续映射，且 g 为有界连续、Lipschitz 常数 k 满足 q + k 严格小于 1，则存在唯一的有界连续映射 u 使 id + u 将 T 半共轭于 (S × U) + g。"
+  },
+  "ChemPaperLib.Dynamics.HartmanGrobman.discrete_conjugacy": {
+    "en": "In the global discrete Hartman–Grobman theorem, if a homeomorphism T equals a hyperbolic split linear map S × U plus a bounded continuous perturbation g of Lipschitz constant k with contraction bound q satisfying q + k strictly less than 1, then there exists a homeomorphism h with both h − id and h⁻¹ − id bounded continuous that conjugates T to S × U.",
+    "zh": "在全局离散 Hartman–Grobman 定理中，若同胚 T 等于双曲分裂线性映射 S × U 加上有界连续且 Lipschitz 常数为 k 的扰动 g，且收缩界 q 满足 q + k 严格小于 1，则存在同胚 h，使 h − id 与 h⁻¹ − id 均有界连续，且 h 将 T 共轭于 S × U。"
+  },
+  "ChemPaperLib.Dynamics.HartmanGrobman.discrete_conjugacy_of_small_lipschitz": {
+    "en": "For a hyperbolic split linear isomorphism S × U with contraction bound q and a bounded continuous perturbation g of Lipschitz constant k satisfying both q + k strictly less than 1 and k strictly less than the reciprocal norm of (S × U)⁻¹, the map (S × U) + g is automatically topologically conjugate to S × U by a homeomorphism h with h − id and h⁻¹ − id bounded continuous.",
+    "zh": "对收缩界为 q 的双曲分裂线性同构 S × U 及有界连续、Lipschitz 常数为 k 的扰动 g，若同时满足 q + k 严格小于 1 且 k 严格小于 (S × U)⁻¹ 算子范数的倒数，则映射 (S × U) + g 自动通过满足 h − id 与 h⁻¹ − id 均有界连续的同胚 h 拓扑共轭于 S × U。"
+  },
+  "ChemPaperLib.Dynamics.HartmanGrobman.flow_conjugacy": {
+    "en": "In the global continuous-time Hartman–Grobman theorem, if a flow Φ has time-one map equal to a hyperbolic linear flow Ψ's time-one map S × U plus a small Lipschitz bounded perturbation (q + k strictly less than 1) and the displacement ‖Φ(t, x) − Ψ(t, x)‖ is uniformly bounded in x for each t ∈ [0, 1], then Φ is globally topologically conjugate to Ψ via a homeomorphism h with h − id bounded continuous.",
+    "zh": "在全局连续时间 Hartman–Grobman 定理中，若流 Φ 的单位时间映射等于双曲线性流 Ψ 的单位时间映射 S × U 加上满足 q + k 严格小于 1 的有界小 Lipschitz 扰动，且对每个 t ∈ [0, 1] 位移 ‖Φ(t, x) − Ψ(t, x)‖ 关于 x 一致有界，则 Φ 通过满足 h − id 有界连续的同胚 h 与 Ψ 全局拓扑共轭。"
+  },
+  "ChemPaperLib.Dynamics.HartmanGrobman.bounded_cutoff": {
+    "en": "Any map f on a finite-dimensional product space that is k-Lipschitz on a neighborhood of the origin extends to a globally bounded, globally k-Lipschitz map g that coincides with f on a neighborhood of 0.",
+    "zh": "有限维乘积空间上任意在原点邻域内满足 k-Lipschitz 条件的映射 f，都可延拓为一个全局有界且全局 k-Lipschitz 的映射 g，使其在 0 的某邻域内与 f 完全一致。"
+  },
+  "ChemPaperLib.Dynamics.HartmanGrobman.noninjective_perturbation": {
+    "en": "As a sharpness counterexample to discrete Hartman–Grobman invertibility, for the planar hyperbolic map (x, y) ↦ (x/4, 4y) there exists a bounded continuous perturbation g of Lipschitz constant 1/4 such that the perturbed map fails to be injective.",
+    "zh": "作为离散 Hartman–Grobman 可逆性条件的尖锐反例，对平面双曲线性映射 (x, y) ↦ (x/4, 4y) 存在有界连续且 Lipschitz 常数为 1/4 的扰动 g，使得扰动后的映射不再单射。"
+  },
+  "ChemPaperLib.Dynamics.HartmanGrobman.local_discrete_conjugacy": {
+    "en": "In the local discrete Hartman–Grobman theorem, if a map T fixing 0 is C¹ at 0 with Fréchet derivative equal to a hyperbolic split linear isomorphism S × U of contraction bound q strictly less than 1, then there exists a homeomorphism h fixing 0 such that h(T(x)) = (S × U)(h(x)) on a neighborhood of 0.",
+    "zh": "在局部离散 Hartman–Grobman 定理中，若固定原点的映射 T 在 0 处 C¹ 且其 Fréchet 导数等于收缩界 q 严格小于 1 的双曲分裂线性同构 S × U，则存在固定原点的同胚 h，使得在 0 的某邻域内恒有 h(T(x)) = (S × U)(h(x))。"
+  },
+  "ChemPaperLib.Dynamics.HartmanGrobman.local_flow_conjugacy": {
+    "en": "In the local continuous-time Hartman–Grobman theorem, if a vector field v vanishing and C¹ at 0 has Fréchet derivative equal to a block-diagonal split generator with a HyperbolicSplitting certificate, then there exist a homeomorphism h fixing 0 and an open neighborhood N of 0 such that h sends every ODE solution segment in N to the corresponding linear product flow trajectory with the same elapsed time and h⁻¹ pulls linear trajectories in N back to solutions of v.",
+    "zh": "在局部连续时间 Hartman–Grobman 定理中，若在 0 处为零且 C¹ 的向量场 v 的 Fréchet 导数等于具备 HyperbolicSplitting 证书的分块对角分裂生成元，则存在固定原点的同胚 h 与 0 的开邻域 N，使 h 将 N 内每段常微分方程解精确映为具有相同经过时间的线性乘积流轨道，且 h⁻¹ 将留在 N 内的线性轨道拉回为 v 的解。"
+  },
+  "ChemPaperLib.Dynamics.Brusselator.steadyState_iff": {
+    "en": "For the homogeneous Brusselator with strictly positive feed parameter A and any real B, a concentration vector u in ℝ² is an equilibrium of the rate field if and only if u equals the steady state (A, B/A).",
+    "zh": "对进料参数 A 严格为正且 B 为任意实数的均相 Brusselator 模型，ℝ² 中的浓度向量 u 是速率场的平衡点，当且仅当 u 等于稳态 (A, B/A)。"
+  },
+  "ChemPaperLib.Dynamics.Brusselator.steadyState_pos": {
+    "en": "When both feed parameters A and B of the homogeneous Brusselator are strictly positive, both concentration components of the steady state (A, B/A) are strictly positive.",
+    "zh": "当均相 Brusselator 模型的两个进料参数 A 与 B 均严格为正时，稳态 (A, B/A) 的两个浓度分量均严格为正。"
+  },
+  "ChemPaperLib.Dynamics.Brusselator.field_hasFDerivAt": {
+    "en": "For the homogeneous Brusselator with strictly positive A and any real B, the Fréchet derivative of the nonlinear concentration rate field at the steady state (A, B/A) is given by the 2×2 Jacobian matrix with rows (B − 1, A²) and (−B, −A²).",
+    "zh": "对 A 严格为正、B 为任意实数的均相 Brusselator 模型，非线性浓度速率场在稳态 (A, B/A) 处的 Fréchet 导数由两行分别为 (B − 1, A²) 与 (−B, −A²) 的 2×2 雅可比矩阵给出。"
+  },
+  "ChemPaperLib.Dynamics.Brusselator.jacobian_trace": {
+    "en": "For all real parameters A and B, the trace of the homogeneous Brusselator steady-state Jacobian equals B − (1 + A²).",
+    "zh": "对任意实参数 A 和 B，均相 Brusselator 稳态雅可比矩阵的迹等于 B − (1 + A²)。"
+  },
+  "ChemPaperLib.Dynamics.Brusselator.jacobian_det": {
+    "en": "For all real parameters A and B, the determinant of the homogeneous Brusselator steady-state Jacobian equals A².",
+    "zh": "对任意实参数 A 和 B，均相 Brusselator 稳态雅可比矩阵的行列式等于 A²。"
+  },
+  "ChemPaperLib.Dynamics.Brusselator.jacobian_charpoly": {
+    "en": "For all real parameters A and B, the characteristic polynomial of the homogeneous Brusselator steady-state Jacobian is X² − (B − (1 + A²))X + A².",
+    "zh": "对任意实参数 A 和 B，均相 Brusselator 稳态雅可比矩阵的特征多项式为 X² − (B − (1 + A²))X + A²。"
+  },
+  "ChemPaperLib.Dynamics.Brusselator.discriminant_neg_iff": {
+    "en": "For the homogeneous Brusselator with strictly positive A and any real B, the Jacobian eigenvalue discriminant is strictly negative if and only if B lies strictly between (A − 1)² and (A + 1)².",
+    "zh": "对 A 严格为正、B 为任意实数的均相 Brusselator 模型，雅可比特征值判别式严格为负，当且仅当 B 严格介于 (A − 1)² 与 (A + 1)² 之间。"
+  },
+  "ChemPaperLib.Dynamics.Brusselator.hasEigenvalue_iff": {
+    "en": "For all real parameters A and B, a complex number z is an eigenvalue of the complexified homogeneous Brusselator steady-state Jacobian if and only if z equals either the plus branch eigenPlus(A, B) or the minus branch eigenMinus(A, B).",
+    "zh": "对任意实参数 A 和 B，复数 z 是复化均相 Brusselator 稳态雅可比矩阵的特征值，当且仅当 z 等于正支 eigenPlus(A, B) 或负支 eigenMinus(A, B)。"
+  },
+  "ChemPaperLib.Dynamics.Brusselator.node_spectrum": {
+    "en": "Whenever the homogeneous Brusselator Jacobian discriminant is nonnegative (≥ 0), the two eigenvalue branches are real and equal to the half-trace plus and minus the square root of the discriminant.",
+    "zh": "只要均相 Brusselator 雅可比判别式非负（≥ 0），两个特征值分支均为实数，分别等于半迹加减判别式的平方根。"
+  },
+  "ChemPaperLib.Dynamics.Brusselator.focus_spectrum": {
+    "en": "Whenever the homogeneous Brusselator Jacobian discriminant is strictly negative, the two eigenvalue branches form a nonreal complex conjugate pair with real part equal to the half-trace and strictly positive imaginary frequency equal to the square root of minus the discriminant.",
+    "zh": "只要均相 Brusselator 雅可比判别式严格为负，两个特征值分支构成一对非实共轭复数，其实部为半迹，虚部频率等于负判别式的平方根且严格为正。"
+  },
+  "ChemPaperLib.Dynamics.Brusselator.onset_spectrum": {
+    "en": "At the homogeneous Brusselator Hopf bifurcation threshold B = 1 + A² with A strictly positive, the Jacobian has zero trace, strictly positive determinant, and complex spectrum consisting solely of the purely imaginary pair ±iA.",
+    "zh": "在 A 严格为正的均相 Brusselator Hopf 分岔阈值 B = 1 + A² 处，雅可比矩阵的迹为零、行列式严格为正，且复特征值恰为纯虚共轭对 ±iA。"
+  },
+  "ChemPaperLib.Dynamics.Brusselator.onset_transversality": {
+    "en": "At the homogeneous Brusselator Hopf threshold B = 1 + A² with A strictly positive, the derivative with respect to B of the Jacobian trace is 1, and the derivative with respect to B of the real part of each eigenvalue branch is 1/2.",
+    "zh": "在 A 严格为正的均相 Brusselator Hopf 阈值 B = 1 + A² 处，雅可比矩阵的迹对 B 的导数为 1，且两个特征值分支的实部对 B 的导数均为 1/2。"
+  },
+  "ChemPaperLib.Dynamics.Brusselator.eigenvalue_re_pos": {
+    "en": "For the homogeneous Brusselator with strictly positive A and B strictly greater than 1 + A², every complex eigenvalue of the steady-state Jacobian has strictly positive real part.",
+    "zh": "对 A 严格为正且 B 严格大于 1 + A² 的均相 Brusselator 模型，稳态雅可比矩阵的每个复特征值都具有严格为正的实部。"
+  },
+  "ChemPaperLib.Dynamics.Brusselator.linearized_asymptoticallyStable_iff": {
+    "en": "For the homogeneous Brusselator with strictly positive A and any real B, the origin is locally asymptotically stable for the linearized steady-state ODE on all of ℝ² if and only if B is strictly less than 1 + A².",
+    "zh": "对 A 严格为正、B 为任意实数的均相 Brusselator 模型，原点对全平面 ℝ² 上的稳态线性化常微分方程局部渐近稳定，当且仅当 B 严格小于 1 + A²。"
+  },
+  "ChemPaperLib.Dynamics.Brusselator.linearized_unstable": {
+    "en": "For the homogeneous Brusselator with strictly positive A and B strictly greater than 1 + A², the steady-state linearization is not Lyapunov stable.",
+    "zh": "对 A 严格为正且 B 严格大于 1 + A² 的均相 Brusselator 模型，稳态线性化系统不满足 Lyapunov 稳定。"
+  },
+  "ChemPaperLib.Dynamics.Brusselator.linearized_stable_at_onset": {
+    "en": "At the homogeneous Brusselator Hopf onset B = 1 + A² with A strictly positive, the steady-state linearization is a semisimple center and hence Lyapunov stable.",
+    "zh": "在 A 严格为正的均相 Brusselator Hopf 临界点 B = 1 + A² 处，稳态线性化系统为半单中心，因而满足 Lyapunov 稳定。"
+  },
+  "ChemPaperLib.Dynamics.Brusselator.linearized_exponential_decay": {
+    "en": "Below the homogeneous Brusselator Hopf threshold (A strictly positive and B strictly less than 1 + A²), there exist strictly positive constants K and c such that the operator norm of the linearized propagator exp(tJ) satisfies ‖exp(tJ)‖ ≤ K exp(−ct) for all t ≥ 0.",
+    "zh": "在均相 Brusselator 的 Hopf 阈值下方（A 严格为正且 B 严格小于 1 + A²），存在严格正数 K 和 c，使得线性化演化算子 exp(tJ) 的算子范数对所有 t ≥ 0 满足 ‖exp(tJ)‖ ≤ K exp(−ct)。"
+  },
+  "ChemPaperLib.Dynamics.Brusselator.quadratic_lyapunov": {
+    "en": "Below the homogeneous Brusselator Hopf threshold (A strictly positive and B strictly less than 1 + A²), there exist a 2×2 positive-definite matrix P and a strictly positive scalar q solving the Lyapunov equation JᵀP + PJ = −qI.",
+    "zh": "在均相 Brusselator 的 Hopf 阈值下方（A 严格为正且 B 严格小于 1 + A²），存在 2×2 正定矩阵 P 与严格正标量 q 满足 Lyapunov 方程 JᵀP + PJ = −qI。"
+  },
+  "ChemPaperLib.Dynamics.Brusselator.modelAssumptions_bridge": {
+    "en": "Under the homogeneous Brusselator ModelAssumptions (strictly positive A and B), the nonlinear system has a unique equilibrium in ℝ², both steady-state concentrations are strictly positive, and the linearized system at the origin is locally asymptotically stable on ℝ² if and only if B is strictly less than 1 + A².",
+    "zh": "在均相 Brusselator 的 ModelAssumptions（A 与 B 均严格为正）下，非线性系统在 ℝ² 上存在唯一平衡点，两个稳态浓度均严格为正，且原点处的线性化系统在 ℝ² 上局部渐近稳定当且仅当 B 严格小于 1 + A²。"
+  },
+  "ChemPaperLib.Dynamics.Brusselator.modelAssumptions_nonempty": {
+    "en": "The homogeneous Brusselator ModelAssumptions record of strictly positive feed parameters is inhabited.",
+    "zh": "均相 Brusselator 模型要求进料参数严格为正的 ModelAssumptions 前提记录非空。"
+  },
+  "ChemPaperLib.Dynamics.SaddleNodeBifurcation.reflected_solution": {
+    "en": "For the scalar saddle-node normal form x' = μ − x², negating both the state and the parameter turns any differentiable solution x into a solution y = −x of the reflected normal form y' = −μ + y².",
+    "zh": "对标量鞍结分岔正规形 x' = μ − x²，同时将状态与参数取负会把任意可微解 x 变为反射正规形 y' = −μ + y² 的解 y = −x。"
+  },
+  "ChemPaperLib.Dynamics.SaddleNodeBifurcation.negative_parameter": {
+    "en": "For the scalar saddle-node normal form x' = μ − x² with strictly negative parameter μ, the vector field is strictly negative everywhere and every solution on any convex time interval is strictly decreasing.",
+    "zh": "对参数 μ 严格为负的标量鞍结分岔正规形 x' = μ − x²，向量场处处严格为负，且任意凸时间区间上的每个解都严格递减。"
+  },
+  "ChemPaperLib.Dynamics.SaddleNodeBifurcation.critical_equilibrium": {
+    "en": "At the critical parameter μ = 0 of the scalar saddle-node normal form x' = μ − x², zero is the unique equilibrium, the first derivative of the vector field at 0 is 0, and its second derivative at 0 is −2.",
+    "zh": "在标量鞍结分岔正规形 x' = μ − x² 的临界参数 μ = 0 处，0 是唯一平衡点，向量场在 0 处的一阶导数为 0，二阶导数为 −2。"
+  },
+  "ChemPaperLib.Dynamics.SaddleNodeBifurcation.positive_parameter": {
+    "en": "For the scalar saddle-node normal form x' = μ − x² with strictly positive parameter μ and r = √μ, the equilibria are exactly −r and r with −r strictly less than r, the derivative of the field is strictly positive at −r and strictly negative at r, −r is not Lyapunov stable, and r is locally asymptotically stable on ℝ.",
+    "zh": "对参数 μ 严格为正且记 r = √μ 的标量鞍结分岔正规形 x' = μ − x²，平衡点恰为满足 −r 严格小于 r 的 −r 与 r，向量场导数在 −r 处严格为正、在 r 处严格为负，−r 不满足 Lyapunov 稳定，而 r 在 ℝ 上局部渐近稳定。"
+  },
+  "ChemPaperLib.Dynamics.SaddleNodeBifurcation.branches_collide": {
+    "en": "As the parameter μ approaches 0 from strictly positive values in the scalar saddle-node normal form x' = μ − x², the equilibrium pair (−√μ, √μ) converges to (0, 0).",
+    "zh": "在标量鞍结分岔正规形 x' = μ − x² 中，当参数 μ 从严格正值趋于 0 时，平衡点对 (−√μ, √μ) 收敛于 (0, 0)。"
+  },
+  "ChemPaperLib.Dynamics.SaddleNodeBifurcation.criticalOrbit_initial": {
+    "en": "For every initial value z in ℝ, the explicit critical saddle-node orbit t ↦ z/(1 + zt) evaluates to z at time t = 0.",
+    "zh": "对任意实初值 z，临界鞍结分岔的显式轨道 t ↦ z/(1 + zt) 在时刻 t = 0 处取值等于 z。"
+  },
+  "ChemPaperLib.Dynamics.SaddleNodeBifurcation.criticalOrbit_hasDerivAt": {
+    "en": "At every time t where 1 + zt ≠ 0, the explicit critical saddle-node orbit t ↦ z/(1 + zt) solves the critical ODE x' = −x².",
+    "zh": "在每个满足 1 + zt ≠ 0 的时刻 t，临界鞍结分岔的显式轨道 t ↦ z/(1 + zt) 都满足临界常微分方程 x' = −x²。"
+  },
+  "ChemPaperLib.Dynamics.SaddleNodeBifurcation.criticalOrbit_unique": {
+    "en": "Every solution of the critical saddle-node ODE x' = −x² with initial value x(0) = z on a convex interval J containing 0 on which 1 + zt ≠ 0 coincides identically with t ↦ z/(1 + zt) on J.",
+    "zh": "在包含 0 且处处满足 1 + zt ≠ 0 的凸时间区间 J 上，临界鞍结方程 x' = −x² 满足初值 x(0) = z 的任意解在 J 上都与 t ↦ z/(1 + zt) 恒等。"
+  },
+  "ChemPaperLib.Dynamics.SaddleNodeBifurcation.critical_attraction": {
+    "en": "For any strictly positive initial state z in the critical saddle-node ODE x' = −x², the orbit t ↦ z/(1 + zt) solves the ODE for all t ≥ 0 while staying strictly positive and at most z, converges to 0 as t → ∞, and obeys the algebraic tail t · x(t) → 1 as t → ∞.",
+    "zh": "在临界鞍结方程 x' = −x² 中，对任意严格为正的初值 z，轨道 t ↦ z/(1 + zt) 对所有 t ≥ 0 均为解且保持严格为正并不超过 z，当 t → ∞ 时收敛于 0，并满足代数衰减律 t · x(t) → 1。"
+  },
+  "ChemPaperLib.Dynamics.SaddleNodeBifurcation.critical_escape": {
+    "en": "For any strictly negative initial state z in the critical saddle-node ODE x' = −x², the blow-up time T = −1/z is strictly positive, the orbit solves the ODE for all t strictly less than T, and it diverges to −∞ as t approaches T from the left.",
+    "zh": "在临界鞍结方程 x' = −x² 中，对任意严格为负的初值 z，爆破时间 T = −1/z 严格为正，轨道对所有严格小于 T 的时间 t 均为解，且当 t 从左侧趋于 T 时发散至 −∞。"
+  },
+  "ChemPaperLib.Dynamics.SaddleNodeBifurcation.critical_not_lyapunovStable": {
+    "en": "The critical equilibrium 0 of the scalar saddle-node normal form x' = −x² is not Lyapunov stable.",
+    "zh": "标量鞍结分岔正规形 x' = −x² 的临界平衡点 0 不满足 Lyapunov 稳定。"
+  },
+  "ChemPaperLib.Dynamics.SaddleNodeBifurcation.branchOrbit_hasDerivAt": {
+    "en": "At every time t where the denominator r + z + (r − z) exp(−2rt) is nonzero, the explicit saddle-node branch orbit solves the supercritical ODE x' = r² − x².",
+    "zh": "在分母 r + z + (r − z) exp(−2rt) 非零的每个时刻 t，鞍结分岔显式分支轨道都满足超临界常微分方程 x' = r² − x²。"
+  },
+  "ChemPaperLib.Dynamics.SaddleNodeBifurcation.branchOrbit_attraction": {
+    "en": "For any strictly positive r and any initial state z strictly greater than −r in the supercritical saddle-node ODE x' = r² − x², the explicit branch orbit starts at z, solves the ODE for all t ≥ 0, and converges to the upper equilibrium r as t → ∞.",
+    "zh": "在超临界鞍结方程 x' = r² − x² 中，对任意严格为正的 r 及严格大于 −r 的初值 z，显式分支轨道从 z 出发，对所有 t ≥ 0 均为解，且当 t → ∞ 时收敛于上支平衡点 r。"
+  },
+  "ChemPaperLib.Dynamics.SaddleNodeBifurcation.field_modelAssumptions": {
+    "en": "The canonical scalar saddle-node family (x, μ) ↦ μ − x² satisfies the generic fold ModelAssumptions at (x₀, μ₀) = (0, 0) with quadratic coefficient a = −1 and parameter-transversality coefficient b = 1.",
+    "zh": "标准标量鞍结族 (x, μ) ↦ μ − x² 在 (x₀, μ₀) = (0, 0) 处满足一般折分岔的 ModelAssumptions，其中二次系数 a = −1、参数横截系数 b = 1。"
+  },
+  "ChemPaperLib.Dynamics.SaddleNodeBifurcation.rescaled_solution": {
+    "en": "For nonzero fold coefficients a and b, the affine time-and-state rescaling τ = |a|t, y(τ) = x(τ/|a|) − x₀, and ν = b(μ − μ₀)/|a| transforms any differentiable solution of x' = f(x, μ) into a solution of the rescaled saddle-node ODE.",
+    "zh": "对非零折分岔系数 a 和 b，仿射时间与状态重标度 τ = |a|t、y(τ) = x(τ/|a|) − x₀ 与 ν = b(μ − μ₀)/|a| 将 x' = f(x, μ) 的任意可微解变换为重标度鞍结常微分方程的解。"
+  },
+  "ChemPaperLib.Dynamics.SaddleNodeBifurcation.generic_fold_reduction": {
+    "en": "Under the generic fold ModelAssumptions for a C² family f at (x₀, μ₀) with nonzero coefficients a and b, the normalized quadratic sign a/|a| is either −1 or 1, and the rescaled field differs from ν + (a/|a|)y² by a remainder that is little-o of |ν| + y² near (0, 0).",
+    "zh": "在 C² 族 f 于 (x₀, μ₀) 处满足非零系数 a、b 的一般折分岔 ModelAssumptions 下，归一化二次符号 a/|a| 为 −1 或 1，且重标度向量场与 ν + (a/|a|)y² 之差在 (0, 0) 附近为 |ν| + y² 的高阶无穷小。"
+  },
+  "ChemPaperLib.Dynamics.SaddleNodeBifurcation.equilibrium_graph": {
+    "en": "Under the generic fold ModelAssumptions for a C² family f at (x₀, μ₀), there exists a function m that is C² at x₀ with m(x₀) = μ₀ such that near (x₀, μ₀), f(x, μ) = 0 holds if and only if μ = m(x).",
+    "zh": "在 C² 族 f 于 (x₀, μ₀) 处满足一般折分岔 ModelAssumptions 的条件下，存在在 x₀ 处 C² 且满足 m(x₀) = μ₀ 的函数 m，使得在 (x₀, μ₀) 的某邻域内 f(x, μ) = 0 当且仅当 μ = m(x)。"
+  },
+  "ChemPaperLib.Dynamics.LotkaVolterra.equilibrium_mem": {
+    "en": "For any two-species Lotka–Volterra system with strictly positive Rates p = (α, β, γ, δ), the coexistence equilibrium (γ/δ, α/β) lies in the open positive population quadrant.",
+    "zh": "对任意具有严格正速率参数 Rates p = (α, β, γ, δ) 的双物种 Lotka–Volterra 系统，共存平衡点 (γ/δ, α/β) 位于开正种群象限内。"
+  },
+  "ChemPaperLib.Dynamics.LotkaVolterra.field_equilibrium": {
+    "en": "For any two-species Lotka–Volterra system with positive Rates p, the vector field vanishes at the coexistence equilibrium (γ/δ, α/β).",
+    "zh": "对任意具有正速率参数 Rates p 的双物种 Lotka–Volterra 系统，向量场在共存平衡点 (γ/δ, α/β) 处为零。"
+  },
+  "ChemPaperLib.Dynamics.LotkaVolterra.field_eq_zero_iff": {
+    "en": "Within the open positive quadrant of a two-species Lotka–Volterra system with positive Rates p, the vector field vanishes at a state z if and only if z equals the coexistence equilibrium (γ/δ, α/β).",
+    "zh": "在具有正速率参数 Rates p 的双物种 Lotka–Volterra 系统的开正象限内，向量场在状态 z 处为零，当且仅当 z 等于共存平衡点 (γ/δ, α/β)。"
+  },
+  "ChemPaperLib.Dynamics.LotkaVolterra.lieDerivative_zero": {
+    "en": "At every point z of the open positive quadrant, the Lie derivative of the Lotka–Volterra logarithmic energy δx − γ ln x + βy − α ln y along the Lotka–Volterra vector field equals zero.",
+    "zh": "在开正象限内的每一点 z 处，Lotka–Volterra 对数能量 δx − γ ln x + βy − α ln y 沿 Lotka–Volterra 向量场的李导数都等于零。"
+  },
+  "ChemPaperLib.Dynamics.LotkaVolterra.energy_hasDerivAt": {
+    "en": "At any time t where a differentiable Lotka–Volterra trajectory u lies in the open positive quadrant, the time derivative of the Lotka–Volterra energy along u equals zero.",
+    "zh": "在可微 Lotka–Volterra 轨道 u 位于开正象限的任意时刻 t，沿 u 的 Lotka–Volterra 能量对时间的导数等于零。"
+  },
+  "ChemPaperLib.Dynamics.LotkaVolterra.energy_conserved": {
+    "en": "Along any Lotka–Volterra trajectory staying in the open positive quadrant over a convex time interval J, the Lotka–Volterra energy takes the same value at all times s and t in J.",
+    "zh": "沿在凸时间区间 J 上始终停留在开正象限内的任意 Lotka–Volterra 轨道，Lotka–Volterra 能量在 J 内任意两时刻 s 与 t 处取值相等。"
+  },
+  "ChemPaperLib.Dynamics.LotkaVolterra.energy_strictConvexOn": {
+    "en": "For any positive Rates p, the Lotka–Volterra first-integral energy δx − γ ln x + βy − α ln y is strictly convex on the open positive quadrant.",
+    "zh": "对任意正速率参数 Rates p，Lotka–Volterra 首次积分能量 δx − γ ln x + βy − α ln y 在开正象限上严格凸。"
+  },
+  "ChemPaperLib.Dynamics.LotkaVolterra.strict_minimum": {
+    "en": "For any two-species Lotka–Volterra system with positive Rates p, the energy at every positive-quadrant state z distinct from the coexistence equilibrium is strictly greater than the energy at the coexistence equilibrium.",
+    "zh": "对任意具有正速率参数 Rates p 的双物种 Lotka–Volterra 系统，开正象限中每个异于共存平衡点的状态 z 处的能量都严格大于共存平衡点处的能量。"
+  },
+  "ChemPaperLib.Dynamics.LotkaVolterra.sublevel_bounds": {
+    "en": "Every state z in the positive-quadrant Lotka–Volterra energy sublevel set H(z) ≤ c lies in an explicit closed positive rectangle determined by the equilibrium e = (γ/δ, α/β), the energy excess k = c − H(e), and the rates γ and α.",
+    "zh": "位于开正象限 Lotka–Volterra 能量下水平集 H(z) ≤ c 中的每个状态 z 都落在由共存平衡点 e = (γ/δ, α/β)、能量超额 k = c − H(e) 以及速率 γ 与 α 显式给出的正闭矩形内。"
+  },
+  "ChemPaperLib.Dynamics.LotkaVolterra.compact_sublevel": {
+    "en": "For every positive Rates p and real threshold c, the positive-quadrant Lotka–Volterra energy sublevel set H(z) ≤ c is compact.",
+    "zh": "对任意正速率参数 Rates p 与实阈值 c，开正象限内的 Lotka–Volterra 能量下水平集 H(z) ≤ c 是紧集。"
+  },
+  "ChemPaperLib.Dynamics.LotkaVolterra.sublevel_invariant": {
+    "en": "Any Lotka–Volterra trajectory on a convex time interval J that lies in a positive-quadrant energy sublevel set H(z) ≤ c at one time s in J remains inside that sublevel set for all times in J.",
+    "zh": "在凸时间区间 J 上的任意 Lotka–Volterra 轨道，只要在 J 中某一时刻 s 位于正象限能量下水平集 H(z) ≤ c 内，就在 J 的所有时刻都停留在该下水平集内。"
+  },
+  "ChemPaperLib.Dynamics.LotkaVolterra.compact_level": {
+    "en": "For every positive Rates p and real energy value c, the positive-quadrant Lotka–Volterra energy level set H(z) = c is compact.",
+    "zh": "对任意正速率参数 Rates p 与实能量值 c，开正象限内的 Lotka–Volterra 能量水平集 H(z) = c 是紧集。"
+  },
+  "ChemPaperLib.Dynamics.LotkaVolterra.stable": {
+    "en": "The coexistence equilibrium of any two-species Lotka–Volterra system with positive Rates p is Lyapunov stable on arbitrary convex time intervals containing 0: for every ε strictly positive there exists η strictly positive such that positive-quadrant trajectories starting within η of equilibrium stay within ε of equilibrium on the entire interval.",
+    "zh": "具有正速率参数 Rates p 的双物种 Lotka–Volterra 系统的共存平衡点在任意包含 0 的凸时间区间上均满足 Lyapunov 稳定：对任意严格正数 ε 存在严格正数 η，使从平衡点 η 邻域内正象限出发的轨道在整个区间上都保持在平衡点的 ε 邻域内。"
+  },
+  "ChemPaperLib.Dynamics.LotkaVolterra.no_convergence": {
+    "en": "No forward Lotka–Volterra trajectory starting at a positive-quadrant state different from the coexistence equilibrium can converge to the coexistence equilibrium as t → ∞.",
+    "zh": "从开正象限中异于共存平衡点的状态出发的任何 Lotka–Volterra 前向轨道，在 t → ∞ 时都不可能收敛于共存平衡点。"
+  },
+  "ChemPaperLib.Dynamics.LotkaVolterra.time_averages": {
+    "en": "For any positive-quadrant Lotka–Volterra trajectory on [0, T] (with T strictly positive) that returns to its starting state u(T) = u(0), the time averages of both prey and predator populations over [0, T] equal the coexistence equilibrium coordinates (γ/δ, α/β).",
+    "zh": "对 [0, T]（T 严格为正）上停留在开正象限内且满足回归条件 u(T) = u(0) 的任意 Lotka–Volterra 轨道，猎物与捕食者种群在 [0, T] 上的时间平均值分别精确等于共存平衡点坐标 (γ/δ, α/β)。"
+  },
+  "ChemPaperLib.Dynamics.LotkaVolterra.harvesting_shift": {
+    "en": "By Volterra's principle for a Lotka–Volterra system with positive Rates p, applying equal per-capita harvesting h strictly between 0 and α strictly increases the equilibrium prey population and strictly decreases the equilibrium predator population.",
+    "zh": "根据具有正速率参数 Rates p 的 Lotka–Volterra 系统的 Volterra 原理，施加严格介于 0 与 α 之间的等比例捕捞率 h 会严格提高平衡态猎物种群并严格降低平衡态捕食者种群。"
+  },
+  "ChemPaperLib.Dynamics.LotkaVolterra.jacobian_eq": {
+    "en": "At the coexistence equilibrium (γ/δ, α/β) of a Lotka–Volterra system with positive Rates p, the 2×2 Jacobian matrix has zero diagonal entries, upper-right entry −β(γ/δ), and lower-left entry δ(α/β).",
+    "zh": "在具有正速率参数 Rates p 的 Lotka–Volterra 系统的共存平衡点 (γ/δ, α/β) 处，2×2 雅可比矩阵的对角元为零，右上元为 −β(γ/δ)，左下元为 δ(α/β)。"
+  },
+  "ChemPaperLib.Dynamics.LotkaVolterra.jacobian_invariants": {
+    "en": "For any Lotka–Volterra system with positive Rates p, the coexistence-equilibrium Jacobian has trace 0 and strictly positive determinant equal to αγ.",
+    "zh": "对任意具有正速率参数 Rates p 的 Lotka–Volterra 系统，共存平衡点处雅可比矩阵的迹为 0，行列式等于 αγ 且严格为正。"
+  },
+  "ChemPaperLib.Dynamics.LotkaVolterra.jacobian_spectrum": {
+    "en": "For any Lotka–Volterra system with positive Rates p, a complex number w is a root of the coexistence-equilibrium Jacobian's characteristic polynomial if and only if w equals either i√(αγ) or −i√(αγ).",
+    "zh": "对任意具有正速率参数 Rates p 的 Lotka–Volterra 系统，复数 w 是共存平衡点雅可比矩阵特征多项式的根，当且仅当 w 等于 i√(αγ) 或 −i√(αγ)。"
+  },
+  "ChemPaperLib.Dynamics.LotkaVolterra.level_is_periodic_orbit": {
+    "en": "For any Lotka–Volterra system with positive Rates p and any energy level c strictly above the equilibrium minimum, there exists a complete periodic trajectory of strictly positive period T whose image is the entire positive-quadrant level set H(z) = c.",
+    "zh": "对任意具有正速率参数 Rates p 的 Lotka–Volterra 系统及严格高于平衡态极小值的能量水平 c，存在具有严格正周期 T 的完备周期轨道，其像集恰为整个开正象限水平集 H(z) = c。"
+  },
+  "ChemPaperLib.Dynamics.LotkaVolterra.trajectory_periodic": {
+    "en": "Every complete Lotka–Volterra trajectory starting at a positive-quadrant nonequilibrium state is nonconstant, periodic with some strictly positive period T, and fills the entire positive-quadrant energy level set through its initial state.",
+    "zh": "从开正象限内任意非平衡状态出发的每条完备 Lotka–Volterra 轨道都非常值、具有某个严格正周期 T，且其像集充满过初值的整个开正象限能量水平集。"
+  }
+}

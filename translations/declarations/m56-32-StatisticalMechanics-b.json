@@ -1,0 +1,614 @@
+{
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.logPartition_hasDerivAt": {
+    "en": "In the finite-state canonical ensemble model, for any nonempty finite microstate space with energy function E and any real inverse temperature b, the derivative of the logarithm of the partition function with respect to b equals the negative canonical mean energy.",
+    "zh": "在有限态正则系综模型中，对任意具有能量函数 E 的非空有限微观态空间及任意实逆温度 b，配分函数对数关于 b 的导数等于正则平均能量的相反数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.meanEnergy_hasDerivAt": {
+    "en": "In the finite-state canonical ensemble model, for any nonempty finite microstate space with energy function E and any real inverse temperature b, the derivative of the canonical mean energy with respect to b equals the negative canonical energy variance.",
+    "zh": "在有限态正则系综模型中，对任意具有能量函数 E 的非空有限微观态空间及任意实逆温度 b，正则平均能量关于 b 的导数等于正则能量方差的相反数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.logPartition_second_deriv": {
+    "en": "In the finite-state canonical ensemble model, for any nonempty finite microstate space with energy function E and any real inverse temperature b, the second derivative of the logarithm of the partition function with respect to b equals the canonical energy variance.",
+    "zh": "在有限态正则系综模型中，对任意具有能量函数 E 的非空有限微观态空间及任意实逆温度 b，配分函数对数关于 b 的二阶导数等于正则能量方差。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.fluctuation_heatCapacity": {
+    "en": "In the finite-state canonical ensemble model, for any nonempty finite microstate space with positive Boltzmann constant k and positive temperature T, the energy variance at inverse temperature (k T)⁻¹ equals k T² times the canonical heat capacity.",
+    "zh": "在有限态正则系综模型中，对任意非空有限微观态空间及正的 Boltzmann 常数 k 与正温度 T，逆温度 (k T)⁻¹ 处的能量方差等于 k T² 乘以正则热容。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.partition_product": {
+    "en": "In the finite-state canonical ensemble model, the partition function of N independent copies with additive total energy at any real inverse temperature b equals the N-th power of the single-system partition function.",
+    "zh": "在有限态正则系综模型中，任意实逆温度 b 下由 N 个具有可加总能量的独立副本组成的复合系统配分函数等于单系统配分函数的 N 次方。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.meanEnergy_product": {
+    "en": "In the finite-state canonical ensemble model, the canonical mean energy of N independent copies of a nonempty finite system at any real inverse temperature b equals N times the single-system mean energy.",
+    "zh": "在有限态正则系综模型中，任意实逆温度 b 下非空有限系统的 N 个独立副本的正则平均能量等于单系统平均能量的 N 倍。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.variance_product": {
+    "en": "In the finite-state canonical ensemble model, the canonical energy variance of N independent copies of a nonempty finite system at any real inverse temperature b equals N times the single-system energy variance.",
+    "zh": "在有限态正则系综模型中，任意实逆温度 b 下非空有限系统的 N 个独立副本的正则能量方差等于单系统能量方差的 N 倍。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.relative_width": {
+    "en": "In the finite-state canonical ensemble model, for a positive number N of independent copies at inverse temperature b with nonzero single-system mean energy, the relative energy fluctuation equals the single-system relative fluctuation divided by √N.",
+    "zh": "在有限态正则系综模型中，当独立副本数 N 为正且逆温度 b 处单系统平均能量非零时，复合系统的相对能量涨落等于单系统相对涨落除以 √N。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.relative_width_tendsto": {
+    "en": "In the finite-state canonical ensemble model, for independent copies of a nonempty finite system at inverse temperature b with nonzero single-system mean energy, the relative energy fluctuation converges to 0 as the copy count N tends to infinity.",
+    "zh": "在有限态正则系综模型中，当逆温度 b 处非空有限系统的单系统平均能量非零时，独立副本的相对能量涨落在副本数 N 趋于无穷时收敛于 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.chebyshev_density": {
+    "en": "In the finite-state canonical ensemble model, for a positive number N of independent copies at inverse temperature b and any positive tolerance ε, the canonical probability that the energy per copy deviates from the single-system mean by at least ε is at most the single-system variance divided by N ε².",
+    "zh": "在有限态正则系综模型中，对正整数 N 个独立副本、实逆温度 b 及任意正容差 ε，单副本能量偏离单系统均值至少 ε 的正则概率不超过单系统方差除以 N ε²。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.chebyshev_tendsto": {
+    "en": "In the finite-state canonical ensemble model, for independent copies of a nonempty finite system at inverse temperature b and any positive tolerance ε, the canonical probability that the energy per copy deviates from the single-system mean by at least ε converges to 0 as N tends to infinity.",
+    "zh": "在有限态正则系综模型中，对非空有限系统的独立副本、实逆温度 b 及任意正容差 ε，单副本能量偏离单系统均值至少 ε 的正则概率随 N 趋于无穷而收敛于 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.canonical_entropy_formula": {
+    "en": "In the finite-state canonical ensemble model, for any nonempty finite microstate space at real inverse temperature b, the canonical Gibbs–Shannon entropy equals the logarithm of the partition function plus b times the canonical mean energy.",
+    "zh": "在有限态正则系综模型中，对任意非空有限微观态空间及实逆温度 b，正则 Gibbs–Shannon 熵等于配分函数的对数加上 b 乘以正则平均能量。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.canonical_entropy_density": {
+    "en": "In the finite-state canonical ensemble model, for a positive number N of independent copies of a nonempty finite system at inverse temperature b, the canonical entropy per copy equals the single-system canonical entropy.",
+    "zh": "在有限态正则系综模型中，对非空有限系统的正整数 N 个独立副本及实逆温度 b，单副本正则熵等于单系统正则熵。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.free_energy_density": {
+    "en": "In the finite-state canonical ensemble model, for a positive number N of independent copies of a nonempty finite system at inverse temperature b, the Helmholtz free energy per copy equals the single-system Helmholtz free energy.",
+    "zh": "在有限态正则系综模型中，对非空有限系统的正整数 N 个独立副本及实逆温度 b，单副本 Helmholtz 自由能等于单系统 Helmholtz 自由能。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.heat_capacity_density": {
+    "en": "In the finite-state canonical ensemble model, for a positive number N of independent copies of a nonempty finite system with positive Boltzmann constant k and positive temperature T, the canonical heat capacity per copy equals the single-system heat capacity.",
+    "zh": "在有限态正则系综模型中，对非空有限系统的正整数 N 个独立副本以及正 Boltzmann 常数 k 与正温度 T，单副本正则热容等于单系统热容。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.legendre_bound": {
+    "en": "In the microcanonical–canonical ensemble equivalence model, for any finite energy-level set L, degeneracy function Ω, real inverse temperature b, and level e in L with positive degeneracy, log Ω(e) is at most the logarithm of the level partition sum plus b e.",
+    "zh": "在微正则与正则系综等价模型中，对任意有限能级集合 L、简并度函数 Ω、实逆温度 b 及 L 中具有正简并度的能级 e，log Ω(e) 不超过能级配分和的对数加上 b e。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.shellEntropy_legendre_bound": {
+    "en": "In the microcanonical–canonical ensemble equivalence model, for any finite microstate set, energy function E, finite level set L, and level e in L with a nonempty energy shell, the unit-Boltzmann shell entropy at e is at most the logarithm of the shell-grouped level partition sum plus b e.",
+    "zh": "在微正则与正则系综等价模型中，对任意有限微观态集合、能量函数 E、有限能级集合 L 及能量壳非空的能级 e ∈ L，e 处的单位 Boltzmann 常数壳熵不超过按壳分组能级配分和的对数加上 b e。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.exists_dominant_level": {
+    "en": "In the microcanonical–canonical ensemble equivalence model, for any nonempty finite energy-level set L, degeneracy function Ω, and inverse temperature b, there exists a level e in L that maximizes the Boltzmann level weight over L and carries at least the average level weight Z_L / |L|.",
+    "zh": "在微正则与正则系综等价模型中，对任意非空有限能级集合 L、简并度函数 Ω 及实逆温度 b，存在能级 e ∈ L 在 L 上最大化 Boltzmann 能级权重且其权重不小于平均能级权重 Z_L / |L|。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.polynomial_log_density": {
+    "en": "In the microcanonical–canonical ensemble equivalence model, if a sequence of natural numbers M(N) is eventually positive and bounded above by C N^d for some positive constant C and natural exponent d, then log M(N) / N converges to 0 as N tends to infinity.",
+    "zh": "在微正则与正则系综等价模型中，若自然数序列 M(N) 最终为正且被正实数 C 与自然数 d 决定的多项式 C N^d 所界定，则 log M(N) / N 随 N 趋于无穷而收敛于 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.saddle_entropy_tendsto": {
+    "en": "In the microcanonical–canonical ensemble equivalence model, for finite level sets L(N) with log |L(N)| / N converging to 0 and chosen levels e(N) in L(N) of positive degeneracy carrying at least the average Boltzmann weight at inverse temperature b, the difference between the microcanonical entropy density log Ω(N, e(N)) / N and the canonical saddle-point entropy density converges to 0 as N tends to infinity.",
+    "zh": "在微正则与正则系综等价模型中，若有限能级集合序列 L(N) 满足 log |L(N)| / N 收敛于 0，且所选正简并度能级 e(N) ∈ L(N) 在逆温度 b 下至少承载平均 Boltzmann 权重，则微正则熵密度 log Ω(N, e(N)) / N 与正则鞍点熵密度之差随 N 趋于无穷收敛于 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.partition_by_shells": {
+    "en": "In the microcanonical–canonical ensemble equivalence model, for any finite microstate type with energy function E and real inverse temperature b, the canonical partition function equals the level partition sum over the energy image weighted by the cardinality of each energy shell.",
+    "zh": "在微正则与正则系综等价模型中，对任意有限微观态类型、能量函数 E 及实逆温度 b，正则配分函数等于在能量值像集上以各能量壳基数为简并度的能级配分和。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.exists_saddle_entropy_limit": {
+    "en": "In the microcanonical–canonical ensemble equivalence model, for nonempty finite level sets L(n) with strictly positive degeneracies and eventually polynomial level count bounded by C n^d for positive C, there exists a sequence of Boltzmann-weight-maximizing levels e(n) in L(n) along which the difference between the microcanonical and canonical entropy densities converges to 0 as n tends to infinity.",
+    "zh": "在微正则与正则系综等价模型中，若非空有限能级集合序列 L(n) 处处具有正简并度且能级个数最终被多项式 C n^d（C 为正）所界定，则存在使 Boltzmann 权重取最大值的能级序列 e(n) ∈ L(n)，沿该序列微正则与正则熵密度之差随 n 趋于无穷收敛于 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.entropy_slope_at_contact": {
+    "en": "In the microcanonical–canonical ensemble equivalence model, if a function s is differentiable at u, equals p + b u at u, and is at most p + b x in a neighborhood of u, then the derivative of s at u equals the inverse temperature b.",
+    "zh": "在微正则与正则系综等价模型中，若函数 s 在 u 处可微、在 u 处等于 p + b u 并在 u 的某邻域内不大于支撑直线 p + b x，则 s 在 u 处的导数等于逆温度 b。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.legendre_heat_capacity": {
+    "en": "In the microcanonical–canonical ensemble equivalence model, along a smooth equilibrium branch where s'(U(x)) = x near (k T)⁻¹ for positive k and T with U differentiable at (k T)⁻¹ and s' differentiable at U((k T)⁻¹), the temperature derivative of U((k T)⁻¹) equals −1 / (k T² s''(U((k T)⁻¹))).",
+    "zh": "在微正则与正则系综等价模型中，沿光滑平衡分支在正 k 与正 T 对应的 (k T)⁻¹ 邻域内满足 s'(U(x)) = x，且 U 在 (k T)⁻¹ 处可微、s' 在 U((k T)⁻¹) 处可微时，U((k T)⁻¹) 关于温度 T 的导数等于 −1 / (k T² s''(U((k T)⁻¹)))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.single_phase_equivalence": {
+    "en": "In the microcanonical–canonical ensemble equivalence model, for a sequence of nonempty finite systems whose log-partition density converges pointwise to a limiting pressure p with derivative −u at b and whose distinct energy-level count grows subexponentially, there exists a sequence of occupied energy levels e(n) such that both e(n) / n and the canonical mean energy density converge to u while both the microcanonical shell entropy density and the canonical entropy density converge to p(b) + b u.",
+    "zh": "在微正则与正则系综等价模型中，对一列对数配分密度逐点收敛于极限压强 p（且 p 在 b 处导数为 −u）、不同能级个数呈亚指数增长的非空有限系统，存在一列被占据能级 e(n)，使 e(n) / n 与正则平均能量密度均收敛于 u，同时微正则壳熵密度与正则熵密度均收敛于 p(b) + b u。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.binary_entropy_limit": {
+    "en": "In the binary-occupation lattice ensemble-equivalence model, if a sequence of occupied site counts k(n) ≤ n satisfies k(n) / n → u as n tends to infinity, then log C(n, k(n)) / n converges to the binary entropy binEntropy(u).",
+    "zh": "在二元占据格点系综等价模型中，若占据格点数序列 k(n) ≤ n 满足 k(n) / n 随 n 趋于无穷收敛于 u，则对数多重度密度 log C(n, k(n)) / n 收敛于二元熵 binEntropy(u)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.binary_shell_entropy": {
+    "en": "In the binary-occupation lattice ensemble-equivalence model, for any k ≤ n, the unit-Boltzmann microcanonical shell entropy of the k-particle binary shell equals log C(n, k).",
+    "zh": "在二元占据格点系综等价模型中，对任意 k ≤ n，含 k 个粒子的二元能量壳的单位 Boltzmann 常数微正则壳熵等于 log C(n, k)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.binary_legendre_duality": {
+    "en": "In the binary-occupation lattice ensemble-equivalence model, at any real inverse temperature b, the derivative of the binary entropy function evaluated at the canonical mean occupation equals b.",
+    "zh": "在二元占据格点系综等价模型中，对任意实逆温度 b，二元熵函数在正则平均占据数处的导数等于 b。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.binary_canonical_entropy": {
+    "en": "In the binary-occupation lattice ensemble-equivalence model, at any real inverse temperature b, the binary entropy evaluated at the canonical mean occupation equals the logarithm of the single-site partition function plus b times the canonical mean occupation.",
+    "zh": "在二元占据格点系综等价模型中，对任意实逆温度 b，正则平均占据数处的二元熵等于单格点配分函数的对数加上 b 乘以正则平均占据数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.binary_ensemble_equivalence": {
+    "en": "In the binary-occupation lattice ensemble-equivalence model at inverse temperature b, if occupied counts k(n) ≤ n have filling fraction k(n) / n converging to the canonical mean occupation, then both the microcanonical shell entropy density and the n-site canonical entropy density converge to the binary entropy at that canonical mean.",
+    "zh": "在二元占据格点系综等价模型中，若逆温度 b 下的占据数序列 k(n) ≤ n 满足填充率 k(n) / n 收敛于正则平均占据数，则微正则壳熵密度与 n 格点正则熵密度均收敛于该正则平均占据数处的二元熵。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.binary_free_energy": {
+    "en": "In the binary-occupation lattice ensemble-equivalence model, at any nonzero real inverse temperature b, the single-site Helmholtz free energy equals the canonical mean occupation minus the binary entropy at that occupation divided by b.",
+    "zh": "在二元占据格点系综等价模型中，对任意非零实逆温度 b，单格点 Helmholtz 自由能等于正则平均占据数减去该占据数处二元熵除以 b。"
+  },
+  "ChemPaperLib.StatisticalMechanics.EnsembleEquivalence.binary_heat_capacity": {
+    "en": "In the binary-occupation lattice ensemble-equivalence model with positive Boltzmann constant k and positive temperature T, the single-site canonical heat capacity equals −1 / (k T² binEntropy''(U((k T)⁻¹))).",
+    "zh": "在二元占据格点系综等价模型中，对正 Boltzmann 常数 k 与正温度 T，单格点正则热容等于 −1 / (k T² binEntropy''(U((k T)⁻¹)))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FreeEnergyPerturbation.partition_pos": {
+    "en": "In the finite-state free-energy perturbation model, for any nonempty finite microstate set s, real inverse temperature β, and Hamiltonian H, the canonical partition function is strictly positive.",
+    "zh": "在有限态自由能微扰模型中，对任意非空有限微观态集合 s、实逆温度 β 及哈密顿量 H，正则配分函数严格为正。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FreeEnergyPerturbation.weight_sum": {
+    "en": "In the finite-state free-energy perturbation model, for any nonempty finite microstate set s, real inverse temperature β, and Hamiltonian H, the canonical Boltzmann weights over s sum to 1.",
+    "zh": "在有限态自由能微扰模型中，对任意非空有限微观态集合 s、实逆温度 β 及哈密顿量 H，集合 s 上所有态的正则 Boltzmann 权重之和等于 1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FreeEnergyPerturbation.weight_on_shell": {
+    "en": "In the finite-state free-energy perturbation model, for any microstate x in the constant-energy shell of Hamiltonian H at energy E and any real inverse temperature β, the canonical weight restricted to that shell equals the uniform microcanonical shell probability of x.",
+    "zh": "在有限态自由能微扰模型中，对哈密顿量 H 在能量 E 的等能壳中的任意微观态 x 及任意实逆温度 β，限制在该能量壳上的正则权重等于 x 的均匀微正则壳概率。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FreeEnergyPerturbation.zwanzig": {
+    "en": "In the finite-state free-energy perturbation model, for any nonempty finite microstate set s, real inverse temperature β, and Hamiltonians H and K, the Zwanzig identity equates F(K) − F(H) to −(1 / β) times the logarithm of the H-ensemble expectation of exp(−β (K − H)).",
+    "zh": "在有限态自由能微扰模型中，对任意非空有限微观态集合 s、实逆温度 β 及哈密顿量 H 与 K，Zwanzig 恒等式给出自由能差 F(K) − F(H) 等于 −(1 / β) 乘以 exp(−β (K − H)) 在 H 系综下期望的对数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FreeEnergyPerturbation.zwanzig_forward_reverse": {
+    "en": "In the finite-state free-energy perturbation model, for any nonempty finite microstate set s, real inverse temperature β, reference Hamiltonian H, and perturbation D with K = H + D, both the forward Zwanzig formula for F(K) − F(H) under H and the reverse Zwanzig formula for F(H) − F(K) under K hold.",
+    "zh": "在有限态自由能微扰模型中，对任意非空有限微观态集合 s、实逆温度 β、参考哈密顿量 H 及微扰 D（令 K = H + D），以 H 为参考的正向 Zwanzig 公式与以 K 为参考的反向 Zwanzig 公式同时成立。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FreeEnergyPerturbation.constant_shift": {
+    "en": "In the finite-state free-energy perturbation model, for any nonempty finite microstate set s, positive inverse temperature β, Hamiltonian H, and real constant c, adding c uniformly to H shifts the Helmholtz free energy by exactly c.",
+    "zh": "在有限态自由能微扰模型中，对任意非空有限微观态集合 s、正逆温度 β、哈密顿量 H 及实常数 c，将 H 整体平移常数 c 会使 Helmholtz 自由能精确增加 c。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FreeEnergyPerturbation.zero_shift": {
+    "en": "In the finite-state free-energy perturbation model, for any finite microstate set s, real inverse temperature β, and Hamiltonian H, adding the zero perturbation produces a zero free-energy difference.",
+    "zh": "在有限态自由能微扰模型中，对任意有限微观态集合 s、实逆温度 β 及哈密顿量 H，施加零微扰所产生的自由能差等于 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FreeEnergyPerturbation.gibbs_bogoliubov": {
+    "en": "In the finite-state free-energy perturbation model, for any nonempty finite microstate set s, positive inverse temperature β, reference Hamiltonian H, and perturbation D with K = H + D, the free-energy difference F(K) − F(H) lies between the K-ensemble expectation of D and the H-ensemble expectation of D, with either bound attaining equality if and only if D is constant on s.",
+    "zh": "在有限态自由能微扰模型中，对任意非空有限微观态集合 s、正逆温度 β、参考哈密顿量 H 及微扰 D（令 K = H + D），自由能差 F(K) − F(H) 介于 D 的 K 系综期望与 H 系综期望之间，且任一侧取等号当且仅当 D 在 s 上为常数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FreeEnergyPerturbation.variance_nonneg": {
+    "en": "In the finite-state free-energy perturbation model, for any nonempty finite microstate set s, real inverse temperature β, Hamiltonian H, and observable A, the canonical variance of A is nonnegative.",
+    "zh": "在有限态自由能微扰模型中，对任意非空有限微观态集合 s、实逆温度 β、哈密顿量 H 及观测量 A，观测量 A 的正则方差非负。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FreeEnergyPerturbation.freeEnergy_path_hasDerivAt": {
+    "en": "In the finite-state free-energy perturbation model, for any nonempty finite microstate set s, positive inverse temperature β, and Hamiltonian path P whose value at every state x in s has derivative v(x) at t, the free energy along P has derivative at t equal to the P(t)-ensemble expectation of v.",
+    "zh": "在有限态自由能微扰模型中，对任意非空有限微观态集合 s、正逆温度 β 及在 s 上每个态 x 处于 t 处导数为 v(x) 的哈密顿量路径 P，沿路径 P 的自由能在 t 处的导数等于 v 在 P(t) 系综下的期望。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FreeEnergyPerturbation.thermodynamic_integration": {
+    "en": "In the finite-state free-energy perturbation model, for any nonempty finite microstate set s, positive inverse temperature β, Hamiltonian path P with statewise derivative V on [0, 1], and interval-integrable ensemble average of V, the free-energy difference F(P(1)) − F(P(0)) equals the integral over [0, 1] of the P(t)-ensemble expectation of V(t).",
+    "zh": "在有限态自由能微扰模型中，对任意非空有限微观态集合 s、正逆温度 β、在 [0, 1] 上逐态导数为 V 且其系综期望区间可积的哈密顿量路径 P，自由能差 F(P(1)) − F(P(0)) 等于 V(t) 在 P(t) 系综下期望在 [0, 1] 上的积分。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FreeEnergyPerturbation.thermodynamic_integration_eq_zwanzig": {
+    "en": "In the finite-state free-energy perturbation model, under the statewise differentiability and interval-integrability hypotheses on a Hamiltonian path P over [0, 1] at positive β, the thermodynamic-integration integral equals the Zwanzig exponential-average formula −(1 / β) log of the P(0)-ensemble expectation of exp(−β (P(1) − P(0))).",
+    "zh": "在有限态自由能微扰模型中，在正逆温度 β 下哈密顿量路径 P 满足 [0, 1] 上逐态可微且系综期望区间可积时，热力学积分结果等于 Zwanzig 指数平均表达式 −(1 / β) 乘以 exp(−β (P(1) − P(0))) 在 P(0) 系综下期望的对数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FreeEnergyPerturbation.coupling_freeEnergy_hasDerivAt": {
+    "en": "In the finite-state free-energy perturbation model, for any nonempty finite microstate set s, positive inverse temperature β, and linear coupling path H + t D, the derivative of the free energy with respect to t equals the (H + t D)-ensemble expectation of D.",
+    "zh": "在有限态自由能微扰模型中，对任意非空有限微观态集合 s、正逆温度 β 及线性耦合路径 H + t D，自由能关于耦合参数 t 的一阶导数等于 D 在 H + t D 系综下的期望。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FreeEnergyPerturbation.coupling_freeEnergy_second": {
+    "en": "In the finite-state free-energy perturbation model, for any nonempty finite microstate set s, positive inverse temperature β, and linear coupling path H + t D, the second derivative of the free energy with respect to t equals −β times the (H + t D)-ensemble variance of D.",
+    "zh": "在有限态自由能微扰模型中，对任意非空有限微观态集合 s、正逆温度 β 及线性耦合路径 H + t D，自由能一阶导数关于 t 的导数等于 −β 乘以 D 在 H + t D 系综下的方差。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FreeEnergyPerturbation.cumulants_at_zero": {
+    "en": "In the finite-state free-energy perturbation model, for any nonempty finite microstate set s, positive inverse temperature β, and linear coupling path H + t D, the free energy at t = 0 has first derivative equal to the H-ensemble expectation of D, second derivative equal to −β times the H-ensemble variance of D, and nonpositive second derivative.",
+    "zh": "在有限态自由能微扰模型中，对任意非空有限微观态集合 s、正逆温度 β 及线性耦合路径 H + t D，自由能在 t = 0 处的一阶导数等于 D 的 H 系综期望、二阶导数等于 −β 乘以 D 的 H 系综方差且二阶导数非正。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FreeEnergyPerturbation.coupling_freeEnergy_concave": {
+    "en": "In the finite-state free-energy perturbation model, for any nonempty finite microstate set s, positive inverse temperature β, reference Hamiltonian H, and perturbation D, the free energy along the linear coupling path H + t D is concave on the entire real line.",
+    "zh": "在有限态自由能微扰模型中，对任意非空有限微观态集合 s、正逆温度 β、参考哈密顿量 H 及微扰 D，沿线性耦合路径 H + t D 的自由能在整个实数轴上是凹函数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FreeEnergyPerturbation.linear_thermodynamic_integration": {
+    "en": "In the finite-state free-energy perturbation model, for any nonempty finite microstate set s, positive inverse temperature β, and Hamiltonians H and K, the free-energy difference F(K) − F(H) equals the integral over [0, 1] of the ((1 − t) H + t K)-ensemble expectation of K − H.",
+    "zh": "在有限态自由能微扰模型中，对任意非空有限微观态集合 s、正逆温度 β 及哈密顿量 H 与 K，自由能差 F(K) − F(H) 等于 K − H 在线性插值系综 (1 − t) H + t K 下期望在 [0, 1] 上的积分。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FreeEnergyPerturbation.second_order_cumulant": {
+    "en": "In the finite-state free-energy perturbation model, for any nonempty finite microstate set s, positive inverse temperature β, and linear coupling path H + t D, the free-energy increment F(H + t D) − F(H) equals t times the H-ensemble expectation of D minus (β / 2) t² times the H-ensemble variance of D plus a little-o(t²) remainder as t approaches 0.",
+    "zh": "在有限态自由能微扰模型中，对任意非空有限微观态集合 s、正逆温度 β 及线性耦合路径 H + t D，自由能增量 F(H + t D) − F(H) 在 t 趋近于 0 时与二阶累积量展开 t E_H[D] − (β / 2) t² Var_H(D) 之差为 o(t²) 阶余项。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FreeEnergyPerturbation.two_state_truncation_strict": {
+    "en": "In the finite-state free-energy perturbation model, a two-state counterexample with zero reference energies, perturbation values 0 and 8, and β = 1 proves that the second-order cumulant approximation at t = 1 is strictly smaller than the exact free-energy increment.",
+    "zh": "在有限态自由能微扰模型中，参考能量均为 0、微扰取值为 0 与 8 且 β = 1 的两态反例表明，t = 1 处的二阶累积量截断近似严格小于精确自由能增量。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.dosCoeff_pos": {
+    "en": "In the 3D ideal Fermi gas model, the density-of-states prefactor is strictly positive whenever the spin degeneracy g_s, volume V, reduced Planck constant ħ, and particle mass m are all strictly positive.",
+    "zh": "在三维理想 Fermi 气体模型中，只要自旋简并度 g_s、体积 V、约化 Planck 常数 ħ 与粒子质量 m 均严格为正，态密度前置系数就严格为正。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.dos_eq_sqrt": {
+    "en": "In the 3D ideal Fermi gas model, the single-particle density of states at energy ε equals the density-of-states prefactor multiplied by √ε.",
+    "zh": "在三维理想 Fermi 气体模型中，能量 ε 处的单粒子态密度等于态密度前置系数乘以 √ε。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.numberBelow_eq": {
+    "en": "In the 3D ideal Fermi gas model, the cumulative number of single-particle states with energy up to ε_F equals (2 / 3) times the density-of-states prefactor times ε_F^(3/2).",
+    "zh": "在三维理想 Fermi 气体模型中，能量不超过 ε_F 的单粒子态累计数目等于 (2 / 3) 乘以态密度前置系数再乘以 ε_F^(3/2)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.numberBelow_fermiEnergy": {
+    "en": "In the 3D ideal Fermi gas model with strictly positive spin degeneracy g_s, reduced Planck constant ħ, particle mass m, and number density n, the cumulative state count evaluated at the Fermi energy equals the total particle number n V.",
+    "zh": "在三维理想 Fermi 气体模型中，当自旋简并度 g_s、约化 Planck 常数 ħ、粒子质量 m 与数密度 n 均严格为正时，Fermi 能处的单粒子态累计数目等于总粒子数 n V。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.fermiEnergy_pos": {
+    "en": "In the 3D ideal Fermi gas model, the zero-temperature Fermi energy is strictly positive whenever g_s, ħ, m, and number density n are all strictly positive.",
+    "zh": "在三维理想 Fermi 气体模型中，只要 g_s、ħ、m 与数密度 n 均严格为正，零温 Fermi 能就严格为正。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.fermiEnergy_gs_two": {
+    "en": "In the 3D ideal Fermi gas model for spin-1/2 fermions with spin degeneracy g_s = 2, the Fermi energy equals (ħ² / (2 m)) (3 π² n)^(2/3).",
+    "zh": "在自旋简并度 g_s = 2 的自旋 1/2 三维理想 Fermi 气体模型中，Fermi 能等于 (ħ² / (2 m)) (3 π² n)^(2/3)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.fermiEnergy_strictMonoOn": {
+    "en": "In the 3D ideal Fermi gas model with strictly positive g_s, ħ, and m, the Fermi energy is strictly increasing as a function of number density on the positive real half-line (0, ∞).",
+    "zh": "在三维理想 Fermi 气体模型中，当 g_s、ħ 与 m 均严格为正时，Fermi 能作为数密度的函数在正实半轴 (0, ∞) 上严格递增。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.groundState_shellEntropy_zero": {
+    "en": "In the 3D ideal Fermi gas model, the microcanonical shell entropy of a singleton ground-state Fermi sphere equals 0 for any Boltzmann constant k.",
+    "zh": "在三维理想 Fermi 气体模型中，对应唯一基态 Fermi 球的单元素能量壳对任意 Boltzmann 常数 k 的微正则壳熵均为 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.groundEnergy_eq": {
+    "en": "In the 3D ideal Fermi gas model, for any nonnegative Fermi energy ε_F, the zero-temperature ground-state energy integral equals (2 / 5) times the density-of-states prefactor times ε_F^(5/2).",
+    "zh": "在三维理想 Fermi 气体模型中，对任意非负 Fermi 能 ε_F，零温基态能量积分等于 (2 / 5) 乘以态密度前置系数再乘以 ε_F^(5/2)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.groundEnergy_eq_three_fifths": {
+    "en": "In the 3D ideal Fermi gas model with strictly positive g_s, ħ, m, and number density n, the zero-temperature ground-state energy at the Fermi energy equals (3 / 5) (n V) times the Fermi energy.",
+    "zh": "在三维理想 Fermi 气体模型中，当 g_s、ħ、m 与数密度 n 均严格为正时，零温基态总能量等于 (3 / 5) (n V) 乘以 Fermi 能。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.pressureAmp_pos": {
+    "en": "In the 3D ideal Fermi gas model, the volume-scaling amplitude of the zero-temperature ground-state energy is strictly positive whenever g_s, ħ, m, and particle number N are all strictly positive.",
+    "zh": "在三维理想 Fermi 气体模型中，只要 g_s、ħ、m 与粒子数 N 均严格为正，零温基态能量的体积标度幅值系数就严格为正。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.groundEnergyOfVol_eq": {
+    "en": "In the 3D ideal Fermi gas model with strictly positive g_s, particle number N, and volume V, the zero-temperature ground-state energy equals the pressure amplitude multiplied by V^(−2/3).",
+    "zh": "在三维理想 Fermi 气体模型中，当 g_s、粒子数 N 与体积 V 均严格为正时，零温基态能量等于压强幅值系数乘以 V^(−2/3)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.degeneracyPressure_eq": {
+    "en": "In the 3D ideal Fermi gas model with strictly positive g_s, N, and V, the zero-temperature degeneracy pressure equals two-thirds of the ground-state energy density U₀ / V.",
+    "zh": "在三维理想 Fermi 气体模型中，当 g_s、N 与 V 均严格为正时，零温简并压强等于基态能量密度 U₀ / V 的三分之二。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.degeneracyPressure_pos": {
+    "en": "In the 3D ideal Fermi gas model, the zero-temperature degeneracy pressure is strictly positive whenever g_s, ħ, m, N, and V are all strictly positive.",
+    "zh": "在三维理想 Fermi 气体模型中，只要 g_s、ħ、m、N 与 V 均严格为正，零温简并压强就严格为正。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.degeneracyPressure_eq_density": {
+    "en": "In the 3D ideal Fermi gas model with strictly positive g_s, N, and V, the zero-temperature degeneracy pressure equals (2 / 5) (N / V) times the Fermi energy at density N / V.",
+    "zh": "在三维理想 Fermi 气体模型中，当 g_s、N 与 V 均严格为正时，零温简并压强等于 (2 / 5) (N / V) 乘以数密度 N / V 处的 Fermi 能。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.bulkModulus_eq": {
+    "en": "In the 3D ideal Fermi gas model with strictly positive g_s, N, and V, the zero-temperature bulk modulus equals five-thirds of the degeneracy pressure.",
+    "zh": "在三维理想 Fermi 气体模型中，当 g_s、N 与 V 均严格为正时，零温体积模量等于简并压强的三分之五。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.bulkModulus_pos": {
+    "en": "In the 3D ideal Fermi gas model, the zero-temperature bulk modulus is strictly positive whenever g_s, ħ, m, N, and V are all strictly positive.",
+    "zh": "在三维理想 Fermi 气体模型中，只要 g_s、ħ、m、N 与 V 均严格为正，零温体积模量就严格为正。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.fermiDirac_pos": {
+    "en": "In the ideal Fermi gas model, the Fermi–Dirac occupation number is strictly positive for all real chemical potential μ, Boltzmann constant k_B, temperature T, and energy ε.",
+    "zh": "在理想 Fermi 气体模型中，对任意实数化学势 μ、Boltzmann 常数 k_B、温度 T 与能量 ε，Fermi–Dirac 占据数均严格大于 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.fermiDirac_lt_one": {
+    "en": "In the ideal Fermi gas model, the Fermi–Dirac occupation number is strictly less than 1 for all real chemical potential μ, Boltzmann constant k_B, temperature T, and energy ε.",
+    "zh": "在理想 Fermi 气体模型中，对任意实数化学势 μ、Boltzmann 常数 k_B、温度 T 与能量 ε，Fermi–Dirac 占据数均严格小于 1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.fermiDirac_mem_Ioo": {
+    "en": "In the ideal Fermi gas model, the Fermi–Dirac occupation number belongs to the open unit interval (0, 1) for all real μ, k_B, T, and ε.",
+    "zh": "在理想 Fermi 气体模型中，对任意实数 μ、k_B、T 与 ε，Fermi–Dirac 占据数均落在开区间 (0, 1) 内。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.fermiDirac_apply_mu": {
+    "en": "In the ideal Fermi gas model, the Fermi–Dirac occupation number evaluated at the chemical potential ε = μ equals 1 / 2 for all real μ, k_B, and T.",
+    "zh": "在理想 Fermi 气体模型中，对任意实数 μ、k_B 与 T，化学势能级 ε = μ 处的 Fermi–Dirac 占据数恒等于 1 / 2。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.fermiDirac_symm": {
+    "en": "In the ideal Fermi gas model, the Fermi–Dirac distribution obeys particle–hole symmetry f(μ + x) + f(μ − x) = 1 for all real μ, k_B, T, and energy offset x.",
+    "zh": "在理想 Fermi 气体模型中，对任意实数 μ、k_B、T 与能量偏移 x，Fermi–Dirac 分布满足粒子–空穴对称性 f(μ + x) + f(μ − x) = 1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.fermiDirac_strictAnti": {
+    "en": "In the ideal Fermi gas model with strictly positive Boltzmann constant k_B and temperature T, the Fermi–Dirac occupation number is strictly decreasing with respect to energy ε.",
+    "zh": "在理想 Fermi 气体模型中，当 Boltzmann 常数 k_B 与温度 T 均严格为正时，Fermi–Dirac 占据数随能量 ε 严格递减。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.fermiDirac_tendsto_one_of_lt": {
+    "en": "In the ideal Fermi gas model with strictly positive Boltzmann constant k_B, for any energy ε strictly below the chemical potential μ, the Fermi–Dirac occupation converges to 1 as temperature T approaches 0 from above.",
+    "zh": "在理想 Fermi 气体模型中，当 Boltzmann 常数 k_B 严格为正且能量 ε 严格低于化学势 μ 时，Fermi–Dirac 占据数随温度 T 从正侧趋近于 0 而收敛于 1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.fermiDirac_tendsto_zero_of_gt": {
+    "en": "In the ideal Fermi gas model with strictly positive Boltzmann constant k_B, for any energy ε strictly above the chemical potential μ, the Fermi–Dirac occupation converges to 0 as temperature T approaches 0 from above.",
+    "zh": "在理想 Fermi 气体模型中，当 Boltzmann 常数 k_B 严格为正且能量 ε 严格高于化学势 μ 时，Fermi–Dirac 占据数随温度 T 从正侧趋近于 0 而收敛于 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.sommerfeld_integral": {
+    "en": "In the 3D ideal Fermi gas Sommerfeld expansion, the improper integral of x / (exp(x) + 1) over the positive real half-line (0, ∞) equals π² / 12.",
+    "zh": "在三维理想 Fermi 气体的 Sommerfeld 展开中，x / (exp(x) + 1) 在正实半轴 (0, ∞) 上的广义积分等于 π² / 12。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.dos_pos": {
+    "en": "In the 3D ideal Fermi gas model, the single-particle density of states at ε_F is strictly positive whenever g_s, V, ħ, m, and ε_F are all strictly positive.",
+    "zh": "在三维理想 Fermi 气体模型中，只要 g_s、V、ħ、m 与 ε_F 均严格为正，能量 ε_F 处的单粒子态密度就严格为正。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.heatCapacityLowT_hasDerivAt": {
+    "en": "In the 3D ideal Fermi gas model, the low-temperature Sommerfeld heat capacity has constant temperature derivative (π² / 3) k_B² g(ε_F) at every real temperature T.",
+    "zh": "在三维理想 Fermi 气体模型中，低温 Sommerfeld 热容在任意实温度 T 处关于温度的导数恒等于 (π² / 3) k_B² g(ε_F)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.heatCapacityLowT_strictMono": {
+    "en": "In the 3D ideal Fermi gas model with strictly positive g_s, V, ħ, m, k_B, and ε_F, the low-temperature Sommerfeld heat capacity is strictly increasing with temperature T.",
+    "zh": "在三维理想 Fermi 气体模型中，当 g_s、V、ħ、m、k_B 与 ε_F 均严格为正时，低温 Sommerfeld 热容随温度 T 严格递增。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.heatCapacityLowT_eq_number_form": {
+    "en": "In the 3D ideal Fermi gas model with strictly positive ε_F and any real temperature T, the low-temperature Sommerfeld heat capacity equals (π² / 2) times the cumulative state count below ε_F times k_B (k_B T / ε_F).",
+    "zh": "在三维理想 Fermi 气体模型中，当 ε_F 严格为正时，任意实温度 T 下的低温 Sommerfeld 热容等于 (π² / 2) 乘以 ε_F 以下累积态数再乘以 k_B (k_B T / ε_F)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.FermiGas.heatCapacityLowT_coeff_eq_sommerfeld": {
+    "en": "In the 3D ideal Fermi gas model, the Sommerfeld heat-capacity coefficient π² / 3 equals four times the improper integral of x / (exp(x) + 1) over (0, ∞).",
+    "zh": "在三维理想 Fermi 气体模型中，Sommerfeld 热容系数 π² / 3 等于 x / (exp(x) + 1) 在 (0, ∞) 上广义积分的四倍。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.hasDerivAt_tanh": {
+    "en": "In the Weiss mean-field magnetization model, the hyperbolic tangent function has derivative 1 − tanh²(x) at every real number x.",
+    "zh": "在 Weiss 平均场磁化模型中，双曲正切函数在任意实数 x 处的导数等于 1 − tanh²(x)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.continuous_tanh": {
+    "en": "In the Weiss mean-field magnetization model, the hyperbolic tangent function is continuous on the entire real line.",
+    "zh": "在 Weiss 平均场磁化模型中，双曲正切函数在整个实数轴上连续。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.tanh_pos": {
+    "en": "In the Weiss mean-field magnetization model, tanh(x) is strictly positive for every strictly positive real number x.",
+    "zh": "在 Weiss 平均场磁化模型中，对任意严格为正的实数 x，tanh(x) 严格为正。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.tanh_lt_self": {
+    "en": "In the Weiss mean-field magnetization model, tanh(x) is strictly less than x for every strictly positive real number x.",
+    "zh": "在 Weiss 平均场磁化模型中，对任意严格为正的实数 x，tanh(x) 严格小于 x。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.self_lt_tanh": {
+    "en": "In the Weiss mean-field magnetization model, x is strictly less than tanh(x) for every strictly negative real number x.",
+    "zh": "在 Weiss 平均场磁化模型中，对任意严格为负的实数 x，x 严格小于 tanh(x)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.hasDerivAt_artanh": {
+    "en": "In the Weiss mean-field magnetization model, the inverse hyperbolic tangent function artanh has derivative (1 − x²)⁻¹ at every x in the open interval (−1, 1).",
+    "zh": "在 Weiss 平均场磁化模型中，反双曲正切函数 artanh 在开区间 (−1, 1) 内任意点 x 处的导数等于 (1 − x²)⁻¹。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.mfFreeEnergy_hasDerivAt": {
+    "en": "In the Weiss mean-field magnetization model with nonzero inverse temperature β, the single-site mean-field free energy has derivative K (m − tanh(β (K m + h))) with respect to magnetization m.",
+    "zh": "在逆温度 β 非零的 Weiss 平均场磁化模型中，单格点平均场自由能关于磁化强度 m 的导数等于 K (m − tanh(β (K m + h)))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.mfFreeEnergy_deriv_eq_zero_iff": {
+    "en": "In the Weiss mean-field magnetization model with nonzero inverse temperature β and nonzero coupling K, the single-site mean-field free energy has zero derivative at m if and only if m satisfies the Weiss self-consistency equation.",
+    "zh": "在逆温度 β 与交换耦合 K 均非零的 Weiss 平均场磁化模型中，单格点平均场自由能在 m 处导数为零当且仅当 m 满足 Weiss 自洽方程。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.bwFreeEnergy_hasDerivAt": {
+    "en": "In the Bragg–Williams mean-field magnetization model, for any magnetization m in the open interval (−1, 1), the entropy-form free energy has derivative −K m − h + β⁻¹ artanh(m).",
+    "zh": "在 Bragg–Williams 平均场磁化模型中，对开区间 (−1, 1) 内任意磁化强度 m，熵形式自由能关于 m 的导数等于 −K m − h + β⁻¹ artanh(m)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.bwFreeEnergy_deriv_eq_zero_iff": {
+    "en": "In the Bragg–Williams mean-field magnetization model with nonzero inverse temperature β and magnetization m in the open interval (−1, 1), the Bragg–Williams free energy has zero derivative at m if and only if m satisfies the Weiss self-consistency equation.",
+    "zh": "在逆温度 β 非零的 Bragg–Williams 平均场磁化模型中，对开区间 (−1, 1) 内的磁化强度 m，自由能导数为零当且仅当 m 满足 Weiss 自洽方程。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.selfConsistent_zero_coupling": {
+    "en": "In the Weiss mean-field magnetization model with zero exchange coupling K = 0, a magnetization m is self-consistent if and only if m = tanh(β h).",
+    "zh": "在交换耦合 K = 0 的 Weiss 平均场磁化模型顺磁极限下，磁化强度 m 满足自洽方程当且仅当 m = tanh(β h)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.mfFreeEnergy_zero_coupling": {
+    "en": "In the Weiss mean-field magnetization model with zero exchange coupling K = 0, the single-site mean-field free energy equals the zero-coupling free energy per site of the periodic Ising chain for every real m.",
+    "zh": "在交换耦合 K = 0 的 Weiss 平均场磁化模型中，对任意实数 m，单格点平均场自由能恒等于周期 Ising 链在零耦合下的单格点自由能。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.selfConsistent_iff_spin_average": {
+    "en": "In the Weiss mean-field magnetization model, a magnetization m is self-consistent if and only if it equals the canonical thermal average of a single Ising spin in the effective field K m + h.",
+    "zh": "在 Weiss 平均场磁化模型中，磁化强度 m 满足自洽方程当且仅当它等于有效场 K m + h 中单个 Ising 自旋的正则热平均。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.beta_mul_coupling": {
+    "en": "In the Weiss mean-field magnetization model with critical temperature T_c = K, the product T⁻¹ K equals the temperature ratio T_c / T for all real T and K.",
+    "zh": "在临界温度 T_c = K 的 Weiss 平均场磁化模型中，对任意实数 T 与 K，乘积 T⁻¹ K 等于温度比值 T_c / T。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.subcritical_unique": {
+    "en": "In the Weiss mean-field magnetization model at zero external field with strictly positive β and K satisfying β K ≤ 1, any self-consistent magnetization m must equal 0.",
+    "zh": "在零外场且 β、K 均严格为正并满足 β K ≤ 1 的 Weiss 平均场磁化模型顺磁相中，任何满足自洽方程的磁化强度 m 必等于 0。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.subcritical_minimizer": {
+    "en": "In the Weiss mean-field magnetization model at zero external field with strictly positive β and K satisfying β K ≤ 1, the zero-magnetization state has strictly lower single-site mean-field free energy than every nonzero magnetization m.",
+    "zh": "在零外场且 β、K 均严格为正并满足 β K ≤ 1 的 Weiss 平均场磁化模型顺磁相中，零磁化态的单格点平均场自由能严格低于任何非零磁化强度 m 的自由能。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.spontaneous_mem": {
+    "en": "In the Weiss mean-field magnetization model, for every reduced temperature t in the open interval (0, 1), the positive spontaneous magnetization lies strictly in the open interval (0, 1).",
+    "zh": "在 Weiss 平均场磁化模型中，对开区间 (0, 1) 内的任意约化温度 t，正的自发磁化强度严格位于开区间 (0, 1) 内。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.ordered_solutions": {
+    "en": "In the Weiss mean-field magnetization model at zero external field with reduced temperature t in (0, 1) and β K = t⁻¹, a magnetization m is self-consistent if and only if m equals −spontaneous(t), 0, or spontaneous(t).",
+    "zh": "在零外场、约化温度 t 属于 (0, 1) 且 β K = t⁻¹ 的 Weiss 平均场磁化模型有序相中，磁化强度 m 满足自洽方程当且仅当 m 等于 −spontaneous(t)、0 或 spontaneous(t)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.ordered_monotonicity": {
+    "en": "In the Weiss mean-field magnetization model at zero external field with strictly positive β and K, reduced temperature t in (0, 1), and β K = t⁻¹, the single-site free energy is strictly decreasing on [0, spontaneous(t)] and strictly increasing on [spontaneous(t), ∞).",
+    "zh": "在零外场、β 与 K 均严格为正、约化温度 t 属于 (0, 1) 且 β K = t⁻¹ 的 Weiss 平均场磁化模型中，单格点自由能在闭区间 [0, spontaneous(t)] 上严格递减，在 [spontaneous(t), ∞) 上严格递增。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.ordered_extrema": {
+    "en": "In the Weiss mean-field magnetization model at zero external field with strictly positive β and K, reduced temperature t in (0, 1), and β K = t⁻¹, the opposite spontaneous magnetizations ±spontaneous(t) have equal free energy strictly lower than every other magnetization, while m = 0 is a strict local maximum on a punctured neighborhood of 0.",
+    "zh": "在零外场、β 与 K 均严格为正、约化温度 t 属于 (0, 1) 且 β K = t⁻¹ 的 Weiss 平均场磁化模型中，正负自发磁化态 ±spontaneous(t) 具有相等且严格低于其他一切磁化强度的自由能，而 m = 0 在 0 的某去心邻域内是严格局部极大值点。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.spontaneous_critical_limit": {
+    "en": "In the Weiss mean-field magnetization model, as the reduced temperature t approaches 1 from below, the ratio spontaneous(t) / √(1 − t) converges to √3.",
+    "zh": "在 Weiss 平均场磁化模型中，当约化温度 t 从左侧趋近于 1 时，比值 spontaneous(t) / √(1 − t) 收敛于 √3。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.magnetization_temperature_limit": {
+    "en": "In the Weiss mean-field magnetization model with strictly positive critical temperature c, as temperature T approaches c from below, the ratio spontaneous(T / c) / √(1 − T / c) converges to √3.",
+    "zh": "在临界温度 c 严格为正的 Weiss 平均场磁化模型中，当物理温度 T 从下方趋近于 c 时，比值 spontaneous(T / c) / √(1 − T / c) 收敛于 √3。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.susceptibility_above": {
+    "en": "In the Weiss mean-field magnetization model with strictly positive Boltzmann constant k, critical temperature c, and temperature T strictly above c, there exists a self-consistent small-field magnetization branch through m = 0 whose zero-field derivative equals the Curie–Weiss susceptibility 1 / (k (T − c)).",
+    "zh": "在 Boltzmann 常数 k 与临界温度 c 均严格为正且温度 T 严格高于 c 的 Weiss 平均场磁化模型中，存在过 m = 0 的小外场自洽磁化分支，其零场导数等于 Curie–Weiss 磁化率 1 / (k (T − c))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.susceptibility_below": {
+    "en": "In the Weiss mean-field magnetization model with strictly positive k and c and temperature T in the open interval (0, c), there exists a self-consistent small-field magnetization branch through the positive spontaneous magnetization with zero-field derivative equal to the ordered-phase susceptibility.",
+    "zh": "在 k 与 c 均严格为正且温度 T 位于开区间 (0, c) 的 Weiss 平均场磁化模型中，存在过正自发磁化强度的外场自洽分支，其零场导数等于有序相磁化率。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.susceptibility_amplitude_below": {
+    "en": "In the Weiss mean-field magnetization model with strictly positive k and critical temperature c, as temperature T approaches c from below, the product (c − T) times the ordered-phase susceptibility converges to 1 / (2 k).",
+    "zh": "在 k 与临界温度 c 均严格为正的 Weiss 平均场磁化模型中，当温度 T 从下方趋近于 c 时，(c − T) 乘以有序相磁化率收敛于 1 / (2 k)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.susceptibility_amplitude_ratio": {
+    "en": "In the Weiss mean-field magnetization model with strictly positive k and critical temperature c, as temperature T approaches c from below, the ratio of the disordered susceptibility at 2 c − T to the ordered susceptibility at T converges to 2.",
+    "zh": "在 k 与临界温度 c 均严格为正的 Weiss 平均场磁化模型中，当温度 T 从下方趋近于 c 时，无序相在 2 c − T 处的磁化率与有序相在 T 处磁化率之比收敛于 2。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.critical_isotherm_solution": {
+    "en": "In the Weiss mean-field magnetization model at criticality, for any strictly positive dimensionless field u, a real magnetization m satisfies m = tanh(m + u) if and only if m equals the unique critical isotherm value criticalMagnetization(u).",
+    "zh": "在临界点处的 Weiss 平均场磁化模型中，对任意严格为正的无量纲外场 u，实数 m 满足 m = tanh(m + u) 当且仅当 m 等于唯一的临界等温线磁化值 criticalMagnetization(u)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.critical_isotherm_limit": {
+    "en": "In the Weiss mean-field magnetization model with strictly positive k and critical temperature c, as the external field h approaches 0 from above, the critical isotherm magnetization divided by (h / (k c))^(1/3) converges to 3^(1/3).",
+    "zh": "在 k 与临界温度 c 均严格为正的 Weiss 平均场磁化模型中，当外场 h 从正侧趋近于 0 时，临界等温线磁化强度除以 (h / (k c))^(1/3) 收敛于 3^(1/3)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.lattice_phase_diagram": {
+    "en": "In the lattice Weiss mean-field model under ModelAssumptions (positive exchange J, coordination number q, Boltzmann constant k, and temperature T), m = 0 is the unique zero-field self-consistent solution and strict global free-energy minimizer when T ≥ T_c, whereas when T is strictly below T_c the spontaneous magnetization lies in (0, 1) with exactly three self-consistent solutions ±m₀ and 0, equal strict global minima at ±m₀, and a strict local maximum at 0.",
+    "zh": "在满足 ModelAssumptions（正交换常数 J、正配位数 q、正 Boltzmann 常数 k 与正温度 T）的晶格 Weiss 平均场模型中，当 T ≥ T_c 时 m = 0 是唯一零场自洽解与严格全局自由能极小值点；当 T 严格低于 T_c 时自发磁化强度位于 (0, 1)，恰有 ±m₀ 与 0 三个自洽解，±m₀ 为等值严格全局极小值点且 0 为严格局部极大值点。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.lattice_critical_isotherm": {
+    "en": "In the lattice Weiss mean-field model with strictly positive J, q, k, and external field h at the lattice Curie temperature T_c = J q / k, a magnetization m is self-consistent if and only if it equals the critical isotherm evaluated at h / (k T_c).",
+    "zh": "在交换常数 J、配位数 q、Boltzmann 常数 k 与外场 h 均严格为正的晶格 Weiss 平均场模型中，在晶格居里温度 T_c = J q / k 处，磁化强度 m 满足自洽方程当且仅当它等于临界等温线在 h / (k T_c) 处的取值。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MeanFieldMagnetization.modelAssumptions_nonempty": {
+    "en": "The Weiss mean-field lattice ModelAssumptions premise record is nonempty, inhabited by the unit parameter instance J = 1, q = 1, k = 1, and T = 1.",
+    "zh": "Weiss 平均场晶格模型的 ModelAssumptions 前提记录非空，可由单位参数 J = 1、q = 1、k = 1、T = 1 实例化。"
+  },
+  "ChemPaperLib.StatisticalMechanics.DebyeModel.modeCount": {
+    "en": "In the 3D Debye phonon solid model under ModelAssumptions, integrating the acoustic phonon density of states from 0 to any real frequency b yields V b³ / (2 π² c_s³).",
+    "zh": "在满足 ModelAssumptions 的三维 Debye 声子固体模型中，声学声子态密度从 0 到任意实频率 b 的积分等于 V b³ / (2 π² c_s³)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.DebyeModel.modeCount_eq_iff": {
+    "en": "In the 3D Debye phonon solid model under ModelAssumptions, the integrated acoustic phonon mode count from 0 to b equals 3 N if and only if b equals the Debye cutoff frequency.",
+    "zh": "在满足 ModelAssumptions 的三维 Debye 声子固体模型中，从 0 到 b 的声学声子模式累积积分等于 3 N 当且仅当 b 等于 Debye 截止频率。"
+  },
+  "ChemPaperLib.StatisticalMechanics.DebyeModel.density_normalized": {
+    "en": "In the 3D Debye phonon solid model under ModelAssumptions, the phonon density of states at any angular frequency ω equals 9 N ω² divided by the cube of the Debye cutoff frequency.",
+    "zh": "在满足 ModelAssumptions 的三维 Debye 声子固体模型中，任意角频率 ω 处的声子态密度等于 9 N ω² 除以 Debye 截止频率的立方。"
+  },
+  "ChemPaperLib.StatisticalMechanics.DebyeModel.einstein_mode": {
+    "en": "In the Debye–Einstein solid comparison under EinsteinSolid.ModelAssumptions and strictly positive temperature T, the canonical Einstein solid heat capacity equals 3 N times the single-mode heat capacity at the Einstein temperature.",
+    "zh": "在满足 EinsteinSolid.ModelAssumptions 且温度 T 严格为正的 Debye–Einstein 固体对照中，正则 Einstein 固体热容等于 3 N 乘以 Einstein 温度处的单模热容。"
+  },
+  "ChemPaperLib.StatisticalMechanics.DebyeModel.oscillatorCapacity_eq": {
+    "en": "In the 3D Debye phonon solid model under ModelAssumptions, for strictly positive angular frequency ω and temperature T, the Debye per-oscillator heat capacity equals the quantum mode heat capacity at characteristic temperature ħ ω / k_B.",
+    "zh": "在满足 ModelAssumptions 的三维 Debye 声子固体模型中，对严格为正的角频率 ω 与温度 T，单个 Debye 振子的热容等于特征温度 ħ ω / k_B 处的量子单模热容。"
+  },
+  "ChemPaperLib.StatisticalMechanics.DebyeModel.kernel_continuous": {
+    "en": "In the 3D Debye phonon solid model, the dimensionless Debye heat-capacity integrand kernel is continuous on the entire real line.",
+    "zh": "在三维 Debye 声子固体模型中，无量纲 Debye 热容被积核函数在整个实数轴上连续。"
+  },
+  "ChemPaperLib.StatisticalMechanics.DebyeModel.kernel_intervalIntegrable": {
+    "en": "In the 3D Debye phonon solid model, the Debye heat-capacity kernel is interval-integrable between any two real endpoints a and b.",
+    "zh": "在三维 Debye 声子固体模型中，Debye 热容核函数在任意两个实端点 a 与 b 之间均区间可积。"
+  },
+  "ChemPaperLib.StatisticalMechanics.DebyeModel.kernel_quadratic": {
+    "en": "In the 3D Debye phonon solid model, the ratio of the Debye heat-capacity kernel to x² converges to 1 as x approaches 0 through nonzero real values.",
+    "zh": "在三维 Debye 声子固体模型中，当 x 经非零实数趋近于 0 时，Debye 热容核函数与 x² 之比收敛于 1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.DebyeModel.heatCapacity_integral": {
+    "en": "In the 3D Debye phonon solid model under ModelAssumptions and strictly positive temperature T, the heat capacity equals 9 N k_B (T / Θ_D)³ times the integral of the Debye kernel from 0 to Θ_D / T.",
+    "zh": "在满足 ModelAssumptions 且温度 T 严格为正的三维 Debye 声子固体模型中，固体热容等于 9 N k_B (T / Θ_D)³ 乘以 Debye 核函数从 0 到 Θ_D / T 的积分。"
+  },
+  "ChemPaperLib.StatisticalMechanics.DebyeModel.heatCapacity_bounds": {
+    "en": "In the 3D Debye phonon solid model under ModelAssumptions and strictly positive temperature T, the heat capacity is strictly positive and strictly less than the classical Dulong–Petit limit 3 N k_B.",
+    "zh": "在满足 ModelAssumptions 且温度 T 严格为正的三维 Debye 声子固体模型中，固体热容严格大于 0 且严格小于经典 Dulong–Petit 极限 3 N k_B。"
+  },
+  "ChemPaperLib.StatisticalMechanics.DebyeModel.heatCapacity_strictMono": {
+    "en": "In the 3D Debye phonon solid model under ModelAssumptions, the solid heat capacity is strictly increasing on the positive temperature half-line (0, ∞).",
+    "zh": "在满足 ModelAssumptions 的三维 Debye 声子固体模型中，固体热容在正温度半轴 (0, ∞) 上严格递增。"
+  },
+  "ChemPaperLib.StatisticalMechanics.DebyeModel.kernel_normalized_tendsto": {
+    "en": "In the 3D Debye phonon solid model, the normalized kernel integral (3 / y³) times the integral of the Debye kernel from 0 to y converges to 1 as y approaches 0 through nonzero real values.",
+    "zh": "在三维 Debye 声子固体模型中，当 y 经非零实数趋近于 0 时，归一化核积分 (3 / y³) 乘以核函数在 0 到 y 上的积分收敛于 1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.DebyeModel.heatCapacity_tendsto_dulongPetit": {
+    "en": "In the 3D Debye phonon solid model under ModelAssumptions, the solid heat capacity converges to the Dulong–Petit limit 3 N k_B as temperature T tends to infinity.",
+    "zh": "在满足 ModelAssumptions 的三维 Debye 声子固体模型中，固体热容随温度 T 趋于无穷而收敛于 Dulong–Petit 极限 3 N k_B。"
+  },
+  "ChemPaperLib.StatisticalMechanics.DebyeModel.bose_integral": {
+    "en": "In the 3D Debye phonon solid model, the improper Bose integral of x³ / (exp(x) − 1) over the positive real half-line (0, ∞) equals π⁴ / 15.",
+    "zh": "在三维 Debye 声子固体模型中，Bose 积分 x³ / (exp(x) − 1) 在正实半轴 (0, ∞) 上的广义积分等于 π⁴ / 15。"
+  },
+  "ChemPaperLib.StatisticalMechanics.DebyeModel.kernel_integrable": {
+    "en": "In the 3D Debye phonon solid model, the Debye heat-capacity kernel is Lebesgue integrable on the positive real half-line (0, ∞).",
+    "zh": "在三维 Debye 声子固体模型中，Debye 热容核函数在正实半轴 (0, ∞) 上 Lebesgue 可积。"
+  },
+  "ChemPaperLib.StatisticalMechanics.DebyeModel.debye_integral": {
+    "en": "In the 3D Debye phonon solid model, the improper integral of the Debye heat-capacity kernel over the positive real half-line (0, ∞) equals 4 π⁴ / 15.",
+    "zh": "在三维 Debye 声子固体模型中，Debye 热容核函数在正实半轴 (0, ∞) 上的广义积分等于 4 π⁴ / 15。"
+  },
+  "ChemPaperLib.StatisticalMechanics.DebyeModel.heatCapacity_lowTemperature_ratio": {
+    "en": "In the 3D Debye phonon solid model under ModelAssumptions, as temperature T approaches 0 from above, the heat capacity divided by 9 N k_B (T / Θ_D)³ converges to the improper integral of the Debye kernel over (0, ∞).",
+    "zh": "在满足 ModelAssumptions 的三维 Debye 声子固体模型中，当温度 T 从正侧趋近于 0 时，热容除以 9 N k_B (T / Θ_D)³ 收敛于 Debye 核函数在 (0, ∞) 上的广义积分。"
+  },
+  "ChemPaperLib.StatisticalMechanics.DebyeModel.heatCapacity_cubic_law": {
+    "en": "In the 3D Debye phonon solid model under ModelAssumptions, as temperature T approaches 0 from above, the heat capacity divided by (T / Θ_D)³ converges to the exact low-temperature cubic-law prefactor (12 π⁴ / 5) N k_B.",
+    "zh": "在满足 ModelAssumptions 的三维 Debye 声子固体模型中，当温度 T 从正侧趋近于 0 时，热容除以 (T / Θ_D)³ 收敛于低温 T 立方定律的精确系数 (12 π⁴ / 5) N k_B。"
+  },
+  "ChemPaperLib.StatisticalMechanics.DebyeModel.modelAssumptions_nonempty": {
+    "en": "The 3D Debye phonon solid ModelAssumptions premise record is nonempty, confirming consistency of its positivity requirements on k_B, N, V, sound speed, and ħ.",
+    "zh": "三维 Debye 声子固体模型的 ModelAssumptions 前提记录非空，验证了 k_B、N、V、声速与 ħ 正性约束的相容性。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TransferMatrix.path_sum": {
+    "en": "In the 1D finite-state transfer-matrix model, summing path weights over all n intermediate states between boundary states a and b equals the (a, b) entry of the (n + 1)-th power of the transfer matrix T.",
+    "zh": "在一维有限态转移矩阵模型中，对边界态 a 与 b 之间所有 n 个中间态的路径权重求和等于转移矩阵 T 的 n + 1 次幂的 (a, b) 矩阵元。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TransferMatrix.partition_trace": {
+    "en": "In the 1D periodic transfer-matrix model, the periodic partition function on a ring of n + 1 sites equals the trace of T^(n + 1).",
+    "zh": "在一维周期转移矩阵模型中，含 n + 1 个格点的周期环配分函数等于转移矩阵 T 的 n + 1 次幂的迹。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TransferMatrix.boltzmann_partition_trace": {
+    "en": "In the 1D periodic nearest-neighbor Boltzmann spin-chain model at inverse temperature β with bond energy E, the configuration sum of Boltzmann weights over a ring of n + 1 sites equals the trace of the (n + 1)-th power of the Boltzmann transfer matrix.",
+    "zh": "在逆温度 β 与键能函数 E 下的一维周期近邻 Boltzmann 自旋链模型中，n + 1 格点环上的 Boltzmann 权重组态和等于 Boltzmann 转移矩阵 n + 1 次幂的迹。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TransferMatrix.ising_partition": {
+    "en": "In the 1D periodic Ising transfer-matrix model at inverse temperature β, coupling J, and field h, the transfer-matrix partition function on n + 1 sites equals the Ising-chain partition function and equals the sum of the (n + 1)-th powers of its two eigenvalues.",
+    "zh": "在逆温度 β、耦合 J 与外场 h 下的一维周期 Ising 转移矩阵模型中，n + 1 格点的转移矩阵配分函数等于 Ising 链配分函数，并等于两个特征值 n + 1 次幂之和。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TransferMatrix.perron_thermodynamic_limit": {
+    "en": "In the 1D periodic transfer-matrix model with nonzero state count q and strictly positive entries, there exist a simple positive Perron eigenvalue p strictly exceeding the modulus of every other complex eigenvalue and a decay factor c in (0, 1) such that |Z_n / p^(n + 1) − 1| ≤ (q + 1) c^(n + 1) for all n, Z_n / p^(n + 1) converges to 1, and log(Z_n) / (n + 1) converges to log p as n tends to infinity.",
+    "zh": "在状态数 q 非零且矩阵元严格为正的一维周期转移矩阵模型中，存在模严格大于其余一切复特征值的单重正 Perron 特征值 p 与位于 (0, 1) 的衰减因子 c，使对一切 n 有 |Z_n / p^(n + 1) − 1| ≤ (q + 1) c^(n + 1)，且当 n 趋于无穷时 Z_n / p^(n + 1) 收敛于 1、log(Z_n) / (n + 1) 收敛于 log p。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TransferMatrix.boltzmann_free_energy": {
+    "en": "In the 1D periodic nearest-neighbor Boltzmann spin-chain model with nonzero state count q, strictly positive inverse temperature β, and bond energy E, the Boltzmann transfer matrix has a unique simple positive Perron root p strictly dominating all other complex eigenvalues and the free-energy density −log(Z_n) / ((n + 1) β) converges to −log(p) / β as n tends to infinity.",
+    "zh": "在状态数 q 非零、逆温度 β 严格为正且给定键能 E 的一维周期近邻 Boltzmann 自旋链模型中，Boltzmann 转移矩阵存在模严格占优的单重正 Perron 根 p，且有限环自由能密度 −log(Z_n) / ((n + 1) β) 随 n 趋于无穷收敛于 −log(p) / β。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TransferMatrix.twoPoint_trace": {
+    "en": "In the 1D periodic transfer-matrix model, the finite-ring two-point correlation function of a local observable O with arc lengths r and k equals Tr(diag(O) T^r diag(O) T^k) divided by Tr(T^(r + k)).",
+    "zh": "在一维周期转移矩阵模型中，局域观测量 O 在弧长 r 与 k 处的有限环两点关联函数等于 Tr(diag(O) T^r diag(O) T^k) 除以 Tr(T^(r + k))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TransferMatrix.twoPoint_configuration_sum": {
+    "en": "In the 1D periodic transfer-matrix model, the two-point function at arc lengths r + 1 and k + 1 equals the configuration sum of O(σ_0) O(σ_(r + 1)) weighted by the periodic product of transfer-matrix entries divided by the partition function on r + k + 2 sites.",
+    "zh": "在一维周期转移矩阵模型中，弧长 r + 1 与 k + 1 处的两点函数等于 r + k + 2 格点环上以转移矩阵乘积加权的 O(σ_0) O(σ_(r + 1)) 组态和除以相应周期配分函数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TransferMatrix.symmetric_resolution": {
+    "en": "In the 1D transfer-matrix model, every real symmetric transfer matrix T equals the orthogonal conjugation of its real diagonal eigenvalue matrix by its unitary eigenvector matrix.",
+    "zh": "在一维转移矩阵模型中，任意实对称转移矩阵 T 均等于其正交特征向量矩阵对实特征值对角矩阵的共轭。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TransferMatrix.partition_spectral_remainder": {
+    "en": "In the 1D periodic transfer-matrix model with an orthogonally diagonalized real transfer matrix and nonzero reference eigenvalue l_m, the relative finite-size partition remainder Z_n / l_m^(n + 1) − 1 equals the sum over j ≠ m of (l_j / l_m)^(n + 1).",
+    "zh": "在正交对角化的一维周期实转移矩阵模型中，对非零参考特征值 l_m，有限尺度配分函数的相对余项 Z_n / l_m^(n + 1) − 1 等于所有 j ≠ m 的 (l_j / l_m)^(n + 1) 之和。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TransferMatrix.twoPoint_spectral": {
+    "en": "In the 1D periodic transfer-matrix model with an orthogonally diagonalized real transfer matrix and local observable O, the finite-ring two-point function at arc lengths r and k equals the spectral sum of squared observable couplings times l_j^r l_i^k divided by the sum of l_i^r l_i^k.",
+    "zh": "在正交对角化的一维周期实转移矩阵模型中，局域观测量 O 在弧长 r 与 k 处的有限环两点函数等于观测量耦合矩阵元平方乘以 l_j^r l_i^k 的谱双和除以 l_i^r l_i^k 之和。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TransferMatrix.connected_limit": {
+    "en": "In the 1D periodic transfer-matrix model with an orthogonally diagonalized real transfer matrix and a strictly positive dominant eigenvalue l_m strictly exceeding |l_i| for all i ≠ m, fixing separation r and sending the complementary arc length k to infinity drives the finite-ring connected two-point function to the thermodynamic connected correlator.",
+    "zh": "在正交对角化的一维周期实转移矩阵模型中，若正主特征值 l_m 严格大于其余所有特征值的绝对值 |l_i|，则固定间距 r 并令互补弧长 k 趋于无穷时，有限环连通两点函数收敛于热力学极限连通关联函数。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TransferMatrix.connected_bound": {
+    "en": "In the 1D transfer-matrix model with positive dominant eigenvalue l_m and all non-dominant eigenvalues bounded in modulus by b, the absolute value of the thermodynamic connected correlator at separation r is at most the sum of squared off-diagonal couplings times (b / l_m)^r.",
+    "zh": "在一维转移矩阵模型中，若正主特征值为 l_m 且所有非主特征值的绝对值均不超过 b，则间距 r 处热力学连通关联函数的绝对值不超过非主模态耦合平方和乘以 (b / l_m)^r。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TransferMatrix.connected_parity_amplitude": {
+    "en": "In the 1D transfer-matrix model with positive dominant eigenvalue l_m and all coupled non-dominant eigenvalues bounded in modulus by positive b, dividing the thermodynamic connected correlator along each parity subsequence 2 n + d by (b / l_m)^(2 n + d) converges to the exact parity amplitude as n tends to infinity.",
+    "zh": "在一维转移矩阵模型中，若正主特征值为 l_m 且所有耦合非主特征值的绝对值均不超过正数 b，则沿奇偶子列 2 n + d 将连通关联函数除以 (b / l_m)^(2 n + d) 在 n 趋于无穷时收敛于精确奇偶幅值。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TransferMatrix.correlation_length_of_parity_amplitudes": {
+    "en": "In the 1D transfer-matrix model where positive b is strictly less than l_m, all coupled non-dominant eigenvalues have modulus at most b, and both even and odd parity amplitudes are nonzero, the correlation length ξ(l_m, b) is strictly positive and −log |connected(r)| / r converges to 1 / ξ(l_m, b) as separation r tends to infinity.",
+    "zh": "在一维转移矩阵模型中，若正数 b 严格小于 l_m、所有耦合非主特征值模不超过 b 且奇偶两支幅值均非零，则关联长度 ξ(l_m, b) 严格为正，且 −log |connected(r)| / r 随间距 r 趋于无穷收敛于 1 / ξ(l_m, b)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TransferMatrix.correlation_length_rate": {
+    "en": "In the 1D transfer-matrix model with a coupled non-dominant eigenvalue l_s whose modulus is strictly between 0 and l_m and strictly exceeds the modulus of every other distinct coupled non-dominant eigenvalue, the correlation length ξ(l_m, l_s) is strictly positive and −log |connected(r)| / r converges to 1 / ξ(l_m, l_s) as r tends to infinity.",
+    "zh": "在一维转移矩阵模型中，若存在耦合非主特征值 l_s 使其模严格介于 0 与 l_m 之间且严格大于其余所有不同耦合非主特征值的模，则关联长度 ξ(l_m, l_s) 严格为正，且 −log |connected(r)| / r 随间距 r 趋于无穷收敛于 1 / ξ(l_m, l_s)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TransferMatrix.ising_eigenvalues": {
+    "en": "In the 1D zero-field Ising transfer-matrix model at inverse temperature β and coupling J, the two transfer-matrix eigenvalues equal 2 cosh(β J) and 2 sinh(β J).",
+    "zh": "在逆温度 β 与耦合常数 J 下的一维零场 Ising 转移矩阵模型中，转移矩阵的两个特征值分别等于 2 cosh(β J) 与 2 sinh(β J)。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TransferMatrix.ising_resolution": {
+    "en": "In the 1D zero-field Ising transfer-matrix model at inverse temperature β and coupling J, the Ising transfer matrix is orthogonally diagonalized by the symmetric–antisymmetric Ising eigenbasis with spectrum (2 cosh(β J), 2 sinh(β J)).",
+    "zh": "在逆温度 β 与耦合常数 J 下的一维零场 Ising 转移矩阵模型中，Ising 转移矩阵可由对称–反对称 Ising 特征基正交对角化为特征谱 (2 cosh(β J), 2 sinh(β J))。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TransferMatrix.ising_spin_coupling": {
+    "en": "In the 1D zero-field Ising transfer-matrix model, the spin observable has ground-state diagonal matrix element 0 and off-diagonal transition matrix element 1 in the Ising eigenbasis.",
+    "zh": "在一维零场 Ising 转移矩阵模型中，自旋观测量在 Ising 特征基下的基态对角矩阵元为 0，非对角跃迁矩阵元为 1。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TransferMatrix.ising_connected": {
+    "en": "In the 1D zero-field Ising transfer-matrix model at inverse temperature β and coupling J, the thermodynamic connected spin–spin correlation function at separation r equals tanh(β J)^r.",
+    "zh": "在逆温度 β 与耦合常数 J 下的一维零场 Ising 转移矩阵模型中，间距为 r 的热力学连通自旋–自旋关联函数等于 tanh(β J)^r。"
+  },
+  "ChemPaperLib.StatisticalMechanics.TransferMatrix.ising_correlation_length": {
+    "en": "In the 1D zero-field ferromagnetic Ising transfer-matrix model with strictly positive β J, the correlation length ξ = (log(cosh(β J) / sinh(β J)))⁻¹ is strictly positive and −log |connected(r)| / r converges to 1 / ξ as separation r tends to infinity.",
+    "zh": "在 β J 严格为正的一维零场铁磁 Ising 转移矩阵模型中，关联长度 ξ = (log(cosh(β J) / sinh(β J)))⁻¹ 严格为正，且 −log |connected(r)| / r 随间距 r 趋于无穷收敛于 1 / ξ。"
+  }
+}

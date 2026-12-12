@@ -1,0 +1,518 @@
+{
+  "ChemPaperLib.Kinetics.SurfaceCatalysis.logStep_reverse": {
+    "en": "In the Campbell degree-of-rate-control surface catalysis model, multiplying a single forward rate constant k_i by exp(s) at fixed equilibrium ratios K produces the same logarithmic step perturbation on the reverse rate constants k_j / K_j.",
+    "zh": "在 Campbell 速率控制度表面催化模型中，在平衡常数比 K 固定时将单个正向速率常数 k_i 乘以 exp(s)，对逆向速率常数 k_j / K_j 产生相同的对数步进扰动。"
+  },
+  "ChemPaperLib.Kinetics.SurfaceCatalysis.logStep_ratio": {
+    "en": "In the Campbell surface catalysis model, applying the same logarithmic perturbation at step i by increment s to two rate vectors a and b preserves the ratio a_j / b_j for every step j.",
+    "zh": "在 Campbell 表面催化模型中，对两个速率向量 a 和 b 在步骤 i 上施加相同的对数增量扰动 s，会使每个步骤 j 的比值保持为 a_j / b_j。"
+  },
+  "ChemPaperLib.Kinetics.SurfaceCatalysis.logRate_hasDerivAt": {
+    "en": "In the Campbell surface catalysis model, if a reduced microkinetic rate law r has Fréchet derivative D at k and strictly positive value r(k), then the logarithm of the rate along the logarithmic perturbation of step i has derivative D(e_i k_i) / r(k) at s = 0.",
+    "zh": "在 Campbell 表面催化模型中，若约化微观动力学速率律 r 在 k 处具有 Fréchet 导数 D 且 r(k) 严格为正，则速率的对数沿步骤 i 的对数扰动路径在 s = 0 处的导数为 D(e_i k_i) / r(k)。"
+  },
+  "ChemPaperLib.Kinetics.SurfaceCatalysis.degree_fixed_equilibrium": {
+    "en": "In the Campbell surface catalysis model, for a rate expressed jointly in forward and reverse constants with Fréchet derivative L and strictly positive value at (k, k / K), the degree of rate control of step i at fixed equilibrium ratios K equals L(e_i k_i, e_i k_i / K_i) divided by the rate.",
+    "zh": "在 Campbell 表面催化模型中，对于直接以正向与逆向速率常数表示的速率函数，若其在 (k, k / K) 处具有 Fréchet 导数 L 且取严格正值，则在固定平衡比 K 下步骤 i 的速率控制度等于 L(e_i k_i, e_i k_i / K_i) 除以该速率。"
+  },
+  "ChemPaperLib.Kinetics.SurfaceCatalysis.degree_eq_partial": {
+    "en": "In the Campbell surface catalysis model, when a reduced rate law r has Fréchet derivative D at k and strictly positive value r(k), the degree of rate control of step i equals the normalized partial derivative k_i · D(e_i) / r(k).",
+    "zh": "在 Campbell 表面催化模型中，当约化速率律 r 在 k 处具有 Fréchet 导数 D 且 r(k) 严格为正时，步骤 i 的速率控制度等于归一化偏导数 k_i · D(e_i) / r(k)。"
+  },
+  "ChemPaperLib.Kinetics.SurfaceCatalysis.euler_rate": {
+    "en": "In the Campbell surface catalysis model, if a rate law r has Fréchet derivative D at k and is positively homogeneous of degree one along t · k for all strictly positive t, then Euler's identity yields D(k) = r(k).",
+    "zh": "在 Campbell 表面催化模型中，若速率律 r 在 k 处具有 Fréchet 导数 D 且对一切严格正的 t 沿射线 t · k 满足一次正齐次性，则 Euler 恒等式给出 D(k) = r(k)。"
+  },
+  "ChemPaperLib.Kinetics.SurfaceCatalysis.campbell_summation": {
+    "en": "In the Campbell surface catalysis model, if a microkinetic rate law r has Fréchet derivative D at k, strictly positive value r(k), and degree-one positive homogeneity for all strictly positive scalings t, then the degrees of rate control sum to 1 over all steps.",
+    "zh": "在 Campbell 表面催化模型中，若微观动力学速率律 r 在 k 处具有 Fréchet 导数 D、r(k) 严格为正且对一切严格正的缩放因子 t 满足一次正齐次性，则所有步骤的速率控制度之和等于 1。"
+  },
+  "ChemPaperLib.Kinetics.SurfaceCatalysis.single_rds_iff": {
+    "en": "Under the Campbell summation hypotheses of a Fréchet differentiable, strictly positive, degree-one homogeneous microkinetic rate law, step i has degree of rate control 1 while all other steps have 0 if and only if every step j ≠ i has degree of rate control 0.",
+    "zh": "在 Campbell 求和定理的假设下（微观动力学速率律 Fréchet 可微、取严格正值且一次正齐次），步骤 i 的速率控制度为 1 且其余步骤均为 0，当且仅当每个满足 j ≠ i 的步骤其速率控制度均为 0。"
+  },
+  "ChemPaperLib.Kinetics.SurfaceCatalysis.seriesRate_homogeneous": {
+    "en": "In the series-resistance surface catalysis model, multiplying every forward rate constant k by any real scalar t multiplies the series turnover rate seriesRate by t.",
+    "zh": "在串联阻力表面催化模型中，将所有正向速率常数向量 k 乘以任意实数 t，会使串联转化速率 seriesRate 乘以 t。"
+  },
+  "ChemPaperLib.Kinetics.SurfaceCatalysis.seriesRate_of_steady_flux": {
+    "en": "In a nonempty m-step reversible surface-catalysis chain with strictly positive equilibrium weights b, equilibrium constants K, and forward constants k obeying detailed balance b_(i+1) = K_i b_i and common steady-state mass-action flux J, the current J equals seriesRate with driving difference u_0 - u_m and resistance weights b_i⁻¹.",
+    "zh": "在非空 m 步可逆表面催化反应链中，若平衡权重 b、平衡常数 K 与正向速率常数 k 均严格为正，且满足细致平衡 b_(i+1) = K_i b_i 与共同稳态质量作用通量 J，则稳态通量 J 等于驱动差为 u_0 - u_m、阻力权重为 b_i⁻¹ 的串联速率 seriesRate。"
+  },
+  "ChemPaperLib.Kinetics.SurfaceCatalysis.series_degree": {
+    "en": "In the series-resistance surface catalysis model with strictly positive driving force, weights w, and forward constants k, Campbell's degree of rate control for step i equals its resistance fraction (w_i / k_i) / ∑_j (w_j / k_j).",
+    "zh": "在驱动力、权重 w 与正向速率常数 k 均严格为正的串联阻力表面催化模型中，步骤 i 的 Campbell 速率控制度等于其阻力占比 (w_i / k_i) / ∑_j (w_j / k_j)。"
+  },
+  "ChemPaperLib.Kinetics.SurfaceCatalysis.reversible_chain_degree": {
+    "en": "In an m-step reversible surface-catalysis chain with strictly positive equilibrium weights b, equilibrium constants K, forward constants k, detailed balance, fixed strictly positive endpoint activity difference drive, and common steady-state mass-action flux J across all strictly positive rate vectors, Campbell's degree of rate control for step i equals (b_i⁻¹ / k_i) / ∑_j (b_j⁻¹ / k_j).",
+    "zh": "在 m 步可逆表面催化反应链中，若平衡权重 b、平衡常数 K 与正向速率常数 k 均严格为正、满足细致平衡，且对所有严格正速率向量均保持固定严格正端点的活度差 drive 与共同稳态质量作用通量 J，则步骤 i 的 Campbell 速率控制度等于 (b_i⁻¹ / k_i) / ∑_j (b_j⁻¹ / k_j)。"
+  },
+  "ChemPaperLib.Kinetics.SurfaceCatalysis.series_degree_mem_Icc": {
+    "en": "In the series-resistance surface catalysis model with strictly positive driving force, weights w, and forward constants k, Campbell's degree of rate control for every step i lies in the closed interval [0, 1].",
+    "zh": "在驱动力、权重 w 与正向速率常数 k 均严格为正的串联阻力表面催化模型中，每个步骤 i 的 Campbell 速率控制度都属于闭区间 [0, 1]。"
+  },
+  "ChemPaperLib.Kinetics.SurfaceCatalysis.series_summation": {
+    "en": "In the series-resistance surface catalysis model on a nonempty finite step set with strictly positive driving force, weights w, and forward constants k, the Campbell degrees of rate control sum to 1.",
+    "zh": "在非空有限步骤集上的串联阻力表面催化模型中，当驱动力、权重 w 与正向速率常数 k 均严格为正时，所有步骤的 Campbell 速率控制度之和等于 1。"
+  },
+  "ChemPaperLib.Kinetics.SurfaceCatalysis.series_slow_step_limit": {
+    "en": "In the series-resistance surface catalysis model with strictly positive driving force, weights w, and forward constants k, as the forward rate constant of step i approaches 0 from above at fixed equilibrium ratios, Campbell's degree of rate control tends to 1 for step i and to 0 for every other step j ≠ i.",
+    "zh": "在驱动力、权重 w 与正向速率常数 k 均严格为正的串联阻力表面催化模型中，当步骤 i 的正向速率常数在固定平衡比下从正侧趋于 0 时，步骤 i 的 Campbell 速率控制度趋于 1，而所有其他步骤 j ≠ i 的速率控制度趋于 0。"
+  },
+  "ChemPaperLib.Kinetics.SurfaceCatalysis.langmuirHinshelwood_rds": {
+    "en": "In the quasi-equilibrated Langmuir–Hinshelwood surface catalysis model with strictly positive surface rate constant k_i, adsorption constants KA and KB, and partial pressures pA and pB, Campbell's degree of rate control equals 1 for the surface step i and 0 for every other step j ≠ i.",
+    "zh": "在准平衡 Langmuir–Hinshelwood 表面催化模型中，当表面反应速率常数 k_i、吸附常数 KA 与 KB 以及分压 pA 与 pB 均严格为正时，表面反应步骤 i 的 Campbell 速率控制度为 1，其余步骤 j ≠ i 均为 0。"
+  },
+  "ChemPaperLib.Kinetics.SurfaceCatalysis.eleyRideal_rds": {
+    "en": "In the quasi-equilibrated Eley–Rideal surface catalysis model with strictly positive reaction rate constant k_i, adsorption constant KA, and partial pressures pA and pB, Campbell's degree of rate control equals 1 for the direct-impact step i and 0 for every other step j ≠ i.",
+    "zh": "在准平衡 Eley–Rideal 表面催化模型中，当直接碰撞反应速率常数 k_i、吸附常数 KA 以及分压 pA 与 pB 均严格为正时，直接碰撞步骤 i 的 Campbell 速率控制度为 1，其余步骤 j ≠ i 均为 0。"
+  },
+  "ChemPaperLib.Kinetics.KineticIsotopeEffect.qVib_eq_inv_sinh": {
+    "en": "In the semiclassical Bigeleisen kinetic isotope effect model, for every strictly positive dimensionless vibrational frequency u, the harmonic oscillator partition function qVib(u) equals 1 / (2 sinh(u / 2)).",
+    "zh": "在半经典 Bigeleisen 动力学同位素效应模型中，对任意严格正的无量纲振动频率 u，谐振子配分函数 qVib(u) 等于 1 / (2 sinh(u / 2))。"
+  },
+  "ChemPaperLib.Kinetics.KineticIsotopeEffect.rateRatio_partition": {
+    "en": "In the semiclassical Bigeleisen kinetic isotope effect model under shared Conditions at any strictly positive temperature T, the Eyring rate ratio rate(A) / rate(B) equals the transition-state partition-function ratio divided by the reactant partition-function ratio.",
+    "zh": "在共享 Conditions 与任意严格正温度 T 下的半经典 Bigeleisen 动力学同位素效应模型中，两个同位素体的 Eyring 速率比 rate(A) / rate(B) 等于过渡态配分函数比除以反应物配分函数比。"
+  },
+  "ChemPaperLib.Kinetics.KineticIsotopeEffect.bigeleisen": {
+    "en": "Under shared Conditions, strictly positive temperature T, and the TellerRedlich product rule for isotopologues A and B, the semiclassical Bigeleisen equation expresses rate(A) / rate(B) as the imaginary-frequency ratio times the reactant heavy-to-light reduced partition-function ratio divided by the transition-state reduced partition-function ratio.",
+    "zh": "在共享 Conditions、严格正温度 T 以及同位素体 A 与 B 满足 TellerRedlich 乘积规则的条件下，半经典 Bigeleisen 方程表明速率比 rate(A) / rate(B) 等于虚频之比乘以反应物约化配分函数比再除以过渡态约化配分函数比。"
+  },
+  "ChemPaperLib.Kinetics.KineticIsotopeEffect.rpfr_eq_prod": {
+    "en": "In the semiclassical Bigeleisen kinetic isotope effect model, the reduced partition-function ratio rpfr(A, B, b) between two harmonic states equals the product over all modes of ((b · B.freq_i) / (b · A.freq_i)) · (sinh(b · A.freq_i / 2) / sinh(b · B.freq_i / 2)).",
+    "zh": "在半经典 Bigeleisen 动力学同位素效应模型中，两个谐振态的约化配分函数比 rpfr(A, B, b) 等于对所有振动模式求 ((b · B.freq_i) / (b · A.freq_i)) · (sinh(b · A.freq_i / 2) / sinh(b · B.freq_i / 2)) 的连乘积。"
+  },
+  "ChemPaperLib.Kinetics.KineticIsotopeEffect.tellerRedlich_cancellation": {
+    "en": "Under shared Conditions, strictly positive temperature T, and the TellerRedlich product rule, the Bigeleisen kinetic isotope effect cancels all translational and rotational weights and equals the imaginary-frequency ratio times the product of single-mode dimensionless (u_A / u_B) · (sinh(u_B / 2) / sinh(u_A / 2)) factors over stable transition-state modes divided by the product over reactant modes.",
+    "zh": "在共享 Conditions、严格正温度 T 与 TellerRedlich 乘积规则下，Bigeleisen 动力学同位素效应消去所有平动与转动权重，等于虚频之比乘以过渡态稳定模式上单模无量纲因子 (u_A / u_B) · (sinh(u_B / 2) / sinh(u_A / 2)) 的连乘积再除以反应物模式上的相应连乘积。"
+  },
+  "ChemPaperLib.Kinetics.KineticIsotopeEffect.rateRatio_swap": {
+    "en": "In the semiclassical Bigeleisen kinetic isotope effect model under shared Conditions at any strictly positive temperature T, the product of rate(A) / rate(B) and the reversed ratio rate(B) / rate(A) equals 1.",
+    "zh": "在共享 Conditions 与任意严格正温度 T 下的半经典 Bigeleisen 动力学同位素效应模型中，速率比 rate(A) / rate(B) 与交换后的速率比 rate(B) / rate(A) 之积等于 1。"
+  },
+  "ChemPaperLib.Kinetics.KineticIsotopeEffect.rateRatio_self": {
+    "en": "In the semiclassical Bigeleisen kinetic isotope effect model under shared Conditions at any strictly positive temperature T, the Eyring rate ratio of any isotopologue A with itself equals 1.",
+    "zh": "在共享 Conditions 与任意严格正温度 T 下的半经典 Bigeleisen 动力学同位素效应模型中，任意同位素体 A 与自身的 Eyring 速率比等于 1。"
+  },
+  "ChemPaperLib.Kinetics.KineticIsotopeEffect.rateRatio_split": {
+    "en": "In the semiclassical Bigeleisen kinetic isotope effect model under shared Conditions at any strictly positive temperature T, the rate ratio rate(A) / rate(B) factorizes as massInertia(A, B) · thermalRatio(A, B, scale) · exp(scale · gap(A, B)).",
+    "zh": "在共享 Conditions 与任意严格正温度 T 下的半经典 Bigeleisen 动力学同位素效应模型中，速率比 rate(A) / rate(B) 分解为质量转动惯量因子 massInertia(A, B)、热激发比 thermalRatio(A, B, scale) 与零点能指数因子 exp(scale · gap(A, B)) 之积。"
+  },
+  "ChemPaperLib.Kinetics.KineticIsotopeEffect.reduced_split": {
+    "en": "In the semiclassical Bigeleisen kinetic isotope effect model, for any vibrational state S and strictly positive inverse thermal scale b, the classical-normalized partition product reduced(S, b) equals exp(-b · zeroPoint(S)) · excitation(S, b).",
+    "zh": "在半经典 Bigeleisen 动力学同位素效应模型中，对任意振动状态 S 与严格正的逆热尺度 b，经典归一化配分乘积 reduced(S, b) 等于 exp(-b · zeroPoint(S)) · excitation(S, b)。"
+  },
+  "ChemPaperLib.Kinetics.KineticIsotopeEffect.oscillator_tendsto_one": {
+    "en": "In the semiclassical Bigeleisen kinetic isotope effect model, the classical-normalized single-mode harmonic oscillator factor u / (2 sinh(u / 2)) tends to 1 as u approaches 0 from above.",
+    "zh": "在半经典 Bigeleisen 动力学同位素效应模型中，经典归一化单模谐振子因子 u / (2 sinh(u / 2)) 在 u 从正侧趋于 0 时趋于 1。"
+  },
+  "ChemPaperLib.Kinetics.KineticIsotopeEffect.zpe_tendsto_one": {
+    "en": "In the semiclassical Bigeleisen kinetic isotope effect model, the zero-point energy exponential factor exp(b · gap(A, B)) for any two isotopologues tends to 1 as the inverse thermal scale b approaches 0 from above.",
+    "zh": "在半经典 Bigeleisen 动力学同位素效应模型中，任意两个同位素体的零点能指数因子 exp(b · gap(A, B)) 在逆热尺度 b 从正侧趋于 0 时趋于 1。"
+  },
+  "ChemPaperLib.Kinetics.KineticIsotopeEffect.excitation_tendsto_one": {
+    "en": "In the semiclassical Bigeleisen kinetic isotope effect model, the classical-normalized thermal excitation product excitation(S, b) of any vibrational state S tends to 1 as the inverse thermal scale b approaches 0 from above.",
+    "zh": "在半经典 Bigeleisen 动力学同位素效应模型中，任意振动状态 S 的经典归一化热激发乘积 excitation(S, b) 在逆热尺度 b 从正侧趋于 0 时趋于 1。"
+  },
+  "ChemPaperLib.Kinetics.KineticIsotopeEffect.rateRatio_highTemperature": {
+    "en": "Under shared Conditions and the TellerRedlich product rule, the semiclassical Bigeleisen Eyring rate ratio rate(A) / rate(B) tends to the imaginary-frequency ratio A.imaginary / B.imaginary as absolute temperature T tends to infinity.",
+    "zh": "在共享 Conditions 与 TellerRedlich 乘积规则下，半经典 Bigeleisen 模型的 Eyring 速率比 rate(A) / rate(B) 在绝对温度 T 趋于正无穷时趋于虚频比 A.imaginary / B.imaginary。"
+  },
+  "ChemPaperLib.Kinetics.KineticIsotopeEffect.normal_of_gap": {
+    "en": "In the semiclassical Bigeleisen kinetic isotope effect model under shared Conditions at a strictly positive temperature T, if the zero-point energy gap(A, B) is strictly positive and massInertia(A, B) · thermalRatio(A, B, scale) ≥ 1, then rate(A) / rate(B) strictly exceeds 1.",
+    "zh": "在共享 Conditions 与严格正温度 T 下的半经典 Bigeleisen 动力学同位素效应模型中，若零点能差 gap(A, B) 严格为正且 massInertia(A, B) · thermalRatio(A, B, scale) ≥ 1，则速率比 rate(A) / rate(B) 严格大于 1（正同位素效应）。"
+  },
+  "ChemPaperLib.Kinetics.KineticIsotopeEffect.normal_at_lowTemperature": {
+    "en": "In the semiclassical Bigeleisen kinetic isotope effect model under shared Conditions, whenever two isotopologues have a strictly positive zero-point energy gap(A, B), the rate ratio rate(A) / rate(B) strictly exceeds 1 for all sufficiently small strictly positive temperatures T approaching 0 from above.",
+    "zh": "在共享 Conditions 下的半经典 Bigeleisen 动力学同位素效应模型中，只要两个同位素体的零点能差 gap(A, B) 严格为正，对一切充分小的严格正温度 T（从正侧趋于 0），速率比 rate(A) / rate(B) 必然严格大于 1。"
+  },
+  "ChemPaperLib.Kinetics.KineticIsotopeEffect.reducedExcitationRatio_tendsto_one": {
+    "en": "In the semiclassical Bigeleisen kinetic isotope effect model, the Teller–Redlich reduced thermal excitation ratio reducedExcitationRatio(A, B, b) tends to 1 as the inverse thermal scale b approaches 0 from above.",
+    "zh": "在半经典 Bigeleisen 动力学同位素效应模型中，经 Teller–Redlich 消去后的约化热激发比 reducedExcitationRatio(A, B, b) 在逆热尺度 b 从正侧趋于 0 时趋于 1。"
+  },
+  "ChemPaperLib.Kinetics.KineticIsotopeEffect.bigeleisen_split": {
+    "en": "Under shared Conditions, strictly positive temperature T, and the TellerRedlich product rule, the semiclassical Bigeleisen rate ratio equals (A.imaginary / B.imaginary) · (reducedExcitationRatio(A, B, scale) · exp(scale · gap(A, B))).",
+    "zh": "在共享 Conditions、严格正温度 T 与 TellerRedlich 乘积规则下，半经典 Bigeleisen 速率比等于 (A.imaginary / B.imaginary) · (reducedExcitationRatio(A, B, scale) · exp(scale · gap(A, B)))。"
+  },
+  "ChemPaperLib.Kinetics.KineticIsotopeEffect.normal_of_reactant_shift": {
+    "en": "Under shared Conditions, any strictly positive temperature T, and the TellerRedlich product rule, if B.imaginary ≤ A.imaginary, the stable transition-state frequencies of A and B coincide, every reactant frequency of A is at least that of B, and at least one reactant frequency of A is strictly larger, then the Bigeleisen rate ratio rate(A) / rate(B) strictly exceeds 1.",
+    "zh": "在共享 Conditions、任意严格正温度 T 与 TellerRedlich 乘积规则下，若 B.imaginary ≤ A.imaginary、两同位素体的稳定过渡态频率完全相同、A 的每个反应物频率均不小于 B 且至少有一个严格更大，则 Bigeleisen 速率比 rate(A) / rate(B) 严格大于 1。"
+  },
+  "ChemPaperLib.Kinetics.KineticIsotopeEffect.gap_alone_counterexample": {
+    "en": "In the semiclassical Bigeleisen kinetic isotope effect model, there exist Conditions and two isotopologues with 2 reactant modes and 1 stable transition-state mode satisfying TellerRedlich, equal imaginary frequencies, and strictly positive zero-point energy gap, yet yielding rate(A) / rate(B) strictly less than 1 at T = 1.",
+    "zh": "在半经典 Bigeleisen 动力学同位素效应模型中，存在一组 Conditions 与两个含 2 个反应物模式和 1 个稳定过渡态模式的同位素体，满足 TellerRedlich 乘积规则、虚频相等且零点能差严格为正，但在 T = 1 处速率比 rate(A) / rate(B) 严格小于 1。"
+  },
+  "ChemPaperLib.Kinetics.ActivationVolume.partitionBarrier_hasDerivAt": {
+    "en": "Under fixed Isotherm parameters in the Evans–Polanyi activation-volume model, if the transition-state and reactant partition sums are differentiable and strictly positive at pressure p with derivatives ds and dr, then the canonical TST activation Gibbs energy has pressure derivative R T (dr / reactant(p) - ds / surface(p)) at p.",
+    "zh": "在 Evans–Polanyi 活化体积模型的固定 Isotherm 参数下，若过渡态与反应物配分和在压力 p 处可微且严格为正、导数分别为 ds 与 dr，则正则过渡态活化 Gibbs 能在 p 处对压力的导数为 R T (dr / reactant(p) - ds / surface(p))。"
+  },
+  "ChemPaperLib.Kinetics.ActivationVolume.rate_hasDerivAt": {
+    "en": "Under fixed Isotherm parameters in the Evans–Polanyi activation-volume model, if the activation Gibbs energy G has pressure derivative v at p, then the isothermal Eyring rate has pressure derivative rate(p) · (-v / (R T)) at p.",
+    "zh": "在 Evans–Polanyi 活化体积模型的固定 Isotherm 参数下，若活化 Gibbs 能 G 在压力 p 处对压力的导数为 v，则等温 Eyring 速率在 p 处对压力的导数为 rate(p) · (-v / (R T))。"
+  },
+  "ChemPaperLib.Kinetics.ActivationVolume.logRate_hasDerivAt": {
+    "en": "Under fixed Isotherm parameters, the Evans–Polanyi relation asserts that if the activation Gibbs energy G has pressure derivative v at p, then the natural logarithm of the Eyring rate has pressure derivative -v / (R T) at p.",
+    "zh": "在固定 Isotherm 参数下，Evans–Polanyi 关系表明：若活化 Gibbs 能 G 在压力 p 处对压力的导数为 v，则 Eyring 速率的自然对数在 p 处对压力的导数为 -v / (R T)。"
+  },
+  "ChemPaperLib.Kinetics.ActivationVolume.rate_deriv_sign": {
+    "en": "Under fixed Isotherm parameters in the activation-volume model, when the activation Gibbs energy G has pressure derivative v at p, the rate derivative at p is strictly positive, strictly negative, or zero if and only if v is strictly negative, strictly positive, or zero, respectively.",
+    "zh": "在活化体积模型的固定 Isotherm 参数下，当活化 Gibbs 能 G 在压力 p 处对压力的导数为 v 时，速率对压力的导数在 p 处严格为正、严格为负或为零，分别当且仅当活化体积 v 严格为负、严格为正或为零。"
+  },
+  "ChemPaperLib.Kinetics.ActivationVolume.rate_strictMonoOn": {
+    "en": "Under fixed Isotherm parameters in the activation-volume model, if the activation Gibbs energy G has a strictly negative activation volume V(q) at every pressure q in a convex set s, then the isothermal Eyring rate is strictly increasing on s.",
+    "zh": "在活化体积模型的固定 Isotherm 参数下，若活化 Gibbs 能 G 在凸压力集合 s 的每一点 q 处都具有严格为负的活化体积 V(q)，则等温 Eyring 速率在 s 上严格递增。"
+  },
+  "ChemPaperLib.Kinetics.ActivationVolume.rate_strictAntiOn": {
+    "en": "Under fixed Isotherm parameters in the activation-volume model, if the activation Gibbs energy G has a strictly positive activation volume V(q) at every pressure q in a convex set s, then the isothermal Eyring rate is strictly decreasing on s.",
+    "zh": "在活化体积模型的固定 Isotherm 参数下，若活化 Gibbs 能 G 在凸压力集合 s 的每一点 q 处都具有严格为正的活化体积 V(q)，则等温 Eyring 速率在 s 上严格递减。"
+  },
+  "ChemPaperLib.Kinetics.ActivationVolume.rate_eq_of_constant_volume": {
+    "en": "Under fixed Isotherm parameters in the activation-volume model, if the activation Gibbs energy G has constant pressure derivative v throughout a convex set s, then for any p₀ and p in s, rate(p) = rate(p₀) · exp(-(v · (p - p₀)) / (R T)).",
+    "zh": "在活化体积模型的固定 Isotherm 参数下，若活化 Gibbs 能 G 在凸压力集合 s 上处处具有常压力导数 v，则对任意 p₀, p ∈ s，均有 rate(p) = rate(p₀) · exp(-(v · (p - p₀)) / (R T))。"
+  },
+  "ChemPaperLib.Kinetics.ActivationVolume.rate_eq_of_zero_volume": {
+    "en": "Under fixed Isotherm parameters in the activation-volume model, if the activation Gibbs energy G has zero pressure derivative throughout a convex set s, then rate(p) equals rate(p₀) for all p₀ and p in s.",
+    "zh": "在活化体积模型的固定 Isotherm 参数下，若活化 Gibbs 能 G 在凸压力集合 s 上处处活化体积为零，则对任意 p₀, p ∈ s，均有 rate(p) = rate(p₀)。"
+  },
+  "ChemPaperLib.Kinetics.ActivationVolume.logRateRatio_of_affine_volume": {
+    "en": "Under fixed Isotherm parameters in the activation-volume model, if the activation Gibbs energy G has affine activation volume v₀ - β (q - p₀) throughout a convex set s, then for all p₀ and p in s, log(rate(p) / rate(p₀)) equals -(v₀ (p - p₀) - (β / 2) (p - p₀)²) / (R T).",
+    "zh": "在活化体积模型的固定 Isotherm 参数下，若活化 Gibbs 能 G 在凸压力集合 s 上处处具有仿射活化体积 v₀ - β (q - p₀)，则对任意 p₀, p ∈ s，log(rate(p) / rate(p₀)) 等于 -(v₀ (p - p₀) - (β / 2) (p - p₀)²) / (R T)。"
+  },
+  "ChemPaperLib.Kinetics.ActivationVolume.elementaryBarrier_hasDerivAt": {
+    "en": "In the activation-volume model for an elementary step with pressure-independent stoichiometric coefficients ν, differentiable transition-state free energy saddle with volume vS, and differentiable reactant chemical potentials μ_i with partial molar volumes vol_i at p, the barrier saddle - ∑ ν_i μ_i has pressure derivative vS - ∑ ν_i vol_i at p.",
+    "zh": "在基元反应活化体积模型中，若化学计量系数 ν 与压力无关，鞍点自由能 saddle 在 p 处的压力导数为 vS，且各反应物化学势 μ_i 在 p 处的偏摩尔体积为 vol_i，则势垒 saddle - ∑ ν_i μ_i 在 p 处对压力的导数为 vS - ∑ ν_i vol_i。"
+  },
+  "ChemPaperLib.Kinetics.ActivationVolume.reversible_activationVolumes": {
+    "en": "In the activation-volume model for a reversible step sharing a differentiable transition-state free energy saddle with differentiable reactant and product free energies a and b having pressure derivatives vA and vB at p, the forward-minus-reverse activation volume equals vB - vA independently of the saddle volume.",
+    "zh": "在共享可微鞍点自由能 saddle 的可逆基元反应活化体积模型中，若反应物与产物自由能 a、b 在压力 p 处的导数分别为 vA 与 vB，则正向与逆向活化体积之差等于 vB - vA，与鞍点体积无关。"
+  },
+  "ChemPaperLib.Kinetics.ActivationVolume.logEquilibrium_hasDerivAt": {
+    "en": "Under fixed Isotherm parameters, Planck's equilibrium pressure law asserts that if K(q) equals the forward-to-reverse Eyring rate ratio through a shared transition state and the reactant and product free energies a and b have pressure derivatives vA and vB at p, then log(K) has pressure derivative -(vB - vA) / (R T) at p.",
+    "zh": "在固定 Isotherm 参数下，Planck 平衡压力定律表明：若平衡常数 K(q) 等于经同一过渡态的正逆 Eyring 速率之比，且反应物与产物自由能 a、b 在 p 处对压力的导数分别为 vA 与 vB，则 log(K) 在 p 处对压力的导数为 -(vB - vA) / (R T)。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.langevin_mode_iff": {
+    "en": "In the 1D Kramers Langevin escape model with Parameters, a nonzero linearized parabolic-barrier mode (x, v) with exponential rate z exists at friction γ if and only if z² + γ z - ωb² = 0.",
+    "zh": "在带 Parameters 的一维 Kramers Langevin 逃逸模型中，摩擦系数 γ 处存在具有指数增长率 z 的非零线性化抛物势垒模态 (x, v)，当且仅当 z² + γ z - ωb² = 0。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.unstableMode_unique": {
+    "en": "In the 1D Kramers escape model with Parameters, for every friction γ, unstableMode(p, γ) is strictly positive, solves z² + γ z - ωb² = 0, and is the unique strictly positive root of that characteristic equation.",
+    "zh": "在带 Parameters 的一维 Kramers 逃逸模型中，对任意摩擦系数 γ，unstableMode(p, γ) 严格为正、满足 z² + γ z - ωb² = 0，并且是该特征方程唯一的严格正根。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.transmission_formula": {
+    "en": "In the 1D Kramers escape model with Parameters, for every real friction γ, the spatial-diffusion transmission factor transmission(p, γ) equals √((γ / (2 ωb))² + 1) - γ / (2 ωb).",
+    "zh": "在带 Parameters 的一维 Kramers 逃逸模型中，对任意实数摩擦系数 γ，空间扩散传输因子 transmission(p, γ) 等于 √((γ / (2 ωb))² + 1) - γ / (2 ωb)。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.transmission_strictAnti": {
+    "en": "In the 1D Kramers escape model with Parameters, the spatial-diffusion transmission factor transmission(p, γ) is strictly decreasing on the closed nonnegative friction interval [0, ∞).",
+    "zh": "在带 Parameters 的一维 Kramers 逃逸模型中，空间扩散传输因子 transmission(p, γ) 在非负摩擦闭射线 [0, ∞) 上严格递减。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.transmission_bounds": {
+    "en": "In the 1D Kramers escape model with Parameters, for every strictly positive friction γ, the spatial-diffusion transmission factor transmission(p, γ) lies strictly between 0 and 1.",
+    "zh": "在带 Parameters 的一维 Kramers 逃逸模型中，对任意严格正摩擦系数 γ，空间扩散传输因子 transmission(p, γ) 严格介于 0 与 1 之间。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.spatialRate_weak_limit": {
+    "en": "In the 1D Kramers escape model with Parameters, the spatial-diffusion escape rate spatialRate(p, γ) tends to the harmonic transition-state rate tst(p) as friction γ approaches 0 from above.",
+    "zh": "在带 Parameters 的一维 Kramers 逃逸模型中，空间扩散逃逸速率 spatialRate(p, γ) 在摩擦系数 γ 从正侧趋于 0 时趋于谐振势阱过渡态速率 tst(p)。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.spatialRate_strong_limit": {
+    "en": "In the 1D Kramers escape model with Parameters, the product γ · spatialRate(p, γ) tends to ωb · tst(p) as friction γ tends to infinity.",
+    "zh": "在带 Parameters 的一维 Kramers 逃逸模型中，乘积 γ · spatialRate(p, γ) 在摩擦系数 γ 趋于正无穷时趋于 ωb · tst(p)。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.spatialRate_overdamped_ratio": {
+    "en": "In the 1D Kramers escape model with Parameters, the ratio of spatialRate(p, γ) to its overdamped asymptote ωb · tst(p) / γ tends to 1 as friction γ tends to infinity.",
+    "zh": "在带 Parameters 的一维 Kramers 逃逸模型中，空间扩散速率 spatialRate(p, γ) 与其过阻尼渐近式 ωb · tst(p) / γ 之比在摩擦系数 γ 趋于正无穷时趋于 1。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.spatialRate_to_smoluchowski": {
+    "en": "In the 1D Kramers escape model with Parameters under unit-mass Einstein diffusivity D(γ) = kT / γ, for any DiffusionControlled.SteadyExterior profile outside an absorbing sphere of strictly positive radius R with strictly positive bulk concentration and c(R) = 0, the ratio of spatialRate(p, γ) to the Smoluchowski uptake rate tends to ωb · tst(p) / (4 π R kT) as γ tends to infinity.",
+    "zh": "在单位质量 Einstein 扩散系数 D(γ) = kT / γ 下的带 Parameters 一维 Kramers 逃逸模型中，对半径 R 严格为正、体相浓度严格为正且满足 c(R) = 0 的吸收球外部任意稳态扩散解 DiffusionControlled.SteadyExterior，spatialRate(p, γ) 与 Smoluchowski 吸收速率之比在 γ 趋于正无穷时趋于 ωb · tst(p) / (4 π R kT)。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.energyRate_linear": {
+    "en": "In the 1D Kramers escape model with Parameters, the weak-friction energy-diffusion rate is linear in friction, satisfying energyRate(p, a · γ) = a · energyRate(p, γ) for all real a and γ.",
+    "zh": "在带 Parameters 的一维 Kramers 逃逸模型中，弱摩擦能量扩散速率对摩擦系数呈线性齐次性，即对任意实数 a 和 γ 满足 energyRate(p, a · γ) = a · energyRate(p, γ)。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.energyRate_hasDerivAt": {
+    "en": "In the 1D Kramers escape model with Parameters, the energy-diffusion rate energyRate(p) has constant derivative energySlope(p) at every real friction γ.",
+    "zh": "在带 Parameters 的一维 Kramers 逃逸模型中，能量扩散速率 energyRate(p) 在任意实数摩擦系数 γ 处均具有常导数 energySlope(p)。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.energyRate_strictMono": {
+    "en": "In the 1D Kramers escape model with Parameters, the energy-diffusion rate energyRate(p) is strictly increasing across all real frictions γ.",
+    "zh": "在带 Parameters 的一维 Kramers 逃逸模型中，能量扩散速率 energyRate(p) 在整个实数摩擦轴上严格递增。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.energyRate_weak_limit": {
+    "en": "In the 1D Kramers escape model with Parameters, the energy-diffusion rate energyRate(p, γ) tends to 0 as friction γ approaches 0 from above.",
+    "zh": "在带 Parameters 的一维 Kramers 逃逸模型中，能量扩散速率 energyRate(p, γ) 在摩擦系数 γ 从正侧趋于 0 时趋于 0。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.escapeRate_product": {
+    "en": "In the 1D Kramers series-interpolation escape model with Parameters, for every strictly positive friction γ, escapeRate(p, γ) equals energyRate(p, γ) · spatialRate(p, γ) / (energyRate(p, γ) + spatialRate(p, γ)).",
+    "zh": "在带 Parameters 的一维 Kramers 串联插值逃逸模型中，对任意严格正摩擦系数 γ，总逃逸速率 escapeRate(p, γ) 等于 energyRate(p, γ) · spatialRate(p, γ) / (energyRate(p, γ) + spatialRate(p, γ))。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.escapeRate_resistances": {
+    "en": "In the 1D Kramers series-interpolation escape model with Parameters, for every strictly positive friction γ, the reciprocal escape rate 1 / escapeRate(p, γ) equals the sum of resistances 1 / energyRate(p, γ) + 1 / spatialRate(p, γ).",
+    "zh": "在带 Parameters 的一维 Kramers 串联插值逃逸模型中，对任意严格正摩擦系数 γ，逃逸速率的倒数 1 / escapeRate(p, γ) 等于能量扩散阻力与空间扩散阻力之和 1 / energyRate(p, γ) + 1 / spatialRate(p, γ)。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.escapeRate_bounds": {
+    "en": "In the 1D Kramers series-interpolation escape model with Parameters, for every strictly positive friction γ, escapeRate(p, γ) is strictly positive, strictly less than min(energyRate(p, γ), spatialRate(p, γ)), and that minimum is strictly less than tst(p).",
+    "zh": "在带 Parameters 的一维 Kramers 串联插值逃逸模型中，对任意严格正摩擦系数 γ，escapeRate(p, γ) 严格为正、严格小于 min(energyRate(p, γ), spatialRate(p, γ))，且该较小值严格小于过渡态速率 tst(p)。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.escapeRate_weak_limits": {
+    "en": "In the 1D Kramers series-interpolation escape model with Parameters, as friction γ approaches 0 from above, escapeRate(p, γ) / energyRate(p, γ) tends to 1 and escapeRate(p, γ) tends to 0.",
+    "zh": "在带 Parameters 的一维 Kramers 串联插值逃逸模型中，当摩擦系数 γ 从正侧趋于 0 时，escapeRate(p, γ) / energyRate(p, γ) 趋于 1 且 escapeRate(p, γ) 趋于 0。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.escapeRate_strong_limits": {
+    "en": "In the 1D Kramers series-interpolation escape model with Parameters, as friction γ tends to infinity, escapeRate(p, γ) / spatialRate(p, γ) tends to 1 and escapeRate(p, γ) tends to 0.",
+    "zh": "在带 Parameters 的一维 Kramers 串联插值逃逸模型中，当摩擦系数 γ 趋于正无穷时，escapeRate(p, γ) / spatialRate(p, γ) 趋于 1 且 escapeRate(p, γ) 趋于 0。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.overdampedBridge_resistances": {
+    "en": "In the Kramers overdamped bridge interpolation with strictly positive constants a, b, and friction γ, the reciprocal rate 1 / overdampedBridge(a, b, γ) equals 1 / (a · γ) + γ / b.",
+    "zh": "在参数 a、b 与摩擦系数 γ 均严格为正的 Kramers 过阻尼桥接插值模型中，速率倒数 1 / overdampedBridge(a, b, γ) 等于 1 / (a · γ) + γ / b。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.overdampedBridge_product_bounds": {
+    "en": "In the Kramers overdamped bridge interpolation with strictly positive a, b, and γ, overdampedBridge(a, b, γ) equals (a γ) · (b / γ) / (a γ + b / γ) and lies strictly between 0 and min(a γ, b / γ).",
+    "zh": "在参数 a、b 与 γ 均严格为正的 Kramers 过阻尼桥接插值模型中，overdampedBridge(a, b, γ) 等于 (a γ) · (b / γ) / (a γ + b / γ)，且严格介于 0 与 min(a γ, b / γ) 之间。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.overdampedBridge_limits": {
+    "en": "In the Kramers overdamped bridge interpolation with strictly positive a and b, as γ approaches 0 from above the ratio to a γ tends to 1 while the rate tends to 0, and as γ tends to infinity the ratio to b / γ tends to 1 while the rate tends to 0.",
+    "zh": "在参数 a 与 b 均严格为正的 Kramers 过阻尼桥接插值模型中，当 γ 从正侧趋于 0 时速率与 a γ 之比趋于 1 且速率趋于 0，当 γ 趋于正无穷时速率与 b / γ 之比趋于 1 且速率趋于 0。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.turnoverAt_unique": {
+    "en": "In the Kramers friction-turnover framework, if a rate function f satisfies the strict stationary global maximum predicate TurnoverAt at both m and n, then m equals n.",
+    "zh": "在 Kramers 摩擦转折框架中，若速率函数 f 在 m 和 n 处均满足严格驻定全局极大值谓词 TurnoverAt，则必有 m = n。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.overdampedBridge_turnover": {
+    "en": "In the Kramers overdamped bridge interpolation with strictly positive parameters a and b, overdampedBridge(a, b) achieves a TurnoverAt strict stationary global maximum at γ = √(b / a).",
+    "zh": "在参数 a 与 b 均严格为正的 Kramers 过阻尼桥接插值模型中，overdampedBridge(a, b) 在 γ = √(b / a) 处取得满足 TurnoverAt 的严格驻定全局极大值。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.escapeRate_turnover": {
+    "en": "In the 1D Kramers series-interpolation escape model with Parameters, there exists a unique friction m at which the exact escapeRate(p) achieves a TurnoverAt strict stationary global maximum.",
+    "zh": "在带 Parameters 的一维 Kramers 串联插值逃逸模型中，存在唯一的摩擦系数 m 使精确逃逸速率 escapeRate(p) 取得满足 TurnoverAt 的严格驻定全局极大值。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.overdampedPeak_eq": {
+    "en": "In the 1D Kramers escape model with Parameters, the overdamped turnover friction overdampedPeak(p) equals √(ωb · tst(p) / energySlope(p)).",
+    "zh": "在带 Parameters 的一维 Kramers 逃逸模型中，过阻尼转折峰摩擦系数 overdampedPeak(p) 等于 √(ωb · tst(p) / energySlope(p))。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.escapeRate_peak_gt_overdamped": {
+    "en": "In the 1D Kramers escape model with Parameters, every friction m satisfying TurnoverAt for the exact escapeRate(p) is strictly greater than overdampedPeak(p).",
+    "zh": "在带 Parameters 的一维 Kramers 逃逸模型中，任意使精确逃逸速率 escapeRate(p) 满足 TurnoverAt 的峰值摩擦系数 m 都严格大于过阻尼峰值 overdampedPeak(p)。"
+  },
+  "ChemPaperLib.Kinetics.KramersEscape.escapeRate_turnover_gt_overdamped": {
+    "en": "In the 1D Kramers escape model with Parameters, there exists a unique friction m at which the exact escapeRate(p) satisfies TurnoverAt and lies strictly above overdampedPeak(p).",
+    "zh": "在带 Parameters 的一维 Kramers 逃逸模型中，存在唯一的摩擦系数 m 同时满足精确逃逸速率 escapeRate(p) 的 TurnoverAt 条件且严格大于 overdampedPeak(p)。"
+  },
+  "ChemPaperLib.Kinetics.EquilibriumFromKinetics.detailed_balance_iff_quotient": {
+    "en": "In the mass-action kinetic equilibrium model for a RatePair k and stoichiometric vectors α and β at any strictly positive concentration vector c, the forward and reverse elementary fluxes are equal if and only if the reaction quotient equals equilibriumConstant(k).",
+    "zh": "在基于质量作用的动力学平衡模型中，对任意 RatePair 速率对 k、化学计量向量 α 与 β 以及严格正浓度向量 c，正逆基元通量相等当且仅当反应商等于 equilibriumConstant(k)。"
+  },
+  "ChemPaperLib.Kinetics.EquilibriumFromKinetics.gibbs_at_detailed_balance": {
+    "en": "In the mass-action kinetic equilibrium model at a strictly positive concentration vector c obeying detailed balance for a RatePair k, the reaction Gibbs energy g + R T log(Q) vanishes if and only if g = -(R T) log(kf / kr).",
+    "zh": "在质量作用动力学平衡模型中，当严格正浓度向量 c 对速率对 RatePair k 满足细致平衡时，反应 Gibbs 能 g + R T log(Q) 为零当且仅当 g = -(R T) log(kf / kr)。"
+  },
+  "ChemPaperLib.Kinetics.EquilibriumFromKinetics.zero_gibbs_iff_detailed_balance": {
+    "en": "In the mass-action kinetic equilibrium model with strictly positive R, T, and concentration vector c, the reaction Gibbs energy formed from standardGibbs(R, T, equilibriumConstant(k)) plus R T log(Q) vanishes if and only if the forward and reverse elementary fluxes balance.",
+    "zh": "在 R、T 与浓度向量 c 均严格为正的质量作用动力学平衡模型中，由 standardGibbs(R, T, equilibriumConstant(k)) 加上 R T log(Q) 给出的反应 Gibbs 能为零，当且仅当正逆基元通量达到细致平衡。"
+  },
+  "ChemPaperLib.Kinetics.EquilibriumFromKinetics.gibbs_sign_trichotomy": {
+    "en": "In the mass-action kinetic equilibrium model for a RatePair k with strictly positive R and T, kr being strictly less than, equal to, or strictly greater than kf is equivalent to equilibriumConstant(k) being strictly greater than, equal to, or strictly less than 1, and in turn equivalent to standardGibbs being strictly negative, zero, or strictly positive.",
+    "zh": "在 R 与 T 严格为正的质量作用动力学平衡模型中，对速率对 RatePair k，kr 严格小于、等于或严格大于 kf 分别等价于平衡常数 K 严格大于、等于或严格小于 1，并进一步分别等价于标准 Gibbs 能 standardGibbs 严格为负、为零或严格为正。"
+  },
+  "ChemPaperLib.Kinetics.EquilibriumFromKinetics.reversal": {
+    "en": "In the mass-action kinetic equilibrium model, reversing a RatePair k by swapping kf and kr reciprocates equilibriumConstant(k) and negates standardGibbs(R, T, equilibriumConstant(k)) for all real R and T.",
+    "zh": "在质量作用动力学平衡模型中，交换速率对 RatePair k 的正向与逆向常数会使平衡常数取倒数，并使任意实数 R、T 下的标准 Gibbs 能变号。"
+  },
+  "ChemPaperLib.Kinetics.EquilibriumFromKinetics.composite_quotient": {
+    "en": "In the mass-action kinetic equilibrium model, the reaction quotient of a composite reaction whose reactant and product stoichiometries are summed over a finite step index set equals the product of the individual step reaction quotients for every concentration vector c.",
+    "zh": "在质量作用动力学平衡模型中，对任意浓度向量 c，由有限步骤化学计量向量相加得到的复合反应其反应商等于各分步反应商的连乘积。"
+  },
+  "ChemPaperLib.Kinetics.EquilibriumFromKinetics.composite_equilibrium": {
+    "en": "In the mass-action kinetic equilibrium model, if a finite family of elementary steps with RatePair parameters shares a common strictly positive detailed-balanced concentration vector c, then the composite reaction quotient equals the product of step equilibrium constants and its standardGibbs equals the sum of step standard Gibbs energies.",
+    "zh": "在质量作用动力学平衡模型中，若一组有限个带 RatePair 参数的基元步骤在共同严格正浓度向量 c 处同时满足细致平衡，则复合反应商等于各步平衡常数之积，且其标准 Gibbs 能等于各步标准 Gibbs 能之和。"
+  },
+  "ChemPaperLib.Kinetics.EquilibriumFromKinetics.wegscheider_lewis": {
+    "en": "In the mass-action kinetic equilibrium model, if a finite family of elementary steps is detailed-balanced at a common strictly positive concentration vector c and forms a stoichiometrically closed cycle with ∑ α = ∑ β, then the product of forward rate constants equals the product of reverse rate constants and the product of step equilibrium constants equals 1.",
+    "zh": "在质量作用动力学平衡模型中，若一组有限基元步骤在共同严格正浓度向量 c 处满足细致平衡且构成化学计量闭合循环（∑ α = ∑ β），则各步正向速率常数之积等于逆向速率常数之积，且各步平衡常数之积等于 1。"
+  },
+  "ChemPaperLib.Kinetics.EquilibriumFromKinetics.triangle_detailed_balance_iff": {
+    "en": "In the mass-action kinetic equilibrium model for a three-species unimolecular cycle with RatePair steps ab, bc, and ca, there exist strictly positive concentrations a, b, and c satisfying pairwise detailed balance if and only if ab.kf · bc.kf · ca.kf = ab.kr · bc.kr · ca.kr.",
+    "zh": "在三物种单分子循环的质量作用动力学平衡模型中，对三个速率对步骤 ab、bc、ca，存在满足两两细致平衡的严格正浓度 a、b、c 当且仅当 ab.kf · bc.kf · ca.kf = ab.kr · bc.kr · ca.kr。"
+  },
+  "ChemPaperLib.Kinetics.EquilibriumFromKinetics.first_order_balance_decay": {
+    "en": "In the reversible first-order kinetic equilibrium model, for any solution (A, B) of ReversibleFirstOrder.IsSolution under a RatePair k and every real time t, the deviation B(t) - equilibriumConstant(k) · A(t) equals (B(0) - equilibriumConstant(k) · A(0)) · exp(-(kf + kr) t).",
+    "zh": "在可逆一级动力学平衡模型中，对速率对 RatePair k 下的任意解 ReversibleFirstOrder.IsSolution (A, B) 与任意实时间 t，平衡偏离量 B(t) - equilibriumConstant(k) · A(t) 等于 (B(0) - equilibriumConstant(k) · A(0)) · exp(-(kf + kr) t)。"
+  },
+  "ChemPaperLib.Kinetics.EquilibriumFromKinetics.first_order_ratio_tendsto": {
+    "en": "In the reversible first-order kinetic equilibrium model, for any solution (A, B) of ReversibleFirstOrder.IsSolution under a RatePair k with strictly positive conserved total A(0) + B(0), the concentration ratio B(t) / A(t) tends to equilibriumConstant(k) as time t tends to infinity.",
+    "zh": "在可逆一级动力学平衡模型中，对速率对 RatePair k 下且守恒总量 A(0) + B(0) 严格为正的任意解 ReversibleFirstOrder.IsSolution (A, B)，浓度比 B(t) / A(t) 在时间 t 趋于正无穷时趋于平衡常数 equilibriumConstant(k)。"
+  },
+  "ChemPaperLib.Kinetics.RelaxationStability.steadyState_linearization": {
+    "en": "In the reaction-network relaxation stability model on a real normed space, if a production field F vanishes at a steady state x and has Fréchet derivative J at x, then the remainder F(x + h) - J(h) is little-o of h as the displacement h tends to 0.",
+    "zh": "在实赋范空间上的反应网络弛豫稳定性模型中，若产生率向量场 F 在稳态 x 处为零且在 x 处具有 Fréchet 导数 J，则当扰动 h 趋于 0 时余项 F(x + h) - J(h) 是 h 的高阶无穷小。"
+  },
+  "ChemPaperLib.Kinetics.RelaxationStability.linearized_stability_iff": {
+    "en": "In the reaction-network relaxation stability model, the linearized real system J *ᵥ · is locally asymptotically stable at 0 on the whole space if and only if every eigenvalue z in the complex spectrum of the complexified Jacobian J has strictly negative real part.",
+    "zh": "在反应网络弛豫稳定性模型中，实线性化系统 J *ᵥ · 在全空间上于原点局部渐近稳定，当且仅当复化 Jacobian 矩阵 J 的复谱中每个特征值 z 的实部均严格为负。"
+  },
+  "ChemPaperLib.Kinetics.RelaxationStability.hurwitz_exponential_decay": {
+    "en": "In the reaction-network relaxation stability model, if every complex eigenvalue of the real Jacobian J has strictly negative real part, then there exists a single strictly positive rate r such that exp(r t) · ‖exp(t J) v‖ tends to 0 as t tends to infinity for every real perturbation v.",
+    "zh": "在反应网络弛豫稳定性模型中，若实 Jacobian 矩阵 J 的所有复特征值实部均严格为负，则存在统一的严格正衰减率 r，使得对每个实扰动向量 v，exp(r t) · ‖exp(t J) v‖ 在 t 趋于正无穷时均趋于 0。"
+  },
+  "ChemPaperLib.Kinetics.RelaxationStability.positiveEigenvalue_growth": {
+    "en": "In the reaction-network relaxation stability model, if the complexified real Jacobian J has an eigenvalue z with strictly positive real part, then there exist a real perturbation v and strictly positive constant c such that c · exp(t · Re(z)) ≤ ‖exp(t J) v‖ for all real t and ‖exp(t J) v‖ diverges to infinity.",
+    "zh": "在反应网络弛豫稳定性模型中，若复化实 Jacobian 矩阵 J 存在实部严格为正的特征值 z，则存在实扰动向量 v 与严格正常数 c，使得对一切实数 t 有 c · exp(t · Re(z)) ≤ ‖exp(t J) v‖，且范数 ‖exp(t J) v‖ 在 t 趋于正无穷时发散至正无穷。"
+  },
+  "ChemPaperLib.Kinetics.RelaxationStability.spectrum_iff_quadratic": {
+    "en": "In the two-species planar reaction-network stability model, a complex number z lies in the spectrum of the complexified 2 × 2 real Jacobian J if and only if z² - tr(J) · z + det(J) = 0.",
+    "zh": "在二维平面反应网络稳定性模型中，复数 z 属于复化 2 × 2 实 Jacobian 矩阵 J 的谱，当且仅当 z² - tr(J) · z + det(J) = 0。"
+  },
+  "ChemPaperLib.Kinetics.RelaxationStability.routhHurwitz_iff": {
+    "en": "In the two-species planar reaction-network stability model, the Routh–Hurwitz inequalities tr(J) strictly negative and det(J) strictly positive hold if and only if every complex eigenvalue of J has strictly negative real part.",
+    "zh": "在二维平面反应网络稳定性模型中，Routh–Hurwitz 条件（tr(J) 严格为负且 det(J) 严格为正）成立，当且仅当 J 的每个复特征值实部均严格为负。"
+  },
+  "ChemPaperLib.Kinetics.RelaxationStability.planar_attraction_iff": {
+    "en": "In the two-species planar reaction-network stability model, the linearized real system J *ᵥ · is locally asymptotically stable at 0 on the whole plane if and only if tr(J) is strictly negative and det(J) is strictly positive.",
+    "zh": "在二维平面反应网络稳定性模型中，实线性化系统 J *ᵥ · 在全平面上于原点局部渐近稳定，当且仅当 tr(J) 严格为负且 det(J) 严格为正。"
+  },
+  "ChemPaperLib.Kinetics.RelaxationStability.frequency_pos": {
+    "en": "In the two-species planar reaction-network stability model, whenever the discriminant tr(J)² - 4 det(J) is strictly negative, the oscillation angular frequency frequency(J) is strictly positive.",
+    "zh": "在二维平面反应网络稳定性模型中，只要判别式 tr(J)² - 4 det(J) 严格为负，振荡角频率 frequency(J) 就严格为正。"
+  },
+  "ChemPaperLib.Kinetics.RelaxationStability.oscillatory_eigenvalues": {
+    "en": "In the two-species planar reaction-network stability model with strictly negative discriminant tr(J)² - 4 det(J), a complex number z belongs to the spectrum of J if and only if z equals tr(J) / 2 + i · frequency(J) or tr(J) / 2 - i · frequency(J).",
+    "zh": "在判别式 tr(J)² - 4 det(J) 严格为负的二维平面反应网络稳定性模型中，复数 z 属于 J 的谱当且仅当 z = tr(J) / 2 + i · frequency(J) 或 z = tr(J) / 2 - i · frequency(J)。"
+  },
+  "ChemPaperLib.Kinetics.RelaxationStability.dampedSolution_initial": {
+    "en": "In the two-species planar oscillatory relaxation model, the closed-form damped solution dampedSolution(J, v, t) satisfies the initial condition dampedSolution(J, v, 0) = v for every Jacobian J and initial vector v.",
+    "zh": "在二维平面振荡弛豫模型中，对任意 Jacobian 矩阵 J 与初值向量 v，闭式阻尼解 dampedSolution(J, v, t) 满足初值条件 dampedSolution(J, v, 0) = v。"
+  },
+  "ChemPaperLib.Kinetics.RelaxationStability.dampedSolution_hasDerivAt": {
+    "en": "In the two-species planar oscillatory relaxation model with strictly negative discriminant tr(J)² - 4 det(J), dampedSolution(J, v) has time derivative J *ᵥ dampedSolution(J, v, t) at every real time t.",
+    "zh": "在判别式 tr(J)² - 4 det(J) 严格为负的二维平面振荡弛豫模型中，dampedSolution(J, v) 在任意实时间 t 处的导数均为 J *ᵥ dampedSolution(J, v, t)。"
+  },
+  "ChemPaperLib.Kinetics.RelaxationStability.dampedSolution_eq_exponential": {
+    "en": "In the two-species planar oscillatory relaxation model with strictly negative discriminant tr(J)² - 4 det(J), dampedSolution(J, v, t) equals the real matrix-exponential action exp(t J) v for every initial perturbation v and real time t.",
+    "zh": "在判别式 tr(J)² - 4 det(J) 严格为负的二维平面振荡弛豫模型中，对任意初始扰动 v 与实时间 t，闭式解 dampedSolution(J, v, t) 等于实矩阵指数作用 exp(t J) v。"
+  },
+  "ChemPaperLib.Kinetics.RelaxationStability.dampedSolution_envelope": {
+    "en": "In the two-species planar oscillatory relaxation model with strictly negative trace tr(J), the decay rate -tr(J) / 2 is strictly positive, ‖dampedSolution(J, v, t)‖ ≤ exp(tr(J) / 2 · t) · (‖v‖ + ‖quadrature(J, v)‖) for all real t, and the envelope exp(tr(J) / 2 · t) tends to 0 as t tends to infinity.",
+    "zh": "在迹 tr(J) 严格为负的二维平面振荡弛豫模型中，衰减率 -tr(J) / 2 严格为正，对一切实数 t 满足 ‖dampedSolution(J, v, t)‖ ≤ exp(tr(J) / 2 · t) · (‖v‖ + ‖quadrature(J, v)‖)，且指数包络 exp(tr(J) / 2 · t) 在 t 趋于正无穷时趋于 0。"
+  },
+  "ChemPaperLib.Kinetics.RelaxationStability.oscillation_period": {
+    "en": "In the two-species planar oscillatory relaxation model with strictly negative discriminant tr(J)² - 4 det(J), the envelope-free motion oscillation(J, v) is periodic with period 2 π / frequency(J) for every initial vector v.",
+    "zh": "在判别式 tr(J)² - 4 det(J) 严格为负的二维平面振荡弛豫模型中，对任意初始向量 v，去除包络后的振荡部分 oscillation(J, v) 以 2 π / frequency(J) 为周期。"
+  },
+  "ChemPaperLib.Kinetics.RelaxationStability.dampedSolution_halfPeriods": {
+    "en": "In the two-species planar oscillatory relaxation model with strictly negative discriminant tr(J)² - 4 det(J), the half-period sampling times n π / frequency(J) diverge to infinity and at every natural number n the state dampedSolution(J, v, n π / frequency(J)) equals (exp(tr(J) / 2 · n π / frequency(J)) · (-1)ⁿ) • v.",
+    "zh": "在判别式 tr(J)² - 4 det(J) 严格为负的二维平面振荡弛豫模型中，半周期采样时刻 n π / frequency(J) 趋于正无穷，且对每个自然数 n 有 dampedSolution(J, v, n π / frequency(J)) = (exp(tr(J) / 2 · n π / frequency(J)) · (-1)ⁿ) • v。"
+  },
+  "ChemPaperLib.Kinetics.RelaxationStability.dampedSolution_lateZeros": {
+    "en": "In the two-species planar oscillatory relaxation model with strictly negative discriminant tr(J)² - 4 det(J), for every initial perturbation v, species component i, and real time T, there exists a time t strictly greater than T at which the i-th component of dampedSolution(J, v, t) equals 0.",
+    "zh": "在判别式 tr(J)² - 4 det(J) 严格为负的二维平面振荡弛豫模型中，对任意初始扰动 v、物种分量 i 与实时间 T，均存在严格大于 T 的时刻 t 使 dampedSolution(J, v, t) 的第 i 个分量为 0。"
+  },
+  "ChemPaperLib.Kinetics.RelaxationStability.pair_production": {
+    "en": "In the reversible unimolecular pair reaction-network model under ReversibleFirstOrder.ModelAssumptions M, the mass-action production vector field at every planar state x equals pairJacobian(M) *ᵥ x.",
+    "zh": "在 ReversibleFirstOrder.ModelAssumptions M 下的可逆单分子对反应网络模型中，任意平面状态 x 处的质量作用产生率向量场精确等于 pairJacobian(M) *ᵥ x。"
+  },
+  "ChemPaperLib.Kinetics.RelaxationStability.pair_production_hasFDerivAt": {
+    "en": "In the reversible unimolecular pair reaction-network model under ReversibleFirstOrder.ModelAssumptions M, the mass-action production field has Fréchet derivative equal to the continuous linear map induced by pairJacobian(M) at every planar state x.",
+    "zh": "在 ReversibleFirstOrder.ModelAssumptions M 下的可逆单分子对反应网络模型中，质量作用产生率向量场在任意平面状态 x 处的 Fréchet 导数均为 pairJacobian(M) 诱导的连续线性映射。"
+  },
+  "ChemPaperLib.Kinetics.RelaxationStability.pair_detailedBalance": {
+    "en": "In the reversible unimolecular pair reaction-network model under ReversibleFirstOrder.ModelAssumptions M, for every strictly positive conserved total C, the equilibrium point ReversibleFirstOrder.equilibrium(M, C) satisfies detailed balance for reversiblePair.",
+    "zh": "在 ReversibleFirstOrder.ModelAssumptions M 下的可逆单分子对反应网络模型中，对任意严格正守恒总量 C，平衡点 ReversibleFirstOrder.equilibrium(M, C) 满足 reversiblePair 的细致平衡条件。"
+  },
+  "ChemPaperLib.Kinetics.RelaxationStability.pair_stoichiometric_relaxation": {
+    "en": "In the reversible unimolecular pair reaction-network model under ReversibleFirstOrder.ModelAssumptions M, pairJacobian(M) has trace -(M.kf + M.kr), determinant 0, strictly positive relaxation rate M.kf + M.kr, and maps every fixed-total perturbation v with v₀ + v₁ = 0 to -(M.kf + M.kr) • v.",
+    "zh": "在 ReversibleFirstOrder.ModelAssumptions M 下的可逆单分子对反应网络模型中，pairJacobian(M) 的迹为 -(M.kf + M.kr)、行列式为 0、弛豫速率 M.kf + M.kr 严格为正，且对任意满足 v₀ + v₁ = 0 的守恒总量扰动 v 作用为 -(M.kf + M.kr) • v。"
+  },
+  "ChemPaperLib.Kinetics.RelaxationStability.pair_fixedTotal_trajectory": {
+    "en": "In the reversible unimolecular pair reaction-network model under ReversibleFirstOrder.ModelAssumptions M, any perturbation v with v₀ + v₁ = 0 evolves under the matrix exponential exp(t · pairJacobian(M)) as exp(-(M.kf + M.kr) t) • v for all real t.",
+    "zh": "在 ReversibleFirstOrder.ModelAssumptions M 下的可逆单分子对反应网络模型中，对任意满足 v₀ + v₁ = 0 的扰动 v 与任意实时间 t，矩阵指数演化 exp(t · pairJacobian(M)) v 等于单一实指数衰减 exp(-(M.kf + M.kr) t) • v。"
+  },
+  "ChemPaperLib.Kinetics.RelaxationStability.detailedBalance_dissipation": {
+    "en": "In the reversible unimolecular pair reaction-network model under ReversibleFirstOrder.ModelAssumptions M at any detailed-balanced state x, the equilibrium-weighted quadratic dissipation form equals -(M.kf · x₀) · (v₀ / x₀ - v₁ / x₁)² and is nonpositive (≤ 0) for every planar perturbation v.",
+    "zh": "在 ReversibleFirstOrder.ModelAssumptions M 下的可逆单分子对反应网络模型中，在任意细致平衡态 x 处，对每个平面扰动 v，平衡态加权二次耗散型等于 -(M.kf · x₀) · (v₀ / x₀ - v₁ / x₁)² 且非正（≤ 0）。"
+  },
+  "ChemPaperLib.Kinetics.RelaxationStability.pair_spectrum_real_nonpositive": {
+    "en": "In the reversible unimolecular pair reaction-network model under ReversibleFirstOrder.ModelAssumptions M, if a detailed-balanced state x exists, then every complex eigenvalue z of pairJacobian(M) is real (z.im = 0) and nonpositive (z.re ≤ 0).",
+    "zh": "在 ReversibleFirstOrder.ModelAssumptions M 下的可逆单分子对反应网络模型中，若存在细致平衡态 x，则 pairJacobian(M) 的每个复特征值 z 均为实数（z.im = 0）且非正（z.re ≤ 0）。"
+  },
+  "ChemPaperLib.Kinetics.RRKMRate.microRate_below": {
+    "en": "In the RRKM microcanonical rate model, for every energy E strictly below the reaction barrier, microRate equals 0.",
+    "zh": "在 RRKM 微正则速率模型中，对任意严格低于反应势垒的能量 E，微正则速率 microRate 等于 0。"
+  },
+  "ChemPaperLib.Kinetics.RRKMRate.microRate_above": {
+    "en": "In the RRKM microcanonical rate model, for every energy E at or above the reaction barrier (barrier ≤ E), microRate equals stateSum(ts, E - barrier) / (h · rho(E)).",
+    "zh": "在 RRKM 微正则速率模型中，对任意不低于反应势垒的能量 E（barrier ≤ E），微正则速率 microRate 等于 stateSum(ts, E - barrier) / (h · rho(E))。"
+  },
+  "ChemPaperLib.Kinetics.RRKMRate.microRate_at_threshold": {
+    "en": "In the RRKM microcanonical rate model, microRate vanishes identically at the threshold energy E = barrier.",
+    "zh": "在 RRKM 微正则速率模型中，微正则速率 microRate 在阈值能量 E = barrier 处恒等于 0。"
+  },
+  "ChemPaperLib.Kinetics.RRKMRate.stateSum_pos": {
+    "en": "In the RRKM microcanonical rate model, if the transition-state density ts is continuous and strictly positive on strictly positive energies, then the cumulative state sum stateSum(ts, x) is strictly positive for every strictly positive excess energy x.",
+    "zh": "在 RRKM 微正则速率模型中，若过渡态态密度 ts 连续且在严格正能量上严格为正，则对任意严格正的过剩能量 x，累积态数 stateSum(ts, x) 严格为正。"
+  },
+  "ChemPaperLib.Kinetics.RRKMRate.microRate_pos": {
+    "en": "In the RRKM microcanonical rate model, if Planck's constant h is strictly positive, ts is continuous and strictly positive on strictly positive energies, and rho(E) is strictly positive at an energy E strictly above barrier, then microRate at E is strictly positive.",
+    "zh": "在 RRKM 微正则速率模型中，若 Planck 常数 h 严格为正、过渡态态密度 ts 连续且在严格正能量上严格为正，且在严格高于势垒的能量 E 处反应物态密度 rho(E) 严格为正，则 E 处的 microRate 严格为正。"
+  },
+  "ChemPaperLib.Kinetics.RRKMRate.microRate_monotone_of_log_slopes": {
+    "en": "In the RRKM microcanonical rate model, if h is strictly positive, ts is continuous and strictly positive on strictly positive energies, rho is strictly positive on (barrier, ∞), and both log(stateSum(ts, E - barrier)) and log(rho(E)) are differentiable on (barrier, ∞) with the derivative of log(rho) ≤ the derivative of log(stateSum), then microRate is monotonically nondecreasing on the open ray (barrier, ∞).",
+    "zh": "在 RRKM 微正则速率模型中，若 h 严格为正、ts 连续且在严格正能量上严格为正、rho 在开区间 (barrier, ∞) 上严格为正，且 log(stateSum(ts, E - barrier)) 与 log(rho(E)) 在 (barrier, ∞) 上均可微并满足 log(rho) 的导数 ≤ log(stateSum) 的导数，则 microRate 在开射线 (barrier, ∞) 上单调不减。"
+  },
+  "ChemPaperLib.Kinetics.RRKMRate.harmonic_stateSum": {
+    "en": "In the classical harmonic RRKM model for n + 1 transition-state modes with energy quanta ts, the cumulative state sum stateSum(harmonicDensity n ts, x) equals x^(n + 1) / ((n + 1)! · ∏_i ts_i) for every real x.",
+    "zh": "在含 n + 1 个能量量子为 ts 的经典谐振子 RRKM 模型中，对任意实数 x，过渡态累积态数 stateSum(harmonicDensity n ts, x) 等于 x^(n + 1) / ((n + 1)! · ∏_i ts_i)。"
+  },
+  "ChemPaperLib.Kinetics.RRKMRate.harmonic_rate_eq": {
+    "en": "In the classical harmonic RRKM model with n + 2 reactant modes and n + 1 transition-state modes, for strictly positive barrier and every energy E with barrier ≤ E, harmonicRate equals harmonicPrefactor(r, t, h) · (1 - barrier / E)^(n + 1).",
+    "zh": "在含 n + 2 个反应物模式与 n + 1 个过渡态模式的经典谐振子 RRKM 模型中，当势垒 barrier 严格为正且 barrier ≤ E 时，harmonicRate 等于 harmonicPrefactor(r, t, h) · (1 - barrier / E)^(n + 1)。"
+  },
+  "ChemPaperLib.Kinetics.RRKMRate.harmonic_strictMono": {
+    "en": "In the classical harmonic RRKM model with strictly positive reactant and transition-state mode quanta, Planck constant h, and barrier, harmonicRate is strictly increasing on the closed reactive ray [barrier, ∞).",
+    "zh": "在反应物与过渡态模式量子、Planck 常数 h 以及势垒 barrier 均严格为正的经典谐振子 RRKM 模型中，harmonicRate 在闭反应能射线 [barrier, ∞) 上严格递增。"
+  },
+  "ChemPaperLib.Kinetics.RRKMRate.harmonic_lt_prefactor": {
+    "en": "In the classical harmonic RRKM model with strictly positive mode quanta, Planck constant h, and barrier, for every energy E with barrier ≤ E, harmonicRate is strictly less than harmonicPrefactor(r, t, h).",
+    "zh": "在模式量子、Planck 常数 h 与势垒 barrier 均严格为正的经典谐振子 RRKM 模型中，对一切满足 barrier ≤ E 的能量 E，harmonicRate 严格小于 harmonicPrefactor(r, t, h)。"
+  },
+  "ChemPaperLib.Kinetics.RRKMRate.harmonic_high_energy_limit": {
+    "en": "In the classical harmonic RRKM model with strictly positive barrier, harmonicRate tends to harmonicPrefactor(r, t, h) as energy E tends to infinity.",
+    "zh": "在势垒 barrier 严格为正的经典谐振子 RRKM 模型中，harmonicRate 在能量 E 趋于正无穷时趋于高频极限 harmonicPrefactor(r, t, h)。"
+  },
+  "ChemPaperLib.Kinetics.RRKMRate.partition_pos": {
+    "en": "In the RRKM canonical thermal-averaging model, if a density of states rho is strictly positive on strictly positive energies and its Boltzmann-weighted density is integrable on (0, ∞), then its canonical partition function partition(rho, beta) is strictly positive.",
+    "zh": "在 RRKM 正则热平均模型中，若态密度 rho 在严格正能量上严格为正且其 Boltzmann 加权密度在 (0, ∞) 上可积，则其正则配分函数 partition(rho, beta) 严格为正。"
+  },
+  "ChemPaperLib.Kinetics.RRKMRate.boltzmann_stateSum": {
+    "en": "In the RRKM canonical thermal-averaging model, for strictly positive inverse temperature beta and measurable nonnegative density ts on (0, ∞) whose Boltzmann weight is integrable on (0, ∞), the Boltzmann weight of stateSum(ts) is integrable on (0, ∞) and partition(stateSum(ts), beta) equals partition(ts, beta) / beta.",
+    "zh": "在 RRKM 正则热平均模型中，若逆温度 beta 严格为正、可测态密度 ts 在 (0, ∞) 上非负且其 Boltzmann 权重在 (0, ∞) 上可积，则累积态数 stateSum(ts) 的 Boltzmann 权重在 (0, ∞) 上也可积，且 partition(stateSum(ts), beta) 等于 partition(ts, beta) / beta。"
+  },
+  "ChemPaperLib.Kinetics.RRKMRate.boltzmann_stateSum_at_temperature": {
+    "en": "Under RRKMRate.ModelAssumptions p, the canonical Boltzmann integral of the transition-state stateSum at inverse temperature beta(p) = (k_B T)⁻¹ equals p.kB · p.T · partition(p.ts, beta(p)).",
+    "zh": "在 RRKMRate.ModelAssumptions p 下，过渡态累积态数 stateSum 在逆温度 beta(p) = (k_B T)⁻¹ 处的正则 Boltzmann 积分等于 p.kB · p.T · partition(p.ts, beta(p))。"
+  },
+  "ChemPaperLib.Kinetics.RRKMRate.thermal_rate_eq_tst": {
+    "en": "Under RRKMRate.ModelAssumptions p, the canonically averaged RRKM thermalRate(p) equals the tight-transition-state Eyring rate (p.kB · p.T / p.h) · (partition(p.ts, beta(p)) / partition(p.rho, beta(p))) · exp(-p.barrier / (p.kB · p.T)).",
+    "zh": "在 RRKMRate.ModelAssumptions p 下，正则热平均 RRKM 速率 thermalRate(p) 精确等于紧过渡态 Eyring 速率 (p.kB · p.T / p.h) · (partition(p.ts, beta(p)) / partition(p.rho, beta(p))) · exp(-p.barrier / (p.kB · p.T))。"
+  },
+  "ChemPaperLib.Kinetics.RRKMRate.collisionRate_eq_lindemann": {
+    "en": "In the RRKM energy-resolved bath-collision model, for strictly positive microcanonical rate k, strictly positive collision coefficient omega, and any bath concentration M, collisionRate(k, omega, M) equals LindemannFalloff.effectiveRate with equal activation and deactivation coefficients omega and unimolecular rate k.",
+    "zh": "在 RRKM 能量分辨热浴碰撞模型中，对严格正微正则速率 k、严格正碰撞系数 omega 与任意热浴浓度 M，collisionRate(k, omega, M) 等于激活与失活系数均为 omega、单分子速率为 k 时的 LindemannFalloff.effectiveRate。"
+  },
+  "ChemPaperLib.Kinetics.RRKMRate.collisionRate_limit": {
+    "en": "In the RRKM energy-resolved bath-collision model, for strictly positive microcanonical rate k and strictly positive collision coefficient omega, collisionRate(k, omega, M) tends to k as bath concentration M tends to infinity.",
+    "zh": "在 RRKM 能量分辨热浴碰撞模型中，对严格正微正则速率 k 与严格正碰撞系数 omega，collisionRate(k, omega, M) 在热浴浓度 M 趋于正无穷时趋于 k。"
+  },
+  "ChemPaperLib.Kinetics.RRKMRate.unimolecular_le_thermal": {
+    "en": "Under RRKMRate.ModelAssumptions p, for every strictly positive collision coefficient omega and bath concentration M, the collision-limited unimolecularRate(p, omega, M) is at most (≤) the high-pressure thermalRate(p).",
+    "zh": "在 RRKMRate.ModelAssumptions p 下，对任意严格正碰撞系数 omega 与热浴浓度 M，碰撞受限单分子速率 unimolecularRate(p, omega, M) 不超过（≤）高压热平均速率 thermalRate(p)。"
+  },
+  "ChemPaperLib.Kinetics.RRKMRate.unimolecular_high_pressure_limit": {
+    "en": "Under RRKMRate.ModelAssumptions p, for every strictly positive collision coefficient omega, the canonically averaged unimolecularRate(p, omega, M) tends to thermalRate(p) as bath concentration M tends to infinity.",
+    "zh": "在 RRKMRate.ModelAssumptions p 下，对任意严格正碰撞系数 omega，正则平均单分子速率 unimolecularRate(p, omega, M) 在热浴浓度 M 趋于正无穷时趋于高压热平均速率 thermalRate(p)。"
+  },
+  "ChemPaperLib.Kinetics.RRKMRate.modelAssumptions_nonempty": {
+    "en": "In the RRKM rate model, the ModelAssumptions record is nonempty, certifying that its positivity, continuity, measurability, and Boltzmann-integrability hypotheses are jointly satisfiable.",
+    "zh": "在 RRKM 速率模型中，参数记录 ModelAssumptions 非空，证明其正性、连续性、可测性与 Boltzmann 可积性假设可同时满足。"
+  }
+}

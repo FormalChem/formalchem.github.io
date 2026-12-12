@@ -938,5 +938,635 @@
  },
  "M4-W18-Planarity": {
   "title": "组合平面性：Euler 界、细分障碍与直线嵌入"
+ },
+ "M5-W19-PerturbationSeries": {
+  "title": "非简并 Rayleigh-Schrodinger 微扰级数"
+ },
+ "M5-W19-GaussianChainSpring": {
+  "title": "高斯链的熵弹性"
+ },
+ "M5-W19-BrillouinTheorem": {
+  "title": "Hartree-Fock 参考态的 Brillouin 定理"
+ },
+ "M5-W19-BubbleDewPoint": {
+  "title": "理想混合物的泡点与露点"
+ },
+ "M5-W19-DetailedBalance": {
+  "title": "细致平衡与连续时间马尔可夫链的收敛"
+ },
+ "M5-W19-NernstPlanck": {
+  "title": "Nernst-Planck 输运与迁移数"
+ },
+ "M5-W19-IsingChain": {
+  "title": "一维 Ising 模型、转移矩阵与相变的缺失"
+ },
+ "M5-W19-BrownianLangevin": {
+  "title": "Langevin 动力学、Einstein 关系与 Stokes-Einstein 扩散系数"
+ },
+ "M5-W19-AdjacencySpectrum": {
+  "title": "分子邻接矩阵的谱半径界"
+ },
+ "M5-W19-PointGroupOperations": {
+  "title": "作为正交变换的点群操作"
+ },
+ "M5-W19-HeatCapacityRelations": {
+  "title": "热容关系与等温压缩系数恒等式"
+ },
+ "M5-W19-SymmetricMonoidalNetworks": {
+  "title": "开放反应网络的对称幺半群范畴"
+ },
+ "M5-W19-GouyChapman": {
+  "title": "Gouy-Chapman 扩散层与 Grahame 方程"
+ },
+ "M5-W19-LindemannFalloff": {
+  "title": "单分子反应的 Lindemann-Hinshelwood 压力下降"
+ },
+ "M5-W19-PlaceInvariants": {
+  "title": "库所不变量与守恒物种池"
+ },
+ "M5-W19-ReversibleFirstOrder": {
+  "title": "可逆一级反应与趋近平衡"
+ },
+ "M5-W20-RadiusOfGyration": {
+  "title": "理想链的回转半径"
+ },
+ "M5-W20-EinsteinSolid": {
+  "title": "Einstein 固体、谐振子配分函数与 Dulong-Petit 极限"
+ },
+ "M5-W20-GibbsHelmholtz": {
+  "title": "Helmholtz 势和 Gibbs 势的 Gibbs-Helmholtz 方程"
+ },
+ "M5-W20-TInvariants": {
+  "title": "Petri 网的状态方程与 T 不变量"
+ },
+ "M5-W20-SignalFlowGraphs": {
+  "title": "信号流图与控制论中的范畴框架"
+ },
+ "M5-W20-LaSalle": {
+  "title": "Lyapunov 函数与 LaSalle 不变性原理"
+ },
+ "M5-W20-BendixsonDulac": {
+  "title": "平面流的 Bendixson-Dulac 否定判据"
+ },
+ "M5-W20-KamkeComparison": {
+  "title": "协作系统的 Kamke 比较定理"
+ },
+ "M5-W20-ContaminantTransport": {
+  "title": "污染物在平流-弥散输运中的阻滞"
+ },
+ "M5-W20-MineralDissolution": {
+  "title": "矿物溶解的过渡态理论"
+ },
+ "M5-W20-FugacityModel": {
+  "title": "环境各室间的平衡逸度分配"
+ },
+ "M5-W20-WeylInequalities": {
+  "title": "Hermite 特征值扰动的 Weyl 不等式"
+ },
+ "M5-W20-EnzymeInhibition": {
+  "title": "竞争性与非竞争性酶抑制"
+ },
+ "M5-W20-SolidStateDiffusion": {
+  "title": "固体中的菲克定律与扩散系数"
+ },
+ "M5-W20-LowdinOrthogonalization": {
+  "title": "非正交轨道的 Lowdin 对称正交化"
+ },
+ "M5-W20-GaussianIntegrals": {
+  "title": "高斯乘积定理与 Boys 积分求值"
+ },
+ "M5-W21-TermSymbols": {
+  "title": "原子谱项符号、Russell-Saunders 耦合与 Hund 规则"
+ },
+ "M5-W21-BellEvansPolanyi": {
+  "title": "贝尔-埃文斯-波拉尼线性自由能关系"
+ },
+ "M5-W21-FluorescenceAnisotropy": {
+  "title": "稳态荧光各向异性与 Perrin 方程"
+ },
+ "M5-W21-CanonicalLabelling": {
+  "title": "规范标号与 Morgan 算法"
+ },
+ "M5-W21-RamanScattering": {
+  "title": "拉曼散射、Stokes 与反 Stokes 比以及极化率选择定则"
+ },
+ "M5-W21-FranckCondon": {
+  "title": "Franck-Condon 因子、竖直跃迁与反射原理"
+ },
+ "M5-W21-CarnotTheorems": {
+  "title": "任意工质循环热机的 Carnot 界限"
+ },
+ "M5-W21-TransientDiffusion": {
+  "title": "有限源的瞬态扩散"
+ },
+ "M5-W21-PlanckRadiation": {
+  "title": "光子气、Planck 谱与 Stefan-Boltzmann 定律"
+ },
+ "M5-W21-ColligativeProperties": {
+  "title": "由溶剂化学势相等导出的依数性质"
+ },
+ "M5-W21-TwoLevelRabi": {
+  "title": "二能级拉比振荡与旋转波近似"
+ },
+ "M5-W21-SlaterCondonRules": {
+  "title": "行列式之间矩阵元的 Slater-Condon 规则"
+ },
+ "M5-W21-StructureFactor": {
+  "title": "对分布函数、结构因子与压缩系数求和规则"
+ },
+ "M5-W21-AlkaneIsomers": {
+  "title": "用循环指标计数烷烃构造异构体"
+ },
+ "M5-W21-StochasticSimulation": {
+  "title": "Gillespie 随机模拟算法与化学主方程"
+ },
+ "M5-W21-HartmanGrobman": {
+  "title": "Hartman-Grobman 线性化定理"
+ },
+ "M5-W22-ValenceConstraints": {
+  "title": "配位数、度界与分子式约束"
+ },
+ "M5-W22-ParallelReactions": {
+  "title": "平行竞争反应与产物支化选择性"
+ },
+ "M5-W22-SecondOrderRateLaws": {
+  "title": "二阶速率定律与浓度倒数的线性关系"
+ },
+ "M5-W22-FilmTheory": {
+  "title": "双膜理论与总传质系数"
+ },
+ "M5-W22-DryingKinetics": {
+  "title": "恒速与降速干燥阶段"
+ },
+ "M5-W22-EntropyProduction": {
+  "title": "局域熵产生与最小熵产生原理"
+ },
+ "M5-W22-DepositionVelocity": {
+  "title": "干沉降速度与污染物去除"
+ },
+ "M5-W22-GasParticlePartitioning": {
+  "title": "半挥发性有机物的气-粒分配"
+ },
+ "M5-W22-CollatzWielandt": {
+  "title": "Collatz-Wielandt 公式与谱半径界"
+ },
+ "M5-W22-DecoratedCospans": {
+  "title": "作为开放系统语法的装饰 cospan"
+ },
+ "M5-W22-DonnanEquilibrium": {
+  "title": "Donnan 膜平衡"
+ },
+ "M5-W22-Brusselator": {
+  "title": "Brusselator 稳态稳定性与 Hopf 起始"
+ },
+ "M5-W22-SaddleNodeBifurcation": {
+  "title": "鞍结分岔的标准形"
+ },
+ "M5-W22-ClebschGordan": {
+  "title": "Clebsch-Gordan 级数与角动量的合成"
+ },
+ "M5-W22-AlgebraicConnectivity": {
+  "title": "代数连通度与 Fiedler 不等式"
+ },
+ "M5-W22-LotkaVolterra": {
+  "title": "Lotka-Volterra 平面系统：首次积分与中心"
+ },
+ "M5-W23-SurfaceCatalysis": {
+  "title": "Campbell 速率控制度与微观动力学灵敏度求和"
+ },
+ "M5-W23-KineticIsotopeEffect": {
+  "title": "由过渡态配分函数得到的 Bigeleisen 动力学同位素效应理论"
+ },
+ "M5-W23-ActivationVolume": {
+  "title": "活化体积与速率常数的压力依赖"
+ },
+ "M5-W23-PointDefects": {
+  "title": "晶体中的点缺陷平衡"
+ },
+ "M5-W23-ScheilSolidification": {
+  "title": "沙伊尔凝固与溶质偏析"
+ },
+ "M5-W23-PersistenceLength": {
+  "title": "蠕虫状链的持久长度"
+ },
+ "M5-W23-DepletionInteraction": {
+  "title": "胶体-聚合物混合物中的耗尽相互作用"
+ },
+ "M5-W23-AdditionTheorem": {
+  "title": "球谐函数加法定理与 Unsold 定理"
+ },
+ "M5-W23-CircularDichroism": {
+  "title": "圆二色性、旋转强度与 Kuhn 不对称因子"
+ },
+ "M5-W23-TwoLevelSystem": {
+  "title": "二能级系统、Schottky 反常与负温度"
+ },
+ "M5-W23-EnsembleEquivalence": {
+  "title": "微正则系综与正则系综的等价性"
+ },
+ "M5-W23-FreeEnergyPerturbation": {
+  "title": "自由能微扰与热力学积分"
+ },
+ "M5-W23-MolecularSpanningTrees": {
+  "title": "分子骨架的矩阵-树定理"
+ },
+ "M5-W23-ConnectivityIndex": {
+  "title": "Randic 连通性指标及其界"
+ },
+ "M5-W23-SurfaceDiffusion": {
+  "title": "作为随机行走的表面扩散"
+ },
+ "M5-W24-MaxwellConstruction": {
+  "title": "Maxwell 等面积构造与气液共存"
+ },
+ "M5-W24-VirialExpansion": {
+  "title": "位力状态方程与第二位力系数"
+ },
+ "M5-W24-JouleThomson": {
+  "title": "Joule-Thomson 膨胀与反转曲线"
+ },
+ "M5-W24-ActivityCoefficientsDebyeHuckel": {
+  "title": "扩展 Debye-Huckel 有限离子尺寸活度校正"
+ },
+ "M5-W24-AdiabaticReactor": {
+  "title": "绝热能量平衡与稳态多重性"
+ },
+ "M5-W24-AxialDispersion": {
+  "title": "轴向弥散模型及其停留时间方差"
+ },
+ "M5-W24-MembraneSeparation": {
+  "title": "膜气体分离的溶解-扩散模型"
+ },
+ "M5-W24-TikhonovReduction": {
+  "title": "Tikhonov 奇异摄动与边界层"
+ },
+ "M5-W24-KohlrauschConductivity": {
+  "title": "Kohlrausch 定律与 Debye-Huckel-Onsager 极限定律"
+ },
+ "M5-W24-WarburgImpedance": {
+  "title": "半无限扩散的 Warburg 阻抗"
+ },
+ "M5-W24-KohlerActivation": {
+  "title": "云滴活化的 Kohler 理论"
+ },
+ "M5-W24-LogarithmicNorm": {
+  "title": "线性演化的对数范数界"
+ },
+ "M5-W24-KramersEscape": {
+  "title": "Kramers 逃逸速率与摩擦转折"
+ },
+ "M5-W24-MadelungLattice": {
+  "title": "马德隆求和与离子晶格稳定性"
+ },
+ "M5-W24-ClassicalNucleation": {
+  "title": "经典成核理论与临界核"
+ },
+ "M5-W25-DLVOColloids": {
+  "title": "德贾金-朗道-费尔韦-奥弗比克胶体稳定性"
+ },
+ "M5-W25-OnsagerNematic": {
+  "title": "各向同性-向列相转变的昂萨格理论"
+ },
+ "M5-W25-ManningCondensation": {
+  "title": "聚电解质上的曼宁反离子凝聚"
+ },
+ "M5-W25-LaserGain": {
+  "title": "激光增益、粒子数反转与阈值条件"
+ },
+ "M5-W25-SpinEcho": {
+  "title": "自旋回波、静态去相位的重聚与横向弛豫"
+ },
+ "M5-W25-MoessbauerEffect": {
+  "title": "Moessbauer 效应、无反冲分数与同质异能位移"
+ },
+ "M5-W25-LineShapeTheory": {
+  "title": "Kubo 线型理论、相关函数与运动变窄"
+ },
+ "M5-W25-FermiGas": {
+  "title": "理想 Fermi 气体、Fermi 能与 Sommerfeld 热容"
+ },
+ "M5-W25-ThermalDesorption": {
+  "title": "热脱附峰分析"
+ },
+ "M5-W25-CaratheodoryIntegrability": {
+  "title": "Caratheodory 可积性与熵及绝对温度的存在性"
+ },
+ "M5-W25-GibbsAdsorption": {
+  "title": "Gibbs 吸附等温线与表面过剩"
+ },
+ "M5-W26-ChemicalEquilibrium": {
+  "title": "化学平衡、反应商与标准 Gibbs 能"
+ },
+ "M5-W26-LimitingCurrent": {
+  "title": "扩散极限电流与传质系数"
+ },
+ "M5-W26-RouseDynamics": {
+  "title": "非缠结聚合物动力学的劳斯模型"
+ },
+ "M5-W26-MeanFieldMagnetization": {
+  "title": "平均场磁化、临界温度与磁化率发散"
+ },
+ "M5-W26-SachsTheorem": {
+  "title": "关于图特征多项式的 Sachs 定理"
+ },
+ "M5-W26-McCabeThiele": {
+  "title": "McCabe-Thiele 塔板作图"
+ },
+ "M5-W27-HypergraphCategory": {
+  "title": "超图范畴与 Frobenius 互连"
+ },
+ "M5-W27-GraphicalLinearAlgebra": {
+  "title": "图形线性代数与相互作用的 Hopf 代数"
+ },
+ "M5-W27-StochasticPetri": {
+  "title": "随机 Petri 网与质量作用马尔可夫生成元"
+ },
+ "M5-W27-EquilibriumFromKinetics": {
+  "title": "由正向与逆向速率常数求平衡常数"
+ },
+ "M5-W27-DrudeConductivity": {
+  "title": "德鲁德模型与金属导电"
+ },
+ "M5-W27-RubberElasticity": {
+  "title": "橡胶弹性的仿射网络模型"
+ },
+ "M5-W27-VirialTheorem": {
+  "title": "库仑本征态的位力定理"
+ },
+ "M5-W27-MollerPlesset": {
+  "title": "Moller-Plesset 二阶关联能"
+ },
+ "M5-W27-DebyeModel": {
+  "title": "Debye 模型、声子态密度与低温 T 立方定律"
+ },
+ "M5-W27-TransferMatrix": {
+  "title": "转移矩阵方法与 Perron-Frobenius 自由能密度"
+ },
+ "M5-W27-FlashCalculation": {
+  "title": "Rachford-Rice 闪蒸方程"
+ },
+ "M5-W27-LeChatelierBraun": {
+  "title": "稳定平衡的 Le Chatelier-Braun 响应"
+ },
+ "M5-W28-RelaxationStability": {
+  "title": "反应网络稳态的线性稳定性与弛豫"
+ },
+ "M5-W28-KuboLinearResponse": {
+  "title": "Kubo 线性响应与平衡关联函数"
+ },
+ "M5-W28-CharacterTables": {
+  "title": "特征标表与投影算符"
+ },
+ "M5-W28-ChiralityCriterion": {
+  "title": "手性判据与非真旋转的缺失"
+ },
+ "M5-W28-EnzymeInhibitionKinetics": {
+  "title": "反竞争性抑制、混合型酶抑制与 Dixon 作图诊断"
+ },
+ "M5-W28-Lumpability": {
+  "title": "马尔可夫链的可合并性与精确聚合"
+ },
+ "M5-W28-LiquidJunction": {
+  "title": "液接电位与 Henderson 近似"
+ },
+ "M5-W28-Bioaccumulation": {
+  "title": "生物蓄积与生物放大因子"
+ },
+ "M5-W28-MarkHouwink": {
+  "title": "马克-霍温克特性黏度标度"
+ },
+ "M5-W28-DegeneratePerturbation": {
+  "title": "简并微扰理论与久期方程"
+ },
+ "M5-W28-HylleraasUndheimMacDonald": {
+  "title": "Hylleraas-Undheim-MacDonald 交错定理"
+ },
+ "M5-W28-McClelland": {
+  "title": "总 pi 电子能量的 McClelland 界"
+ },
+ "M5-W29-HoffmanWielandt": {
+  "title": "特征值的 Hoffman-Wielandt 扰动界"
+ },
+ "M5-W29-FloryExponent": {
+  "title": "由排除体积平衡得到的弗洛里指数"
+ },
+ "M5-W29-Koopmans": {
+  "title": "电离势的 Koopmans 定理"
+ },
+ "M5-W29-PulayForces": {
+  "title": "有限基组中的 Pulay 力与解析梯度"
+ },
+ "M5-W29-RoothaanHall": {
+  "title": "Roothaan-Hall 自洽场方程"
+ },
+ "M5-W29-FermiGoldenRule": {
+  "title": "由含时微扰理论导出的 Fermi 黄金规则"
+ },
+ "M5-W29-ThirdLawNernst": {
+  "title": "Nernst 热定理、第三定律与绝对零度不可达"
+ },
+ "M5-W29-RRKMRate": {
+  "title": "RRKM 微正则速率及其热平均"
+ },
+ "M5-W29-ChainBranching": {
+  "title": "链支化、退化支化与爆炸极限"
+ },
+ "M5-W29-SurfaceComplexation": {
+  "title": "表面络合与 pH 依赖的表面电荷"
+ },
+ "M5-W29-StreeterPhelps": {
+  "title": "河流中的 Streeter-Phelps 氧垂"
+ },
+ "M5-W29-SilicateWeathering": {
+  "title": "硅酸盐风化恒温器"
+ },
+ "M5-W30-BlackBoxing": {
+  "title": "黑箱化函子与可复合速率定律"
+ },
+ "M5-W30-NetworkMorphisms": {
+  "title": "网络态射与稳态集的函子性"
+ },
+ "M5-W30-PoincareBendixson": {
+  "title": "平面流的 Poincare-Bendixson 定理"
+ },
+ "M5-W30-GlobalAttractor": {
+  "title": "耗散半流的全局吸引子的存在性"
+ },
+ "M5-W30-GenericConvergence": {
+  "title": "Hirsch 不可约协作系统的一般收敛性"
+ },
+ "M5-W30-PorousElectrodeImpedance": {
+  "title": "多孔电极的 de Levie 传输线阻抗"
+ },
+ "M5-W30-FokkerPlanck": {
+  "title": "Fokker-Planck 方程、Kramers-Moyal 截断与定常解"
+ },
+ "M5-W31-GaussianPlume": {
+  "title": "连续源的高斯烟羽扩散"
+ },
+ "M5-W31-FermiGoldenRule": {
+  "title": "费米黄金规则与指数衰减区域"
+ },
+ "M5-W31-ZeemanEffect": {
+  "title": "塞曼效应、Lande g 因子与磁子能级分裂"
+ },
+ "M5-W31-ResonanceEnergyTransfer": {
+  "title": "Förster 共振能量转移与六次方距离定律"
+ },
+ "M5-W31-ExcitonCoupling": {
+  "title": "Kasha 激子耦合、Davydov 分裂与二聚体选择定则"
+ },
+ "M5-W31-RamanDepolarization": {
+  "title": "拉曼退偏比与振动对称性分类"
+ },
+ "M5-W31-BoseEinsteinCondensation": {
+  "title": "理想 Bose 气体的 Bose-Einstein 凝聚"
+ },
+ "M5-W31-HardSphereFluid": {
+  "title": "硬球流体、Percus-Yevick 接触值与 Carnahan-Starling 方程"
+ },
+ "M5-W31-SabatierOptimum": {
+  "title": "两步催化循环的萨巴蒂埃最优"
+ },
+ "M5-W31-OsmoticVirial": {
+  "title": "渗透位力展开与 McMillan-Mayer 第二系数"
+ },
+ "M5-W31-OnsagerReciprocity": {
+  "title": "由微观可逆性导出的 Onsager 倒易关系"
+ },
+ "M5-W31-MaximumWork": {
+  "title": "最大功定理、可用能与㶲"
+ },
+ "M5-W32-StableManifold": {
+  "title": "稳定与不稳定流形定理"
+ },
+ "M5-W32-MeanFieldLimit": {
+  "title": "质量作用动力学的平均场极限与大数定律"
+ },
+ "M5-W32-SecondQuantization": {
+  "title": "二次量子化、反对易关系与 Wick 定理"
+ },
+ "M5-W32-WignerEckart": {
+  "title": "球张量算符的 Wigner-Eckart 定理"
+ },
+ "M5-W32-DegreeBoundedTrees": {
+  "title": "最大度为四的无标号树"
+ },
+ "M5-W32-ColourRefinement": {
+  "title": "颜色精化与一维 Weisfeiler-Leman 稳定性"
+ },
+ "M5-W33-UnderwoodReflux": {
+  "title": "最小回流的 Underwood 方程"
+ },
+ "M5-W33-CottrellResponse": {
+  "title": "电位阶跃的 Cottrell 电流"
+ },
+ "M5-W33-FloryRehnerSwelling": {
+  "title": "聚合物网络的弗洛里-雷纳溶胀平衡"
+ },
+ "M5-W33-BlockSpinRG": {
+  "title": "块自旋重整化、不动点与标度指数"
+ },
+ "M5-W33-RotatingDisk": {
+  "title": "旋转圆盘电极与 Levich 方程"
+ },
+ "M5-W33-DetailedBalance": {
+  "title": "细致平衡、Wegscheider 条件与热力学相容性"
+ },
+ "M5-W33-SemiconductorCarriers": {
+  "title": "半导体中的载流子统计与质量作用定律"
+ },
+ "M5-W33-DebyeHeatCapacity": {
+  "title": "固体中德拜温度的标度、单调性与声速界"
+ },
+ "M5-W33-ReptationDynamics": {
+  "title": "缠结聚合物熔体的蠕动模型"
+ },
+ "M5-W33-ZimmDynamics": {
+  "title": "含流体力学相互作用的齐姆模型"
+ },
+ "M5-W33-CoordinateScaling": {
+  "title": "坐标标度变换与密度泛函的位力关系"
+ },
+ "M5-W33-LandauTheory": {
+  "title": "Landau 自由能展开与二级相变"
+ },
+ "M5-W34-LatticeGas": {
+  "title": "格气、Langmuir 等温线与 Ising 对应"
+ },
+ "M5-W34-MatchingPolynomial": {
+  "title": "分子图的匹配多项式与无环多项式"
+ },
+ "M5-W34-CoulsonFormula": {
+  "title": "总 pi 电子能量的 Coulson 积分公式"
+ },
+ "M5-W34-VanTHoffEquation": {
+  "title": "Van 't Hoff 方程与平衡的温度响应"
+ },
+ "M5-W34-ClapeyronEquation": {
+  "title": "相共存的 Clapeyron 与 Clausius-Clapeyron 方程"
+ },
+ "M5-W34-DeDonderAffinity": {
+  "title": "De Donder 亲和势与化学反应的熵产生"
+ },
+ "M5-W34-RuleSchemes": {
+  "title": "作为位点与规则代数的基于规则的反应方案"
+ },
+ "M5-W34-MarkovComposition": {
+  "title": "马尔可夫过程的可复合语义与细致平衡"
+ },
+ "M5-W35-Autocatalysis": {
+  "title": "自催化、双稳态与着火和熄火的滞后"
+ },
+ "M5-W35-SensitivityControl": {
+  "title": "代谢控制分析、控制系数与求和定理"
+ },
+ "M5-W35-NonequilibriumWork": {
+  "title": "Jarzynski 等式、Crooks 定理与非平衡功关系"
+ },
+ "M5-W35-StereoisomerCounting": {
+  "title": "四面体与八面体立体异构体的枚举"
+ },
+ "M5-W34-PassiveNetworks": {
+  "title": "无源线性网络、Dirichlet 形式与黑箱化"
+ },
+ "M5-W35-JahnTeller": {
+  "title": "轨道简并态的 Jahn-Teller 定理"
+ },
+ "M5-W36-CenterManifold": {
+  "title": "中心流形约化及其逼近"
+ },
+ "M5-W36-CoupledCluster": {
+  "title": "耦合簇指数拟设与关联能"
+ },
+ "M5-W36-HyperfineStructure": {
+  "title": "核自旋耦合产生的超精细结构"
+ },
+ "M5-W36-TwoPhotonAbsorption": {
+  "title": "双光子吸收及其对强度的二次依赖"
+ },
+ "M5-W36-TreeIsomorphism": {
+  "title": "线性时间树同构与规范形"
+ },
+ "M5-W37-SandEquation": {
+  "title": "计时电位的 Sand 方程"
+ },
+ "M5-W37-ThomasFermi": {
+  "title": "Thomas-Fermi 动能泛函及其位力"
+ },
+ "M5-W37-HosoyaIndex": {
+  "title": "Hosoya 指标与路径的匹配计数"
+ },
+ "M5-W37-GruneisenExpansion": {
+  "title": "热膨胀与热容之间的格林艾森关系"
+ },
+ "M5-W37-OscillatoryInstability": {
+  "title": "Brusselator 中的振荡不稳定性与 Hopf 分岔"
+ },
+ "M5-W38-HopfBifurcation": {
+  "title": "单一虚特征值对的 Hopf 分岔定理"
+ },
+ "M5-W38-UniformElectronGas": {
+  "title": "均匀电子气与 Dirac 交换能"
  }
 }

@@ -1,0 +1,394 @@
+{
+  "ChemPaperLib.SurfaceAndCatalysis.BellEvansPolanyi.reverseBarrier_eq": {
+    "en": "In the Bell-Evans-Polanyi linear free-energy relation, for any real slope α, intercept β, and reaction enthalpy H, the reverse activation barrier equals (1 - α) · (-H) + β.",
+    "zh": "在贝尔-埃文斯-波拉尼线性自由能关系中，对任意实数斜率 α、截距 β 和反应焓 H，逆向活化能垒等于 (1 - α) · (-H) + β。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.BellEvansPolanyi.reverseBarrier_pos_iff": {
+    "en": "In the Bell-Evans-Polanyi linear free-energy relation, for any real α, β, and H, the reverse activation barrier is strictly positive if and only if the reaction enthalpy H is strictly less than the forward activation barrier.",
+    "zh": "在贝尔-埃文斯-波拉尼线性自由能关系中，对任意实数 α、β 和 H，逆向活化能垒严格为正当且仅当反应焓 H 严格小于正向活化能垒。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.BellEvansPolanyi.barriers_under_reversal": {
+    "en": "In the Bell-Evans-Polanyi linear free-energy relation, reversing the reaction by replacing α with 1 - α and H with -H swaps the forward and reverse activation barriers for all real α, β, and H.",
+    "zh": "在贝尔-埃文斯-波拉尼线性自由能关系中，对任意实数 α、β 和 H，将斜率 α 替换为 1 - α 且将反应焓 H 替换为 -H 会互换正向与逆向活化能垒。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.BellEvansPolanyi.barriers_pos_iff": {
+    "en": "In the Bell-Evans-Polanyi linear free-energy relation with α strictly between 0 and 1, for any real β and H, both the forward and reverse activation barriers are strictly positive if and only if H lies strictly between -β / α and β / (1 - α) (which is empty when β ≤ 0).",
+    "zh": "在斜率 α 严格介于 0 与 1 之间的贝尔-埃文斯-波拉尼线性自由能关系中，对任意实数 β 和 H，正向与逆向活化能垒同时严格为正当且仅当 H 严格位于开区间 (-β / α, β / (1 - α)) 内（当 β ≤ 0 时该区间为空）。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.BellEvansPolanyi.logEquilibrium_eq": {
+    "en": "Under the Bell-Evans-Polanyi model assumptions M, for any reaction enthalpy H, the natural logarithm of the equilibrium constant equals M.ΔS / M.R - H / (M.R · M.T).",
+    "zh": "在贝尔-埃文斯-波拉尼模型假设 M 下，对任意反应焓 H，平衡常数的自然对数等于 M.ΔS / M.R - H / (M.R · M.T)。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.BellEvansPolanyi.rateRatio_eq_equilibriumConstant": {
+    "en": "Under the Bell-Evans-Polanyi model assumptions M, detailed balance holds for every real α, β, and H: the ratio of the forward rate to the reverse rate equals the thermodynamic equilibrium constant.",
+    "zh": "在贝尔-埃文斯-波拉尼模型假设 M 下，对任意实数 α、β 和 H 均满足细致平衡：正向速率与逆向速率之比等于热力学平衡常数。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.BellEvansPolanyi.logForwardRate_affine_logEquilibrium": {
+    "en": "Under the Bell-Evans-Polanyi model assumptions M, for all real α, β, and H, the natural logarithm of the forward rate is affine in the log equilibrium constant with slope α and intercept ln(M.Af) - β / (M.R · M.T) - α · (M.ΔS / M.R).",
+    "zh": "在贝尔-埃文斯-波拉尼模型假设 M 下，对任意实数 α、β 和 H，正向速率的自然对数是平衡常数对数的仿射函数，斜率为 α，截距为 ln(M.Af) - β / (M.R · M.T) - α · (M.ΔS / M.R)。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.BellEvansPolanyi.logForwardRate_hasDerivAt_enthalpy": {
+    "en": "Under the Bell-Evans-Polanyi model assumptions M, for all real α, β, and H, the derivative of the natural logarithm of the forward rate with respect to reaction enthalpy at H equals -α / (M.R · M.T).",
+    "zh": "在贝尔-埃文斯-波拉尼模型假设 M 下，对任意实数 α、β 和 H，正向速率自然对数关于反应焓在 H 处的导数等于 -α / (M.R · M.T)。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.BellEvansPolanyi.logReverseRate_hasDerivAt_enthalpy": {
+    "en": "Under the Bell-Evans-Polanyi model assumptions M, for all real α, β, and H, the derivative of the natural logarithm of the reverse rate with respect to reaction enthalpy at H equals (1 - α) / (M.R · M.T).",
+    "zh": "在贝尔-埃文斯-波拉尼模型假设 M 下，对任意实数 α、β 和 H，逆向速率自然对数关于反应焓在 H 处的导数等于 (1 - α) / (M.R · M.T)。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.BellEvansPolanyi.logEquilibrium_hasDerivAt_enthalpy": {
+    "en": "Under the Bell-Evans-Polanyi model assumptions M, for every reaction enthalpy H, the derivative of the log equilibrium constant with respect to enthalpy at H equals -1 / (M.R · M.T).",
+    "zh": "在贝尔-埃文斯-波拉尼模型假设 M 下，对任意反应焓 H，平衡常数自然对数关于反应焓在 H 处的导数等于 -1 / (M.R · M.T)。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.BellEvansPolanyi.logEquilibrium_enthalpyOfLogEquilibrium": {
+    "en": "Under the Bell-Evans-Polanyi model assumptions M, for every real x, evaluating the log equilibrium constant at the enthalpy reconstructed from x recovers x exactly.",
+    "zh": "在贝尔-埃文斯-波拉尼模型假设 M 下，对任意实数 x，将由 x 反算得到的反应焓代回平衡常数自然对数后恰好还原为 x。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.BellEvansPolanyi.logForwardRate_hasDerivAt_logEquilibrium": {
+    "en": "Under the Bell-Evans-Polanyi model assumptions M, for all real α, β, and x, when parameterized by the log equilibrium constant y, the log forward rate has derivative α at x.",
+    "zh": "在贝尔-埃文斯-波拉尼模型假设 M 下，对任意实数 α、β 和 x，以平衡常数自然对数 y 为自变量时，正向速率自然对数在 x 处的导数等于 α。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.BellEvansPolanyi.logReverseRate_hasDerivAt_logEquilibrium": {
+    "en": "Under the Bell-Evans-Polanyi model assumptions M, for all real α, β, and x, when parameterized by the log equilibrium constant y, the log reverse rate has derivative -(1 - α) at x.",
+    "zh": "在贝尔-埃文斯-波拉尼模型假设 M 下，对任意实数 α、β 和 x，以平衡常数自然对数 y 为自变量时，逆向速率自然对数在 x 处的导数等于 -(1 - α)。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.BellEvansPolanyi.bronstedExponent_difference": {
+    "en": "Under the Bell-Evans-Polanyi model assumptions M, for all real α, β, and x, the difference between the forward and reverse Brønsted exponents (derivatives of log rates with respect to log equilibrium constant) at x equals 1.",
+    "zh": "在贝尔-埃文斯-波拉尼模型假设 M 下，对任意实数 α、β 和 x，正向与逆向布朗斯特指数（速率对数关于平衡常数对数的导数）在 x 处之差恒等于 1。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.BellEvansPolanyi.logReverseRate_enthalpyOfLogReverseRate": {
+    "en": "Under the Bell-Evans-Polanyi model assumptions M with α ≠ 1, for all real β and y, evaluating the log reverse rate at the enthalpy reconstructed from y recovers y exactly.",
+    "zh": "在贝尔-埃文斯-波拉尼模型假设 M 且 α ≠ 1 的条件下，对任意实数 β 和 y，将由 y 反算得到的反应焓代回逆向速率自然对数后恰好还原为 y。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.BellEvansPolanyi.logForwardRate_hasDerivAt_logReverseRate": {
+    "en": "Under the Bell-Evans-Polanyi model assumptions M with α ≠ 1, for all real β and y, when parameterized by the log reverse rate z, the log forward rate has derivative -α / (1 - α) at y.",
+    "zh": "在贝尔-埃文斯-波拉尼模型假设 M 且 α ≠ 1 的条件下，对任意实数 β 和 y，以逆向速率自然对数 z 为自变量时，正向速率自然对数在 y 处的导数等于 -α / (1 - α)。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.BellEvansPolanyi.modelAssumptions_nonempty": {
+    "en": "The parameter record ModelAssumptions for the Bell-Evans-Polanyi linear free-energy relation is nonempty.",
+    "zh": "贝尔-埃文斯-波拉尼线性自由能关系的模型假设参数记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SurfaceDiffusion.walk_mean_zero": {
+    "en": "In the d-dimensional hypercubic-lattice surface diffusion random walk with positive dimension d, step length a, and hop count n, the vector of expected coordinates starting from the origin is identically zero.",
+    "zh": "在正维数 d 的超立方晶格表面扩散随机行走模型中，对任意步长 a 和跳跃次数 n，从原点出发的各坐标期望向量恒为零。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SurfaceDiffusion.walk_coordinate_msd": {
+    "en": "In the d-dimensional hypercubic-lattice surface diffusion random walk with positive dimension d, step length a, coordinate index k, and hop count n, the expected squared k-th coordinate from the origin equals n · a² / d.",
+    "zh": "在正维数 d 的超立方晶格表面扩散随机行走模型中，对任意步长 a、坐标分量 k 和跳跃次数 n，从原点出发的第 k 个坐标平方期望等于 n · a² / d。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SurfaceDiffusion.walk_msd": {
+    "en": "In the d-dimensional hypercubic-lattice surface diffusion random walk with positive dimension d, step length a, and hop count n, the mean square Euclidean displacement from the origin equals n · a².",
+    "zh": "在正维数 d 的超立方晶格表面扩散随机行走模型中，对任意步长 a 和跳跃次数 n，从原点出发的欧氏均方位移等于 n · a²。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SurfaceDiffusion.poisson_firstMoment_hasSum": {
+    "en": "In the Poisson-clock surface diffusion model, for every real u, the unnormalized Poisson first-moment series n · uⁿ / n! sums to u · exp(u).",
+    "zh": "在泊松时钟表面扩散模型中，对任意实数 u，未归一化泊松一阶矩级数 n · uⁿ / n! 的和等于 u · exp(u)。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SurfaceDiffusion.poissonExpectation_eq_measure_sum": {
+    "en": "In the d-dimensional Poisson-clock surface diffusion model with step length a, nonnegative total hop rate and elapsed time t, and observable f, the continuous-time expectation equals the series weighted by the singleton probabilities of the Poisson measure with mean rate · t.",
+    "zh": "在 d 维泊松时钟表面扩散模型中，对任意步长 a、非负总跳跃速率 rate、非负时间 t 及观测量 f，连续时间期望等于以均值为 rate · t 的泊松测度单点概率加权的离散行走期望级数。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SurfaceDiffusion.poisson_msd": {
+    "en": "In the d-dimensional Poisson-clock surface diffusion model with positive dimension d and any real step length a, total hop rate, and time t, the mean square Euclidean displacement equals rate · a² · t.",
+    "zh": "在正维数 d 的泊松时钟表面扩散模型中，对任意实数步长 a、总跳跃速率 rate 和时间 t，欧氏均方位移等于 rate · a² · t。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SurfaceDiffusion.poisson_variance_one": {
+    "en": "In one-dimensional Poisson-clock surface diffusion, for any real step length a, hop rate, and time t, the variance (centered second moment) of the adsorbate position equals rate · a² · t.",
+    "zh": "在一维泊松时钟表面扩散模型中，对任意实数步长 a、跳跃速率 rate 和时间 t，吸附物位置的方差（中心二阶矩）等于 rate · a² · t。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SurfaceDiffusion.einstein_limit": {
+    "en": "In the d-dimensional Poisson-clock surface diffusion model with positive dimension d and real step length a and hop rate, the mean square Euclidean displacement divided by 2 · d · t converges to the Einstein diffusivity as t tends to +∞.",
+    "zh": "在正维数 d 的泊松时钟表面扩散模型中，对任意实数步长 a 和跳跃速率 rate，当时间 t 趋于 +∞ 时，欧氏均方位移除以 2 · d · t 收敛于爱因斯坦扩散系数。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SurfaceDiffusion.diffusivity_one": {
+    "en": "In one-dimensional hypercubic-lattice surface diffusion, for any real step length a and total hop rate, the Einstein diffusivity equals a² · rate / 2.",
+    "zh": "在一维超立方晶格表面扩散模型中，对任意实数步长 a 和总跳跃速率 rate，爱因斯坦扩散系数等于 a² · rate / 2。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SurfaceDiffusion.diffusivity_two": {
+    "en": "In two-dimensional hypercubic-lattice surface diffusion, for any real step length a and total hop rate, the Einstein diffusivity equals a² · rate / 4.",
+    "zh": "在二维超立方晶格表面扩散模型中，对任意实数步长 a 和总跳跃速率 rate，爱因斯坦扩散系数等于 a² · rate / 4。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SurfaceDiffusion.diffusivity_three": {
+    "en": "In three-dimensional hypercubic-lattice surface diffusion, for any real step length a and total hop rate, the Einstein diffusivity equals a² · rate / 6.",
+    "zh": "在三维超立方晶格表面扩散模型中，对任意实数步长 a 和总跳跃速率 rate，爱因斯坦扩散系数等于 a² · rate / 6。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SurfaceDiffusion.activated_eq_arrhenius": {
+    "en": "In the d-dimensional thermally activated surface diffusion model, the activated diffusivity function of temperature equals the Arrhenius law with prefactor diffusivity(d, a, ν), barrier E, and gas constant R.",
+    "zh": "在 d 维热活化表面扩散模型中，活化扩散系数作为温度的函数等于以 diffusivity(d, a, ν) 为指前因子、E 为活化能垒、R 为气体常数的阿伦尼乌斯定律。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SurfaceDiffusion.activated_pos": {
+    "en": "In the d-dimensional thermally activated surface diffusion model with strictly positive dimension d, step length a, and attempt frequency ν, the activated diffusivity is strictly positive at every real temperature T.",
+    "zh": "在维数 d、步长 a 和尝试频率 ν 均严格为正的 d 维热活化表面扩散模型中，活化扩散系数在任意实数温度 T 下均严格为正。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SurfaceDiffusion.activated_hasDerivAt": {
+    "en": "In the d-dimensional thermally activated surface diffusion model with strictly positive d, a, ν, R, and T, the activated diffusivity has temperature derivative activatedDiffusivity(T) · E / (R · T²) at T.",
+    "zh": "在 d、a、ν、R 和 T 均严格为正的 d 维热活化表面扩散模型中，活化扩散系数在温度 T 处的导数等于 activatedDiffusivity(T) · E / (R · T²)。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SurfaceDiffusion.activated_deriv_pos": {
+    "en": "In the d-dimensional thermally activated surface diffusion model with strictly positive d, a, ν, E, R, and T, the temperature derivative of the activated diffusivity is strictly positive at T.",
+    "zh": "在 d、a、ν、E、R 和 T 均严格为正的 d 维热活化表面扩散模型中，活化扩散系数在温度 T 处的温度导数严格为正。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SurfaceDiffusion.activated_strictMonoOn": {
+    "en": "In the d-dimensional thermally activated surface diffusion model with strictly positive d, a, ν, E, and R, the activated diffusivity is strictly increasing on the positive temperature axis (0, +∞).",
+    "zh": "在 d、a、ν、E 和 R 均严格为正的 d 维热活化表面扩散模型中，活化扩散系数在正温度半轴 (0, +∞) 上严格递增。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SurfaceDiffusion.activated_tendsto_zero": {
+    "en": "In the d-dimensional thermally activated surface diffusion model with strictly positive d, a, ν, E, and R, the activated diffusivity converges to 0 as temperature approaches 0 from above.",
+    "zh": "在 d、a、ν、E 和 R 均严格为正的 d 维热活化表面扩散模型中，当温度从右侧趋近于 0 时，活化扩散系数收敛于 0。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SurfaceDiffusion.activated_tendsto_atTop": {
+    "en": "In the d-dimensional thermally activated surface diffusion model with strictly positive d, a, ν, E, and R, the activated diffusivity converges to the pre-exponential diffusivity(d, a, ν) as temperature tends to +∞.",
+    "zh": "在 d、a、ν、E 和 R 均严格为正的 d 维热活化表面扩散模型中，当温度趋于 +∞ 时，活化扩散系数收敛于指前扩散系数 diffusivity(d, a, ν)。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SurfaceDiffusion.arrheniusPlot_slope": {
+    "en": "In the d-dimensional thermally activated surface diffusion model with strictly positive d, a, and ν, the natural logarithm of the activated diffusivity as a function of reciprocal temperature u = 1 / T has derivative -(E / R) at every real x.",
+    "zh": "在 d、a 和 ν 均严格为正的 d 维热活化表面扩散模型中，活化扩散系数的自然对数作为倒数温度 u = 1 / T 的函数，在任意实数 x 处的导数等于 -(E / R)。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.arrhenius_continuousOn_Ioi": {
+    "en": "In the linear-ramp thermal desorption model with strictly positive prefactor ν and gas constant R, the Arrhenius rate constant is continuous on the positive temperature axis (0, +∞).",
+    "zh": "在指前因子 ν 和气体常数 R 严格为正的线性升温热脱附模型中，阿伦尼乌斯速率常数在正温度半轴 (0, +∞) 上连续。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.desorptionIntegral_hasDerivAt": {
+    "en": "In the linear-ramp thermal desorption model with strictly positive ν, R, initial temperature T₀, and temperature T, the accumulated Arrhenius rate integral from T₀ to s has derivative arrhenius(ν, E, R, T) at T.",
+    "zh": "在 ν、R、初始温度 T₀ 和温度 T 均严格为正的线性升温热脱附模型中，从 T₀ 到 s 的累积阿伦尼乌斯速率积分在 T 处的导数等于 arrhenius(ν, E, R, T)。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.coverage_eq_redhead_form": {
+    "en": "In the first-order linear-ramp thermal desorption model, for all real parameters, the coverage equals θ₀ · exp(-(ν / β) times the integral from T₀ to T of exp(-E / (R · u)) du).",
+    "zh": "在一级线性升温热脱附模型中，对任意实数参数，表面覆盖度等于 θ₀ · exp(-(ν / β) 乘以从 T₀ 到 T 对 exp(-E / (R · u)) du 的积分)。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.coverage_pos": {
+    "en": "In the first-order linear-ramp thermal desorption model, whenever the initial coverage θ₀ is strictly positive, the coverage remains strictly positive at every temperature T.",
+    "zh": "在一级线性升温热脱附模型中，只要初始覆盖度 θ₀ 严格为正，表面覆盖度在任意温度 T 下均严格为正。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.coverage_linear_in_initial": {
+    "en": "In the first-order linear-ramp thermal desorption model, for all real parameters, the coverage equals θ₀ times the coverage starting from unit initial coverage.",
+    "zh": "在一级线性升温热脱附模型中，对任意实数参数，表面覆盖度等于初始覆盖度 θ₀ 乘以单位初始覆盖度对应的覆盖度。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.coverage_initial": {
+    "en": "In the first-order linear-ramp thermal desorption model, for all real parameters, evaluating the coverage at the initial temperature T₀ yields θ₀.",
+    "zh": "在一级线性升温热脱附模型中，对任意实数参数，在初始温度 T₀ 处的表面覆盖度等于初始覆盖度 θ₀。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.coverage_hasDerivAt": {
+    "en": "In the first-order linear-ramp thermal desorption model with strictly positive ν, R, T₀, and T, the coverage has temperature derivative -(arrhenius(ν, E, R, T) / β) · coverage(T) at T.",
+    "zh": "在 ν、R、T₀ 和 T 均严格为正的一级线性升温热脱附模型中，表面覆盖度在温度 T 处的导数等于 -(arrhenius(ν, E, R, T) / β) · coverage(T)。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.coverage_strictAntiOn": {
+    "en": "In the first-order linear-ramp thermal desorption model with strictly positive θ₀, ν, β, R, and T₀, the coverage is strictly decreasing on the positive temperature axis (0, +∞).",
+    "zh": "在 θ₀、ν、β、R 和 T₀ 均严格为正的一级线性升温热脱附模型中，表面覆盖度在正温度半轴 (0, +∞) 上严格递减。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.tpd_ode": {
+    "en": "In the first-order linear-ramp thermal desorption model with strictly positive ν, β, R, and T₀, at every nonnegative time t ≥ 0, the coverage along T(t) = T₀ + β · t satisfies the Polanyi-Wigner differential equation with time derivative -arrhenius(ν, E, R, T(t)) · coverage(T(t)).",
+    "zh": "在 ν、β、R 和 T₀ 均严格为正的一级线性升温热脱附模型中，对任意非负时间 t ≥ 0，沿线性升温路径 T(t) = T₀ + β · t 的覆盖度满足波拉尼-维格纳微分方程，其时间导数为 -arrhenius(ν, E, R, T(t)) · coverage(T(t))。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.tpdTraj_hasDerivAt": {
+    "en": "In the first-order linear-ramp thermal desorption model with strictly positive ν, β, R, and T₀, at every nonnegative time t ≥ 0, the coupled coverage-temperature trajectory has time derivative equal to the autonomous vector field tpdField evaluated on the trajectory.",
+    "zh": "在 ν、β、R 和 T₀ 均严格为正的一级线性升温热脱附模型中，对任意非负时间 t ≥ 0，耦合的覆盖度-温度轨迹的时间导数等于自治向量场 tpdField 在该轨迹点上的取值。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.tpd_isGlobalForwardSolution": {
+    "en": "In the first-order linear-ramp thermal desorption model with strictly positive ν, β, R, and T₀, the coupled coverage-temperature trajectory is a global forward solution of the augmented autonomous system starting from (θ₀, T₀).",
+    "zh": "在 ν、β、R 和 T₀ 均严格为正的一级线性升温热脱附模型中，耦合的覆盖度-温度轨迹是从初态 (θ₀, T₀) 出发的增广自治系统的全局前向解。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.desorptionRate_pos": {
+    "en": "In the first-order linear-ramp thermal desorption model with strictly positive initial coverage θ₀ and prefactor ν, the desorption rate is strictly positive at every temperature T.",
+    "zh": "在初始覆盖度 θ₀ 和指前因子 ν 均严格为正的一级线性升温热脱附模型中，脱附速率在任意温度 T 下均严格为正。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.desorptionRate_proportional": {
+    "en": "In the first-order linear-ramp thermal desorption model, for all real parameters, the desorption rate equals θ₀ times the desorption rate for unit initial coverage.",
+    "zh": "在一级线性升温热脱附模型中，对任意实数参数，脱附速率等于初始覆盖度 θ₀ 乘以单位初始覆盖度时的脱附速率。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.desorptionRate_hasDerivAt": {
+    "en": "In the first-order linear-ramp thermal desorption model with strictly positive ν, R, T₀, and T, the desorption rate has temperature derivative equal to the rate times peakSlopeFactor at T.",
+    "zh": "在 ν、R、T₀ 和 T 均严格为正的一级线性升温热脱附模型中，脱附速率在温度 T 处的导数等于该点脱附速率与峰值斜率因子 peakSlopeFactor 之积。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.isPeak_iff_slope_zero": {
+    "en": "In the first-order linear-ramp thermal desorption model, for all real parameters, a temperature T satisfies the Redhead peak predicate IsPeak if and only if peakSlopeFactor vanishes at T.",
+    "zh": "在一级线性升温热脱附模型中，对任意实数参数，温度 T 满足雷德黑德峰值谓词 IsPeak 当且仅当峰值斜率因子 peakSlopeFactor 在 T 处为零。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.peak_condition": {
+    "en": "In the first-order linear-ramp thermal desorption model with strictly positive θ₀, ν, R, T₀, and T, the temperature derivative of the desorption rate vanishes at T if and only if E / (R · T²) = (ν / β) · exp(-E / (R · T)).",
+    "zh": "在 θ₀、ν、R、T₀ 和 T 均严格为正的一级线性升温热脱附模型中，脱附速率在温度 T 处的导数为零当且仅当 E / (R · T²) = (ν / β) · exp(-E / (R · T))。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.peak_condition_independent_of_initialCoverage": {
+    "en": "In the first-order linear-ramp thermal desorption model with strictly positive initial coverages θ₀ and θ₀', positive ν and R, positive starting temperatures T₀ and T₀', and positive T, the desorption rate is stationary at T for (θ₀, T₀) if and only if it is stationary at T for (θ₀', T₀').",
+    "zh": "在初始覆盖度 θ₀ 与 θ₀'、ν、R、起始温度 T₀ 与 T₀' 及温度 T 均严格为正的一级线性升温热脱附模型中，(θ₀, T₀) 对应的脱附速率在 T 处导数为零当且仅当 (θ₀', T₀') 对应的脱附速率在 T 处导数为零。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.peakSlopeFactor_strictAntiOn": {
+    "en": "In the first-order linear-ramp thermal desorption model with strictly positive E, ν, β, and R, the peak slope factor is strictly decreasing on the positive temperature axis (0, +∞).",
+    "zh": "在 E、ν、β 和 R 均严格为正的一级线性升温热脱附模型中，峰值斜率因子在正温度半轴 (0, +∞) 上严格递减。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.peakSlopeFactor_continuousOn": {
+    "en": "In the first-order linear-ramp thermal desorption model with strictly positive ν and R, the peak slope factor is continuous on the positive temperature axis (0, +∞).",
+    "zh": "在 ν 和 R 均严格为正的一级线性升温热脱附模型中，峰值斜率因子在正温度半轴 (0, +∞) 上连续。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.peak_exists": {
+    "en": "In the first-order linear-ramp thermal desorption model with strictly positive E, ν, β, and R, there exists a strictly positive peak temperature T_p satisfying IsPeak.",
+    "zh": "在 E、ν、β 和 R 均严格为正的一级线性升温热脱附模型中，存在严格为正的温度 T_p 满足一级峰值条件 IsPeak。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.peak_exists_unique": {
+    "en": "In the first-order linear-ramp thermal desorption model with strictly positive E, ν, β, and R, there exists a unique strictly positive peak temperature T_p satisfying IsPeak.",
+    "zh": "在 E、ν、β 和 R 均严格为正的一级线性升温热脱附模型中，存在唯一的严格为正的温度 T_p 满足一级峰值条件 IsPeak。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.isPeak_iff_peakFn": {
+    "en": "In the first-order linear-ramp thermal desorption model, for all real parameters, a temperature T satisfies IsPeak if and only if the reduced peak function peakFn(E, R, T) equals ν / β.",
+    "zh": "在一级线性升温热脱附模型中，对任意实数参数，温度 T 满足峰值条件 IsPeak 当且仅当约化峰值函数 peakFn(E, R, T) 等于 ν / β。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.peakFn_strictAntiOn": {
+    "en": "In the first-order linear-ramp thermal desorption model with strictly positive E and R, the reduced peak function peakFn(E, R, T) is strictly decreasing in temperature on (0, +∞).",
+    "zh": "在 E 和 R 均严格为正的一级线性升温热脱附模型中，约化峰值函数 peakFn(E, R, T) 关于温度在正半轴 (0, +∞) 上严格递减。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.peakFn_strictMonoOn_energy": {
+    "en": "In the first-order linear-ramp thermal desorption model with strictly positive R and T, the reduced peak function peakFn(E, R, T) is strictly increasing in desorption energy E on (0, +∞).",
+    "zh": "在 R 和 T 均严格为正的一级线性升温热脱附模型中，约化峰值函数 peakFn(E, R, T) 关于脱附活化能 E 在正半轴 (0, +∞) 上严格递增。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.peakTemp_strictMono_heatingRate": {
+    "en": "In the first-order linear-ramp thermal desorption model with strictly positive E, ν, R, β₁, T₁, and T₂, if T₁ and T₂ satisfy IsPeak at heating rates β₁ and β₂ with β₁ strictly less than β₂, then T₁ is strictly less than T₂.",
+    "zh": "在 E、ν、R、β₁、T₁ 和 T₂ 均严格为正的一级线性升温热脱附模型中，若 T₁ 与 T₂ 分别在升温速率 β₁ 与 β₂（β₁ 严格小于 β₂）下满足峰值条件 IsPeak，则 T₁ 严格小于 T₂。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.peakTemp_strictMono_energy": {
+    "en": "In the first-order linear-ramp thermal desorption model with strictly positive R, E₁, T₁, and T₂, if T₁ and T₂ satisfy IsPeak at desorption energies E₁ and E₂ with E₁ strictly less than E₂, then T₁ is strictly less than T₂.",
+    "zh": "在 R、E₁、T₁ 和 T₂ 均严格为正的一级线性升温热脱附模型中，若 T₁ 与 T₂ 分别在脱附活化能 E₁ 与 E₂（E₁ 严格小于 E₂）下满足峰值条件 IsPeak，则 T₁ 严格小于 T₂。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.peakTemp_strictAnti_preExp": {
+    "en": "In the first-order linear-ramp thermal desorption model with strictly positive E, β, R, T₁, and T₂, if T₁ and T₂ satisfy IsPeak at prefactors ν₁ and ν₂ with ν₁ strictly less than ν₂, then T₂ is strictly less than T₁.",
+    "zh": "在 E、β、R、T₁ 和 T₂ 均严格为正的一级线性升温热脱附模型中，若 T₁ 与 T₂ 分别在指前因子 ν₁ 与 ν₂（ν₁ 严格小于 ν₂）下满足峰值条件 IsPeak，则 T₂ 严格小于 T₁。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.desorptionRate_bellShaped": {
+    "en": "In the first-order linear-ramp thermal desorption model with strictly positive θ₀, E, ν, β, R, T₀, and T_p satisfying IsPeak, the desorption rate is bell-shaped at T_p (strictly increasing on (0, T_p], strictly decreasing on [T_p, +∞), and strictly maximized at T_p).",
+    "zh": "在 θ₀、E、ν、β、R、T₀ 和 T_p 均严格为正且 T_p 满足 IsPeak 的一级线性升温热脱附模型中，脱附速率在 T_p 处呈钟形（在 (0, T_p] 上严格递增、在 [T_p, +∞) 上严格递减，并在 T_p 处取得严格全局最大值）。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.peak_isStrictMax": {
+    "en": "In the first-order linear-ramp thermal desorption model with strictly positive θ₀, E, ν, β, R, T₀, and T_p satisfying IsPeak, every positive temperature T ≠ T_p has strictly smaller desorption rate than at T_p.",
+    "zh": "在 θ₀、E、ν、β、R、T₀ 和 T_p 均严格为正且 T_p 满足 IsPeak 的一级线性升温热脱附模型中，任意不同于 T_p 的正温度 T 处的脱附速率均严格小于 T_p 处的脱附速率。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.firstOrder_inflection_iff": {
+    "en": "In the first-order linear-ramp thermal desorption model with strictly positive c, ν, β, R, T₀, and strictly positive time t, the second time derivative of the coverage along the ramp vanishes at t if and only if T₀ + β · t satisfies IsPeak.",
+    "zh": "在 c、ν、β、R、T₀ 及时间 t 均严格为正的一级线性升温热脱附模型中，覆盖度沿升温路径的二阶时间导数在 t 处为零当且仅当 T₀ + β · t 满足峰值条件 IsPeak。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.kissinger_line": {
+    "en": "In the first-order linear-ramp thermal desorption model with strictly positive E, ν, β, R, and T satisfying IsPeak, ln(β / T²) equals ln(ν · R / E) - (E / R) · (1 / T).",
+    "zh": "在 E、ν、β、R 和 T 均严格为正且 T 满足峰值条件 IsPeak 的一级线性升温热脱附模型中，成立精确的基辛格线性关系 ln(β / T²) = ln(ν · R / E) - (E / R) · (1 / T)。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.redhead_error_bound": {
+    "en": "In the first-order linear-ramp thermal desorption model with strictly positive E, R, and T satisfying IsPeak and 25 ≤ E / (R · T) ≤ 40, the Redhead inversion formula R · T · (ln(ν · T / β) - 3.64) approximates E with relative error at most 0.02.",
+    "zh": "在 E、R 和 T 均严格为正、T 满足峰值条件 IsPeak 且满足 25 ≤ E / (R · T) ≤ 40 的一级线性升温热脱附模型中，雷德黑德近似反演公式 R · T · (ln(ν · T / β) - 3.64) 对活化能 E 的相对误差不超过 0.02。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.secondCoverage_initial": {
+    "en": "In the second-order recombinative linear-ramp thermal desorption model, for all real parameters, the coverage at the initial temperature T₀ equals the initial coverage c.",
+    "zh": "在二级复合线性升温热脱附模型中，对任意实数参数，初始温度 T₀ 处的表面覆盖度等于初始覆盖度 c。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.secondOrder_tpd_ode": {
+    "en": "In the second-order recombinative linear-ramp thermal desorption model with strictly positive c, ν, β, R, and T₀, at every nonnegative time t ≥ 0, the coverage along T₀ + β · t has time derivative equal to minus the second-order desorption rate.",
+    "zh": "在 c、ν、β、R 和 T₀ 均严格为正的二级复合线性升温热脱附模型中，对任意非负时间 t ≥ 0，沿线性升温路径 T₀ + β · t 的覆盖度时间导数等于负的二级脱附速率。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.secondOrder_peak_condition": {
+    "en": "In the second-order recombinative linear-ramp thermal desorption model with strictly positive c, ν, β, R, and T₀ and any temperature T ≥ T₀, the temperature derivative of the second-order desorption rate vanishes at T if and only if E / (R · T²) = (2 · ν · secondCoverage(T) / β) · exp(-E / (R · T)).",
+    "zh": "在 c、ν、β、R 和 T₀ 均严格为正且 T ≥ T₀ 的二级复合线性升温热脱附模型中，二级脱附速率在 T 处的温度导数为零当且仅当 E / (R · T²) = (2 · ν · secondCoverage(T) / β) · exp(-E / (R · T))。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.secondOrder_peak_strictAnti_initialCoverage": {
+    "en": "In the second-order recombinative linear-ramp thermal desorption model with strictly positive c₁, E, ν, β, R, and T₀ and c₁ strictly less than c₂, if T₁ ≥ T₀ and T₂ ≥ T₀ are stationary temperatures of the second-order rate at initial coverages c₁ and c₂, then T₂ is strictly less than T₁.",
+    "zh": "在 c₁、E、ν、β、R 和 T₀ 均严格为正且 c₁ 严格小于 c₂ 的二级复合线性升温热脱附模型中，若 T₁ ≥ T₀ 与 T₂ ≥ T₀ 分别是初始覆盖度 c₁ 与 c₂ 时二级脱附速率的驻点温度，则 T₂ 严格小于 T₁。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.secondOrder_peak_strictMax": {
+    "en": "In the second-order recombinative linear-ramp thermal desorption model with strictly positive c, E, ν, β, R, and T₀, if P ≥ T₀ is a stationary temperature of the second-order desorption rate, then every T ≥ T₀ with T ≠ P has strictly smaller second-order desorption rate than at P.",
+    "zh": "在 c、E、ν、β、R 和 T₀ 均严格为正的二级复合线性升温热脱附模型中，若 P ≥ T₀ 是二级脱附速率的驻点温度，则对任意满足 T ≥ T₀ 且 T ≠ P 的温度 T，其二级脱附速率均严格小于 P 处的速率。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.secondOrder_peak_exists_unique": {
+    "en": "In the second-order recombinative linear-ramp thermal desorption model with strictly positive c, E, ν, β, R, and T₀, if the temperature derivative of the second-order desorption rate is strictly positive at T₀, then there exists a unique temperature P strictly greater than T₀ where the rate derivative vanishes.",
+    "zh": "在 c、E、ν、β、R 和 T₀ 均严格为正的二级复合线性升温热脱附模型中，若二级脱附速率在 T₀ 处的温度导数严格为正，则存在唯一严格大于 T₀ 的温度 P 使该速率导数为零。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.modelAssumptions_bridge": {
+    "en": "For any uniform-surface thermal desorption ModelAssumptions record m, there exists a strictly positive temperature T satisfying IsPeak at which the first-order desorption rate is bell-shaped and the exact Kissinger equation holds.",
+    "zh": "对任意均匀表面热脱附模型假设记录 m，均存在严格为正的温度 T 满足一级峰值条件 IsPeak，使一级脱附速率在 T 处呈钟形且精确满足基辛格方程。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ThermalDesorption.modelAssumptions_nonempty": {
+    "en": "The parameter record ModelAssumptions for the uniform-surface linear-ramp thermal desorption model is nonempty.",
+    "zh": "均匀表面线性升温热脱附模型的模型假设参数记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SabatierOptimum.tof_eq_series": {
+    "en": "Under the Sabatier two-step catalytic cycle model assumptions M, for every real binding descriptor x, the turnover frequency equals rateOne(x) · rateTwo(x) / (rateOne(x) + rateTwo(x)).",
+    "zh": "在两步萨巴蒂埃催化循环模型假设 M 下，对任意实数结合描述符 x，转换频率等于 rateOne(x) · rateTwo(x) / (rateOne(x) + rateTwo(x))。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SabatierOptimum.tof_eq_inv_wait": {
+    "en": "Under the Sabatier two-step catalytic cycle model assumptions M, for every real descriptor x, the turnover frequency equals the reciprocal of the total waiting time waitingTime(x).",
+    "zh": "在两步萨巴蒂埃催化循环模型假设 M 下，对任意实数描述符 x，转换频率等于两步总等待时间 waitingTime(x) 的倒数。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SabatierOptimum.balance_iff_optimum": {
+    "en": "Under the Sabatier two-step catalytic cycle model assumptions M, for any real descriptor x, the weighted waiting-time balance M.a / rateOne(x) = M.b / rateTwo(x) holds if and only if x equals optimum M.",
+    "zh": "在两步萨巴蒂埃催化循环模型假设 M 下，对任意实数描述符 x，加权等待时间平衡式 M.a / rateOne(x) = M.b / rateTwo(x) 成立当且仅当 x 等于最优描述符 optimum M。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SabatierOptimum.rate_ratio_iff_optimum": {
+    "en": "Under the Sabatier two-step catalytic cycle model assumptions M, for any real descriptor x, the step-rate ratio rateOne(x) / rateTwo(x) equals the slope ratio M.a / M.b if and only if x equals optimum M.",
+    "zh": "在两步萨巴蒂埃催化循环模型假设 M 下，对任意实数描述符 x，两步速率之比 rateOne(x) / rateTwo(x) 等于斜率之比 M.a / M.b 当且仅当 x 等于最优描述符 optimum M。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SabatierOptimum.inverse_tof_strictConvex": {
+    "en": "Under the Sabatier two-step catalytic cycle model assumptions M, the reciprocal turnover frequency x ↦ (tof M x)⁻¹ is strictly convex on the entire real line.",
+    "zh": "在两步萨巴蒂埃催化循环模型假设 M 下，转换频率的倒数函数 x ↦ (tof M x)⁻¹ 在整个实数轴上严格凸。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SabatierOptimum.stationary_iff_balance": {
+    "en": "Under the Sabatier two-step catalytic cycle model assumptions M, for any real descriptor x, the derivative of the turnover frequency vanishes at x if and only if M.a / rateOne(x) = M.b / rateTwo(x).",
+    "zh": "在两步萨巴蒂埃催化循环模型假设 M 下，对任意实数描述符 x，转换频率在 x 处的导数为零当且仅当 M.a / rateOne(x) = M.b / rateTwo(x)。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SabatierOptimum.volcano_strictMono": {
+    "en": "Under the Sabatier two-step catalytic cycle model assumptions M, the turnover frequency volcano curve is strictly increasing on the closed left half-line (-∞, optimum M].",
+    "zh": "在两步萨巴蒂埃催化循环模型假设 M 下，转换频率火山曲线在左闭半轴 (-∞, optimum M] 上严格递增。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SabatierOptimum.volcano_strictAnti": {
+    "en": "Under the Sabatier two-step catalytic cycle model assumptions M, the turnover frequency volcano curve is strictly decreasing on the closed right half-line [optimum M, +∞).",
+    "zh": "在两步萨巴蒂埃催化循环模型假设 M 下，转换频率火山曲线在右闭半轴 [optimum M, +∞) 上严格递减。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SabatierOptimum.strict_global_maximum": {
+    "en": "Under the Sabatier two-step catalytic cycle model assumptions M, every descriptor x ≠ optimum M has a strictly smaller turnover frequency than at optimum M.",
+    "zh": "在两步萨巴蒂埃催化循环模型假设 M 下，任意不同于 optimum M 的描述符 x 对应的转换频率均严格小于 optimum M 处的转换频率。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SabatierOptimum.global_maximum_iff": {
+    "en": "Under the Sabatier two-step catalytic cycle model assumptions M, a descriptor x maximizes the turnover frequency over all real y if and only if x equals optimum M.",
+    "zh": "在两步萨巴蒂埃催化循环模型假设 M 下，描述符 x 在全体实数上使转换频率取全局最大值当且仅当 x 等于 optimum M。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SabatierOptimum.tof_tendsto_zero": {
+    "en": "Under the Sabatier two-step catalytic cycle model assumptions M, the turnover frequency converges to 0 as the descriptor tends to both -∞ and +∞.",
+    "zh": "在两步萨巴蒂埃催化循环模型假设 M 下，当描述符趋于 -∞ 或 +∞ 时，转换频率均收敛于 0。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SabatierOptimum.tof_lt_min": {
+    "en": "Under the Sabatier two-step catalytic cycle model assumptions M, for every real descriptor x, the turnover frequency is strictly less than the minimum of rateOne(x) and rateTwo(x).",
+    "zh": "在两步萨巴蒂埃催化循环模型假设 M 下，对任意实数描述符 x，转换频率严格小于 rateOne(x) 与 rateTwo(x) 中的较小者。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SabatierOptimum.tof_geometric_bound": {
+    "en": "Under the Sabatier two-step catalytic cycle model assumptions M, for every real descriptor x, the turnover frequency is at most half the geometric mean √(rateOne(x) · rateTwo(x)) / 2, with equality if and only if rateOne(x) = rateTwo(x).",
+    "zh": "在两步萨巴蒂埃催化循环模型假设 M 下，对任意实数描述符 x，转换频率不超过两步速率几何平均的一半 √(rateOne(x) · rateTwo(x)) / 2，且等号成立当且仅当 rateOne(x) = rateTwo(x)。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SabatierOptimum.optimal_tof": {
+    "en": "Under the Sabatier two-step catalytic cycle model assumptions M, the maximum turnover frequency at optimum M equals the closed-form exponential expression directly in terms of M.a, M.b, M.A₁, M.A₂, M.B₁, M.B₂, M.Gref, M.G, M.R, and M.T.",
+    "zh": "在两步萨巴蒂埃催化循环模型假设 M 下，optimum M 处的最大转换频率可直接由参数 M.a、M.b、M.A₁、M.A₂、M.B₁、M.B₂、M.Gref、M.G、M.R 和 M.T 的闭式指数表达式给出。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SabatierOptimum.symmetric_optimum": {
+    "en": "Under the Sabatier two-step catalytic cycle model assumptions M with equal slopes M.b = M.a and equal prefactors M.A₂ = M.A₁, the optimal descriptor equals M.G / 2 + (M.B₂ - (M.B₁ - M.a · M.Gref)) / (2 · M.a).",
+    "zh": "在满足等斜率 M.b = M.a 与等指前因子 M.A₂ = M.A₁ 的两步萨巴蒂埃催化循环模型假设 M 下，最优描述符等于 M.G / 2 + (M.B₂ - (M.B₁ - M.a · M.Gref)) / (2 · M.a)。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SabatierOptimum.symmetric_optimum_zero_reference": {
+    "en": "Under the Sabatier two-step catalytic cycle model assumptions M with M.b = M.a, M.A₂ = M.A₁, and zero reference free energy M.Gref = 0, the optimal descriptor simplifies to M.G / 2 + (M.B₂ - M.B₁) / (2 · M.a).",
+    "zh": "在满足 M.b = M.a、M.A₂ = M.A₁ 且参考自由能 M.Gref = 0 的两步萨巴蒂埃催化循环模型假设 M 下，最优描述符简化为 M.G / 2 + (M.B₂ - M.B₁) / (2 · M.a)。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SabatierOptimum.symmetric_barrier_matching": {
+    "en": "Under the Sabatier two-step catalytic cycle model assumptions M with M.b = M.a and M.A₂ = M.A₁, for any real descriptor x, equal activation barriers barrierOne(x) = barrierTwo(x) and equal step rates rateOne(x) = rateTwo(x) are each equivalent to x = optimum M.",
+    "zh": "在满足 M.b = M.a 与 M.A₂ = M.A₁ 的两步萨巴蒂埃催化循环模型假设 M 下，对任意实数描述符 x，两步活化能垒相等 barrierOne(x) = barrierTwo(x) 与两步速率相等 rateOne(x) = rateTwo(x) 均各自等价于 x = optimum M。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SabatierOptimum.symmetric_peak": {
+    "en": "Under the Sabatier two-step catalytic cycle model assumptions M with M.b = M.a and M.A₂ = M.A₁, the peak turnover frequency at optimum M equals half of rateOne and also half of rateTwo at optimum M.",
+    "zh": "在满足 M.b = M.a 与 M.A₂ = M.A₁ 的两步萨巴蒂埃催化循环模型假设 M 下，optimum M 处的峰值转换频率同时等于该点第一步速率的一半和第二步速率的一半。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SabatierOptimum.optimal_enthalpy_at_temperature": {
+    "en": "Under the Sabatier two-step catalytic cycle model assumptions M with M.b = M.a and M.A₂ = M.A₁, for any real reaction enthalpy H, reaction entropy S, intermediate entropy S_int, and strictly positive temperature t, adding t · S_int to the optimal free-energy descriptor at temperature t equals optimalEnthalpy(M, H, S, S_int, t).",
+    "zh": "在满足 M.b = M.a 与 M.A₂ = M.A₁ 的两步萨巴蒂埃催化循环模型假设 M 下，对任意实数反应焓 H、反应熵 S、中间体熵 S_int 和严格为正的温度 t，将温度 t 下的最优自由能描述符加上 t · S_int 恰好等于 optimalEnthalpy(M, H, S, S_int, t)。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SabatierOptimum.symmetric_temperature_shift": {
+    "en": "Under the Sabatier two-step catalytic cycle model assumptions M with M.b = M.a and M.A₂ = M.A₁, between any two strictly positive temperatures t and u, the optimal free-energy descriptor shifts by (u - t) · (-S / 2) and the optimal enthalpy descriptor shifts by (u - t) · (S_int - S / 2).",
+    "zh": "在满足 M.b = M.a 与 M.A₂ = M.A₁ 的两步萨巴蒂埃催化循环模型假设 M 下，在任意两个严格为正的温度 t 与 u 之间，最优自由能描述符变化量为 (u - t) · (-S / 2)，而最优焓描述符变化量为 (u - t) · (S_int - S / 2)。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SabatierOptimum.optimal_enthalpy_temperature_deriv": {
+    "en": "Under the Sabatier two-step catalytic cycle model assumptions M, for any real H, S, S_int, and t, the optimal enthalpy descriptor has temperature derivative S_int - S / 2 at t.",
+    "zh": "在两步萨巴蒂埃催化循环模型假设 M 下，对任意实数 H、S、S_int 和 t，最优焓描述符在温度 t 处的导数等于 S_int - S / 2。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SabatierOptimum.concrete_volcano": {
+    "en": "For the concrete two-step Sabatier exampleCatalyst instance, the turnover frequency achieves its unique strict global maximum exp(-2) / 2 at descriptor 2, increases strictly on (-∞, 2], decreases strictly on [2, +∞), and converges to 0 at both -∞ and +∞.",
+    "zh": "对具体的两步萨巴蒂埃催化实例 exampleCatalyst，转换频率在描述符 2 处取得唯一严格全局最大值 exp(-2) / 2，在 (-∞, 2] 上严格递增、在 [2, +∞) 上严格递减，且在 -∞ 和 +∞ 处均收敛于 0。"
+  }
+}

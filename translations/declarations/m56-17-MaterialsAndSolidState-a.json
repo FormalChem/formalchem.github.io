@@ -1,0 +1,550 @@
+{
+  "ChemPaperLib.MaterialsAndSolidState.SolidStateDiffusion.fick_second_law_1D": {
+    "en": "In the 1D solid-state Fick diffusion model, if the diffusivity D and spatial concentration gradient ∂_x c(t, ·) are differentiable at x and source-free 1D mass conservation holds for Fick's flux at (t, x), then ∂_t c(t, x) equals both the divergence form ∂_x(D ∂_x c) and the expanded form (∂_x D)(∂_x c) + D ∂²_x c.",
+    "zh": "在一维固体菲克扩散模型中，若扩散系数 D 与浓度空间梯度 ∂_x c(t, ·) 在 x 处可微且菲克通量在 (t, x) 处满足一维无源质量守恒，则时间导数 ∂_t c(t, x) 同时等于散度形式 ∂_x(D ∂_x c) 与展开形式 (∂_x D)(∂_x c) + D ∂²_x c。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SolidStateDiffusion.heat_equation_1D": {
+    "en": "In the 1D solid-state Fick diffusion model with spatially uniform diffusivity D, if the spatial concentration gradient is differentiable at x and source-free 1D Fick conservation holds at (t, x), then the concentration obeys the 1D heat equation ∂_t c(t, x) = D ∂²_x c(t, x).",
+    "zh": "在空间均匀扩散系数 D 的一维固体菲克扩散模型中，若浓度空间梯度在 x 处可微且菲克通量在 (t, x) 处满足一维无源守恒，则浓度满足一维热传导方程 ∂_t c(t, x) = D ∂²_x c(t, x)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SolidStateDiffusion.fick_second_law": {
+    "en": "In the n-dimensional Cartesian solid-state Fick diffusion model, source-free local mass conservation for the isotropic Fick flux J = −D ∇c at (t, x) implies the divergence form of Fick's second law ∂_t c(t, x) = ∇·(D ∇c).",
+    "zh": "在 n 维笛卡尔空间固体菲克扩散模型中，各向同性菲克通量 J = −D ∇c 在 (t, x) 处满足局部无源质量守恒时，浓度时间导数满足散度形式的菲克第二定律 ∂_t c(t, x) = ∇·(D ∇c)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SolidStateDiffusion.divergence_diffusivity_gradient": {
+    "en": "In the n-dimensional Cartesian solid-state diffusion model, if a scalar diffusivity D and every coordinate component of ∇f are differentiable at x, then ∇·(D ∇f) equals ∑_i (∂_i D)(∂_i f) + D ∇²f.",
+    "zh": "在 n 维笛卡尔空间固体扩散模型中，若标量扩散系数 D 及 ∇f 的各坐标分量均在 x 处可微，则散度 ∇·(D ∇f) 等于 ∑_i (∂_i D)(∂_i f) + D ∇²f。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SolidStateDiffusion.modelAssumptions_bridge": {
+    "en": "Under the solid-state Fick diffusion ModelAssumptions at (t, x) in n-dimensional Cartesian space, the concentration time derivative satisfies the expanded variable-diffusivity PDE ∂_t c(t, x) = ∑_i (∂_i D)(∂_i c) + D ∇²c.",
+    "zh": "在 n 维笛卡尔空间满足固体菲克扩散 ModelAssumptions 的时空点 (t, x) 处，浓度时间导数满足变扩散系数展开偏微分方程 ∂_t c(t, x) = ∑_i (∂_i D)(∂_i c) + D ∇²c。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SolidStateDiffusion.heat_equation": {
+    "en": "Under the solid-state Fick diffusion ModelAssumptions with spatially constant diffusivity D at (t, x) in n-dimensional Cartesian space, the concentration satisfies the n-dimensional heat equation ∂_t c(t, x) = D ∇²c(t, x).",
+    "zh": "在 n 维笛卡尔空间满足空间常扩散系数 D 的固体菲克扩散 ModelAssumptions 时，浓度在 (t, x) 处满足 n 维热传导方程 ∂_t c(t, x) = D ∇²c(t, x)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SolidStateDiffusion.gaussian_heat_equation": {
+    "en": "In the 1D solid-state Fick diffusion model, for any solute mass M, positive diffusivity D, positive time t, and real position x, the whole-line Gaussian profile has time derivative equal to D times its second spatial derivative at (t, x).",
+    "zh": "在一维固体菲克扩散模型中，对任意溶质质量 M、正扩散系数 D、正时间 t 与实数位置 x，全直线高斯扩散分布在 (t, x) 处的时间导数等于 D 乘以其二阶空间导数。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SolidStateDiffusion.gaussian_mass": {
+    "en": "In the 1D solid-state Fick diffusion model, for any solute mass M, positive diffusivity D, and positive time t, integrating the whole-line Gaussian concentration profile over all real x recovers the total mass M.",
+    "zh": "在一维固体菲克扩散模型中，对任意溶质质量 M、正扩散系数 D 与正时间 t，全直线高斯浓度分布在整个实轴上的积分恒等于总质量 M。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SolidStateDiffusion.affine_slab_solution": {
+    "en": "In the 1D solid-state steady-slab diffusion model of positive thickness L with face concentrations a and b, the affine interpolant is twice continuously differentiable on [0, L], matches a at 0 and b at L, and has zero second derivative everywhere.",
+    "zh": "在厚度 L 为正、两端面浓度为 a 与 b 的一维固体稳态平板扩散模型中，仿射插值分布在闭区间 [0, L] 上二阶连续可微，在 0 与 L 处分别取值为 a 与 b，且处处二阶导数为零。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SolidStateDiffusion.steady_slab_unique": {
+    "en": "In the 1D solid-state steady-slab diffusion model with positive diffusivity D and positive thickness L, any twice continuously differentiable profile on [0, L] matching c(0) = a, c(L) = b and satisfying D c''(x) = 0 on (0, L) equals the affine interpolant on [0, L] and has constant inward-derivative Fick flux D(a − b)/L throughout [0, L].",
+    "zh": "在正扩散系数 D 与正厚度 L 的一维固体稳态平板扩散模型中，[0, L] 上任意满足 c(0) = a、c(L) = b 且在开区间 (0, L) 内满足 D c''(x) = 0 的二阶连续可微浓度分布，在 [0, L] 上必等于仿射插值分布，且沿平板内侧导数定义的菲克通量恒为 D(a − b)/L。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SolidStateDiffusion.diffusivity_hasDerivAt": {
+    "en": "In the Arrhenius solid-state diffusion model, for positive prefactor D₀, positive gas constant R, and positive temperature T, the diffusivity D(T) has temperature derivative D(T) · Q / (R T²) at T.",
+    "zh": "在阿伦尼乌斯固体扩散模型中，对正指前因子 D₀、正气体常数 R 与正温度 T，扩散系数 D(T) 在 T 处对温度的导数为 D(T) · Q / (R T²)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SolidStateDiffusion.diffusivity_deriv_pos": {
+    "en": "In the Arrhenius solid-state diffusion model, for positive prefactor D₀, positive molar activation barrier Q, positive gas constant R, and positive temperature T, the temperature derivative of the diffusivity is strictly positive.",
+    "zh": "在阿伦尼乌斯固体扩散模型中，对正指前因子 D₀、正摩尔活化能垒 Q、正气体常数 R 与正温度 T，扩散系数对温度的导数严格为正。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SolidStateDiffusion.diffusivity_strictMonoOn": {
+    "en": "In the Arrhenius solid-state diffusion model, for positive prefactor D₀, positive activation barrier Q, and positive gas constant R, the diffusivity is strictly increasing on the open positive temperature ray (0, ∞).",
+    "zh": "在阿伦尼乌斯固体扩散模型中，对正指前因子 D₀、正活化能垒 Q 与正气体常数 R，扩散系数在正温度开射线 (0, ∞) 上严格单调递增。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SolidStateDiffusion.log_diffusivity_affine": {
+    "en": "In the Arrhenius solid-state diffusion model, for positive prefactor D₀ and any barrier Q, gas constant R, and temperature T, the natural logarithm of the diffusivity equals ln(D₀) − (Q / R)(1 / T).",
+    "zh": "在阿伦尼乌斯固体扩散模型中，对正指前因子 D₀ 及任意能垒 Q、气体常数 R 与温度 T，扩散系数的自然对数等于 ln(D₀) − (Q / R)(1 / T)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SolidStateDiffusion.diffusivity_classical_molar_energy": {
+    "en": "In the Arrhenius solid-state diffusion model with the SI gas constant, for any D₀ and Q and any positive temperature T, the diffusivity equals D₀ exp(−3 Q / U_m(T)), where U_m(T) = 3 R T is the Dulong–Petit classical molar thermal energy.",
+    "zh": "在采用国际单位制气体常数的阿伦尼乌斯固体扩散模型中，对任意 D₀、Q 及正温度 T，扩散系数等于 D₀ exp(−3 Q / U_m(T))，其中 U_m(T) = 3 R T 为杜隆-珀蒂经典摩尔热能。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SolidStateDiffusion.flux_strictMonoOn_temperature": {
+    "en": "In the 1D Arrhenius solid-state Fick diffusion model with positive D₀, Q, and R, at a fixed strictly negative concentration gradient ∂_x c(x), the signed Fick flux is strictly increasing in temperature on (0, ∞).",
+    "zh": "在正参数 D₀、Q、R 的一维阿伦尼乌斯固体菲克扩散模型中，固定严格为负的浓度梯度 ∂_x c(x) 时，有符号菲克通量在正温度区间 (0, ∞) 上严格单调递增。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SolidStateDiffusion.slabFlux_strictMonoOn_temperature": {
+    "en": "In the 1D Arrhenius solid-state steady-slab diffusion model with positive D₀, Q, R, and thickness L, for a fixed positive concentration drop (b strictly less than a), the steady slab flux is strictly increasing in temperature on (0, ∞).",
+    "zh": "在正参数 D₀、Q、R 与正厚度 L 的一维阿伦尼乌斯固体稳态平板扩散模型中，固定正浓度降（b 严格小于 a）时，稳态平板通量在正温度区间 (0, ∞) 上严格单调递增。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SolidStateDiffusion.modelAssumptions_nonempty": {
+    "en": "The solid-state Fick diffusion ModelAssumptions structure is satisfiable, witnessed by a 1D constant unit diffusivity and constant unit concentration field at t = 0 and x = 0.",
+    "zh": "固体菲克扩散模型中的 ModelAssumptions 前提结构是非空可满足的，可由 t = 0、x = 0 处的一维常单位扩散系数与常单位浓度场具体见证。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.PointDefects.schottkyFreeEnergy_hasDerivAt": {
+    "en": "In the Stirling-approximation Schottky point-defect model, for any defect count n in the open interval (0, N), the free energy has derivative H + m k T (ln n − ln(N − n)) with respect to n.",
+    "zh": "在斯特林近似肖特基点缺陷模型中，对开区间 (0, N) 内的任意缺陷数 n，自由能关于 n 的导数为 H + m k T (ln n − ln(N − n))。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.PointDefects.frenkelFreeEnergy_hasDerivAt": {
+    "en": "In the Stirling-approximation Frenkel point-defect model, for any defect pair count n in the open interval (0, min(N, I)), the free energy has derivative H + k T ((ln n − ln(N − n)) + (ln n − ln(I − n))) with respect to n.",
+    "zh": "在斯特林近似弗伦克尔点缺陷模型中，对开区间 (0, min(N, I)) 内的任意缺陷对数 n，自由能关于 n 的导数为 H + k T ((ln n − ln(N − n)) + (ln n − ln(I − n)))。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.PointDefects.schottkyFreeEnergy_second": {
+    "en": "In the Stirling-approximation Schottky point-defect model with positive sublattice multiplicity m, Boltzmann constant k, and temperature T, for any n in (0, N), the free energy has second derivative m k T (1/n + 1/(N − n)), which is strictly positive.",
+    "zh": "在正亚晶格重数 m、正玻尔兹曼常数 k 与正温度 T 的斯特林近似肖特基点缺陷模型中，对 (0, N) 内任意 n，自由能的二阶导数为 m k T (1/n + 1/(N − n)) 且严格为正。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.PointDefects.frenkelFreeEnergy_second": {
+    "en": "In the Stirling-approximation Frenkel point-defect model with positive Boltzmann constant k and temperature T, for any n in (0, min(N, I)), the free energy has second derivative k T ((1/n + 1/(N − n)) + (1/n + 1/(I − n))), which is strictly positive.",
+    "zh": "在正玻尔兹曼常数 k 与正温度 T 的斯特林近似弗伦克尔点缺陷模型中，对 (0, min(N, I)) 内任意 n，自由能的二阶导数为 k T ((1/n + 1/(N − n)) + (1/n + 1/(I − n))) 且严格为正。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.PointDefects.schottky_stationary_iff": {
+    "en": "In the Schottky point-defect equilibrium model with positive m, k, and T, a defect count n in (0, N) is a stationary point of the free energy if and only if n / (N − n) = exp(−H / (m k T)).",
+    "zh": "在正参数 m、k、T 的肖特基点缺陷平衡模型中，(0, N) 内的缺陷数 n 是自由能驻点当且仅当 n / (N − n) = exp(−H / (m k T))。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.PointDefects.frenkel_stationary_iff": {
+    "en": "In the Frenkel point-defect equilibrium model with positive k and T, a pair count n in (0, min(N, I)) is a stationary point of the free energy if and only if n² / ((N − n)(I − n)) = exp(−H / (k T)).",
+    "zh": "在正参数 k、T 的弗伦克尔点缺陷平衡模型中，(0, min(N, I)) 内的缺陷对数 n 是自由能驻点当且仅当 n² / ((N − n)(I − n)) = exp(−H / (k T))。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.PointDefects.schottkyExact_eq": {
+    "en": "In the Schottky point-defect equilibrium model, for any real parameters m, N, H, k, and T, the exact equilibrium defect count equals N / (1 + exp(H / (m k T))).",
+    "zh": "在肖特基点缺陷平衡模型中，对任意实参数 m、N、H、k 与 T，精确平衡缺陷数等于 N / (1 + exp(H / (m k T)))。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.PointDefects.schottky_stationary_iff_closed_form": {
+    "en": "In the Schottky point-defect equilibrium model with positive m, k, and T, a defect count n in (0, N) is a stationary point of the free energy if and only if n equals the closed-form Fermi-like value N / (1 + exp(H / (m k T))).",
+    "zh": "在正参数 m、k、T 的肖特基点缺陷平衡模型中，(0, N) 内的缺陷数 n 是自由能驻点当且仅当 n 等于闭式解 N / (1 + exp(H / (m k T)))。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.PointDefects.schottky_equilibrium": {
+    "en": "In the Schottky point-defect equilibrium model with positive m, N, k, and T, the exact equilibrium defect count lies in (0, N), makes the free-energy derivative zero, and strictly minimizes the free energy over all other counts in (0, N).",
+    "zh": "在正参数 m、N、k、T 的肖特基点缺陷平衡模型中，精确平衡缺陷数位于开区间 (0, N) 内，使自由能一阶导数为零，并在 (0, N) 上严格唯一极小化自由能。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.PointDefects.frenkel_equilibrium": {
+    "en": "In the Frenkel point-defect equilibrium model with positive N, I, k, and T, the exact equilibrium pair count lies in (0, min(N, I)), makes the free-energy derivative zero, and strictly minimizes the free energy over all other counts in (0, min(N, I)).",
+    "zh": "在正参数 N、I、k、T 的弗伦克尔点缺陷平衡模型中，精确平衡缺陷对数位于开区间 (0, min(N, I)) 内，使自由能一阶导数为零，并在 (0, min(N, I)) 上严格唯一极小化自由能。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.PointDefects.schottky_temperature": {
+    "en": "In the Schottky point-defect equilibrium model with positive m, N, formation enthalpy H, and k, both the exact and dilute defect counts have strictly positive temperature derivatives at every positive T and are strictly increasing on (0, ∞).",
+    "zh": "在正参数 m、N、形成焓 H 与 k 的肖特基点缺陷平衡模型中，精确与稀浓度缺陷数在每个正温度处均具有严格为正的温度导数，并在 (0, ∞) 上严格单调递增。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.PointDefects.frenkel_temperature": {
+    "en": "In the Frenkel point-defect equilibrium model with positive N, I, formation enthalpy H, and k, both the exact and dilute pair counts have strictly positive temperature derivatives at every positive T and are strictly increasing on (0, ∞).",
+    "zh": "在正参数 N、I、形成焓 H 与 k 的弗伦克尔点缺陷平衡模型中，精确与稀浓度缺陷对数在每个正温度处均具有严格为正的温度导数，并在 (0, ∞) 上严格单调递增。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.PointDefects.frenkel_capacity": {
+    "en": "In the Frenkel point-defect equilibrium model with positive lattice site count N and any H, k, and T, both the exact and dilute pair counts have strictly positive derivatives with respect to interstitial capacity I at every positive I and are strictly increasing on (0, ∞).",
+    "zh": "在正晶格格点数 N 及任意 H、k、T 的弗伦克尔点缺陷平衡模型中，精确与稀浓度缺陷对数在每个正间隙格点数 I 处均具有严格为正的导数，并在 (0, ∞) 上随 I 严格单调递增。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.PointDefects.frenkelDilute_scale": {
+    "en": "In the dilute Frenkel point-defect model, for any N, I, H, k, and T and any nonnegative factor c ≥ 0, scaling the interstitial capacity I by c multiplies the dilute pair count by √c.",
+    "zh": "在稀浓度弗伦克尔点缺陷模型中，对任意 N、I、H、k、T 与非负因子 c ≥ 0，将间隙格点容量 I 缩放 c 倍会使稀浓度缺陷对数乘以 √c。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.PointDefects.schottky_low_temperature": {
+    "en": "In the Schottky point-defect equilibrium model with positive m, N, H, and k, as temperature approaches 0 from above, the ratio of exact to dilute defect counts tends to 1 while both counts tend to 0.",
+    "zh": "在正参数 m、N、H、k 的肖特基点缺陷平衡模型中，当温度从正侧趋于 0 时，精确与稀浓度缺陷数之比趋于 1，且两者均趋于 0。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.PointDefects.schottky_site_fraction_dilute_limit": {
+    "en": "In the Schottky point-defect equilibrium model with positive m, N, H, and k, as temperature approaches 0 from above, the exact equilibrium site fraction n / N divided by the Boltzmann factor exp(−H / (m k T)) tends to 1.",
+    "zh": "在正参数 m、N、H、k 的肖特基点缺陷平衡模型中，当温度从正侧趋于 0 时，精确平衡缺陷分数 n / N 与玻尔兹曼因子 exp(−H / (m k T)) 之比趋于 1。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.PointDefects.frenkel_low_temperature": {
+    "en": "In the Frenkel point-defect equilibrium model with positive N, I, H, and k, as temperature approaches 0 from above, the ratio of exact to dilute pair counts tends to 1 while both counts tend to 0.",
+    "zh": "在正参数 N、I、H、k 的弗伦克尔点缺陷平衡模型中，当温度从正侧趋于 0 时，精确与稀浓度缺陷对数之比趋于 1，且两者均趋于 0。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.PointDefects.dilute_pair_arrhenius": {
+    "en": "In the dilute point-defect equilibrium model with positive N and I, for any inverse temperature x = 1/T, the logarithms of both the neutral 1:1 Schottky pair count (m = 2) and the Frenkel pair count have constant derivative −H / (2 k) with respect to 1/T.",
+    "zh": "在正参数 N、I 的稀浓度点缺陷平衡模型中，对任意倒温度 x = 1/T，中性 1:1 肖特基缺陷对数（m = 2）与弗伦克尔缺陷对数的自然对数关于 1/T 的导数均为常数 −H / (2 k)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.PointDefects.schottkyExact_arrhenius": {
+    "en": "In the exact Schottky point-defect equilibrium model with positive N, at any inverse temperature x = 1/T, the logarithm of the equilibrium defect count has derivative −θ / (1 + exp(−θ x)) with respect to 1/T, where θ = H / (m k).",
+    "zh": "在正格点数 N 的精确肖特基点缺陷平衡模型中，对任意倒温度 x = 1/T，平衡缺陷数自然对数关于 1/T 的导数为 −θ / (1 + exp(−θ x))，其中 θ = H / (m k)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.PointDefects.frenkelExact_arrhenius": {
+    "en": "In the exact Frenkel point-defect equilibrium model with positive N and I, at any inverse temperature x = 1/T, the logarithm of the equilibrium pair count has derivative −2 θ n / (2 n + q² ((N − n) + (I − n))) with respect to 1/T, where θ = H / (2 k), q = exp(−θ x), and n is the exact pair count at T = 1/x.",
+    "zh": "在正参数 N、I 的精确弗伦克尔点缺陷平衡模型中，对任意倒温度 x = 1/T，平衡缺陷对数自然对数关于 1/T 的导数为 −2 θ n / (2 n + q² ((N − n) + (I − n)))，其中 θ = H / (2 k)、q = exp(−θ x)，n 为 T = 1/x 处的精确缺陷对数。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ScheilSolidification.initial_compositions": {
+    "en": "In the Scheil solidification model, at zero solid mass fraction f = 0, the liquid solute concentration equals the bulk composition c₀ and the newly forming solid concentration equals k c₀.",
+    "zh": "在沙伊尔凝固模型中，固相质量分数 f = 0 时，液相溶质浓度等于名义成分 c₀，初始析出固相浓度等于 k c₀。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ScheilSolidification.liquid_hasDerivAt": {
+    "en": "In the Scheil solidification model, for any c₀ and partition coefficient k and any solid fraction f strictly less than 1, the liquid concentration has derivative (1 − k) C_L(f) / (1 − f) with respect to f.",
+    "zh": "在沙伊尔凝固模型中，对任意 c₀、分配系数 k 及严格小于 1 的固相分数 f，液相浓度关于 f 的导数为 (1 − k) C_L(f) / (1 − f)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ScheilSolidification.solid_hasDerivAt": {
+    "en": "In the Scheil solidification model, for any c₀ and partition coefficient k and any solid fraction f strictly less than 1, the forming solid concentration has derivative k (1 − k) C_L(f) / (1 − f) with respect to f.",
+    "zh": "在沙伊尔凝固模型中，对任意 c₀、分配系数 k 及严格小于 1 的固相分数 f，析出固相浓度关于 f 的导数为 k (1 − k) C_L(f) / (1 − f)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ScheilSolidification.profiles_satisfyBalance": {
+    "en": "In the Scheil solidification model, for any c₀ and partition coefficient k, the explicit liquid and solid concentration profiles satisfy interfacial partition equilibrium and the differential solute balance on the half-open interval [0, 1).",
+    "zh": "在沙伊尔凝固模型中，对任意 c₀ 与分配系数 k，显式液相和固相浓度分布在半开区间 [0, 1) 上满足界面分配平衡与微分溶质守恒方程。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ScheilSolidification.profiles_unique": {
+    "en": "In the Scheil solidification model with positive bulk concentration c₀, any liquid and solid profiles satisfying the Scheil differential solute balance on [0, 1) with initial liquid concentration c₀ must coincide with the explicit Scheil profiles at every f in [0, 1).",
+    "zh": "在正体相浓度 c₀ 的沙伊尔凝固模型中，任意在 [0, 1) 上满足沙伊尔微分溶质守恒且初始液相浓度为 c₀ 的液固相浓度分布，在 [0, 1) 内每一点都唯一等于显式沙伊尔分布。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ScheilSolidification.global_conservation": {
+    "en": "In the Scheil solidification model, for any c₀ and k and any solid fraction f in [0, 1), the integral of the deposited solid concentration over [0, f] plus the remaining liquid solute (1 − f) C_L(f) equals the bulk concentration c₀.",
+    "zh": "在沙伊尔凝固模型中，对任意 c₀、k 及 [0, 1) 内的固相分数 f，已凝固固相浓度在 [0, f] 上的积分加上剩余液相溶质 (1 − f) C_L(f) 恒等于体相浓度 c₀。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ScheilSolidification.derivatives_pos": {
+    "en": "In the Scheil solidification model with positive bulk concentration c₀, partition coefficient k in (0, 1), and solid fraction f strictly less than 1, the derivatives of both the liquid and solid concentrations with respect to f are strictly positive.",
+    "zh": "在正体相浓度 c₀、分配系数 k 位于 (0, 1) 且固相分数 f 严格小于 1 的沙伊尔凝固模型中，液相与固相浓度关于 f 的导数均严格为正。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ScheilSolidification.profiles_strictMonoOn": {
+    "en": "In the Scheil solidification model with positive bulk concentration c₀ and partition coefficient k in (0, 1), both the liquid and solid concentration profiles are strictly increasing on the half-open interval [0, 1).",
+    "zh": "在正体相浓度 c₀ 与分配系数 k 位于 (0, 1) 的沙伊尔凝固模型中，液相与固相浓度分布在半开区间 [0, 1) 上均严格单调递增。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ScheilSolidification.initial_solid_lt_bulk": {
+    "en": "In the Scheil solidification model with positive bulk concentration c₀ and partition coefficient k strictly less than 1, the initial solid concentration at f = 0 is strictly lower than c₀.",
+    "zh": "在正体相浓度 c₀ 且分配系数 k 严格小于 1 的沙伊尔凝固模型中，f = 0 处初始析出固相浓度严格低于体相浓度 c₀。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ScheilSolidification.profiles_tendsto_atTop": {
+    "en": "In the Scheil solidification model with positive bulk concentration c₀ and partition coefficient k in (0, 1), both the liquid and solid concentrations diverge to +∞ as the solid fraction f approaches 1 from below.",
+    "zh": "在正体相浓度 c₀ 与分配系数 k 位于 (0, 1) 的沙伊尔凝固模型中，当固相分数 f 从左侧趋于 1 时，液相与固相浓度均发散至 +∞。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ScheilSolidification.solid_strictAntiOn": {
+    "en": "In the Scheil solidification model with positive bulk concentration c₀ and partition coefficient k strictly greater than 1, the forming solid concentration is strictly decreasing on the half-open interval [0, 1).",
+    "zh": "在正体相浓度 c₀ 且分配系数 k 严格大于 1 的沙伊尔凝固模型中，析出固相浓度在半开区间 [0, 1) 上严格单调递减。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ScheilSolidification.solid_tendsto_zero": {
+    "en": "In the Scheil solidification model, for any bulk concentration c₀ and partition coefficient k strictly greater than 1, the forming solid concentration converges to 0 as the solid fraction f approaches 1 from below.",
+    "zh": "在沙伊尔凝固模型中，对任意体相浓度 c₀ 及严格大于 1 的分配系数 k，当固相分数 f 从左侧趋于 1 时，析出固相浓度趋于 0。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ScheilSolidification.solid_partition_one": {
+    "en": "In the Scheil solidification model with unit partition coefficient k = 1, the forming solid concentration equals the bulk concentration c₀ at every solid fraction f.",
+    "zh": "在分配系数 k = 1 的沙伊尔凝固模型中，任意固相分数 f 处析出固相浓度恒等于体相浓度 c₀。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ScheilSolidification.eutectic_fractions": {
+    "en": "In the Scheil solidification model with positive c₀ strictly less than the eutectic composition cₑ and any k, the primary solid fraction equals 1 − q, its complement and the eutectic liquid fraction both equal q = (cₑ / c₀)^(−1 / (1 − k)), and q equals exp(−ln(cₑ / c₀) / (1 − k)).",
+    "zh": "在正浓度 c₀ 严格小于共晶成分 cₑ 及任意 k 的沙伊尔凝固模型中，初生固相分数等于 1 − q，其补数与共晶液相分数均等于 q = (cₑ / c₀)^(−1 / (1 − k))，且 q 等于 exp(−ln(cₑ / c₀) / (1 − k))。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ScheilSolidification.eutectic_log_law": {
+    "en": "In the Scheil solidification model with positive c₀ strictly less than cₑ and any k, the negated logarithm −ln(1 − f_s,eut) of the remaining eutectic liquid fraction equals (1 / (1 − k)) ln(cₑ / c₀).",
+    "zh": "在正浓度 c₀ 严格小于共晶成分 cₑ 及任意 k 的沙伊尔凝固模型中，剩余共晶液相分数的负对数 −ln(1 − f_s,eut) 等于 (1 / (1 − k)) ln(cₑ / c₀)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ScheilSolidification.eutectic_crossing": {
+    "en": "In the Scheil solidification model with positive c₀ strictly less than cₑ and k in (0, 1), the eutectic solid fraction lies in (0, 1), yields liquid concentration cₑ, and is the unique solid fraction in [0, 1) where the liquid reaches cₑ.",
+    "zh": "在正浓度 c₀ 严格小于 cₑ 且 k 位于 (0, 1) 的沙伊尔凝固模型中，共晶固相分数位于开区间 (0, 1) 内，使液相浓度恰为 cₑ，且是 [0, 1) 内液相达到 cₑ 的唯一固相分数。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ScheilSolidification.existsUnique_eutectic": {
+    "en": "In the Scheil solidification model with positive c₀ strictly less than cₑ and partition coefficient k in (0, 1), there exists a unique solid fraction f in the open interval (0, 1) at which the liquid concentration equals cₑ.",
+    "zh": "在正浓度 c₀ 严格小于 cₑ 且分配系数 k 位于 (0, 1) 的沙伊尔凝固模型中，开区间 (0, 1) 内存在唯一的固相分数 f 使液相浓度等于 cₑ。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ScheilSolidification.eutecticLiquid_strictAntiOn_partition": {
+    "en": "In the Scheil solidification model, for any normalized composition ratio r = c₀ / cₑ in (0, 1), the residual eutectic liquid fraction is strictly decreasing in the partition coefficient k on (0, 1).",
+    "zh": "在沙伊尔凝固模型中，对开区间 (0, 1) 内的任意归一化成分比 r = c₀ / cₑ，剩余共晶液相分数在分配系数区间 (0, 1) 上严格单调递减。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ScheilSolidification.eutecticSolid_strictMonoOn_partition": {
+    "en": "In the Scheil solidification model, for any normalized composition ratio r = c₀ / cₑ in (0, 1), the primary solid fraction at the eutectic is strictly increasing in the partition coefficient k on (0, 1).",
+    "zh": "在沙伊尔凝固模型中，对开区间 (0, 1) 内的任意归一化成分比 r = c₀ / cₑ，到达共晶时的初生固相分数在分配系数区间 (0, 1) 上严格单调递增。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ScheilSolidification.eutecticLiquid_strictMonoOn_ratio": {
+    "en": "In the Scheil solidification model, for any partition coefficient k strictly less than 1, the residual eutectic liquid fraction is strictly increasing in the normalized composition ratio r = c₀ / cₑ on (0, 1).",
+    "zh": "在沙伊尔凝固模型中，对任意严格小于 1 的分配系数 k，剩余共晶液相分数在归一化成分比区间 (0, 1) 上严格单调递增。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ScheilSolidification.eutecticLiquid_gt_equilibrium": {
+    "en": "In the Scheil solidification model with positive c₀ strictly less than cₑ and k in (0, 1), the Scheil eutectic liquid fraction strictly exceeds both 0 and the equilibrium lever-rule eutectic microconstituent fraction for terminal solid solubility k cₑ.",
+    "zh": "在正浓度 c₀ 严格小于 cₑ 且 k 位于 (0, 1) 的沙伊尔凝固模型中，沙伊尔共晶液相分数严格大于 0 以及以 k cₑ 为极限固溶度的平衡杠杆定律共晶组织分数。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.MadelungLattice.madelung_dilate": {
+    "en": "In the Madelung ionic-lattice model, uniformly dilating all neighbor positions and the nearest-neighbor spacing of a neutral finite ionic Cluster by any positive scale factor s leaves its Madelung constant invariant.",
+    "zh": "在马德隆离子晶格模型中，将电中性有限离子簇 Cluster 的全部近邻位置与最近邻间距统一按正比例因子 s 缩放时，其马德隆常数保持不变。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.MadelungLattice.madelung_orient": {
+    "en": "In the Madelung ionic-lattice model, applying any linear isometry of 3D Euclidean space to a neutral finite ionic Cluster leaves its Madelung constant invariant.",
+    "zh": "在马德隆离子晶格模型中，对电中性有限离子簇 Cluster 施加三维欧氏空间的任意线性等距变换，其马德隆常数保持不变。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.MadelungLattice.madelung_eq_of_coordination": {
+    "en": "In the Madelung ionic-lattice model, any two neutral finite ionic Cluster configurations linked by a bijection of neighbor sites with identical relative charges and identical distance-to-spacing ratios have equal Madelung constants.",
+    "zh": "在马德隆离子晶格模型中，若两个电中性有限离子簇 Cluster 的近邻格点之间存在保持相对电荷与归一化距离比一致的双射，则二者的马德隆常数相等。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.MadelungLattice.coulombEnergy_eq": {
+    "en": "In the Madelung ionic-lattice model, summing the pairwise Born–Landé Coulomb terms of a neutral finite ionic Cluster yields −(M z² e²) / (4 π ε r₀), where M is the cluster's Madelung constant and r₀ its nearest-neighbor spacing.",
+    "zh": "在马德隆离子晶格模型中，对电中性有限离子簇 Cluster 的逐对玻恩-朗德库仑项求和得到 −(M z² e²) / (4 π ε r₀)，其中 M 为离子簇的马德隆常数，r₀ 为最近邻间距。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.MadelungLattice.coulombEnergy_dilate": {
+    "en": "In the Madelung ionic-lattice model, uniformly dilating a neutral finite ionic Cluster by any positive scale factor s divides its total Coulomb electrostatic energy by s.",
+    "zh": "在马德隆离子晶格模型中，将电中性有限离子簇 Cluster 按正比例因子 s 统一缩放会使其库仑静电能除以 s。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.MadelungLattice.latticeEnergy_eq": {
+    "en": "In the Born–Landé ionic-lattice model, the lattice energy per ion pair at spacing r equals −(M z² e²) / (4 π ε r) + B / rⁿ.",
+    "zh": "在玻恩-朗德离子晶格模型中，间距 r 处的每离子对晶格能等于 −(M z² e²) / (4 π ε r) + B / rⁿ。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.MadelungLattice.bornLande_lattice_analysis": {
+    "en": "In the Born–Landé ionic-lattice model with positive Madelung constant M, nonzero valence z, positive charge unit e, permittivity ε, repulsion B, and Born exponent n strictly greater than 1, the equilibrium spacing r₀ is positive, is the unique positive stationary point and strict global minimizer of the lattice energy on (0, ∞), achieves minimum energy −(M z² e² / (4 π ε r₀))(1 − 1/n), has strictly positive second derivative at r₀, and gives a strictly positive rocksalt bulk modulus.",
+    "zh": "在正马德隆常数 M、非零价态 z、正基元电荷 e、正介电常数 ε、正排斥系数 B 及严格大于 1 的玻恩指数 n 条件下，玻恩-朗德离子晶格的平衡间距 r₀ 为正，是晶格能在 (0, ∞) 上的唯一正驻点与严格全局极小点，最小能量为 −(M z² e² / (4 π ε r₀))(1 − 1/n)，在 r₀ 处二阶导数严格为正，且岩盐结构体积模量严格为正。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.MadelungLattice.chainSum_eq_symmetric_interval": {
+    "en": "In the 1D alternating ionic chain Madelung model, for every natural number N, summing the signed inverse-distance terms over the symmetric integer interval [−N, N] (with zero at the origin) equals the partial sum chainSum N.",
+    "zh": "在一维交替离子链马德隆模型中，对每个自然数 N，有符号反距离项在对称整数区间 [−N, N]（原点项为零）上的求和等于部分和 chainSum N。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.MadelungLattice.chainSum_tendsto": {
+    "en": "In the 1D alternating ionic chain Madelung model, the symmetric partial sums converge to the exact Madelung constant 2 ln 2 as N → ∞.",
+    "zh": "在一维交替离子链马德隆模型中，对称部分和在 N → ∞ 时收敛于精确马德隆常数 2 ln 2。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.MadelungLattice.chain_limit_bounds": {
+    "en": "In the 1D alternating ionic chain Madelung model, the exact Madelung constant 2 ln 2 lies strictly between 1.38 and 1.39.",
+    "zh": "在一维交替离子链马德隆模型中，精确马德隆常数 2 ln 2 严格介于 1.38 与 1.39 之间。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.MadelungLattice.chain_limit_pos": {
+    "en": "In the 1D alternating ionic chain Madelung model, the limiting Madelung constant 2 ln 2 is strictly positive.",
+    "zh": "在一维交替离子链马德隆模型中，极限马德隆常数 2 ln 2 严格为正。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.MadelungLattice.chain_absolute_diverges": {
+    "en": "In the 1D alternating ionic chain Madelung model, the partial sums of absolute term magnitudes diverge to +∞ as N → ∞, showing that the 1D Madelung series is only conditionally convergent.",
+    "zh": "在一维交替离子链马德隆模型中，各项绝对值的部分和在 N → ∞ 时发散至 +∞，表明一维马德隆级数仅为条件收敛。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.MadelungLattice.unbalancedChain_tendsto": {
+    "en": "In the 1D alternating ionic chain Madelung model, grouping terms into blocks of one odd radius and two even radii yields a rearranged series converging to ln 2, which differs from the symmetric-sum limit 2 ln 2.",
+    "zh": "在一维交替离子链马德隆模型中，将级数按每个奇数半径配两个偶数半径分块重排后收敛于 ln 2，与对称求和极限 2 ln 2 不相等。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.MadelungLattice.nacl_absolute_diverges": {
+    "en": "In the 3D NaCl Madelung lattice model, the unweighted inverse Euclidean-radius series over all nonzero sites in ℤ³ is not summable.",
+    "zh": "在三维氯化钠马德隆晶格模型中，全体非零三维整数格点上的无权欧氏反距离级数不可求和。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.MadelungLattice.product_norm_absolute_diverges": {
+    "en": "In the 3D NaCl Madelung lattice model, the unweighted inverse maximum-norm series over all nonzero sites in ℤ³ is not summable.",
+    "zh": "在三维氯化钠马德隆晶格模型中，全体非零三维整数格点上的无权最大值范数反距离级数不可求和。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.MadelungLattice.first_cube_neutral": {
+    "en": "In the 3D NaCl Evjen-cube Madelung model, the first boundary-weighted neutral cube (half-width b = 1) has total weighted charge equal to 0.",
+    "zh": "在三维氯化钠埃夫延立方体马德隆模型中，第一层边界加权立方体（半宽 b = 1）的总加权电荷等于 0。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.MadelungLattice.second_cube_neutral": {
+    "en": "In the 3D NaCl Evjen-cube Madelung model, the second boundary-weighted neutral cube (half-width b = 2) has total weighted charge equal to 0.",
+    "zh": "在三维氯化钠埃夫延立方体马德隆模型中，第二层边界加权立方体（半宽 b = 2）的总加权电荷等于 0。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.MadelungLattice.first_cube_value": {
+    "en": "In the 3D NaCl Evjen-cube Madelung model, the first neutral cube (b = 1) yields the exact Madelung sum 3 − 3 / √2 + 1 / √3.",
+    "zh": "在三维氯化钠埃夫延立方体马德隆模型中，第一层电中性立方体（b = 1）给出的精确马德隆和为 3 − 3 / √2 + 1 / √3。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.MadelungLattice.first_cube_bounds": {
+    "en": "In the 3D NaCl Evjen-cube Madelung model, the first neutral cube (b = 1) Madelung sum lies strictly between 1.45 and 1.46.",
+    "zh": "在三维氯化钠埃夫延立方体马德隆模型中，第一层电中性立方体（b = 1）的马德隆和严格介于 1.45 与 1.46 之间。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.MadelungLattice.second_cube_bounds": {
+    "en": "In the 3D NaCl Evjen-cube Madelung model, the second neutral cube (b = 2) Madelung sum lies strictly between 1.74 and 1.76.",
+    "zh": "在三维氯化钠埃夫延立方体马德隆模型中，第二层电中性立方体（b = 2）的马德隆和严格介于 1.74 与 1.76 之间。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.MadelungLattice.mem_firstShell": {
+    "en": "In the 3D NaCl Madelung lattice model, an integer lattice site v belongs to the first coordination shell if and only if its squared Euclidean radius equals 1.",
+    "zh": "在三维氯化钠马德隆晶格模型中，整数格点 v 属于第一配位壳层当且仅当其欧氏半径平方等于 1。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.MadelungLattice.firstShell_charge": {
+    "en": "In the 3D NaCl Madelung lattice model, the unweighted sum of relative charges over the first coordination shell equals −6.",
+    "zh": "在三维氯化钠马德隆晶格模型中，第一配位壳层上相对电荷的无权总和等于 −6。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.MadelungLattice.firstShell_non_neutral": {
+    "en": "In the 3D NaCl Madelung lattice model, the unweighted sum of relative charges over the first coordination shell is nonzero.",
+    "zh": "在三维氯化钠马德隆晶格模型中，第一配位壳层上相对电荷的无权总和不为零。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.formationEnergy_hasDerivAt": {
+    "en": "In the spherical homogeneous classical nucleation model, the formation free energy ΔG(r) = 4 π r² γ − (4/3) π r³ g has radial derivative 8 π r γ − 4 π r² g at every real radius r.",
+    "zh": "在球形均匀经典成核模型中，形成自由能 ΔG(r) = 4 π r² γ − (4/3) π r³ g 在任意实半径 r 处关于半径的导数为 8 π r γ − 4 π r² g。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.formationEnergy_deriv": {
+    "en": "In the spherical homogeneous classical nucleation model, the radial derivative of the formation free energy equals the factored expression 4 π r (2 γ − r g) at every real radius r.",
+    "zh": "在球形均匀经典成核模型中，形成自由能在任意实半径 r 处的径向导数可因式分解为 4 π r (2 γ − r g)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.formationEnergy_second": {
+    "en": "In the spherical homogeneous classical nucleation model, the radial derivative of the formation free energy has derivative 8 π γ − 8 π r g at every real radius r.",
+    "zh": "在球形均匀经典成核模型中，形成自由能径向导数在任意实半径 r 处的二阶导数为 8 π γ − 8 π r g。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.criticalRadius_pos": {
+    "en": "In the spherical homogeneous classical nucleation model with positive interfacial tension γ and positive bulk driving force g, the critical radius r* = 2 γ / g is strictly positive.",
+    "zh": "在正界面张力 γ 与正体相驱动力 g 的球形均匀经典成核模型中，临界半径 r* = 2 γ / g 严格为正。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.positive_critical_iff": {
+    "en": "In the spherical homogeneous classical nucleation model with positive bulk driving force g, the formation-energy radial derivative vanishes at a positive radius r if and only if r equals the critical radius 2 γ / g.",
+    "zh": "在正体相驱动力 g 的球形均匀经典成核模型中，正半径 r 处形成自由能的径向导数为零当且仅当 r 等于临界半径 2 γ / g。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.critical_curvature": {
+    "en": "In the spherical homogeneous classical nucleation model with positive interfacial tension γ and positive bulk driving force g, the second radial derivative of the formation free energy at the critical radius equals −8 π γ and is strictly negative.",
+    "zh": "在正界面张力 γ 与正体相驱动力 g 的球形均匀经典成核模型中，形成自由能在临界半径处的二阶径向导数等于 −8 π γ 且严格为负。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.formationEnergy_strictMonoOn": {
+    "en": "In the spherical homogeneous classical nucleation model with positive bulk driving force g, the formation free energy is strictly increasing on the closed interval [0, r*].",
+    "zh": "在正体相驱动力 g 的球形均匀经典成核模型中，形成自由能在闭区间 [0, r*] 上严格单调递增。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.formationEnergy_strictAntiOn": {
+    "en": "In the spherical homogeneous classical nucleation model with positive interfacial tension γ and positive bulk driving force g, the formation free energy is strictly decreasing on the closed ray [r*, ∞).",
+    "zh": "在正界面张力 γ 与正体相驱动力 g 的球形均匀经典成核模型中，形成自由能在闭射线 [r*, ∞) 上严格单调递减。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.critical_strict_global_max": {
+    "en": "In the spherical homogeneous classical nucleation model with positive γ and g, the formation free energy at any nonnegative radius r ≠ r* is strictly smaller than at the critical radius r*.",
+    "zh": "在正参数 γ 与 g 的球形均匀经典成核模型中，任意不等于 r* 的非负半径 r 处的形成自由能严格小于临界半径 r* 处的值。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.critical_strict_local_max": {
+    "en": "In the spherical homogeneous classical nucleation model with positive γ and g, the formation free energy attains a strict local maximum at the critical radius r* on a punctured neighborhood of r*.",
+    "zh": "在正参数 γ 与 g 的球形均匀经典成核模型中，形成自由能在临界半径 r* 的去心邻域内达到严格局部极大值。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.growth_threshold": {
+    "en": "In the spherical homogeneous classical nucleation model with positive bulk driving force g, the threshold radius 3 γ / g equals (3/2) r*, and for every positive radius r, the formation free energy is strictly negative if and only if r strictly exceeds 3 γ / g.",
+    "zh": "在正体相驱动力 g 的球形均匀经典成核模型中，零点阈值半径 3 γ / g 等于 (3/2) r*，且对任意正半径 r，形成自由能严格为负当且仅当 r 严格大于 3 γ / g。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.barrier_at_critical": {
+    "en": "In the spherical homogeneous classical nucleation model with positive bulk driving force g, the formation free energy at the critical radius equals the barrier 16 π γ³ / (3 g²), which is one-third of the critical-nucleus surface energy 4 π (r*)² γ.",
+    "zh": "在正体相驱动力 g 的球形均匀经典成核模型中，临界半径处的形成自由能等于成核能垒 16 π γ³ / (3 g²)，即临界核表面能 4 π (r*)² γ 的三分之一。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.critical_force_instability": {
+    "en": "In the spherical homogeneous classical nucleation model with positive γ and g, the Legendre-conjugate radial force vanishes at the critical radius r* and has strictly positive radial derivative there, indicating mechanical instability.",
+    "zh": "在正参数 γ 与 g 的球形均匀经典成核模型中，勒让德共轭径向力在临界半径 r* 处为零且其径向导数严格为正，表明临界核处于力学不稳定状态。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.negative_curvature_force_strictMonoOn": {
+    "en": "In the spherical homogeneous classical nucleation model with positive bulk driving force g, the Legendre-conjugate radial force is strictly increasing throughout the open negative-curvature ray (γ / g, ∞).",
+    "zh": "在正体相驱动力 g 的球形均匀经典成核模型中，勒让德共轭径向力在负曲率开射线 (γ / g, ∞) 上严格单调递增。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.criticalRadius_force_hasDerivAt": {
+    "en": "In the spherical homogeneous classical nucleation model, at any positive bulk driving force g, the critical radius has derivative −2 γ / g² with respect to g.",
+    "zh": "在球形均匀经典成核模型中，对任意正体相驱动力 g，临界半径关于 g 的导数为 −2 γ / g²。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.barrier_force_hasDerivAt": {
+    "en": "In the spherical homogeneous classical nucleation model, at any positive bulk driving force g, the nucleation barrier has derivative −32 π γ³ / (3 g³) with respect to g.",
+    "zh": "在球形均匀经典成核模型中，对任意正体相驱动力 g，成核能垒关于 g 的导数为 −32 π γ³ / (3 g³)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.force_dependence": {
+    "en": "In the spherical homogeneous classical nucleation model with positive interfacial tension γ, both the critical radius and the nucleation barrier are strictly decreasing in the bulk driving force g on (0, ∞).",
+    "zh": "在正界面张力 γ 的球形均匀经典成核模型中，临界半径与成核能垒在正体相驱动力区间 (0, ∞) 上均严格单调递减。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.surface_dependence": {
+    "en": "In the spherical homogeneous classical nucleation model with positive bulk driving force g, both the critical radius and the nucleation barrier are strictly increasing in the interfacial tension γ on (0, ∞).",
+    "zh": "在正体相驱动力 g 的球形均匀经典成核模型中，临界半径与成核能垒在正界面张力区间 (0, ∞) 上均严格单调递增。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.turnbull_scaling": {
+    "en": "In the Turnbull-approximation spherical classical nucleation model, substituting the linear driving force ΔH_f u / T_m gives critical radius 2 γ T_m / (ΔH_f u) and barrier 16 π γ³ T_m² / (3 ΔH_f² u²).",
+    "zh": "在特恩布尔近似球形经典成核模型中，代入线性驱动力 ΔH_f u / T_m 后，临界半径为 2 γ T_m / (ΔH_f u)，成核能垒为 16 π γ³ T_m² / (3 ΔH_f² u²)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.steadyRate_strictMonoOn": {
+    "en": "In the spherical classical nucleation model with positive kinetic prefactor, interfacial tension γ, and thermal energy θ = k_B T, the steady-state nucleation rate is strictly increasing in the bulk driving force g on (0, ∞).",
+    "zh": "在正动力学指前因子、正界面张力 γ 与正热能 θ = k_B T 的球形经典成核模型中，稳态成核速率在正体相驱动力区间 (0, ∞) 上严格单调递增。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.fixedThermal_undercooling_strictMonoOn": {
+    "en": "In the Turnbull-approximation spherical classical nucleation model with positive prefactor, γ, fixed thermal energy θ, latent heat, and melting temperature, the steady-state nucleation rate is strictly increasing in undercooling u on (0, ∞).",
+    "zh": "在正指前因子、正 γ、固定正热能 θ、正潜热与正熔点的特恩布尔近似球形经典成核模型中，稳态成核速率在正过冷度区间 (0, ∞) 上严格单调递增。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.fixedThermal_superexponential": {
+    "en": "In the Turnbull-approximation spherical classical nucleation model with positive γ, fixed thermal energy θ, latent heat, and melting temperature, for any prefactor and real constant a, the nucleation rate divided by exp(−a / u) tends to 0 as undercooling u approaches 0 from above.",
+    "zh": "在正 γ、固定正热能 θ、正潜热与正熔点的特恩布尔近似球形经典成核模型中，对任意指前因子与实常数 a，当过冷度 u 从正侧趋于 0 时，成核速率与 exp(−a / u) 之比趋于 0。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.fixedThermal_tendsto_zero": {
+    "en": "In the Turnbull-approximation spherical classical nucleation model with positive γ, fixed thermal energy θ, latent heat, and melting temperature, for any prefactor, the steady-state nucleation rate converges to 0 as undercooling u approaches 0 from above.",
+    "zh": "在正 γ、固定正热能 θ、正潜热与正熔点的特恩布尔近似球形经典成核模型中，对任意指前因子，当过冷度 u 从正侧趋于 0 时，稳态成核速率趋于 0。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.undercooledRate_nose": {
+    "en": "In the spherical classical nucleation model with temperature-dependent thermal energy k (T_m − u) and positive prefactor, γ, k, latent heat, and melting temperature T_m, the undercooled nucleation rate is strictly increasing on (0, 2 T_m / 3] and strictly decreasing on [2 T_m / 3, T_m).",
+    "zh": "在热能随温度变化为 k (T_m − u) 且指前因子、γ、k、潜热与熔点 T_m 均为正的球形经典成核模型中，过冷成核速率在半开区间 (0, 2 T_m / 3] 上严格单调递增，在 [2 T_m / 3, T_m) 上严格单调递减。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.undercooledRate_unique_max": {
+    "en": "In the spherical classical nucleation model with temperature-dependent thermal energy and positive prefactor, γ, k, latent heat, and T_m, every undercooling u in (0, T_m) distinct from 2 T_m / 3 gives a strictly lower nucleation rate than the peak at u = 2 T_m / 3, where the temperature is T_m / 3.",
+    "zh": "在热能随温度变化且指前因子、γ、k、潜热与熔点 T_m 均为正的球形经典成核模型中，开区间 (0, T_m) 内任意不等于 2 T_m / 3 的过冷度 u 对应的成核速率均严格低于峰值点 u = 2 T_m / 3，且该峰值对应温度为 T_m / 3。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.ClassicalNucleation.avrami_acceleration": {
+    "en": "Under AvramiKinetics ModelAssumptions coupled to the classical nucleation steady rate at fixed dimension d, shape factor c, growth speed v, and positive prefactor, γ, and θ, increasing the bulk driving force from positive a to a strictly larger b produces a strictly higher transformed fraction at every positive time and a strictly earlier positive half-transformation time.",
+    "zh": "在耦合经典成核稳态速率且固定维数 d、形状因子 c、生长速度 v 与正参数指前因子、γ、θ 的 AvramiKinetics ModelAssumptions 下，将正体相驱动力从 a 提高到严格更大的 b，会在每个正时刻产生严格更高的相变分数并得到严格更早的正半相变时间。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.steady_velocity_iff": {
+    "en": "In the Drude metallic conduction model with positive relaxation time τ and positive carrier mass m, the net force q E − (m / τ) v vanishes if and only if the drift velocity v equals the steady drift velocity q τ E / m.",
+    "zh": "在正弛豫时间 τ 与正载流子质量 m 的德鲁德金属导电模型中，净力 q E − (m / τ) v 为零当且仅当漂移速度 v 等于稳态漂移速度 q τ E / m。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.drift_speed": {
+    "en": "In the Drude metallic conduction model with positive relaxation time τ and positive carrier mass m, the magnitude of the steady drift velocity equals the carrier mobility |q| τ / m times the electric field magnitude |E|.",
+    "zh": "在正弛豫时间 τ 与正载流子质量 m 的德鲁德金属导电模型中，稳态漂移速率的绝对值等于载流子迁移率 |q| τ / m 乘以电场强度大小 |E|。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.steady_current": {
+    "en": "In the Drude metallic conduction model, the steady current density n q v_drift equals the DC conductivity n q² τ / m times the electric field E.",
+    "zh": "在德鲁德金属导电模型中，稳态电流密度 n q v_drift 等于直流电导率 n q² τ / m 乘以电场 E。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.dc_scaling": {
+    "en": "In the Drude metallic conduction model, scaling the carrier density n by a and the relaxation time τ by b multiplies the DC conductivity by a b.",
+    "zh": "在德鲁德金属导电模型中，将载流子密度 n 缩放 a 倍、弛豫时间 τ 缩放 b 倍会使直流电导率乘以 a b。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.dc_pos": {
+    "en": "In the Drude metallic conduction model with positive carrier density n, nonzero charge q, positive relaxation time τ, and positive mass m, the DC conductivity is strictly positive.",
+    "zh": "在正载流子密度 n、非零电荷 q、正弛豫时间 τ 与正质量 m 的德鲁德金属导电模型中，直流电导率严格为正。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.velocity_formula": {
+    "en": "In the Drude metallic conduction model with positive carrier mass m and positive relaxation time τ, any velocity function solving the Drude equation of motion satisfies v(t) = v_steady + (v(0) − v_steady) exp(−t / τ) for every real time t.",
+    "zh": "在正载流子质量 m 与正弛豫时间 τ 的德鲁德金属导电模型中，满足德鲁德运动方程的任意速度函数对所有实时间 t 均满足 v(t) = v_steady + (v(0) − v_steady) exp(−t / τ)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.velocity_ivp_iff": {
+    "en": "In the Drude metallic conduction model with positive mass m and positive relaxation time τ, a velocity function satisfies v(0) = v₀ and the Drude equation of motion if and only if it equals t ↦ v_steady + (v₀ − v_steady) exp(−t / τ).",
+    "zh": "在正质量 m 与正弛豫时间 τ 的德鲁德金属导电模型中，速度函数满足初值 v(0) = v₀ 及德鲁德运动方程当且仅当其等于 t ↦ v_steady + (v₀ − v_steady) exp(−t / τ)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.field_off_ivp_iff": {
+    "en": "In the field-free Drude metallic conduction model with positive mass m and positive relaxation time τ, a velocity function satisfies v(0) = v₀ and the zero-field Drude ODE if and only if it equals t ↦ v₀ exp(−t / τ).",
+    "zh": "在零电场、正质量 m 与正弛豫时间 τ 的德鲁德金属导电模型中，速度函数满足初值 v(0) = v₀ 及零场德鲁德常微分方程当且仅当其等于 t ↦ v₀ exp(−t / τ)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.velocity_tendsto": {
+    "en": "In the Drude metallic conduction model with positive mass m and positive relaxation time τ, every solution of the Drude equation of motion converges to the steady drift velocity q τ E / m as t → ∞.",
+    "zh": "在正质量 m 与正弛豫时间 τ 的德鲁德金属导电模型中，德鲁德运动方程的任意解在 t → ∞ 时均收敛于稳态漂移速度 q τ E / m。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.field_off_decay": {
+    "en": "In the field-free Drude metallic conduction model with positive mass m and positive relaxation time τ, any solution of the zero-field Drude ODE decays to v(0) exp(−1) at time t = τ and converges to 0 as t → ∞.",
+    "zh": "在零电场、正质量 m 与正弛豫时间 τ 的德鲁德金属导电模型中，零场德鲁德运动方程的任意解在 t = τ 时衰减为 v(0) exp(−1)，并在 t → ∞ 时收敛于 0。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.harmonic_ode_iff": {
+    "en": "In the harmonic Drude metallic conduction model with exp(−i ω t) time dependence, positive mass m, and positive relaxation time τ, a harmonic velocity phasor V satisfies the complex Drude ODE for all t driven by field phasor E₀ if and only if V = (q τ / m · E₀) / (1 − i ω τ).",
+    "zh": "在采用 exp(−i ω t) 简谐约定、正质量 m 与正弛豫时间 τ 的德鲁德金属导电模型中，速度相量 V 在电场相量 E₀ 驱动下对一切 t 满足复德鲁德常微分方程当且仅当 V = (q τ / m · E₀) / (1 − i ω τ)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.harmonic_current": {
+    "en": "In the harmonic Drude metallic conduction model with positive mass m and positive relaxation time τ, any velocity phasor V solving the complex Drude ODE yields current density phasor n q V equal to the Drude AC conductivity times the electric field phasor E₀.",
+    "zh": "在正质量 m 与正弛豫时间 τ 的简谐德鲁德金属导电模型中，满足复德鲁德常微分方程的速度相量 V 所对应的电流密度相量 n q V 等于德鲁德交流电导率乘以电场相量 E₀。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.ac_parts": {
+    "en": "In the Drude metallic conduction model, the complex AC conductivity σ₀ / (1 − i ω τ) has real part σ₀ / (1 + ω² τ²) and imaginary part σ₀ ω τ / (1 + ω² τ²).",
+    "zh": "在德鲁德金属导电模型中，复交流电导率 σ₀ / (1 − i ω τ) 的实部为 σ₀ / (1 + ω² τ²)，虚部为 σ₀ ω τ / (1 + ω² τ²)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.ac_re_pos": {
+    "en": "In the Drude metallic conduction model, for positive DC conductivity σ₀ and any real relaxation time τ and frequency ω, the real part of the AC conductivity is strictly positive.",
+    "zh": "在德鲁德金属导电模型中，对正直流电导率 σ₀ 及任意实弛豫时间 τ 与角频率 ω，交流电导率的实部严格为正。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.ac_at_zero": {
+    "en": "In the Drude metallic conduction model, evaluating the complex AC conductivity at zero angular frequency ω = 0 recovers the DC conductivity σ₀.",
+    "zh": "在德鲁德金属导电模型中，角频率 ω = 0 处的复交流电导率等于直流电导率 σ₀。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.ac_tendsto_dc": {
+    "en": "In the Drude metallic conduction model, as the angular frequency ω approaches 0, the complex AC conductivity converges to the DC conductivity σ₀.",
+    "zh": "在德鲁德金属导电模型中，当角频率 ω 趋于 0 时，复交流电导率收敛于直流电导率 σ₀。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.ac_tendsto_atTop": {
+    "en": "In the Drude metallic conduction model, for any DC conductivity σ₀ and positive relaxation time τ, the complex AC conductivity converges to 0 as ω → ∞.",
+    "zh": "在德鲁德金属导电模型中，对任意直流电导率 σ₀ 与正弛豫时间 τ，复交流电导率在 ω → ∞ 时收敛于 0。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.plasma_frequency_pos": {
+    "en": "In the Drude metallic conduction model with positive carrier density n, nonzero charge q, positive vacuum permittivity ε₀, and positive mass m, the plasma frequency √(n q² / (ε₀ m)) is strictly positive.",
+    "zh": "在正载流子密度 n、非零电荷 q、正真空介电常数 ε₀ 与正质量 m 的德鲁德金属导电模型中，等离子体频率 √(n q² / (ε₀ m)) 严格为正。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.plasma_frequency_sq": {
+    "en": "In the Drude metallic conduction model with nonnegative carrier density n, positive vacuum permittivity ε₀, and positive mass m, the squared plasma frequency equals n q² / (ε₀ m).",
+    "zh": "在非负载流子密度 n、正真空介电常数 ε₀ 与正质量 m 的德鲁德金属导电模型中，等离子体频率的平方等于 n q² / (ε₀ m)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.damped_dielectric_from_conductivity": {
+    "en": "In the damped Drude optical model with nonnegative carrier density n, positive ε₀, m, and τ, and nonzero frequency ω, the damped dielectric function 1 − ω_p² / (ω (ω + i / τ)) equals 1 + i σ(ω) / (ε₀ ω).",
+    "zh": "在非负载流子密度 n、正参数 ε₀、m、τ 与非零频率 ω 的阻尼德鲁德光学模型中，阻尼介电函数 1 − ω_p² / (ω (ω + i / τ)) 等于 1 + i σ(ω) / (ε₀ ω)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.dielectric_neg_iff": {
+    "en": "In the collisionless Drude optical model with positive plasma frequency ω_p and positive angular frequency ω, the dielectric function 1 − ω_p² / ω² is strictly negative if and only if ω is strictly less than ω_p.",
+    "zh": "在正等离子体频率 ω_p 与正角频率 ω 的无碰撞德鲁德光学模型中，介电函数 1 − ω_p² / ω² 严格为负当且仅当 ω 严格小于 ω_p。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.dielectric_at_plasma": {
+    "en": "In the collisionless Drude optical model with positive plasma frequency ω_p, the dielectric function vanishes identically at ω = ω_p.",
+    "zh": "在正等离子体频率 ω_p 的无碰撞德鲁德光学模型中，介电函数在 ω = ω_p 处等于零。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.dielectric_mem_unit_iff": {
+    "en": "In the collisionless Drude optical model with positive plasma frequency ω_p and positive angular frequency ω, the dielectric function lies in the open unit interval (0, 1) if and only if ω strictly exceeds ω_p.",
+    "zh": "在正等离子体频率 ω_p 与正角频率 ω 的无碰撞德鲁德光学模型中，介电函数位于开区间 (0, 1) 内当且仅当 ω 严格大于 ω_p。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.dielectric_tendsto_one": {
+    "en": "In the collisionless Drude optical model, as the angular frequency ω → ∞, the dielectric function 1 − ω_p² / ω² converges to 1.",
+    "zh": "在无碰撞德鲁德光学模型中，当角频率 ω → ∞ 时，介电函数 1 − ω_p² / ω² 收敛于 1。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.refractive_index_below": {
+    "en": "In the collisionless Drude optical model, for positive frequency ω strictly below the plasma frequency ω_p, the extinction coefficient √(ω_p² / ω² − 1) is strictly positive and the complex refractive index equals i times that extinction coefficient.",
+    "zh": "在无碰撞德鲁德光学模型中，对严格低于等离子体频率 ω_p 的正频率 ω，消光系数 √(ω_p² / ω² − 1) 严格为正，且复折射率等于虚数单位 i 乘以该消光系数。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.reflectivity_below_plasma": {
+    "en": "In the collisionless Drude optical model at a vacuum interface under normal incidence, for any positive frequency ω strictly below the plasma frequency ω_p, the reflectivity equals 1.",
+    "zh": "在真空界面正入射的无碰撞德鲁德光学模型中，对严格低于等离子体频率 ω_p 的任意正频率 ω，反射率恒等于 1。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.reflectivity_above_plasma": {
+    "en": "In the collisionless Drude optical model at a vacuum interface under normal incidence, for positive plasma frequency ω_p and frequency ω strictly above ω_p, the reflectivity is strictly less than 1.",
+    "zh": "在真空界面正入射的无碰撞德鲁德光学模型中，对正等离子体频率 ω_p 及严格高于 ω_p 的频率 ω，反射率严格小于 1。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.einstein_relation": {
+    "en": "In the Drude metallic conduction model, for nonzero carrier charge q, nonzero local density gradient ∂_x c(x), classical Boltzmann equilibrium k T ∂_x c(x) = q E c(x), and zero net drift-plus-Fick flux at x, the uniform diffusivity D satisfies the Einstein relation D = μ k T / |q|.",
+    "zh": "在德鲁德金属导电模型中，若载流子电荷 q 非零、局部浓度梯度 ∂_x c(x) 非零，且在 x 处同时满足经典玻尔兹曼平衡 k T ∂_x c(x) = q E c(x) 与漂移加菲克净通量为零，则均匀扩散系数 D 满足爱因斯坦关系 D = μ k T / |q|。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DrudeConductivity.einstein_heat_equation": {
+    "en": "In the Drude–Einstein transport model, if an equilibrium profile with nonzero charge q and nonzero gradient fixes a uniform diffusivity via Boltzmann equilibrium and zero net drift-diffusion flux, then any 1D concentration field with differentiable spatial gradient obeying source-free Fick conservation at (t, x) satisfies the 1D heat equation with diffusivity μ k T / |q|.",
+    "zh": "在德鲁德-爱因斯坦输运模型中，若非零电荷 q 与非零梯度的平衡分布通过玻尔兹曼平衡与零净漂移扩散通量确定了均匀扩散系数，则任意空间梯度可微且在 (t, x) 处满足无源菲克守恒的一维浓度场均服从扩散系数为 μ k T / |q| 的一维热传导方程。"
+  }
+}

@@ -1,0 +1,290 @@
+{
+  "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers.bandDOS_eq": {
+    "en": "In the parabolic-band semiconductor carrier model, the spin-degenerate three-dimensional density of states per unit volume at band depth x equals (1 / (2π²)) · (2m / ħ²)^(3/2) · √x for all real effective mass m, reduced Planck constant ħ, and depth x.",
+    "zh": "在抛物线能带半导体载流子模型中，对任意实数有效质量 m、约化普朗克常数 ħ 与能带深度 x，单位体积的自旋简并三维态密度等于 (1 / (2π²)) · (2m / ħ²)^(3/2) · √x。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers.relative_boltzmann_weight": {
+    "en": "In the parabolic-band semiconductor carrier model, for any finite nonempty microstate space with energy function E, states i and ref, and positive thermal energy q, the ratio of discrete Boltzmann–Gibbs weights at inverse temperature 1 / q equals exp(-(E(i) - E(ref)) / q).",
+    "zh": "在抛物线能带半导体载流子模型中，对任意具有能量函数 E 的有限非空微观态空间、任意状态 i 与参考态 ref 及正热能 q，逆温 1 / q 下的离散玻尔兹曼-吉布斯权重之比等于 exp(-(E(i) - E(ref)) / q)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers.sqrt_boltzmann_integral": {
+    "en": "In the parabolic-band semiconductor carrier model, for every positive thermal energy q, the improper integral of √x · exp(-x / q) over the open positive half-line (0, ∞) equals q^(3/2) · (√π / 2).",
+    "zh": "在抛物线能带半导体载流子模型中，对任意正热能 q，√x · exp(-x / q) 在正半开区间 (0, ∞) 上的反常积分等于 q^(3/2) · (√π / 2)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers.electronDensity_eq": {
+    "en": "In the parabolic-band semiconductor carrier model, for positive electron effective mass m, reduced Planck constant ħ, and thermal energy q, and any conduction-band edge E_c and Fermi level F, the integrated conduction-band electron density equals the effective density of states times exp(-(E_c - F) / q).",
+    "zh": "在抛物线能带半导体载流子模型中，对正电子有效质量 m、约化普朗克常数 ħ、正热能 q 以及任意导带底 E_c 和费米能级 F，导带电子积分浓度等于有效态密度乘以 exp(-(E_c - F) / q)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers.holeDensity_eq": {
+    "en": "In the parabolic-band semiconductor carrier model, for positive hole effective mass m, reduced Planck constant ħ, and thermal energy q, and any valence-band edge E_v and Fermi level F, the integrated valence-band hole density equals the effective density of states times exp(-(F - E_v) / q).",
+    "zh": "在抛物线能带半导体载流子模型中，对正空穴有效质量 m、约化普朗克常数 ħ、正热能 q 以及任意价带顶 E_v 和费米能级 F，价带空穴积分浓度等于有效态密度乘以 exp(-(F - E_v) / q)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers.carrier_integrability": {
+    "en": "In the parabolic-band semiconductor carrier model, for positive electron and hole effective masses m_e and m_h, reduced Planck constant ħ, and thermal energy q, and any band edges E_c, E_v and Fermi level F, both the conduction-band electron integrand on (E_c, ∞) and the valence-band hole integrand on (-∞, E_v) are Lebesgue integrable.",
+    "zh": "在抛物线能带半导体载流子模型中，对正电子与空穴有效质量 m_e、m_h、约化普朗克常数 ħ、正热能 q 以及任意能带边 E_c、E_v 和费米能级 F，导带电子被积函数在 (E_c, ∞) 上与价带空穴被积函数在 (-∞, E_v) 上均勒贝格可积。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers.intrinsicDensity_pos": {
+    "en": "In the parabolic-band semiconductor carrier model, for positive electron and hole effective masses m_e and m_h, reduced Planck constant ħ, thermal energy q, and any real band gap, the intrinsic carrier density is strictly positive.",
+    "zh": "在抛物线能带半导体载流子模型中，对正电子与空穴有效质量 m_e、m_h、约化普朗克常数 ħ、正热能 q 以及任意实数带隙，本征载流子浓度严格为正。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers.intrinsicDensity_sq": {
+    "en": "In the parabolic-band semiconductor carrier model, for positive effective masses m_e and m_h, reduced Planck constant ħ, thermal energy q, and any band gap, the squared intrinsic carrier density equals the product of the electron and hole effective densities of states times exp(-gap / q).",
+    "zh": "在抛物线能带半导体载流子模型中，对正有效质量 m_e、m_h、约化普朗克常数 ħ、正热能 q 及任意带隙，本征载流子浓度的平方等于电子与空穴有效态密度之积乘以 exp(-gap / q)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers.mass_action": {
+    "en": "In the parabolic-band semiconductor carrier model, for positive effective masses m_e and m_h, reduced Planck constant ħ, thermal energy q, and any band edges E_c, E_v and Fermi level F, the product of electron and hole densities equals the squared intrinsic carrier density at gap E_c - E_v independently of F.",
+    "zh": "在抛物线能带半导体载流子模型中，对正有效质量 m_e、m_h、约化普朗克常数 ħ、正热能 q 及任意能带边 E_c、E_v 与费米能级 F，电子浓度与空穴浓度之积等于带隙 E_c - E_v 对应的本征载流子浓度平方，且与费米能级 F 无关。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers.intrinsic_level_iff": {
+    "en": "In the parabolic-band semiconductor carrier model, for positive effective masses m_e and m_h, reduced Planck constant ħ, thermal energy q, and any band edges E_c, E_v and Fermi level F, the electron and hole densities are equal if and only if F equals the intrinsic Fermi level.",
+    "zh": "在抛物线能带半导体载流子模型中，对正有效质量 m_e、m_h、约化普朗克常数 ħ、正热能 q 及任意能带边 E_c、E_v 与费米能级 F，电子浓度与空穴浓度相等当且仅当 F 等于本征费米能级。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers.intrinsic_level_midgap_iff": {
+    "en": "In the parabolic-band semiconductor carrier model, for positive effective masses m_e and m_h, positive thermal energy q, and any band edges E_c and E_v, the intrinsic Fermi level lies at the midgap (E_c + E_v) / 2 if and only if m_h equals m_e.",
+    "zh": "在抛物线能带半导体载流子模型中，对正有效质量 m_e、m_h、正热能 q 及任意能带边 E_c、E_v，本征费米能级恰好位于带隙中点 (E_c + E_v) / 2 当且仅当 m_h 等于 m_e。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers.intrinsic_level_shifts": {
+    "en": "In the parabolic-band semiconductor carrier model, for positive effective masses m_e and m_h, positive thermal energy q, and any band edges E_c and E_v, the intrinsic Fermi level lies strictly above midgap (E_c + E_v) / 2 if and only if m_e is strictly less than m_h, and strictly below midgap if and only if m_h is strictly less than m_e.",
+    "zh": "在抛物线能带半导体载流子模型中，对正有效质量 m_e、m_h、正热能 q 及任意能带边 E_c、E_v，本征费米能级严格高于带隙中点 (E_c + E_v) / 2 当且仅当 m_e 严格小于 m_h，严格低于带隙中点当且仅当 m_h 严格小于 m_e。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers.carriers_at_intrinsic_level": {
+    "en": "In the parabolic-band semiconductor carrier model, for positive effective masses m_e and m_h, reduced Planck constant ħ, thermal energy q, and any band edges E_c and E_v, evaluating both carrier densities at the intrinsic Fermi level yields the intrinsic carrier density for gap E_c - E_v.",
+    "zh": "在抛物线能带半导体载流子模型中，对正有效质量 m_e、m_h、约化普朗克常数 ħ、正热能 q 及任意能带边 E_c、E_v，在本征费米能级处电子浓度与空穴浓度均等于带隙 E_c - E_v 对应的本征载流子浓度。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers.intrinsic_strictMonoOn": {
+    "en": "In the parabolic-band semiconductor carrier model, for positive effective masses m_e and m_h, reduced Planck constant ħ, Boltzmann constant k, and band gap, the intrinsic carrier density at thermal energy kT is strictly increasing as a function of temperature T on the open positive half-line (0, ∞).",
+    "zh": "在抛物线能带半导体载流子模型中，对正有效质量 m_e、m_h、约化普朗克常数 ħ、玻尔兹曼常数 k 及正带隙，热能为 kT 时的本征载流子浓度在正温度开区间 (0, ∞) 上关于温度 T 严格单调递增。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers.intrinsic_activation_limit": {
+    "en": "In the parabolic-band semiconductor carrier model, for any real effective masses m_e and m_h, reduced Planck constant ħ, Boltzmann constant k, and band gap, the intrinsic carrier density divided by the activation factor exp(-gap / (2kT)) converges to 0 as temperature T approaches 0 from above.",
+    "zh": "在抛物线能带半导体载流子模型中，对任意实数有效质量 m_e、m_h、约化普朗克常数 ħ、玻尔兹曼常数 k 与带隙，当温度 T 从正侧趋近于 0 时，本征载流子浓度除以激活因子 exp(-gap / (2kT)) 的极限为 0。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers.intrinsic_zero_temperature": {
+    "en": "In the parabolic-band semiconductor carrier model, for any real effective masses m_e and m_h, reduced Planck constant ħ, and positive Boltzmann constant k and band gap, the intrinsic carrier density at thermal energy kT converges to 0 as temperature T approaches 0 from above.",
+    "zh": "在抛物线能带半导体载流子模型中，对任意实数有效质量 m_e、m_h、约化普朗克常数 ħ 以及正玻尔兹曼常数 k 与正带隙，当温度 T 从正侧趋近于 0 时，热能为 kT 时的本征载流子浓度趋近于 0。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers.doped_pos": {
+    "en": "In the parabolic-band semiconductor carrier model, for every strictly positive intrinsic carrier density n_i and any real net donor concentration d, the quadratic doped-carrier root dopedDensity(d, n_i) is strictly positive.",
+    "zh": "在抛物线能带半导体载流子模型中，对任意严格为正的本征载流子浓度 n_i 及任意实数净施主浓度 d，二次掺杂载流子根 dopedDensity(d, n_i) 严格为正。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers.doped_pair": {
+    "en": "In the parabolic-band semiconductor carrier model, for any real net donor concentration d and intrinsic carrier density n_i, the electron and hole roots dopedDensity(d, n_i) and dopedDensity(-d, n_i) have difference d and product n_i².",
+    "zh": "在抛物线能带半导体载流子模型中，对任意实数净施主浓度 d 与本征载流子浓度 n_i，电子根 dopedDensity(d, n_i) 与空穴根 dopedDensity(-d, n_i) 之差等于 d 且乘积等于 n_i²。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers.charge_neutrality_iff": {
+    "en": "In the parabolic-band semiconductor carrier model, for positive carrier densities n and p and any real intrinsic density n_i and ionized donor and acceptor densities N_D and N_A, charge neutrality n + N_A = p + N_D together with mass action n · p = n_i² holds if and only if n equals dopedDensity(N_D - N_A, n_i) and p equals dopedDensity(N_A - N_D, n_i).",
+    "zh": "在抛物线能带半导体载流子模型中，对正载流子浓度 n、p 及任意实数本征浓度 n_i 与电离施主、受主浓度 N_D、N_A，电中性条件 n + N_A = p + N_D 与质量作用定律 n · p = n_i² 同时成立当且仅当 n 等于 dopedDensity(N_D - N_A, n_i) 且 p 等于 dopedDensity(N_A - N_D, n_i)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers.doping_order": {
+    "en": "In the parabolic-band semiconductor carrier model, for positive n, p, and n_i satisfying charge neutrality n + N_A = p + N_D and mass action n · p = n_i², having N_A strictly less than N_D implies n_i is strictly less than n and p is strictly less than n_i, whereas N_D strictly less than N_A implies n_i is strictly less than p and n is strictly less than n_i.",
+    "zh": "在抛物线能带半导体载流子模型中，对满足电中性 n + N_A = p + N_D 与质量作用定律 n · p = n_i² 的正数 n、p、n_i，当 N_A 严格小于 N_D 时有 n_i 严格小于 n 且 p 严格小于 n_i，当 N_D 严格小于 N_A 时有 n_i 严格小于 p 且 n 严格小于 n_i。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers.extrinsic_error": {
+    "en": "In the parabolic-band semiconductor carrier model, for strictly positive donor density N_D and intrinsic density n_i with no acceptors, the excess of the majority electron density dopedDensity(N_D, n_i) over N_D is strictly positive and at most n_i² / N_D.",
+    "zh": "在抛物线能带半导体载流子模型中，对无受主情形下的严格正施主浓度 N_D 与正本征浓度 n_i，多数载流子电子浓度 dopedDensity(N_D, n_i) 超出 N_D 的余量严格大于 0 且不超过 n_i² / N_D。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers.extrinsic_limit": {
+    "en": "In the parabolic-band semiconductor carrier model, for every strictly positive fixed intrinsic density n_i, the ratio dopedDensity(N_D, n_i) / N_D of uncompensated majority density to donor density converges to 1 as N_D tends to positive infinity.",
+    "zh": "在抛物线能带半导体载流子模型中，对任意固定的严格正本征浓度 n_i，当施主浓度 N_D 趋于正无穷时，无补偿多数载流子浓度与施主浓度之比 dopedDensity(N_D, n_i) / N_D 趋近于 1。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers.conductivity_from_drude": {
+    "en": "In the parabolic-band semiconductor carrier model, for positive elementary charge e and any relaxation times, masses, and carrier densities n and p, the sum of the electron and hole Drude DC conductivities equals the two-carrier semiconductor conductivity evaluated at the corresponding Drude mobilities.",
+    "zh": "在抛物线能带半导体载流子模型中，对正元电荷 e 及任意弛豫时间、有效质量与载流子浓度 n、p，电子与空穴的德鲁德直流电导率之和等于以对应德鲁德迁移率计算的双载流子半导体电导率。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers.conductivity_minimum": {
+    "en": "In the parabolic-band semiconductor carrier model, for positive elementary charge e, electron and hole mobilities μ_e and μ_h, intrinsic density n_i, and positive electron density n with n · p = n_i², the two-carrier conductivity is bounded below by its value at a = n_i · √(μ_h / μ_e) and attains that minimum if and only if n equals a.",
+    "zh": "在抛物线能带半导体载流子模型中，对正元电荷 e、正电子与空穴迁移率 μ_e、μ_h、正本征浓度 n_i 及满足 n · p = n_i² 的正电子浓度 n，双载流子电导率不小于其在 a = n_i · √(μ_h / μ_e) 处的取值，且等号成立当且仅当 n 等于 a。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.SemiconductorCarriers.silicon_like_witness": {
+    "en": "In the parabolic-band semiconductor carrier model, for any positive reduced Planck constant ħ and silicon-like parameters m_e = 1.08, m_h = 0.56, thermal energy 0.026 eV, and band edges 1.12 eV and 0 eV, the electron and hole densities at the intrinsic Fermi level F are equal and strictly positive while F is strictly below the 0.56 eV midgap.",
+    "zh": "在抛物线能带半导体载流子模型中，对任意正约化普朗克常数 ħ 及类硅参数 m_e = 1.08、m_h = 0.56、热能 0.026 eV、能带边 1.12 eV 与 0 eV，本征费米能级 F 处的电子与空穴浓度严格为正且相等，同时 F 严格低于 0.56 eV 的带隙中点。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DebyeHeatCapacity.corresponding_states": {
+    "en": "In the isotropic Debye solid heat-capacity model, under ModelAssumptions M and for every positive temperature T, the heat capacity normalized by the classical Dulong–Petit limit 3 N k_B equals the universal reduced capacity evaluated at T / θ_D.",
+    "zh": "在各向同性德拜固体热容模型中，在模型假设 M 下对任意正温度 T，固体热容除以经典杜隆-珀蒂极限 3 N k_B 等于普适约化热容在约化温度 T / θ_D 处的取值。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DebyeHeatCapacity.reducedCapacity_strictMono": {
+    "en": "In the isotropic Debye solid heat-capacity model, the universal reduced heat capacity function is strictly increasing on the open positive reduced-temperature half-line (0, ∞).",
+    "zh": "在各向同性德拜固体热容模型中，普适约化热容函数在正约化温度开区间 (0, ∞) 上严格单调递增。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DebyeHeatCapacity.reducedCapacity_bounds": {
+    "en": "In the isotropic Debye solid heat-capacity model, for every strictly positive reduced temperature y, the universal reduced heat capacity lies strictly between 0 and 1.",
+    "zh": "在各向同性德拜固体热容模型中，对任意严格为正的约化温度 y，普适约化热容严格介于 0 与 1 之间。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DebyeHeatCapacity.heatCapacity_bounds": {
+    "en": "In the isotropic Debye solid heat-capacity model, under ModelAssumptions M and for every positive temperature T, the lattice heat capacity lies strictly between 0 and the classical Dulong–Petit value 3 N k_B.",
+    "zh": "在各向同性德拜固体热容模型中，在模型假设 M 下对任意正温度 T，晶格热容严格介于 0 与经典杜隆-珀蒂值 3 N k_B 之间。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DebyeHeatCapacity.reducedCapacity_strictAnti_theta": {
+    "en": "In the isotropic Debye solid heat-capacity model, for any fixed positive temperature T, the reduced heat capacity evaluated at T / θ is strictly decreasing as a function of the Debye temperature θ on (0, ∞).",
+    "zh": "在各向同性德拜固体热容模型中，对任意固定的正温度 T，约化热容在 T / θ 处的取值在 (0, ∞) 上关于德拜温度 θ 严格单调递减。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DebyeHeatCapacity.heatCapacity_lt_of_theta_lt": {
+    "en": "In the isotropic Debye solid heat-capacity model, for two solids satisfying ModelAssumptions A and B with equal classical capacities 3 N k_B and any positive temperature T, if A has strictly smaller Debye temperature than B then B has strictly smaller heat capacity than A at T.",
+    "zh": "在各向同性德拜固体热容模型中，对满足模型假设 A、B 且经典热容 3 N k_B 相等的两个固体及任意正温度 T，若 A 的德拜温度严格小于 B，则在温度 T 处 B 的热容严格小于 A。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DebyeHeatCapacity.reducedCapacity_cubic_law": {
+    "en": "In the isotropic Debye solid heat-capacity model, the reduced heat capacity divided by y³ converges to 4π⁴ / 5 as the reduced temperature y approaches 0 from above.",
+    "zh": "在各向同性德拜固体热容模型中，当约化温度 y 从正侧趋近于 0 时，约化热容除以 y³ 的极限等于 4π⁴ / 5。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DebyeHeatCapacity.reducedCapacity_tendsto_zero": {
+    "en": "In the isotropic Debye solid heat-capacity model, the universal reduced heat capacity converges to 0 as the reduced temperature approaches 0 from above.",
+    "zh": "在各向同性德拜固体热容模型中，当约化温度从正侧趋近于 0 时，普适约化热容趋近于 0。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DebyeHeatCapacity.reducedCapacity_tendsto_one": {
+    "en": "In the isotropic Debye solid heat-capacity model, the universal reduced heat capacity converges to 1 as the reduced temperature tends to positive infinity.",
+    "zh": "在各向同性德拜固体热容模型中，当约化温度趋于正无穷时，普适约化热容趋近于 1。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DebyeHeatCapacity.einstein_to_debye_tendsto_zero": {
+    "en": "In the isotropic Debye solid heat-capacity model, for any Debye solid satisfying ModelAssumptions M and any Einstein solid s satisfying EinsteinHeatCapacity.ModelAssumptions, the ratio of the Einstein heat capacity to the Debye heat capacity converges to 0 as temperature T approaches 0 from above.",
+    "zh": "在各向同性德拜固体热容模型中，对任意满足德拜模型假设 M 的固体与任意满足爱因斯坦热容模型假设的固体 s，当温度 T 从正侧趋近于 0 时，爱因斯坦热容与德拜热容之比趋近于 0。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DebyeHeatCapacity.waveNumber_count_iff": {
+    "en": "In the isotropic Debye solid heat-capacity model, under ModelAssumptions M and for any real cutoff frequency ω, integrating the three-polarization radial wave-number density from 0 to ω / v equals 3 N if and only if ω equals v · (6π² N / V)^(1/3).",
+    "zh": "在各向同性德拜固体热容模型中，在模型假设 M 下对任意实数截断频率 ω，三种偏振的径向波矢态密度在 0 到 ω / v 上的积分等于 3 N 当且仅当 ω 等于 v · (6π² N / V)^(1/3)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DebyeHeatCapacity.debyeTemperature_formula": {
+    "en": "In the isotropic Debye solid heat-capacity model, under ModelAssumptions M, the Debye temperature equals (ħ v / k_B) · (6π² N / V)^(1/3).",
+    "zh": "在各向同性德拜固体热容模型中，在模型假设 M 下，德拜温度等于 (ħ v / k_B) · (6π² N / V)^(1/3)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DebyeHeatCapacity.debyeTemperature_spacing": {
+    "en": "In the isotropic Debye solid heat-capacity model, under ModelAssumptions M, the Debye temperature equals (ħ v / (k_B · a)) · (6π²)^(1/3) where a = (V / N)^(1/3) is the atomic spacing.",
+    "zh": "在各向同性德拜固体热容模型中，在模型假设 M 下，德拜温度等于 (ħ v / (k_B · a)) · (6π²)^(1/3)，其中 a = (V / N)^(1/3) 为原子间距。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DebyeHeatCapacity.debyeTemperature_inverse_spacing": {
+    "en": "In the isotropic Debye solid heat-capacity model, for two solids satisfying ModelAssumptions A and B with the same ratio ħ v / k_B, the Debye temperature of B equals that of A multiplied by the inverse atomic-spacing ratio atomicSpacing(A) / atomicSpacing(B).",
+    "zh": "在各向同性德拜固体热容模型中，对满足模型假设 A、B 且 ħ v / k_B 相等的两个固体，固体 B 的德拜温度等于固体 A 的德拜温度乘以原子间距反比 atomicSpacing(A) / atomicSpacing(B)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DebyeHeatCapacity.debyeTemperature_speed_scaling": {
+    "en": "In the isotropic Debye solid heat-capacity model, under ModelAssumptions M, replacing the sound speed by any positive speed v scales the Debye temperature by the factor v / M.soundSpeed.",
+    "zh": "在各向同性德拜固体热容模型中，在模型假设 M 下，将声速替换为任意正声速 v 会使德拜温度按比例因子 v / M.soundSpeed 缩放。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DebyeHeatCapacity.debyeTemperature_lt_of_speed_lt": {
+    "en": "In the isotropic Debye solid heat-capacity model, under ModelAssumptions M, for positive sound speeds v and w with v strictly less than w, the solid with sound speed v has strictly smaller Debye temperature than the solid with sound speed w.",
+    "zh": "在各向同性德拜固体热容模型中，在模型假设 M 下，对满足 v 严格小于 w 的正声速 v、w，声速为 v 的固体其德拜温度严格小于声速为 w 的固体。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DebyeHeatCapacity.heatCapacity_lt_of_speed_lt": {
+    "en": "In the isotropic Debye solid heat-capacity model, under ModelAssumptions M, for positive sound speeds v strictly less than w and any positive temperature T, the solid with larger sound speed w has strictly smaller heat capacity at T than the solid with speed v.",
+    "zh": "在各向同性德拜固体热容模型中，在模型假设 M 下，对满足 v 严格小于 w 的正声速及任意正温度 T，声速更大的固体 w 在温度 T 处的热容严格小于声速为 v 的固体。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DebyeHeatCapacity.soundSpeed_bounds": {
+    "en": "In the isotropic Debye solid heat-capacity model, under ModelAssumptions M, if positive speed lo ≤ M.soundSpeed ≤ hi then at every positive temperature T the heat capacity of M is bounded below by that at speed hi and bounded above by that at speed lo.",
+    "zh": "在各向同性德拜固体热容模型中，在模型假设 M 下，若正声速满足 lo ≤ M.soundSpeed ≤ hi，则在任意正温度 T 处，M 的热容不小于声速为 hi 时的热容且不大于声速为 lo 时的热容。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DebyeHeatCapacity.worked_example": {
+    "en": "In the isotropic Debye solid heat-capacity model, for a unit-constant reference solid A with one atom in volume 6π² and sound speed 1 and its speed-doubled counterpart B with sound speed 2, their Debye temperatures are 1 and 2 and their heat capacities at T = 1 satisfy 0 strictly less than C_B(1) strictly less than C_A(1) strictly less than 3.",
+    "zh": "在各向同性德拜固体热容模型中，对单位常数、体积 6π²、单原子且声速为 1 的参考固体 A 及其声速加倍至 2 的固体 B，二者的德拜温度分别为 1 与 2，且在 T = 1 处热容满足 0 严格小于 C_B(1) 严格小于 C_A(1) 严格小于 3。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.gruneisen_log_derivative": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model, for positive volume V and positive frequency scale θ(V) with θ differentiable at V, the Grüneisen parameter equals the negative derivative of log(θ(exp(u))) with respect to u evaluated at log V.",
+    "zh": "在准谐格林艾森热膨胀模型中，对正体积 V、正特征频率标度 θ(V) 且 θ 在 V 处可微的情形，格林艾森参数等于 log(θ(exp(u))) 关于 u 在 log V 处导数的相反数。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.internalEnergy_eq": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model, for positive frequency scale θ(V) and dimensionless profile g differentiable at T / θ(V), the vibrational internal energy equals θ(V) · g(T / θ(V)) - T · g'(T / θ(V)).",
+    "zh": "在准谐格林艾森热膨胀模型中，对正特征频率标度 θ(V) 及在 T / θ(V) 处可微的无量纲自由能剖面函数 g，振动内能等于 θ(V) · g(T / θ(V)) - T · g'(T / θ(V))。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.mie_gruneisen": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model, for positive volume V and frequency scale θ(V) with θ differentiable at V and profile g differentiable at T / θ(V), the vibrational thermal pressure equals (γ(θ, V) / V) times the vibrational internal energy.",
+    "zh": "在准谐格林艾森热膨胀模型中，对正体积 V 与正特征频率标度 θ(V)，若 θ 在 V 处可微且剖面函数 g 在 T / θ(V) 处可微，则振动热压等于 (γ(θ, V) / V) 乘以振动内能。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.thermalPressure_hasDerivAt": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model, for positive T, V, and θ(V) with θ differentiable at V, g differentiable on (0, ∞), and isochoric internal-energy temperature derivative C at T, the thermal pressure has temperature derivative (γ(θ, V) / V) · C at T.",
+    "zh": "在准谐格林艾森热膨胀模型中，对正数 T、V、θ(V)，若 θ 在 V 处可微、g 在 (0, ∞) 上可微且等容内能在 T 处对温度的导数为 C，则热压在 T 处对温度的导数为 (γ(θ, V) / V) · C。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.isobar_expansion": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model, if pressure P is differentiable at (T, v(T)), volume isobar v is differentiable at T with P(t, v(t)) locally constant near T, and both v(T) and the isothermal bulk modulus B are positive, then the volumetric expansion coefficient equals the fixed-volume temperature derivative of P divided by B.",
+    "zh": "在准谐格林艾森热膨胀模型中，若压强 P 在 (T, v(T)) 处可微、等压体积曲线 v 在 T 处可微且 P(t, v(t)) 在 T 附近局部为常数，且体积 v(T) 与等温体弹性模量 B 均为正，则体膨胀系数等于定容压强对温度的导数除以 B。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.cyclic_derivative_product": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model, under the differentiable isobar conditions with positive volume and bulk modulus together with a differentiable local isochoric inverse τ satisfying τ(p) = T and P(τ(q), v(T)) = q near p, the product of the three cyclic partial slopes dv/dT, dτ/dp, and dP/dV equals -1.",
+    "zh": "在准谐格林艾森热膨胀模型中，在可微等压线、正体积与正体弹性模量条件下，若另存在满足 τ(p) = T 且在 p 附近满足 P(τ(q), v(T)) = q 的可微局部等容反函数 τ，则三个循环偏导数 dv/dT、dτ/dp 与 dP/dV 的乘积等于 -1。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.isotropic_expansion": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model, for any length function L differentiable at T with positive value L(T), the linear thermal expansion coefficient of L at T equals one third of the volumetric expansion coefficient of L³ at T.",
+    "zh": "在准谐格林艾森热膨胀模型中，对在 T 处可微且取正值 L(T) 的任意长度函数 L，L 在 T 处的线热膨胀系数等于体积函数 L³ 在 T 处体膨胀系数的三分之一。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.linear_formula": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model, for all real Grüneisen parameter γ, bulk modulus B, volume V, and heat capacity C, the algebraic linear expansion formula equals γ C / (3 B V).",
+    "zh": "在准谐格林艾森热膨胀模型中，对任意实数格林艾森参数 γ、体弹性模量 B、体积 V 与热容 C，线热膨胀系数代数公式等于 γ C / (3 B V)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.volumetric_formula": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model, along a differentiable isobar v(t) where P(t, v(T)) locally equals a temperature-independent cold pressure plus the vibrational thermal pressure, under positivity of T, v(T), B, θ(v(T)), differentiability of P, v, θ, and g on (0, ∞), and isochoric heat capacity C, the isobaric expansion coefficient equals the Grüneisen volumetric formula γ C / (B v(T)).",
+    "zh": "在准谐格林艾森热膨胀模型中，沿可微等压线 v(t)，若定容压强 P(t, v(T)) 在 T 附近局部等于与温度无关的冷压与振动热压之和，在 T、v(T)、B、θ(v(T)) 为正，P、v、θ 及 (0, ∞) 上的 g 可微且等容热容为 C 的条件下，等压体膨胀系数等于格林艾森体膨胀公式 γ C / (B v(T))。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.isotropic_linear_formula": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model, for a positive differentiable length L(T) whose isotropic volume L(t)³ obeys the Grüneisen volumetric expansion formula at T, the linear expansion coefficient of L at T equals γ C / (3 B L(T)³).",
+    "zh": "在准谐格林艾森热膨胀模型中，对在 T 处可微取正值的长度函数 L，若各向同性体积 L(t)³ 在 T 处满足格林艾森体膨胀公式，则 L 在 T 处的线膨胀系数等于 γ C / (3 B L(T)³)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.harmonic_zero": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model, for positive volume V and frequency scale θ(V) with zero volume derivative dθ/dV = 0 and profile g differentiable at T / θ(V), the Grüneisen parameter, vibrational thermal pressure, and algebraic volumetric and linear expansion coefficients all vanish.",
+    "zh": "在准谐格林艾森热膨胀模型中，对正体积 V 与正特征频率标度 θ(V)，若体积导数 dθ/dV = 0 且剖面函数 g 在 T / θ(V) 处可微，则格林艾森参数、振动热压以及体膨胀与线膨胀系数均为 0。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.expansion_ne_zero_iff": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model, for strictly positive bulk modulus B, volume V, and heat capacity C, the volumetric expansion formula is nonzero if and only if the Grüneisen parameter γ is nonzero.",
+    "zh": "在准谐格林艾森热膨胀模型中，对严格为正的体弹性模量 B、体积 V 与热容 C，格林艾森体膨胀系数非零当且仅当格林艾森参数 γ 非零。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.inverse_volume_example": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model, for every strictly positive volume V, the inverse-volume characteristic frequency scale θ(v) = v⁻¹ has Grüneisen parameter identically equal to 1.",
+    "zh": "在准谐格林艾森热膨胀模型中，对任意严格为正的体积 V，反体积特征频率标度 θ(v) = v⁻¹ 对应的格林艾森参数恒等于 1。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.expansion_proportional": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model, for all real γ, B, V, and C, the volumetric and linear expansion formulas are strictly proportional to heat capacity C with proportionality factors γ / (B V) and γ / (3 B V) respectively.",
+    "zh": "在准谐格林艾森热膨胀模型中，对任意实数 γ、B、V、C，体膨胀与线膨胀公式均与热容 C 成正比，比例系数分别为 γ / (B V) 与 γ / (3 B V)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.expansion_strictMono": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model, for strictly positive Grüneisen parameter γ, bulk modulus B, and volume V, both the volumetric and linear expansion formulas are strictly increasing functions of heat capacity.",
+    "zh": "在准谐格林艾森热膨胀模型中，对严格为正的格林艾森参数 γ、体弹性模量 B 与体积 V，体膨胀与线膨胀公式均为关于热容的严格单调递增函数。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.capacity_difference": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model, for positive bulk modulus B and volume V, if the isobaric-isochoric heat-capacity difference C_p - C satisfies Mayer's relation T V B α² with α given by the Grüneisen volumetric formula, then C_p - C equals γ α T C.",
+    "zh": "在准谐格林艾森热膨胀模型中，对正体弹性模量 B 与正体积 V，若等压与等容热容差 C_p - C 满足迈耶关系 T V B α² 且 α 由格林艾森体膨胀公式给出，则 C_p - C 等于 γ α T C。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.capacity_ratio": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model, for nonnegative temperature T and positive C, B, and V satisfying Mayer's relation C_p - C = T V B α² with Grüneisen volumetric expansion α, the heat-capacity ratio C_p / C equals 1 + γ α T and satisfies 1 ≤ C_p / C.",
+    "zh": "在准谐格林艾森热膨胀模型中，对非负温度 T 及满足迈耶关系 C_p - C = T V B α²（α 为格林艾森体膨胀系数）的正数 C、B、V，热容比 C_p / C 等于 1 + γ α T 且满足 1 ≤ C_p / C。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.capacity_example": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model, at numerical parameters γ = 2, B = 4, V = 3, C = 6, T = 2, and C_p = 30, the volumetric expansion is 1, the linear expansion is 1 / 3, Mayer's difference 30 - 6 equals 2 · 3 · 4 · 1², and the ratio 30 / 6 equals 1 + 2 · 1 · 2.",
+    "zh": "在准谐格林艾森热膨胀模型中，取数值参数 γ = 2、B = 4、V = 3、C = 6、T = 2 与 C_p = 30 时，体膨胀系数为 1，线膨胀系数为 1 / 3，迈耶热容差 30 - 6 等于 2 · 3 · 4 · 1²，热容比 30 / 6 等于 1 + 2 · 1 · 2。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.debye_internalEnergy": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model specialized to a Debye solid satisfying DebyeModel.ModelAssumptions M, for positive temperature T and frequency scale θ(V), the Debye vibrational internal energy equals 3 N k_B · θ(V) · reducedEnergy(T / θ(V)).",
+    "zh": "在特化到满足德拜模型假设 M 的准谐格林艾森热膨胀模型中，对正温度 T 与正特征频率标度 θ(V)，德拜振动内能等于 3 N k_B · θ(V) · reducedEnergy(T / θ(V))。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.debye_heatCapacity": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model specialized to DebyeModel.ModelAssumptions M, at reference volume M.V with positive T and θ(M.V) matching the Debye temperature of M, the temperature derivative of the Debye vibrational internal energy equals the Debye heat capacity of M at T.",
+    "zh": "在特化到德拜模型假设 M 的准谐格林艾森热膨胀模型中，在参考体积 M.V 处，若温度 T 为正且正频率标度 θ(M.V) 等于 M 的德拜温度，则德拜振动内能在 T 处对温度的导数等于 M 在 T 处的德拜热容。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.debye_pressure_derivative": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model specialized to DebyeModel.ModelAssumptions M, at reference volume M.V with positive T, positive differentiable θ(M.V) matching the Debye temperature of M, the temperature derivative of the Debye thermal pressure equals (γ(θ, M.V) / M.V) times the Debye heat capacity at T.",
+    "zh": "在特化到德拜模型假设 M 的准谐格林艾森热膨胀模型中，在参考体积 M.V 处，若温度 T 为正且在 M.V 处可微的正标度 θ(M.V) 等于 M 的德拜温度，则德拜热压在 T 处对温度的导数等于 (γ(θ, M.V) / M.V) 乘以 T 处的德拜热容。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.debye_isotropic_expansion": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model specialized to DebyeModel.ModelAssumptions M, for a differentiable isotropic isobar L(t) with L(T)³ = M.V, positive T, L(T), bulk modulus B, and differentiable θ(M.V) matching the Debye temperature along a local cold-plus-Debye equation of state, the volumetric and linear expansion rates equal γ C_Debye / (B M.V) and γ C_Debye / (3 B M.V) respectively.",
+    "zh": "在特化到德拜模型假设 M 的准谐格林艾森热膨胀模型中，对满足 L(T)³ = M.V 的可微各向同性等压线 L(t)，在 T、L(T) 与体弹性模量 B 为正、可微正标度 θ(M.V) 等于德拜温度且定容压强局部等于冷压加德拜热压的条件下，体膨胀率与线膨胀率分别等于 γ C_Debye / (B M.V) 与 γ C_Debye / (3 B M.V)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.debye_cubic_law": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model specialized to DebyeModel.ModelAssumptions M, for any real γ and B, the Debye volumetric and linear thermal expansion coefficients divided by T³ converge as T approaches 0 from above to the volumetric and linear formulas evaluated at the cubic coefficient (12π⁴ / 5) · N k_B / θ_D³.",
+    "zh": "在特化到德拜模型假设 M 的准谐格林艾森热膨胀模型中，对任意实数 γ 与 B，当温度 T 从正侧趋近于 0 时，德拜体膨胀与线膨胀系数除以 T³ 分别收敛到以低温三次系数 (12π⁴ / 5) · N k_B / θ_D³ 计算的体膨胀与线膨胀公式值。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.debye_dulongPetit": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model specialized to DebyeModel.ModelAssumptions M, for any real γ and B, as temperature T tends to positive infinity the Debye volumetric and linear thermal expansion coefficients converge to 3 N k_B γ / (B M.V) and N k_B γ / (B M.V) respectively.",
+    "zh": "在特化到德拜模型假设 M 的准谐格林艾森热膨胀模型中，对任意实数 γ 与 B，当温度 T 趋于正无穷时，德拜体膨胀与线膨胀系数分别收敛到经典极限 3 N k_B γ / (B M.V) 与 N k_B γ / (B M.V)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.helmholtz_volumetric_formula": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model for a total Helmholtz potential F(T, V) = U₀(V) + θ(V) g(T / θ(V)) that is C² at state x with a regular VolumeBranch v, positive T, V, bulk modulus B, and θ(V), differentiable U₀ and θ at V, and g differentiable on (0, ∞), the thermodynamic volumetric expansion α equals volumetric(γ, B, V, c_v(F, x)).",
+    "zh": "在总亥姆霍兹自由能 F(T, V) = U₀(V) + θ(V) g(T / θ(V)) 的准谐格林艾森热膨胀模型中，若 F 在状态 x 处二阶连续可微且存在正则体积分支 VolumeBranch v，温度 T、体积 V、体弹性模量 B 与 θ(V) 均为正，U₀ 与 θ 在 V 处可微且 g 在 (0, ∞) 上可微，则热力学体膨胀系数 α 等于 volumetric(γ, B, V, c_v(F, x))。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.helmholtz_capacity_difference": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model for a C² total Helmholtz potential F = U₀ + θ g(T / θ) at state x with regular VolumeBranch v, positive T, V, B, and θ(V), differentiable U₀ and θ at V, and g differentiable on (0, ∞), Mayer's heat-capacity difference c_p(F, v, x) - c_v(F, x) equals γ α T c_v(F, x).",
+    "zh": "在总亥姆霍兹自由能 F = U₀ + θ g(T / θ) 的准谐格林艾森热膨胀模型中，若 F 在状态 x 处二阶连续可微且存在正则体积分支 VolumeBranch v，T、V、B、θ(V) 均为正，U₀ 与 θ 在 V 处可微且 g 在 (0, ∞) 上可微，则迈耶热容差 c_p(F, v, x) - c_v(F, x) 等于 γ α T c_v(F, x)。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.helmholtz_capacity_ratio": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model for a C² total Helmholtz potential F = U₀ + θ g(T / θ) at state x with regular VolumeBranch v, positive T, V, B, c_v(F, x), and θ(V), differentiable U₀ and θ at V, and g differentiable on (0, ∞), the heat-capacity ratio c_p(F, v, x) / c_v(F, x) equals 1 + γ α T and satisfies 1 ≤ c_p / c_v.",
+    "zh": "在总亥姆霍兹自由能 F = U₀ + θ g(T / θ) 的准谐格林艾森热膨胀模型中，若 F 在状态 x 处二阶连续可微且存在正则体积分支 VolumeBranch v，T、V、B、c_v(F, x) 与 θ(V) 均为正，U₀ 与 θ 在 V 处可微且 g 在 (0, ∞) 上可微，则热容比 c_p(F, v, x) / c_v(F, x) 等于 1 + γ α T 且满足 1 ≤ c_p / c_v。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GruneisenExpansion.quadratic_helmholtz_example": {
+    "en": "In the quasi-harmonic Grüneisen thermal-expansion model, for total Helmholtz potential F with static energy w² / 2, quadratic profile -y² / 2, and inverse-volume scale w⁻¹, the field v(T, p) = T² / 2 - p forms a valid VolumeBranch at state (1, 1) where the expansion coefficient and c_v both equal 1, c_p - c_v equals 1, and c_p / c_v equals 2.",
+    "zh": "在准谐格林艾森热膨胀模型中，对静态能 w² / 2、二次剖面 -y² / 2 与反体积标度 w⁻¹ 构成的总亥姆霍兹自由能 F，场 v(T, p) = T² / 2 - p 在状态 (1, 1) 处构成正则体积分支 VolumeBranch，且该状态处的体膨胀系数与等容热容 c_v 均为 1，热容差 c_p - c_v 为 1，热容比 c_p / c_v 为 2。"
+  }
+}

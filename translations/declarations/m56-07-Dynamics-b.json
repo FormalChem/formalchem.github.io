@@ -1,0 +1,490 @@
+{
+  "ChemPaperLib.Dynamics.TikhonovReduction.Model.root_iff": {
+    "en": "Within the closed Lyapunov tube ‖J(y − h(x))‖ ≤ radius of a Tikhonov singular perturbation model, the fast algebraic equation g(x, y) = 0 holds if and only if y equals the selected slow-manifold branch h(x).",
+    "zh": "在 Tikhonov 奇异摄动模型的闭 Lyapunov 管 ‖J(y − h(x))‖ ≤ radius 内，快变量代数方程 g(x, y) = 0 成立当且仅当 y 等于选定的慢流形分支 h(x)。"
+  },
+  "ChemPaperLib.Dynamics.TikhonovReduction.Model.reduced_iff": {
+    "en": "For a Tikhonov singular perturbation model and trajectories staying in the closed Lyapunov tube on [0, T], solving the differential-algebraic limit system with initial slow state xInit on [0, T] is equivalent to lying on y = h(x) and solving the reduced slow ODE on [0, T] from xInit.",
+    "zh": "对于在 [0, T] 上保持于闭 Lyapunov 管内的 Tikhonov 奇异摄动模型轨迹，从初值 xInit 出发在 [0, T] 上求解微分代数极限系统等价于落在 y = h(x) 上并从 xInit 出发在 [0, T] 上求解约化慢常微分方程。"
+  },
+  "ChemPaperLib.Dynamics.TikhonovReduction.Model.frozen_exponential": {
+    "en": "In a Tikhonov singular perturbation model, every frozen fast trajectory y solving dy/dt = g(x, y) on [0, T] from inside the closed Lyapunov tube satisfies ‖J(y(t) − h(x))‖ ≤ ‖J(y(0) − h(x))‖ · exp(−αt) for all t ∈ [0, T] with decay rate α uniform in the slow state x.",
+    "zh": "在 Tikhonov 奇异摄动模型中，凡从闭 Lyapunov 管内出发并在 [0, T] 上满足冻结快方程 dy/dt = g(x, y) 的轨迹，对所有 t ∈ [0, T] 均满足 ‖J(y(t) − h(x))‖ ≤ ‖J(y(0) − h(x))‖ · exp(−αt)，且衰减率 α 对慢状态 x 一致。"
+  },
+  "ChemPaperLib.Dynamics.TikhonovReduction.Model.fast_energy_bound": {
+    "en": "For any Tikhonov singular perturbation solution with positive parameter ε, initial energy mismatch ‖J(y(0) − h(xInit))‖ ≤ R, and tube margin R + trackingCoeff · ε ≤ radius, the moving-manifold energy error satisfies ‖J(y(t) − h(x(t)))‖ ≤ R · exp(−(α / ε)t) + trackingCoeff · ε for every t ∈ [0, T].",
+    "zh": "对于参数 ε 为正、初始能量偏差 ‖J(y(0) − h(xInit))‖ ≤ R 且满足管裕度 R + trackingCoeff · ε ≤ radius 的 Tikhonov 奇异摄动解，移动流形能量误差对所有 t ∈ [0, T] 满足 ‖J(y(t) − h(x(t)))‖ ≤ R · exp(−(α / ε)t) + trackingCoeff · ε。"
+  },
+  "ChemPaperLib.Dynamics.TikhonovReduction.Model.fast_bound": {
+    "en": "For a Tikhonov singular perturbation solution with positive ε satisfying the tube margin ‖J(y(0) − h(xInit))‖ + trackingCoeff · ε ≤ radius, the fast-state norm error satisfies ‖y(t) − h(x(t))‖ ≤ κ · (‖J‖ · ‖y(0) − h(xInit)‖ · exp(−(α / ε)t) + trackingCoeff · ε) for all t ∈ [0, T].",
+    "zh": "对于参数 ε 为正且满足管裕度 ‖J(y(0) − h(xInit))‖ + trackingCoeff · ε ≤ radius 的 Tikhonov 奇异摄动解，快变量原范数误差对所有 t ∈ [0, T] 满足 ‖y(t) − h(x(t))‖ ≤ κ · (‖J‖ · ‖y(0) − h(xInit)‖ · exp(−(α / ε)t) + trackingCoeff · ε)。"
+  },
+  "ChemPaperLib.Dynamics.TikhonovReduction.Model.slow_bound": {
+    "en": "Given a Tikhonov singular perturbation solution with positive ε, initial mismatch bound R satisfying R + trackingCoeff · ε ≤ radius, and a reduced slow solution x₀ on [0, T] sharing the same initial state xInit, the slow-state error satisfies ‖x(t) − x₀(t)‖ ≤ slowCoeff(T, R) · ε for every t ∈ [0, T].",
+    "zh": "给定参数 ε 为正、初始偏差上界 R 满足 R + trackingCoeff · ε ≤ radius 的 Tikhonov 奇异摄动解，以及与它在 [0, T] 上共享初值 xInit 的约化慢解 x₀，慢变量误差对所有 t ∈ [0, T] 满足 ‖x(t) − x₀(t)‖ ≤ slowCoeff(T, R) · ε。"
+  },
+  "ChemPaperLib.Dynamics.TikhonovReduction.Model.slow_sup_bound": {
+    "en": "Under the finite-interval Tikhonov singular perturbation hypotheses with T ≥ 0, positive ε, and shared initial slow state xInit, the supremum of ‖x(t) − x₀(t)‖ over the closed interval [0, T] is at most slowCoeff(T, R) · ε.",
+    "zh": "在 T ≥ 0、参数 ε 为正且共享慢变量初值 xInit 的有限区间 Tikhonov 奇异摄动条件下，‖x(t) − x₀(t)‖ 在闭区间 [0, T] 上的上确界不超过 slowCoeff(T, R) · ε。"
+  },
+  "ChemPaperLib.Dynamics.TikhonovReduction.Model.fast_reduced_bound": {
+    "en": "Under the Tikhonov singular perturbation tube and shared-initial-state hypotheses on [0, T], the fast trajectory distance to the reduced branch h(x₀(t)) satisfies ‖y(t) − h(x₀(t))‖ ≤ κ · (R · exp(−(α / ε)t) + trackingCoeff · ε) + branchLip · (slowCoeff(T, R) · ε) for all t ∈ [0, T].",
+    "zh": "在 [0, T] 上的 Tikhonov 奇异摄动管条件与同初值条件下，快轨迹与约化分支 h(x₀(t)) 的距离对所有 t ∈ [0, T] 满足 ‖y(t) − h(x₀(t))‖ ≤ κ · (R · exp(−(α / ε)t) + trackingCoeff · ε) + branchLip · (slowCoeff(T, R) · ε)。"
+  },
+  "ChemPaperLib.Dynamics.TikhonovReduction.Model.uniform_convergence": {
+    "en": "For a Tikhonov singular perturbation family sharing initial slow state xInit with uniform interior margin R strictly less than radius as ε → 0⁺, the slow trajectories x(ε) converge uniformly to x₀ on [0, T] and the fast trajectories y(ε) converge uniformly to h(x₀) on [a, T] for every positive a.",
+    "zh": "对于共享慢初值 xInit 且在 ε → 0⁺ 时满足一致内裕度 R 严格小于 radius 的 Tikhonov 奇异摄动解族，慢轨迹 x(ε) 在 [0, T] 上一致收敛到 x₀，且对任意正数 a，快轨迹 y(ε) 在 [a, T] 上一致收敛到 h(x₀)。"
+  },
+  "ChemPaperLib.Dynamics.TikhonovReduction.Model.sup_convergence": {
+    "en": "Under the Tikhonov singular perturbation hypotheses with T ≥ 0 and interior margin R strictly less than radius, the supremum slow error on [0, T] and, for every a ∈ (0, T], the supremum fast error relative to h(x₀) on [a, T] both tend to 0 as ε → 0⁺.",
+    "zh": "在 T ≥ 0 且内裕度 R 严格小于 radius 的 Tikhonov 奇异摄动条件下，ε → 0⁺ 时 [0, T] 上的慢变量上确界误差以及对每个 a ∈ (0, T] 在 [a, T] 上相对 h(x₀) 的快变量上确界误差均趋于 0。"
+  },
+  "ChemPaperLib.Dynamics.TikhonovReduction.Model.logarithmic_layer": {
+    "en": "In a Tikhonov singular perturbation solution with positive ε and tube margin R + trackingCoeff · ε ≤ radius, at every time t ∈ [0, T] past the logarithmic boundary-layer waiting time (ε / α) · log(ε⁻¹) ≤ t, the tracking error satisfies ‖y(t) − h(x(t))‖ ≤ κ · (R + trackingCoeff) · ε.",
+    "zh": "在参数 ε 为正且满足管裕度 R + trackingCoeff · ε ≤ radius 的 Tikhonov 奇异摄动解中，对任意满足对数边界层等待时间 (ε / α) · log(ε⁻¹) ≤ t 的时刻 t ∈ [0, T]，流形跟踪误差满足 ‖y(t) − h(x(t))‖ ≤ κ · (R + trackingCoeff) · ε。"
+  },
+  "ChemPaperLib.Dynamics.TikhonovReduction.Model.prepared_bound": {
+    "en": "For a Tikhonov singular perturbation solution with prepared initial mismatch ‖J(y(0) − h(xInit))‖ ≤ B · ε satisfying (B + trackingCoeff) · ε ≤ radius, the tracking error satisfies ‖y(t) − h(x(t))‖ ≤ κ · (B + trackingCoeff) · ε throughout the entire closed interval [0, T].",
+    "zh": "对于具有准备初值偏差 ‖J(y(0) − h(xInit))‖ ≤ B · ε 且满足 (B + trackingCoeff) · ε ≤ radius 的 Tikhonov 奇异摄动解，跟踪误差在整个闭区间 [0, T] 上满足 ‖y(t) − h(x(t))‖ ≤ κ · (B + trackingCoeff) · ε。"
+  },
+  "ChemPaperLib.Dynamics.TikhonovReduction.Model.fixed_tolerance_layer": {
+    "en": "For any Tikhonov singular perturbation model, nonnegative R strictly less than radius, and positive tolerance δ, there exists c ≥ 0 such that for all sufficiently small positive ε, every solution with initial energy mismatch at most R satisfies ‖y(t) − h(x(t))‖ ≤ δ for all t ∈ [0, T] with c · ε ≤ t.",
+    "zh": "对任意 Tikhonov 奇异摄动模型、严格小于 radius 的非负 R 及任意正容差 δ，存在 c ≥ 0 使得对一切充分小的正 ε，每个初始能量偏差不超过 R 的解在满足 c · ε ≤ t 的所有时刻 t ∈ [0, T] 上均满足 ‖y(t) − h(x(t))‖ ≤ δ。"
+  },
+  "ChemPaperLib.Dynamics.TikhonovReduction.matrix_dissipative": {
+    "en": "If a real matrix A and positive-definite matrix P satisfy the matrix Lyapunov inequality AᵀP + PA ≤ (−2α)P, then in the Hilbert inner product induced by P every vector v satisfies the Tikhonov dissipativity bound ⟪v, Av⟫ ≤ −α · ‖v‖².",
+    "zh": "若实矩阵 A 与正定矩阵 P 满足矩阵 Lyapunov 不等式 AᵀP + PA ≤ (−2α)P，则在 P 诱导的 Hilbert 内积下，每个向量 v 均满足 Tikhonov 耗散界 ⟪v, Av⟫ ≤ −α · ‖v‖²。"
+  },
+  "ChemPaperLib.Dynamics.TikhonovReduction.generator_action": {
+    "en": "In the scalar Tikhonov relaxation witness with target concentration c and positive tube radius r, applying the 1×1 matrix generator −1 to the centered fast deviation y − h(x) reproduces the fast vector field g(x, y).",
+    "zh": "在目标浓度为 c、正管半径为 r 的标量 Tikhonov 弛豫算例中，将 1×1 矩阵生成元 −1 作用于中心化快偏差 y − h(x) 恰好得到快向量场 g(x, y)。"
+  },
+  "ChemPaperLib.Dynamics.TikhonovReduction.generator_hurwitz": {
+    "en": "The scalar Tikhonov fast generator matrix −1 has all complexified eigenvalues with strictly negative real part and is locally asymptotically stable at the origin on the whole space.",
+    "zh": "标量 Tikhonov 快生成元矩阵 −1 的复化特征值实部均严格为负，且在全空间上于原点处局部渐近稳定。"
+  },
+  "ChemPaperLib.Dynamics.TikhonovReduction.generator_lyapunov": {
+    "en": "For the scalar Tikhonov fast generator matrix −1, the 1×1 identity matrix is positive definite and solves the exact matrix Lyapunov equation generatorᵀ · 1 + 1 · generator = −2 · 1 with unit decay rate.",
+    "zh": "对于标量 Tikhonov 快生成元矩阵 −1，1×1 单位矩阵正定且以单位衰减率精确满足矩阵 Lyapunov 方程 generatorᵀ · 1 + 1 · generator = −2 · 1。"
+  },
+  "ChemPaperLib.Dynamics.TikhonovReduction.relaxation_solution": {
+    "en": "For positive ε and r and any c, T, xInit, and yInit, the explicit scalar Tikhonov relaxation trajectories solve the full singularly perturbed system on [0, T] with fast initial value yInit, while the constant trajectory xInit solves the reduced slow equation on [0, T].",
+    "zh": "对任意正数 ε、r 以及任意 c、T、xInit、yInit，显式标量 Tikhonov 弛豫轨迹在 [0, T] 上求解完整奇异摄动系统并满足快初值 yInit，同时常轨迹 xInit 在 [0, T] 上求解约化慢方程。"
+  },
+  "ChemPaperLib.Dynamics.TikhonovReduction.relaxation_errors": {
+    "en": "In the explicit scalar Tikhonov relaxation model with positive ε and t ≥ 0, the fast tracking error equals ‖yInit − c‖ · exp(−ε⁻¹t) exactly and the slow deviation from xInit is bounded uniformly by ‖yInit − c‖ · ε.",
+    "zh": "在参数 ε 为正且 t ≥ 0 的显式标量 Tikhonov 弛豫模型中，快变量跟踪误差精确等于 ‖yInit − c‖ · exp(−ε⁻¹t)，慢变量偏离 xInit 的误差一致不超过 ‖yInit − c‖ · ε。"
+  },
+  "ChemPaperLib.Dynamics.TikhonovReduction.relaxation_convergence": {
+    "en": "For every target concentration c, horizon T, and initial values xInit and yInit in the scalar Tikhonov relaxation model, the slow trajectory converges uniformly to xInit on [0, T] and the fast trajectory converges uniformly to c on [a, T] for every positive a as ε → 0⁺.",
+    "zh": "在标量 Tikhonov 弛豫模型中，对任意目标浓度 c、时间范围 T 及初值 xInit、yInit，当 ε → 0⁺ 时慢轨迹在 [0, T] 上一致收敛到 xInit，且对任意正数 a，快轨迹在 [a, T] 上一致收敛到 c。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.separation_of_return_loops": {
+    "en": "For a continuous injective forward planar curve y on [0, ∞) and transversal s parametrized by J, if every pair of distinct crossings at 0 ≤ a strictly less than b yields an intermediate closed Jordan level curve formed by the orbit arc and transversal segment with oriented departure and return-crossing behavior, then HasPlanarJordanSeparation holds.",
+    "zh": "对于 [0, ∞) 上连续且单射的平面前向曲线 y 与由 J 参数化的横截面 s，若任意两个满足 0 ≤ a 严格小于 b 的不同交点都存在由轨道弧与横截线段围成的 Jordan 水平闭曲线并满足定向离开与回归穿越条件，则 planar Jordan 分离性质 HasPlanarJordanSeparation 成立。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.transversal_monotonicity": {
+    "en": "Under the planar Jordan separation property HasPlanarJordanSeparation for a trajectory y and transversal s on J, any three ordered hits at 0 ≤ a strictly less than b strictly less than c with section coordinates u, w, k ∈ J and u ≠ w satisfy 0 strictly less than (k − w)(w − u), preserving strict crossing direction.",
+    "zh": "在轨迹 y 与 J 上横截面 s 满足平面 Jordan 分离性质 HasPlanarJordanSeparation 时，任意三次有序交点 0 ≤ a 严格小于 b 严格小于 c 对应的截面坐标 u, w, k ∈ J（且 u ≠ w）满足 0 严格小于 (k − w)(w − u)，从而保持严格单调穿越方向。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.successive_crossings_monotone": {
+    "en": "Under HasPlanarJordanSeparation for a planar trajectory y and transversal s on J, any strictly increasing sequence of nonnegative hitting times t with section coordinates k in J has k either monotone nondecreasing or antitone nonincreasing.",
+    "zh": "在平面轨迹 y 与 J 上横截面 s 满足 HasPlanarJordanSeparation 的条件下，任意严格递增的非负交点时刻序列 t 所对应的 J 中截面坐标序列 k 必为单调不减或单调不增。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.omega_properties": {
+    "en": "For a planar flow f whose forward orbit from x stays inside a compact set K for all t ≥ 0, the omega-limit set omega(f, x) is nonempty, compact, connected, and flow-invariant.",
+    "zh": "对于从 x 出发的前向轨道在所有 t ≥ 0 均保持在紧集 K 内的平面流 f，其 ω-极限集 omega(f, x) 非空、紧致、连通且在流下不变。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.straight_flow_box": {
+    "en": "For a jointly C¹ planar flow model m and a vector v linearly independent of the velocity F(p) (nonzero determinant), the flow sweep from p along v defines an open partial homeomorphism chart around the origin in flow-box coordinates.",
+    "zh": "对于联合 C¹ 平面流模型 m 以及与速度 F(p) 线性无关（行列式非零）的向量 v，从 p 沿 v 的流扫掠映射在流盒坐标原点附近构成一个开局部同胚。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.regular_flow_box": {
+    "en": "At every regular point p where the vector field F(p) ≠ 0 of a jointly C¹ planar flow model m, there exists a transverse direction v with nonzero determinant against F(p) whose flow sweep yields a local flow-box partial homeomorphism containing 0 in its source.",
+    "zh": "在联合 C¹ 平面流模型 m 的每个正则点 p（即 F(p) ≠ 0）处，存在与 F(p) 行列式非零的横截方向 v，使其流扫掠映射给出源集包含 0 的局部流盒开局部同胚。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.transversal_unique": {
+    "en": "Inside a planar flow-box chart around p + k·v on an open parameter set J satisfying HasPlanarJordanSeparation for the orbit of x, any two points p + u·v and p + w·v in omega(f, x) lying in the chart slice must have u = w.",
+    "zh": "在满足轨道 HasPlanarJordanSeparation 的开参数集 J 所对应的平面流盒坐标卡内，若 ω-极限集 omega(f, x) 中的两点 p + u·v 与 p + w·v 均落于该坐标卡切片中，则必有 u = w。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.recurrent_limit": {
+    "en": "In a jointly C¹ planar flow model m, if a point p in omega(m.flow, x) satisfies SeparatedAt m x p and is recurrent (p ∈ omega(m.flow, p)), then p lies on a periodic orbit of positive period T whose image equals all of omega(m.flow, x).",
+    "zh": "在联合 C¹ 平面流模型 m 中，若 omega(m.flow, x) 中的点 p 满足局部 Jordan 分离假设 SeparatedAt m x p 且具有回归性（p ∈ omega(m.flow, p)），则 p 位于一条正周期 T 的周期轨道上，且该轨道的像恰好等于整个 omega(m.flow, x)。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.periodic_limit": {
+    "en": "In a jointly C¹ planar flow model m, if a periodic orbit through p meets omega(m.flow, x) and satisfies SeparatedAt m x p, then the entire omega-limit set omega(m.flow, x) equals the image of that periodic orbit.",
+    "zh": "在联合 C¹ 平面流模型 m 中，若过点 p 的周期轨道与 omega(m.flow, x) 相交且满足 SeparatedAt m x p，则整个 ω-极限集 omega(m.flow, x) 等于该周期轨道的像。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.poincare_bendixson": {
+    "en": "For a jointly C¹ planar flow model m, if omega(m.flow, x) is nonempty, compact, free of equilibria, and satisfies SeparatedAt m x p at every point p in it, then omega(m.flow, x) is the image of a periodic orbit of F.",
+    "zh": "对于联合 C¹ 平面流模型 m，若 omega(m.flow, x) 非空、紧致、不含平衡点且在其每一点 p 处均满足 SeparatedAt m x p，则 omega(m.flow, x) 是向量场 F 的某条周期轨道的像。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.trapping_annulus": {
+    "en": "In a jointly C¹ planar flow model m, if a trajectory enters a compact positively invariant region K free of equilibria on which SeparatedAt m x p holds everywhere, then omega(m.flow, x) is a periodic orbit contained in K and the trajectory eventually enters every open neighborhood of that orbit.",
+    "zh": "在联合 C¹ 平面流模型 m 中，若轨道进入一个不含平衡点且处处满足 SeparatedAt m x p 的紧正不变区域 K，则 omega(m.flow, x) 是包含于 K 内的周期轨道，且轨迹最终会进入该周期轨道的任意开邻域。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.hopf_radial_ode": {
+    "en": "For every parameter A ∈ [−3/4, 3] and every t ≥ 0, the explicit Hopf normal-form radial function hopfRadius A satisfies the radial differential equation dr/dt = r(1 − r²).",
+    "zh": "对任意参数 A ∈ [−3/4, 3] 和任意 t ≥ 0，显式 Hopf 范式径向函数 hopfRadius A 满足径向常微分方程 dr/dt = r(1 − r²)。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.hopf_trajectory": {
+    "en": "For every parameter A ∈ [−3/4, 3] and phase a, the polar curve hopfPath A a is a forward solution trajectory of the planar cubic Hopf vector field hopfField on [0, ∞).",
+    "zh": "对任意参数 A ∈ [−3/4, 3] 和相位 a，极坐标曲线 hopfPath A a 在 [0, ∞) 上是平面三次 Hopf 向量场 hopfField 的前向解轨道。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.hopf_initial": {
+    "en": "Every initial radius r ∈ [1/2, 2] and phase a corresponds to the parameter A = r⁻² − 1 ∈ [−3/4, 3] with hopfPath(r⁻² − 1, a, 0) equal to r · unitCycle(a).",
+    "zh": "每个初始半径 r ∈ [1/2, 2] 与相位 a 都对应参数 A = r⁻² − 1 ∈ [−3/4, 3]，且满足 hopfPath(r⁻² − 1, a, 0) = r · unitCycle(a)。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.hopf_annulus_invariant": {
+    "en": "For every parameter A ∈ [−3/4, 3], phase a, and time t ≥ 0, the Hopf normal-form trajectory hopfPath A a t stays inside the closed trapping annulus hopfAnnulus of radii [1/2, 2].",
+    "zh": "对任意参数 A ∈ [−3/4, 3]、相位 a 及时刻 t ≥ 0，Hopf 范式轨迹 hopfPath A a t 始终保持在半径为 [1/2, 2] 的闭陷阱环域 hopfAnnulus 内。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.hopf_annulus_regular": {
+    "en": "The planar cubic Hopf vector field hopfField has no equilibria inside the trapping annulus hopfAnnulus of squared radii [1/4, 4].",
+    "zh": "平面三次 Hopf 向量场 hopfField 在平方半径为 [1/4, 4] 的陷阱环域 hopfAnnulus 内处处非零（无平衡点）。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.hopf_cycle_periodic": {
+    "en": "The unit circle curve unitCycle is a periodic orbit of the planar cubic Hopf vector field hopfField with period 2π.",
+    "zh": "单位圆曲线 unitCycle 是平面三次 Hopf 向量场 hopfField 周期为 2π 的周期轨道。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.hopf_omega": {
+    "en": "For every real parameter A and phase a, the omega-limit set of the explicit Hopf normal-form path hopfPath A a is exactly the Euclidean unit circle where radiusSq equals 1.",
+    "zh": "对任意实参数 A 和相位 a，显式 Hopf 范式路径 hopfPath A a 的 ω-极限集恰好是满足 radiusSq = 1 的欧氏单位圆。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.hopf_jordan_separation": {
+    "en": "For every parameter A ∈ [−3/4, 3], phase a, and ray angle, the Hopf normal-form path hopfPath A a satisfies HasPlanarJordanSeparation on the positive radial ray parametrized by (0, ∞).",
+    "zh": "对任意参数 A ∈ [−3/4, 3]、相位 a 及射线角，Hopf 范式路径 hopfPath A a 在由 (0, ∞) 参数化的正径向射线上满足平面 Jordan 分离性质 HasPlanarJordanSeparation。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.hopf_section_separation": {
+    "en": "For every A ∈ [−3/4, 3], positive radius r, phase a, and angle, the Hopf normal-form path hopfPath A a satisfies HasPlanarJordanSeparation on the centered bounded radial section of offset interval (−r/2, r/2).",
+    "zh": "对任意 A ∈ [−3/4, 3]、正半径 r、相位 a 与角度，Hopf 范式路径 hopfPath A a 在偏移区间为 (−r/2, r/2) 的中心化有界径向截面上满足 HasPlanarJordanSeparation。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.hopf_crossings": {
+    "en": "For every real A, phase a, and natural number n, the Hopf normal-form path at lap time 2πn equals hopfRadius(A, 2πn) · unitCycle(a).",
+    "zh": "对任意实数 A、相位 a 和自然数 n，Hopf 范式路径在整圈时刻 2πn 处的位置等于 hopfRadius(A, 2πn) · unitCycle(a)。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.hopf_distinct_crossings": {
+    "en": "Starting from the inner annulus boundary (A = 3) at any angle a, the Hopf normal-form path hits the radial ray at radius 1/2 at t = 0 and at a strictly larger radius hopfRadius(3, 2π) at t = 2π.",
+    "zh": "从环域内边界（A = 3）沿任意角度 a 出发时，Hopf 范式路径在 t = 0 处以半径 1/2 穿过径向射线，并在 t = 2π 处以严格更大的半径 hopfRadius(3, 2π) 再次穿过该射线。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.hopf_transverse": {
+    "en": "At every point r · unitCycle(a) with positive radius r, the determinant of the radial unit vector and the Hopf vector field hopfField equals r and is therefore nonzero, certifying transversality.",
+    "zh": "在每个正半径 r 对应的点 r · unitCycle(a) 处，径向单位向量与 Hopf 向量场 hopfField 的行列式等于 r 且非零，从而验证径向截面的横截性。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.hopf_annulus_compact": {
+    "en": "The closed trapping annulus hopfAnnulus of squared radii between 1/4 and 4 in the plane is compact.",
+    "zh": "平面中平方半径介于 1/4 与 4 之间的闭陷阱环域 hopfAnnulus 是紧集。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.hopf_annulus_limit": {
+    "en": "Every initial point z in hopfAnnulus admits a forward solution of hopfField on [0, ∞), and every such forward solution stays in hopfAnnulus for all t ≥ 0 with omega-limit set equal to the unit circle range(unitCycle).",
+    "zh": "陷阱环域 hopfAnnulus 中的每个初始点 z 都存在 hopfField 在 [0, ∞) 上的前向解，且每条这样的前向解对所有 t ≥ 0 均留在 hopfAnnulus 内并以单位圆 range(unitCycle) 为其 ω-极限集。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.oscillator_separatedAt": {
+    "en": "For the harmonic oscillator planar flow model oscillatorModel, the local Jordan separation condition SeparatedAt holds for every initial state x at every regular point p where oscillatorField(p) ≠ 0.",
+    "zh": "对于简谐振子平面流模型 oscillatorModel，对任意初始状态 x 和任意满足 oscillatorField(p) ≠ 0 的正则点 p，局部 Jordan 分离条件 SeparatedAt 均成立。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.oscillator_poincare_bendixson": {
+    "en": "For any initial state x with positive squared radius in the harmonic oscillator model oscillatorModel, the Poincaré–Bendixson theorem produces a periodic orbit whose image equals both omega(oscillatorModel.flow, x) and the full circle of squared radius equal to radiusSq(x).",
+    "zh": "对于简谐振子模型 oscillatorModel 中平方半径为正的任意初态 x，Poincaré–Bendixson 定理给出一条周期轨道，其像同时等于 omega(oscillatorModel.flow, x) 与平方半径为 radiusSq(x) 的整圆。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.oscillator_trapping_annulus": {
+    "en": "For every starting point x in hopfAnnulus under the harmonic oscillator model oscillatorModel, the trapping-annulus theorem yields a periodic orbit inside hopfAnnulus equal to omega(oscillatorModel.flow, x) whose every open neighborhood eventually contains the forward orbit.",
+    "zh": "对于简谐振子模型 oscillatorModel 中位于 hopfAnnulus 内的每个起点 x，陷阱环域定理给出包含于 hopfAnnulus 内且等于 omega(oscillatorModel.flow, x) 的周期轨道，且前向轨道最终进入该轨道的任意开邻域。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.strict_divergence_excludes_cycle": {
+    "en": "By Bendixson's criterion on a Green region U satisfying PlanarRegionGreenModel U, a C¹ planar vector field F whose divergence is strictly positive throughout U or strictly negative throughout U has no periodic orbit whose image lies in U.",
+    "zh": "由满足 PlanarRegionGreenModel U 的 Green 区域 U 上的 Bendixson 判据可知，若 C¹ 平面向量场 F 的散度在 U 上处处严格为正或处处严格为负，则 F 不存在像包含于 U 内的周期轨道。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.spiralField_smooth": {
+    "en": "The rational planar limit-cycle vector field spiralField is C∞ smooth on the entire plane.",
+    "zh": "平面有理极限环向量场 spiralField 在整个平面上是 C∞ 光滑的。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.spiralFlow_smooth": {
+    "en": "The complete planar flow of spiralModel is jointly C∞ smooth in time and initial state.",
+    "zh": "完整平面流模型 spiralModel 的流在时间与初始状态上联合 C∞ 光滑。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.spiralScale_closed_form": {
+    "en": "For every nonnegative squared radius s and every real time t, the rational spiral denominator spiralDenom(s, t) is strictly positive and spiralScale(s, t) equals √(2 · exp(2t) / spiralDenom(s, t)).",
+    "zh": "对任意非负平方半径 s 和任意实数时刻 t，有理螺旋分母 spiralDenom(s, t) 严格为正，且缩放因子 spiralScale(s, t) 等于 √(2 · exp(2t) / spiralDenom(s, t))。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.spiral_radial_ode": {
+    "en": "Along every trajectory of the planar spiral limit-cycle flow spiralModel, the squared Euclidean radius r² obeys d(r²)/dt = 2r²(1 − r²) / (1 + r²) at every real time t.",
+    "zh": "沿平面螺旋极限环流 spiralModel 的每条轨迹，欧氏平方半径 r² 在任意实数时刻 t 满足常微分方程 d(r²)/dt = 2r²(1 − r²) / (1 + r²)。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.spiral_radius_order": {
+    "en": "For any nonzero initial state x in spiralModel, the squared Euclidean radius along the flow is strictly increasing in time when radiusSq(x) is strictly less than 1 and strictly decreasing when radiusSq(x) is strictly greater than 1.",
+    "zh": "对于 spiralModel 中的任意非零初态 x，当 radiusSq(x) 严格小于 1 时沿流的平方半径随时间严格递增，当 radiusSq(x) 严格大于 1 时则严格递减。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.spiral_separatedAt": {
+    "en": "In the smooth planar spiral limit-cycle model spiralModel, the local Jordan separation hypothesis SeparatedAt holds for every nonzero initial point x and every nonzero point p.",
+    "zh": "在光滑平面螺旋极限环模型 spiralModel 中，对任意非零初态 x 与任意非零点 p，局部 Jordan 分离假设 SeparatedAt 均成立。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.spiral_distinct_crossings": {
+    "en": "For the spiralModel trajectory starting at (1/2, 0), there exists r ∈ (1/2, 1) such that the flow returns to (r, 0) at time 2π and admits a Jordan level function vanishing at (r, 0) with oriented departure and nonpositive values on the backward side of the radial section (−1, 1) through (1, 0).",
+    "zh": "对于 spiralModel 中从 (1/2, 0) 出发的轨迹，存在 r ∈ (1/2, 1) 使流在时刻 2π 回到 (r, 0)，并存在一个在 (r, 0) 处取零的 Jordan 水平函数，满足定向离开且在过 (1, 0) 的径向截面 (−1, 1) 后侧非正。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.spiral_radius_limit": {
+    "en": "For every nonzero starting point x in the planar spiral limit-cycle model spiralModel, the squared radius radiusSq(spiralModel.flow t x) converges to 1 as t → +∞.",
+    "zh": "在平面螺旋极限环模型 spiralModel 中，对任意非零起点 x，当 t → +∞ 时平方半径 radiusSq(spiralModel.flow t x) 收敛于 1。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.spiral_annulus_invariant": {
+    "en": "The closed annulus hopfAnnulus of radii [1/2, 2] is forward invariant under the planar spiral limit-cycle flow spiralModel.flow.",
+    "zh": "半径为 [1/2, 2] 的闭环域 hopfAnnulus 在平面螺旋极限环流 spiralModel.flow 下前向不变。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.spiral_annulus_omega": {
+    "en": "For every initial state x in hopfAnnulus, the omega-limit set omega(spiralModel.flow, x) is exactly the unit circle where radiusSq equals 1.",
+    "zh": "对 hopfAnnulus 中的每个初始状态 x，其在 spiralModel.flow 下的 ω-极限集恰好是满足 radiusSq = 1 的单位圆。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.spiral_poincare_bendixson": {
+    "en": "Applying the general Poincaré–Bendixson theorem to spiralModel from x = (1/2, 0) yields a periodic orbit of spiralField whose image equals both omega(spiralModel.flow, x) and the Euclidean unit circle.",
+    "zh": "对 spiralModel 从 x = (1/2, 0) 出发应用一般 Poincaré–Bendixson 定理，可得 spiralField 的一条周期轨道，其像同时等于 omega(spiralModel.flow, x) 与欧氏单位圆。"
+  },
+  "ChemPaperLib.Dynamics.PoincareBendixson.spiral_trapping_annulus": {
+    "en": "Applying the trapping-annulus theorem to spiralModel from x = (1/2, 0) produces a periodic orbit equal to omega(spiralModel.flow, x) and the unit circle, and shows the trajectory eventually enters every open neighborhood of the unit circle.",
+    "zh": "对 spiralModel 从 x = (1/2, 0) 出发应用陷阱环域定理，可得等于 omega(spiralModel.flow, x) 及单位圆的周期轨道，并证明轨迹最终进入单位圆的任意开邻域。"
+  },
+  "ChemPaperLib.Dynamics.GlobalAttractor.setOmega_eq": {
+    "en": "For a continuous semiflow S on a metric space and any subset B, the set omega-limit setOmega(S, B) equals the intersection over all s ∈ ℝ≥0 of the closures of the forward tail images S([s, ∞), B).",
+    "zh": "对于度量空间上的连续半流 S 及任意子集 B，集合 ω-极限 setOmega(S, B) 等于所有 s ∈ ℝ≥0 上前向尾像 S([s, ∞), B) 之闭包的交集。"
+  },
+  "ChemPaperLib.Dynamics.GlobalAttractor.attractor_nonempty": {
+    "en": "On a nonempty metric space, if a continuous semiflow S admits a compact absorbing set K, then its omega-limit set setOmega(S, K) is nonempty.",
+    "zh": "在非空度量空间上，若连续半流 S 存在紧吸引（吸收）集 K，则其 ω-极限集 setOmega(S, K) 非空。"
+  },
+  "ChemPaperLib.Dynamics.GlobalAttractor.attractor_compact": {
+    "en": "If a continuous semiflow S admits a compact absorbing set K, then the candidate global attractor setOmega(S, K) is compact.",
+    "zh": "若连续半流 S 存在紧吸收集 K，则候选全局吸引子 setOmega(S, K) 是紧集。"
+  },
+  "ChemPaperLib.Dynamics.GlobalAttractor.attractor_attracts": {
+    "en": "If a continuous semiflow S admits a compact absorbing set K, then setOmega(S, K) attracts every bounded subset of the state space.",
+    "zh": "若连续半流 S 存在紧吸收集 K，则 setOmega(S, K) 吸引状态空间中的每一个有界子集。"
+  },
+  "ChemPaperLib.Dynamics.GlobalAttractor.attractor_invariant": {
+    "en": "If a continuous semiflow S admits a compact absorbing set K, then setOmega(S, K) is strictly invariant under S (both forward invariant and surjective at every nonnegative time).",
+    "zh": "若连续半流 S 存在紧吸收集 K，则 setOmega(S, K) 在 S 下严格不变（对每个非负时刻既前向不变又满射）。"
+  },
+  "ChemPaperLib.Dynamics.GlobalAttractor.globalAttractor": {
+    "en": "For any continuous semiflow S on a metric space admitting a compact absorbing set K, the omega-limit set setOmega(S, K) is a global attractor of S.",
+    "zh": "对于度量空间上存在紧吸收集 K 的任意连续半流 S，其 ω-极限集 setOmega(S, K) 是 S 的全局吸引子。"
+  },
+  "ChemPaperLib.Dynamics.GlobalAttractor.globalAttractor_unique": {
+    "en": "Any two global attractors A and B of the same continuous semiflow S on a metric space must be equal.",
+    "zh": "度量空间上同一连续半流 S 的任意两个全局吸引子 A 与 B 必然相等。"
+  },
+  "ChemPaperLib.Dynamics.GlobalAttractor.setOmega_absorbing_eq": {
+    "en": "If a continuous semiflow S admits a compact absorbing set K, then every bounded absorbing set B (not necessarily closed) has the same omega-limit set setOmega(S, B) = setOmega(S, K).",
+    "zh": "若连续半流 S 存在紧吸收集 K，则任意有界吸收集 B（无需闭性）均具有相同的 ω-极限集 setOmega(S, B) = setOmega(S, K)。"
+  },
+  "ChemPaperLib.Dynamics.GlobalAttractor.exists_completeTrajectory": {
+    "en": "For any strictly invariant set A of a continuous semiflow S and any point x ∈ A, there exists a complete two-sided trajectory g staying inside A with g(0) = x.",
+    "zh": "对于连续半流 S 的任意严格不变集 A 及其中任意点 x ∈ A，存在一条始终留在 A 内且满足 g(0) = x 的完整双侧轨迹 g。"
+  },
+  "ChemPaperLib.Dynamics.GlobalAttractor.attractor_eq_completeBounded": {
+    "en": "The global attractor A of a continuous semiflow S equals the set of all states x through which passes a complete bounded trajectory g with g(0) = x.",
+    "zh": "连续半流 S 的全局吸引子 A 恰好等于所有存在满足 g(0) = x 的完整有界轨迹 g 的状态 x 构成的集合。"
+  },
+  "ChemPaperLib.Dynamics.GlobalAttractor.gradient_trajectory_limits": {
+    "en": "For a continuous semiflow S with a global attractor A and a strict Lyapunov function V, both the backward (alpha-limit) and forward (omega-limit) limit sets of every complete bounded trajectory g are contained in the equilibria of S.",
+    "zh": "对于具有全局吸引子 A 与严格 Lyapunov 函数 V 的连续半流 S，每条完整有界轨迹 g 的后向（α-极限）与前向（ω-极限）极限集均包含于 S 的平衡点集内。"
+  },
+  "ChemPaperLib.Dynamics.GlobalAttractor.gradient_attractor_eq_unstable": {
+    "en": "If a continuous semiflow S admits a compact absorbing set K and a strict Lyapunov function V, then its global attractor setOmega(S, K) equals the unstable set of the equilibria of S.",
+    "zh": "若连续半流 S 存在紧吸收集 K 与严格 Lyapunov 函数 V，则其全局吸引子 setOmega(S, K) 等于 S 之平衡点集的不稳定集。"
+  },
+  "ChemPaperLib.Dynamics.GlobalAttractor.laSalle_nonincreasing": {
+    "en": "Under LaSalle.ModelAssumptions m for a vector field f, any differentiable function V whose orbital derivative along f is everywhere nonpositive satisfies V(forwardSemiflow m t x) ≤ V(x) for all t ∈ ℝ≥0 and all states x.",
+    "zh": "在向量场 f 满足 LaSalle.ModelAssumptions m 的前提下，任意沿 f 的轨道导数处处非正的可微函数 V 对所有 t ∈ ℝ≥0 及所有状态 x 均满足 V(forwardSemiflow m t x) ≤ V(x)。"
+  },
+  "ChemPaperLib.Dynamics.GlobalAttractor.decay_absorbing": {
+    "en": "In the scalar exponential decay semiflow decaySemiflow, the closed unit ball centered at 0 is an absorbing set for all bounded subsets.",
+    "zh": "在标量指数衰减半流 decaySemiflow 中，以 0 为心的闭单位球是所有有界子集的吸收集。"
+  },
+  "ChemPaperLib.Dynamics.GlobalAttractor.decay_equilibria": {
+    "en": "The set of equilibria of the scalar exponential decay semiflow decaySemiflow consists solely of the origin 0.",
+    "zh": "标量指数衰减半流 decaySemiflow 的平衡点集恰好是单点原点 0。"
+  },
+  "ChemPaperLib.Dynamics.GlobalAttractor.decay_globalAttractor": {
+    "en": "For the scalar exponential decay semiflow decaySemiflow, the singleton origin is the global attractor, equals the omega-limit of the closed unit ball, and equals its own unstable set.",
+    "zh": "对于标量指数衰减半流 decaySemiflow，单点原点既是全局吸引子，也等于闭单位球的 ω-极限集，同时等于其自身的不稳定集。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.ordered_iff": {
+    "en": "In the product partial order on a domain D ⊆ State n for monotone semiflows, x is strictly below y if and only if x ≤ y coordinatewise and x ≠ y.",
+    "zh": "在单调半流状态域 D ⊆ State n 的乘积偏序中，x 严格小于 y 当且仅当 x 逐坐标不大于 y 且 x ≠ y。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.cooperative_solution_map_monotone": {
+    "en": "For a C¹ cooperative vector field f with nonnegative off-diagonal Jacobian entries and a forward semiflow F solving f on D, each time-t solution map F(t) is monotone in the product partial order.",
+    "zh": "对于非对角 Jacobian 元素非负的 C¹ 协作向量场 f 及在 D 上求解 f 的前向半流 F，每个时刻 t 的解映射 F(t) 在乘积偏序下均单调。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.StronglyMonotone.monotone": {
+    "en": "Every strongly monotone semiflow F on a domain D has monotone time-t map F(t) for every nonnegative time t.",
+    "zh": "域 D 上的每个强单调半流 F 对任意非负时刻 t 均具有单调的时间演化映射 F(t)。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.omega_unordered": {
+    "en": "For a strongly monotone semiflow F, no omega-limit set omega(F, x) can contain two states p and q with p strictly below q, without assuming compactness.",
+    "zh": "对于强单调半流 F，无需紧性假设，任意 ω-极限集 omega(F, x) 都不可能包含满足 p 严格小于 q 的两个状态 p 与 q。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.omega_not_strongly_ordered": {
+    "en": "In positive dimension for a strongly monotone semiflow F, no two points p and q in the same omega-limit set omega(F, x) can satisfy coordinatewise strict inequality StrictlyBelow p.val q.val.",
+    "zh": "在正维空间中的强单调半流 F 里，同一 ω-极限集 omega(F, x) 中的任意两点 p 与 q 均不能满足逐坐标严格不等式 StrictlyBelow p.val q.val。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.periodic_mem_omega": {
+    "en": "For any periodic state x of positive period T under a semiflow F (F(T, x) = x), every point F(s, x) along the orbit lies in the omega-limit set omega(F, x).",
+    "zh": "对于半流 F 下具有正周期 T 的周期态 x（即 F(T, x) = x），其轨道上的每一点 F(s, x) 均属于 ω-极限集 omega(F, x)。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.periodic_orbit_unordered": {
+    "en": "In a strongly monotone semiflow F, no two points F(s, x) and F(t, x) on a periodic orbit of positive period T can be strictly ordered.",
+    "zh": "在强单调半流 F 中，正周期 T 的周期轨道上任意两点 F(s, x) 与 F(t, x) 均不可严格比较大小。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.converge_of_ordered_samples": {
+    "en": "In a strongly monotone semiflow F, if a precompact orbit from x has two strictly ordered states at times a strictly less than b, then F(t, x) converges as t → +∞ to an equilibrium p.",
+    "zh": "在强单调半流 F 中，若从 x 出发的预紧轨道在满足 a 严格小于 b 的两时刻处状态严格可比，则当 t → +∞ 时 F(t, x) 收敛到某个平衡点 p。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.monotone_samples": {
+    "en": "For a strongly monotone semiflow F, an upward return x ≤ F(T, x) implies that the stroboscopic sequence j ↦ F(j · T, x) is monotone nondecreasing.",
+    "zh": "对于强单调半流 F，若存在向上回归 x ≤ F(T, x)，则按回归周期采样的序列 j ↦ F(j · T, x) 单调不减。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.antitone_samples": {
+    "en": "For a strongly monotone semiflow F, a downward return F(T, x) ≤ x implies that the stroboscopic sequence j ↦ F(j · T, x) is antitone nonincreasing.",
+    "zh": "对于强单调半流 F，若存在向下回归 F(T, x) ≤ x，则按回归周期采样的序列 j ↦ F(j · T, x) 单调不增。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.periodic_or_convergent_of_ordered_return": {
+    "en": "For a strongly monotone semiflow F and a precompact orbit from x, a weakly comparable return x ≤ F(T, x) or F(T, x) ≤ x at positive time T implies either F(T, x) = x or convergence of the orbit to an equilibrium.",
+    "zh": "对于强单调半流 F 及从 x 出发的预紧轨道，若在正时刻 T 存在弱可比回归 x ≤ F(T, x) 或 F(T, x) ≤ x，则要么 F(T, x) = x，要么轨道收敛到平衡点。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.common_limit_equilibrium": {
+    "en": "In a strongly monotone semiflow F, if two strictly ordered initial states x and y (with x strictly below y) converge along the same diverging time sequence u to a common limit p, then p must be an equilibrium of F.",
+    "zh": "在强单调半流 F 中，若两个满足 x 严格小于 y 的初态沿同一发散时刻序列 u 收敛到共同极限 p，则 p 必为 F 的平衡点。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.limit_set_dichotomy": {
+    "en": "Hirsch's limit set dichotomy for strongly monotone semiflows states that if x is strictly below y and both orbits are precompact, then either every p ∈ omega(F, x) is strictly below every q ∈ omega(F, y), or omega(F, x) = omega(F, y) and x is quasiconvergent.",
+    "zh": "强单调半流的 Hirsch 极限集二分定理表明：若 x 严格小于 y 且两者轨道均预紧，则要么 omega(F, x) 中每一点 p 均严格小于 omega(F, y) 中每一点 q，要么 omega(F, x) = omega(F, y) 且 x 拟收敛。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.countable_exceptional_parameters": {
+    "en": "Along any strictly increasing family c indexed by a linear order I in a strongly monotone semiflow with precompact orbits, the set of parameters s where c(s) fails to be quasiconvergent is countable.",
+    "zh": "在轨道均预紧的强单调半流中，沿任意由全序集 I 索引的严格递增族 c，使 c(s) 不拟收敛的例外参数集合是可数的。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.exceptional_parameters_volume_zero": {
+    "en": "Along any strictly increasing real curve c : ℝ → D in a strongly monotone semiflow with precompact orbits, the set of real parameters s where c(s) is not quasiconvergent has Lebesgue measure zero.",
+    "zh": "在轨道均预紧的强单调半流中，沿任意严格递增实曲线 c : ℝ → D，使 c(s) 不拟收敛的实参数集合的 Lebesgue 测度为零。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.exceptional_volume_zero": {
+    "en": "For a strongly monotone semiflow F on a measurable finite-dimensional domain D with all forward orbits precompact, the set of non-quasiconvergent initial states has Lebesgue measure zero.",
+    "zh": "对于有限维可测域 D 上所有前向轨道均预紧的强单调半流 F，非拟收敛初态集合的 Lebesgue 测度为零。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.omega_connected": {
+    "en": "For any continuous semiflow F on a domain D, the omega-limit set omega(F, x) of a precompact forward orbit is connected.",
+    "zh": "对于域 D 上的任意连续半流 F，预紧前向轨道的 ω-极限集 omega(F, x) 是连通集。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.converge_of_quasiconvergent": {
+    "en": "If the equilibrium set of a semiflow F is totally disconnected, then every quasiconvergent state x with a precompact orbit converges as t → +∞ to a single equilibrium p.",
+    "zh": "若半流 F 的平衡点集完全不连通，则每个具有预紧轨道的拟收敛初态 x 在 t → +∞ 时均收敛到单个平衡点 p。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.dense_quasiconvergent": {
+    "en": "For a strongly monotone semiflow F on an open domain D whose forward orbits are all precompact, the set of quasiconvergent initial states is dense in D.",
+    "zh": "对于开域 D 上所有前向轨道均预紧的强单调半流 F，拟收敛初态集合在 D 中稠密。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.stronglyMonotone_of_irreducible": {
+    "en": "Every C¹ cooperative and irreducible vector field f on an open p-convex domain D whose global forward solutions form a semiflow F generates a strongly monotone semiflow.",
+    "zh": "在开 p-凸域 D 上，任意全局前向解构成半流 F 的 C¹ 不可约协作向量场 f 都生成强单调半流。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.hirsch_generic_convergence": {
+    "en": "Hirsch's generic convergence theorem establishes that for a C¹ irreducible cooperative ODE on an open p-convex domain D with global precompact forward solutions forming a semiflow F, the set of non-quasiconvergent initial states has Lebesgue measure zero.",
+    "zh": "Hirsch 一般收敛定理证明：对于开 p-凸域 D 上全局前向解预紧并构成半流 F 的 C¹ 不可约协作常微分方程，非拟收敛初态集合的 Lebesgue 测度为零。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.dense_interior_convergent": {
+    "en": "For a strongly monotone semiflow F on an open domain D with all orbits precompact and a totally disconnected equilibrium set, the interior of the set of convergent initial states is dense in D.",
+    "zh": "对于开域 D 上所有轨道预紧且平衡点集完全不连通的强单调半流 F，收敛初态集合的内部在 D 中稠密。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.hirsch_approaches_equilibria": {
+    "en": "For a C¹ irreducible cooperative ODE on an open p-convex domain D with precompact global forward solutions, outside a Lebesgue-null set every trajectory eventually enters every neighborhood of the zero set f(p) = 0.",
+    "zh": "对于开 p-凸域 D 上全局前向解预紧的 C¹ 不可约协作常微分方程，除一个 Lebesgue 零测集外，每条轨迹最终都会进入向量场零点集 f(p) = 0 的任意邻域。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.hirsch_dense_open_convergence": {
+    "en": "For a C¹ irreducible cooperative ODE on an open p-convex domain D with precompact global forward solutions and a totally disconnected zero set, there exists a dense open subset U ⊆ D from which every trajectory converges to a zero of f.",
+    "zh": "对于开 p-凸域 D 上全局前向解预紧且零点集完全不连通的 C¹ 不可约协作常微分方程，存在稠密开子集 U ⊆ D，使从 U 中任意点出发的轨迹都收敛到 f 的某个零点。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.exchange_solution": {
+    "en": "For every initial state x in the two-species linear exchange model, the explicit semiflow exchangeFlow is a global forward solution of exchangeField on [0, ∞).",
+    "zh": "在双物种线性交换模型中，对任意初始状态 x，显式半流 exchangeFlow 均为 exchangeField 在 [0, ∞) 上的全局前向解。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.exchange_irreducible": {
+    "en": "The two-species linear exchange vector field exchangeField is irreducible on the entire plane because both off-diagonal Jacobian entries equal 1.",
+    "zh": "双物种线性交换向量场 exchangeField 的两个非对角 Jacobian 元素均为 1，因而在全平面上不可约。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.exchange_strongly_monotone": {
+    "en": "The two-species linear exchange semiflow exchangeFlow is strongly monotone on the plane, instantiating the irreducible cooperative strong-monotonicity theorem.",
+    "zh": "双物种线性交换半流 exchangeFlow 在平面上强单调，从而实例化了不可约协作系统的强单调性定理。"
+  },
+  "ChemPaperLib.Dynamics.GenericConvergence.exchange_converges": {
+    "en": "For every initial state x in the two-species linear exchange model, exchangeFlow(t, x) converges as t → +∞ to the uniform equilibrium whose two coordinates both equal (x₀ + x₁) / 2.",
+    "zh": "在双物种线性交换模型中，对任意初始状态 x，当 t → +∞ 时 exchangeFlow(t, x) 收敛到两坐标均等于 (x₀ + x₁) / 2 的均匀平衡态。"
+  },
+  "ChemPaperLib.Dynamics.StableManifold.invariantGraph": {
+    "en": "Under complete F, linear block bounds ‖S‖ ≤ s and ‖U⁻¹‖ ≤ u, k-Lipschitz perturbation g vanishing at 0, and the spectral Gap(s, u, k) condition, the perturbed split map splitMap S U g admits a unique bounded 1-Lipschitz invariant graph p : E →ᵇ F with p(0) = 0.",
+    "zh": "在 F 完备、线性分块界 ‖S‖ ≤ s 与 ‖U⁻¹‖ ≤ u、过原点 k-Lipschitz 扰动 g 以及谱间隙条件 Gap(s, u, k) 下，扰动分裂映射 splitMap S U g 存在唯一的有界 1-Lipschitz 不变图 p : E →ᵇ F 满足 p(0) = 0。"
+  },
+  "ChemPaperLib.Dynamics.StableManifold.stableGraph_set": {
+    "en": "Under the invariant-graph hypotheses together with strict contraction s + k strictly less than 1, there exists a bounded 1-Lipschitz invariant graph p vanishing at 0 along which iterates decay as (s + k)ⁿ · ‖x‖, and for every radius r a point z stays in the open r-ball for all forward iterates if and only if ‖z.1‖ is strictly less than r and z.2 = p(z.1).",
+    "zh": "在不变图条件并附加严格压缩 s + k 严格小于 1 时，存在过原点的有界 1-Lipschitz 不变图 p，沿该图的迭代按 (s + k)ⁿ · ‖x‖ 衰减，且对任意半径 r，点 z 的所有前向迭代留在开 r-球内当且仅当 ‖z.1‖ 严格小于 r 且 z.2 = p(z.1)。"
+  },
+  "ChemPaperLib.Dynamics.StableManifold.invariantGraph_regular": {
+    "en": "When E and F are complete and the perturbation g in splitMap S U g is C¹ with vanishing Fréchet derivative at 0 under Gap(s, u, k), any bounded 1-Lipschitz invariant graph p with p(0) = 0 is C¹ and tangent to the horizontal subspace (derivative 0 at 0).",
+    "zh": "当 E 与 F 完备且在 Gap(s, u, k) 下 splitMap S U g 中的扰动 g 为 C¹ 并在 0 处 Fréchet 导数为零时，任意满足 p(0) = 0 的有界 1-Lipschitz 不变图 p 均为 C¹ 且在原点处导数为零（与水平子空间相切）。"
+  },
+  "ChemPaperLib.Dynamics.StableManifold.localStableManifold": {
+    "en": "For a finite-dimensional C¹ map T fixing 0 whose derivative at 0 is a hyperbolic block map S × U with ‖S‖ ≤ s strictly less than 1 and ‖U⁻¹‖ ≤ u strictly less than 1, there exist a bounded graph p and positive constants r, q satisfying the local stable manifold predicate StablePatch T p r q.",
+    "zh": "对于有限维空间中固定原点、在 0 处为 C¹ 且导数为双曲分块映射 S × U（满足 ‖S‖ ≤ s 严格小于 1 且 ‖U⁻¹‖ ≤ u 严格小于 1）的映射 T，存在有界图 p 与常数 r、q 满足局部稳定流形谓词 StablePatch T p r q。"
+  },
+  "ChemPaperLib.Dynamics.StableManifold.stableUnstableManifolds": {
+    "en": "For a finite-dimensional homeomorphism T fixing 0 that is C¹ at 0 with invertible hyperbolic block derivative A × U satisfying ‖A‖ ≤ s strictly less than 1 and ‖U⁻¹‖ ≤ u strictly less than 1, both T and its coordinate-swapped inverse T⁻¹ admit local StablePatch manifold graphs.",
+    "zh": "对于有限维空间中固定原点、在 0 处 C¹ 且导数为可逆双曲分块映射 A × U（‖A‖ ≤ s 严格小于 1、‖U⁻¹‖ ≤ u 严格小于 1）的同胚 T，T 本身及其交换坐标后的逆映射 T⁻¹ 均存在局部 StablePatch 流形图。"
+  },
+  "ChemPaperLib.Dynamics.StableManifold.FlowPatch.unique_germ": {
+    "en": "Any two local stable manifold graphs p and v satisfying FlowPatch for the same continuous-time flow Φ agree on a neighborhood of 0, even if their trapping radii and exponential decay rates differ.",
+    "zh": "对同一连续时间流 Φ 满足局部稳定流形谓词 FlowPatch 的任意两个图 p 与 v 在原点某邻域内完全一致，即使它们的陷阱半径与指数衰减率不同。"
+  },
+  "ChemPaperLib.Dynamics.StableManifold.FlowPatch.backward": {
+    "en": "If a graph v satisfies FlowPatch for the time-reversed coordinate-swapped flow of Φ, then there exist positive δ, r, M, a such that for ‖z.2‖ strictly less than δ the trajectory stays in the open r-ball for all t ≤ 0 if and only if z.1 = v(z.2), and graph orbits decay backward as M · exp(a · t) · ‖y‖ to 0 as t → −∞.",
+    "zh": "若图 v 对流 Φ 的时间反演兼坐标交换流满足 FlowPatch，则存在正数 δ、r、M、a，使当 ‖z.2‖ 严格小于 δ 时轨道在所有 t ≤ 0 留在开 r-球内当且仅当 z.1 = v(z.2)，且图上轨道在 t ≤ 0 时保持在图上并按 M · exp(a · t) · ‖y‖ 随 t → −∞ 收敛到 0。"
+  },
+  "ChemPaperLib.Dynamics.StableManifold.flowStableUnstableManifolds": {
+    "en": "For a finite-dimensional jointly C¹ flow Φ fixing 0 whose time-one map Φ(1) has hyperbolic block derivative A × U with ‖A‖ ≤ s strictly less than 1 and ‖U⁻¹‖ ≤ u strictly less than 1, there exist local stable and unstable manifold graphs satisfying FlowPatch for Φ and its time-reversed swapped flow.",
+    "zh": "对于有限维联合 C¹ 流 Φ，若其固定原点且时间 1 映射 Φ(1) 在原点导数为满足 ‖A‖ ≤ s 严格小于 1、‖U⁻¹‖ ≤ u 严格小于 1 的双曲分块映射 A × U，则 Φ 及其时间反演交换流分别存在满足 FlowPatch 的局部稳定与不稳定流形图。"
+  },
+  "ChemPaperLib.Dynamics.StableManifold.hyperbolicFlowManifolds": {
+    "en": "Given finite-dimensional matrices A and B with a HyperbolicSplitting and a jointly C¹ flow Φ fixing 0 whose time-one derivative at 0 equals the block matrix exponential of A and B, both local stable and local unstable FlowPatch manifolds exist.",
+    "zh": "给定满足 HyperbolicSplitting 的有限维矩阵 A 与 B，以及固定原点、联合 C¹ 且时间 1 映射在原点导数等于 A、B 分块矩阵指数的流 Φ，则局部稳定与局部不稳定 FlowPatch 流形均存在。"
+  },
+  "ChemPaperLib.Dynamics.StableManifold.odeStableUnstableManifolds": {
+    "en": "For a jointly C¹ flow Φ solving a finite-dimensional ODE given by a split linear generator (A, B) with HyperbolicSplitting plus a remainder f vanishing to first order at 0, local stable and unstable FlowPatch manifolds exist at the origin.",
+    "zh": "对于由满足 HyperbolicSplitting 的分块线性生成元 (A, B) 加上在原点一阶消失的余项 f 所决定的有限维常微分方程，其联合 C¹ 解流 Φ 在原点处存在局部稳定与不稳定 FlowPatch 流形。"
+  },
+  "ChemPaperLib.Dynamics.StableManifold.centerStableUnstableManifolds": {
+    "en": "For a cutoff C¹ diffeomorphism T = (A × B × U) + f on complete spaces (E × C) × F with k-Lipschitz C¹ remainder f vanishing to first order at 0 and both forward and reverse spectral Gap conditions under center block norm bound c, both a center-stable TangentGraph over E × C and a center-unstable TangentGraph over C × F exist.",
+    "zh": "在完备空间 (E × C) × F 上，对于截断 C¹ 微分同胚 T = (A × B × U) + f，若 k-Lipschitz 的 C¹ 余项 f 在原点一阶消失且在中心块范数界 c 下同时满足前向与反向谱间隙 Gap 条件，则 E × C 上的中心稳定 TangentGraph 与 C × F 上的中心不稳定 TangentGraph 均存在。"
+  },
+  "ChemPaperLib.Dynamics.StableManifold.trichotomy_gap": {
+    "en": "Whenever center growth rate γ ≥ 0 is strictly dominated by min(α, β) and N is positive, there exists a positive Lipschitz threshold k strictly less than N⁻¹ satisfying both the forward center-stable and backward center-unstable Gap inequalities simultaneously.",
+    "zh": "只要中心增长率 γ ≥ 0 严格小于 min(α, β) 且 N 为正，就存在严格小于 N⁻¹ 的正 Lipschitz 阈值 k，同时满足前向中心稳定与后向中心不稳定的 Gap 谱间隙不等式。"
+  },
+  "ChemPaperLib.Dynamics.StableManifold.tangentGraph_flow_invariant": {
+    "en": "If a bounded graph p is a time-one TangentGraph for a flow Φ whose normal component satisfies a linear ODE plus bounded forcing f, then the graph is invariant at every real time t: (Φ t z).2 = p((Φ t z).1) if and only if z.2 = p(z.1).",
+    "zh": "若流 Φ 的法向分量满足线性常微分方程加有界强迫项 f，且有界图 p 是其时间 1 映射的 TangentGraph，则该图在任意实数时刻 t 均不变：(Φ t z).2 = p((Φ t z).1) 当且仅当 z.2 = p(z.1)。"
+  },
+  "ChemPaperLib.Dynamics.StableManifold.stableGraph_linearization": {
+    "en": "For a globally perturbed hyperbolic homeomorphism T = (A × U) + g on complete spaces E × F with ‖A‖ ≤ q, ‖U⁻¹‖ ≤ q, k-Lipschitz g vanishing at 0, Gap(q, q, k), and q + k strictly less than 1, there exist a stable graph p and a bounded Hartman–Grobman semiconjugacy displacement v such that z + v(z) semiconjugates T to A × U and satisfies (z + v(z)).2 = 0 if and only if z.2 = p(z.1).",
+    "zh": "在完备空间 E × F 上，对于满足 ‖A‖ ≤ q、‖U⁻¹‖ ≤ q、过原点 k-Lipschitz 扰动 g、Gap(q, q, k) 及 q + k 严格小于 1 的全局扰动双曲同胚 T = (A × U) + g，存在稳定图 p 与有界 Hartman–Grobman 半共轭位移 v，使 z + v(z) 将 T 半共轭到 A × U 且满足 (z + v(z)).2 = 0 当且仅当 z.2 = p(z.1)。"
+  },
+  "ChemPaperLib.Dynamics.StableManifold.saddleFlow_solves": {
+    "en": "For every planar initial state z and real time t, the explicit nonlinear saddle flow saddleFlow solves the ODE dx/dt = −x, dy/dt = y − x².",
+    "zh": "对任意平面初始状态 z 与实数时刻 t，显式非线性鞍点流 saddleFlow 满足常微分方程 dx/dt = −x、dy/dt = y − x²。"
+  },
+  "ChemPaperLib.Dynamics.StableManifold.saddle_exact_manifolds": {
+    "en": "In the planar nonlinear saddle flow saddleFlow, a trajectory converges to 0 as t → +∞ if and only if y = x²/3 and converges to 0 as t → −∞ if and only if x = 0, while the parabola a ↦ a²/3 has derivative 0 and second derivative 2/3 at 0.",
+    "zh": "在平面非线性鞍点流 saddleFlow 中，轨迹在 t → +∞ 时收敛到 0 当且仅当 y = x²/3，在 t → −∞ 时收敛到 0 当且仅当 x = 0，且抛物线 a ↦ a²/3 在原点处一阶导数为 0、二阶导数为 2/3。"
+  },
+  "ChemPaperLib.Dynamics.StableManifold.saddle_instantiates": {
+    "en": "The explicit planar nonlinear saddle flow saddleFlow instantiates the abstract stable and unstable manifold theorem with bounded FlowPatch graphs p and v that coincide near 0 with the parabola x²/3 and the zero function respectively.",
+    "zh": "显式平面非线性鞍点流 saddleFlow 实例化了抽象稳定与不稳定流形定理，其有界 FlowPatch 图 p 与 v 在原点附近分别与抛物线 x²/3 及零函数重合。"
+  }
+}

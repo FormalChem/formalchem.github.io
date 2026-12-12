@@ -1,0 +1,594 @@
+{
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.GainMedium.crossSection_pos": {
+    "en": "In a homogeneously broadened two-level laser gain medium with positive stimulated-emission Einstein coefficient B₂₁ and positive lineshape factor, the stimulated-emission cross section σ is strictly positive.",
+    "zh": "在受激发射爱因斯坦系数 B₂₁ 与线型因子均为正的均匀展宽二能级激光增益介质中，受激发射截面 σ 严格为正。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.GainMedium.netStimulatedRate_eq": {
+    "en": "In a homogeneously broadened two-level laser gain medium satisfying the weighted detailed-balance relation g₁ B₁₂ = g₂ B₂₁, the net stimulated transition rate density (N₂ B₂₁ − N₁ B₁₂) u equals B₂₁ ΔN u for any level populations N₁, N₂ and photon field u, where ΔN = N₂ − (g₂/g₁) N₁ is the population inversion.",
+    "zh": "在满足加权细致平衡关系 g₁ B₁₂ = g₂ B₂₁ 的均匀展宽二能级激光增益介质中，对任意能级布居数 N₁、N₂ 与光子场 u，净受激跃迁速率密度 (N₂ B₂₁ − N₁ B₁₂) u 等于 B₂₁ ΔN u，其中 ΔN = N₂ − (g₂/g₁) N₁ 为布居数反转。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.intensity_hasDerivAt": {
+    "en": "In the paraxial laser-amplifier propagation model, the exponential intensity profile I(z) = I₀ exp(g z) has derivative g I(z) with respect to propagation distance z at every real position z.",
+    "zh": "在近轴激光放大器传输模型中，指数光强分布 I(z) = I₀ exp(g z) 在任意实数传播距离 z 处对 z 的导数等于 g I(z)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.intensity_unique": {
+    "en": "In the paraxial laser-amplifier propagation model, any everywhere differentiable solution f of the transport equation f'(z) = g f(z) with initial value f(0) = I₀ coincides identically with I₀ exp(g z) for all real z.",
+    "zh": "在近轴激光放大器传输模型中，任意处处可微且满足传输方程 f'(z) = g f(z) 与初值 f(0) = I₀ 的解 f 对所有实数 z 都恒等于 I₀ exp(g z)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.intensity_gt_iff": {
+    "en": "In the paraxial laser-amplifier propagation model with positive incident intensity I₀ and positive medium length L, the output intensity I(L) strictly exceeds I₀ if and only if the gain coefficient g is strictly positive.",
+    "zh": "在入射光强 I₀ 与介质长度 L 均为正的近轴激光放大器传输模型中，输出光强 I(L) 严格大于 I₀，当且仅当增益系数 g 严格为正。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.intensity_eq_iff": {
+    "en": "In the paraxial laser-amplifier propagation model with positive incident intensity I₀ and positive medium length L, the output intensity I(L) equals I₀ if and only if the gain coefficient g is zero.",
+    "zh": "在入射光强 I₀ 与介质长度 L 均为正的近轴激光放大器传输模型中，输出光强 I(L) 等于 I₀，当且仅当增益系数 g 为零。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.intensity_lt_iff": {
+    "en": "In the paraxial laser-amplifier propagation model with positive incident intensity I₀ and positive medium length L, the output intensity I(L) is strictly less than I₀ if and only if the gain coefficient g is strictly negative.",
+    "zh": "在入射光强 I₀ 与介质长度 L 均为正的近轴激光放大器传输模型中，输出光强 I(L) 严格小于 I₀，当且仅当增益系数 g 严格为负。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.amplification_iff": {
+    "en": "In a two-level laser gain medium with positive incident intensity I₀ and positive propagation length L, linear-gain propagation yields an output intensity strictly greater than I₀ if and only if the population inversion ΔN is strictly positive.",
+    "zh": "在入射光强 I₀ 与传输长度 L 均为正的二能级激光增益介质中，线性增益传输使输出光强严格大于 I₀，当且仅当布居数反转 ΔN 严格为正。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.transparency_iff": {
+    "en": "In a two-level laser gain medium with positive incident intensity I₀ and positive propagation length L, linear-gain propagation leaves the output intensity equal to I₀ if and only if the population inversion ΔN is zero.",
+    "zh": "在入射光强 I₀ 与传输长度 L 均为正的二能级激光增益介质中，线性增益传输使输出光强等于 I₀，当且仅当布居数反转 ΔN 为零。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.absorption_iff": {
+    "en": "In a two-level laser gain medium with positive incident intensity I₀ and positive propagation length L, linear-gain propagation yields an output intensity strictly less than I₀ if and only if the population inversion ΔN is strictly negative.",
+    "zh": "在入射光强 I₀ 与传输长度 L 均为正的二能级激光增益介质中，线性增益传输使输出光强严格小于 I₀，当且仅当布居数反转 ΔN 严格为负。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.thermal_no_inversion": {
+    "en": "In a two-level laser gain medium whose level populations satisfy the Einstein-coefficients thermal equilibrium record at positive temperature T, the population inversion ΔN is strictly negative, preventing optical gain.",
+    "zh": "在能级布居数于正温度 T 下满足爱因斯坦系数热平衡记录的二能级激光增益介质中，布居数反转 ΔN 严格为负，因而无法提供光学增益。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.thresholdGain_pos": {
+    "en": "In a linear laser resonator of positive length L with nonnegative internal loss αᵢ, mirror reflectivities R₁ and R₂ in (0, 1], and at least one loss mechanism (R₁ R₂ strictly less than 1 or αᵢ strictly positive), the threshold gain g_th is strictly positive.",
+    "zh": "在腔长 L 为正、内部损耗 αᵢ 非负、镜面反射率 R₁ 与 R₂ 均位于 (0, 1] 且至少存在一种损耗机制（R₁ R₂ 严格小于 1 或 αᵢ 严格为正）的线性激光谐振腔中，阈值增益 g_th 严格为正。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.roundTripGain_eq_one_iff": {
+    "en": "In a linear laser resonator of positive length L with positive mirror reflectivities R₁ and R₂, the round-trip intensity multiplier equals 1 if and only if the distributed gain coefficient g equals the threshold gain g_th.",
+    "zh": "在腔长 L 与镜面反射率 R₁、R₂ 均为正的线性激光谐振腔中，往返光强增益倍数等于 1，当且仅当分布增益系数 g 等于阈值增益 g_th。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.roundTripGain_gt_one_iff": {
+    "en": "In a linear laser resonator of positive length L with positive mirror reflectivities R₁ and R₂, the round-trip intensity multiplier strictly exceeds 1 if and only if the distributed gain coefficient g strictly exceeds the threshold gain g_th.",
+    "zh": "在腔长 L 与镜面反射率 R₁、R₂ 均为正的线性激光谐振腔中，往返光强增益倍数严格大于 1，当且仅当分布增益系数 g 严格大于阈值增益 g_th。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.gain_above_threshold_iff": {
+    "en": "In a two-level laser gain medium, the linear gain coefficient σ ΔN strictly exceeds a threshold gain g_th if and only if the population inversion ΔN strictly exceeds g_th / σ.",
+    "zh": "在二能级激光增益介质中，线性增益系数 σ ΔN 严格大于阈值增益 g_th，当且仅当布居数反转 ΔN 严格大于 g_th / σ。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.ssInversion_eq": {
+    "en": "Under the homogeneous laser gain saturation balance record ΔN₀ − ΔN = ΔN (I / I_s) with positive saturation intensity I_s and nonnegative beam intensity I, the steady-state population inversion equals ΔN₀ / (1 + I / I_s).",
+    "zh": "在饱和光强 I_s 为正、光强 I 非负且满足均匀展宽激光增益饱和平衡记录 ΔN₀ − ΔN = ΔN (I / I_s) 的条件下，稳态布居数反转等于 ΔN₀ / (1 + I / I_s)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.saturatedGain_from_inversion": {
+    "en": "In a two-level laser gain medium, multiplying the stimulated-emission cross section σ by the steady-state saturated inversion ΔN₀ / (1 + I / I_s) equals the homogeneously saturated gain with small-signal gain σ ΔN₀.",
+    "zh": "在二能级激光增益介质中，受激发射截面 σ 乘以稳态饱和布居数反转 ΔN₀ / (1 + I / I_s) 等于以小信号增益 σ ΔN₀ 为参数的均匀饱和增益。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.saturatedGain_zero": {
+    "en": "In the homogeneous laser gain saturation model, the saturated gain at zero beam intensity equals the small-signal gain g₀.",
+    "zh": "在均匀展宽激光增益饱和模型中，零光强处的饱和增益等于小信号增益 g₀。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.saturatedGain_half": {
+    "en": "In the homogeneous laser gain saturation model with positive saturation intensity I_s, the saturated gain evaluated at I = I_s equals half of the small-signal gain, g₀ / 2.",
+    "zh": "在饱和光强 I_s 为正的均匀展宽激光增益饱和模型中，光强等于 I_s 时的饱和增益恰好为小信号增益的一半 g₀ / 2。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.saturatedGain_strictAntiOn": {
+    "en": "In the homogeneous laser gain saturation model with positive small-signal gain g₀ and positive saturation intensity I_s, the saturated gain is strictly decreasing as a function of intensity on [0, ∞).",
+    "zh": "在小信号增益 g₀ 与饱和光强 I_s 均为正的均匀展宽激光增益饱和模型中，饱和增益在 [0, ∞) 上随光强严格递减。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.saturatedGain_tendsto_zero": {
+    "en": "In the homogeneous laser gain saturation model with positive saturation intensity I_s, the saturated gain converges to 0 as the beam intensity tends to +∞.",
+    "zh": "在饱和光强 I_s 为正的均匀展宽激光增益饱和模型中，当光强趋于 +∞ 时，饱和增益趋于 0。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.photonFlux_zero": {
+    "en": "In the intracavity laser photon-flux model dI/dt = c_cav (g(I) − g_th) I, zero intensity I = 0 is always a rest point where the photon-flux vector field vanishes.",
+    "zh": "在腔内激光光子通量模型 dI/dt = c_cav (g(I) − g_th) I 中，零光强 I = 0 始终是光子通量向量场为零的平衡点。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.Iss_eq": {
+    "en": "In the homogeneous laser gain saturation model, the steady-state intracavity intensity I_ss = I_s (g₀ / g_th − 1) equals the affine function (I_s / g_th) g₀ − I_s of the small-signal gain g₀.",
+    "zh": "在均匀展宽激光增益饱和模型中，腔内稳态光强 I_ss = I_s (g₀ / g_th − 1) 等于关于小信号增益 g₀ 的仿射函数 (I_s / g_th) g₀ − I_s。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.Iss_strictMono": {
+    "en": "In the homogeneous laser gain saturation model with positive threshold gain g_th and positive saturation intensity I_s, the steady-state intensity I_ss is strictly increasing with respect to the small-signal gain g₀.",
+    "zh": "在阈值增益 g_th 与饱和光强 I_s 均为正的均匀展宽激光增益饱和模型中，稳态光强 I_ss 随小信号增益 g₀ 严格递增。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.Iss_pos": {
+    "en": "In the homogeneous laser gain saturation model with positive threshold gain g_th, positive saturation intensity I_s, and small-signal gain g₀ strictly exceeding g_th, the steady-state intensity I_ss is strictly positive.",
+    "zh": "在阈值增益 g_th 与饱和光强 I_s 均为正且小信号增益 g₀ 严格大于 g_th 的均匀展宽激光增益饱和模型中，稳态光强 I_ss 严格为正。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.gain_clamping": {
+    "en": "In the homogeneous laser gain saturation model above threshold (g₀ strictly greater than positive g_th) with positive saturation intensity I_s, the saturated gain at the steady-state intensity I_ss is clamped exactly to g_th.",
+    "zh": "在超过阈值（g₀ 严格大于正的 g_th）且饱和光强 I_s 为正的均匀展宽激光增益饱和模型中，稳态光强 I_ss 处的饱和增益被精确钳制在阈值增益 g_th。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.Iss_rest": {
+    "en": "In the intracavity laser photon-flux model above threshold (g₀ strictly greater than positive g_th) with positive saturation intensity I_s, the clamped steady-state intensity I_ss is a rest point for any cavity rate constant c_cav.",
+    "zh": "在超过阈值（g₀ 严格大于正的 g_th）且饱和光强 I_s 为正的腔内激光光子通量模型中，对任意腔速率常数 c_cav，钳制稳态光强 I_ss 都是平衡点。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.below_threshold_sat_lt": {
+    "en": "In the homogeneous laser gain saturation model at or below threshold (g₀ ≤ g_th) with positive g_th and positive I_s, the saturated gain is strictly less than g_th for every positive intensity I.",
+    "zh": "在处于或低于阈值（g₀ ≤ g_th）且 g_th 与 I_s 均为正的均匀展宽激光增益饱和模型中，对任意正光强 I，饱和增益严格小于 g_th。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.below_threshold_flux_neg": {
+    "en": "In the intracavity laser photon-flux model at or below threshold (g₀ ≤ g_th) with positive g_th, I_s, and cavity rate c_cav, the photon flux is strictly negative for every positive intensity I.",
+    "zh": "在处于或低于阈值（g₀ ≤ g_th）且 g_th、I_s 与腔速率 c_cav 均为正的腔内激光光子通量模型中，对任意正光强 I，光子通量严格为负。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.below_threshold_unique_rest": {
+    "en": "In the intracavity laser photon-flux model at or below threshold (g₀ ≤ g_th) with positive g_th, I_s, and c_cav, a nonnegative intensity I is a rest point of the photon flux if and only if I = 0.",
+    "zh": "在处于或低于阈值（g₀ ≤ g_th）且 g_th、I_s 与 c_cav 均为正的腔内激光光子通量模型中，非负光强 I 是光子通量的平衡点，当且仅当 I = 0。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.above_threshold_unique_rest": {
+    "en": "In the intracavity laser photon-flux model above threshold (g₀ strictly greater than positive g_th) with positive I_s and c_cav, a positive intensity I is a rest point of the photon flux if and only if I equals the clamped steady-state intensity I_ss.",
+    "zh": "在超过阈值（g₀ 严格大于正的 g_th）且 I_s 与 c_cav 均为正的腔内激光光子通量模型中，正光强 I 是光子通量的平衡点，当且仅当 I 等于钳制稳态光强 I_ss。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.above_threshold_flux_pos": {
+    "en": "In the intracavity laser photon-flux model above threshold (g₀ strictly greater than positive g_th) with positive I_s and c_cav, the photon flux is strictly positive for every intensity I strictly between 0 and I_ss.",
+    "zh": "在超过阈值（g₀ 严格大于正的 g_th）且 I_s 与 c_cav 均为正的腔内激光光子通量模型中，对任意严格介于 0 与 I_ss 之间的光强 I，光子通量严格为正。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LaserGain.above_threshold_flux_neg": {
+    "en": "In the intracavity laser photon-flux model above threshold (g₀ strictly greater than positive g_th) with positive I_s and c_cav, the photon flux is strictly negative for every intensity I strictly greater than I_ss.",
+    "zh": "在超过阈值（g₀ 严格大于正的 g_th）且 I_s 与 c_cav 均为正的腔内激光光子通量模型中，对任意严格大于 I_ss 的光强 I，光子通量严格为负。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.larmorOffset_eq_shielding_gap": {
+    "en": "In the Hahn spin-echo model built on the chemical-shift Larmor resonance law, the static angular Larmor offset of a spin with shielding σ relative to a reference spin with shielding σ_ref equals γ B₀ (σ_ref − σ).",
+    "zh": "在基于化学位移拉莫尔共振律的哈恩自旋回波模型中，屏蔽常数为 σ 的自旋相对于参考屏蔽常数 σ_ref 的静态拉莫尔角频偏等于 γ B₀ (σ_ref − σ)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.larmorOffset_self": {
+    "en": "In the Hahn spin-echo model, a spin whose shielding constant equals the reference shielding σ_ref has zero static Larmor angular offset.",
+    "zh": "在哈恩自旋回波模型中，屏蔽常数等于参考屏蔽常数 σ_ref 的自旋具有零静态拉莫尔角频偏。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.transverseRate_re": {
+    "en": "In the transverse Bloch equation of the spin-echo model, the real part of the complex decay rate i Δω + 1/T₂ equals the transverse relaxation rate 1/T₂.",
+    "zh": "在自旋回波模型的横向布洛赫方程中，复衰减速率 i Δω + 1/T₂ 的实部等于横向弛豫速率 1/T₂。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.transverseSol_zero": {
+    "en": "In the transverse Bloch spin-echo model, the free-precession solution M_+(t) evaluated at t = 0 equals the initial complex transverse magnetization M₀.",
+    "zh": "在横向布洛赫自旋回波模型中，自由进动解 M_+(t) 在 t = 0 处的取值等于初始复横向磁化强度 M₀。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.transverseSol_hasDerivAt": {
+    "en": "In the transverse Bloch spin-echo model, the closed-form free-precession magnetization M_+(t) = M₀ exp(−(i Δω + 1/T₂) t) solves the Bloch differential equation M_+'(t) = −(i Δω + 1/T₂) M_+(t) at every real time t.",
+    "zh": "在横向布洛赫自旋回波模型中，闭式自由进动磁化强度 M_+(t) = M₀ exp(−(i Δω + 1/T₂) t) 在任意实数时刻 t 都满足布洛赫微分方程 M_+'(t) = −(i Δω + 1/T₂) M_+(t)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.transverseSol_unique": {
+    "en": "In the transverse Bloch spin-echo model, any complex trajectory f satisfying M_+'(s) = −(i Δω + 1/T₂) f(s) for all real s coincides identically with the free-precession solution determined by its initial value f(0).",
+    "zh": "在横向布洛赫自旋回波模型中，任意对所有实数 s 满足 f'(s) = −(i Δω + 1/T₂) f(s) 的复轨迹 f 都与由初值 f(0) 决定的自由进动解完全一致。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.transverseSol_norm": {
+    "en": "In the transverse Bloch spin-echo model, the modulus of the free-precession transverse magnetization at time t equals ‖M₀‖ exp(−t / T₂), independent of the static Larmor offset Δω.",
+    "zh": "在横向布洛赫自旋回波模型中，自由进动横向磁化强度在时刻 t 的模等于 ‖M₀‖ exp(−t / T₂)，与静态拉莫尔频偏 Δω 无关。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.echoSol_eq_transverseSol": {
+    "en": "In the Hahn spin-echo model, the post-pulse refocused magnetization branch equals a free-precession Bloch solution whose effective initial magnetization is conj(M₀) exp(i Δω · 2τ).",
+    "zh": "在哈恩自旋回波模型中，脉冲后的重聚磁化分支等于以 conj(M₀) exp(i Δω · 2τ) 为等效初始磁化强度的自由进动布洛赫解。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.echoSol_hasDerivAt": {
+    "en": "In the Hahn spin-echo model, the post-pulse refocused magnetization branch solves the transverse Bloch equation M_+'(t) = −(i Δω + 1/T₂) M_+(t) at every real time t.",
+    "zh": "在哈恩自旋回波模型中，脉冲后的重聚磁化分支在任意实数时刻 t 都满足横向布洛赫方程 M_+'(t) = −(i Δω + 1/T₂) M_+(t)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.echoSol_at_pulse": {
+    "en": "In the Hahn spin-echo model, evaluating the refocused magnetization branch at the pulse time t = τ equals the x-axis 180° pulse (complex conjugation) applied to the free-precession magnetization at t = τ.",
+    "zh": "在哈恩自旋回波模型中，重聚磁化分支在脉冲时刻 t = τ 的取值等于对 t = τ 处自由进动磁化强度施加 x 轴 180° 脉冲（复共轭）的结果。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.echoSol_at_echo": {
+    "en": "In the Hahn spin-echo model, the refocused transverse magnetization at the echo time t = 2τ equals conj(M₀) exp(−2τ / T₂), with all dependence on the static Larmor offset Δω cancelled.",
+    "zh": "在哈恩自旋回波模型中，重聚横向磁化强度在回波时刻 t = 2τ 处等于 conj(M₀) exp(−2τ / T₂)，对静态拉莫尔频偏 Δω 的依赖完全抵消。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.echoSol_offset_independent": {
+    "en": "In the Hahn spin-echo model, two spins with arbitrary static Larmor offsets Δω and Δω' refocus to the exact same transverse magnetization at the echo time t = 2τ.",
+    "zh": "在哈恩自旋回波模型中，具有任意静态拉莫尔频偏 Δω 与 Δω' 的两个自旋在回波时刻 t = 2τ 重聚为完全相同的横向磁化强度。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.echoSol_norm_at_echo": {
+    "en": "In the Hahn spin-echo model with an x-axis 180° refocusing pulse, the modulus of the single-spin echo magnetization at t = 2τ equals ‖M₀‖ exp(−2τ / T₂).",
+    "zh": "在施加 x 轴 180° 重聚脉冲的哈恩自旋回波模型中，单自旋回波磁化强度在 t = 2τ 处的模等于 ‖M₀‖ exp(−2τ / T₂)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.echoSolY_at_pulse": {
+    "en": "In the Hahn spin-echo model, negating the x-axis refocused branch at the pulse time t = τ equals the y-axis 180° pulse (negated complex conjugation) applied to the free-precession magnetization at t = τ.",
+    "zh": "在哈恩自旋回波模型中，将 x 轴重聚分支在脉冲时刻 t = τ 处取反，等于对 t = τ 处自由进动磁化强度施加 y 轴 180° 脉冲（负复共轭）的结果。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.echoSolY_norm_at_echo": {
+    "en": "In the Hahn spin-echo model with a y-axis 180° refocusing pulse, the modulus of the negated echo branch at t = 2τ equals ‖M₀‖ exp(−2τ / T₂).",
+    "zh": "在施加 y 轴 180° 重聚脉冲的哈恩自旋回波模型中，取反回波分支在 t = 2τ 处的模等于 ‖M₀‖ exp(−2τ / T₂)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.fidEnsemble_eq_phasorSum": {
+    "en": "In the spin-echo ensemble model for a finite collection of noninteracting spins, the free-induction decay signal factors into M₀ exp(−t / T₂) multiplied by the weighted static-offset phasor sum.",
+    "zh": "在有限个无相互作用自旋组成的自旋回波系综模型中，自由感应衰减信号可分解为 M₀ exp(−t / T₂) 与加权静态频偏相量和之积。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.fidEnsemble_norm_le": {
+    "en": "In the spin-echo ensemble model with nonnegative spin weights summing to 1, the modulus of the free-induction decay signal at time t is at most the single-spin relaxation envelope ‖M₀‖ exp(−t / T₂).",
+    "zh": "在自旋权重非负且总和为 1 的自旋回波系综模型中，自由感应衰减信号在时刻 t 的模不超过单自旋弛豫包络 ‖M₀‖ exp(−t / T₂)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.phasorSum_norm_le": {
+    "en": "In the spin-echo ensemble model with nonnegative spin weights summing to 1, the modulus of the static-offset phasor sum at any time t is at most 1.",
+    "zh": "在自旋权重非负且总和为 1 的自旋回波系综模型中，静态频偏相量和在任意时刻 t 的模至多为 1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.phasorSum_norm_lt": {
+    "en": "In the spin-echo ensemble model with nonnegative weights summing to 1, if two distinct spins carry strictly positive weights and their accumulated phase difference (Δω_i − Δω_k) t is not an integer multiple of 2π, then the static-offset phasor sum has modulus strictly less than 1.",
+    "zh": "在权重非负且总和为 1 的自旋回波系综模型中，若存在两个不同自旋具有严格正权重且其累积相位差 (Δω_i − Δω_k) t 不是 2π 的整数倍，则静态频偏相量和的模严格小于 1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.fidEnsemble_norm_lt": {
+    "en": "In the spin-echo ensemble model with nonzero initial magnetization M₀ and nonnegative weights summing to 1, if two distinct positively weighted spins have phase difference (Δω_i − Δω_k) t outside 2πℤ, then the free-induction decay amplitude is strictly less than ‖M₀‖ exp(−t / T₂).",
+    "zh": "在初始磁化强度 M₀ 非零且权重非负、总和为 1 的自旋回波系综模型中，若两个不同正权重自旋的相位差 (Δω_i − Δω_k) t 不属于 2πℤ，则自由感应衰减幅值严格小于 ‖M₀‖ exp(−t / T₂)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.echoEnsemble_norm_at_echo": {
+    "en": "In the spin-echo ensemble model for any finite distribution of static Larmor offsets whose weights sum to 1, the ensemble echo amplitude at t = 2τ equals ‖M₀‖ exp(−2τ / T₂) with complete cancellation of static inhomogeneity.",
+    "zh": "在权重总和为 1 的任意有限静态拉莫尔频偏分布自旋回波系综模型中，系综回波在 t = 2τ 处的幅值精确等于 ‖M₀‖ exp(−2τ / T₂)，静态不均匀性完全抵消。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.diffKernel_eq_left": {
+    "en": "In the Hahn spin-echo self-diffusion model, the triangular phase-accumulation kernel min(t, 2τ − t) equals t whenever t ≤ τ.",
+    "zh": "在哈恩自旋回波自扩散模型中，当 t ≤ τ 时，三角相位累积核 min(t, 2τ − t) 等于 t。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.diffKernel_eq_right": {
+    "en": "In the Hahn spin-echo self-diffusion model, the triangular phase-accumulation kernel min(t, 2τ − t) equals 2τ − t whenever τ ≤ t.",
+    "zh": "在哈恩自旋回波自扩散模型中，当 τ ≤ t 时，三角相位累积核 min(t, 2τ − t) 等于 2τ − t。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.diffKernel_sq_integral": {
+    "en": "In the Hahn spin-echo self-diffusion model with nonnegative pulse delay τ, the integral of the squared triangular diffusion kernel from 0 to 2τ equals 2τ³ / 3.",
+    "zh": "在脉冲延迟 τ 非负的哈恩自旋回波自扩散模型中，三角扩散核平方在 [0, 2τ] 上的积分等于 2τ³ / 3。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.phaseVariance_eq": {
+    "en": "In the Hahn spin-echo self-diffusion model with nonnegative delay τ, the accumulated diffusion phase variance at the echo time 2τ equals (4/3) D γ² G² τ³.",
+    "zh": "在延迟 τ 非负的哈恩自旋回波自扩散模型中，回波时刻 2τ 处累积的扩散相位方差等于 (4/3) D γ² G² τ³。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.gaussianAttenuation_eq": {
+    "en": "In the Hahn spin-echo self-diffusion model with nonnegative delay τ, the Gaussian diffusion attenuation factor exp(−σ²_φ / 2) equals exp(−(2/3) D γ² G² τ³).",
+    "zh": "在延迟 τ 非负的哈恩自旋回波自扩散模型中，高斯扩散衰减因子 exp(−σ²_φ / 2) 等于 exp(−(2/3) D γ² G² τ³)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.echoAmplitude_lt": {
+    "en": "In the Hahn spin-echo gradient-diffusion model with strictly positive A₀, diffusion coefficient D, gyromagnetic ratio γ, field gradient G, and delay τ, the echo amplitude is strictly less than the pure transverse-relaxation amplitude A₀ exp(−2τ / T₂).",
+    "zh": "在 A₀、扩散系数 D、旋磁比 γ、磁场梯度 G 与延迟 τ 均严格为正的哈恩自旋回波梯度扩散模型中，回波幅值严格小于纯横向弛豫幅值 A₀ exp(−2τ / T₂)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.echoAmplitude_strictAnti_D": {
+    "en": "In the Hahn spin-echo gradient-diffusion model with strictly positive A₀, γ, G, and τ, the echo amplitude strictly decreases when the diffusion coefficient D increases.",
+    "zh": "在 A₀、γ、G 与 τ 均严格为正的哈恩自旋回波梯度扩散模型中，回波幅值随扩散系数 D 的增大而严格递减。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.echoAmplitude_strictAnti_Gsq": {
+    "en": "In the Hahn spin-echo gradient-diffusion model with strictly positive A₀, D, γ, and τ, the echo amplitude strictly decreases as the nonnegative field gradient G increases.",
+    "zh": "在 A₀、D、γ 与 τ 均严格为正的哈恩自旋回波梯度扩散模型中，回波幅值随非负磁场梯度 G 的增大而严格递减。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.echoAmplitude_strictAnti_tau": {
+    "en": "In the Hahn spin-echo gradient-diffusion model with strictly positive A₀ and T₂ and nonnegative D, the echo amplitude strictly decreases as the nonnegative pulse delay τ increases.",
+    "zh": "在 A₀ 与 T₂ 严格为正且 D 非负的哈恩自旋回波梯度扩散模型中，回波幅值随非负脉冲延迟 τ 的增大而严格递减。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.cpmgExponent_closed": {
+    "en": "In the Carr–Purcell–Meiboom–Gill (CPMG) multi-echo diffusion model with positive echo count n and total duration T, the total diffusion exponent equals D γ² G² T³ / (12 n²).",
+    "zh": "在回波数 n 为正、总时长为 T 的 CPMG 多回波扩散模型中，总扩散衰减指数等于 D γ² G² T³ / (12 n²)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.cpmgExponent_reduction": {
+    "en": "In the CPMG multi-echo diffusion model with positive echo count n at fixed total duration T, the n-echo diffusion exponent equals the single-echo diffusion exponent divided by n².",
+    "zh": "在总时长 T 固定且回波数 n 为正的 CPMG 多回波扩散模型中，n 次回波序列的扩散指数等于单次回波扩散指数除以 n²。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.cpmgExponent_strictAnti": {
+    "en": "In the CPMG multi-echo diffusion model with strictly positive D, γ, G, and total duration T, the diffusion attenuation exponent strictly decreases as the positive echo count n increases.",
+    "zh": "在 D、γ、G 与总时长 T 均严格为正的 CPMG 多回波扩散模型中，扩散衰减指数随正整数回波数 n 的增加而严格递减。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.SpinEcho.echo_refocuses_chemical_shift": {
+    "en": "In the Hahn spin-echo model coupled to the chemical-shift Larmor offset, the single-spin echo modulus at t = 2τ equals ‖M₀‖ exp(−2τ / T₂), independent of both the spin shielding constant σ and the reference shielding σ_ref.",
+    "zh": "在耦合化学位移拉莫尔频偏的哈恩自旋回波模型中，单自旋回波在 t = 2τ 处的模等于 ‖M₀‖ exp(−2τ / T₂)，与自旋屏蔽常数 σ 和参考屏蔽常数 σ_ref 均无关。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.recoilEnergy_from_momentum": {
+    "en": "In the free-nucleus Mössbauer recoil model with positive nuclear mass M and speed of light c, the kinetic energy (E_γ / c)² / (2 M) from photon momentum p = E_γ / c equals the free-nucleus recoil energy E_γ² / (2 M c²).",
+    "zh": "在核质量 M 与光速 c 均为正的自由核穆斯堡尔反冲模型中，由光子动量 p = E_γ / c 产生的动能 (E_γ / c)² / (2 M) 等于自由核反冲能 E_γ² / (2 M c²)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.recoil_conservation": {
+    "en": "In the free-nucleus Mössbauer recoil model with positive nuclear mass M and speed of light c, if the nuclear transition energy satisfies E₀ = E_γ + (E_γ / c)² / (2 M), then the energy deficit E₀ − E_γ equals the recoil energy E_R.",
+    "zh": "在核质量 M 与光速 c 均为正的自由核穆斯堡尔反冲模型中，若核跃迁能满足 E₀ = E_γ + (E_γ / c)² / (2 M)，则能量差 E₀ − E_γ 等于反冲能 E_R。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.lineSeparation": {
+    "en": "In the free-nucleus Mössbauer kinematics model, the energy separation between the absorption line E₀ + E_R and the emission line E₀ − E_R equals 2 E_R.",
+    "zh": "在自由核穆斯堡尔运动学模型中，吸收线 E₀ + E_R 与发射线 E₀ − E_R 之间的能量间隔等于 2 E_R。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.recoilEnergy_macroscopic_limit": {
+    "en": "In the Mössbauer recoil model with positive speed of light c, the recoil energy E_γ² / (2 M c²) tends to 0 as the effective recoiling mass M tends to +∞.",
+    "zh": "在光速 c 为正的穆斯堡尔反冲模型中，当等效反冲质量 M 趋于 +∞ 时，反冲能 E_γ² / (2 M c²) 趋于 0。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.debyeKernel_zero": {
+    "en": "In the Debye-lattice Mössbauer model, the continuously extended Debye kernel g(u) takes the value 1 at u = 0.",
+    "zh": "在德拜晶格穆斯堡尔模型中，连续延拓后的德拜核函数 g(u) 在 u = 0 处取值为 1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.debyeKernel_of_ne": {
+    "en": "In the Debye-lattice Mössbauer model, for every nonzero real u the Debye kernel g(u) equals u / (exp(u) − 1).",
+    "zh": "在德拜晶格穆斯堡尔模型中，对任意非零实数 u，德拜核函数 g(u) 等于 u / (exp(u) − 1)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.debyeKernel_pos": {
+    "en": "In the Debye-lattice Mössbauer model, the extended Debye kernel g(u) is strictly positive for every nonnegative real u.",
+    "zh": "在德拜晶格穆斯堡尔模型中，对任意非负实数 u，延拓后的德拜核函数 g(u) 严格为正。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.debyeKernel_le_one": {
+    "en": "In the Debye-lattice Mössbauer model, the extended Debye kernel g(u) satisfies g(u) ≤ 1 for every nonnegative real u.",
+    "zh": "在德拜晶格穆斯堡尔模型中，对任意非负实数 u，延拓后的德拜核函数满足 g(u) ≤ 1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.debyeKernel_continuous": {
+    "en": "In the Debye-lattice Mössbauer model, the extended Debye kernel g is continuous on the entire real line.",
+    "zh": "在德拜晶格穆斯堡尔模型中，延拓后的德拜核函数 g 在整个实数轴上连续。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.debyeKernel_strictAntiOn": {
+    "en": "In the Debye-lattice Mössbauer model, the extended Debye kernel g is strictly decreasing on [0, ∞).",
+    "zh": "在德拜晶格穆斯堡尔模型中，延拓后的德拜核函数 g 在 [0, ∞) 上严格递减。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.debyeKernel_antitoneOn": {
+    "en": "In the Debye-lattice Mössbauer model, the extended Debye kernel g is antitone (nonincreasing) on [0, ∞).",
+    "zh": "在德拜晶格穆斯堡尔模型中，延拓后的德拜核函数 g 在 [0, ∞) 上单调不增。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.debyeD_zero": {
+    "en": "In the Debye-lattice Mössbauer model, the Debye integral D(x) = ∫₀ˣ g(u) du vanishes at x = 0.",
+    "zh": "在德拜晶格穆斯堡尔模型中，德拜积分 D(x) = ∫₀ˣ g(u) du 在 x = 0 处等于 0。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.debyeKernel_intervalIntegrable": {
+    "en": "In the Debye-lattice Mössbauer model, the extended Debye kernel g is Lebesgue interval-integrable on every bounded interval [a, b].",
+    "zh": "在德拜晶格穆斯堡尔模型中，延拓后的德拜核函数 g 在任意有界区间 [a, b] 上勒贝格区间可积。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.debyeD_nonneg": {
+    "en": "In the Debye-lattice Mössbauer model, the Debye integral D(x) is nonnegative for every nonnegative upper limit x.",
+    "zh": "在德拜晶格穆斯堡尔模型中，对任意非负上限 x，德拜积分 D(x) 非负。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.debyeD_pos": {
+    "en": "In the Debye-lattice Mössbauer model, the Debye integral D(x) is strictly positive for every strictly positive upper limit x.",
+    "zh": "在德拜晶格穆斯堡尔模型中，对任意严格正上限 x，德拜积分 D(x) 严格为正。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.debyeD_le": {
+    "en": "In the Debye-lattice Mössbauer model, the Debye integral satisfies D(x) ≤ x for every nonnegative upper limit x.",
+    "zh": "在德拜晶格穆斯堡尔模型中，对任意非负上限 x，德拜积分满足 D(x) ≤ x。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.debyeD_eq_scaled": {
+    "en": "In the Debye-lattice Mössbauer model, for every positive c the Debye integral D(c) equals c times the integral of g(c w) over w from 0 to 1.",
+    "zh": "在德拜晶格穆斯堡尔模型中，对任意正数 c，德拜积分 D(c) 等于 c 乘以 g(c w) 在区间 [0, 1] 上对 w 的积分。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.debyeD_hasDerivAt_zero": {
+    "en": "In the Debye-lattice Mössbauer model, the Debye integral D has derivative equal to 1 at the origin x = 0.",
+    "zh": "在德拜晶格穆斯堡尔模型中，德拜积分 D 在原点 x = 0 处的导数等于 1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.debyeD_div_tendsto_one": {
+    "en": "In the Debye-lattice Mössbauer model, the ratio D(x) / x converges to 1 as x approaches 0 from above.",
+    "zh": "在德拜晶格穆斯堡尔模型中，当 x 从右侧趋于 0 时，比值 D(x) / x 趋于 1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.lambMoessbauer_mem_Ioo": {
+    "en": "In the Debye-lattice Mössbauer model with strictly positive recoil energy E_R, Boltzmann constant k_B, Debye temperature Θ_D, and temperature T, the Lamb–Mössbauer recoilless fraction f(T) lies in the open interval (0, 1).",
+    "zh": "在反冲能 E_R、玻尔兹曼常数 k_B、德拜温度 Θ_D 与温度 T 均严格为正的德拜晶格穆斯堡尔模型中，兰姆–穆斯堡尔无反冲分数 f(T) 位于开区间 (0, 1) 内。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.lambMoessbauer_strictAntiOn_temperature": {
+    "en": "In the Debye-lattice Mössbauer model with strictly positive E_R, k_B, and Θ_D, the Lamb–Mössbauer recoilless fraction f(T) is strictly decreasing in temperature on (0, ∞).",
+    "zh": "在 E_R、k_B 与 Θ_D 均严格为正的德拜晶格穆斯堡尔模型中，兰姆–穆斯堡尔无反冲分数 f(T) 在 (0, ∞) 上随温度严格递减。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.lambMoessbauer_strictAntiOn_recoil": {
+    "en": "In the Debye-lattice Mössbauer model with strictly positive k_B, Θ_D, and T, the Lamb–Mössbauer recoilless fraction is strictly decreasing in the recoil energy E_R on (0, ∞).",
+    "zh": "在 k_B、Θ_D 与 T 均严格为正的德拜晶格穆斯堡尔模型中，兰姆–穆斯堡尔无反冲分数在 (0, ∞) 上随反冲能 E_R 严格递减。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.lambMoessbauer_strictMonoOn_debye": {
+    "en": "In the Debye-lattice Mössbauer model with strictly positive E_R, k_B, and T, the Lamb–Mössbauer recoilless fraction is strictly increasing in the Debye temperature Θ_D on (0, ∞).",
+    "zh": "在 E_R、k_B 与 T 均严格为正的德拜晶格穆斯堡尔模型中，兰姆–穆斯堡尔无反冲分数在 (0, ∞) 上随德拜温度 Θ_D 严格递增。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.lambMoessbauer_zeroTemp_limit": {
+    "en": "In the Debye-lattice Mössbauer model with strictly positive E_R, k_B, and Θ_D, the Lamb–Mössbauer recoilless fraction f(T) converges to the zero-point limit exp(−3 E_R / (2 k_B Θ_D)) as temperature T approaches 0 from above.",
+    "zh": "在 E_R、k_B 与 Θ_D 均严格为正的德拜晶格穆斯堡尔模型中，当温度 T 从右侧趋于 0 时，兰姆–穆斯堡尔无反冲分数 f(T) 趋于零点极限 exp(−3 E_R / (2 k_B Θ_D))。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.lambMoessbauer_highTemp_asymptotics": {
+    "en": "In the Debye-lattice Mössbauer model with strictly positive E_R, k_B, and Θ_D, the ratio of the Debye–Waller exponent 2W(T) to 6 E_R T / (k_B Θ_D²) converges to 1 as temperature T tends to +∞.",
+    "zh": "在 E_R、k_B 与 Θ_D 均严格为正的德拜晶格穆斯堡尔模型中，当温度 T 趋于 +∞ 时，德拜–瓦勒指数 2W(T) 与 6 E_R T / (k_B Θ_D²) 之比趋于 1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.lambMoessbauer_highTemp_tendsto_zero": {
+    "en": "In the Debye-lattice Mössbauer model with strictly positive E_R, k_B, and Θ_D, the Lamb–Mössbauer recoilless fraction f(T) converges to 0 as temperature T tends to +∞.",
+    "zh": "在 E_R、k_B 与 Θ_D 均严格为正的德拜晶格穆斯堡尔模型中，当温度 T 趋于 +∞ 时，兰姆–穆斯堡尔无反冲分数 f(T) 趋于 0。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.lambMoessbauer_freeNucleus_limit": {
+    "en": "In the Debye-lattice Mössbauer model with strictly positive E_R, k_B, and T, the Lamb–Mössbauer recoilless fraction converges to 0 as the Debye temperature Θ_D approaches 0 from above.",
+    "zh": "在 E_R、k_B 与 T 均严格为正的德拜晶格穆斯堡尔模型中，当德拜温度 Θ_D 从右侧趋于 0 时，兰姆–穆斯堡尔无反冲分数趋于 0。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.naturalLinewidth_eq": {
+    "en": "In the Mössbauer natural-linewidth model under EinsteinCoefficients.ModelAssumptions, if two-level populations match the Planck radiation spectrum in EinsteinCoefficients.Equilibrium at two distinct positive temperatures T₁ ≠ T₂ with positive B₁₂, then the natural linewidth Γ = ħ A₂₁ equals ħ B₂₁ times the Planck prefactor.",
+    "zh": "在满足 EinsteinCoefficients.ModelAssumptions 的穆斯堡尔自然线宽模型中，若二能级布居数在两个互异正温度 T₁ ≠ T₂ 且 B₁₂ 为正的条件下均满足对应普朗克辐射谱的 EinsteinCoefficients.Equilibrium，则自然线宽 Γ = ħ A₂₁ 等于 ħ B₂₁ 乘以普朗克前置因子。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.lorentzian_peak": {
+    "en": "In the Mössbauer Lorentzian lineshape model with positive linewidth Γ, the peak-normalized Lorentzian line evaluated at its center E₀ equals 1.",
+    "zh": "在线宽 Γ 为正的穆斯堡尔洛伦兹线型模型中，峰值归一化的洛伦兹线型在中心能量 E₀ 处取值为 1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.lorentzian_halfMax_iff": {
+    "en": "In the Mössbauer Lorentzian lineshape model with positive linewidth Γ, the peak-normalized Lorentzian equals 1/2 at energy E if and only if |E − E₀| = Γ / 2.",
+    "zh": "在线宽 Γ 为正的穆斯堡尔洛伦兹线型模型中，峰值归一化的洛伦兹线型在能量 E 处等于 1/2，当且仅当 |E − E₀| = Γ / 2。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.lorentzian_fwhm": {
+    "en": "In the Mössbauer Lorentzian lineshape model, the energy separation between the upper and lower half-maximum points E₀ + Γ/2 and E₀ − Γ/2 equals Γ.",
+    "zh": "在穆斯堡尔洛伦兹线型模型中，上下半高点 E₀ + Γ/2 与 E₀ − Γ/2 之间的能量差等于 Γ。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.recoilless_overlap_peak": {
+    "en": "In the Mössbauer resonance-overlap model with positive natural linewidth Γ, the overlap of recoilless emission and absorption lines equals the Lorentzian peak value 1.",
+    "zh": "在自然线宽 Γ 为正的穆斯堡尔共振重叠模型中，无反冲发射线与吸收线的重叠度等于洛伦兹峰值 1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.freeNucleus_overlap_lt_recoilless": {
+    "en": "In the Mössbauer resonance-overlap model with positive natural linewidth Γ and positive recoil energy E_R, the free-nucleus emission-absorption overlap is strictly less than the recoilless overlap.",
+    "zh": "在自然线宽 Γ 与反冲能 E_R 均为正的穆斯堡尔共振重叠模型中，自由核发射与吸收的重叠度严格小于无反冲重叠度。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.freeNucleus_overlap_vanishes": {
+    "en": "In the Mössbauer resonance-overlap model with positive recoil energy E_R, the free-nucleus emission-absorption overlap converges to 0 as the natural linewidth Γ approaches 0 from above.",
+    "zh": "在反冲能 E_R 为正的穆斯堡尔共振重叠模型中，当自然线宽 Γ 从右侧趋于 0 时，自由核发射与吸收的重叠度趋于 0。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.isomerRadialIntegral_eq": {
+    "en": "In the Mössbauer uniform-spherical-nucleus isomer-shift model with positive nuclear radius R, the radial electrostatic difference integral from 0 to R evaluates to −R² / 10.",
+    "zh": "在核半径 R 为正的均匀球形核穆斯堡尔同质异能位移模型中，0 到 R 上的径向静电势差积分等于 −R² / 10。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.isomerLevelShift_eq": {
+    "en": "In the Mössbauer uniform-spherical-nucleus isomer-shift model with positive nuclear radius R, the single-level electrostatic shift equals (2π / 5) (Z e² / (4π ε₀)) R² |ψ(0)|².",
+    "zh": "在核半径 R 为正的均匀球形核穆斯堡尔同质异能位移模型中，单能级静电位移等于 (2π / 5) (Z e² / (4π ε₀)) R² |ψ(0)|²。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.isomerShift_eq": {
+    "en": "In the Mössbauer uniform-spherical-nucleus isomer-shift model with positive excited-state and ground-state nuclear radii R_e and R_g, the isomer shift between absorber and source equals (2π / 5) (Z e² / (4π ε₀)) (R_e² − R_g²) (|ψ_a(0)|² − |ψ_s(0)|²).",
+    "zh": "在激发态与基态核半径 R_e、R_g 均为正的均匀球形核穆斯堡尔同质异能位移模型中，吸收体与放射源之间的同质异能位移等于 (2π / 5) (Z e² / (4π ε₀)) (R_e² − R_g²) (|ψ_a(0)|² − |ψ_s(0)|²)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.quadrupoleEnergy_threeHalves_outer": {
+    "en": "In the axial Mössbauer nuclear quadrupole Hamiltonian model for nuclear spin I = 3/2, the m_I = ±3/2 sublevel energy equals e Q V_zz / 4.",
+    "zh": "在核自旋 I = 3/2 的轴对称穆斯堡尔核四极哈密顿量模型中，m_I = ±3/2 子能级的能量等于 e Q V_zz / 4。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.quadrupoleEnergy_threeHalves_inner": {
+    "en": "In the axial Mössbauer nuclear quadrupole Hamiltonian model for nuclear spin I = 3/2, the m_I = ±1/2 sublevel energy equals −(e Q V_zz / 4).",
+    "zh": "在核自旋 I = 3/2 的轴对称穆斯堡尔核四极哈密顿量模型中，m_I = ±1/2 子能级的能量等于 −(e Q V_zz / 4)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.quadrupoleSplitting_eq": {
+    "en": "In the axial Mössbauer nuclear quadrupole Hamiltonian model for nuclear spin I = 3/2, the quadrupole splitting between the m_I = ±3/2 and m_I = ±1/2 doublets equals e Q V_zz / 2.",
+    "zh": "在核自旋 I = 3/2 的轴对称穆斯堡尔核四极哈密顿量模型中，m_I = ±3/2 与 m_I = ±1/2 双重态之间的四极分裂等于 e Q V_zz / 2。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.quadrupoleSplitting_abs": {
+    "en": "In the axial Mössbauer nuclear quadrupole model with nonnegative nuclear quadrupole coupling product e Q, the absolute quadrupole splitting equals (1/2) (e Q) |V_zz|.",
+    "zh": "在核四极耦合乘积 e Q 非负的轴对称穆斯堡尔核四极模型中，四极分裂的绝对值等于 (1/2) (e Q) |V_zz|。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.moessbauer_bridge": {
+    "en": "In the Debye-lattice Mössbauer model with strictly positive E_R, k_B, Θ_D, and T, four headline results hold simultaneously: the free-nucleus recoil energy equals E_γ² / (2 M c²), the Lamb–Mössbauer fraction lies in (0, 1), its temperature limit as T approaches 0 from above equals exp(−3 E_R / (2 k_B Θ_D)), and the axial I = 3/2 quadrupole splitting equals e Q V_zz / 2.",
+    "zh": "在 E_R、k_B、Θ_D 与 T 均严格为正的德拜晶格穆斯堡尔模型中，四项核心结论同时成立：自由核反冲能等于 E_γ² / (2 M c²)，兰姆–穆斯堡尔分数位于 (0, 1) 内，温度从右侧趋于 0 时的极限为 exp(−3 E_R / (2 k_B Θ_D))，且轴对称 I = 3/2 四极分裂等于 e Q V_zz / 2。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LineShapeTheory.kuboPhase_zero": {
+    "en": "In the Kubo stochastic absorption line-shape model, the phase-relaxation function g(t) vanishes at t = 0.",
+    "zh": "在久保随机吸收线型模型中，相位弛豫函数 g(t) 在 t = 0 处等于 0。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LineShapeTheory.kuboPhase_eq_intervalIntegral": {
+    "en": "In the Kubo stochastic absorption line-shape model with positive correlation time τ_c and nonnegative time t, the closed-form phase-relaxation function g(t) equals the integral from 0 to t of (t − s) C(s) ds.",
+    "zh": "在相关时间 τ_c 为正且时间 t 非负的久保随机吸收线型模型中，闭式相位弛豫函数 g(t) 等于 (t − s) C(s) 在区间 [0, t] 上对 s 的积分。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LineShapeTheory.hasDerivAt_kuboPhase": {
+    "en": "In the Kubo stochastic absorption line-shape model with nonzero correlation time τ_c, the phase-relaxation function g has first derivative Δ² τ_c (1 − exp(−t / τ_c)) at every real t.",
+    "zh": "在相关时间 τ_c 非零的久保随机吸收线型模型中，相位弛豫函数 g 在任意实数 t 处的一阶导数等于 Δ² τ_c (1 − exp(−t / τ_c))。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LineShapeTheory.hasDerivAt_kuboPhase_deriv": {
+    "en": "In the Kubo stochastic absorption line-shape model with nonzero correlation time τ_c, the first derivative Δ² τ_c (1 − exp(−t / τ_c)) of the phase-relaxation function has derivative Δ² exp(−t / τ_c) at every real t.",
+    "zh": "在相关时间 τ_c 非零的久保随机吸收线型模型中，相位弛豫函数一阶导数 Δ² τ_c (1 − exp(−t / τ_c)) 在任意实数 t 处的导数等于 Δ² exp(−t / τ_c)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LineShapeTheory.kuboPhase_deriv_pos": {
+    "en": "In the Kubo stochastic absorption line-shape model with strictly positive fluctuation amplitude Δ, correlation time τ_c, and time t, the first derivative g'(t) = Δ² τ_c (1 − exp(−t / τ_c)) is strictly positive.",
+    "zh": "在涨落幅度 Δ、相关时间 τ_c 与时间 t 均严格为正的久保随机吸收线型模型中，一阶导数 g'(t) = Δ² τ_c (1 − exp(−t / τ_c)) 严格为正。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LineShapeTheory.kuboPhase_secondDeriv_pos": {
+    "en": "In the Kubo stochastic absorption line-shape model with strictly positive fluctuation amplitude Δ, the second derivative g''(t) = Δ² exp(−t / τ_c) is strictly positive for all real τ_c and t.",
+    "zh": "在涨落幅度 Δ 严格为正的久保随机吸收线型模型中，对任意实数 τ_c 与 t，二阶导数 g''(t) = Δ² exp(−t / τ_c) 严格为正。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LineShapeTheory.kuboPhase_nonneg": {
+    "en": "In the Kubo stochastic absorption line-shape model with positive correlation time τ_c, the phase-relaxation function g(t) is nonnegative for every nonnegative time t.",
+    "zh": "在相关时间 τ_c 为正的久保随机吸收线型模型中，对任意非负时间 t，相位弛豫函数 g(t) 非负。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LineShapeTheory.dipoleRelax_pos": {
+    "en": "In the Kubo stochastic absorption line-shape model, the dipole autocorrelation function Φ(t) = exp(−g(|t|)) is strictly positive for all real Δ, τ_c, and t.",
+    "zh": "在久保随机吸收线型模型中，对任意实数 Δ、τ_c 与 t，偶极自相关函数 Φ(t) = exp(−g(|t|)) 严格为正。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LineShapeTheory.dipoleRelax_even": {
+    "en": "In the Kubo stochastic absorption line-shape model, the dipole autocorrelation function Φ(t) is an even function of time, satisfying Φ(−t) = Φ(t).",
+    "zh": "在久保随机吸收线型模型中，偶极自相关函数 Φ(t) 是关于时间的偶函数，满足 Φ(−t) = Φ(t)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LineShapeTheory.kuboPhase_fast_bound": {
+    "en": "In the Kubo stochastic absorption line-shape model with positive correlation time τ_c and nonnegative time t, the deviation Δ² τ_c t − g(t) lies between 0 and Δ² τ_c² inclusive.",
+    "zh": "在相关时间 τ_c 为正且时间 t 非负的久保随机吸收线型模型中，差值 Δ² τ_c t − g(t) 满足 0 ≤ Δ² τ_c t − g(t) ≤ Δ² τ_c²。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LineShapeTheory.kuboPhase_slow_bound": {
+    "en": "In the Kubo stochastic absorption line-shape model with positive correlation time τ_c and nonnegative time t, the deviation (1/2) Δ² t² − g(t) lies between 0 and Δ² t³ / (6 τ_c) inclusive.",
+    "zh": "在相关时间 τ_c 为正且时间 t 非负的久保随机吸收线型模型中，差值 (1/2) Δ² t² − g(t) 满足 0 ≤ (1/2) Δ² t² − g(t) ≤ Δ² t³ / (6 τ_c)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LineShapeTheory.kuboPhase_mono_tau": {
+    "en": "In the Kubo stochastic absorption line-shape model, for positive correlation times τ₁ ≤ τ₂ and any nonnegative time t, the phase-relaxation function satisfies g(Δ, τ₁, t) ≤ g(Δ, τ₂, t).",
+    "zh": "在久保随机吸收线型模型中，对满足 τ₁ ≤ τ₂ 的正相关时间与任意非负时间 t，相位弛豫函数满足 g(Δ, τ₁, t) ≤ g(Δ, τ₂, t)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LineShapeTheory.dipoleRelax_integrableOn": {
+    "en": "In the Kubo stochastic absorption line-shape model with positive fluctuation amplitude Δ and positive correlation time τ_c, the dipole autocorrelation function Φ(t) is integrable over the positive half-line (0, ∞).",
+    "zh": "在涨落幅度 Δ 与相关时间 τ_c 均为正的久保随机吸收线型模型中，偶极自相关函数 Φ(t) 在正半轴 (0, ∞) 上可积。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LineShapeTheory.lineShape_integrableOn": {
+    "en": "In the Kubo stochastic absorption line-shape model with positive Δ and positive τ_c, the Fourier cosine integrand cos(ω t) Φ(t) is integrable over the positive half-line (0, ∞) for every detuning ω.",
+    "zh": "在 Δ 与 τ_c 均为正的久保随机吸收线型模型中，对任意失谐 ω，傅里叶余弦被积函数 cos(ω t) Φ(t) 在正半轴 (0, ∞) 上可积。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LineShapeTheory.lineShape_symmetric": {
+    "en": "In the Kubo stochastic absorption line-shape model, the absorption line shape I(ω) is an even function of detuning, satisfying I(−ω) = I(ω).",
+    "zh": "在久保随机吸收线型模型中，吸收线型 I(ω) 是关于失谐的偶函数，满足 I(−ω) = I(ω)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LineShapeTheory.lineShape_zero": {
+    "en": "In the Kubo stochastic absorption line-shape model, the line-center absorption intensity I(0) equals (1 / π) times the integral of the dipole autocorrelation function Φ(t) over (0, ∞).",
+    "zh": "在久保随机吸收线型模型中，谱线中心的吸收强度 I(0) 等于 1/π 乘以偶极自相关函数 Φ(t) 在 (0, ∞) 上的积分。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LineShapeTheory.lineShape_zero_pos": {
+    "en": "In the Kubo stochastic absorption line-shape model with positive Δ and positive τ_c, the line-center absorption intensity I(0) is strictly positive.",
+    "zh": "在 Δ 与 τ_c 均为正的久保随机吸收线型模型中，谱线中心吸收强度 I(0) 严格为正。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LineShapeTheory.lineShape_abs_le": {
+    "en": "In the Kubo stochastic absorption line-shape model with positive Δ and positive τ_c, the magnitude |I(ω)| at any detuning ω is at most the line-center value I(0).",
+    "zh": "在 Δ 与 τ_c 均为正的久保随机吸收线型模型中，任意失谐 ω 处的绝对值 |I(ω)| 不超过谱线中心值 I(0)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LineShapeTheory.lineShapeGamma_eq": {
+    "en": "In the Kubo stochastic absorption line-shape model, evaluating the Γ-parametrized line shape at Γ = Δ² τ_c recovers the original absorption line shape I(Δ, τ_c, ω).",
+    "zh": "在久保随机吸收线型模型中，将按 Γ 参数化的线型在 Γ = Δ² τ_c 处求值即还原为原始吸收线型 I(Δ, τ_c, ω)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LineShapeTheory.lineShape_tendsto_lorentzian": {
+    "en": "In the fast-fluctuation (motional narrowing) limit of the Kubo stochastic line-shape model at fixed positive Γ = Δ² τ_c, the absorption line shape converges pointwise to the Lorentzian (1 / π) Γ / (ω² + Γ²) as τ_c approaches 0 from above.",
+    "zh": "在固定正参数 Γ = Δ² τ_c 的久保随机线型模型快涨落（运动窄化）极限下，当 τ_c 从右侧趋于 0 时，吸收线型逐点收敛于洛伦兹线型 (1 / π) Γ / (ω² + Γ²)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LineShapeTheory.lorentzian_half_max_iff": {
+    "en": "In the fast-fluctuation Lorentzian limit of the Kubo line-shape model with positive half-width Γ, the Lorentzian profile equals half of its peak value at detuning ω if and only if |ω| = Γ.",
+    "zh": "在半宽 Γ 为正的久保线型模型快涨落洛伦兹极限中，洛伦兹轮廓在失谐 ω 处等于其峰值的一半，当且仅当 |ω| = Γ。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LineShapeTheory.motional_narrowing": {
+    "en": "In the Kubo motional-narrowing regime with positive fluctuation amplitude Δ, the fast-limit Lorentzian full width 2 Δ² / γ strictly decreases as the positive fluctuation rate γ increases.",
+    "zh": "在涨落幅度 Δ 为正的久保运动窄化区间内，快极限洛伦兹全宽 2 Δ² / γ 随正涨落速率 γ 的增大而严格递减。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LineShapeTheory.lineShape_tendsto_gaussian": {
+    "en": "In the slow-fluctuation (static) limit of the Kubo stochastic line-shape model at fixed positive fluctuation amplitude Δ, the absorption line shape converges pointwise to the centered Gaussian (1 / (√(2π) Δ)) exp(−ω² / (2 Δ²)) as τ_c tends to +∞.",
+    "zh": "在固定正涨落幅度 Δ 的久保随机线型模型慢涨落（静态）极限下，当 τ_c 趋于 +∞ 时，吸收线型逐点收敛于中心高斯分布 (1 / (√(2π) Δ)) exp(−ω² / (2 Δ²))。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.LineShapeTheory.gaussianShape_half_max_iff": {
+    "en": "In the slow-fluctuation Gaussian limit of the Kubo line-shape model with positive root-mean-square width Δ, the Gaussian profile equals half of its peak value at detuning ω if and only if |ω| equals the Doppler-broadening half-width Δ √(2 ln 2).",
+    "zh": "在均方根宽度 Δ 为正的久保线型模型慢涨落高斯极限中，高斯轮廓在失谐 ω 处等于其峰值的一半，当且仅当 |ω| 等于多普勒展宽半宽 Δ √(2 ln 2)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FermiGoldenRule.rabi_population_sinc": {
+    "en": "In the Fermi's golden rule two-level Rabi model, for any ground-initialized trajectory satisfying TwoLevelRabi.GroundIVP with Rabi frequency ω and detuning δ, the excited-state population at time t equals (ω / 2)² t² sinc(Ω_eff t / 2)², valid including zero detuning.",
+    "zh": "在费米黄金定则所基于的二能级拉比模型中，对任意满足拉比频率 ω 与失谐 δ 对应的基态初值条件 TwoLevelRabi.GroundIVP 的轨迹，时刻 t 的激发态布居数等于 (ω / 2)² t² sinc(Ω_eff t / 2)²，且在零失谐处同样成立。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FermiGoldenRule.rabi_weak_coupling_limit": {
+    "en": "In the Fermi's golden rule weak-coupling derivation from exact Rabi dynamics, dividing the excited-state population with scaled coupling a v by a² converges to the first-order perturbative probability (v / ħ)² t² sinc(gap · t / (2 ħ))² as a approaches 0 through nonzero values, including at exact resonance.",
+    "zh": "在由精确拉比动力学推导费米黄金定则的弱耦合极限中，将耦合缩放为 a v 时的激发态布居数除以 a²，当 a 经由非零值趋于 0 时收敛于一阶微扰跃迁概率 (v / ħ)² t² sinc(gap · t / (2 ħ))²，且在精确共振处同样成立。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FermiGoldenRule.first_order_short_time_limit": {
+    "en": "In the Fermi's golden rule first-order perturbation model, the ratio of the single-state transition probability to t² converges to (v / ħ)² as t approaches 0 through nonzero times, independent of the energy gap.",
+    "zh": "在费米黄金定则一阶微扰模型中，当 t 经由非零时刻趋于 0 时，单终态跃迁概率与 t² 之比收敛于 (v / ħ)²，与能隙大小无关。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FermiGoldenRule.rabi_survival_loss_isBigO": {
+    "en": "In the Fermi's golden rule two-level Rabi model, for any trajectory satisfying TwoLevelRabi.GroundIVP, the ground-state survival loss 1 − |c₀(t)|² is O(t²) as t approaches 0, uniformly in the detuning δ.",
+    "zh": "在费米黄金定则所基于的二能级拉比模型中，对任意满足 TwoLevelRabi.GroundIVP 的轨迹，基态存活损失 1 − |c₀(t)|² 在 t 趋于 0 时为 O(t²)，且对失谐 δ 一致成立。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FermiGoldenRule.integrable_sinc_sq": {
+    "en": "In the Fermi's golden rule continuum-kernel analysis, the squared unnormalized sinc function u ↦ sinc(u)² is Lebesgue integrable over the entire real line.",
+    "zh": "在费米黄金定则连续谱核函数分析中，非归一化 sinc 函数的平方 u ↦ sinc(u)² 在整个实数轴上勒贝格可积。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FermiGoldenRule.integral_sinc_sq": {
+    "en": "In the Fermi's golden rule continuum-kernel analysis, the integral of sinc(u)² over the entire real line equals π.",
+    "zh": "在费米黄金定则连续谱核函数分析中，sinc(u)² 在整个实数轴上的积分等于 π。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FermiGoldenRule.continuum_eq_integral": {
+    "en": "In the Fermi's golden rule continuum transition model, the continuum transition probability with spectral weight v(E)² ρ(E) equals the energy integral of the single-state first-order probability weighted by the density of states ρ(E).",
+    "zh": "在费米黄金定则连续谱跃迁模型中，谱权重为 v(E)² ρ(E) 的连续谱跃迁概率等于单终态一阶跃迁概率与态密度 ρ(E) 乘积对能量的积分。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FermiGoldenRule.continuum_rate_limit": {
+    "en": "In the Fermi's golden rule continuum model with positive ħ, for any measurable spectral weight w that is continuous at the initial energy e and uniformly bounded on all of ℝ, the time-averaged continuum probability P_cont(t) / t converges to (2π / ħ) w(e) as t tends to +∞.",
+    "zh": "在 ħ 为正的费米黄金定则连续谱模型中，对任意在初始能量 e 处连续且在全体实数上一致有界的可测谱权重 w，当 t 趋于 +∞ 时，时间平均连续谱跃迁概率 P_cont(t) / t 收敛于 (2π / ħ) w(e)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FermiGoldenRule.golden_rate_limit": {
+    "en": "In the Fermi's golden rule model with positive ħ, if the matrix-element modulus v and density of states ρ are continuous at the initial energy e and their product v(E)² ρ(E) is measurable and uniformly bounded, then the time-averaged continuum transition probability converges to (2π / ħ) v(e)² ρ(e) as t tends to +∞.",
+    "zh": "在 ħ 为正的费米黄金定则模型中，若跃迁矩阵元模 v 与态密度 ρ 在初始能量 e 处连续，且乘积 v(E)² ρ(E) 可测并一致有界，则当 t 趋于 +∞ 时，时间平均连续谱跃迁概率收敛于 (2π / ħ) v(e)² ρ(e)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FermiGoldenRule.golden_rate_scaling": {
+    "en": "In the Fermi's golden rule rate formula, multiplying the transition matrix-element modulus v by a real factor a scales the golden-rule transition rate by a².",
+    "zh": "在费米黄金定则速率公式中，将跃迁矩阵元模 v 乘以实数因子 a 会使黄金定则跃迁速率缩放为原来的 a² 倍。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FermiGoldenRule.continuum_short_time_limit": {
+    "en": "In the Fermi's golden rule continuum model with an integrable spectral weight w, the ratio of the continuum transition probability to t² converges to (∫ w(E) dE) / ħ² as t approaches 0 through nonzero times.",
+    "zh": "在谱权重 w 可积的费米黄金定则连续谱模型中，当 t 经由非零时刻趋于 0 时，连续谱跃迁概率与 t² 之比收敛于 (∫ w(E) dE) / ħ²。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FermiGoldenRule.exponential_depletion_solution": {
+    "en": "In the Fermi's golden rule exponential-depletion kinetic model, the survival function S(t) = exp(−Γ_FGR t) satisfies S(0) = 1 and S'(t) = −Γ_FGR S(t) for all real t, where Γ_FGR is the golden-rule transition rate.",
+    "zh": "在费米黄金定则指数耗尽动力学模型中，存活函数 S(t) = exp(−Γ_FGR t) 满足 S(0) = 1 且对所有实数 t 满足 S'(t) = −Γ_FGR S(t)，其中 Γ_FGR 为黄金定则跃迁速率。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FermiGoldenRule.exponential_survival_on": {
+    "en": "In the Fermi's golden rule exponential-depletion kinetic model, any survival function S satisfying S'(x) = −Γ_FGR S(x) at every point x in a closed interval [a, b] equals S(a) exp(−Γ_FGR (t − a)) for every t in [a, b].",
+    "zh": "在费米黄金定则指数耗尽动力学模型中，任意在闭区间 [a, b] 每一点 x 满足 S'(x) = −Γ_FGR S(x) 的存活函数 S，对 [a, b] 内任意时刻 t 都满足 S(t) = S(a) exp(−Γ_FGR (t − a))。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FermiGoldenRule.exponential_loss_linear": {
+    "en": "In the Fermi's golden rule exponential-depletion model, the initial fractional loss rate (1 − exp(−g t)) / t converges linearly to g as t approaches 0 through nonzero times.",
+    "zh": "在费米黄金定则指数耗尽模型中，当 t 经由非零时刻趋于 0 时，初始耗尽速率 (1 − exp(−g t)) / t 线性收敛于 g。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FermiGoldenRule.lorentzian_witness": {
+    "en": "In the Fermi's golden rule Lorentzian-band witness with ħ = 1, unit coupling, initial energy e = 0, and density of states ρ(E) = (1 + E²)⁻¹, the long-time transition rate converges to 2π, the short-time quadratic onset coefficient converges to π, and S(t) = exp(−2π t) satisfies S(0) = 1 and S'(t) = −2π S(t) for all real t.",
+    "zh": "在 ħ = 1、单位耦合、初始能量 e = 0 且态密度为 ρ(E) = (1 + E²)⁻¹ 的费米黄金定则洛伦兹带实例中，长时跃迁速率收敛于 2π，短时二次起跳系数收敛于 π，且 S(t) = exp(−2π t) 满足 S(0) = 1 并对所有实数 t 满足 S'(t) = −2π S(t)。"
+  }
+}

@@ -1,0 +1,550 @@
+{
+  "ChemPaperLib.Thermodynamics.JouleThomson.entropy_pressure_partial": {
+    "en": "In the Joule-Thomson Gibbs-potential model, if the Gibbs potential G(T, p) is twice continuously differentiable at state z, then the isothermal pressure derivative of entropy equals minus the isobaric temperature derivative of volume, (∂S/∂p)_T = −(∂V/∂T)_p.",
+    "zh": "在 Joule-Thomson 吉布斯势模型中，若吉布斯势 G(T, p) 在状态 z 处二阶连续可微，则熵的等温压强偏导数等于体积的等压温度偏导数的相反数，即 (∂S/∂p)_T = −(∂V/∂T)_p。"
+  },
+  "ChemPaperLib.Thermodynamics.JouleThomson.enthalpy_pressure_partial": {
+    "en": "In the Joule-Thomson Gibbs-potential model, if the Gibbs potential G(T, p) is twice continuously differentiable at state z, then the isothermal pressure derivative of enthalpy satisfies (∂H/∂p)_T = V − T(∂V/∂T)_p.",
+    "zh": "在 Joule-Thomson 吉布斯势模型中，若吉布斯势 G(T, p) 在状态 z 处二阶连续可微，则焓的等温压强偏导数满足 (∂H/∂p)_T = V − T(∂V/∂T)_p。"
+  },
+  "ChemPaperLib.Thermodynamics.JouleThomson.gibbsChart_enthalpy_response": {
+    "en": "In the Joule-Thomson Gibbs-chart model, for a twice continuously differentiable internal energy U at x with an inverse (T, p) chart q satisfying ChartAt (tp U) q x, the Gibbs-derived entropy and volume recover the chart coordinates and the enthalpy pressure derivative equals V + T(∂S/∂p)_T.",
+    "zh": "在 Joule-Thomson 吉布斯坐标图模型中，对在 x 处二阶连续可微的内能 U 及其满足 ChartAt (tp U) q x 的逆 (T, p) 坐标图 q，由吉布斯势导出的熵和体积复原坐标图分量，且焓对压强的等温偏导数等于 V + T(∂S/∂p)_T。"
+  },
+  "ChemPaperLib.Thermodynamics.JouleThomson.isenthalpic_slope": {
+    "en": "In the Joule-Thomson throttling model, along a temperature-pressure curve θ(p) that is differentiable at p, locally maintains constant enthalpy H₀ near p, has a twice continuously differentiable Gibbs potential at (θ(p), p), and has nonzero isobaric heat capacity C_p, the isenthalpic slope θ'(p) equals −(∂H/∂p)_T / C_p and equals the Joule-Thomson coefficient.",
+    "zh": "在 Joule-Thomson 节流模型中，若温度-压强曲线 θ(p) 在 p 处可微、在 p 附近局部保持焓恒等于 H₀、吉布斯势在 (θ(p), p) 处二阶连续可微且等压热容 C_p 非零，则等焓斜率 θ'(p) 等于 −(∂H/∂p)_T / C_p，并等于 Joule-Thomson 系数。"
+  },
+  "ChemPaperLib.Thermodynamics.JouleThomson.inversion_iff": {
+    "en": "In the Joule-Thomson throttling model, whenever the isobaric heat capacity C_p at state z is nonzero, the Joule-Thomson coefficient vanishes if and only if T(∂V/∂T)_p = V.",
+    "zh": "在 Joule-Thomson 节流模型中，只要状态 z 处的等压热容 C_p 非零，Joule-Thomson 系数为零当且仅当 T(∂V/∂T)_p = V。"
+  },
+  "ChemPaperLib.Thermodynamics.JouleThomson.idealGas_responses": {
+    "en": "In the Joule-Thomson throttling model, if G is twice continuously differentiable at z, the pressure p is nonzero, and the ideal-gas law pV = nRT holds locally in temperature along the isobar through z, then (∂V/∂T)_p = nR/p, (∂H/∂p)_T = 0, and the Joule-Thomson coefficient is zero.",
+    "zh": "在 Joule-Thomson 节流模型中，若 G 在 z 处二阶连续可微、压强 p 非零且理想气体状态方程 pV = nRT 在过 z 的等压线上沿温度局部成立，则 (∂V/∂T)_p = nR/p、(∂H/∂p)_T = 0，且 Joule-Thomson 系数为零。"
+  },
+  "ChemPaperLib.Thermodynamics.JouleThomson.idealGas_thermal_expansion": {
+    "en": "In the Joule-Thomson throttling model, if G is twice continuously differentiable at z, both temperature T and pressure p are nonzero, and pV = nRT holds locally in temperature on the isobar, then the isobaric thermal expansion derivative satisfies (∂V/∂T)_p = V/T.",
+    "zh": "在 Joule-Thomson 节流模型中，若 G 在 z 处二阶连续可微、温度 T 与压强 p 均非零且 pV = nRT 在等压线上沿温度局部成立，则等压热膨胀导数满足 (∂V/∂T)_p = V/T。"
+  },
+  "ChemPaperLib.Thermodynamics.JouleThomson.modelAssumptions_nonempty": {
+    "en": "In the Joule-Thomson throttling model, the ModelAssumptions record is non-vacuous, witnessed by the quadratic Gibbs potential G(T, p) = −T² and the constant unit-temperature isenthalp θ(p) = 1 on the pressure interval [1, 2] at enthalpy H₀ = 1.",
+    "zh": "在 Joule-Thomson 节流模型中，ModelAssumptions 前提记录非空，可由二次吉布斯势 G(T, p) = −T² 与压强闭区间 [1, 2] 上焓值为 H₀ = 1 的常单位温度等焓线 θ(p) = 1 给出具体实例。"
+  },
+  "ChemPaperLib.Thermodynamics.JouleThomson.pressureDrop_cools": {
+    "en": "In the Joule-Thomson throttling model, under ModelAssumptions on [lo, hi] with lo strictly less than hi, if the Joule-Thomson coefficient is strictly positive at every interior pressure in (lo, hi), then θ(lo) is strictly less than θ(hi), so throttling from hi to lo cools the fluid.",
+    "zh": "在 Joule-Thomson 节流模型中，在满足闭区间 [lo, hi]（其中 lo 严格小于 hi）上的 ModelAssumptions 条件下，若开区间 (lo, hi) 内每一点的 Joule-Thomson 系数都严格为正，则 θ(lo) 严格小于 θ(hi)，即从高压 hi 节流至低压 lo 使流体降温。"
+  },
+  "ChemPaperLib.Thermodynamics.JouleThomson.pressureDrop_heats": {
+    "en": "In the Joule-Thomson throttling model, under ModelAssumptions on [lo, hi] with lo strictly less than hi, if the Joule-Thomson coefficient is strictly negative at every interior pressure in (lo, hi), then θ(hi) is strictly less than θ(lo), so throttling from hi to lo heats the fluid.",
+    "zh": "在 Joule-Thomson 节流模型中，在满足闭区间 [lo, hi]（其中 lo 严格小于 hi）上的 ModelAssumptions 条件下，若开区间 (lo, hi) 内每一点的 Joule-Thomson 系数都严格为负，则 θ(hi) 严格小于 θ(lo)，即从高压 hi 节流至低压 lo 使流体升温。"
+  },
+  "ChemPaperLib.Thermodynamics.JouleThomson.idealGas_throttling": {
+    "en": "In the Joule-Thomson throttling model, under ModelAssumptions on [lo, hi] with strictly positive lo and a local ideal-gas equation of state pV = nRT at every pressure in [lo, hi], every pressure p in [lo, hi] preserves both temperature θ(p) = θ(lo) and internal energy H − pV = H₀ − nRθ(lo).",
+    "zh": "在 Joule-Thomson 节流模型中，在满足闭区间 [lo, hi]（其中 lo 严格为正）上的 ModelAssumptions 且每点局部满足理想气体方程 pV = nRT 时，[lo, hi] 内任意压强 p 处均保持温度 θ(p) = θ(lo) 且内能 H − pV = H₀ − nRθ(lo) 不变。"
+  },
+  "ChemPaperLib.Thermodynamics.JouleThomson.virial_responses": {
+    "en": "In the Joule-Thomson truncated-virial model, if G is twice continuously differentiable at z, the second virial coefficient B has derivative B' at T, C_p is nonzero, and V(t, p) = Rt/p + B(t) holds locally near T, then the Joule-Thomson coefficient equals (T B' − B(T)) / C_p and vanishes if and only if T B' = B(T).",
+    "zh": "在 Joule-Thomson 截断维里模型中，若 G 在 z 处二阶连续可微、第二维里系数 B 在 T 处导数为 B'、等压热容 C_p 非零且 V(t, p) = Rt/p + B(t) 在 T 附近局部成立，则 Joule-Thomson 系数等于 (T B' − B(T)) / C_p，且其为零当且仅当 T B' = B(T)。"
+  },
+  "ChemPaperLib.Thermodynamics.JouleThomson.virial_boyle_iff": {
+    "en": "In the Joule-Thomson truncated-virial model, for nonzero van der Waals parameters b, gas constant R, and temperature t, the second virial coefficient b − a/(Rt) vanishes if and only if t equals the Boyle temperature a/(Rb).",
+    "zh": "在 Joule-Thomson 截断维里模型中，对非零的排除体积参数 b、气体常数 R 与温度 t，第二维里系数 b − a/(Rt) 为零当且仅当 t 等于玻意耳温度 a/(Rb)。"
+  },
+  "ChemPaperLib.Thermodynamics.JouleThomson.virial_vanDerWaals_inversion": {
+    "en": "In the Joule-Thomson truncated-virial van der Waals model, for twice continuously differentiable G, nonzero b, R, T, and C_p, and local virial volume V(t, p) = Rt/p + b − a/(Rt), the Joule-Thomson coefficient vanishes if and only if T = 2a/(Rb), which equals twice the Boyle temperature a/(Rb).",
+    "zh": "在 Joule-Thomson 截断维里范德瓦尔斯模型中，若 G 二阶连续可微，b、R、T 与 C_p 均非零，且局部满足维里体积关系 V(t, p) = Rt/p + b − a/(Rt)，则 Joule-Thomson 系数为零当且仅当 T = 2a/(Rb)，该值恰为玻意耳温度 a/(Rb) 的两倍。"
+  },
+  "ChemPaperLib.Thermodynamics.JouleThomson.inversion_iff_pressure_partials": {
+    "en": "In the Joule-Thomson throttling model, if G is twice continuously differentiable at z with nonzero C_p and a pressure equation of state P(T, V) is differentiable at (T, V) with nonzero (∂P/∂T)_V and satisfies P(t, V(t, p)) = p locally near T, then the Joule-Thomson coefficient vanishes if and only if T(∂P/∂T)_V + V(∂P/∂V)_T = 0.",
+    "zh": "在 Joule-Thomson 节流模型中，若 G 在 z 处二阶连续可微且 C_p 非零，压强状态方程 P(T, V) 在 (T, V) 处可微、(∂P/∂T)_V 非零且在 T 附近局部满足 P(t, V(t, p)) = p，则 Joule-Thomson 系数为零当且仅当 T(∂P/∂T)_V + V(∂P/∂V)_T = 0。"
+  },
+  "ChemPaperLib.Thermodynamics.JouleThomson.vanDerWaals_inversion": {
+    "en": "In the Joule-Thomson van der Waals model, for twice continuously differentiable G with nonzero C_p, under VanDerWaals.ModelAssumptions a b R, volume V strictly exceeding b, and the local van der Waals equation of state along the isobar, the Joule-Thomson coefficient vanishes if and only if T equals inversionTemperature(a, b, R, V) and p equals inversionPressure(a, b, V).",
+    "zh": "在 Joule-Thomson 范德瓦尔斯模型中，若 G 二阶连续可微、C_p 非零，满足 VanDerWaals.ModelAssumptions a b R、体积 V 严格大于 b 且沿等压线局部满足范德瓦尔斯状态方程，则 Joule-Thomson 系数为零当且仅当温度 T 等于反转温度 inversionTemperature(a, b, R, V) 且压强 p 等于反转压强 inversionPressure(a, b, V)。"
+  },
+  "ChemPaperLib.Thermodynamics.JouleThomson.inversionPressure_maximum": {
+    "en": "In the Joule-Thomson van der Waals model, under VanDerWaals.ModelAssumptions a b R and for any volume V strictly exceeding b, the inversion pressure is at most a/(3b²) and attains this maximum if and only if V = 3b.",
+    "zh": "在 Joule-Thomson 范德瓦尔斯模型中，在 VanDerWaals.ModelAssumptions a b R 条件下，对任意严格大于 b 的体积 V，反转压强不超过 a/(3b²)，且取等号当且仅当 V = 3b。"
+  },
+  "ChemPaperLib.Thermodynamics.JouleThomson.inversionPeak_critical_ratios": {
+    "en": "In the Joule-Thomson van der Waals model, under VanDerWaals.ModelAssumptions a b R and VanDerWaals.IsCritical a b R Tc Vc, at the peak inversion volume V = 3b the inversion pressure equals 9 times the critical pressure and the inversion temperature equals 8a/(9Rb) = 3Tc.",
+    "zh": "在 Joule-Thomson 范德瓦尔斯模型中，在 VanDerWaals.ModelAssumptions a b R 与临界条件 VanDerWaals.IsCritical a b R Tc Vc 下，峰值反转体积 V = 3b 处的反转压强等于临界压强的 9 倍，反转温度等于 8a/(9Rb)，即临界温度 Tc 的 3 倍。"
+  },
+  "ChemPaperLib.Thermodynamics.JouleThomson.inversionTemperature_dilute_limit": {
+    "en": "In the Joule-Thomson van der Waals model, as molar volume V tends to +∞ along the dilute branch, the inversion temperature converges to the upper inversion limit 2a/(Rb) and the inversion pressure converges to 0.",
+    "zh": "在 Joule-Thomson 范德瓦尔斯模型中，当摩尔体积 V 沿稀薄分支趋于 +∞ 时，反转温度收敛到上限反转温度 2a/(Rb)，同时反转压强收敛到 0。"
+  },
+  "ChemPaperLib.Thermodynamics.JouleThomson.inversionTemperature_lt_dilute_limit": {
+    "en": "In the Joule-Thomson van der Waals model, under VanDerWaals.ModelAssumptions a b R and for every volume V strictly exceeding b, the inversion temperature at V is strictly less than the dilute-limit upper inversion temperature 2a/(Rb).",
+    "zh": "在 Joule-Thomson 范德瓦尔斯模型中，在 VanDerWaals.ModelAssumptions a b R 条件下，对任意严格大于 b 的体积 V，该处的反转温度严格小于稀薄极限上限反转温度 2a/(Rb)。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.hasIntegratingFactor_univ_iff": {
+    "en": "In the Carathéodory Pfaffian heat-form model, a one-form ω has an integrating factor (T, S) on the whole state space if and only if T is everywhere nonzero, S is everywhere differentiable, and ω(x) = T(x)·dS(x) at every state x.",
+    "zh": "在 Carathéodory Pfaff 热一次形式模型中，一次形式 ω 在全状态空间上存在积分因子 (T, S)，当且仅当 T 处处非零、S 处处可微且对每个状态 x 满足 ω(x) = T(x)·dS(x)。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.entropy_const_of_leg": {
+    "en": "In the Carathéodory Pfaffian heat-form model, if ω admits a global integrating factor (T, S), then any single C¹ adiabatic leg from p to q inside a set V conserves entropy, S(p) = S(q).",
+    "zh": "在 Carathéodory Pfaff 热一次形式模型中，若 ω 具有全局积分因子 (T, S)，则集合 V 内从 p 到 q 的任意单段 C¹ 绝热路径都保持熵守恒，即 S(p) = S(q)。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.entropy_const_of_reachable": {
+    "en": "In the Carathéodory Pfaffian heat-form model, if ω admits a global integrating factor (T, S) and state q is adiabatically reachable from p inside V via a finite chain of C¹ adiabatic legs, then S(p) = S(q).",
+    "zh": "在 Carathéodory Pfaff 热一次形式模型中，若 ω 具有全局积分因子 (T, S)，且状态 q 可在 V 内通过有限段 C¹ 绝热路径从 p 到达，则 S(p) = S(q)。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.inaccessible_of_integratingFactor": {
+    "en": "In the Carathéodory Pfaffian heat-form model, if ω admits a global integrating factor (T, S) and the entropy differential dS at state p is nonzero, then p is Carathéodory adiabatically inaccessible.",
+    "zh": "在 Carathéodory Pfaff 热一次形式模型中，若 ω 具有全局积分因子 (T, S) 且熵在状态 p 处的微分 dS 非零，则状态 p 满足 Carathéodory 局部绝热不可达性。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.exactForm_inaccessible": {
+    "en": "In the Carathéodory Pfaffian heat-form model, for any nonzero continuous linear functional L on the state space, the constant exact one-form ω ≡ L is Carathéodory adiabatically inaccessible at every state p.",
+    "zh": "在 Carathéodory Pfaff 热一次形式模型中，对状态空间上任意非零连续线性泛函 L，常恰当一次形式 ω ≡ L 在每个状态 p 处都满足 Carathéodory 绝热不可达性。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.dX_apply": {
+    "en": "In the Carathéodory three-dimensional state-space model, the first coordinate differential dX evaluates on a vector v in ℝ³ as its first component v₁.",
+    "zh": "在 Carathéodory 三维状态空间模型中，第一坐标微分 dX 作用在 ℝ³ 中向量 v 上的值等于其第一分量 v₁。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.dY_apply": {
+    "en": "In the Carathéodory three-dimensional state-space model, the second coordinate differential dY evaluates on a vector v in ℝ³ as its second component v₂.",
+    "zh": "在 Carathéodory 三维状态空间模型中，第二坐标微分 dY 作用在 ℝ³ 中向量 v 上的值等于其第二分量 v₂。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.dZ_apply": {
+    "en": "In the Carathéodory three-dimensional state-space model, the third coordinate differential dZ evaluates on a vector v in ℝ³ as its third component v₃.",
+    "zh": "在 Carathéodory 三维状态空间模型中，第三坐标微分 dZ 作用在 ℝ³ 中向量 v 上的值等于其第三分量 v₃。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.darboux_apply": {
+    "en": "In the Carathéodory Darboux contact-form model on ℝ³, the contact one-form dz − y dx evaluated at point x = (x₁, y, z) on tangent vector v = (v₁, v₂, v₃) equals v₃ − y v₁.",
+    "zh": "在 ℝ³ 上的 Carathéodory Darboux 切触形式模型中，切触一次形式 dz − y dx 在点 x = (x₁, y, z) 处作用于切向量 v = (v₁, v₂, v₃) 的值为 v₃ − y v₁。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.reachable_nhds_of_obstruction_ne_zero": {
+    "en": "In the Carathéodory three-dimensional Pfaffian model, if a one-form ω is C¹ at p with nonzero Frobenius obstruction Ω(ω)(p) ≠ 0, then for every neighbourhood V of p, every sufficiently nearby state q is adiabatically reachable from p inside V.",
+    "zh": "在 Carathéodory 三维 Pfaff 模型中，若一次形式 ω 在 p 处 C¹ 光滑且 Frobenius 障碍 Ω(ω)(p) ≠ 0，则对 p 的任意邻域 V，p 附近充分近的所有状态 q 均可在 V 内由 p 经绝热路径到达。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.reachable_open_of_obstruction_ne_zero": {
+    "en": "In the Carathéodory three-dimensional Pfaffian model, if ω is C² on an open domain U containing p with nonzero Frobenius obstruction at p, then for every open neighbourhood V of p there exists an open neighbourhood W of p contained in U ∩ V whose every state is adiabatically reachable from p inside V.",
+    "zh": "在 Carathéodory 三维 Pfaff 模型中，若 ω 在包含 p 的开域 U 上 C² 光滑且在 p 处 Frobenius 障碍非零，则对 p 的任意开邻域 V，存在包含 p 且含于 U ∩ V 的开邻域 W，使得 W 中每个状态均可在 V 内由 p 绝热到达。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.frobeniusObstruction_eq_zero_of_inaccessible": {
+    "en": "In the Carathéodory three-dimensional Pfaffian model, if a one-form ω is C¹ at p and satisfies Carathéodory adiabatic inaccessibility at p, then its Frobenius obstruction Ω(ω)(p) must vanish.",
+    "zh": "在 Carathéodory 三维 Pfaff 模型中，若一次形式 ω 在 p 处 C¹ 光滑且在 p 处满足 Carathéodory 绝热不可达性，则其 Frobenius 障碍 Ω(ω)(p) 必为零。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.darboux_affineLeg": {
+    "en": "In the Carathéodory Darboux contact-form model on ℝ³, the straight segment joining P to Q is a global adiabatic leg of dz − y dx whenever (Q_y − P_y)(Q_x − P_x) = 0 and Q_z − P_z − P_y(Q_x − P_x) = 0.",
+    "zh": "在 ℝ³ 上的 Carathéodory Darboux 切触形式模型中，只要 (Q_y − P_y)(Q_x − P_x) = 0 且 Q_z − P_z − P_y(Q_x − P_x) = 0，连接 P 与 Q 的直线段就是 dz − y dx 的全局绝热路径段。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.darboux_reachable": {
+    "en": "In the Carathéodory Darboux contact-form model on ℝ³, any two states p and q in ℝ³ are globally adiabatically reachable from each other along the contact form dz − y dx.",
+    "zh": "在 ℝ³ 上的 Carathéodory Darboux 切触形式模型中，ℝ³ 中任意两个状态 p 与 q 均可沿切触形式 dz − y dx 在全空间内彼此绝热到达。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.darboux_not_inaccessible": {
+    "en": "In the Carathéodory Darboux contact-form model on ℝ³, the contact form dz − y dx fails Carathéodory adiabatic inaccessibility at every point p in ℝ³, serving as a counterexample to integrability.",
+    "zh": "在 ℝ³ 上的 Carathéodory Darboux 切触形式模型中，切触形式 dz − y dx 在 ℝ³ 的每一点 p 处均不满足 Carathéodory 绝热不可达性，构成不可积性的反例。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.C1_darboux": {
+    "en": "In the Carathéodory Darboux contact-form model, the first coordinate component C₁ of dz − y dx is the function mapping (x, y, z) to −y.",
+    "zh": "在 Carathéodory Darboux 切触形式模型中，dz − y dx 的第一坐标分量 C₁ 是将 (x, y, z) 映至 −y 的函数。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.C2_darboux": {
+    "en": "In the Carathéodory Darboux contact-form model, the second coordinate component C₂ of dz − y dx is identically zero on ℝ³.",
+    "zh": "在 Carathéodory Darboux 切触形式模型中，dz − y dx 的第二坐标分量 C₂ 在 ℝ³ 上恒为零。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.C3_darboux": {
+    "en": "In the Carathéodory Darboux contact-form model, the third coordinate component C₃ of dz − y dx is identically 1 on ℝ³.",
+    "zh": "在 Carathéodory Darboux 切触形式模型中，dz − y dx 的第三坐标分量 C₃ 在 ℝ³ 上恒等于 1。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.hasFDerivAt_dY": {
+    "en": "In the Carathéodory three-dimensional state-space model, the second coordinate projection (x, y, z) ↦ y has Fréchet derivative dY at every point x in ℝ³.",
+    "zh": "在 Carathéodory 三维状态空间模型中，第二坐标投影 (x, y, z) ↦ y 在 ℝ³ 每一点 x 处的 Fréchet 导数均为 dY。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.fderiv_C1_darboux": {
+    "en": "In the Carathéodory Darboux contact-form model, the Fréchet derivative of the first component C₁(darboux) at every point x in ℝ³ equals −dY.",
+    "zh": "在 Carathéodory Darboux 切触形式模型中，第一分量 C₁(darboux) 在 ℝ³ 每一点 x 处的 Fréchet 导数均等于 −dY。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.darboux_obstruction": {
+    "en": "In the Carathéodory Darboux contact-form model, the Frobenius obstruction Ω(dz − y dx) equals 1 at every point x in ℝ³.",
+    "zh": "在 Carathéodory Darboux 切触形式模型中，切触形式 dz − y dx 的 Frobenius 障碍 Ω 在 ℝ³ 每一点 x 处均等于 1。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.dX2_apply": {
+    "en": "In the Carathéodory two-dimensional state-space model, the first coordinate differential dX₂ evaluates on a planar vector v = (v₁, v₂) as v₁.",
+    "zh": "在 Carathéodory 二维状态空间模型中，第一坐标微分 dX₂ 作用于平面向量 v = (v₁, v₂) 的值为 v₁。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.dY2_apply": {
+    "en": "In the Carathéodory two-dimensional state-space model, the second coordinate differential dY₂ evaluates on a planar vector v = (v₁, v₂) as v₂.",
+    "zh": "在 Carathéodory 二维状态空间模型中，第二坐标微分 dY₂ 作用于平面向量 v = (v₁, v₂) 的值为 v₂。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.idealGasEntropy_hasFDerivAt": {
+    "en": "In the Carathéodory ideal-gas heat-form model, at any state (T, V) with nonzero T and V, the ideal-gas entropy S(T, V) = C_V ln T + nR ln V has Fréchet derivative (C_V / T) dT + (nR / V) dV.",
+    "zh": "在 Carathéodory 理想气体热一次形式模型中，在 T 与 V 均非零的任意状态 (T, V) 处，理想气体熵 S(T, V) = C_V ln T + nR ln V 的 Fréchet 导数为 (C_V / T) dT + (nR / V) dV。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.idealGasHeat_eq_temperature_smul_fderiv": {
+    "en": "In the Carathéodory ideal-gas heat-form model, at every state (T, V) with strictly positive T and V, the heat one-form C_V dT + (nRT/V) dV equals T times the Fréchet derivative of the ideal-gas entropy.",
+    "zh": "在 Carathéodory 理想气体热一次形式模型中，在 T 与 V 均严格为正的每个状态 (T, V) 处，热一次形式 C_V dT + (nRT/V) dV 等于 T 乘以理想气体熵的 Fréchet 导数。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.idealGas_integratingFactor": {
+    "en": "In the Carathéodory ideal-gas heat-form model, the ideal-gas heat one-form admits temperature T as integrating factor and S(T, V) = C_V ln T + nR ln V as entropy on the open positive quadrant (0, +∞) × (0, +∞).",
+    "zh": "在 Carathéodory 理想气体热一次形式模型中，理想气体热一次形式在开正象限 (0, +∞) × (0, +∞) 上以温度 T 为积分因子、以 S(T, V) = C_V ln T + nR ln V 为熵函数。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.exact_integratingFactor": {
+    "en": "In the Carathéodory Pfaffian heat-form model, if a scalar function S is differentiable on an open set U, then the exact one-form dS admits the constant function 1 as integrating factor and S as entropy on U.",
+    "zh": "在 Carathéodory Pfaff 热一次形式模型中，若标量函数 S 在开集 U 上可微，则恰当一次形式 dS 在 U 上以常数 1 为积分因子、以 S 为熵函数。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.separable_integratingFactor": {
+    "en": "In the Carathéodory planar Pfaffian model, if T is nonzero on U and F, G have derivatives f(x₁), g(x₂) at every x in U, then the separable heat form T(x)(f(x₁) dX₂ + g(x₂) dY₂) admits integrating factor T and entropy F(x₁) + G(x₂) on U.",
+    "zh": "在 Carathéodory 平面 Pfaff 模型中，若 T 在 U 上处处非零且 F、G 在 U 中每点分别以 f(x₁)、g(x₂) 为导数，则可分离热一次形式 T(x)(f(x₁) dX₂ + g(x₂) dY₂) 在 U 上以 T 为积分因子、以 F(x₁) + G(x₂) 为熵函数。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.exists_integratingFactor_separable": {
+    "en": "In the Carathéodory planar Pfaffian model, if T is nonzero on U and both coordinate coefficient functions f and g are continuous on ℝ, then there exists an entropy function S such that T(x)(f(x₁) dX₂ + g(x₂) dY₂) has integrating factor (T, S) on U.",
+    "zh": "在 Carathéodory 平面 Pfaff 模型中，若 T 在 U 上非零且两个坐标系数函数 f、g 在 ℝ 上均连续，则存在熵函数 S 使 T(x)(f(x₁) dX₂ + g(x₂) dY₂) 在 U 上具有积分因子 (T, S)。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.integratingFactor_reparam": {
+    "en": "In the Carathéodory Pfaffian heat-form model, if ω(x) = T₁(x) dS₁(x) = T₂(x) d(φ ∘ S₁)(x) for differentiable S₁ with nonzero dS₁(x) and φ differentiable at S₁(x), then the integrating factors satisfy the gauge relation T₂(x)·φ'(S₁(x)) = T₁(x).",
+    "zh": "在 Carathéodory Pfaff 热一次形式模型中，若对可微的 S₁（且 dS₁(x) ≠ 0）与在 S₁(x) 处可微的 φ 有 ω(x) = T₁(x) dS₁(x) = T₂(x) d(φ ∘ S₁)(x)，则两个积分因子满足规范关系 T₂(x)·φ'(S₁(x)) = T₁(x)。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.projThetaS1_apply": {
+    "en": "In the Carathéodory composite thermal-equilibrium model, the projection projThetaS1 maps a composite state (θ, S₁, S₂) in ℝ³ to the first subsystem coordinates (θ, S₁).",
+    "zh": "在 Carathéodory 复合热平衡系统模型中，投影 projThetaS1 将 ℝ³ 中的复合状态 (θ, S₁, S₂) 映至第一子系统坐标 (θ, S₁)。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.projThetaS2_apply": {
+    "en": "In the Carathéodory composite thermal-equilibrium model, the projection projThetaS2 maps a composite state (θ, S₁, S₂) in ℝ³ to the second subsystem coordinates (θ, S₂).",
+    "zh": "在 Carathéodory 复合热平衡系统模型中，投影 projThetaS2 将 ℝ³ 中的复合状态 (θ, S₁, S₂) 映至第二子系统坐标 (θ, S₂)。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.C1_composite": {
+    "en": "In the Carathéodory composite thermal-equilibrium model, the empirical-temperature component C₁ of the composite heat form T₁(θ, S₁) dS₁ + T₂(θ, S₂) dS₂ is identically zero.",
+    "zh": "在 Carathéodory 复合热平衡系统模型中，复合热一次形式 T₁(θ, S₁) dS₁ + T₂(θ, S₂) dS₂ 的经验温度分量 C₁ 恒为零。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.C2_composite": {
+    "en": "In the Carathéodory composite thermal-equilibrium model, the second coordinate component C₂ of the composite heat form evaluates at (θ, S₁, S₂) to T₁(θ, S₁).",
+    "zh": "在 Carathéodory 复合热平衡系统模型中，复合热一次形式的第二坐标分量 C₂ 在 (θ, S₁, S₂) 处取值 T₁(θ, S₁)。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.C3_composite": {
+    "en": "In the Carathéodory composite thermal-equilibrium model, the third coordinate component C₃ of the composite heat form evaluates at (θ, S₁, S₂) to T₂(θ, S₂).",
+    "zh": "在 Carathéodory 复合热平衡系统模型中，复合热一次形式的第三坐标分量 C₃ 在 (θ, S₁, S₂) 处取值 T₂(θ, S₂)。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.dxf_C2_composite": {
+    "en": "In the Carathéodory composite thermal-equilibrium model, for differentiable T₁, the empirical-temperature partial derivative of the second component C₂ at (θ, S₁, S₂) equals ∂_θ T₁(θ, S₁).",
+    "zh": "在 Carathéodory 复合热平衡系统模型中，对可微的 T₁，复合热形式第二分量 C₂ 在 (θ, S₁, S₂) 处对经验温度 θ 的偏导数等于 ∂_θ T₁(θ, S₁)。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.dxf_C3_composite": {
+    "en": "In the Carathéodory composite thermal-equilibrium model, for differentiable T₂, the empirical-temperature partial derivative of the third component C₃ at (θ, S₁, S₂) equals ∂_θ T₂(θ, S₂).",
+    "zh": "在 Carathéodory 复合热平衡系统模型中，对可微的 T₂，复合热形式第三分量 C₃ 在 (θ, S₁, S₂) 处对经验温度 θ 的偏导数等于 ∂_θ T₂(θ, S₂)。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.composite_obstruction": {
+    "en": "In the Carathéodory composite thermal-equilibrium model, for differentiable T₁ and T₂, the Frobenius obstruction of T₁(θ, S₁) dS₁ + T₂(θ, S₂) dS₂ at (θ, S₁, S₂) equals T₂(θ, S₂) ∂_θ T₁(θ, S₁) − T₁(θ, S₁) ∂_θ T₂(θ, S₂).",
+    "zh": "在 Carathéodory 复合热平衡系统模型中，对可微的 T₁ 与 T₂，复合热一次形式 T₁(θ, S₁) dS₁ + T₂(θ, S₂) dS₂ 在 (θ, S₁, S₂) 处的 Frobenius 障碍等于 T₂(θ, S₂) ∂_θ T₁(θ, S₁) − T₁(θ, S₁) ∂_θ T₂(θ, S₂)。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.composite_integrable_iff": {
+    "en": "In the Carathéodory composite thermal-equilibrium model, for differentiable T₁ and T₂, the Frobenius obstruction of the composite heat form vanishes at (θ, S₁, S₂) if and only if T₂(θ, S₂) ∂_θ T₁(θ, S₁) = T₁(θ, S₁) ∂_θ T₂(θ, S₂).",
+    "zh": "在 Carathéodory 复合热平衡系统模型中，对可微的 T₁ 与 T₂，复合热一次形式在 (θ, S₁, S₂) 处的 Frobenius 障碍为零，当且仅当 T₂(θ, S₂) ∂_θ T₁(θ, S₁) = T₁(θ, S₁) ∂_θ T₂(θ, S₂)。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.composite_ratio_deriv_zero_iff": {
+    "en": "In the Carathéodory composite thermal-equilibrium model, for differentiable T₁ and T₂ with nonzero T₂(θ, S₂), the empirical-temperature derivative of the ratio T₁(t, S₁) / T₂(t, S₂) vanishes at θ if and only if T₂(θ, S₂) ∂_θ T₁(θ, S₁) = T₁(θ, S₁) ∂_θ T₂(θ, S₂).",
+    "zh": "在 Carathéodory 复合热平衡系统模型中，对可微的 T₁、T₂ 且 T₂(θ, S₂) 非零，比值 T₁(t, S₁) / T₂(t, S₂) 在 θ 处对经验温度的导数为零，当且仅当 T₂(θ, S₂) ∂_θ T₁(θ, S₁) = T₁(θ, S₁) ∂_θ T₂(θ, S₂)。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.composite_obstruction_zero_iff_ratio_deriv_zero": {
+    "en": "In the Carathéodory composite thermal-equilibrium model, for differentiable T₁ and T₂ with nonzero T₂(θ, S₂), the Frobenius obstruction vanishes at (θ, S₁, S₂) if and only if the θ-derivative of T₁(t, S₁) / T₂(t, S₂) vanishes at θ.",
+    "zh": "在 Carathéodory 复合热平衡系统模型中，对可微的 T₁、T₂ 且 T₂(θ, S₂) 非零，复合热形式在 (θ, S₁, S₂) 处的 Frobenius 障碍为零，当且仅当比值 T₁(t, S₁) / T₂(t, S₂) 在 θ 处对 θ 的导数为零。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.sep_partial": {
+    "en": "In the Carathéodory composite thermal-equilibrium model, for differentiable univariate functions t and f, the first-coordinate partial derivative of the separated product t(θ) f(S) at (a, b) equals t'(a) f(b).",
+    "zh": "在 Carathéodory 复合热平衡系统模型中，对可微一元函数 t 与 f，可分离乘积 t(θ) f(S) 在 (a, b) 处对第一坐标的偏导数等于 t'(a) f(b)。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.composite_separated_integrable": {
+    "en": "In the Carathéodory composite thermal-equilibrium model, if both subsystem integrating factors separate with a common differentiable universal temperature factor t(θ) as t(θ) f₁(S₁) and t(θ) f₂(S₂) for differentiable f₁, f₂, then the composite Frobenius obstruction vanishes at every state x in ℝ³.",
+    "zh": "在 Carathéodory 复合热平衡系统模型中，若两个子系统的积分因子分别分离为共用同一可微普适温度因子 t(θ) 的乘积 t(θ) f₁(S₁) 与 t(θ) f₂(S₂)（其中 f₁、f₂ 可微），则复合热形式的 Frobenius 障碍在 ℝ³ 每一点 x 处均为零。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.composite_entropy_affine_unique": {
+    "en": "In the Carathéodory composite thermal-equilibrium model, if two everywhere strictly positive universal temperature scales t, u and differentiable subsystem entropy calibrations F, G satisfy u(θ) F'(s) = t(θ) and u(θ) G'(s) = t(θ) for all θ and s, then there exist a strictly positive scale c and an additive constant a such that u(θ) = t(θ)/c for all θ and F(x) + G(y) = c(x + y) + a for all x, y.",
+    "zh": "在 Carathéodory 复合热平衡系统模型中，若两个处处严格为正的普适温标 t、u 与可微子系统熵标定 F、G 对所有 θ 与 s 满足 u(θ) F'(s) = t(θ) 且 u(θ) G'(s) = t(θ)，则存在严格为正的尺度常数 c 与加性常数 a，使得对所有 θ 有 u(θ) = t(θ)/c，且对所有 x、y 有 F(x) + G(y) = c(x + y) + a。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.clausius_cycle_zero_iff_entropy_closed": {
+    "en": "In the Carathéodory-Clausius cycle model, if a function S has derivative equal to the reduced heat rate Q̇(t)/T(t) at every t in [0, 1] along a HeatPath p, then the reduced-heat integral over [0, 1] vanishes if and only if S(1) = S(0).",
+    "zh": "在 Carathéodory-Clausius 循环模型中，若函数 S 在热路径 HeatPath p 的 [0, 1] 区间每一点处导数均等于约化传热率 Q̇(t)/T(t)，则约化热在 [0, 1] 上的积分为零当且仅当 S(1) = S(0)。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.clausius_reversible_cycle_zero": {
+    "en": "In the Carathéodory-Clausius cycle model, if a function S has derivative Q̇(t)/T(t) on [0, 1] along a HeatPath p and satisfies S(1) = S(0), then the cyclic reduced-heat integral over [0, 1] equals zero.",
+    "zh": "在 Carathéodory-Clausius 循环模型中，若函数 S 沿热路径 HeatPath p 在 [0, 1] 上导数为 Q̇(t)/T(t) 且满足闭合条件 S(1) = S(0)，则该循环在 [0, 1] 上的约化热积分为零。"
+  },
+  "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.clausius_entropy_closed_of_reversible": {
+    "en": "In the Carathéodory-Clausius cycle model, under ClausiusInequality.ModelAssumptions M, if a HeatPath p realizes a LimitReversible cycle from state a to a and S is a primitive of the reduced heat rate Q̇(t)/T(t) on [0, 1], then S returns to its initial value, S(1) = S(0).",
+    "zh": "在 Carathéodory-Clausius 循环模型中，在 ClausiusInequality.ModelAssumptions M 条件下，若热路径 HeatPath p 实现了从状态 a 回到 a 的极限可逆循环 LimitReversible，且 S 为 [0, 1] 上约化传热率 Q̇(t)/T(t) 的原函数，则 S 回到初值，即 S(1) = S(0)。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsAdsorption.surface_gibbsDuhem": {
+    "en": "In the Gibbs adsorption planar-interface model, if surface tension γ, interfacial area A, chemical potentials μ_i, and surface amounts n_i are differentiable at t and the surface free energy F agrees locally with γA + ∑ μ_i n_i while having derivative −S dT + γ dA + ∑ μ_i dn_i, then the surface Gibbs-Duhem identity A dγ + S dT + ∑ n_i dμ_i = 0 holds.",
+    "zh": "在吉布斯吸附平面界面模型中，若表面张力 γ、界面面积 A、化学势 μ_i 与表面物质的量 n_i 在 t 处可微，且表面自由能 F 局部等于 γA + ∑ μ_i n_i 同时其导数为 −S dT + γ dA + ∑ μ_i dn_i，则成立表面吉布斯-杜亨方程 A dγ + S dT + ∑ n_i dμ_i = 0。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsAdsorption.surface_gibbs_adsorption_isotherm": {
+    "en": "In the Gibbs adsorption planar-interface model, for strictly positive interfacial area A(t), constant temperature dT = 0, and the surface Gibbs-Duhem relation, the surface-tension differential satisfies the multicomponent Gibbs adsorption isotherm dγ = −∑ Γ_i dμ_i where Γ_i = n_i/A.",
+    "zh": "在吉布斯吸附平面界面模型中，当界面面积 A(t) 严格为正、温度恒定 dT = 0 且满足表面吉布斯-杜亨关系时，表面张力微分满足多组分吉布斯吸附等温式 dγ = −∑ Γ_i dμ_i，其中表面超额 Γ_i = n_i/A。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsAdsorption.single_solute_isotherm": {
+    "en": "In the Gibbs adsorption planar-interface model for a single solute, when interfacial area A(t) is strictly positive, dT = 0, and A dγ + S dT + n dμ = 0, the surface-tension differential satisfies dγ = −Γ dμ with Γ = n/A.",
+    "zh": "在单溶质吉布斯吸附平面界面模型中，当界面面积 A(t) 严格为正、dT = 0 且满足 A dγ + S dT + n dμ = 0 时，表面张力微分满足 dγ = −Γ dμ，其中 Γ = n/A。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsAdsorption.relExcess_shift_invariant": {
+    "en": "In the Gibbs adsorption dividing-surface model, whenever the bulk solvent concentration jump Δc₁ is nonzero, shifting the dividing surface by δz via Γ_i ↦ Γ_i + Δc_i δz leaves the relative surface excess Γ₂ − (Δc₂/Δc₁) Γ₁ unchanged.",
+    "zh": "在吉布斯吸附分割面模型中，只要体相溶剂浓度差 Δc₁ 非零，按 Γ_i ↦ Γ_i + Δc_i δz 平移分割面位置 δz 不改变相对表面超额 Γ₂ − (Δc₂/Δc₁) Γ₁。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsAdsorption.relExcess_solvent_free": {
+    "en": "In the Gibbs adsorption dividing-surface model, when the solvent surface excess Γ₁ equals zero, the relative surface excess reduces directly to the solute surface excess Γ₂.",
+    "zh": "在吉布斯吸附分割面模型中，当溶剂表面超额 Γ₁ 为零时，相对表面超额直接退化为溶质表面超额 Γ₂。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsAdsorption.exists_solvent_free_surface": {
+    "en": "In the Gibbs adsorption dividing-surface model, whenever the bulk solvent concentration jump Δc₁ is nonzero, there exists a dividing-surface shift δz that sets the shifted solvent excess to zero and makes the shifted solute excess equal to the relative surface excess.",
+    "zh": "在吉布斯吸附分割面模型中，只要体相溶剂浓度差 Δc₁ 非零，就存在分割面位移 δz 使平移后的溶剂表面超额为零，且平移后的溶质表面超额等于相对表面超额。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsAdsorption.activity_chemicalPotential_deriv": {
+    "en": "In the Gibbs adsorption activity model, if chemical potential mu has derivative RT/p for all strictly positive p, then at strictly positive activity a and reference activity aRef, mu has derivative RT/a at a and equals mu(aRef) + RT ln(a/aRef).",
+    "zh": "在吉布斯吸附活度模型中，若化学势 mu 对所有严格为正的 p 具有导数 RT/p，则在严格为正的活度 a 与参考活度 aRef 处，mu 在 a 处导数为 RT/a 且满足 mu(a) = mu(aRef) + RT ln(a/aRef)。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsAdsorption.surfaceExcess_wrt_chemicalPotential": {
+    "en": "In the Gibbs adsorption single-solute model, if surface tension γ(μ) has derivative g_μ at μ₀ satisfying g_μ = −Γ, then the surface excess equals −g_μ and −(∂γ/∂μ)_T with no 1/(RT) factor.",
+    "zh": "在单溶质吉布斯吸附模型中，若表面张力 γ(μ) 在 μ₀ 处导数 g_μ 满足 g_μ = −Γ，则表面超额等于 −g_μ 与 −(∂γ/∂μ)_T，且不含 1/(RT) 因子。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsAdsorption.surfaceExcess_wrt_activity": {
+    "en": "In the Gibbs adsorption activity model, for strictly positive RT and activity a, if mu'(p) = RT/p on (0, +∞), γ_μ'(mu(a)) = −Γ, and γ_a agrees locally with γ_μ ∘ mu near a with derivative g_a, then g_a = −Γ RT / a and Γ = −(a/(RT)) g_a.",
+    "zh": "在吉布斯吸附活度模型中，对严格为正的 RT 与活度 a，若 mu'(p) = RT/p 在 (0, +∞) 上成立、γ_μ'(mu(a)) = −Γ 且 γ_a 在 a 附近局部等于 γ_μ ∘ mu 且导数为 g_a，则 g_a = −Γ RT / a 且 Γ = −(a/(RT)) g_a。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsAdsorption.surfaceExcess_wrt_logActivity": {
+    "en": "In the Gibbs adsorption log-activity model, for strictly positive RT, if mu'(p) = RT/p on (0, +∞), γ_μ'(mu(exp u)) = −Γ, and γ_u agrees locally with x ↦ γ_μ(mu(exp x)) near u with derivative g_u, then g_u = −Γ RT and Γ = −(1/(RT)) g_u.",
+    "zh": "在吉布斯吸附对数活度模型中，对严格为正的 RT，若 mu'(p) = RT/p 在 (0, +∞) 上成立、γ_μ'(mu(exp u)) = −Γ 且 γ_u 在 u 附近局部等于 x ↦ γ_μ(mu(exp x)) 且导数为 g_u，则 g_u = −Γ RT 且 Γ = −(1/(RT)) g_u。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsAdsorption.surfaceExcess_wrt_concentration": {
+    "en": "In the Gibbs adsorption ideal dilute concentration model, for strictly positive RT and concentration c, if muc'(p) = RT/p on (0, +∞), γ_μ'(muc(c)) = −Γ, and γ_c agrees locally with γ_μ ∘ muc near c with derivative g_c, then g_c = −Γ RT / c and Γ = −(c/(RT)) g_c.",
+    "zh": "在理想稀溶液浓度形式的吉布斯吸附模型中，对严格为正的 RT 与浓度 c，若 muc'(p) = RT/p 在 (0, +∞) 上成立、γ_μ'(muc(c)) = −Γ 且 γ_c 在 c 附近局部等于 γ_μ ∘ muc 且导数为 g_c，则 g_c = −Γ RT / c 且 Γ = −(c/(RT)) g_c。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsAdsorption.surfaceExcess_sign": {
+    "en": "In the Gibbs adsorption single-solute model, for strictly positive RT and concentration c with g_μ = −Γ and g_c = −Γ RT / c, the surface excess Γ is strictly positive, strictly negative, or zero if and only if each of g_μ and g_c is strictly negative, strictly positive, or zero respectively.",
+    "zh": "在单溶质吉布斯吸附模型中，对严格为正的 RT 与浓度 c，若 g_μ = −Γ 且 g_c = −Γ RT / c，则表面超额 Γ 严格为正、严格为负或为零，分别当且仅当 g_μ 与 g_c 各自严格为负、严格为正或为零。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsAdsorption.surface_tension_strictAntiOn_of_pos_excess": {
+    "en": "In the Gibbs adsorption model, if surface tension γ is continuous on the closed interval [a, b] and has strictly negative derivative at every interior point of (a, b), then γ is strictly decreasing on [a, b].",
+    "zh": "在吉布斯吸附模型中，若表面张力 γ 在闭区间 [a, b] 上连续且在开区间 (a, b) 内每一点导数严格为负，则 γ 在 [a, b] 上严格递减。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsAdsorption.surface_tension_strictMonoOn_of_neg_excess": {
+    "en": "In the Gibbs adsorption model, if surface tension γ is continuous on the closed interval [a, b] and has strictly positive derivative at every interior point of (a, b), then γ is strictly increasing on [a, b].",
+    "zh": "在吉布斯吸附模型中，若表面张力 γ 在闭区间 [a, b] 上连续且在开区间 (a, b) 内每一点导数严格为正，则 γ 在 [a, b] 上严格递增。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsAdsorption.szyszkowski_gibbs_isotherm": {
+    "en": "In the Gibbs adsorption Szyszkowski-Langmuir model, for strictly positive RT and strictly positive 1 + Kc, the Szyszkowski tension γ₀ − RT Γ_max ln(1 + Kc) has concentration derivative −RT Γ_max K / (1 + Kc), whose Gibbs isotherm formula −(c/(RT)) ∂γ/∂c recovers the Langmuir excess Γ_max Kc / (1 + Kc).",
+    "zh": "在吉布斯吸附 Szyszkowski-Langmuir 模型中，当 RT 与 1 + Kc 均严格为正时，Szyszkowski 表面张力 γ₀ − RT Γ_max ln(1 + Kc) 对浓度的导数为 −RT Γ_max K / (1 + Kc)，且代入吉布斯等温式 −(c/(RT)) ∂γ/∂c 精确得到 Langmuir 表面超额 Γ_max Kc / (1 + Kc)。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsAdsorption.langmuirExcess_mem_Ioo": {
+    "en": "In the Gibbs adsorption Szyszkowski-Langmuir model, for strictly positive saturation excess Γ_max, adsorption constant K, and concentration c, the Langmuir surface excess lies strictly inside the open interval (0, Γ_max).",
+    "zh": "在吉布斯吸附 Szyszkowski-Langmuir 模型中，当饱和吸附量 Γ_max、吸附常数 K 与浓度 c 均严格为正时，Langmuir 表面超额严格位于开区间 (0, Γ_max) 内。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsAdsorption.langmuirExcess_tendsto_atTop": {
+    "en": "In the Gibbs adsorption Szyszkowski-Langmuir model, for any strictly positive adsorption constant K, the Langmuir surface excess converges to the monolayer saturation limit Γ_max as concentration tends to +∞.",
+    "zh": "在吉布斯吸附 Szyszkowski-Langmuir 模型中，对任意严格为正的吸附常数 K，当浓度趋于 +∞ 时，Langmuir 表面超额收敛到单层饱和极限 Γ_max。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsAdsorption.szyszkowski_strictAntiOn": {
+    "en": "In the Gibbs adsorption Szyszkowski-Langmuir model, for strictly positive RT, Γ_max, and K, the Szyszkowski surface tension is strictly decreasing with respect to concentration on the half-line [0, +∞).",
+    "zh": "在吉布斯吸附 Szyszkowski-Langmuir 模型中，当 RT、Γ_max 与 K 均严格为正时，Szyszkowski 表面张力在半直线 [0, +∞) 上随浓度严格递减。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.reactionQuotient_pos": {
+    "en": "In the chemical-equilibrium activity model, if every species activity a_i is strictly positive, then the reaction quotient Q = ∏ a_i^(ν_i) is strictly positive.",
+    "zh": "在化学平衡活度模型中，若各物种活度 a_i 均严格为正，则反应商 Q = ∏ a_i^(ν_i) 严格为正。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.log_reactionQuotient": {
+    "en": "In the chemical-equilibrium activity model, if every species activity a_i is strictly positive, then the natural logarithm of the reaction quotient equals ∑ ν_i ln a_i.",
+    "zh": "在化学平衡活度模型中，若各物种活度 a_i 均严格为正，则反应商的自然对数等于 ∑ ν_i ln a_i。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.reactionGibbs_eq": {
+    "en": "In the chemical-equilibrium activity model, if every species activity a_i is strictly positive, then the reaction Gibbs energy equals the standard reaction Gibbs energy plus RT ln Q.",
+    "zh": "在化学平衡活度模型中，若各物种活度 a_i 均严格为正，则反应吉布斯自由能等于标准反应吉布斯自由能加上 RT ln Q。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.equilibriumConstant_pos": {
+    "en": "In the chemical-equilibrium activity model, for all real ΔG°, R, and T, the equilibrium constant K = exp(−ΔG° / (RT)) is strictly positive.",
+    "zh": "在化学平衡活度模型中，对任意实数 ΔG°、R 与 T，平衡常数 K = exp(−ΔG° / (RT)) 严格为正。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.log_equilibriumConstant": {
+    "en": "In the chemical-equilibrium activity model, for all real ΔG°, R, and T, the natural logarithm of the equilibrium constant K equals −ΔG° / (RT).",
+    "zh": "在化学平衡活度模型中，对任意实数 ΔG°、R 与 T，平衡常数 K 的自然对数等于 −ΔG° / (RT)。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.standardReactionGibbs_eq_neg_RT_mul_log_K": {
+    "en": "In the chemical-equilibrium activity model, whenever RT is nonzero, the standard reaction Gibbs energy Δ_r G° equals −RT ln K.",
+    "zh": "在化学平衡活度模型中，只要 RT 非零，标准反应吉布斯自由能 Δ_r G° 等于 −RT ln K。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.reactionGibbs_eq_RT_mul_log_ratio": {
+    "en": "In the chemical-equilibrium activity model, if every species activity is strictly positive and RT is nonzero, then the reaction Gibbs energy equals RT (ln Q − ln K).",
+    "zh": "在化学平衡活度模型中，若各物种活度均严格为正且 RT 非零，则反应吉布斯自由能等于 RT (ln Q − ln K)。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.reactionGibbs_eq_zero_iff": {
+    "en": "In the chemical-equilibrium activity model, for strictly positive species activities, R, and T, the reaction Gibbs energy vanishes if and only if the reaction quotient Q equals the equilibrium constant K.",
+    "zh": "在化学平衡活度模型中，当各物种活度、R 与 T 均严格为正时，反应吉布斯自由能为零当且仅当反应商 Q 等于平衡常数 K。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.reactionGibbs_neg_iff": {
+    "en": "In the chemical-equilibrium activity model, for strictly positive species activities, R, and T, the reaction Gibbs energy is strictly negative if and only if the reaction quotient Q is strictly less than the equilibrium constant K.",
+    "zh": "在化学平衡活度模型中，当各物种活度、R 与 T 均严格为正时，反应吉布斯自由能严格为负当且仅当反应商 Q 严格小于平衡常数 K。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.reactionGibbs_pos_iff": {
+    "en": "In the chemical-equilibrium activity model, for strictly positive species activities, R, and T, the reaction Gibbs energy is strictly positive if and only if the equilibrium constant K is strictly less than the reaction quotient Q.",
+    "zh": "在化学平衡活度模型中，当各物种活度、R 与 T 均严格为正时，反应吉布斯自由能严格为正当且仅当平衡常数 K 严格小于反应商 Q。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.vanTHoff": {
+    "en": "In the chemical-equilibrium van 't Hoff model, given product and reactant Gibbs-potential records GibbsAt Up qp z and GibbsAt Ur qr z at state z with nonzero temperature T and gas constant R, the temperature derivative of ln K(t) at T equals (H_products − H_reactants) / (RT²).",
+    "zh": "在化学平衡范特霍夫模型中，给定状态 z 处产物与反应物的吉布斯势条件 GibbsAt Up qp z 与 GibbsAt Ur qr z 且温度 T 与气体常数 R 均非零，则 ln K(t) 在 T 处对温度的导数等于 (H_products − H_reactants) / (RT²)。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.vanTHoff_pos": {
+    "en": "In the chemical-equilibrium van 't Hoff model, for nonzero temperature T, strictly positive gas constant R, and strictly positive reaction enthalpy H_products − H_reactants, the van 't Hoff slope (H_products − H_reactants) / (RT²) is strictly positive.",
+    "zh": "在化学平衡范特霍夫模型中，当温度 T 非零、气体常数 R 严格为正且反应焓变 H_products − H_reactants 严格为正时，范特霍夫斜率 (H_products − H_reactants) / (RT²) 严格为正。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.hasDerivAt_moles": {
+    "en": "In the chemical-equilibrium extent-of-reaction model, the mole number n_i(ξ) = n₀(i) + ν_i ξ of each species i has derivative ν_i with respect to reaction extent ξ.",
+    "zh": "在化学平衡反应进度模型中，各物种的物质的量 n_i(ξ) = n₀(i) + ν_i ξ 对反应进度 ξ 的导数等于其化学计量系数 ν_i。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.hasDerivAt_totalMoles": {
+    "en": "In the chemical-equilibrium extent-of-reaction model, the total mole number N(ξ) = ∑ n_i(ξ) has derivative ∑ ν_i with respect to reaction extent ξ.",
+    "zh": "在化学平衡反应进度模型中，总物质的量 N(ξ) = ∑ n_i(ξ) 对反应进度 ξ 的导数等于化学计量系数之和 ∑ ν_i。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.hasDerivAt_gibbsTerm": {
+    "en": "In the chemical-equilibrium ideal-mixture model, at any extent ξ where species amount n_i(ξ) and total moles N(ξ) are strictly positive, the single-species Gibbs contribution n_i(μ°_i + RT ln(n_i/N)) has exact derivative ν_i μ°_i + RT(ν_i(ln n_i − ln N) + ν_i − (∑ ν_j)(n_i/N)).",
+    "zh": "在化学平衡理想混合物模型中，在物种物质的量 n_i(ξ) 与总物质的量 N(ξ) 均严格为正的任意反应进度 ξ 处，单物种吉布斯项 n_i(μ°_i + RT ln(n_i/N)) 的导数精确为 ν_i μ°_i + RT(ν_i(ln n_i − ln N) + ν_i − (∑ ν_j)(n_i/N))。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.gibbs_first_deriv": {
+    "en": "In the chemical-equilibrium ideal-mixture model, at any extent ξ where all species mole numbers n_i(ξ) and total moles N(ξ) are strictly positive, the mixture Gibbs energy G(ξ) has derivative equal to gibbsExtentDeriv(ξ).",
+    "zh": "在化学平衡理想混合物模型中，在所有物种物质的量 n_i(ξ) 与总物质的量 N(ξ) 均严格为正的任意反应进度 ξ 处，混合物吉布斯自由能 G(ξ) 的导数等于 gibbsExtentDeriv(ξ)。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.gibbs_duhem": {
+    "en": "In the chemical-equilibrium ideal-mixture model, at any extent ξ where all species mole numbers and total moles are strictly positive, the mole-weighted sum ∑ n_i(ξ) d(ln x_i)/dξ of log mole-fraction derivatives vanishes.",
+    "zh": "在化学平衡理想混合物模型中，在所有物种物质的量与总物质的量均严格为正的任意反应进度 ξ 处，物质的量加权的对数摩尔分数导数之和 ∑ n_i(ξ) d(ln x_i)/dξ 为零。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.deriv_eq_reactionGibbs": {
+    "en": "In the chemical-equilibrium ideal-mixture model, at any extent ξ where all species mole numbers and total moles are strictly positive, the derivative dG/dξ equals the reaction Gibbs energy evaluated at the mole-fraction activities.",
+    "zh": "在化学平衡理想混合物模型中，在所有物种物质的量与总物质的量均严格为正的任意反应进度 ξ 处，导数 dG/dξ 等于以摩尔分数为活度计算的反应吉布斯自由能。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.extent_mass_action": {
+    "en": "In the chemical-equilibrium ideal-mixture model, for strictly positive R, T, species mole numbers, and total moles at extent ξ, dG/dξ equals Δ_r G° + RT ln Q(ξ), and dG/dξ is zero, strictly negative, or strictly positive if and only if Q(ξ) equals, is strictly less than, or is strictly greater than K respectively.",
+    "zh": "在化学平衡理想混合物模型中，在 R、T、各物种物质的量与总物质的量均严格为正的反应进度 ξ 处，dG/dξ 等于 Δ_r G° + RT ln Q(ξ)，且 dG/dξ 为零、严格为负或严格为正，分别当且仅当 Q(ξ) 等于、严格小于或严格大于平衡常数 K。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.gibbs_second_deriv": {
+    "en": "In the chemical-equilibrium ideal-mixture model, at any extent ξ where all species mole numbers and total moles are strictly positive, the derivative of gibbsExtentDeriv equals the closed-form curvature RT(∑ ν_i²/n_i − (∑ ν_i)²/N).",
+    "zh": "在化学平衡理想混合物模型中，在所有物种物质的量与总物质的量均严格为正的任意反应进度 ξ 处，gibbsExtentDeriv 的导数等于闭式曲率 RT(∑ ν_i²/n_i − (∑ ν_i)²/N)。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.deriv_deriv_gibbsExtent": {
+    "en": "In the chemical-equilibrium ideal-mixture model, at any extent ξ where all species mole numbers and total moles are strictly positive, the actual second derivative d²G/dξ² equals gibbsExtentSecondDeriv(ξ).",
+    "zh": "在化学平衡理想混合物模型中，在所有物种物质的量与总物质的量均严格为正的任意反应进度 ξ 处，吉布斯自由能的实际二阶导数 d²G/dξ² 等于 gibbsExtentSecondDeriv(ξ)。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.gibbs_second_deriv_nonneg": {
+    "en": "In the chemical-equilibrium ideal-mixture model, for strictly positive R, T, and species mole numbers at extent ξ, the second derivative gibbsExtentSecondDeriv(ξ) is nonnegative.",
+    "zh": "在化学平衡理想混合物模型中，在 R、T 与各物种物质的量均严格为正的反应进度 ξ 处，二阶导数 gibbsExtentSecondDeriv(ξ) 非负。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.gibbs_second_deriv_pos": {
+    "en": "In the chemical-equilibrium ideal-mixture model, for strictly positive R, T, and species mole numbers at extent ξ, if at least one stoichiometric coefficient is strictly positive and at least one is strictly negative, then gibbsExtentSecondDeriv(ξ) is strictly positive.",
+    "zh": "在化学平衡理想混合物模型中，在 R、T 与各物种物质的量均严格为正的反应进度 ξ 处，若至少存在一个严格为正和一个严格为负的化学计量系数，则二阶导数 gibbsExtentSecondDeriv(ξ) 严格为正。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.extent_deriv_strictMonoOn": {
+    "en": "In the chemical-equilibrium ideal-mixture model, for strictly positive R and T and mixed-sign stoichiometry, if all species mole numbers remain strictly positive on the open interval (lo, hi), then gibbsExtentDeriv is strictly increasing on (lo, hi).",
+    "zh": "在化学平衡理想混合物模型中，当 R、T 严格为正且化学计量系数同时含正负号时，若开区间 (lo, hi) 上所有物种物质的量均保持严格为正，则 gibbsExtentDeriv 在 (lo, hi) 上严格递增。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.gibbs_strictConvexOn": {
+    "en": "In the chemical-equilibrium ideal-mixture model, for strictly positive R and T and mixed-sign stoichiometry, if all species mole numbers remain strictly positive on (lo, hi), then the mixture Gibbs energy G(ξ) is strictly convex on (lo, hi).",
+    "zh": "在化学平衡理想混合物模型中，当 R、T 严格为正且化学计量系数同时含正负号时，若开区间 (lo, hi) 上所有物种物质的量均保持严格为正，则混合物吉布斯自由能 G(ξ) 在 (lo, hi) 上严格凸。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.strict_min_of_deriv_strictMonoOn": {
+    "en": "In the chemical-equilibrium optimization lemma, if a function f has derivative f' at every point of (lo, hi), f' is strictly increasing on (lo, hi), and f'(c) = 0 at an interior point c in (lo, hi), then f(c) is strictly less than f(x) for every other x in (lo, hi).",
+    "zh": "在化学平衡极值引理中，若函数 f 在开区间 (lo, hi) 内处处以 f' 为导数、f' 在 (lo, hi) 上严格递增且在某内点 c 处满足 f'(c) = 0，则对 (lo, hi) 内所有异于 c 的 x 均有 f(c) 严格小于 f(x)。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.gibbs_strict_global_min": {
+    "en": "In the chemical-equilibrium ideal-mixture model, for strictly positive R and T, mixed-sign stoichiometry, and positive inventories on (lo, hi), any interior stationary extent star with gibbsExtentDeriv(star) = 0 strictly minimizes G(ξ) over all other extents in (lo, hi).",
+    "zh": "在化学平衡理想混合物模型中，当 R、T 严格为正、化学计量系数同时含正负号且 (lo, hi) 上各物种存量均严格为正时，任意满足 gibbsExtentDeriv(star) = 0 的内点驻点 star 都在 (lo, hi) 上严格全局极小化 G(ξ)。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.feasible_extent_interval": {
+    "en": "In the chemical-equilibrium ideal-mixture model, given a feasible reference extent ref where all species mole numbers are strictly positive and mixed-sign stoichiometry, there exist endpoints lo and hi enclosing ref such that x lies in (lo, hi) if and only if all species mole numbers are strictly positive at x, with some species exhausted at lo and some species exhausted at hi.",
+    "zh": "在化学平衡理想混合物模型中，给定所有物种物质的量均严格为正的参考进度 ref 及同时含正负号的化学计量系数，存在包含 ref 的端点 lo 与 hi，使得 x 属于 (lo, hi) 当且仅当 x 处所有物种物质的量严格为正，且在 lo 与 hi 处各自至少有一种物种耗尽。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.extent_boundary_limits": {
+    "en": "In the chemical-equilibrium ideal-mixture model, for strictly positive R and T, mixed-sign stoichiometry, a feasible open interval (lo, hi) containing ref with species exhausted at both endpoints, gibbsExtentDeriv diverges to −∞ as ξ approaches lo from above and to +∞ as ξ approaches hi from below.",
+    "zh": "在化学平衡理想混合物模型中，当 R、T 严格为正、化学计量系数同时含正负号且包含 ref 的可行开区间 (lo, hi) 两端均有物种耗尽时，gibbsExtentDeriv 在 ξ 从右侧趋于 lo 时发散至 −∞，在 ξ 从左侧趋于 hi 时发散至 +∞。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.equilibrium_exists_unique": {
+    "en": "In the chemical-equilibrium ideal-mixture model, for strictly positive R and T, mixed-sign stoichiometry, and a feasible reference extent ref with all species positive, there exists a unique feasible extent star where dG/dξ = 0, and star strictly minimizes G(ξ) over all feasible extents.",
+    "zh": "在化学平衡理想混合物模型中，当 R、T 严格为正、化学计量系数同时含正负号且存在各物种均严格为正的参考进度 ref 时，全可行域内存在唯一的驻点平衡进度 star 满足 dG/dξ = 0，且 star 在全可行域上严格全局极小化 G(ξ)。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.isomerization_equilibrium": {
+    "en": "In the chemical-equilibrium isomerization A ⇌ B model with equal standard potentials and unit initial A, for strictly positive R and T, the equimolar extent ξ = 1/2 satisfies gibbsExtentDeriv = 0 and has strictly positive curvature gibbsExtentSecondDeriv = 4RT.",
+    "zh": "在标准化学势相等且初始为 1 摩尔 A 的异构化反应 A ⇌ B 化学平衡模型中，当 R 与 T 均严格为正时，等摩尔反应进度 ξ = 1/2 满足 gibbsExtentDeriv = 0，且其二阶曲率等于严格为正的 4RT。"
+  },
+  "ChemPaperLib.Thermodynamics.ChemicalEquilibrium.isomerization_minimum": {
+    "en": "In the chemical-equilibrium isomerization A ⇌ B model with equal standard potentials and unit initial A, for strictly positive R and T, the reaction quotient at ξ = 1/2 equals 1 and ξ = 1/2 strictly minimizes G(ξ) over every other extent in (0, 1).",
+    "zh": "在标准化学势相等且初始为 1 摩尔 A 的异构化反应 A ⇌ B 化学平衡模型中，当 R 与 T 均严格为正时，ξ = 1/2 处的反应商等于 1，且 ξ = 1/2 在开区间 (0, 1) 内严格极小化吉布斯自由能 G(ξ)。"
+  },
+  "ChemPaperLib.Thermodynamics.LeChatelierBraun.susceptibility_posDef": {
+    "en": "In the Le Chatelier-Braun local linear-response model, if the energy Hessian M is positive definite, then its inverse susceptibility matrix M⁻¹ is symmetric, positive definite, and has strictly positive diagonal entries.",
+    "zh": "在 Le Chatelier-Braun 局部线性响应模型中，若能量 Hessian 矩阵 M 正定，则其逆磁化率/响应矩阵 M⁻¹ 对称、正定，且所有对角元严格为正。"
+  },
+  "ChemPaperLib.Thermodynamics.LeChatelierBraun.susceptibility_posSemidef": {
+    "en": "In the Le Chatelier-Braun local linear-response model, if the energy Hessian M is positive semidefinite, then its matrix inverse M⁻¹ is symmetric and positive semidefinite.",
+    "zh": "在 Le Chatelier-Braun 局部线性响应模型中，若能量 Hessian 矩阵 M 半正定，则其逆矩阵 M⁻¹ 对称且半正定。"
+  },
+  "ChemPaperLib.Thermodynamics.LeChatelierBraun.semidefinite_response": {
+    "en": "In the Le Chatelier-Braun local linear-response model, for a positive semidefinite Hessian M and admissible force-displacement pairs p = Mu and q = Mv, reciprocity u·q = v·p and nonnegative response work 0 ≤ u·p hold.",
+    "zh": "在 Le Chatelier-Braun 局部线性响应模型中，对半正定 Hessian 矩阵 M 与容许的力-位移对 p = Mu、q = Mv，成立互易关系 u·q = v·p 及非负响应功 0 ≤ u·p。"
+  },
+  "ChemPaperLib.Thermodynamics.LeChatelierBraun.extensive_response": {
+    "en": "In the Le Chatelier-Braun local linear-response model, if the energy Hessian M is positive definite and dP = M dX, then the extensive displacement is uniquely recovered by dX = M⁻¹ dP.",
+    "zh": "在 Le Chatelier-Braun 局部线性响应模型中，若能量 Hessian 矩阵 M 正定且满足 dP = M dX，则广延位移增量唯一由 dX = M⁻¹ dP 复原。"
+  },
+  "ChemPaperLib.Thermodynamics.LeChatelierBraun.potential_response": {
+    "en": "In the Le Chatelier-Braun local linear-response model, if the internal energy U is twice continuously differentiable at x with positive definite energyHessian U x, then energyForces U is Fréchet differentiable at x and the inverse Hessian recovers every displacement dX from its linearized force increment.",
+    "zh": "在 Le Chatelier-Braun 局部线性响应模型中，若内能 U 在 x 处二阶连续可微且 energyHessian U x 正定，则共轭力映射 energyForces U 在 x 处 Fréchet 可微，且逆 Hessian 矩阵能从任意线性化力增量精确复原位移 dX。"
+  },
+  "ChemPaperLib.Thermodynamics.LeChatelierBraun.single_force_response": {
+    "en": "In the Le Chatelier-Braun local linear-response model, if M is positive definite and a strictly positive force increment t is applied solely in coordinate i, then the conjugate displacement in coordinate i equals M⁻¹(i, i)·t and is strictly positive.",
+    "zh": "在 Le Chatelier-Braun 局部线性响应模型中，若 M 正定且仅在第 i 个坐标施加严格为正的力增量 t，则第 i 个坐标上的共轭位移等于 M⁻¹(i, i)·t 且严格为正。"
+  },
+  "ChemPaperLib.Thermodynamics.LeChatelierBraun.response_work_pos": {
+    "en": "In the Le Chatelier-Braun local linear-response model, if M is positive definite, then every nonzero force increment dP produces strictly positive quadratic response work dP · (M⁻¹ dP).",
+    "zh": "在 Le Chatelier-Braun 局部线性响应模型中，若 M 正定，则任意非零力增量 dP 产生的二次响应功 dP · (M⁻¹ dP) 均严格为正。"
+  },
+  "ChemPaperLib.Thermodynamics.LeChatelierBraun.relaxed_force": {
+    "en": "In the Le Chatelier-Braun block-response model, if the block Hessian fromBlocks A B Bᵀ D is positive definite and secondary forces vanish via Bᵀ u + D v = 0, then the relaxed secondary displacement equals v = −D⁻¹ Bᵀ u and the primary force equals the Schur complement action (A − B D⁻¹ Bᵀ) u.",
+    "zh": "在 Le Chatelier-Braun 分块响应模型中，若分块 Hessian 矩阵 fromBlocks A B Bᵀ D 正定且次级力增量满足 Bᵀ u + D v = 0，则弛豫后的次级位移为 v = −D⁻¹ Bᵀ u，主级力增量为舒尔补矩阵 (A − B D⁻¹ Bᵀ) 作用于 u 的结果。"
+  },
+  "ChemPaperLib.Thermodynamics.LeChatelierBraun.relaxed_stiffness_bounds": {
+    "en": "In the Le Chatelier-Braun block-response model, if the block Hessian fromBlocks A B Bᵀ D is positive definite, then the relaxed primary stiffness given by the Schur complement S = A − B D⁻¹ Bᵀ is positive definite and satisfies S ≤ A in the Löwner order.",
+    "zh": "在 Le Chatelier-Braun 分块响应模型中，若分块 Hessian 矩阵 fromBlocks A B Bᵀ D 正定，则由舒尔补 S = A − B D⁻¹ Bᵀ 给出的弛豫主刚度矩阵正定，且在 Löwner 序下满足 S ≤ A。"
+  },
+  "ChemPaperLib.Thermodynamics.LeChatelierBraun.stiffness_drop_pos_iff": {
+    "en": "In the Le Chatelier-Braun block-response model, if fromBlocks A B Bᵀ D is positive definite, then a primary displacement u experiences strictly positive stiffness reduction u · ((A − S) u) if and only if the induced secondary force Bᵀ u is nonzero.",
+    "zh": "在 Le Chatelier-Braun 分块响应模型中，若 fromBlocks A B Bᵀ D 正定，则主位移 u 处的刚度降落二次型 u · ((A − S) u) 严格为正，当且仅当其激发的次级耦合力 Bᵀ u 非零。"
+  },
+  "ChemPaperLib.Thermodynamics.LeChatelierBraun.relaxed_stiffness_lt": {
+    "en": "In the Le Chatelier-Braun block-response model, if fromBlocks A B Bᵀ D is positive definite and the coupling block B is nonzero, then the relaxed primary stiffness S is strictly smaller than A in the Löwner partial order.",
+    "zh": "在 Le Chatelier-Braun 分块响应模型中，若 fromBlocks A B Bᵀ D 正定且耦合块 B 非零，则弛豫主刚度 S 在 Löwner 偏序下严格小于受限主刚度 A。"
+  },
+  "ChemPaperLib.Thermodynamics.LeChatelierBraun.stiffness_drop_posDef": {
+    "en": "In the Le Chatelier-Braun block-response model, if fromBlocks A B Bᵀ D is positive definite and multiplication by Bᵀ is injective on primary displacements, then the stiffness-reduction matrix A − S is positive definite.",
+    "zh": "在 Le Chatelier-Braun 分块响应模型中，若 fromBlocks A B Bᵀ D 正定且 Bᵀ 的线性映射在主位移空间上单射，则刚度降落矩阵 A − S 正定。"
+  },
+  "ChemPaperLib.Thermodynamics.LeChatelierBraun.susceptibility_block": {
+    "en": "In the Le Chatelier-Braun block-response model, if fromBlocks A B Bᵀ D is positive definite, then the primary diagonal block of the full inverse susceptibility matrix equals the inverse of the Schur complement S⁻¹.",
+    "zh": "在 Le Chatelier-Braun 分块响应模型中，若 fromBlocks A B Bᵀ D 正定，则完整逆响应矩阵的主对角块精确等于舒尔补的逆矩阵 S⁻¹。"
+  },
+  "ChemPaperLib.Thermodynamics.LeChatelierBraun.relaxed_susceptibility_bounds": {
+    "en": "In the Le Chatelier-Braun block-response model, if fromBlocks A B Bᵀ D is positive definite, then the constrained susceptibility A⁻¹ is less than or equal to the relaxed susceptibility S⁻¹ in the Löwner order.",
+    "zh": "在 Le Chatelier-Braun 分块响应模型中，若 fromBlocks A B Bᵀ D 正定，则受限响应矩阵 A⁻¹ 在 Löwner 序下小于或等于弛豫响应矩阵 S⁻¹。"
+  },
+  "ChemPaperLib.Thermodynamics.LeChatelierBraun.responseMatrix_posDef_iff": {
+    "en": "In the Le Chatelier-Braun two-coordinate scalar model, the symmetric 2×2 response matrix with entries a, b, d is positive definite if and only if both d and the scalar Schur complement a − b²/d are strictly positive.",
+    "zh": "在 Le Chatelier-Braun 二坐标标量模型中，以 a、b、d 为元素的 2×2 对称响应矩阵正定，当且仅当 d 与标量舒尔补 a − b²/d 均严格为正。"
+  },
+  "ChemPaperLib.Thermodynamics.LeChatelierBraun.two_coordinate_bounds": {
+    "en": "In the Le Chatelier-Braun two-coordinate scalar model, if responseMatrix a b d is positive definite, then 0 is strictly less than a − b²/d ≤ a, a⁻¹ ≤ (a − b²/d)⁻¹, and the primary diagonal entry of the full inverse equals (a − b²/d)⁻¹.",
+    "zh": "在 Le Chatelier-Braun 二坐标标量模型中，若 responseMatrix a b d 正定，则 0 严格小于 a − b²/d ≤ a、a⁻¹ ≤ (a − b²/d)⁻¹，且完整逆矩阵的主对角元等于 (a − b²/d)⁻¹。"
+  },
+  "ChemPaperLib.Thermodynamics.LeChatelierBraun.heatCapacity_schur": {
+    "en": "In the Le Chatelier-Braun Helmholtz response model, for a twice continuously differentiable free energy F at x with VolumeBranch F v x and strictly positive temperature T, volume V, and isothermal compressibility κ_T, the Schur complement C_p/T − (V α)² / (V κ_T) equals C_V/T.",
+    "zh": "在 Le Chatelier-Braun 亥姆霍兹响应模型中，对在 x 处二阶连续可微且满足 VolumeBranch F v x、温度 T 与体积 V 及等温压缩率 κ_T 均严格为正的自由能 F，舒尔补 C_p/T − (V α)² / (V κ_T) 等于 C_V/T。"
+  },
+  "ChemPaperLib.Thermodynamics.LeChatelierBraun.heatCapacity_difference_nonneg": {
+    "en": "In the Le Chatelier-Braun Helmholtz response model, for a twice continuously differentiable free energy F at x with VolumeBranch F v x and strictly positive T, V, C_V, and κ_T, the heat-capacity difference C_p − C_V is nonnegative.",
+    "zh": "在 Le Chatelier-Braun 亥姆霍兹响应模型中，对在 x 处二阶连续可微且满足 VolumeBranch F v x、T、V、C_V 与 κ_T 均严格为正的自由能 F，等压与等容热容之差 C_p − C_V 非负。"
+  },
+  "ChemPaperLib.Thermodynamics.LeChatelierBraun.compressibility_schur": {
+    "en": "In the Le Chatelier-Braun Helmholtz response model, for a twice continuously differentiable free energy F at x with VolumeBranch F v x, strictly positive T, V, C_V, and κ_T, and a local differentiable isentropic temperature path t(p) through x, the Schur complement V κ_T − (V α)² / (C_p/T) equals V κ_S.",
+    "zh": "在 Le Chatelier-Braun 亥姆霍兹响应模型中，对在 x 处二阶连续可微且满足 VolumeBranch F v x、T、V、C_V 与 κ_T 均严格为正的自由能 F，以及过 x 的局部可微等熵温度路径 t(p)，舒尔补 V κ_T − (V α)² / (C_p/T) 等于 V κ_S。"
+  },
+  "ChemPaperLib.Thermodynamics.LeChatelierBraun.compressibility_difference_nonneg": {
+    "en": "In the Le Chatelier-Braun Helmholtz response model, for a twice continuously differentiable free energy F at x with VolumeBranch F v x, strictly positive T, V, C_V, and κ_T, and a local differentiable isentropic temperature path t(p) through x, the compressibility difference κ_T − κ_S is nonnegative.",
+    "zh": "在 Le Chatelier-Braun 亥姆霍兹响应模型中，对在 x 处二阶连续可微且满足 VolumeBranch F v x、T、V、C_V 与 κ_T 均严格为正的自由能 F，以及过 x 的局部可微等熵温度路径 t(p)，等温与绝热压缩率之差 κ_T − κ_S 非负。"
+  }
+}

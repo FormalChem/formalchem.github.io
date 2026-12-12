@@ -1,0 +1,502 @@
+{
+  "ChemPaperLib.Electrochemistry.LiquidJunction.strength_pos": {
+    "en": "In the liquid-junction potential model under its ModelAssumptions for a nonempty finite set of ionic species, if every species has strictly positive concentration, then the reduced ionic conductivity strength ∑ᵢ zᵢ² Dᵢ cᵢ is strictly positive.",
+    "zh": "在液接电位模型的 ModelAssumptions 条件下，对于非空有限种离子，若每种离子的浓度均严格为正，则约化离子电导强度 ∑ᵢ zᵢ² Dᵢ cᵢ 严格为正。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.transport_pos_sum": {
+    "en": "In the liquid-junction potential model under its ModelAssumptions for a nonempty finite set of ionic species with strictly positive concentrations, every species has a strictly positive Nernst-Planck transport number and all transport numbers sum to 1.",
+    "zh": "在液接电位模型的 ModelAssumptions 条件下，对于非空有限种浓度严格为正的离子，每种离子的 Nernst-Planck 迁移数均严格为正，且所有迁移数之和等于 1。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.weightedSlope_eq": {
+    "en": "In the liquid-junction potential model under its ModelAssumptions, when all ionic concentrations are strictly positive, the transport-number-weighted concentration slope ∑ᵢ (tᵢ / zᵢ)(gᵢ / cᵢ) equals the diffusion sum ∑ᵢ zᵢ Dᵢ gᵢ divided by the reduced conductivity strength.",
+    "zh": "在液接电位模型的 ModelAssumptions 条件下，当所有离子浓度均严格为正时，按迁移数加权的浓度梯度和 ∑ᵢ (tᵢ / zᵢ)(gᵢ / cᵢ) 等于扩散和 ∑ᵢ zᵢ Dᵢ gᵢ 除以约化电导强度。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.gradient_of_zero_current": {
+    "en": "In the liquid-junction potential model under its ModelAssumptions for a nonempty finite set of species with strictly positive concentrations, if the total zero-convection Nernst-Planck ionic current vanishes, then the electric potential gradient equals −(RT/F) times the transport-number-weighted concentration slope.",
+    "zh": "在液接电位模型的 ModelAssumptions 条件下，对于非空有限种浓度严格为正的离子，若无对流时的 Nernst-Planck 总离子电流为零，则电位梯度等于 −(RT/F) 乘以按迁移数加权的浓度梯度和。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.local_log_gradient": {
+    "en": "In the liquid-junction potential model under its ModelAssumptions for a nonempty finite set of species, if all concentrations are strictly positive and differentiable at a point x, the potential φ is differentiable at x, and the total zero-convection ionic current vanishes at x, then φ has derivative −(RT/F) ∑ᵢ (tᵢ / zᵢ) d(ln cᵢ)/dx at x.",
+    "zh": "在液接电位模型的 ModelAssumptions 条件下，对于非空有限种离子，若各离子浓度在点 x 处严格为正且可微、电位 φ 在 x 处可微，且无对流总离子电流在 x 处为零，则 φ 在 x 处的导数为 −(RT/F) ∑ᵢ (tᵢ / zᵢ) d(ln cᵢ)/dx。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.potential_difference": {
+    "en": "In the liquid-junction potential model under its ModelAssumptions for a nonempty finite set of species, if concentrations are strictly positive and differentiable, φ is differentiable with an interval-integrable derivative, and zero-convection total current vanishes throughout the closed interval between a and b, then φ(b) − φ(a) equals the signed liquid-junction integral from a to b.",
+    "zh": "在液接电位模型的 ModelAssumptions 条件下，对于非空有限种离子，若在端点 a 与 b 之间的闭区间上各离子浓度严格为正且可微、电位 φ 可微且其导数区间可积，且无对流总电流处处为零，则电位差 φ(b) − φ(a) 等于从 a 到 b 的带符号液接电位积分。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.junction_uniform": {
+    "en": "In the liquid-junction potential model under its ModelAssumptions, a spatially uniform concentration profile produces zero liquid-junction potential between any two positions a and b.",
+    "zh": "在液接电位模型的 ModelAssumptions 条件下，空间均匀的浓度分布在其任意两点 a 与 b 之间产生的液接电位均为 0。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.junction_reverse_orientation": {
+    "en": "In the liquid-junction potential model under its ModelAssumptions, reversing the integration endpoints from (a, b) to (b, a) negates the liquid-junction potential for any concentration profile.",
+    "zh": "在液接电位模型的 ModelAssumptions 条件下，对任意浓度分布，将积分端点从 (a, b) 对调为 (b, a) 会使液接电位反号。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.junction_reverse_path": {
+    "en": "In the liquid-junction potential model under its ModelAssumptions, if every species concentration is differentiable on the closed interval between 0 and L, then spatially reversing the profile via x ↦ cᵢ(L − x) negates the liquid-junction potential across that interval.",
+    "zh": "在液接电位模型的 ModelAssumptions 条件下，若所有离子浓度在 0 与 L 之间的闭区间上均可微，则将浓度剖面空间反转为 x ↦ cᵢ(L − x) 会使该区间上的液接电位反号。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.mix_electroneutral": {
+    "en": "In the liquid-junction potential model under its ModelAssumptions, if both endpoint compositions a and b satisfy electroneutrality ∑ᵢ zᵢ cᵢ = 0, then their affine linear mixture retains electroneutrality at every mixing coordinate x.",
+    "zh": "在液接电位模型的 ModelAssumptions 条件下，若两端组成 a 与 b 均满足电中性 ∑ᵢ zᵢ cᵢ = 0，则二者的线性混合剖面在任意混合坐标 x 处仍保持电中性。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.integral_affine_reciprocal": {
+    "en": "In the liquid-junction potential model, for strictly positive endpoint values a and b and any real constant A, integrating A divided by the affine mixture from 0 to 1 equals A times the divided logarithm factor logFactor(a, b).",
+    "zh": "在液接电位模型中，对任意严格为正的端点值 a、b 及实常数 A，A 除以线性混合函数在区间 [0, 1] 上的积分等于 A 乘以除差对数因子 logFactor(a, b)。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.logFactor_limit": {
+    "en": "In the liquid-junction potential model, for any strictly positive a, the divided logarithm ln(b/a) / (b − a) converges to 1/a as b approaches a through values b ≠ a.",
+    "zh": "在液接电位模型中，对任意严格为正的 a，当 b 经由满足 b ≠ a 的值趋于 a 时，除差对数 ln(b/a) / (b − a) 收敛到 1/a。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.junction_mix_eq_henderson": {
+    "en": "In the liquid-junction potential model under its ModelAssumptions for a nonempty finite set of species with strictly positive endpoint concentrations a and b, the liquid-junction potential along the linear mixing profile on [0, 1] equals the Henderson formula.",
+    "zh": "在液接电位模型的 ModelAssumptions 条件下，对于非空有限种在两端浓度 a、b 均严格为正的离子，区间 [0, 1] 上线性混合剖面的液接电位等于 Henderson 公式。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.henderson_unequal": {
+    "en": "In the liquid-junction potential model under its ModelAssumptions, when the two endpoint compositions have distinct reduced conductivity strengths, the Henderson potential equals −(RT/F) times the ratio of diffusionSum(b − a) to strength(b − a) times ln(strength(b) / strength(a)).",
+    "zh": "在液接电位模型的 ModelAssumptions 条件下，当两端组成的约化电导强度不相等时，Henderson 液接电位等于 −(RT/F) 乘以 diffusionSum(b − a) 与 strength(b − a) 之比再乘以 ln(strength(b) / strength(a))。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.henderson_equal": {
+    "en": "In the liquid-junction potential model under its ModelAssumptions, when the two endpoint compositions have equal reduced conductivity strengths, the Henderson potential reduces to −(RT/F) times diffusionSum(b − a) divided by strength(a).",
+    "zh": "在液接电位模型的 ModelAssumptions 条件下，当两端组成的约化电导强度相等时，Henderson 液接电位化简为 −(RT/F) 乘以 diffusionSum(b − a) 除以 strength(a)。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.henderson_limit": {
+    "en": "In the liquid-junction potential model under its ModelAssumptions, for any strictly positive conductivity strength s and real constant A, the unequal-strength Henderson expression −(RT/F) A ln(b/s) / (b − s) converges to the equal-strength limit −(RT/F)(A/s) as b approaches s through values b ≠ s.",
+    "zh": "在液接电位模型的 ModelAssumptions 条件下，对任意严格为正的电导强度 s 与实常数 A，当 b 经由 b ≠ s 趋于 s 时，不等电导强度的 Henderson 表达式 −(RT/F) A ln(b/s) / (b − s) 收敛至等电导强度极限 −(RT/F)(A/s)。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.henderson_identical": {
+    "en": "In the liquid-junction potential model under its ModelAssumptions, the Henderson liquid-junction potential vanishes identically when both endpoint compositions are equal.",
+    "zh": "在液接电位模型的 ModelAssumptions 条件下，当两端组成相同时，Henderson 液接电位恒等于 0。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.henderson_swap": {
+    "en": "In the liquid-junction potential model under its ModelAssumptions for a nonempty finite set of species with strictly positive endpoint concentrations a and b, swapping the two compositions negates the Henderson liquid-junction potential.",
+    "zh": "在液接电位模型的 ModelAssumptions 条件下，对于非空有限种在两端浓度 a、b 均严格为正的离子，交换两端组成会使 Henderson 液接电位反号。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.junction_constant_transport": {
+    "en": "In the liquid-junction potential model under its ModelAssumptions, if every species has a continuously differentiable concentration profile that stays strictly positive and maintains a constant transport number tᵢ across the closed interval between a and b, then the liquid-junction potential depends only on endpoint ratios as −(RT/F) ∑ᵢ (tᵢ / zᵢ) ln(cᵢ(b) / cᵢ(a)).",
+    "zh": "在液接电位模型的 ModelAssumptions 条件下，若每种离子的浓度剖面均连续可微、在 a 与 b 之间的闭区间上严格为正且保持恒定迁移数 tᵢ，则液接电位仅取决于端点浓度比，等于 −(RT/F) ∑ᵢ (tᵢ / zᵢ) ln(cᵢ(b) / cᵢ(a))。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.junction_identical_of_constant_transport": {
+    "en": "In the liquid-junction potential model under its ModelAssumptions, if continuously differentiable strictly positive concentration profiles have constant transport numbers across the closed interval between a and b and match at both endpoints, then the liquid-junction potential is zero.",
+    "zh": "在液接电位模型的 ModelAssumptions 条件下，若连续可微且严格为正的浓度剖面在 a 与 b 之间的闭区间上具有恒定迁移数且两端浓度相同，则液接电位为 0。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.transport_scaled": {
+    "en": "In the liquid-junction potential model under its ModelAssumptions, scaling all species concentrations uniformly by any strictly positive scalar s leaves every ionic transport number unchanged.",
+    "zh": "在液接电位模型的 ModelAssumptions 条件下，将所有离子的浓度同时乘以任意严格为正的标量 s，每种离子的迁移数均保持不变。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.junction_fixed_stoichiometry": {
+    "en": "In the liquid-junction potential model under its ModelAssumptions, for fixed strictly positive stoichiometric ratios nᵢ multiplied by a continuously differentiable scalar profile s that stays strictly positive on the closed interval between a and b, the liquid-junction potential equals −(RT/F) (∑ᵢ tᵢ(n) / zᵢ) ln(s(b) / s(a)).",
+    "zh": "在液接电位模型的 ModelAssumptions 条件下，对于固定严格正化学计量比 nᵢ 乘以在 a 与 b 之间闭区间上严格为正且连续可微的标量剖面 s，液接电位等于 −(RT/F) (∑ᵢ tᵢ(n) / zᵢ) ln(s(b) / s(a))。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.binary_electroneutral": {
+    "en": "In the liquid-junction potential model for a binary electrolyte with signed valences z, scaling the stoichiometric binary amounts (−z₋ for the cation, z₊ for the anion) by any real factor s yields an electroneutral composition.",
+    "zh": "在液接电位模型的二元电解质设定中，对于任意带符号价态 z 和实标量 s，按化学计量因子（阳离子取 −z₋，阴离子取 z₊）缩放所得组成均满足电中性。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.binary_junction": {
+    "en": "In the liquid-junction potential model under binary ModelAssumptions with strictly positive cation valence and strictly negative anion valence, a strictly positive continuously differentiable stoichiometric concentration profile s on the closed interval between a and b yields junction potential −(RT/F)(t₊/z₊ + t₋/z₋) ln(s(b)/s(a)).",
+    "zh": "在液接电位模型的二元 ModelAssumptions 条件下，若阳离子价态严格为正、阴离子价态严格为负，则对在 a 与 b 之间闭区间上严格为正且连续可微的化学计量浓度剖面 s，液接电位等于 −(RT/F)(t₊/z₊ + t₋/z₋) ln(s(b)/s(a))。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.binary_one_one": {
+    "en": "In the liquid-junction potential model under binary ModelAssumptions for a 1:1 electrolyte (z₊ = 1 and z₋ = −1), a strictly positive continuously differentiable salt concentration profile s on the closed interval between a and b gives junction potential −(RT/F)(t₊ − t₋) ln(s(b)/s(a)).",
+    "zh": "在液接电位模型的二元 ModelAssumptions 条件下，对 1:1 电解质（z₊ = 1 且 z₋ = −1）及在 a 与 b 之间闭区间上严格为正且连续可微的盐浓度剖面 s，液接电位等于 −(RT/F)(t₊ − t₋) ln(s(b)/s(a))。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.binary_one_one_diffusivity": {
+    "en": "In the liquid-junction potential model under binary ModelAssumptions for a 1:1 electrolyte (z₊ = 1 and z₋ = −1), a strictly positive continuously differentiable salt concentration profile s on the closed interval between a and b yields junction potential −(RT/F)((D₊ − D₋)/(D₊ + D₋)) ln(s(b)/s(a)).",
+    "zh": "在液接电位模型的二元 ModelAssumptions 条件下，对 1:1 电解质（z₊ = 1 且 z₋ = −1）及在 a 与 b 之间闭区间上严格为正且连续可微的盐浓度剖面 s，液接电位等于 −(RT/F)((D₊ − D₋)/(D₊ + D₋)) ln(s(b)/s(a))。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.binary_equal_diffusivities": {
+    "en": "In the liquid-junction potential model under binary ModelAssumptions for a 1:1 electrolyte (z₊ = 1 and z₋ = −1) whose cation and anion have equal diffusivities, any strictly positive continuously differentiable salt concentration profile s on the closed interval between a and b produces zero liquid-junction potential.",
+    "zh": "在液接电位模型的二元 ModelAssumptions 条件下，对于阴阳离子扩散系数相等的 1:1 电解质（z₊ = 1 且 z₋ = −1），任意在 a 与 b 之间闭区间上严格为正且连续可微的盐浓度剖面 s 产生的液接电位均为 0。"
+  },
+  "ChemPaperLib.Electrochemistry.LiquidJunction.modelAssumptions_nonempty": {
+    "en": "In the liquid-junction potential model, the binary-electrolyte ModelAssumptions structure is nonempty, witnessing consistency of the model premises.",
+    "zh": "在液接电位模型中，二元电解质的 ModelAssumptions 结构非空，表明模型前提彼此相容。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.line_product": {
+    "en": "In the de Levie porous-electrode transmission-line model for a valid Pore record, the product of axial resistance per unit length and wall capacitance per unit length equals 2 ρ C_dl / r, independent of π.",
+    "zh": "在 de Levie 多孔电极传输线模型中，对任意有效 Pore 参数记录，单位长度轴向电阻与单位长度孔壁电容之积等于 2 ρ C_dl / r，与 π 无关。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.gamma_sq": {
+    "en": "In the de Levie porous-electrode transmission-line model for a valid Pore record and strictly positive angular frequency ω, the square of the complex propagation constant γ(ω) equals i ω R C.",
+    "zh": "在 de Levie 多孔电极传输线模型中，对有效 Pore 参数记录及严格为正的角频率 ω，复传播常数 γ(ω) 的平方等于 i ω R C。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.gamma_closed_form": {
+    "en": "In the de Levie porous-electrode transmission-line model for a valid Pore record and strictly positive angular frequency ω, the propagation constant γ(ω) equals the principal complex square root of 2 i ω ρ C_dl / r.",
+    "zh": "在 de Levie 多孔电极传输线模型中，对有效 Pore 参数记录及严格为正的角频率 ω，传播常数 γ(ω) 等于 2 i ω ρ C_dl / r 的复主平方根。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.characteristic_closed_form": {
+    "en": "In the de Levie porous-electrode transmission-line model for a valid Pore record and strictly positive angular frequency ω, the characteristic impedance equals the principal complex square root of ρ / (2 π² r³ i ω C_dl).",
+    "zh": "在 de Levie 多孔电极传输线模型中，对有效 Pore 参数记录及严格为正的角频率 ω，特征阻抗等于 ρ / (2 π² r³ i ω C_dl) 的复主平方根。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.impedance_closed_form": {
+    "en": "In the de Levie porous-electrode transmission-line model for a valid Pore record and strictly positive angular frequency ω, the finite blocking-pore impedance equals √(ρ / (2 π² r³ i ω C_dl)) times coth(√(2 i ω ρ C_dl / r) L).",
+    "zh": "在 de Levie 多孔电极传输线模型中，对有效 Pore 参数记录及严格为正的角频率 ω，有限长阻挡孔的阻抗等于 √(ρ / (2 π² r³ i ω C_dl)) 乘以 coth(√(2 i ω ρ C_dl / r) L)。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.totalCapacitance_at_bias": {
+    "en": "In the de Levie porous-electrode transmission-line model coupled to Gouy-Chapman double-layer parameters at an arbitrary DC bias, the total pore wall capacitance equals the lateral wall area 2 π r L times ε κ cosh(z F bias / (2 R T)).",
+    "zh": "在耦合 Gouy-Chapman 双电层参数的 de Levie 多孔电极传输线模型中，在任意直流偏压下，孔壁总电容等于孔壁侧面积 2 π r L 乘以 ε κ cosh(z F bias / (2 R T))。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.totalCapacitance_zero_bias": {
+    "en": "In the de Levie porous-electrode transmission-line model coupled to Gouy-Chapman double-layer parameters at zero DC bias, the total pore wall capacitance equals 2 π r L ε κ.",
+    "zh": "在耦合 Gouy-Chapman 双电层参数的 de Levie 多孔电极传输线模型中，在零直流偏压下，孔壁总电容等于 2 π r L ε κ。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.transmission_line": {
+    "en": "In the de Levie porous-electrode transmission-line model for a valid Pore record, strictly positive angular frequency ω, and any complex mouth voltage v, the explicit potential and current profiles satisfy both axial Ohm's law dV/dx = −R I(x) and capacitive current conservation dI/dx = −i ω C V(x) at every real position x.",
+    "zh": "在 de Levie 多孔电极传输线模型中，对有效 Pore 参数记录、严格为正的角频率 ω 及任意复孔口电压 v，显式电位与电流剖面在任意实位置 x 处同时满足轴向欧姆定律 dV/dx = −R I(x) 与电容电流守恒 dI/dx = −i ω C V(x)。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.ode_of_transmission_line": {
+    "en": "In the de Levie porous-electrode transmission-line model for a valid Pore record and strictly positive angular frequency ω, if complex profiles f and i satisfy axial Ohm's law on a neighborhood of x and capacitive current conservation at x, then f' has derivative γ(ω)² f(x) at x.",
+    "zh": "在 de Levie 多孔电极传输线模型中，对有效 Pore 参数记录及严格为正的角频率 ω，若复函数 f 与 i 在 x 的邻域内满足轴向欧姆定律且在 x 处满足电容电流守恒，则 f' 在 x 处的导数等于 γ(ω)² f(x)。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.potential_solves": {
+    "en": "In the de Levie porous-electrode transmission-line model for a valid Pore record, strictly positive angular frequency ω, and any complex mouth voltage v, the explicit hyperbolic-cosine potential profile satisfies the Solves boundary-value predicate on [0, L].",
+    "zh": "在 de Levie 多孔电极传输线模型中，对有效 Pore 参数记录、严格为正的角频率 ω 及任意复孔口电压 v，显式双曲余弦电位剖面满足区间 [0, L] 上的边值求解谓词 Solves。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.potential_unique": {
+    "en": "In the de Levie porous-electrode transmission-line model for a valid Pore record and strictly positive angular frequency ω, any complex function satisfying the Solves boundary-value problem with mouth voltage v agrees with the explicit hyperbolic-cosine potential profile throughout [0, L].",
+    "zh": "在 de Levie 多孔电极传输线模型中，对有效 Pore 参数记录及严格为正的角频率 ω，任何满足孔口电压为 v 的边值条件 Solves 的复函数在闭区间 [0, L] 上均与显式双曲余弦电位剖面完全一致。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.bottom_current": {
+    "en": "In the de Levie porous-electrode transmission-line model for a valid Pore record, any real frequency ω, and any complex mouth voltage v, the axial current vanishes at the blocking pore bottom x = L.",
+    "zh": "在 de Levie 多孔电极传输线模型中，对有效 Pore 参数记录、任意实频率 ω 及任意复孔口电压 v，轴向电流在阻挡孔底 x = L 处等于 0。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.mouth_impedance": {
+    "en": "In the de Levie porous-electrode transmission-line model for a valid Pore record, strictly positive angular frequency ω, and nonzero complex mouth voltage v, the ratio of mouth potential to mouth current equals the de Levie pore impedance.",
+    "zh": "在 de Levie 多孔电极传输线模型中，对有效 Pore 参数记录、严格为正的角频率 ω 及非零复孔口电压 v，孔口电位与孔口电流之比等于 de Levie 孔道阻抗。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.low_frequency_regular": {
+    "en": "In the de Levie porous-electrode transmission-line model for a valid Pore record, subtracting the pure total-capacitance pole 1/(i ω C_total) from the pore impedance leaves a finite limit equal to R L / 3 as ω approaches 0 from above.",
+    "zh": "在 de Levie 多孔电极传输线模型中，对有效 Pore 参数记录，当 ω 从正侧趋于 0 时，孔道阻抗减去纯总电容极点 1/(i ω C_total) 后的余项收敛于有限值 R L / 3。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.low_frequency_real": {
+    "en": "In the de Levie porous-electrode transmission-line model for a valid Pore record, the real part of the pore impedance converges to one third of the total axial pore resistance ρ L / (3 π r²) as ω approaches 0 from above.",
+    "zh": "在 de Levie 多孔电极传输线模型中，对有效 Pore 参数记录，当 ω 从正侧趋于 0 时，孔道阻抗的实部收敛于总轴向孔电阻的三分之一，即 ρ L / (3 π r²)。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.low_frequency_capacitance": {
+    "en": "In the de Levie porous-electrode transmission-line model for a valid Pore record, the scaled impedance i ω Z(ω) converges to the reciprocal of the total pore wall capacitance as ω approaches 0 from above.",
+    "zh": "在 de Levie 多孔电极传输线模型中，对有效 Pore 参数记录，当 ω 从正侧趋于 0 时，缩放阻抗 i ω Z(ω) 收敛于孔壁总电容的倒数。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.low_frequency_gouyChapman": {
+    "en": "In the de Levie porous-electrode transmission-line model coupled to Gouy-Chapman parameters at any DC bias, i ω Z(ω) converges to 1 / (2 π r L ε κ cosh(z F bias / (2 R T))) as ω approaches 0 from above.",
+    "zh": "在耦合 Gouy-Chapman 参数的 de Levie 多孔电极传输线模型中，对任意直流偏压，当 ω 从正侧趋于 0 时，i ω Z(ω) 收敛于 1 / (2 π r L ε κ cosh(z F bias / (2 R T)))。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.high_frequency_coth": {
+    "en": "In the de Levie porous-electrode transmission-line model for a valid Pore record, the hyperbolic cotangent factor coth(γ(ω) L) converges to 1 as angular frequency ω tends to +∞.",
+    "zh": "在 de Levie 多孔电极传输线模型中，对有效 Pore 参数记录，当角频率 ω 趋于 +∞ 时，双曲余切因子 coth(γ(ω) L) 收敛于 1。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.high_frequency_normalized": {
+    "en": "In the de Levie porous-electrode transmission-line model for a valid Pore record, the ratio of finite-pore impedance to semi-infinite characteristic impedance converges to 1 as angular frequency ω tends to +∞.",
+    "zh": "在 de Levie 多孔电极传输线模型中，对有效 Pore 参数记录，当角频率 ω 趋于 +∞ 时，有限长孔道阻抗与半无限特征阻抗之比收敛于 1。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.high_frequency_components": {
+    "en": "In the de Levie porous-electrode transmission-line model for a valid Pore record, the ratio Re(Z(ω)) / (−Im(Z(ω))) converges to 1 as angular frequency ω tends to +∞, establishing the high-frequency 45-degree Warburg-like slope.",
+    "zh": "在 de Levie 多孔电极传输线模型中，对有效 Pore 参数记录，当角频率 ω 趋于 +∞ 时，阻抗实部与负虚部之比 Re(Z(ω)) / (−Im(Z(ω))) 收敛于 1，给出高频 45 度类 Warburg 斜率。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.sqrt_imaginary_unit": {
+    "en": "In the de Levie porous-electrode transmission-line model, the principal complex square root of the imaginary unit i equals (1 + i) / √2.",
+    "zh": "在 de Levie 多孔电极传输线模型中，虚数单位 i 的复主平方根等于 (1 + i) / √2。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.high_frequency_phase": {
+    "en": "In the de Levie porous-electrode transmission-line model for a valid Pore record, the complex argument (phase angle) of the pore impedance converges to −π/4 as angular frequency ω tends to +∞.",
+    "zh": "在 de Levie 多孔电极传输线模型中，对有效 Pore 参数记录，当角频率 ω 趋于 +∞ 时，孔道阻抗的复辐角（相位角）收敛于 −π/4。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.penetration_inverse_sqrt": {
+    "en": "In the de Levie porous-electrode transmission-line model for a valid Pore record and any real ω, the AC penetration depth equals √(r / (ρ C_dl)) divided by √ω.",
+    "zh": "在 de Levie 多孔电极传输线模型中，对有效 Pore 参数记录及任意实数 ω，交流穿透深度等于 √(r / (ρ C_dl)) 除以 √ω。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.penetration_closed_form": {
+    "en": "In the de Levie porous-electrode transmission-line model for a valid Pore record and strictly positive angular frequency ω, the AC penetration depth equals √(r / (ω ρ C_dl)).",
+    "zh": "在 de Levie 多孔电极传输线模型中，对有效 Pore 参数记录及严格为正的角频率 ω，交流穿透深度等于 √(r / (ω ρ C_dl))。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.penetration_strictAnti": {
+    "en": "In the de Levie porous-electrode transmission-line model for a valid Pore record, the AC penetration depth is strictly decreasing in angular frequency ω on the open half-line (0, +∞).",
+    "zh": "在 de Levie 多孔电极传输线模型中，对有效 Pore 参数记录，交流穿透深度在开半直线 (0, +∞) 上随角频率 ω 严格单调递减。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.penetration_tendsto_zero": {
+    "en": "In the de Levie porous-electrode transmission-line model for a valid Pore record, the AC penetration depth converges to 0 as angular frequency ω tends to +∞.",
+    "zh": "在 de Levie 多孔电极传输线模型中，对有效 Pore 参数记录，当角频率 ω 趋于 +∞ 时，交流穿透深度收敛于 0。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.high_frequency_voltage": {
+    "en": "In the de Levie porous-electrode transmission-line model for a valid Pore record and any complex mouth voltage v, at any depth x satisfying 0 ≤ x and strictly less than L, multiplying the pore potential by exp(γ(ω) x) converges to v as ω tends to +∞.",
+    "zh": "在 de Levie 多孔电极传输线模型中，对有效 Pore 参数记录与任意复孔口电压 v，在任意满足 0 ≤ x 且严格小于 L 的深度 x 处，当 ω 趋于 +∞ 时，exp(γ(ω) x) 乘以孔内电位收敛于 v。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.high_frequency_at_bottom": {
+    "en": "In the de Levie porous-electrode transmission-line model for a valid Pore record and any complex mouth voltage v, at the blocking pore bottom x = L, multiplying the bottom potential by exp(γ(ω) L) converges to 2 v as ω tends to +∞ due to wave reflection.",
+    "zh": "在 de Levie 多孔电极传输线模型中，对有效 Pore 参数记录与任意复孔口电压 v，在阻挡孔底 x = L 处，由于波反射，当 ω 趋于 +∞ 时，exp(γ(ω) L) 乘以孔底电位收敛于 2 v。"
+  },
+  "ChemPaperLib.Electrochemistry.PorousElectrodeImpedance.voltage_exponential_depth": {
+    "en": "In the de Levie porous-electrode transmission-line model for a valid Pore record and any complex mouth voltage v, at any depth x satisfying 0 ≤ x and strictly less than L, the ratio of voltage magnitude |V(x)| to exp(−x / λ(ω)) converges to |v| as ω tends to +∞.",
+    "zh": "在 de Levie 多孔电极传输线模型中，对有效 Pore 参数记录与任意复孔口电压 v，在任意满足 0 ≤ x 且严格小于 L 的深度 x 处，当 ω 趋于 +∞ 时，电压幅值 |V(x)| 与 exp(−x / λ(ω)) 之比收敛于 |v|。"
+  },
+  "ChemPaperLib.Electrochemistry.CottrellResponse.erf_eq_integral": {
+    "en": "In the planar Cottrell potential-step model, the error function erf(u) defined as 1 − erfc(u) equals (2 / √π) times the integral of exp(−z²) from 0 to u for every real u.",
+    "zh": "在平面 Cottrell 电位阶跃模型中，定义为 1 − erfc(u) 的误差函数 erf(u) 对任意实数 u 均等于 (2 / √π) 乘以 exp(−z²) 从 0 到 u 的积分。"
+  },
+  "ChemPaperLib.Electrochemistry.CottrellResponse.depletion_eq_erfc": {
+    "en": "In the planar Cottrell potential-step model, for any real bulk concentration c_b, diffusivity D, position x, and time t, the concentration depletion c_b − c(x, t) equals c_b erfc(x / (2 √(D t))).",
+    "zh": "在平面 Cottrell 电位阶跃模型中，对任意实体相浓度 c_b、扩散系数 D、位置 x 与时间 t，浓度耗竭量 c_b − c(x, t) 等于 c_b erfc(x / (2 √(D t)))。"
+  },
+  "ChemPaperLib.Electrochemistry.CottrellResponse.concentration_surface": {
+    "en": "In the planar Cottrell potential-step model, the reactant concentration at the electrode surface x = 0 equals 0 for any real bulk concentration, diffusivity, and time.",
+    "zh": "在平面 Cottrell 电位阶跃模型中，对任意实体相浓度、扩散系数与时间，电极表面 x = 0 处的反应物浓度恒为 0。"
+  },
+  "ChemPaperLib.Electrochemistry.CottrellResponse.concentration_hasDerivAt_space": {
+    "en": "In the planar Cottrell potential-step model, for any real parameters and position x, the concentration profile is spatially differentiable at x with derivative c_b (2 / √π) exp(−(x / (2 √(D t)))²) / (2 √(D t)).",
+    "zh": "在平面 Cottrell 电位阶跃模型中，对任意实参数与位置 x，浓度剖面在 x 处关于空间可微，其导数为 c_b (2 / √π) exp(−(x / (2 √(D t)))²) / (2 √(D t))。"
+  },
+  "ChemPaperLib.Electrochemistry.CottrellResponse.diffusion_equation": {
+    "en": "In the planar Cottrell potential-step model, for strictly positive diffusivity D and strictly positive time t, the similarity concentration profile satisfies Fick's second law ∂c/∂t = D ∂²c/∂x² at every real position x.",
+    "zh": "在平面 Cottrell 电位阶跃模型中，当扩散系数 D 与时间 t 均严格为正时，相似浓度剖面在任意实位置 x 处满足 Fick 第二定律 ∂c/∂t = D ∂²c/∂x²。"
+  },
+  "ChemPaperLib.Electrochemistry.CottrellResponse.concentration_bulk": {
+    "en": "In the planar Cottrell potential-step model, for strictly positive diffusivity D and strictly positive time t, the concentration profile converges to the bulk concentration c_b as distance x tends to +∞.",
+    "zh": "在平面 Cottrell 电位阶跃模型中，当扩散系数 D 与时间 t 均严格为正时，随着距离 x 趋于 +∞，浓度剖面收敛于体相浓度 c_b。"
+  },
+  "ChemPaperLib.Electrochemistry.CottrellResponse.concentration_initial": {
+    "en": "In the planar Cottrell potential-step model, for strictly positive diffusivity D and any strictly positive distance x, the concentration converges to the bulk concentration c_b as time t approaches 0 from above.",
+    "zh": "在平面 Cottrell 电位阶跃模型中，当扩散系数 D 严格为正且距离 x 严格为正时，随着时间 t 从正侧趋于 0，浓度收敛于体相浓度 c_b。"
+  },
+  "ChemPaperLib.Electrochemistry.CottrellResponse.surfaceFlux_eq": {
+    "en": "In the planar Cottrell potential-step model, for strictly positive diffusivity D and strictly positive time t, the surface consumption flux equals c_b √(D / (π t)).",
+    "zh": "在平面 Cottrell 电位阶跃模型中，当扩散系数 D 与时间 t 均严格为正时，电极表面消耗通量等于 c_b √(D / (π t))。"
+  },
+  "ChemPaperLib.Electrochemistry.CottrellResponse.cottrell_current": {
+    "en": "In the planar Cottrell potential-step model, for strictly positive diffusivity D and strictly positive time t, the total Faradaic current obeys the Cottrell equation I(t) = n F A c_b √(D / (π t)).",
+    "zh": "在平面 Cottrell 电位阶跃模型中，当扩散系数 D 与时间 t 均严格为正时，总法拉第电流满足 Cottrell 方程 I(t) = n F A c_b √(D / (π t))。"
+  },
+  "ChemPaperLib.Electrochemistry.CottrellResponse.current_scaling": {
+    "en": "In the planar Cottrell potential-step model, for strictly positive diffusivity D and strictly positive time t, the product I(t) √t is constant and equals the Cottrell coefficient n F A c_b √D / √π.",
+    "zh": "在平面 Cottrell 电位阶跃模型中，当扩散系数 D 与时间 t 均严格为正时，乘积 I(t) √t 为常数，等于 Cottrell 系数 n F A c_b √D / √π。"
+  },
+  "ChemPaperLib.Electrochemistry.CottrellResponse.current_strictAntiOn": {
+    "en": "In the planar Cottrell potential-step model under its ModelAssumptions, the Faradaic current is strictly decreasing in time on the open half-line (0, +∞).",
+    "zh": "在平面 Cottrell 电位阶跃模型的 ModelAssumptions 条件下，法拉第电流在开半直线 (0, +∞) 上随时间严格单调递减。"
+  },
+  "ChemPaperLib.Electrochemistry.CottrellResponse.current_second_deriv_pos": {
+    "en": "In the planar Cottrell potential-step model under its ModelAssumptions, the second time derivative of the Faradaic current is strictly positive at every strictly positive time t.",
+    "zh": "在平面 Cottrell 电位阶跃模型的 ModelAssumptions 条件下，法拉第电流对时间的二阶导数在任意严格为正的时间 t 处均严格为正。"
+  },
+  "ChemPaperLib.Electrochemistry.CottrellResponse.current_strictConvexOn": {
+    "en": "In the planar Cottrell potential-step model under its ModelAssumptions, the Faradaic current is strictly convex as a function of time on the open half-line (0, +∞).",
+    "zh": "在平面 Cottrell 电位阶跃模型的 ModelAssumptions 条件下，法拉第电流在开半直线 (0, +∞) 上是关于时间的严格凸函数。"
+  },
+  "ChemPaperLib.Electrochemistry.CottrellResponse.current_tendsto_zero_time": {
+    "en": "In the planar Cottrell potential-step model under its ModelAssumptions, the Faradaic current diverges to +∞ as time t approaches 0 from above.",
+    "zh": "在平面 Cottrell 电位阶跃模型的 ModelAssumptions 条件下，当时间 t 从正侧趋于 0 时，法拉第电流发散到 +∞。"
+  },
+  "ChemPaperLib.Electrochemistry.CottrellResponse.current_tendsto_infty": {
+    "en": "In the planar Cottrell potential-step model, for strictly positive diffusivity D, the Faradaic current converges to 0 as time t tends to +∞.",
+    "zh": "在平面 Cottrell 电位阶跃模型中，当扩散系数 D 严格为正时，随着时间 t 趋于 +∞，法拉第电流收敛于 0。"
+  },
+  "ChemPaperLib.Electrochemistry.CottrellResponse.current_intervalIntegrable": {
+    "en": "In the planar Cottrell potential-step model, for strictly positive diffusivity D and any nonnegative time t ≥ 0, the Faradaic current is Lebesgue interval-integrable on [0, t] despite its initial t⁻¹/² singularity.",
+    "zh": "在平面 Cottrell 电位阶跃模型中，当扩散系数 D 严格为正且时间 t ≥ 0 时，尽管电流在初始时刻存在 t⁻¹/² 奇性，法拉第电流仍在区间 [0, t] 上 Lebesgue 可积。"
+  },
+  "ChemPaperLib.Electrochemistry.CottrellResponse.charge_scaling": {
+    "en": "In the planar Cottrell potential-step model, for strictly positive diffusivity D and any nonnegative time t ≥ 0, the integrated charge Q(t) equals twice the Cottrell coefficient times √t.",
+    "zh": "在平面 Cottrell 电位阶跃模型中，当扩散系数 D 严格为正且时间 t ≥ 0 时，累计电量 Q(t) 等于 Cottrell 系数的两倍乘以 √t。"
+  },
+  "ChemPaperLib.Electrochemistry.CottrellResponse.integrated_charge": {
+    "en": "In the planar Cottrell potential-step model, for strictly positive diffusivity D and any nonnegative time t ≥ 0, the cumulative chronocoulometric charge equals 2 n F A c_b √(D t / π).",
+    "zh": "在平面 Cottrell 电位阶跃模型中，当扩散系数 D 严格为正且时间 t ≥ 0 时，计时库仑累计电量等于 2 n F A c_b √(D t / π)。"
+  },
+  "ChemPaperLib.Electrochemistry.CottrellResponse.charge_strictMonoOn": {
+    "en": "In the planar Cottrell potential-step model under its ModelAssumptions, the cumulative Faradaic charge is strictly increasing in time on the closed half-line [0, +∞).",
+    "zh": "在平面 Cottrell 电位阶跃模型的 ModelAssumptions 条件下，累计法拉第电量在闭半直线 [0, +∞) 上随时间严格单调递增。"
+  },
+  "ChemPaperLib.Electrochemistry.CottrellResponse.charge_strictConcaveOn": {
+    "en": "In the planar Cottrell potential-step model under its ModelAssumptions, the cumulative Faradaic charge is strictly concave as a function of time on the closed half-line [0, +∞).",
+    "zh": "在平面 Cottrell 电位阶跃模型的 ModelAssumptions 条件下，累计法拉第电量在闭半直线 [0, +∞) 上是关于时间的严格凹函数。"
+  },
+  "ChemPaperLib.Electrochemistry.CottrellResponse.current_eq_faraday_flux": {
+    "en": "In the planar Cottrell potential-step model, the total current equals electrode area A times −n F times the zero-migration zero-convection outward-signed Nernst-Planck flux evaluated at the electrode surface.",
+    "zh": "在平面 Cottrell 电位阶跃模型中，总电流等于电极面积 A 乘以 −n F 再乘以电极表面处无迁移、无对流的向外取正 Nernst-Planck 通量。"
+  },
+  "ChemPaperLib.Electrochemistry.CottrellResponse.current_eq_limitingCurrent": {
+    "en": "In the planar Cottrell potential-step model, for strictly positive diffusivity D and strictly positive time t, the instantaneous total current equals area A times the steady planar limiting current density evaluated at the effective Nernst diffusion thickness √(π D t).",
+    "zh": "在平面 Cottrell 电位阶跃模型中，当扩散系数 D 与时间 t 均严格为正时，瞬时总电流等于电极面积 A 乘以在有效 Nernst 扩散层厚度 √(π D t) 下计算的稳态平面极限电流密度。"
+  },
+  "ChemPaperLib.Electrochemistry.CottrellResponse.worked_example": {
+    "en": "In the planar Cottrell potential-step model, setting n = 1, F = 1, A = 1, c_b = 1, and D = π satisfies ModelAssumptions and yields unit current I(1) = 1 and charge Q(1) = 2 at t = 1.",
+    "zh": "在平面 Cottrell 电位阶跃模型中，取 n = 1、F = 1、A = 1、c_b = 1 且 D = π 满足 ModelAssumptions，并在 t = 1 时刻给出电流 I(1) = 1 与电量 Q(1) = 2。"
+  },
+  "ChemPaperLib.Electrochemistry.RotatingDisk.cubicIntegral_eq_gamma": {
+    "en": "In the rotating disk electrode Levich model, the dimensionless cubic-exponential integral ∫₀^∞ exp(−z³) dz equals the Gamma function value Γ(4/3).",
+    "zh": "在旋转圆盘电极 Levich 模型中，无量纲三次指数积分 ∫₀^∞ exp(−z³) dz 等于 Gamma 函数值 Γ(4/3)。"
+  },
+  "ChemPaperLib.Electrochemistry.RotatingDisk.thickness_pos": {
+    "en": "In the rotating disk electrode Levich model, for any strictly positive cubic decay rate b, the effective diffusion-layer thickness ∫₀^∞ exp(−b z³) dz is strictly positive.",
+    "zh": "在旋转圆盘电极 Levich 模型中，对任意严格为正的三次衰减率 b，有效扩散层厚度 ∫₀^∞ exp(−b z³) dz 严格为正。"
+  },
+  "ChemPaperLib.Electrochemistry.RotatingDisk.concentration_zero": {
+    "en": "In the rotating disk electrode Levich model, the diffusion-limited concentration profile vanishes at the disk surface z = 0 for any real cubic rate b and bulk concentration.",
+    "zh": "在旋转圆盘电极 Levich 模型中，对任意实三次衰减率 b 与体相浓度，扩散控制浓度剖面在圆盘表面 z = 0 处等于 0。"
+  },
+  "ChemPaperLib.Electrochemistry.RotatingDisk.concentration_at_infinity": {
+    "en": "In the rotating disk electrode Levich model, for any strictly positive cubic rate b, the normalized similarity concentration profile converges to the bulk concentration as axial distance z tends to +∞.",
+    "zh": "在旋转圆盘电极 Levich 模型中，对任意严格为正的三次衰减率 b，归一化相似浓度剖面随轴向距离 z 趋于 +∞ 收敛于体相浓度。"
+  },
+  "ChemPaperLib.Electrochemistry.RotatingDisk.concentration_hasDerivAt": {
+    "en": "In the rotating disk electrode Levich model, at every real axial position z, the similarity concentration profile has derivative equal to (bulk / thickness(b)) exp(−b z³).",
+    "zh": "在旋转圆盘电极 Levich 模型中，在任意实轴向位置 z 处，相似浓度剖面的导数等于 (bulk / thickness(b)) exp(−b z³)。"
+  },
+  "ChemPaperLib.Electrochemistry.RotatingDisk.concentration_ode": {
+    "en": "In the rotating disk electrode Levich model, for strictly positive diffusivity D and kinematic viscosity ν, the similarity concentration profile satisfies the steady axial convection-diffusion ODE D c''(z) = v_z(z) c'(z) at every real z.",
+    "zh": "在旋转圆盘电极 Levich 模型中，当扩散系数 D 与运动黏度 ν 均严格为正时，相似浓度剖面在任意实位置 z 处满足稳态轴向对流-扩散常微分方程 D c''(z) = v_z(z) c'(z)。"
+  },
+  "ChemPaperLib.Electrochemistry.RotatingDisk.thickness_eq_surface_ratio": {
+    "en": "In the rotating disk electrode Levich model, for strictly positive bulk concentration, dividing the bulk concentration by the surface concentration gradient c'(0) recovers the effective Nernst diffusion-layer thickness.",
+    "zh": "在旋转圆盘电极 Levich 模型中，当体相浓度严格为正时，体相浓度除以表面浓度梯度 c'(0) 恰好还原有效 Nernst 扩散层厚度。"
+  },
+  "ChemPaperLib.Electrochemistry.RotatingDisk.concentration_unique": {
+    "en": "In the rotating disk electrode Levich model, for strictly positive hydrodynamic factor a, diffusivity D, kinematic viscosity ν, and angular speed ω, any pair (c, g) on [0, +∞) satisfying c' = g, g' = v_z g / D, c(0) = 0, and c(z) → bulk as z → +∞ coincides with the similarity concentration profile on [0, +∞).",
+    "zh": "在旋转圆盘电极 Levich 模型中，当流体力学系数 a、扩散系数 D、运动黏度 ν 与角速度 ω 均严格为正时，在 [0, +∞) 上满足 c' = g、g' = v_z g / D、c(0) = 0 且 z → +∞ 时 c(z) → bulk 的任意解 (c, g) 在 [0, +∞) 上均与相似浓度剖面完全一致。"
+  },
+  "ChemPaperLib.Electrochemistry.RotatingDisk.thickness_eq": {
+    "en": "In the rotating disk electrode Levich model, for strictly positive a, D, ν, and ω, the effective Levich diffusion-layer thickness equals thicknessFactor(a) D¹/³ ν¹/⁶ ω⁻¹/².",
+    "zh": "在旋转圆盘电极 Levich 模型中，当 a、D、ν、ω 均严格为正时，有效 Levich 扩散层厚度等于 thicknessFactor(a) D¹/³ ν¹/⁶ ω⁻¹/²。"
+  },
+  "ChemPaperLib.Electrochemistry.RotatingDisk.current_eq_surface_gradient": {
+    "en": "In the rotating disk electrode Levich model, the limiting current density equals n F D times the surface concentration gradient c'(0) of the similarity profile.",
+    "zh": "在旋转圆盘电极 Levich 模型中，极限电流密度等于 n F D 乘以相似浓度剖面的表面浓度梯度 c'(0)。"
+  },
+  "ChemPaperLib.Electrochemistry.RotatingDisk.levich_plot": {
+    "en": "In the rotating disk electrode Levich model, for strictly positive a, D, ν, and ω, the limiting current density equals the Levich slope times √ω.",
+    "zh": "在旋转圆盘电极 Levich 模型中，当 a、D、ν、ω 均严格为正时，极限电流密度等于 Levich 斜率乘以 √ω。"
+  },
+  "ChemPaperLib.Electrochemistry.RotatingDisk.current_div_sqrt": {
+    "en": "In the rotating disk electrode Levich model, for strictly positive a, D, ν, and ω, dividing the limiting current density by √ω yields the rotation-independent Levich slope.",
+    "zh": "在旋转圆盘电极 Levich 模型中，当 a、D、ν、ω 均严格为正时，极限电流密度除以 √ω 等于与转速无关的 Levich 斜率。"
+  },
+  "ChemPaperLib.Electrochemistry.RotatingDisk.current_strictMono_rotation": {
+    "en": "In the rotating disk electrode Levich model, when a, D, ν, n, F, and bulk concentration are all strictly positive, the limiting current density is strictly increasing in rotation rate ω on (0, +∞).",
+    "zh": "在旋转圆盘电极 Levich 模型中，当 a、D、ν、n、F 与体相浓度均严格为正时，极限电流密度在 (0, +∞) 上随旋转角速度 ω 严格单调递增。"
+  },
+  "ChemPaperLib.Electrochemistry.RotatingDisk.current_scale_rotation": {
+    "en": "In the rotating disk electrode Levich model, for strictly positive a, D, ν, ω, and scale factor l, scaling the rotation rate by l multiplies the limiting current density by √l.",
+    "zh": "在旋转圆盘电极 Levich 模型中，当 a、D、ν、ω 及缩放因子 l 均严格为正时，将转速缩放为 l 倍会使极限电流密度变为原来的 √l 倍。"
+  },
+  "ChemPaperLib.Electrochemistry.RotatingDisk.thickness_scale_rotation": {
+    "en": "In the rotating disk electrode Levich model, for strictly positive a, D, ν, ω, and scale factor l, scaling the rotation rate by l multiplies the diffusion-layer thickness by l⁻¹/².",
+    "zh": "在旋转圆盘电极 Levich 模型中，当 a、D、ν、ω 及缩放因子 l 均严格为正时，将转速缩放为 l 倍会使扩散层厚度变为原来的 l⁻¹/² 倍。"
+  },
+  "ChemPaperLib.Electrochemistry.RotatingDisk.current_scale_diffusivity": {
+    "en": "In the rotating disk electrode Levich model, for strictly positive a, D, ν, ω, and scale factor l, scaling the diffusivity by l multiplies the limiting current density by l²/³.",
+    "zh": "在旋转圆盘电极 Levich 模型中，当 a、D、ν、ω 及缩放因子 l 均严格为正时，将扩散系数缩放为 l 倍会使极限电流密度变为原来的 l²/³ 倍。"
+  },
+  "ChemPaperLib.Electrochemistry.RotatingDisk.current_scale_viscosity": {
+    "en": "In the rotating disk electrode Levich model, for strictly positive a, D, ν, ω, and scale factor l, scaling the kinematic viscosity by l multiplies the limiting current density by l⁻¹/⁶.",
+    "zh": "在旋转圆盘电极 Levich 模型中，当 a、D、ν、ω 及缩放因子 l 均严格为正时，将运动黏度缩放为 l 倍会使极限电流密度变为原来的 l⁻¹/⁶ 倍。"
+  },
+  "ChemPaperLib.Electrochemistry.RotatingDisk.totalCurrent_scale_radius": {
+    "en": "In the rotating disk electrode Levich model, scaling the disk radius r by any real factor l multiplies the total limiting current by l².",
+    "zh": "在旋转圆盘电极 Levich 模型中，将圆盘半径 r 缩放为任意实倍数 l 会使总极限电流变为原来的 l² 倍。"
+  },
+  "ChemPaperLib.Electrochemistry.RotatingDisk.density_independent_radius": {
+    "en": "In the rotating disk electrode Levich model, for any strictly positive disk radius r, dividing the total limiting current by the disk area π r² recovers the radius-independent limiting current density.",
+    "zh": "在旋转圆盘电极 Levich 模型中，对任意严格为正的圆盘半径 r，总极限电流除以圆盘面积 π r² 等于与半径无关的极限电流密度。"
+  },
+  "ChemPaperLib.Electrochemistry.RotatingDisk.sherwood_relation": {
+    "en": "In the rotating disk electrode Levich model, for strictly positive radius r, hydrodynamic factor a, diffusivity D, kinematic viscosity ν, and rotation rate ω, the Sherwood number equals (thicknessFactor(a))⁻¹ √Re Sc¹/³.",
+    "zh": "在旋转圆盘电极 Levich 模型中，当半径 r、流体力学系数 a、扩散系数 D、运动黏度 ν 与转速 ω 均严格为正时，Sherwood 数等于 (thicknessFactor(a))⁻¹ √Re Sc¹/³。"
+  },
+  "ChemPaperLib.Electrochemistry.RotatingDisk.cubicIntegral_bounds": {
+    "en": "In the rotating disk electrode Levich model, the cubic-exponential integral Γ(4/3) lies strictly between 0.892 and 0.894.",
+    "zh": "在旋转圆盘电极 Levich 模型中，三次指数积分 Γ(4/3) 严格介于 0.892 与 0.894 之间。"
+  },
+  "ChemPaperLib.Electrochemistry.RotatingDisk.levich_rounding_bounds": {
+    "en": "In the rotating disk electrode Levich model at the nominal von Karman parameter a = 0.51023, the thickness factor lies strictly between 1.61 and 1.615 and its reciprocal Levich constant lies strictly between 0.6195 and 0.6205.",
+    "zh": "在旋转圆盘电极 Levich 模型中，取标准 von Karman 系数 a = 0.51023 时，厚度因子严格介于 1.61 与 1.615 之间，其倒数（Levich 常数）严格介于 0.6195 与 0.6205 之间。"
+  },
+  "ChemPaperLib.Electrochemistry.RotatingDisk.levich_factor_bounds": {
+    "en": "In the rotating disk electrode Levich model at the nominal von Karman parameter a = 0.51023, the thickness factor lies strictly between 1.61 and 1.62 and its reciprocal Levich constant lies strictly between 0.619 and 0.622.",
+    "zh": "在旋转圆盘电极 Levich 模型中，取标准 von Karman 系数 a = 0.51023 时，厚度因子严格介于 1.61 与 1.62 之间，其倒数（Levich 常数）严格介于 0.619 与 0.622 之间。"
+  },
+  "ChemPaperLib.Electrochemistry.SandEquation.concentration_eq": {
+    "en": "In the chronopotentiometry Sand equation model, for strictly positive diffusivity D and strictly positive time t, the constant-flux concentration profile equals c_b − (j / (n F √D))(2 √(t/π) exp(−x² / (4 D t)) − (x / √D) erfc(x / (2 √(D t)))).",
+    "zh": "在计时电位 Sand 方程模型中，当扩散系数 D 与时间 t 均严格为正时，恒流浓度剖面等于 c_b − (j / (n F √D))(2 √(t/π) exp(−x² / (4 D t)) − (x / √D) erfc(x / (2 √(D t))))。"
+  },
+  "ChemPaperLib.Electrochemistry.SandEquation.concentration_time_zero": {
+    "en": "In the chronopotentiometry Sand equation model, the concentration profile equals the uniform bulk concentration c_b at time t = 0 for every real position x.",
+    "zh": "在计时电位 Sand 方程模型中，对任意实位置 x，t = 0 时刻的浓度剖面均等于均匀体相浓度 c_b。"
+  },
+  "ChemPaperLib.Electrochemistry.SandEquation.concentration_bulk": {
+    "en": "In the chronopotentiometry Sand equation model, for strictly positive diffusivity D and strictly positive time t, the concentration converges to the bulk value c_b as distance x tends to +∞.",
+    "zh": "在计时电位 Sand 方程模型中，当扩散系数 D 与时间 t 均严格为正时，随着距离 x 趋于 +∞，浓度收敛于体相浓度 c_b。"
+  },
+  "ChemPaperLib.Electrochemistry.SandEquation.concentration_initial": {
+    "en": "In the chronopotentiometry Sand equation model, for strictly positive diffusivity D and every nonnegative distance x ≥ 0, the concentration converges to the bulk value c_b as time t approaches 0 from above.",
+    "zh": "在计时电位 Sand 方程模型中，当扩散系数 D 严格为正且距离 x ≥ 0 时，随着时间 t 从正侧趋于 0，浓度收敛于体相浓度 c_b。"
+  },
+  "ChemPaperLib.Electrochemistry.SandEquation.concentration_hasDerivAt_space": {
+    "en": "In the chronopotentiometry Sand equation model, for strictly positive diffusivity D and strictly positive time t, the concentration profile is spatially differentiable at every real x with derivative (j / (n F D)) erfc(x / (2 √(D t))).",
+    "zh": "在计时电位 Sand 方程模型中，当扩散系数 D 与时间 t 均严格为正时，浓度剖面在任意实位置 x 处关于空间可微，其导数为 (j / (n F D)) erfc(x / (2 √(D t)))。"
+  },
+  "ChemPaperLib.Electrochemistry.SandEquation.gradient_eq_cottrell_depletion": {
+    "en": "In the chronopotentiometry Sand equation model, for strictly positive diffusivity D and strictly positive time t, the spatial concentration gradient at any x equals j / (n F D) times the unit-bulk Cottrell concentration depletion at (x, t).",
+    "zh": "在计时电位 Sand 方程模型中，当扩散系数 D 与时间 t 均严格为正时，任意位置 x 处的空间浓度梯度等于 j / (n F D) 乘以单位体相浓度下同一点 (x, t) 的 Cottrell 浓度耗竭量。"
+  },
+  "ChemPaperLib.Electrochemistry.SandEquation.surface_flux": {
+    "en": "In the chronopotentiometry Sand equation model, for strictly positive diffusivity D and strictly positive time t, the inward surface diffusive flux D ∂c/∂x evaluated from the solution side [0, +∞) at x = 0 equals the imposed Faradaic flux j / (n F).",
+    "zh": "在计时电位 Sand 方程模型中，当扩散系数 D 与时间 t 均严格为正时，在 x = 0 处沿溶液侧 [0, +∞) 取单侧导数所得表面扩散通量 D ∂c/∂x 等于外加恒流法拉第通量 j / (n F)。"
+  },
+  "ChemPaperLib.Electrochemistry.SandEquation.diffusion_equation": {
+    "en": "In the chronopotentiometry Sand equation model, for strictly positive diffusivity D and strictly positive time t, the explicit constant-flux concentration profile satisfies Fick's second law ∂c/∂t = D ∂²c/∂x² at every real position x.",
+    "zh": "在计时电位 Sand 方程模型中，当扩散系数 D 与时间 t 均严格为正时，显式恒流通量浓度剖面在任意实位置 x 处满足 Fick 第二定律 ∂c/∂t = D ∂²c/∂x²。"
+  },
+  "ChemPaperLib.Electrochemistry.SandEquation.concentration_surface": {
+    "en": "In the chronopotentiometry Sand equation model under its ModelAssumptions, the electrode surface concentration at x = 0 and any real time t equals c_b − 2 j √t / (n F √(π D)).",
+    "zh": "在计时电位 Sand 方程模型的 ModelAssumptions 条件下，电极表面 x = 0 处在任意实时间 t 的浓度等于 c_b − 2 j √t / (n F √(π D))。"
+  },
+  "ChemPaperLib.Electrochemistry.SandEquation.transitionTime_pos": {
+    "en": "In the chronopotentiometry Sand equation model under its ModelAssumptions, the Sand transition time τ = π D (n F c_b)² / (4 j²) is strictly positive.",
+    "zh": "在计时电位 Sand 方程模型的 ModelAssumptions 条件下，Sand 过渡时间 τ = π D (n F c_b)² / (4 j²) 严格为正。"
+  },
+  "ChemPaperLib.Electrochemistry.SandEquation.sand_product": {
+    "en": "In the chronopotentiometry Sand equation model under its ModelAssumptions, the Sand product j √τ equals n F c_b √(π D) / 2.",
+    "zh": "在计时电位 Sand 方程模型的 ModelAssumptions 条件下，Sand 乘积 j √τ 等于 n F c_b √(π D) / 2。"
+  },
+  "ChemPaperLib.Electrochemistry.SandEquation.sand_total_current": {
+    "en": "In the chronopotentiometry Sand equation model under its ModelAssumptions, for any real electrode area A, the total-current Sand product (j A) √τ equals n F A c_b √(π D) / 2.",
+    "zh": "在计时电位 Sand 方程模型的 ModelAssumptions 条件下，对任意实电极面积 A，总电流形式的 Sand 乘积 (j A) √τ 等于 n F A c_b √(π D) / 2。"
+  },
+  "ChemPaperLib.Electrochemistry.SandEquation.sand_product_independent": {
+    "en": "In the chronopotentiometry Sand equation model under its ModelAssumptions, for any strictly positive alternative current density k, the Sand product j √τ(j) equals k √τ(k) and is therefore independent of the applied current density.",
+    "zh": "在计时电位 Sand 方程模型的 ModelAssumptions 条件下，对任意严格为正的电流密度 k，Sand 乘积 j √τ(j) 等于 k √τ(k)，即不随外加电流密度变化。"
+  },
+  "ChemPaperLib.Electrochemistry.SandEquation.identify_concentration_diffusivity": {
+    "en": "In the chronopotentiometry Sand equation model under its ModelAssumptions, for any real value p, the Sand product j √τ equals p if and only if c_b √D equals 2 p / (n F √π).",
+    "zh": "在计时电位 Sand 方程模型的 ModelAssumptions 条件下，对任意实数 p，Sand 乘积 j √τ 等于 p 当且仅当 c_b √D 等于 2 p / (n F √π)。"
+  },
+  "ChemPaperLib.Electrochemistry.SandEquation.transitionTime_scaling": {
+    "en": "In the chronopotentiometry Sand equation model, multiplying the current density j by any strictly positive factor k scales the Sand transition time by 1 / k².",
+    "zh": "在计时电位 Sand 方程模型中，将电流密度 j 乘以任意严格为正的因子 k 会使 Sand 过渡时间缩放为原来的 1 / k²。"
+  },
+  "ChemPaperLib.Electrochemistry.SandEquation.sand_cottrell_ratio": {
+    "en": "In the chronopotentiometry Sand equation model under its ModelAssumptions, at any strictly positive time t and unit electrode area, the ratio of the Sand product j √τ to the Cottrell current-density product I_Cottrell(t) √t equals π / 2.",
+    "zh": "在计时电位 Sand 方程模型的 ModelAssumptions 条件下，在任意严格为正的时间 t 与单位电极面积下，Sand 乘积 j √τ 与 Cottrell 电流密度乘积 I_Cottrell(t) √t 之比等于 π / 2。"
+  },
+  "ChemPaperLib.Electrochemistry.SandEquation.surface_strictAntiOn": {
+    "en": "In the chronopotentiometry Sand equation model under its ModelAssumptions, the electrode surface concentration at x = 0 is strictly decreasing in time on the closed half-line [0, +∞).",
+    "zh": "在计时电位 Sand 方程模型的 ModelAssumptions 条件下，电极表面 x = 0 处的浓度在闭半直线 [0, +∞) 上随时间严格单调递减。"
+  },
+  "ChemPaperLib.Electrochemistry.SandEquation.surface_at_transition": {
+    "en": "In the chronopotentiometry Sand equation model under its ModelAssumptions, the electrode surface concentration vanishes exactly at the Sand transition time τ.",
+    "zh": "在计时电位 Sand 方程模型的 ModelAssumptions 条件下，电极表面浓度恰好在 Sand 过渡时间 τ 处降为 0。"
+  },
+  "ChemPaperLib.Electrochemistry.SandEquation.surface_pos_before": {
+    "en": "In the chronopotentiometry Sand equation model under its ModelAssumptions, the electrode surface concentration remains strictly positive for every time t satisfying 0 ≤ t and strictly less than the transition time τ.",
+    "zh": "在计时电位 Sand 方程模型的 ModelAssumptions 条件下，对所有满足 0 ≤ t 且严格小于过渡时间 τ 的时刻 t，电极表面浓度保持严格为正。"
+  },
+  "ChemPaperLib.Electrochemistry.SandEquation.surface_neg_after": {
+    "en": "In the chronopotentiometry Sand equation model under its ModelAssumptions, the mathematical continuation of the surface concentration becomes strictly negative for every time t strictly greater than the transition time τ.",
+    "zh": "在计时电位 Sand 方程模型的 ModelAssumptions 条件下，对所有严格大于过渡时间 τ 的时刻 t，表面浓度公式的数学延拓值严格为负。"
+  },
+  "ChemPaperLib.Electrochemistry.SandEquation.surface_zero_iff": {
+    "en": "In the chronopotentiometry Sand equation model under its ModelAssumptions, for every nonnegative time t ≥ 0, the electrode surface concentration equals 0 if and only if t equals the Sand transition time τ.",
+    "zh": "在计时电位 Sand 方程模型的 ModelAssumptions 条件下，对任意非负时刻 t ≥ 0，电极表面浓度等于 0 当且仅当 t 等于 Sand 过渡时间 τ。"
+  },
+  "ChemPaperLib.Electrochemistry.SandEquation.worked_example": {
+    "en": "In the chronopotentiometry Sand equation model, unit parameters n = F = c_b = D = j = 1 satisfy ModelAssumptions, giving transition time π / 4 at j = 1 and π / 16 when the current density doubles to j = 2.",
+    "zh": "在计时电位 Sand 方程模型中，单位参数 n = F = c_b = D = j = 1 满足 ModelAssumptions，在 j = 1 时给出过渡时间 π / 4，在电流密度加倍至 j = 2 时给出过渡时间 π / 16。"
+  }
+}

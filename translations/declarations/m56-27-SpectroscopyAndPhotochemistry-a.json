@@ -1,0 +1,538 @@
+{
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TermSymbols.mem_allowedTwoJ": {
+    "en": "In the Russell-Saunders atomic term-symbol model, a natural number 2J belongs to the allowed doubled total angular momentum set of a term t if and only if it lies between |2L − 2S| and 2L + 2S inclusive and has the same parity as 2L + 2S.",
+    "zh": "在 Russell-Saunders 原子谱项符号模型中，自然数 2J 属于谱项 t 的允许二倍总角动量集合，当且仅当它介于 |2L − 2S| 与 2L + 2S 之间（含端点）且与 2L + 2S 具有相同奇偶性。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TermSymbols.card_allowedTwoJ": {
+    "en": "In the Russell-Saunders atomic term-symbol model, the number of allowed J levels of a term t equals the minimum of 2L + 1 and the spin multiplicity 2S + 1.",
+    "zh": "在 Russell-Saunders 原子谱项符号模型中，谱项 t 的允许 J 能级总数等于 2L + 1 与自旋多重度 2S + 1 两者的较小值。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TermSymbols.sum_magneticSublevels": {
+    "en": "In the Russell-Saunders atomic term-symbol model, summing the magnetic-sublevel degeneracies 2J + 1 over all allowed doubled total angular momenta 2J of a term t equals its uncoupled product dimension (2L + 1)(2S + 1).",
+    "zh": "在 Russell-Saunders 原子谱项符号模型中，对谱项 t 的所有允许二倍总角动量 2J 将磁子能级简并度 2J + 1 求和，结果等于该谱项的未耦合乘积维数 (2L + 1)(2S + 1)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TermSymbols.hund_lt_iff": {
+    "en": "In the Russell-Saunders atomic term-symbol model, a term t strictly precedes a term u under Hund's first two rules if and only if t has strictly greater spin multiplicity than u, or they have equal spin multiplicity and t has strictly greater orbital quantum number L than u.",
+    "zh": "在 Russell-Saunders 原子谱项符号模型中，按 Hund 前两条规则谱项 t 严格优先于谱项 u，当且仅当 t 的自旋多重度严格大于 u，或二者自旋多重度相等且 t 的轨道量子数 L 严格大于 u。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TermSymbols.hund_strictTotalOrder": {
+    "en": "In the Russell-Saunders atomic term-symbol model, the preference relation defined by Hund's first two rules forms a strict total order on all atomic terms.",
+    "zh": "在 Russell-Saunders 原子谱项符号模型中，由 Hund 前两条规则定义的优先关系在全体原子谱项上构成严格全序。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TermSymbols.hund_lessThanHalf": {
+    "en": "In the Russell-Saunders atomic term-symbol model, for a subshell of orbital quantum number l with electron count k strictly below half filling (k strictly less than 2l + 1), a doubled total angular momentum j is preferred over j' by Hund's third rule if and only if j is strictly less than j'.",
+    "zh": "在 Russell-Saunders 原子谱项符号模型中，对于轨道量子数为 l 且电子数 k 严格少于半满（k 严格小于 2l + 1）的支壳层，按 Hund 第三规则二倍总角动量 j 优先于 j'，当且仅当 j 严格小于 j'。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TermSymbols.hund_moreThanHalf": {
+    "en": "In the Russell-Saunders atomic term-symbol model, for a subshell of orbital quantum number l with electron count k strictly above half filling (k strictly greater than 2l + 1), a doubled total angular momentum j is preferred over j' by Hund's third rule if and only if j' is strictly less than j.",
+    "zh": "在 Russell-Saunders 原子谱项符号模型中，对于轨道量子数为 l 且电子数 k 严格多于半满（k 严格大于 2l + 1）的支壳层，按 Hund 第三规则二倍总角动量 j 优先于 j'，当且仅当 j' 严格小于 j。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TermSymbols.hund_lowestTwoJ": {
+    "en": "In the Russell-Saunders atomic term-symbol model, whenever a subshell is strictly less than half filled (k strictly less than 2l + 1), the lowest doubled total angular momentum |2L − 2S| of any term t is an allowed level and is preferred by Hund's third rule over every other allowed level of t.",
+    "zh": "在 Russell-Saunders 原子谱项符号模型中，当支壳层严格少于半满（k 严格小于 2l + 1）时，任意谱项 t 的最低二倍总角动量 |2L − 2S| 属于允许能级，且按 Hund 第三规则优先于 t 的其余所有允许能级。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TermSymbols.hund_highestTwoJ": {
+    "en": "In the Russell-Saunders atomic term-symbol model, whenever a subshell is strictly more than half filled (k strictly greater than 2l + 1), the highest doubled total angular momentum 2L + 2S of any term t is an allowed level and is preferred by Hund's third rule over every other allowed level of t.",
+    "zh": "在 Russell-Saunders 原子谱项符号模型中，当支壳层严格多于半满（k 严格大于 2l + 1）时，任意谱项 t 的最高二倍总角动量 2L + 2S 属于允许能级，且按 Hund 第三规则优先于 t 的其余所有允许能级。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TermSymbols.pTwo_ground": {
+    "en": "In the Russell-Saunders atomic term-symbol model, applying Hund's rules to the p² subshell term list selects the ground level ³P₀ (L = 1, 2S = 2, 2J = 0).",
+    "zh": "在 Russell-Saunders 原子谱项符号模型中，对 p² 支壳层谱项列表应用 Hund 规则所选出的基态能级为 ³P₀（L = 1、2S = 2、2J = 0）。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TermSymbols.pThree_ground": {
+    "en": "In the Russell-Saunders atomic term-symbol model, applying Hund's rules to the half-filled p³ subshell term list selects the ground level ⁴S₃/₂ (L = 0, 2S = 3, 2J = 3), whose set of allowed 2J values is the singleton containing 3.",
+    "zh": "在 Russell-Saunders 原子谱项符号模型中，对半满 p³ 支壳层谱项列表应用 Hund 规则所选出的基态能级为 ⁴S₃/₂（L = 0、2S = 3、2J = 3），且该谱项允许的 2J 集合仅为单元素集合 3。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TermSymbols.dTwo_ground": {
+    "en": "In the Russell-Saunders atomic term-symbol model, applying Hund's rules to the d² subshell term list selects the ground level ³F₂ (L = 3, 2S = 2, 2J = 4).",
+    "zh": "在 Russell-Saunders 原子谱项符号模型中，对 d² 支壳层谱项列表应用 Hund 规则所选出的基态能级为 ³F₂（L = 3、2S = 2、2J = 4）。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TermSymbols.pTwo_microstates": {
+    "en": "In the Russell-Saunders atomic term-symbol model, the sum of the dimensions of all terms in the p² term list equals the number of antisymmetric two-electron microstates in a p subshell.",
+    "zh": "在 Russell-Saunders 原子谱项符号模型中，p² 谱项列表中各谱项维数之和等于 p 支壳层双电子反对称微观态的总数。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TermSymbols.pThree_microstates": {
+    "en": "In the Russell-Saunders atomic term-symbol model, the sum of the dimensions of all terms in the p³ term list equals the number of antisymmetric three-electron microstates in a p subshell.",
+    "zh": "在 Russell-Saunders 原子谱项符号模型中，p³ 谱项列表中各谱项维数之和等于 p 支壳层三电子反对称微观态的总数。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TermSymbols.dTwo_microstates": {
+    "en": "In the Russell-Saunders atomic term-symbol model, the sum of the dimensions of all terms in the d² term list equals the number of antisymmetric two-electron microstates in a d subshell.",
+    "zh": "在 Russell-Saunders 原子谱项符号模型中，d² 谱项列表中各谱项维数之和等于 d 支壳层双电子反对称微观态的总数。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TermSymbols.totalCasimir_expansion": {
+    "en": "In the Russell-Saunders atomic term-symbol model, for any ring-valued Cartesian operator triples X and Y whose components commute on each axis, the squared sum (X + Y)·(X + Y) equals X·X + Y·Y + 2(X·Y).",
+    "zh": "在 Russell-Saunders 原子谱项符号模型中，对于在每个笛卡尔分量上彼此对易的环值三元算符 X 与 Y，总平方收缩 (X + Y)·(X + Y) 等于 X·X + Y·Y + 2(X·Y)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TermSymbols.spinOrbitEnergy_eigenstate": {
+    "en": "In the Russell-Saunders atomic term-symbol model, if componentwise commuting orbital and spin endomorphisms X and Y share a joint Casimir eigenstate v with eigenvalues L(L + 1), S(S + 1), and J(J + 1), then the spin-orbit operator A(X·Y) scales v by the first-order spin-orbit energy shift (A / 2)(J(J + 1) − L(L + 1) − S(S + 1)).",
+    "zh": "在 Russell-Saunders 原子谱项符号模型中，若按分量对易的轨道与自旋线性算符 X、Y 存在共同的 Casimir 本征态 v，其本征值分别为 L(L + 1)、S(S + 1) 与 J(J + 1)，则自旋-轨道耦合算符 A(X·Y) 作用于 v 仅将其数乘一阶自旋-轨道能移 (A / 2)(J(J + 1) − L(L + 1) − S(S + 1))。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TermSymbols.lande_interval": {
+    "en": "In the Russell-Saunders atomic term-symbol model, for any coupling constant A, term t, and adjacent doubled total angular momenta satisfying upper = lower + 2, the spin-orbit energy spacing equals A times the larger J (upper / 2), expressing the Landé interval rule.",
+    "zh": "在 Russell-Saunders 原子谱项符号模型中，对任意耦合常数 A、谱项 t 以及满足 upper = lower + 2 的相邻二倍总角动量，两能级的自旋-轨道能级间隔等于 A 乘以较大的 J（即 upper / 2），此即 Landé 间隔规则。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TermSymbols.spinOrbit_barycenter": {
+    "en": "In the Russell-Saunders atomic term-symbol model, for any coupling constant A and term t, the degeneracy-weighted sum of the first-order spin-orbit energy shifts (2J + 1) times spinOrbitEnergy over all allowed levels of t vanishes identically.",
+    "zh": "在 Russell-Saunders 原子谱项符号模型中，对任意耦合常数 A 与谱项 t，在 t 的全部允许能级上按简并度 2J + 1 加权的一阶自旋-轨道能移之和恒为零。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TermSymbols.ionizationThreshold_centroid": {
+    "en": "Under the Koopmans frozen-orbital ionization ModelAssumptions combined with the Russell-Saunders atomic term-symbol model, the degeneracy-weighted mean of the spin-orbit-split cation ionization thresholds over all allowed levels of a term t equals the negative HOMO orbital energy.",
+    "zh": "在 Koopmans 冻结轨道电离 ModelAssumptions 与 Russell-Saunders 原子谱项符号模型的结合下，对谱项 t 全部允许能级的自旋-轨道分裂阳离子电离阈值按简并度加权求平均，所得重心等于最高占据轨道能量的相反数。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy.anisotropy_eq_zero_iff": {
+    "en": "In the steady-state fluorescence anisotropy model, whenever the total emission denominator p + 2s is nonzero, the fluorescence anisotropy (p − s) / (p + 2s) equals zero if and only if the parallel and perpendicular intensities p and s are equal.",
+    "zh": "在稳态荧光各向异性模型中，只要总发射强度分母 p + 2s 非零，荧光各向异性 (p − s) / (p + 2s) 等于零当且仅当平行与垂直偏振强度 p 与 s 相等。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy.anisotropy_bounds": {
+    "en": "In the steady-state fluorescence anisotropy model, for any nonnegative parallel and perpendicular intensities p and s that are not both zero, the fluorescence anisotropy lies in the closed interval from −1/2 to 1 inclusive.",
+    "zh": "在稳态荧光各向异性模型中，对任意非负且不同时为零的平行与垂直偏振强度 p 和 s，荧光各向异性取值落在闭区间 [−1/2, 1] 内。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy.azimuth_cos_sq_mean": {
+    "en": "In the steady-state fluorescence anisotropy photoselection model, the azimuthal average of cos²φ over the full circle from 0 to 2π equals 1/2.",
+    "zh": "在稳态荧光各向异性光选择模型中，cos²φ 在全周方位角区间 0 到 2π 上的平均值等于 1/2。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy.azimuth_projection_mean": {
+    "en": "In the steady-state fluorescence anisotropy photoselection model, for any real axial and transverse coefficients a and b, the azimuthal average of (a + b cos φ)² over 0 to 2π equals a² + b² / 2.",
+    "zh": "在稳态荧光各向异性光选择模型中，对任意实系数 a 和 b，(a + b cos φ)² 在方位角区间 0 到 2π 上的平均值等于 a² + b² / 2。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy.parallel_polar_integral": {
+    "en": "In the steady-state fluorescence anisotropy photoselection model, the polar integral of cos⁴θ sin θ from 0 to π giving the parallel emission channel for collinear dipoles equals 2/5.",
+    "zh": "在稳态荧光各向异性光选择模型中，对应共线跃迁偶极矩平行发射通道的极角积分 ∫₀^π cos⁴θ sin θ dθ 等于 2/5。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy.perpendicular_polar_integral": {
+    "en": "In the steady-state fluorescence anisotropy photoselection model, the polar integral of (1/2) cos²θ sin³θ from 0 to π giving one azimuthally averaged transverse emission channel equals 2/15.",
+    "zh": "在稳态荧光各向异性光选择模型中，对应经方位角平均后的单个横向发射通道的极角积分 ∫₀^π (1/2) cos²θ sin³θ dθ 等于 2/15。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy.collinear_anisotropy": {
+    "en": "In the steady-state fluorescence anisotropy photoselection model, evaluating the anisotropy formula on the parallel and perpendicular polar integrals for collinear absorption and emission dipoles yields 2/5.",
+    "zh": "在稳态荧光各向异性光选择模型中，将共线吸收与发射偶极矩的平行与垂直极角积分代入各向异性公式，得到稳态极限各向异性值为 2/5。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy.parallelEmission_eq": {
+    "en": "In the steady-state fluorescence anisotropy photoselection model, for any fixed angle β between absorption and emission dipoles, the photoselected parallel emission intensity equals (2/5) cos²β + (2/15) sin²β.",
+    "zh": "在稳态荧光各向异性光选择模型中，对吸收与发射偶极矩间任意固定夹角 β，经光选择加权的平行发射强度等于 (2/5) cos²β + (2/15) sin²β。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy.soleillet_perrin": {
+    "en": "In the steady-state fluorescence anisotropy photoselection model, the fundamental limiting anisotropy for a fixed inter-dipole angle β satisfies the Soleillet-Perrin formula (3 cos²β − 1) / 5.",
+    "zh": "在稳态荧光各向异性光选择模型中，固定偶极夹角 β 对应的极限基元各向异性满足 Soleillet-Perrin 公式 (3 cos²β − 1) / 5。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy.limitingAnisotropy_zero_angle": {
+    "en": "In the steady-state fluorescence anisotropy photoselection model, when the angle β between absorption and emission dipoles is 0, the limiting anisotropy equals 2/5.",
+    "zh": "在稳态荧光各向异性光选择模型中，当吸收与发射偶极矩夹角 β 为 0 时，极限各向异性等于 2/5。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy.limitingAnisotropy_right_angle": {
+    "en": "In the steady-state fluorescence anisotropy photoselection model, when the angle β between absorption and emission dipoles is π/2, the limiting anisotropy equals −1/5.",
+    "zh": "在稳态荧光各向异性光选择模型中，当吸收与发射偶极矩夹角 β 为 π/2 时，极限各向异性等于 −1/5。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy.limitingAnisotropy_magic_angle": {
+    "en": "In the steady-state fluorescence anisotropy photoselection model, whenever an inter-dipole angle β satisfies the magic-angle condition cos²β = 1/3, the limiting anisotropy equals zero.",
+    "zh": "在稳态荧光各向异性光选择模型中，当偶极夹角 β 满足魔角条件 cos²β = 1/3 时，极限各向异性等于零。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy.intensity_integral": {
+    "en": "In the steady-state fluorescence anisotropy relaxation model, for any initial amplitude I₀ and strictly positive fluorescence lifetime τ, the time integral of the single-exponential decay I₀ exp(−t / τ) over (0, +∞) equals I₀ τ.",
+    "zh": "在稳态荧光各向异性弛豫模型中，对任意初始幅值 I₀ 与严格为正的荧光寿命 τ，单指数衰减 I₀ exp(−t / τ) 在 (0, +∞) 上的时间积分等于 I₀ τ。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy.weighted_integral": {
+    "en": "In the steady-state fluorescence anisotropy relaxation model, for any amplitudes I₀ and r₀ and strictly positive lifetime τ and rotational correlation time θ, the integral of the intensity-weighted anisotropy decay over (0, +∞) equals I₀ r₀ / (τ⁻¹ + θ⁻¹).",
+    "zh": "在稳态荧光各向异性弛豫模型中，对任意幅值 I₀、r₀ 以及严格为正的荧光寿命 τ 与旋转相关时间 θ，强度加权各向异性衰减在 (0, +∞) 上的积分等于 I₀ r₀ / (τ⁻¹ + θ⁻¹)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy.perrin_equation": {
+    "en": "In the steady-state fluorescence anisotropy relaxation model, for strictly positive initial intensity I₀, lifetime τ, and rotational correlation time θ and any limiting anisotropy r₀, the steady-state anisotropy of single-exponential intensity and anisotropy decays satisfies the Perrin equation r₀ / (1 + τ / θ).",
+    "zh": "在稳态荧光各向异性弛豫模型中，对严格为正的初始强度 I₀、荧光寿命 τ、旋转相关时间 θ 及任意极限各向异性 r₀，单指数强度与各向异性衰减对应的稳态各向异性满足 Perrin 方程 r₀ / (1 + τ / θ)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy.modelAssumptions_bridge": {
+    "en": "Under the fluorescence anisotropy ModelAssumptions stating that I and r agree on (0, +∞) with single-exponential decays having strictly positive I₀, τ, and θ, the steady-state anisotropy equals r₀ / (1 + τ / θ).",
+    "zh": "在荧光各向异性 ModelAssumptions（即 I 与 r 在 (0, +∞) 上遵循具有严格为正的 I₀、τ、θ 的单指数衰减规律）下，稳态各向异性等于 r₀ / (1 + τ / θ)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy.linear_perrin_plot": {
+    "en": "In the steady-state fluorescence anisotropy relaxation model, for strictly positive I₀, τ, and θ and nonzero limiting anisotropy r₀, the reciprocal steady-state anisotropy equals (1 / r₀)(1 + τ / θ), giving the linear Perrin plot.",
+    "zh": "在稳态荧光各向异性弛豫模型中，对严格为正的 I₀、τ、θ 以及非零极限各向异性 r₀，稳态各向异性的倒数等于 (1 / r₀)(1 + τ / θ)，即线性 Perrin 图关系。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy.rotor_perrin": {
+    "en": "In the spherical-rotor fluorescence anisotropy model using the Boltzmann constant k_B from EinsteinCoefficients.ModelAssumptions, for strictly positive τ, viscosity η, hydrodynamic volume V, and temperature T and any r₀, the rotor steady-state anisotropy equals r₀ / (1 + τ k_B T / (η V)).",
+    "zh": "在采用 EinsteinCoefficients.ModelAssumptions 中 Boltzmann 常数 k_B 的球形转子荧光各向异性模型中，对严格为正的 τ、黏度 η、流体力学体积 V、温度 T 及任意 r₀，球形转子的稳态各向异性等于 r₀ / (1 + τ k_B T / (η V))。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy.viscosity_strictMonoOn": {
+    "en": "In the spherical-rotor fluorescence anisotropy model with EinsteinCoefficients.ModelAssumptions, when r₀, τ, V, and T are strictly positive, the steady-state anisotropy is strictly increasing as a function of viscosity η on the open interval (0, +∞).",
+    "zh": "在结合 EinsteinCoefficients.ModelAssumptions 的球形转子荧光各向异性模型中，当 r₀、τ、V、T 均严格为正时，稳态各向异性在开区间 (0, +∞) 上关于黏度 η 严格单调递增。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy.volume_strictMonoOn": {
+    "en": "In the spherical-rotor fluorescence anisotropy model with EinsteinCoefficients.ModelAssumptions, when r₀, τ, η, and T are strictly positive, the steady-state anisotropy is strictly increasing as a function of hydrodynamic volume V on (0, +∞).",
+    "zh": "在结合 EinsteinCoefficients.ModelAssumptions 的球形转子荧光各向异性模型中，当 r₀、τ、η、T 均严格为正时，稳态各向异性在开区间 (0, +∞) 上关于流体力学体积 V 严格单调递增。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy.temperature_strictAntiOn": {
+    "en": "In the spherical-rotor fluorescence anisotropy model with EinsteinCoefficients.ModelAssumptions, when r₀, τ, η, and V are strictly positive, the steady-state anisotropy is strictly decreasing as a function of absolute temperature T on (0, +∞).",
+    "zh": "在结合 EinsteinCoefficients.ModelAssumptions 的球形转子荧光各向异性模型中，当 r₀、τ、η、V 均严格为正时，稳态各向异性在开区间 (0, +∞) 上关于绝对温度 T 严格单调递减。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy.lifetime_strictAntiOn": {
+    "en": "In the spherical-rotor fluorescence anisotropy model with EinsteinCoefficients.ModelAssumptions, when r₀, η, V, and T are strictly positive, the steady-state anisotropy is strictly decreasing as a function of fluorescence lifetime τ on (0, +∞).",
+    "zh": "在结合 EinsteinCoefficients.ModelAssumptions 的球形转子荧光各向异性模型中，当 r₀、η、V、T 均严格为正时，稳态各向异性在开区间 (0, +∞) 上关于荧光寿命 τ 严格单调递减。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy.rigid_limit": {
+    "en": "In the spherical-rotor fluorescence anisotropy model with EinsteinCoefficients.ModelAssumptions, for strictly positive τ, V, and T and any r₀, the steady-state anisotropy converges to the limiting anisotropy r₀ as viscosity η tends to +∞.",
+    "zh": "在结合 EinsteinCoefficients.ModelAssumptions 的球形转子荧光各向异性模型中，对严格为正的 τ、V、T 及任意 r₀，当黏度 η 趋于 +∞ 时，稳态各向异性收敛至极限各向异性 r₀。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy.fast_tumbling_limit": {
+    "en": "In the spherical-rotor fluorescence anisotropy model with EinsteinCoefficients.ModelAssumptions, for strictly positive τ, V, and T and any r₀, the steady-state anisotropy converges to 0 as viscosity η approaches 0 from above.",
+    "zh": "在结合 EinsteinCoefficients.ModelAssumptions 的球形转子荧光各向异性模型中，对严格为正的 τ、V、T 及任意 r₀，当黏度 η 从右侧趋于 0 时，稳态各向异性收敛至 0。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FluorescenceAnisotropy.modelAssumptions_nonempty": {
+    "en": "The steady-state fluorescence anisotropy ModelAssumptions predicate is satisfiable, witnessed by unit-lifetime single-exponential intensity decay with I₀ = 1 and anisotropy decay with r₀ = 2/5.",
+    "zh": "稳态荧光各向异性模型中的 ModelAssumptions 非空可满足，可由初始强度 I₀ = 1、极限各向异性 r₀ = 2/5 且时间常数均为 1 的单指数衰减实现。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.stokes_frequency": {
+    "en": "In the harmonic Placzek Raman scattering model with strictly positive ℏ, energy conservation for an upward vibrational transition from v to v + 1 holds if and only if the scattered angular frequency equals laser − ω.",
+    "zh": "在 ℏ 严格为正的简谐 Placzek 拉曼散射模型中，从振动态 v 跃迁至 v + 1 的能量守恒成立当且仅当散射光角频率等于 laser − ω。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.antiStokes_frequency": {
+    "en": "In the harmonic Placzek Raman scattering model with strictly positive ℏ, energy conservation for a downward vibrational transition from v + 1 to v holds if and only if the scattered angular frequency equals laser + ω.",
+    "zh": "在 ℏ 严格为正的简谐 Placzek 拉曼散射模型中，从振动态 v + 1 跃迁至 v 的能量守恒成立当且仅当散射光角频率等于 laser + ω。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.rayleigh_frequency": {
+    "en": "In the harmonic Placzek Raman scattering model with strictly positive ℏ, energy conservation for an elastic vibrational transition from v to v holds if and only if the scattered angular frequency equals the incident laser angular frequency.",
+    "zh": "在 ℏ 严格为正的简谐 Placzek 拉曼散射模型中，从振动态 v 到 v 的弹性跃迁能量守恒成立当且仅当散射光角频率等于入射激光角频率。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.raman_shift": {
+    "en": "In the harmonic Placzek Raman scattering model with strictly positive ℏ and nonnegative vibrational angular frequency ω, any energy-conserving Stokes or anti-Stokes transition between adjacent levels v and v + 1 produces an absolute angular-frequency shift |scattered − laser| equal to ω.",
+    "zh": "在 ℏ 严格为正且振动角频率 ω 非负的简谐 Placzek 拉曼散射模型中，相邻能级 v 与 v + 1 之间任意满足能量守恒的 Stokes 或反 Stokes 跃迁所产生的绝对角频率位移 |scattered − laser| 均等于 ω。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.shift_independent_of_laser": {
+    "en": "In the harmonic Placzek Raman scattering model with strictly positive ℏ and nonnegative ω, any two energy-conserving Stokes or anti-Stokes transitions of the same mode driven by possibly different lasers l₁ and l₂ yield the same absolute angular-frequency shift |s₁ − l₁| = |s₂ − l₂|.",
+    "zh": "在 ℏ 严格为正且 ω 非负的简谐 Placzek 拉曼散射模型中，同一振动模在不同激光角频率 l₁ 与 l₂ 激发下各自任意满足能量守恒的 Stokes 或反 Stokes 跃迁具有相同的绝对角频率位移 |s₁ − l₁| = |s₂ − l₂|。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.stokes_wavenumber_shift": {
+    "en": "In the harmonic Placzek Raman scattering model with strictly positive ℏ and any speed of light c, an energy-conserving Stokes transition from v to v + 1 gives a wavenumber shift wavenumber(laser) − wavenumber(scattered) equal to wavenumber(ω).",
+    "zh": "在 ℏ 严格为正且光速参数为 c 的简谐 Placzek 拉曼散射模型中，从 v 到 v + 1 的能量守恒 Stokes 跃迁满足波数差 wavenumber(laser) − wavenumber(scattered) 等于 wavenumber(ω)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.normal_mode_shift_sq": {
+    "en": "In the harmonic Placzek Raman scattering model coupled to vibrational normal modes with strictly positive masses and a positive semidefinite force-constant matrix F, the squared angular-frequency shift |scattered − laser|² of an energy-conserving adjacent transition of mode k equals the quadratic form of F evaluated on the k-th mass-normalized normal-mode displacement vector.",
+    "zh": "在结合正质量与半正定力常数矩阵 F 的振动简正模简谐 Placzek 拉曼散射模型中，第 k 个简正模任意能量守恒相邻跃迁的角频率位移平方 |scattered − laser|² 等于矩阵 F 在第 k 个质量归一化简正模位移向量上的二次型值。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.placzek_remainder": {
+    "en": "In the harmonic Placzek Raman scattering model, if the polarizability α is differentiable at equilibrium Q = 0, then the remainder α(Q) − placzek(α, Q) discarded by the first-order Taylor expansion is little-o of Q as Q approaches 0.",
+    "zh": "在简谐 Placzek 拉曼散射模型中，若极化率函数 α 在平衡位置 Q = 0 处可微，则一阶泰勒展开所舍弃的余项 α(Q) − placzek(α, Q) 在 Q 趋近于 0 时是 Q 的高阶无穷小。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.induced_dipole_sidebands": {
+    "en": "In the classical Placzek Raman scattering model, multiplying the linearized polarizability at harmonic displacement Q₀ cos(ωt) by the driving field E₀ cos(laser t) yields a Rayleigh term at angular frequency laser plus Stokes and anti-Stokes sidebands at laser − ω and laser + ω with common amplitude (1/2) α'(0) Q₀ E₀.",
+    "zh": "在经典 Placzek 拉曼散射模型中，简谐位移 Q₀ cos(ωt) 处的线性化极化率与入射电场 E₀ cos(laser t) 相乘，展开为角频率为 laser 的瑞利项以及角频率分别为 laser − ω 与 laser + ω、公共振幅为 (1/2) α'(0) Q₀ E₀ 的 Stokes 与反 Stokes 边带。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.sideband_nonzero_iff": {
+    "en": "In the classical Placzek Raman scattering model with nonzero vibrational amplitude Q₀ and nonzero electric field amplitude E₀, the classical Raman sideband coefficient (1/2) α'(0) Q₀ E₀ is nonzero if and only if the equilibrium polarizability derivative α'(0) is nonzero.",
+    "zh": "在振动振幅 Q₀ 与电场振幅 E₀ 均非零的经典 Placzek 拉曼散射模型中，经典拉曼边带系数 (1/2) α'(0) Q₀ E₀ 非零当且仅当平衡位置处的极化率导数 α'(0) 非零。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.adjacent_coordinate_elements": {
+    "en": "In the quantum harmonic Placzek Raman scattering model with zero-point displacement scale q, both adjacent vibrational coordinate matrix elements between levels v and v + 1 equal q √(v + 1).",
+    "zh": "在零点位移标度为 q 的量子简谐 Placzek 拉曼散射模型中，相邻振动能级 v 与 v + 1 之间的两个正向与逆向坐标矩阵元均等于 q √(v + 1)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.adjacent_polarizability_elements": {
+    "en": "In the quantum harmonic Placzek Raman scattering model, both adjacent polarizability matrix elements between vibrational levels v and v + 1 equal the equilibrium derivative α'(0) times the corresponding adjacent coordinate matrix element.",
+    "zh": "在量子简谐 Placzek 拉曼散射模型中，相邻振动能级 v 与 v + 1 之间的两个极化率矩阵元均等于平衡位置导数 α'(0) 与相应坐标矩阵元的乘积。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.raman_active_iff": {
+    "en": "In the quantum harmonic Placzek Raman scattering model with strictly positive zero-point displacement q, each of the two adjacent polarizability transition matrix elements between v and v + 1 is nonzero if and only if the equilibrium polarizability derivative α'(0) is nonzero.",
+    "zh": "在零点位移标度 q 严格为正的量子简谐 Placzek 拉曼散射模型中，相邻能级 v 与 v + 1 之间的上跃迁与下跃迁极化率矩阵元各自非零，均当且仅当平衡位置极化率导数 α'(0) 非零。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.adjacent_line_strength": {
+    "en": "In the quantum harmonic Placzek Raman scattering model, the squared polarizability matrix elements for both the v to v + 1 and v + 1 to v transitions equal (α'(0) q)² (v + 1).",
+    "zh": "在量子简谐 Placzek 拉曼散射模型中，v 到 v + 1 与 v + 1 到 v 两个相邻跃迁的极化率矩阵元平方均等于 (α'(0) q)² (v + 1)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.centrosymmetric_mutual_exclusion": {
+    "en": "In the Placzek Raman scattering model for a centrosymmetric molecule where polarizability α(g, u) is even in the ungerade coordinate u and dipole moment μ(g, u) is odd in u, the polarizability derivative and adjacent Raman matrix elements along u vanish at equilibrium and the dipole derivative along the gerade coordinate g also vanishes at equilibrium.",
+    "zh": "在中心对称分子的 Placzek 拉曼散射模型中，若极化率 α(g, u) 关于奇宇称坐标 u 为偶函数而偶极矩 μ(g, u) 关于 u 为奇函数，则沿 u 方向的平衡极化率导数与相邻拉曼矩阵元均为零，且沿偶宇称坐标 g 方向的平衡偶极矩导数亦为零（互斥规则）。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.population_geometric": {
+    "en": "Under the thermal RamanScattering.ModelAssumptions M, the thermal vibrational population of level v at temperature T equals the geometric distribution (1 − thermalFactor(M, T)) times thermalFactor(M, T) raised to the power v.",
+    "zh": "在热平衡拉曼散射 ModelAssumptions M 下，温度 T 时第 v 振动能级的热布居数等于几何分布 (1 − thermalFactor(M, T)) 乘以 thermalFactor(M, T) 的 v 次幂。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.population_normalized": {
+    "en": "Under the thermal RamanScattering.ModelAssumptions M at any strictly positive temperature T, the infinite series of thermal vibrational populations over all levels v sums to 1.",
+    "zh": "在热平衡拉曼散射 ModelAssumptions M 与任意严格为正的温度 T 下，对所有振动能级 v 的热布居数求无穷级数和等于 1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.adjacent_population_ratio": {
+    "en": "Under the thermal RamanScattering.ModelAssumptions M at any strictly positive temperature T, the population ratio between adjacent vibrational levels v + 1 and v equals the Boltzmann factor exp(−ℏω / (k_B T)).",
+    "zh": "在热平衡拉曼散射 ModelAssumptions M 与任意严格为正的温度 T 下，相邻振动能级 v + 1 与 v 的布居数之比等于 Boltzmann 因子 exp(−ℏω / (k_B T))。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.stokes_intensity_pos": {
+    "en": "Under the thermal RamanScattering.ModelAssumptions M at any strictly positive temperature T, the thermally summed Stokes line strength is strictly positive.",
+    "zh": "在热平衡拉曼散射 ModelAssumptions M 与任意严格为正的温度 T 下，按热布居求和的 Stokes 谱线强度严格为正。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.intensity_ratio": {
+    "en": "Under the thermal RamanScattering.ModelAssumptions M at any strictly positive temperature T, the ratio of thermally summed anti-Stokes to Stokes line strengths equals exp(−ℏω / (k_B T)).",
+    "zh": "在热平衡拉曼散射 ModelAssumptions M 与任意严格为正的温度 T 下，经热布居求和的反 Stokes 与 Stokes 谱线强度之比等于 exp(−ℏω / (k_B T))。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.matrix_element_intensity_ratio": {
+    "en": "Under the thermal RamanScattering.ModelAssumptions M with strictly positive zero-point displacement q, nonzero equilibrium polarizability derivative α'(0), and strictly positive temperature T, the ratio of population-weighted squared polarizability matrix elements for anti-Stokes versus Stokes transitions equals exp(−ℏω / (k_B T)).",
+    "zh": "在热平衡拉曼散射 ModelAssumptions M 下，当零点位移 q 严格为正、平衡极化率导数 α'(0) 非零且温度 T 严格为正时，反 Stokes 与 Stokes 跃迁按热布居加权的极化率矩阵元平方无穷和之比等于 exp(−ℏω / (k_B T))。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.antiStokes_lt_stokes": {
+    "en": "Under the thermal RamanScattering.ModelAssumptions M at any strictly positive temperature T, the thermally summed anti-Stokes line strength is strictly less than the Stokes line strength.",
+    "zh": "在热平衡拉曼散射 ModelAssumptions M 与任意严格为正的温度 T 下，经热布居求和的反 Stokes 谱线强度严格小于 Stokes 谱线强度。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.radiated_intensity_ratio": {
+    "en": "Under the thermal RamanScattering.ModelAssumptions M at strictly positive temperature T with incident laser angular frequency strictly greater than ω and energy-conserving Stokes and anti-Stokes frequencies s and a, the ratio of radiated dipole powers equals ((laser + ω) / (laser − ω))⁴ exp(−ℏω / (k_B T)).",
+    "zh": "在热平衡拉曼散射 ModelAssumptions M 下，当温度 T 严格为正、入射激光角频率严格大于 ω 且 s 与 a 分别为满足能量守恒的 Stokes 与反 Stokes 散射角频率时，反 Stokes 与 Stokes 辐射偶极功率之比等于 ((laser + ω) / (laser − ω))⁴ exp(−ℏω / (k_B T))。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.intensity_ratio_strictMonoOn": {
+    "en": "Under the thermal RamanScattering.ModelAssumptions M, the anti-Stokes to Stokes line-strength ratio is strictly increasing as a function of absolute temperature T on the open interval (0, +∞).",
+    "zh": "在热平衡拉曼散射 ModelAssumptions M 下，反 Stokes 与 Stokes 谱线强度之比在开区间 (0, +∞) 上关于绝对温度 T 严格单调递增。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.intensity_ratio_tendsto_zero": {
+    "en": "Under the thermal RamanScattering.ModelAssumptions M, the anti-Stokes to Stokes line-strength ratio converges to 0 as absolute temperature T approaches 0 from above.",
+    "zh": "在热平衡拉曼散射 ModelAssumptions M 下，当绝对温度 T 从右侧趋于 0 时，反 Stokes 与 Stokes 谱线强度之比收敛至 0。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.intensity_ratio_tendsto_one": {
+    "en": "Under the thermal RamanScattering.ModelAssumptions M, the anti-Stokes to Stokes line-strength ratio converges to 1 as absolute temperature T tends to +∞.",
+    "zh": "在热平衡拉曼散射 ModelAssumptions M 下，当绝对温度 T 趋于 +∞ 时，反 Stokes 与 Stokes 谱线强度之比收敛至 1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.modelAssumptions_nonempty": {
+    "en": "The thermal RamanScattering.ModelAssumptions structure is nonempty, confirming that positive ℏ, vibrational frequency ω, and Boltzmann constant k_B are jointly satisfiable.",
+    "zh": "热平衡拉曼散射模型中的 ModelAssumptions 结构非空，表明正的 ℏ、振动角频率 ω 与 Boltzmann 常数 k_B 可同时满足。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FranckCondon.condon_factorization": {
+    "en": "In the Born-Oppenheimer Franck-Condon transition model, the vibronic transition dipole matrix element between product states factors as the electronic dipole integral over electronic coordinates times the vibrational inner product of χf and χi.",
+    "zh": "在 Born-Oppenheimer Franck-Condon 跃迁模型中，电子-振动乘积态之间的跃迁偶极矩阵元分解为电子坐标上的电子偶极积分与振动波函数 χf、χi 的内积之乘积。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FranckCondon.condon_probability": {
+    "en": "In the Born-Oppenheimer Franck-Condon transition model, the squared norm of the vibronic transition dipole equals the squared norm of the electronic dipole integral multiplied by the Franck-Condon factor |inner(χf, χi)|².",
+    "zh": "在 Born-Oppenheimer Franck-Condon 跃迁模型中，电子-振动跃迁偶极矩模平方等于电子偶极积分模平方与 Franck-Condon 因子 |inner(χf, χi)|² 的乘积。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FranckCondon.factor_sum_rule": {
+    "en": "In the Franck-Condon vibrational overlap model, for any Hilbert basis b of a complex inner-product space and any unit-norm initial vibrational state χ, the Franck-Condon factors summed over all final basis states b(j) equal 1.",
+    "zh": "在 Franck-Condon 振动重叠模型中，对复内积空间的任意 Hilbert 基 b 及任意单位范数初始振动态 χ，对全部末态基函数 b(j) 的 Franck-Condon 因子求无穷和等于 1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FranckCondon.displacement_sq": {
+    "en": "In the displaced equal-frequency harmonic Franck-Condon oscillator model, the square of the dimensionless displacement parameter equals the Huang-Rhys factor S = m ω d² / (2 ℏ).",
+    "zh": "在等频率位移简谐振子 Franck-Condon 模型中，无量纲位移参数的平方等于 Huang-Rhys 因子 S = m ω d² / (2 ℏ)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FranckCondon.huangRhys_nonneg": {
+    "en": "In the displaced equal-frequency harmonic Franck-Condon oscillator model, the Huang-Rhys factor for any oscillator o and equilibrium shift d is nonnegative.",
+    "zh": "在等频率位移简谐振子 Franck-Condon 模型中，任意振子 o 与平衡位置偏移 d 对应的 Huang-Rhys 因子非负。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FranckCondon.ladderCoeff_eq": {
+    "en": "In the displaced harmonic Franck-Condon oscillator model, the recursively defined unnormalized number-basis coefficient ladderCoeff(α, n) has the closed form αⁿ / √(n!).",
+    "zh": "在位移简谐振子 Franck-Condon 模型中，由递推定义的未归一化粒子数基系数 ladderCoeff(α, n) 具有显式表达式 αⁿ / √(n!)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FranckCondon.displacedVacuum_norm": {
+    "en": "In the displaced harmonic Franck-Condon oscillator model, the displaced vacuum coherent state displacedVacuum(α) has unit ℓ² norm for every real displacement α.",
+    "zh": "在位移简谐振子 Franck-Condon 模型中，对任意实位移参数 α，位移真空相干态 displacedVacuum(α) 的 ℓ² 范数等于 1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FranckCondon.displacedVacuum_coeff": {
+    "en": "In the displaced harmonic Franck-Condon oscillator model, the n-th final number-basis coefficient of the displaced vacuum state equals exp(−α² / 2) αⁿ / √(n!).",
+    "zh": "在位移简谐振子 Franck-Condon 模型中，位移真空态在末态粒子数基下的第 n 个展开系数等于 exp(−α² / 2) αⁿ / √(n!)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FranckCondon.displacedVacuum_lowering": {
+    "en": "In the displaced harmonic Franck-Condon oscillator model, the displaced vacuum coefficients satisfy √(n + 1) c(n + 1) = α c(n) for every natural number n, showing that the displaced vacuum is an eigenstate of the final lowering operator with eigenvalue α.",
+    "zh": "在位移简谐振子 Franck-Condon 模型中，位移真空态系数对任意自然数 n 满足 √(n + 1) c(n + 1) = α c(n)，表明位移真空态是末态湮灭算符本征值为 α 的本征态。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FranckCondon.numberState_norm": {
+    "en": "In the displaced harmonic Franck-Condon oscillator model, each final harmonic number state numberState(k) has unit ℓ² norm.",
+    "zh": "在位移简谐振子 Franck-Condon 模型中，每个末态简谐振子粒子数态 numberState(k) 的 ℓ² 范数等于 1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FranckCondon.numberState_eigenenergy": {
+    "en": "In the displaced harmonic Franck-Condon oscillator model, the final harmonic Hamiltonian ℏω(a†a + 1/2) acts diagonally on each number state numberState(k) with eigenvalue ℏω(k + 1/2).",
+    "zh": "在位移简谐振子 Franck-Condon 模型中，末态势阱的简谐哈密顿量 ℏω(a†a + 1/2) 对角作用于粒子数态 numberState(k)，本征值为 ℏω(k + 1/2)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FranckCondon.initialLowering_eq": {
+    "en": "In the displaced harmonic Franck-Condon oscillator model, the annihilation operator of the initial well shifted by d acts on any final-basis coefficient sequence c as the final lowering operator minus displacement(o, d) times c.",
+    "zh": "在位移简谐振子 Franck-Condon 模型中，偏移 d 处初态势阱的湮灭算符作用于任意末态基系数序列 c，等于末态湮灭算符减去 displacement(o, d) 乘以 c。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FranckCondon.initialLowering_vacuum": {
+    "en": "In the displaced harmonic Franck-Condon oscillator model, the initial-well annihilation operator annihilates every component of the constructed displaced vacuum state at displacement(o, d).",
+    "zh": "在位移简谐振子 Franck-Condon 模型中，初态势阱湮灭算符将构造出的位于 displacement(o, d) 处的位移真空态各分量全部湮灭为零。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FranckCondon.displaced_oscillator_poisson": {
+    "en": "In the displaced equal-frequency harmonic Franck-Condon oscillator model, the ground-to-n Franck-Condon factor follows the Poisson distribution exp(−S) Sⁿ / n! with parameter equal to the Huang-Rhys factor S.",
+    "zh": "在等频率位移简谐振子 Franck-Condon 模型中，从初始基态到末态第 n 振动能级的 Franck-Condon 因子服从以 Huang-Rhys 因子 S 为参数的泊松分布 exp(−S) Sⁿ / n!。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FranckCondon.groundFactor_sum": {
+    "en": "In the displaced harmonic Franck-Condon oscillator model, the ground-to-n Franck-Condon factors summed over all natural numbers n equal 1 for every real displacement α.",
+    "zh": "在位移简谐振子 Franck-Condon 模型中，对任意实位移 α，基态到各末态能级 n 的 Franck-Condon 因子无穷和等于 1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FranckCondon.groundFactor_mean": {
+    "en": "In the displaced harmonic Franck-Condon oscillator model, the expected final vibrational quantum number weighted by the ground-to-n Franck-Condon factors equals α².",
+    "zh": "在位移简谐振子 Franck-Condon 模型中，按基态到第 n 能级 Franck-Condon 因子加权的末态振动量子数期望值等于 α²。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FranckCondon.groundFactor_variance": {
+    "en": "In the displaced harmonic Franck-Condon oscillator model, the variance of the final vibrational quantum number under the ground-to-n Franck-Condon distribution equals α².",
+    "zh": "在位移简谐振子 Franck-Condon 模型中，末态振动量子数在基态 Franck-Condon 分布下的方差等于 α²。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FranckCondon.mode_iff": {
+    "en": "In the displaced harmonic Franck-Condon oscillator model with strictly positive α², a final quantum number k maximizes the ground-to-n Franck-Condon factor over all n if and only if k ≤ α² and α² ≤ k + 1.",
+    "zh": "在 α² 严格为正的位移简谐振子 Franck-Condon 模型中，末态量子数 k 使基态 Franck-Condon 因子在全体 n 上达到最大值，当且仅当 k ≤ α² 且 α² ≤ k + 1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FranckCondon.floor_is_mode": {
+    "en": "In the displaced harmonic Franck-Condon oscillator model with strictly positive α², the floor ⌊α²⌋ attains the global maximum of the ground-to-n Franck-Condon factor over all natural numbers n.",
+    "zh": "在 α² 严格为正的位移简谐振子 Franck-Condon 模型中，下取整 ⌊α²⌋ 在所有自然数 n 上取得基态 Franck-Condon 因子的全局最大值。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FranckCondon.integer_modes": {
+    "en": "In the displaced harmonic Franck-Condon oscillator model, when α² equals a positive integer j + 1, a final quantum number k maximizes the ground-to-n Franck-Condon factor if and only if k = j or k = j + 1.",
+    "zh": "在位移简谐振子 Franck-Condon 模型中，当 α² 等于正整数 j + 1 时，末态量子数 k 取得基态 Franck-Condon 因子全局最大值当且仅当 k = j 或 k = j + 1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FranckCondon.vertical_energy": {
+    "en": "In the displaced harmonic Franck-Condon oscillator model, the product ℏω times the Huang-Rhys factor equals the classical vertical excitation energy (1/2) m ω² d² above the final potential minimum.",
+    "zh": "在位移简谐振子 Franck-Condon 模型中，ℏω 与 Huang-Rhys 因子的乘积等于末态势阱极小点之上的经典竖直激发能 (1/2) m ω² d²。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FranckCondon.vertical_turning_radius": {
+    "en": "In the displaced harmonic Franck-Condon oscillator model, the classical turning radius in the final well at the vertical excitation energy ℏωS equals |d|.",
+    "zh": "在位移简谐振子 Franck-Condon 模型中，末态势阱在竖直激发能 ℏωS 处的经典转折点半径等于 |d|。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.FranckCondon.modal_turning_radius_bound": {
+    "en": "In the displaced harmonic Franck-Condon oscillator model with strictly positive Huang-Rhys factor, the squared classical turning radius of any most probable discrete final level k differs from the squared equilibrium shift d² by at most the squared oscillator length ℏ / (m ω).",
+    "zh": "在 Huang-Rhys 因子严格为正的位移简谐振子 Franck-Condon 模型中，任意最概然离散末态能级 k 的经典转折点半径平方与平衡偏移平方 d² 之差的绝对值不超过振子特征长度平方 ℏ / (m ω)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoLevelRabi.hamiltonian_isHermitian": {
+    "en": "In the rotating-wave two-level Rabi oscillation model, the 2-by-2 rotating-frame Hamiltonian with any real drive frequency Ω and detuning Δ is Hermitian.",
+    "zh": "在旋转波近似二能级拉比振荡模型中，对任意实驱动频率 Ω 与失谐量 Δ，旋转坐标系下的 2×2 哈密顿矩阵均为厄米矩阵。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoLevelRabi.totalProbability_hasDerivAt": {
+    "en": "In the rotating-wave two-level Rabi oscillation model, for any solution c of the rotating-frame Schrödinger equation and any time t, the total Born probability |c₀(t)|² + |c₁(t)|² has time derivative 0 at t.",
+    "zh": "在旋转波近似二能级拉比振荡模型中，对旋转坐标系薛定谔方程的任意解 c 及任意时刻 t，总 Born 概率 |c₀(t)|² + |c₁(t)|² 在 t 处的时间导数为 0。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoLevelRabi.totalProbability_conserved": {
+    "en": "In the rotating-wave two-level Rabi oscillation model, any solution c of the rotating-frame Schrödinger equation has the same total probability at any two times t and s.",
+    "zh": "在旋转波近似二能级拉比振荡模型中，旋转坐标系薛定谔方程的任意解 c 在任意两个时刻 t 与 s 的总概率相等。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoLevelRabi.totalProbability_eq_one_of_normalized": {
+    "en": "In the rotating-wave two-level Rabi oscillation model, if a solution c of the rotating-frame Schrödinger equation has unit total probability at t = 0, then its total probability equals 1 at every time t.",
+    "zh": "在旋转波近似二能级拉比振荡模型中，若旋转坐标系薛定谔方程的解 c 在 t = 0 时刻总概率为 1，则在任意时刻 t 其总概率均为 1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoLevelRabi.totalProbability_eq_one": {
+    "en": "In the rotating-wave two-level Rabi oscillation model, any solution c of the ground-state initial value problem maintains total probability 1 at every time t.",
+    "zh": "在旋转波近似二能级拉比振荡模型中，基态初值问题的任意解 c 在任意时刻 t 的总概率恒等于 1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoLevelRabi.solution_unique": {
+    "en": "In the rotating-wave two-level Rabi oscillation model, any two solutions c and d of the rotating-frame Schrödinger equation that agree at t = 0 are identical at all times.",
+    "zh": "在旋转波近似二能级拉比振荡模型中，旋转坐标系薛定谔方程的任意两个解 c 与 d 若在 t = 0 时刻初值相同，则在所有时刻完全重合。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoLevelRabi.rabiState_groundIVP": {
+    "en": "In the rotating-wave two-level Rabi oscillation model, the explicit trigonometric trajectory rabiState(Ω, Δ) solves the ground-state initial value problem for all real Ω and Δ.",
+    "zh": "在旋转波近似二能级拉比振荡模型中，显式三角函数解轨道 rabiState(Ω, Δ) 对所有实参数 Ω 与 Δ 均满足基态初值问题。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoLevelRabi.groundIVP_iff_eq_rabiState": {
+    "en": "In the rotating-wave two-level Rabi oscillation model, a state trajectory c solves the ground-state initial value problem if and only if c equals the explicit trajectory rabiState(Ω, Δ).",
+    "zh": "在旋转波近似二能级拉比振荡模型中，态演化轨迹 c 是基态初值问题的解当且仅当 c 等于显式拉比轨道 rabiState(Ω, Δ)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoLevelRabi.excitedPopulation_eq": {
+    "en": "In the rotating-wave two-level Rabi oscillation model, for any solution c of the ground-state initial value problem and any time t, the excited-state population equals (Ω / Ω_eff)² sin²(Ω_eff t / 2), where Ω_eff = √(Ω² + Δ²).",
+    "zh": "在旋转波近似二能级拉比振荡模型中，对基态初值问题的任意解 c 及任意时刻 t，激发态布居数等于 (Ω / Ω_eff)² sin²(Ω_eff t / 2)，其中广义拉比频率 Ω_eff = √(Ω² + Δ²)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoLevelRabi.resonance_frequency": {
+    "en": "In the rotating-wave two-level Rabi oscillation model, for strictly positive drive frequency Ω and zero detuning, the generalized Rabi frequency effectiveFrequency(Ω, 0) equals Ω.",
+    "zh": "在旋转波近似二能级拉比振荡模型中，当驱动频率 Ω 严格为正且失谐量为零时，广义拉比频率 effectiveFrequency(Ω, 0) 等于 Ω。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoLevelRabi.resonance_population": {
+    "en": "In the rotating-wave two-level Rabi oscillation model, for strictly positive drive frequency Ω and any resonant (Δ = 0) ground-state solution c, the excited-state population at time t equals sin²(Ω t / 2).",
+    "zh": "在旋转波近似二能级拉比振荡模型中，对严格为正的驱动频率 Ω 及任意共振（Δ = 0）基态初值解 c，时刻 t 的激发态布居数等于 sin²(Ω t / 2)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoLevelRabi.resonance_pulses": {
+    "en": "In the rotating-wave two-level Rabi oscillation model, for strictly positive Ω and any resonant ground-state solution c, a π-pulse at t = π / Ω yields excited population 1, while a 2π-pulse at t = 2π / Ω yields excited population 0 and ground population 1.",
+    "zh": "在旋转波近似二能级拉比振荡模型中，对严格为正的 Ω 及任意共振基态初值解 c，时刻 t = π / Ω 的 π 脉冲使激发态布居数达到 1，而时刻 t = 2π / Ω 的 2π 脉冲使激发态布居数回到 0 且基态布居数恢复为 1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoLevelRabi.resonance_maximum": {
+    "en": "In the rotating-wave two-level Rabi oscillation model, for strictly positive Ω and any resonant ground-state solution c, 1 is the greatest element of the range of the excited-state population over all times.",
+    "zh": "在旋转波近似二能级拉比振荡模型中，对严格为正的 Ω 及任意共振基态初值解 c，1 是激发态布居数在全体时间上取值集合的最大元。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoLevelRabi.amplitude_eq_ratio_sq": {
+    "en": "In the rotating-wave two-level Rabi oscillation model, the Lorentzian detuning amplitude Ω² / (Ω² + Δ²) equals (Ω / effectiveFrequency(Ω, Δ))² for all real Ω and Δ.",
+    "zh": "在旋转波近似二能级拉比振荡模型中，对任意实数 Ω 与 Δ，洛伦兹失谐包络幅值 Ω² / (Ω² + Δ²) 等于 (Ω / effectiveFrequency(Ω, Δ))²。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoLevelRabi.frequency_lt_of_abs_detuning_lt": {
+    "en": "In the rotating-wave two-level Rabi oscillation model, if |Δ₁| is strictly less than |Δ₂|, then the generalized Rabi frequency at Δ₁ is strictly less than that at Δ₂.",
+    "zh": "在旋转波近似二能级拉比振荡模型中，若 |Δ₁| 严格小于 |Δ₂|，则失谐量为 Δ₁ 时的广义拉比频率严格小于失谐量为 Δ₂ 时的广义拉比频率。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoLevelRabi.amplitude_lt_of_abs_detuning_lt": {
+    "en": "In the rotating-wave two-level Rabi oscillation model with strictly positive Ω, if |Δ₁| is strictly less than |Δ₂|, then the Rabi oscillation amplitude at Δ₂ is strictly less than that at Δ₁.",
+    "zh": "在驱动频率 Ω 严格为正的旋转波近似二能级拉比振荡模型中，若 |Δ₁| 严格小于 |Δ₂|，则失谐量为 Δ₂ 时的拉比振荡幅值严格小于失谐量为 Δ₁ 时的幅值。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoLevelRabi.off_resonance_bounds": {
+    "en": "In the rotating-wave two-level Rabi oscillation model, whenever Ω is strictly positive and detuning Δ is nonzero, the generalized Rabi frequency is strictly greater than Ω and the oscillation amplitude is strictly less than 1.",
+    "zh": "在旋转波近似二能级拉比振荡模型中，只要驱动频率 Ω 严格为正且失谐量 Δ 非零，广义拉比频率严格大于 Ω 且振荡幅值严格小于 1。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoLevelRabi.amplitude_at_half_width": {
+    "en": "In the rotating-wave two-level Rabi oscillation model with strictly positive Ω, the Lorentzian oscillation amplitude equals 1/2 at both half-width detunings Δ = Ω and Δ = −Ω.",
+    "zh": "在驱动频率 Ω 严格为正的旋转波近似二能级拉比振荡模型中，洛伦兹振荡幅值在半高宽失谐点 Δ = Ω 与 Δ = −Ω 处均等于 1/2。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoLevelRabi.population_envelope": {
+    "en": "In the rotating-wave two-level Rabi oscillation model, for any ground-state solution c and any time t, the excited-state population is at most amplitude(Ω, Δ), and equals amplitude(Ω, Δ) whenever effectiveFrequency(Ω, Δ) · t = π.",
+    "zh": "在旋转波近似二能级拉比振荡模型中，对任意基态初值解 c 与任意时刻 t，激发态布居数不超过包络幅值 amplitude(Ω, Δ)，且当 effectiveFrequency(Ω, Δ) · t = π 时恰好达到该幅值。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoLevelRabi.detuned_maximum": {
+    "en": "In the rotating-wave two-level Rabi oscillation model, for strictly positive Ω and any ground-state solution c at detuning Δ, amplitude(Ω, Δ) is the greatest element of the range of the excited-state population.",
+    "zh": "在旋转波近似二能级拉比振荡模型中，对严格为正的 Ω 及失谐量为 Δ 的任意基态初值解 c，包络幅值 amplitude(Ω, Δ) 是激发态布居数取值集合的最大元。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoLevelRabi.full_inversion_iff_resonant_laser": {
+    "en": "In the rotating-wave two-level Rabi oscillation model coupled to EinsteinCoefficients.ModelAssumptions m with strictly positive Ω and detuning laser − 2πν, a ground-state solution achieves full inversion (excited population 1 at some time t) if and only if the laser angular frequency equals 2πν.",
+    "zh": "在结合 EinsteinCoefficients.ModelAssumptions m、驱动频率 Ω 严格为正且失谐量为 laser − 2πν 的旋转波近似二能级拉比振荡模型中，基态初值解存在某时刻实现完全布居反转（激发态布居数为 1），当且仅当激光角频率等于 2πν。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.CircularDichroism.rotationalStrength_swap": {
+    "en": "In the isotropic electric-magnetic dipole circular dichroism model, swapping the initial and final states x and y negates the Rosenfeld rotational strength.",
+    "zh": "在各向同性电偶极-磁偶极圆二色性模型中，交换初态 x 与末态 y 会使 Rosenfeld 旋转强度反号。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.CircularDichroism.rotationalStrength_self": {
+    "en": "In the isotropic electric-magnetic dipole circular dichroism model, the Rosenfeld rotational strength of any state x with itself vanishes.",
+    "zh": "在各向同性电偶极-磁偶极圆二色性模型中，任意态 x 与自身的 Rosenfeld 旋转强度等于零。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.CircularDichroism.rotationalStrength_inversion": {
+    "en": "In the isotropic electric-magnetic dipole circular dichroism model, applying an involutive unitary inversion operator P under which the electric dipole is polar and the magnetic dipole is axial negates the Rosenfeld rotational strength between any states x and y.",
+    "zh": "在各向同性电偶极-磁偶极圆二色性模型中，对任意态 x 与 y 施加使电偶极矩为极矢量、磁偶极矩为轴矢量的对合酉反演算符 P，会使 Rosenfeld 旋转强度反号。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.CircularDichroism.rotationalStrength_zero_of_definite_parity": {
+    "en": "In the isotropic electric-magnetic dipole circular dichroism model with an inversion symmetry s, if both states x and y are parity eigenstates (each even or odd under s.P), then their Rosenfeld rotational strength equals zero.",
+    "zh": "在具有反演对称 s 的各向同性电偶极-磁偶极圆二色性模型中，若态 x 与 y 均为宇称本征态（各自在 s.P 下为偶或奇），则二者的 Rosenfeld 旋转强度等于零。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.CircularDichroism.kuhnFactor_eq": {
+    "en": "In the circular dichroism model, the Kuhn dissymmetry factor defined as the difference of left and right polarized absorptions divided by their mean equals 2(left − right) / (left + right).",
+    "zh": "在圆二色性模型中，定义为左旋与右旋圆偏振吸收差值除以其算术平均值的 Kuhn 不对称因子等于 2(left − right) / (left + right)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.CircularDichroism.asymmetryRatio_eq_half": {
+    "en": "In the circular dichroism model, the circular asymmetry ratio (left − right) / (left + right) equals half of the Kuhn dissymmetry factor.",
+    "zh": "在圆二色性模型中，圆偏振不对称比 (left − right) / (left + right) 等于 Kuhn 不对称因子的一半。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.CircularDichroism.kuhnFactor_swap": {
+    "en": "In the circular dichroism model, exchanging the left and right circularly polarized absorptions negates the Kuhn dissymmetry factor.",
+    "zh": "在圆二色性模型中，互换左旋与右旋圆偏振吸收强度会使 Kuhn 不对称因子反号。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.CircularDichroism.kuhnFactor_zero_iff": {
+    "en": "In the circular dichroism model, whenever the sum left + right is strictly positive, the Kuhn dissymmetry factor equals zero if and only if the left and right absorptions are equal.",
+    "zh": "在圆二色性模型中，只要左旋与右旋吸收之和 left + right 严格为正，Kuhn 不对称因子等于零当且仅当左旋与右旋吸收相等。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.CircularDichroism.kuhnFactor_abs_le_two": {
+    "en": "In the circular dichroism model, for any nonnegative left and right circularly polarized absorptions, the absolute value of the Kuhn dissymmetry factor is at most 2.",
+    "zh": "在圆二色性模型中，对任意非负的左旋与右旋圆偏振吸收，Kuhn 不对称因子的绝对值不超过 2。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.CircularDichroism.asymmetryRatio_mem_Icc": {
+    "en": "In the circular dichroism model, for any nonnegative left and right circularly polarized absorptions, the circular asymmetry ratio lies in the closed interval [−1, 1].",
+    "zh": "在圆二色性模型中，对任意非负的左旋与右旋圆偏振吸收，圆偏振不对称比落在闭区间 [−1, 1] 内。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.CircularDichroism.firstOrderAbsorption_eq": {
+    "en": "In the isotropic circular dichroism model, the first-order polarized absorption for line factor scale and helicity equals scale times (dipoleStrength + 2 · helicity · rotationalStrength).",
+    "zh": "在各向同性圆二色性模型中，线型标度为 scale、螺旋度为 helicity 的一阶圆偏振吸收等于 scale 乘以 (dipoleStrength + 2 · helicity · rotationalStrength)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.CircularDichroism.rosenfeld_mean_and_difference": {
+    "en": "Under the circular dichroism RosenfeldAbsorption premise record for left and right polarized absorptions, their arithmetic mean equals line.scale times the electric dipole strength and their difference left − right equals line.scale times 4 times the rotational strength.",
+    "zh": "在圆二色性 RosenfeldAbsorption 前提记录下，左旋与右旋圆偏振吸收的算术平均等于 line.scale 乘以电偶极强度，而二者的差值 left − right 等于 line.scale 乘以 4 倍旋转强度。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.CircularDichroism.kuhnFactor_eq_four_rotationalStrength_div_dipoleStrength": {
+    "en": "Under the circular dichroism RosenfeldAbsorption premise record with nonzero electric transition dipole moment, the Kuhn dissymmetry factor equals 4 times the rotational strength divided by the electric dipole strength.",
+    "zh": "在圆二色性 RosenfeldAbsorption 前提记录且电跃迁偶极矩非零的条件下，Kuhn 不对称因子等于 4 倍旋转强度除以电偶极强度。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.CircularDichroism.rotationalStrength_abs_le": {
+    "en": "In the isotropic circular dichroism model, the absolute value of the Rosenfeld rotational strength between states x and y is bounded above by the product of the Euclidean norms of the electric and magnetic transition dipole moments.",
+    "zh": "在各向同性圆二色性模型中，态 x 与 y 之间 Rosenfeld 旋转强度的绝对值不超过电跃迁偶极矩与磁跃迁偶极矩欧几里得范数的乘积。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.CircularDichroism.kuhnFactor_abs_le_dipole_norm_ratio": {
+    "en": "Under the circular dichroism RosenfeldAbsorption premise record with nonzero electric transition dipole moment, the absolute value of the Kuhn dissymmetry factor is at most 4 times the ratio of the magnetic to electric transition dipole norms.",
+    "zh": "在圆二色性 RosenfeldAbsorption 前提记录且电跃迁偶极矩非零的条件下，Kuhn 不对称因子的绝对值不超过磁跃迁偶极矩范数与电跃迁偶极矩范数之比的 4 倍。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.CircularDichroism.einstein_absorption_balance": {
+    "en": "Combining the circular dichroism RosenfeldAbsorption record with EinsteinCoefficients.ModelAssumptions and Equilibrium when the absorption coefficient B₁₂ is calibrated to the mean polarized absorption, detailed balance equates lower · calibration · line.scale · ‖moment(μ, x, y)‖² · density with upper · (A + B₂₁ · density).",
+    "zh": "当圆二色性 RosenfeldAbsorption 记录与 EinsteinCoefficients.ModelAssumptions 及 Equilibrium 结合且吸收系数 B₁₂ 按平均圆偏振吸收标定时，细致平衡给出 lower · calibration · line.scale · ‖moment(μ, x, y)‖² · density 等于 upper · (A + B₂₁ · density)。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.CircularDichroism.sum_rotationalStrength_eq": {
+    "en": "In the finite-dimensional isotropic circular dichroism model, summing the Rosenfeld rotational strength from a state x to every vector b(k) of an orthonormal basis equals the imaginary part of the sum over Cartesian axes a of the expectation value of μₐ mₐ in state x.",
+    "zh": "在有限维各向同性圆二色性模型中，将态 x 到任意标准正交基全部基矢 b(k) 的 Rosenfeld 旋转强度求和，结果等于各笛卡尔分量 a 上算符乘积 μₐ mₐ 在态 x 中期望值之和的虚部。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.CircularDichroism.kuhn_rosenfeld_sum_rule": {
+    "en": "In the finite-dimensional isotropic circular dichroism model, if each Cartesian component of the electric dipole μ commutes with the corresponding component of the magnetic dipole m, then the Rosenfeld rotational strengths from any state x summed over a complete orthonormal basis vanish, establishing the Kuhn-Rosenfeld sum rule.",
+    "zh": "在有限维各向同性圆二色性模型中，若电偶极算符 μ 与磁偶极算符 m 的对应笛卡尔分量彼此对易，则从任意态 x 出发对完备标准正交基求和所得的总 Rosenfeld 旋转强度为零，即 Kuhn-Rosenfeld 求和规则。"
+  }
+}

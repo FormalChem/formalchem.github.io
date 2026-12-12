@@ -1,0 +1,506 @@
+{
+  "ChemPaperLib.Kinetics.FirstOrderRateLaws.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the first-order rate law, half-life, and exponential decay model is nonempty, confirming that its kinetic assumptions are mutually satisfiable.",
+    "zh": "一阶速率定律、半衰期与指数衰减模型的前提记录 ModelAssumptions 非空，确认其动力学假设彼此相容且可满足。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.AvramiKinetics.modelAssumptions_nonempty": {
+    "en": "Exhibits a concrete instance of ModelAssumptions for Johnson-Mehl-Avrami-Kolmogorov transformation kinetics with parameters (0, 1, 1, 1) and the exponential transformed-fraction curve t ↦ 1 - exp(-t).",
+    "zh": "给出了约翰逊-梅尔-阿夫拉米-柯尔莫哥洛夫相变动力学在参数 (0, 1, 1, 1) 与指数转变分数曲线 t ↦ 1 - exp(-t) 下的 ModelAssumptions 具体实例。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.BornLandeLattice.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the Born-Lande ionic lattice energy and bulk modulus model is nonempty, confirming that its electrostatic and repulsive parameter assumptions are jointly consistent.",
+    "zh": "玻恩-朗德离子晶格能与体积模量模型的前提记录 ModelAssumptions 非空，确认其静电吸引与短程排斥参数假设共同相容。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.CurieWeiss.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the Curie-Weiss law and mean-field ferromagnetism is nonempty at unit parameters (1, 1, 1, 1, 1, 1), witnessing that its magnetic susceptibility assumptions are satisfiable.",
+    "zh": "居里-外斯定律与平均场铁磁性模型在单位参数 (1, 1, 1, 1, 1, 1) 下的前提记录 ModelAssumptions 非空，证明其磁化率假设可满足。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.GriffithFracture.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the Griffith brittle fracture criterion is nonempty at unit parameters (1, 1, 1, 1), confirming that its elastic-energy and surface-energy assumptions are jointly satisfiable.",
+    "zh": "脆性断裂格里菲斯判据在单位参数 (1, 1, 1, 1) 下的前提记录 ModelAssumptions 非空，确认其弹性能与表面能假设共同可满足。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.VoigtReussBounds.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the Voigt and Reuss elastic composite bounds is nonempty for a two-phase composite with volume fraction 1/2 and phase moduli 1 and 4.",
+    "zh": "弹性复合材料沃伊特与罗伊斯界的前提记录 ModelAssumptions 在体积分数为 1/2、两相模量分别为 1 和 4 的两相复合材料下非空。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.CrystalPacking.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the cubic crystal structure packing-fraction model is nonempty, confirming that its geometric lattice assumptions are jointly satisfiable.",
+    "zh": "立方晶体结构堆积分数模型的前提记录 ModelAssumptions 非空，确认其晶格几何假设共同可满足。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.DulongPetit.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the Dulong-Petit law and its classical high-temperature heat-capacity limit is nonempty, confirming that its solid-state thermodynamic assumptions are satisfiable.",
+    "zh": "杜隆-珀蒂定律及其经典高温热容极限模型的前提记录 ModelAssumptions 非空，确认其固体热力学假设可满足。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.LeverRule.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for binary alloy eutectic and proeutectic microconstituent mass fractions is nonempty, confirming that its phase-diagram lever-rule assumptions are mutually consistent.",
+    "zh": "二元合金共晶与先共晶微观组分质量分数模型的前提记录 ModelAssumptions 非空，确认其相图杠杆规则假设彼此相容。"
+  },
+  "ChemPaperLib.MaterialsAndSolidState.EinsteinHeatCapacity.modelAssumptions_nonempty": {
+    "en": "Exhibits a concrete instance of ModelAssumptions for the Einstein model of quantized lattice heat capacity at unit parameters (1, 1, 1, 1).",
+    "zh": "给出了晶格热容爱因斯坦模型在单位参数 (1, 1, 1, 1) 下的 ModelAssumptions 具体实例。"
+  },
+  "ChemPaperLib.NuclearAndRadiochemistry.BetaDecayEnergetics.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for beta-decay energetics and electron-capture competition is nonempty at concrete mass and energy parameters (5, 2, 1, 1).",
+    "zh": "β 衰变能量学及其与电子俘获竞争模型在具体参数 (5, 2, 1, 1) 下的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.NuclearAndRadiochemistry.ComptonScatteringKinematics.modelAssumptions_nonempty": {
+    "en": "There exist kinematic variables s, u, px, and py for which the Compton scattering kinematics premise record ModelAssumptions with unit incident-energy and electron-mass parameters (1, 1) is nonempty.",
+    "zh": "存在运动学变量 s、u、px 与 py，使得在单位入射能量与电子质量参数 (1, 1) 下，Compton 散射运动学的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.NuclearAndRadiochemistry.NuclearFissionEnergetics.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for nuclear fission energetics and the fissility parameter is nonempty for the deformation function r ↦ 1 - 1/r with parameters (1, 2, 1).",
+    "zh": "核裂变能量学与裂变参数模型在形变函数 r ↦ 1 - 1/r 及参数 (1, 2, 1) 下的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.NuclearAndRadiochemistry.RadioactiveCountingStatistics.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for radioactive counting statistics and detector dead-time models is nonempty, confirming that its Poisson-counting and dead-time assumptions are jointly satisfiable.",
+    "zh": "放射性测量计数统计与探测器死时间模型的前提记录 ModelAssumptions 非空，确认其泊松计数与死时间假设共同可满足。"
+  },
+  "ChemPaperLib.NuclearAndRadiochemistry.DecayHeat.modelAssumptions_nonempty": {
+    "en": "There exists a single-nuclide inventory function N over Unit and time for which the post-shutdown decay-heat ModelAssumptions with unit decay constant and unit energy release is nonempty.",
+    "zh": "存在单核素随时间变化的存量函数 N，使得在单位衰变常数与单位释能下，停堆后衰变热模型的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.NuclearAndRadiochemistry.IsochronDating.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for isochron dating and isotope-ratio age extraction is nonempty when indexed over the natural numbers ℕ.",
+    "zh": "以自然数 ℕ 为样品索引时，等时线定年与同位素比提取年龄模型的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.NuclearAndRadiochemistry.NeutronActivationAnalysis.modelAssumptions_nonempty": {
+    "en": "There exist irradiation and cooling trajectory functions for which the neutron activation analysis and saturation-factor ModelAssumptions with unit parameters (1, 1, 1, 1) is nonempty.",
+    "zh": "存在辐照与冷却轨迹函数，使得在单位参数 (1, 1, 1, 1) 下，中子活化分析与饱和因子模型的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.NuclearAndRadiochemistry.DeuteronBoundState.modelAssumptions_nonempty": {
+    "en": "There exist a square-well radius R and interior wave-number scale k₀ for which the s-wave deuteron bound-state ModelAssumptions with unit parameters (1, 1) is nonempty.",
+    "zh": "存在方势阱半径 R 与阱内波数标度 k₀，使得在单位参数 (1, 1) 下，作为方势阱束缚态的氘核模型前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.NuclearAndRadiochemistry.RadiocarbonDating.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for radiocarbon dating inversion and age-uncertainty propagation is nonempty, confirming that its decay and calibration assumptions are consistent.",
+    "zh": "放射性碳定年反演与不确定度传播模型的前提记录 ModelAssumptions 非空，确认其衰变与校准假设相容。"
+  },
+  "ChemPaperLib.NuclearAndRadiochemistry.ReactionQValueThreshold.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for nuclear reaction Q values, laboratory thresholds, and centre-of-mass energy is nonempty, confirming that its kinematic assumptions are satisfiable.",
+    "zh": "核反应 Q 值、阈值与质心能量模型的前提记录 ModelAssumptions 非空，确认其运动学假设可满足。"
+  },
+  "ChemPaperLib.NuclearAndRadiochemistry.PositronAnnihilationPairProduction.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for positron annihilation and electron-positron pair production thresholds is nonempty, confirming that its relativistic energy-momentum assumptions are satisfiable.",
+    "zh": "正电子湮灭与电子对产生阈值模型的前提记录 ModelAssumptions 非空，确认其相对论能量-动量假设可满足。"
+  },
+  "ChemPaperLib.NuclearAndRadiochemistry.RadiationAttenuation.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for exponential radiation attenuation, half-value layers, and mean free path is nonempty, confirming that its shielding-law assumptions are consistent.",
+    "zh": "辐射指数衰减、半值层与平均自由程模型的前提记录 ModelAssumptions 非空，确认其屏蔽衰减假设相容。"
+  },
+  "ChemPaperLib.NuclearAndRadiochemistry.RadiationDoseShielding.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for radiation dose quantities and shielding estimators is nonempty, confirming that its dosimetric and attenuation assumptions are jointly satisfiable.",
+    "zh": "辐射剂量量与屏蔽估计模型的前提记录 ModelAssumptions 非空，确认其剂量学与衰减假设共同可满足。"
+  },
+  "ChemPaperLib.NuclearAndRadiochemistry.RadiochemicalYield.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for radiochemical yield, carrier addition, and specific activity is nonempty, confirming that its mass-balance and activity assumptions are consistent.",
+    "zh": "放化回收率、载体与比活度模型的前提记录 ModelAssumptions 非空，确认其质量衡算与活度假设相容。"
+  },
+  "ChemPaperLib.OrganicAndInorganic.BellEvansPolanyiRelation.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the Bell-Evans-Polanyi local linear free-energy relation is nonempty, confirming that its activation-barrier and reaction-enthalpy assumptions are satisfiable.",
+    "zh": "Bell-Evans-Polanyi 局部线性自由能关系模型的前提记录 ModelAssumptions 非空，确认其活化能垒与反应焓假设可满足。"
+  },
+  "ChemPaperLib.OrganicAndInorganic.ChelateEffect.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the chelate and macrocyclic translational-entropy effect is nonempty at concrete thermodynamic and conformational parameters (1, 1, 2, 2, 1, 2, 1).",
+    "zh": "螯合效应与大环平动熵效应模型在具体参数 (1, 1, 2, 2, 1, 2, 1) 下的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.OrganicAndInorganic.E2AntiPeriplanarElimination.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the stereoelectronic requirement of anti-periplanar E2 elimination is nonempty, confirming that its dihedral-angle and orbital-overlap assumptions are consistent.",
+    "zh": "反式共平面 E2 消除立体电子要求模型的前提记录 ModelAssumptions 非空，确认其二面角与轨道重叠假设相容。"
+  },
+  "ChemPaperLib.OrganicAndInorganic.LigandSubstitutionMechanisms.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for square-planar platinum(II) ligand substitution mechanisms and the trans effect is nonempty, confirming that its kinetic-pathway assumptions are jointly satisfiable.",
+    "zh": "平面四方铂(II)配体取代机理与反位效应模型的前提记录 ModelAssumptions 非空，确认其动力学路径假设共同可满足。"
+  },
+  "ChemPaperLib.OrganicAndInorganic.RadicalHalogenationSelectivity.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for radical halogenation selectivity and the Hammond postulate is nonempty, confirming that its site-multiplicity and bond-dissociation assumptions are consistent.",
+    "zh": "自由基卤化选择性与 Hammond 假设模型的前提记录 ModelAssumptions 非空，确认其位点多重度与键解离能假设相容。"
+  },
+  "ChemPaperLib.OrganicAndInorganic.HundsRulesTermSymbols.modelAssumptions_nonempty": {
+    "en": "There exist angular-momentum parameters and an energy map for which the Hund's rules and microstate-counting term-symbol ModelAssumptions with unit scale parameters (1, 1) is nonempty.",
+    "zh": "存在角动量参数与能量映射，使得在单位标度参数 (1, 1) 下，Hund 规则与微观态计数谱项符号模型的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.OrganicAndInorganic.HammettEquation.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for Hammett substituent constants and the linear free-energy relation is nonempty, confirming that its reference-reaction and substituent assumptions are consistent.",
+    "zh": "Hammett 取代基常数与线性自由能关系模型的前提记录 ModelAssumptions 非空，确认其参比反应与取代基假设相容。"
+  },
+  "ChemPaperLib.OrganicAndInorganic.CurtinHammettPrinciple.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the Curtin-Hammett conformational pre-equilibrium and product-ratio principle is nonempty, confirming that its interconversion and reaction-rate assumptions are satisfiable.",
+    "zh": "Curtin-Hammett 构象预平衡与产物比原理模型的前提记录 ModelAssumptions 非空，确认其构象互变与反应速率假设可满足。"
+  },
+  "ChemPaperLib.OrganicAndInorganic.AlkaneConformationalAnalysis.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for alkane rotamer torsional potentials and Boltzmann populations is nonempty, confirming that its conformational energy and thermal-weight assumptions are consistent.",
+    "zh": "烷烃旋转异构体扭转势与玻尔兹曼布居模型的前提记录 ModelAssumptions 非空，确认其构象能量与热权重假设相容。"
+  },
+  "ChemPaperLib.OrganicAndInorganic.BensonGroupAdditivity.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for Benson group additivity in ideal-gas thermochemistry is nonempty over singleton species and group index types Unit.",
+    "zh": "在单元素物种与基团索引类型 Unit 上，理想气体热化学 Benson 基团加和法模型的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.OrganicAndInorganic.CarbocationHyperconjugationStability.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for carbocation stability, hyperconjugation, and substituent ordering is nonempty, confirming that its stabilization-energy assumptions are mutually consistent.",
+    "zh": "碳正离子稳定性、超共轭与取代基排序模型的前提记录 ModelAssumptions 非空，确认其稳定化能假设彼此相容。"
+  },
+  "ChemPaperLib.OrganicAndInorganic.VSEPRGeometryPrediction.modelAssumptions_nonempty": {
+    "en": "Exhibits a concrete instance of ModelAssumptions for VSEPR steric-number classification and lone-pair repulsion ordering with parameters (1, 2).",
+    "zh": "给出了价层电子对互斥理论位阻数分类与孤对电子排斥排序模型在参数 (1, 2) 下的 ModelAssumptions 具体实例。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryHuggins.lattice_contact_enthalpy_per_site": {
+    "en": "For any nonzero thermal energy kT, coordination number z, contact energies epsSS, epsPP, epsSP, and polymer volume fraction φ, subtracting the pure solvent and pure polymer lattice energies from the random-mixing contact energy per site yields χ · φ · (1 - φ), where χ is the Flory-Huggins interaction parameter derived from those contacts.",
+    "zh": "对任意非零热能 kT、配位数 z、接触能 epsSS、epsPP、epsSP 以及聚合物体积分数 φ，从无规混合每格点接触能中减去纯溶剂与纯聚合物参考能量后，恰好等于 χ · φ · (1 - φ)，其中 χ 是由上述接触能给出的 Flory-Huggins 相互作用参数。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryHuggins.floryMeanField_ratio_eq": {
+    "en": "For any positive chain length N, positive polymer chain count np, solvent site count ns, and positive effective coordination factor cEff, the ratio of segment-by-segment vacancy-updated Flory mean-field configuration weights for the mixture versus pure polymer equals C(M, ns) · φ^(np · (N - 1)), where M = ns + N · np and φ = N · np / M.",
+    "zh": "对任意正链长 N、正聚合物链数 np、溶剂格点数 ns 与正有效配位因子 cEff，按链段逐步更新空位的 Flory 平均场混合构型权重与纯聚合物构型权重之比等于 C(M, ns) · φ^(np · (N - 1))，其中 M = ns + N · np 且 φ = N · np / M。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryHuggins.stirling_log_choose_per_site_tendsto": {
+    "en": "For any positive integers a and b with polymer fraction φ = b / (a + b), as the lattice scale factor k tends to infinity, the per-site logarithm of the binomial coefficient log(C(k · (a + b), k · a)) / (k · (a + b)) converges to -(1 - φ) · log(1 - φ) - φ · log φ.",
+    "zh": "对任意正整数 a 和 b（令 φ = b / (a + b)），当晶格尺度因子 k 趋于无穷大时，每格点二项式系数对数 log(C(k · (a + b), k · a)) / (k · (a + b)) 收敛到 -(1 - φ) · log(1 - φ) - φ · log φ。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryHuggins.floryHuggins_combinatorial_entropy_tendsto": {
+    "en": "For any positive chain length N, positive base counts ns0 and np0, and positive effective coordination factor cEff, as the lattice scale k tends to infinity at fixed composition φ = N · np0 / (ns0 + N · np0), the per-site logarithm of the Flory mean-field placement weight ratio converges to the Flory-Huggins combinatorial mixing entropy -(φ / N) · log φ - (1 - φ) · log(1 - φ).",
+    "zh": "对任意正链长 N、正基准计数 ns0 和 np0 及正有效配位因子 cEff，在固定组成 φ = N · np0 / (ns0 + N · np0) 下，当晶格尺度 k 趋于无穷大时，Flory 平均场排布权重比的每格点对数收敛到 Flory-Huggins 组合混合熵 -(φ / N) · log φ - (1 - φ) · log(1 - φ)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryHuggins.floryHuggins_freeEnergy_thermodynamic_limit": {
+    "en": "For any positive chain length N, positive base counts ns0 and np0, positive effective coordination factor cEff, and interaction parameter χ, the finite-lattice mean-field mixing free energy per site converges in the thermodynamic limit k → ∞ to the dimensionless Flory-Huggins mixing free energy at composition φ = N · np0 / (ns0 + N · np0).",
+    "zh": "对任意正链长 N、正基准计数 ns0 和 np0、正有效配位因子 cEff 及相互作用参数 χ，有限晶格平均场每格点混合自由能在热力学极限 k → ∞ 下收敛到组成 φ = N · np0 / (ns0 + N · np0) 处的无量纲 Flory-Huggins 混合自由能。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryHuggins.singlePhase_unique_min_of_lt_chiCrit": {
+    "en": "For any chain length N ≥ 1, subcritical interaction parameter χ strictly below chiCrit N, and chemical-potential tilt μ, any two minimizers φ₁ and φ₂ of the tilted Flory-Huggins free energy φ ↦ fhFreeEnergy N χ φ - μ · φ on the open interval (0, 1) must be equal, ensuring a unique single-phase equilibrium.",
+    "zh": "对任意链长 N ≥ 1、严格低于临界值 chiCrit N 的亚临界相互作用参数 χ 及化学势倾斜 μ，倾斜后的 Flory-Huggins 自由能 φ ↦ fhFreeEnergy N χ φ - μ · φ 在开区间 (0, 1) 上的任意两个极小值点 φ₁ 与 φ₂ 必相等，从而保证唯一的单相平衡。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryHuggins.commonTangent_requires_supercritical_chi": {
+    "en": "For any chain length N ≥ 1, if two distinct polymer volume fractions φ₁ strictly less than φ₂ in the open interval (0, 1) have equal first derivatives of the Flory-Huggins free energy, then the interaction parameter χ must strictly exceed the critical value chiCrit N.",
+    "zh": "对任意链长 N ≥ 1，若开区间 (0, 1) 内存在两个满足 φ₁ 严格小于 φ₂ 的不同聚合物体积分数使得 Flory-Huggins 自由能的一阶导数相等，则相互作用参数 χ 必严格大于临界值 chiCrit N。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.FloryHuggins.firstPrinciples_floryHuggins_witness": {
+    "en": "Verifies a concrete first-principles Flory-Huggins dimer-solvent witness (z = 6, kT = 1, epsSS = epsPP = 0, epsSP = 1/6, N = 2, φ = 2/3): χ equals 1, the contact enthalpy per site equals 2/9, the finite placement weight ratio equals 2, the finite-lattice free energy converges to the Flory-Huggins value, χ = 1 is strictly below chiCrit 2, and the free-energy first derivative is strictly distinct at any two ordered compositions in (0, 1).",
+    "zh": "验证了一个具体的第一性原理 Flory-Huggins 二聚体-溶剂见证实例（z = 6、kT = 1、epsSS = epsPP = 0、epsSP = 1/6、N = 2、φ = 2/3）：χ 等于 1，每格点接触焓等于 2/9，有限晶格排布权重比等于 2，有限晶格自由能收敛到 Flory-Huggins 混合自由能，χ = 1 严格小于 chiCrit 2，且自由能一阶导数在 (0, 1) 内任意两个有序组成处互不相等。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.StepGrowth.carothersNonStoichDPn_of_group_balance": {
+    "en": "For positive initial functional-group counts NA0 ≤ NB0 and conversion p strictly less than 1, defining total initial molecules N0 = (NA0 + NB0) / 2 and formed bonds Nbonds = p · NA0 gives the exact non-stoichiometric Carothers number-average degree of polymerization N0 / (N0 - Nbonds) = carothersNonStoichDPn (NA0 / NB0) p.",
+    "zh": "对正初始官能团数 NA0 ≤ NB0 与严格小于 1 的转化率 p，记初始总分子数 N0 = (NA0 + NB0) / 2、已成键数 Nbonds = p · NA0，则基团衡算恰好导出非化学计量 Carothers 数均聚合度 N0 / (N0 - Nbonds) = carothersNonStoichDPn (NA0 / NB0) p。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.StepGrowth.secondOrder_conversion_of_ode": {
+    "en": "For any positive rate constant k, positive initial concentration c0, and strictly positive solution c of the second-order depletion ODE on t ≥ 0, at every t ≥ 0 the concentration equals c0 / (1 + k · c0 · t), the conversion 1 - c(t) / c0 equals k · c0 · t / (1 + k · c0 · t), and the Carothers degree of polymerization equals 1 + k · c0 · t.",
+    "zh": "对任意正速率常数 k、正初始浓度 c0 及在 t ≥ 0 上严格为正的二阶消耗常微分方程解 c，在每个 t ≥ 0 处均有浓度 c(t) = c0 / (1 + k · c0 · t)、转化率 1 - c(t) / c0 = k · c0 · t / (1 + k · c0 · t)，以及 Carothers 数均聚合度等于 1 + k · c0 · t。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.StepGrowth.florySmoluchowski_totalChains_ode": {
+    "en": "For any positive rate constant k and initial monomer concentration c0, if a chain-length distribution c solves the constant-kernel Flory-Smoluchowski coagulation master equations, then its total chain concentration solves the second-order depletion ODE and equals c0 / (1 + k · c0 · t) for all t ≥ 0.",
+    "zh": "对任意正速率常数 k 与初始单体浓度 c0，若链长分布 c 满足常核 Flory-Smoluchowski 聚并主方程，则其总链浓度满足二阶消耗常微分方程，且对所有 t ≥ 0 等于 c0 / (1 + k · c0 · t)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.StepGrowth.florySmoluchowski_masterEq_solution": {
+    "en": "For any positive rate constant k and initial monomer concentration c0, the explicit Schulz-Flory chain-length profile cSol(n, t) = c0 · (1 - p(t))² · p(t)^(n - 1) for n ≥ 1 (and 0 for n = 0), with p(t) = k · c0 · t / (1 + k · c0 · t), solves the constant-kernel Flory-Smoluchowski coagulation master equations.",
+    "zh": "对任意正速率常数 k 与初始单体浓度 c0，显式 Schulz-Flory 链长分布 cSol(n, t) = c0 · (1 - p(t))² · p(t)^(n - 1)（n ≥ 1，且 n = 0 时为 0），其中 p(t) = k · c0 · t / (1 + k · c0 · t)，是常核 Flory-Smoluchowski 聚并主方程的精确解。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.StepGrowth.florySmoluchowski_masterEq_unique": {
+    "en": "For any positive rate constant k and initial monomer concentration c0, any two solutions c₁ and c₂ of the constant-kernel Flory-Smoluchowski master equations have identical total chain concentration for all t ≥ 0 and identical n-mer concentrations for all n ≥ 1 and all t ≥ 0.",
+    "zh": "对任意正速率常数 k 与初始单体浓度 c0，常核 Flory-Smoluchowski 主方程的任意两个解 c₁ 与 c₂ 对所有 t ≥ 0 具有相同的总链浓度，且对所有 n ≥ 1 与 t ≥ 0 具有相同的 n 聚体浓度。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.StepGrowth.sfNumber_sfWeight_of_masterEq": {
+    "en": "For any positive rate constant k, initial monomer concentration c0, solution c of the Flory-Smoluchowski master equations, time t ≥ 0, and index m, the total chain concentration equals c0 / (1 + k · c0 · t) and the normalized number and weight fractions of (m + 1)-mers coincide with the Schulz-Flory distributions sfNumber p m and sfWeight p m at conversion p = k · c0 · t / (1 + k · c0 · t).",
+    "zh": "对任意正速率常数 k、初始单体浓度 c0、Flory-Smoluchowski 主方程的解 c、时间 t ≥ 0 与指标 m，总链浓度等于 c0 / (1 + k · c0 · t)，且 (m + 1) 聚体的归一化数分数与重分数在转化率 p = k · c0 · t / (1 + k · c0 · t) 下分别等于 Schulz-Flory 分布 sfNumber p m 与 sfWeight p m。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.StepGrowth.floryStockmayerDPw_of_branching_expectation": {
+    "en": "For monomer functionality f ≥ 3 and positive bond conversion p, a strictly positive solution Warm to the self-consistent tree-branch expectation equation exists if and only if p is strictly below the Flory-Stockmayer gel point gelPoint f, and whenever Warm satisfies that equation below the gel point, 1 + f · Warm equals the Flory-Stockmayer weight-average degree of polymerization floryStockmayerDPw f p.",
+    "zh": "对官能度 f ≥ 3 与正成键转化率 p，树枝自洽期望方程存在严格正的臂重期望解 Warm 当且仅当 p 严格小于 Flory-Stockmayer 凝胶点 gelPoint f；且在该凝胶点以下，任意满足自洽方程的 Warm 均使 1 + f · Warm 等于 Flory-Stockmayer 重均聚合度 floryStockmayerDPw f p。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.StepGrowth.firstPrinciples_stepGrowth_witness": {
+    "en": "Exhibits a concrete unit-parameter step-growth witness solving the Flory-Smoluchowski master equations with total chain concentration 1/2, Carothers DPn equal to 2, exact Schulz-Flory number and weight fractions at t = 1 and p = 1/2, and for trifunctional monomers (f = 3) a gel point of 1/2 with subcritical conversion 1/4 yielding branch weight 1/2 and weight-average DPw equal to 5/2.",
+    "zh": "给出了一个具体的单位参数逐步聚合见证解：满足 Flory-Smoluchowski 主方程且在 t = 1 时总链浓度为 1/2、Carothers 数均聚合度为 2、各链长数分数与重分数精确匹配 p = 1/2 的 Schulz-Flory 分布；同时对三官能单体 (f = 3) 验证凝胶点为 1/2，在亚临界转化率 1/4 下臂重期望为 1/2、重均聚合度为 5/2。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.StepGrowth.modelAssumptions_nonempty": {
+    "en": "Exhibits a concrete instance of ModelAssumptions for the step-growth polymerization model with conversion 1/2, constant rate profile 1/2, and identically zero offset profile.",
+    "zh": "给出了逐步聚合模型在转化率 1/2、常值速率轮廓 1/2 与恒零偏移轮廓下的 ModelAssumptions 具体实例。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.StokesEinstein.trapVariance_of_equipartition": {
+    "en": "For any positive Boltzmann constant k, temperature T, and harmonic trap stiffness kappa, the normalized Gaussian second moment Equipartition.gaussMoment2 at parameter kappa / (2 · k · T) equals the harmonic optical-trap position variance trapVariance k T kappa.",
+    "zh": "对任意正玻尔兹曼常数 k、温度 T 与谐振势阱刚度 kappa，参数为 kappa / (2 · k · T) 时的归一化高斯二阶矩 Equipartition.gaussMoment2 等于谐振势阱位置方差 trapVariance k T kappa。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.StokesEinstein.overdampedTrap_solution_formula": {
+    "en": "For any positive fluid viscosity eta, sphere radius a, and trap stiffness kappa, any differentiable trajectory x solving the overdamped harmonic-trap force-balance ODE x'(t) = -(kappa / dragCoefficient eta a) · x(t) satisfies x(t) = x(0) · exp(-t / relaxationTime eta a kappa) for every real time t.",
+    "zh": "对任意正流体黏度 eta、球体半径 a 与势阱刚度 kappa，满足过阻尼谐振势阱力平衡常微分方程 x'(t) = -(kappa / dragCoefficient eta a) · x(t) 的任意可微轨迹 x 对所有实数时间 t 都满足指数弛豫公式 x(t) = x(0) · exp(-t / relaxationTime eta a kappa)。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.StokesEinstein.overdampedTrap_relaxationTime_iff": {
+    "en": "For an overdamped harmonic-trap trajectory with positive viscosity eta, radius a, stiffness kappa, and nonzero initial displacement x(0) ≠ 0, the position decays to x(0) · exp(-1) at time t if and only if t equals the characteristic relaxation time relaxationTime eta a kappa.",
+    "zh": "对正黏度 eta、正半径 a、正刚度 kappa 且初始位移非零（x(0) ≠ 0）的过阻尼谐振势阱轨迹，位移在时刻 t 衰减至 x(0) · exp(-1) 当且仅当 t 等于特征弛豫时间 relaxationTime eta a kappa。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.StokesEinstein.einstein_relation_of_driftDiffusion_zeroFlux": {
+    "en": "For positive density amplitude n0, Boltzmann constant k, temperature T, and a potential U with nonzero derivative dU ≠ 0 at point x, the one-dimensional drift-diffusion flux of the Boltzmann equilibrium density vanishes at x if and only if diffusivity D and mobility mob satisfy the Einstein relation D = mob · k · T.",
+    "zh": "对正密度振幅 n0、玻尔兹曼常数 k、温度 T 及在 x 处导数非零（dU ≠ 0）的外势 U，玻尔兹曼平衡密度在 x 处的一维漂移-扩散通量为零，当且仅当扩散系数 D 与迁移率 mob 满足 Einstein 关系 D = mob · k · T。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.StokesEinstein.stokesEinstein_of_zeroFlux_and_stokesDrag": {
+    "en": "Under positive n0, k, T, viscosity eta, sphere radius a, trap stiffness kappa, and a potential U with nonzero gradient at x, zero drift-diffusion flux of the Boltzmann density under spherical Stokes mobility implies that diffusivity D equals both the Stokes-Einstein formula k · T / (6 · π · eta · a) and the trap-based diffusionCoefficient k T eta a kappa.",
+    "zh": "在正参数 n0、k、T、黏度 eta、球半径 a、势阱刚度 kappa 及 x 处外势梯度非零条件下，球形 Stokes 迁移率下玻尔兹曼密度的零漂移-扩散通量蕴含扩散系数 D 同时等于 Stokes-Einstein 公式 k · T / (6 · π · eta · a) 与势阱测量扩散系数 diffusionCoefficient k T eta a kappa。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.StokesEinstein.perAxisMSD_of_heatKernel_variance": {
+    "en": "For any positive diffusivity D, positive time t, and position x, the second spatial moment of the free one-dimensional heat kernel equals perAxisMSD D t and the heat kernel satisfies the one-dimensional diffusion equation with diffusivity D.",
+    "zh": "对任意正扩散系数 D、正时间 t 与位置 x，自由一维热核的二阶空间矩等于单轴均方位移 perAxisMSD D t，且该热核满足扩散系数为 D 的一维扩散方程。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.StokesEinstein.firstPrinciples_stokesEinstein_witness": {
+    "en": "Verifies a unit-parameter Stokes-Einstein witness with diffusivity D = 1 / (6 · π): the Boltzmann density in a unit-slope linear potential has identically zero drift-diffusion flux, D matches diffusionCoefficient 1 1 1 1 1, the Gaussian second moment at 1/2 equals 1, and the free heat-kernel variance equals 2 · D · t for every positive time t.",
+    "zh": "验证了扩散系数 D = 1 / (6 · π) 的单位参数 Stokes-Einstein 见证实例：单位斜率线性势中的玻尔兹曼密度处处漂移-扩散通量为零，D 等于 diffusionCoefficient 1 1 1 1 1，参数 1/2 处高斯二阶矩为 1，且对任意正时间 t 自由热核方差等于 2 · D · t。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.StokesEinstein.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the Einstein relation, Stokes-Einstein diffusivity, and three-dimensional mean-square displacement model is nonempty, confirming that its hydrodynamic and thermal assumptions are satisfiable.",
+    "zh": "Einstein 关系、Stokes-Einstein 扩散系数与三维均方位移模型的前提记录 ModelAssumptions 非空，确认其流体力学与热力学假设可满足。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.OsmoticVirial.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for polymer-solution osmotic pressure and the second virial coefficient is nonempty, confirming that its solution-thermodynamics assumptions are jointly consistent.",
+    "zh": "聚合物溶液渗透压与第二维里系数模型的前提记录 ModelAssumptions 非空，确认其溶液热力学假设共同相容。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.SmoluchowskiCoagulation.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for Smoluchowski coagulation of Brownian colloidal particles is nonempty, confirming that its diffusion-limited aggregation assumptions are satisfiable.",
+    "zh": "布朗胶体颗粒斯莫卢霍夫斯基聚并模型的前提记录 ModelAssumptions 非空，确认其扩散限制聚集假设可满足。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.WettingCapillarity.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the Young wetting equation and Laplace capillary pressure is nonempty, confirming that its interfacial-tension assumptions are mutually consistent.",
+    "zh": "杨氏润湿方程与毛细压力模型的前提记录 ModelAssumptions 非空，确认其界面张力假设彼此相容。"
+  },
+  "ChemPaperLib.PolymerAndSoftMatter.SedimentationEquilibrium.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for sedimentation equilibrium of colloidal suspensions is nonempty, confirming that its buoyancy and barometric-distribution assumptions are satisfiable.",
+    "zh": "胶体悬浮液沉降平衡模型的前提记录 ModelAssumptions 非空，确认其浮力与气压式高度分布假设可满足。"
+  },
+  "ChemPaperLib.QuantumChemistry.SpinHalf.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the Pauli spin-half algebra, directional spectra, and Bloch sphere bijection is nonempty, confirming that its two-level quantum assumptions are consistent.",
+    "zh": "Pauli 自旋-1/2 代数、方向谱与 Bloch 球双射模型的前提记录 ModelAssumptions 非空，确认其二能级量子假设相容。"
+  },
+  "ChemPaperLib.QuantumChemistry.DeterminantExpansion.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for determinant Laplace expansion and cofactor identities is nonempty for 1×1 matrices over the integers ℤ.",
+    "zh": "在整数环 ℤ 上的 1×1 矩阵情形下，行列式 Laplace 展开与余子式恒等式模型的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.QuantumChemistry.AngularMomentum.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for quantum angular momentum commutation relations and ladder operators is nonempty over the complex scalar field ℂ.",
+    "zh": "在复数域 ℂ 上，量子角动量代数与升降算符模型的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.QuantumChemistry.SlaterDeterminant.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for antisymmetric many-electron Slater determinants is nonempty for two electrons in the two-dimensional complex Euclidean orbital space EuclideanSpace ℂ (Fin 2).",
+    "zh": "在二维复欧几里得轨道空间 EuclideanSpace ℂ (Fin 2) 的两电子体系中，反对称 Slater 行列式模型的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.DopplerBroadening.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for Doppler broadening, Gaussian line shapes, and the Voigt spectral profile is nonempty at unit parameters (1, 1, 1, 1, 1, 1).",
+    "zh": "多普勒展宽、高斯线型与 Voigt 谱线轮廓模型在单位参数 (1, 1, 1, 1, 1, 1) 下的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.StarkEffect.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the Stark effect of rigid rotors and polar molecules is nonempty, confirming that its electric-field perturbation assumptions are satisfiable.",
+    "zh": "刚性转子与极性分子斯塔克效应模型的前提记录 ModelAssumptions 非空，确认其外电场微扰假设可满足。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.RotationalSpectrum.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the rigid-rotor rotational spectrum, line spacing, and thermal intensity envelope is nonempty, confirming that its spectroscopic assumptions are consistent.",
+    "zh": "刚性转子转动光谱、谱线间距与强度包络模型的前提记录 ModelAssumptions 非空，确认其光谱学假设相容。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.ChemicalShift.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for NMR nuclear shielding, chemical shift, and the field-independent ppm scale is nonempty, confirming that its magnetic-resonance assumptions are satisfiable.",
+    "zh": "核磁共振核屏蔽、化学位移与不依赖场强的 ppm 标度模型的前提记录 ModelAssumptions 非空，确认其磁共振假设可满足。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.KoopmansIonization.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for Koopmans' theorem linking canonical orbital energies to ionization energies is nonempty for a two-orbital system.",
+    "zh": "在双轨道体系下，关联轨道能量与电离能的 Koopmans 定理模型前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.SpectroscopyAndPhotochemistry.VibrationalNormalModes.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for polyatomic molecular vibrational normal modes and the Wilson GF eigenvalue problem is nonempty for a one-mode system.",
+    "zh": "在单简正模体系下，多原子分子简正模与 Wilson GF 本征值问题模型的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.StatisticalMechanics.Equipartition.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the classical equipartition theorem and ideal-gas or harmonic-oscillator heat capacities is nonempty, confirming that its statistical-mechanical assumptions are satisfiable.",
+    "zh": "经典能量均分定理以及理想气体与谐振子热容模型的前提记录 ModelAssumptions 非空，确认其统计力学假设可满足。"
+  },
+  "ChemPaperLib.StatisticalMechanics.ChemicalEquilibriumStatMech.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for chemical equilibrium constants from molecular partition functions is nonempty, confirming that its translational, rotational, vibrational, and electronic assumptions are consistent.",
+    "zh": "由分子配分函数导出化学平衡常数的统计力学模型前提记录 ModelAssumptions 非空，确认其平动、转动、振动与电子配分函数假设相容。"
+  },
+  "ChemPaperLib.StatisticalMechanics.RigidRotor.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the rigid-rotor partition function, symmetry number, and rotational heat capacity is nonempty, confirming that its rotational statistical-mechanics assumptions are satisfiable.",
+    "zh": "刚性转子配分函数、对称数与转动热容模型的前提记录 ModelAssumptions 非空，确认其转动统计力学假设可满足。"
+  },
+  "ChemPaperLib.StatisticalMechanics.MicrocanonicalEnsemble.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the microcanonical ensemble, equal a priori probability, and Boltzmann entropy is nonempty, witnessed by a two-oscillator energy shell with a smooth inverse caloric coordinate.",
+    "zh": "微正则系综、等先验概率与 Boltzmann 熵模型的前提记录 ModelAssumptions 非空，由具有光滑逆热坐标的双振子能壳实例见证。"
+  },
+  "ChemPaperLib.StatisticalMechanics.RandomWalkDiffusion.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for random walks, the Gaussian diffusion limit, and the diffusion equation is nonempty, confirming that its stochastic-transport assumptions are consistent.",
+    "zh": "随机行走、高斯扩散极限与扩散方程模型的前提记录 ModelAssumptions 非空，确认其随机输运假设相容。"
+  },
+  "ChemPaperLib.StatisticalMechanics.DensityOfStates.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the density of states and its Laplace-transform relation to the canonical partition function is nonempty, witnessed by a constant density on positive energies at any positive inverse temperature.",
+    "zh": "态密度及其与正则配分函数的 Laplace 变换关系模型前提记录 ModelAssumptions 非空，由正能量上的常值态密度在任意正逆温度下的实例见证。"
+  },
+  "ChemPaperLib.StatisticalMechanics.KineticTheory.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for gas kinetic theory, the Maxwell velocity distribution, and collision frequency is nonempty, confirming that its molecular-collision assumptions are satisfiable.",
+    "zh": "气体分子运动论、Maxwell 速度分布与碰撞频率模型的前提记录 ModelAssumptions 非空，确认其分子碰撞假设可满足。"
+  },
+  "ChemPaperLib.Structure.BurnsideOrbits.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for Burnside's lemma and molecular substitution-pattern orbit counting is nonempty for the permutation group Equiv.Perm (Fin 2) acting on the two-site set Fin 2.",
+    "zh": "在二元置换群 Equiv.Perm (Fin 2) 作用于双位点集合 Fin 2 的情形下，分子取代模式 Burnside 引理与轨道计数模型的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.Structure.AutomorphismActions.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for molecular automorphism groups, orbit-stabilizer counting, and symmetry orbits is nonempty on a six-vertex graph Fin 6 with trivial Unit labels.",
+    "zh": "在带平凡 Unit 标签的六顶点图 Fin 6 上，分子自同构群、轨道-稳定子与对称轨道模型的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.Structure.DegreeSequences.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the Erdos-Gallai graphical degree-sequence characterization is nonempty for the two-vertex constant-degree-1 sequence on Fin 2.",
+    "zh": "对 Fin 2 上两顶点恒为 1 度的度序列，Erdos-Gallai 图度序列刻画模型的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.Structure.CayleyPrufer.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for Cayley's tree formula and Prufer sequences is nonempty for the two-vertex constant-degree-1 tree sequence on Fin 2.",
+    "zh": "对 Fin 2 上两顶点恒为 1 度的树度序列，树的 Cayley 公式与 Prufer 序列模型的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.Structure.WienerIndex.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the Wiener topological index of trees and its extremal values is nonempty on the two-vertex path graph SimpleGraph.pathGraph 2.",
+    "zh": "在两顶点路径图 SimpleGraph.pathGraph 2 上，树的 Wiener 拓扑指标与极值模型的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.Structure.PolyaEnumeration.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the Polya enumeration theorem and cycle index polynomials is nonempty over the two-element Boolean site domain Bool.",
+    "zh": "在二元布尔位点域 Bool 上，Polya 枚举定理与循环指标多项式模型的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.LangmuirIsotherm.adsorptionField_eq_zero_iff": {
+    "en": "For positive adsorption rate constant ka, desorption rate constant kd, and gas pressure p, the net Langmuir adsorption rate ka · p · (1 - theta) - kd · theta vanishes if and only if the fractional coverage theta equals the equilibrium Langmuir coverage coverage (langmuirK ka kd) p.",
+    "zh": "对正吸附速率常数 ka、正脱附速率常数 kd 与正气体压力 p，Langmuir 净吸附速率 ka · p · (1 - theta) - kd · theta 为零，当且仅当表面覆盖度 theta 等于平衡 Langmuir 覆盖度 coverage (langmuirK ka kd) p。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.LangmuirIsotherm.adsorptionODE_solution_formula": {
+    "en": "For positive rate constants ka and kd and positive pressure p, every differentiable coverage trajectory theta solving the Langmuir adsorption-desorption ODE satisfies theta(t) = theta_eq + (theta(0) - theta_eq) · exp(-(ka · p + kd) · t) for all real t, where theta_eq = coverage (langmuirK ka kd) p.",
+    "zh": "对正速率常数 ka、kd 与正压力 p，满足 Langmuir 吸附-脱附常微分方程的任意可微覆盖度轨迹 theta 对所有实数 t 均满足 theta(t) = theta_eq + (theta(0) - theta_eq) · exp(-(ka · p + kd) · t)，其中 theta_eq = coverage (langmuirK ka kd) p。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.LangmuirIsotherm.adsorptionODE_existsUnique": {
+    "en": "For positive adsorption rate constant ka, desorption rate constant kd, gas pressure p, and any initial coverage theta0, there exists a unique globally differentiable function theta satisfying theta(0) = theta0 and the Langmuir adsorption-desorption ODE for all real times.",
+    "zh": "对正吸附速率常数 ka、正脱附速率常数 kd、正气体压力 p 及任意初始覆盖度 theta0，存在唯一全局可微函数 theta 满足初值 theta(0) = theta0 及对所有实数时间成立的 Langmuir 吸附-脱附常微分方程。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.LangmuirIsotherm.adsorptionODE_tendsto_coverage": {
+    "en": "For positive rate constants ka and kd and positive gas pressure p, every solution theta of the Langmuir adsorption-desorption ODE converges to the equilibrium Langmuir coverage coverage (langmuirK ka kd) p as time t tends to infinity.",
+    "zh": "对正速率常数 ka、kd 与正气体压力 p，Langmuir 吸附-脱附常微分方程的任意解 theta 在时间 t 趋于无穷大时都收敛到平衡 Langmuir 覆盖度 coverage (langmuirK ka kd) p。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.LangmuirIsotherm.adsorptionODE_asymptoticallyStable": {
+    "en": "For positive rate constants ka and kd and positive pressure p, the constant equilibrium state at coverage (langmuirK ka kd) p is locally asymptotically stable on the entire state space for the scalar Langmuir adsorption-desorption flow.",
+    "zh": "对正速率常数 ka、kd 与正压力 p，位于平衡覆盖度 coverage (langmuirK ka kd) p 处的常值平衡态在标量 Langmuir 吸附-脱附动力系统中于全空间内局部渐近稳定。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.LangmuirIsotherm.singleSite_boltzmann_eq_coverage": {
+    "en": "For positive inverse temperature β, reference pressure p0, and gas pressure p with ideal-gas chemical potential μ = μ0 + (1 / β) · log(p / p0), the single-site grand-canonical Boltzmann occupancy probability equals the Langmuir coverage with equilibrium constant (1 / p0) · exp(β · (μ0 - eps)).",
+    "zh": "对正逆温度 β、参考压力 p0、正气体压力 p 以及理想气体化学势 μ = μ0 + (1 / β) · log(p / p0)，单吸附位点的巨正则玻尔兹曼占据概率等于平衡常数为 (1 / p0) · exp(β · (μ0 - eps)) 的 Langmuir 覆盖度。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.LangmuirIsotherm.grandPotential_hasDerivAt_coverage": {
+    "en": "For positive inverse temperature β, reference pressure p0, and gas pressure p linked by the ideal-gas chemical potential μ = μ0 + (1 / β) · log(p / p0), the derivative of the scaled grand log-partition function u ↦ (1 / β) · log Z(β, singleSiteGrandEnergy eps u) with respect to chemical potential at μ equals the Langmuir surface coverage.",
+    "zh": "对由理想气体化学势 μ = μ0 + (1 / β) · log(p / p0) 关联的正逆温度 β、参考压力 p0 与气体压力 p，缩放巨对数配分函数 u ↦ (1 / β) · log Z(β, singleSiteGrandEnergy eps u) 在 μ 处关于化学势的导数等于 Langmuir 表面覆盖度。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.LangmuirIsotherm.competitiveCoverage_eq_boltzmann_site": {
+    "en": "For n competing ideal-gas species with positive pressures p i, positive inverse temperature β, reference pressure p0, and chemical potentials μ i = μ0 i + (1 / β) · log(p i / p0), the grand-canonical Boltzmann probability that a site is occupied by species i equals the competitive Langmuir coverage with constants K j = exp(-β · (eps j - μ0 j)) / p0.",
+    "zh": "对 n 种竞争吸附的理想气体物种，在正分压 p i、正逆温度 β、参考压力 p0 与化学势 μ i = μ0 i + (1 / β) · log(p i / p0) 条件下，单吸附位点被物种 i 占据的巨正则玻尔兹曼概率等于平衡常数为 K j = exp(-β · (eps j - μ0 j)) / p0 的竞争性 Langmuir 覆盖度。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.LangmuirIsotherm.firstPrinciples_langmuir_witness": {
+    "en": "Verifies a concrete Langmuir witness at unit pressure with rate constants ka = 2 and kd = 1 (and grand-canonical parameters β = 1, eps = 0, μ = log 2): the net adsorption rate vanishes at coverage 2/3, the single-site Boltzmann occupancy equals 2/3, and the Langmuir isotherm formula yields 2/3.",
+    "zh": "验证了单位压力下 ka = 2、kd = 1（及巨正则参数 β = 1、eps = 0、μ = log 2）的 Langmuir 第一性原理见证实例：覆盖度 2/3 处净吸附速率为零，单格点玻尔兹曼占据概率为 2/3，且 Langmuir 等温线公式亦给出 2/3。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.LangmuirIsotherm.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the Langmuir adsorption isotherm, concavity, Lineweaver-Burk linearization, and capacity recovery is nonempty, confirming that its kinetic and saturation assumptions are satisfiable.",
+    "zh": "Langmuir 吸附等温线、凹性、Lineweaver-Burk 线性化与容量复原模型的前提记录 ModelAssumptions 非空，确认其动力学与饱和吸附假设可满足。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.CatalyticCycle.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for steady-state catalytic cycles and detailed balance is nonempty, confirming that its elementary-step rate and thermodynamic-consistency assumptions are satisfiable.",
+    "zh": "稳态催化循环与细致平衡模型的前提记录 ModelAssumptions 非空，确认其基元步骤速率与热力学自洽假设可满足。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.EleyRideal.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for Eley-Rideal kinetics between an adsorbed species and a gas-phase reactant is nonempty, confirming that its surface-reaction assumptions are consistent.",
+    "zh": "吸附态物种与气相物种之间伊来-里迪尔动力学模型的前提记录 ModelAssumptions 非空，确认其表面反应假设相容。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.LangmuirHinshelwood.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for Langmuir-Hinshelwood bimolecular surface reaction kinetics is nonempty, confirming that its coadsorption and surface-rate assumptions are jointly satisfiable.",
+    "zh": "朗缪尔-欣谢尔伍德双分子表面反应动力学模型的前提记录 ModelAssumptions 非空，确认其共吸附与表面速率假设共同可满足。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.EyringTST.modelAssumptions_nonempty_witness": {
+    "en": "The premise record ModelAssumptions for the Eyring transition-state theory rate expression is nonempty over singleton reactant and transition-state mode types Unit.",
+    "zh": "在单元素反应物与过渡态模态类型 Unit 上，艾林过渡态理论速率表达式模型的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.CompetitiveLangmuir.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for competitive Langmuir adsorption and separation selectivity is nonempty, confirming that its multicomponent site-competition assumptions are consistent.",
+    "zh": "竞争性 Langmuir 吸附与分离选择性模型的前提记录 ModelAssumptions 非空，确认其多组分位点竞争假设相容。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.ArrheniusLaw.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for apparent catalytic activation energy and temperature sensitivity ratios is nonempty, confirming that its Arrhenius temperature-dependence assumptions are satisfiable.",
+    "zh": "表观催化活化能与温度敏感性比值模型的前提记录 ModelAssumptions 非空，确认其阿伦尼乌斯温度依赖假设可满足。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.AdsorptionRelaxation.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for transient adsorption-desorption relaxation kinetics is nonempty, confirming that its surface-coverage relaxation assumptions are consistent.",
+    "zh": "瞬态吸附-脱附弛豫动力学模型的前提记录 ModelAssumptions 非空，确认其表面覆盖度弛豫假设相容。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.AdsorptionVanHoff.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the van 't Hoff temperature dependence of adsorption equilibrium is nonempty, confirming that its adsorption-enthalpy and equilibrium-constant assumptions are satisfiable.",
+    "zh": "吸附平衡温度依赖的范特霍夫关系模型前提记录 ModelAssumptions 非空，确认其吸附焓与平衡常数假设可满足。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.Deactivation.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for first-order catalyst deactivation and time on stream is nonempty at unit deactivation rate constant with the exponential activity decay t ↦ exp(-1 · t).",
+    "zh": "在单位失活速率常数与指数活性衰减曲线 t ↦ exp(-1 · t) 下，一阶催化剂失活与在线时间模型的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.SurfaceAndCatalysis.SiteBlocking.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for catalytic site blocking by poisons and promoters is nonempty, confirming that its active-site modulation assumptions are mutually consistent.",
+    "zh": "毒物与助剂对催化位点封堵模型的前提记录 ModelAssumptions 非空，确认其活性位点调控假设彼此相容。"
+  },
+  "ChemPaperLib.Thermodynamics.IdealSolutionMixing.gibbs_eq_sum_chemicalPotentials_of_extensive": {
+    "en": "If a Gibbs potential G is extensive and differentiable on the positive composition orthant and its partial derivatives at a positive composition N equal the ideal-solution chemical potentials, then Euler's homogeneous-function identity yields G(N) = ∑ i, N i · idealChemicalPotential R T mu0 N i.",
+    "zh": "若 Gibbs 势 G 在正组成象限上广延且可微，且其在正组成 N 处对各组分物质的量的偏导数等于理想溶液化学势，则由欧拉齐次函数恒等式可得 G(N) = ∑ i, N i · idealChemicalPotential R T mu0 N i。"
+  },
+  "ChemPaperLib.Thermodynamics.IdealSolutionMixing.gibbsMixing_of_extensive_chemicalPotentials": {
+    "en": "If an extensive differentiable Gibbs potential G on the positive composition orthant has partial derivatives at positive composition N equal to the ideal-solution chemical potentials, then subtracting the unmixed pure-phase Gibbs energy gibbsPure mu0 N leaves exactly the ideal mixing Gibbs energy gibbsMixing R T N.",
+    "zh": "若正组成象限上广延且可微的 Gibbs 势 G 在正组成 N 处的偏导数等于理想溶液化学势，则从 G(N) 中减去未混合纯相的 Gibbs 能 gibbsPure mu0 N 后，恰好得到理想混合 Gibbs 能 gibbsMixing R T N。"
+  },
+  "ChemPaperLib.Thermodynamics.IdealSolutionMixing.idealGibbs_unique_of_extensive": {
+    "en": "Any two extensive differentiable Gibbs potentials G₁ and G₂ on the positive composition orthant whose partial derivatives everywhere on the orthant equal the same ideal-solution chemical potentials must agree at every positive composition N.",
+    "zh": "正组成象限上任意两个广延且可微的 Gibbs 势 G₁ 与 G₂，若它们在象限内处处具有相同的理想溶液化学势偏导数，则在每个正组成 N 处必满足 G₁(N) = G₂(N)。"
+  },
+  "ChemPaperLib.Thermodynamics.IdealSolutionMixing.exists_extensive_idealGibbs": {
+    "en": "For any positive component count n, gas constant R, temperature T, and pure-phase standard chemical potentials mu0, there exists an extensive differentiable Gibbs potential G on the positive composition orthant whose Fréchet differential and coordinate partials at every positive composition N reproduce the ideal-solution chemical potentials.",
+    "zh": "对任意正组分数 n、气体常数 R、温度 T 与纯相标准化学势 mu0，正组成象限上存在广延且可微的 Gibbs 势 G，其在每个正组成 N 处的 Fréchet 微分与各坐标偏导数均精确给出理想溶液化学势。"
+  },
+  "ChemPaperLib.Thermodynamics.IdealSolutionMixing.idealSolution_gibbsDuhem_isothermal_isobaric": {
+    "en": "For any positive component count n, gas constant R, temperature T, standard potentials mu0, and composition path N differentiable at t with N(t) in the positive orthant, the isothermal isobaric Gibbs-Duhem relation holds: the sum over i of N(t) i times the derivative at s = t of idealChemicalPotential R T mu0 (N s) i equals zero.",
+    "zh": "对任意正组分数 n、气体常数 R、温度 T、标准化学势 mu0 及在 t 处可微且 N(t) 位于正象限内的组成路径 N，恒温恒压 Gibbs-Duhem 关系成立：∑ i, N(t) i · d/ds(idealChemicalPotential R T mu0 (N s) i) 在 t 处之和为零。"
+  },
+  "ChemPaperLib.Thermodynamics.IdealSolutionMixing.entropyMixing_eq_neg_deriv_gibbsMixing_T": {
+    "en": "At fixed gas constant R and composition N, the derivative of the ideal mixing Gibbs energy t ↦ gibbsMixing R t N with respect to temperature at T equals minus the ideal mixing entropy -entropyMixing R N.",
+    "zh": "在固定气体常数 R 与组成 N 时，理想混合 Gibbs 能 t ↦ gibbsMixing R t N 在温度 T 处关于温度的导数等于负的理想混合熵 -entropyMixing R N。"
+  },
+  "ChemPaperLib.Thermodynamics.IdealSolutionMixing.enthalpyMixing_eq_zero_of_gibbsHelmholtz": {
+    "en": "For any gas constant R, temperature T, and composition N, evaluating the Gibbs-Helmholtz combination gibbsMixing R T N - T · d/dt(gibbsMixing R t N) at T yields zero, showing that the ideal enthalpy of mixing vanishes identically.",
+    "zh": "对任意气体常数 R、温度 T 与组成 N，在 T 处计算 Gibbs-Helmholtz 组合 gibbsMixing R T N - T · d/dt(gibbsMixing R t N) 结果恒为零，表明理想溶液的混合焓恒为零。"
+  },
+  "ChemPaperLib.Thermodynamics.IdealSolutionMixing.volumeMixing_eq_zero_of_extensive": {
+    "en": "For a pressure-indexed family of extensive differentiable Gibbs potentials G(q) and pure standard potentials mu0(q) whose composition partials at a positive composition N match ideal chemical potentials near pressure p, the pressure derivative of the mixing Gibbs energy G(q)(N) - gibbsPure (mu0 q) N vanishes at p, proving zero volume of mixing.",
+    "zh": "若随压力变化的广延可微 Gibbs 势族 G(q) 与纯相标准势 mu0(q) 在压力 p 的邻域内于正组成 N 处的偏导数均等于理想化学势，则混合 Gibbs 能 G(q)(N) - gibbsPure (mu0 q) N 在 p 处关于压力的导数为零，从而证明理想混合体积为零。"
+  },
+  "ChemPaperLib.Thermodynamics.IdealSolutionMixing.raoultPressure_of_phaseEquilibrium": {
+    "en": "For positive R, T, pure saturation pressures pStar, positive amounts N, and positive partial pressures p, if every component satisfies liquid-vapor chemical-potential equality idealChemicalPotential R T mu0 N i = mu0 i + R · T · log(p i / pStar i), then every partial pressure obeys Raoult's law p i = raoultPressure pStar N i.",
+    "zh": "对正的 R、T、纯组分饱和蒸气压 pStar、正物质的量 N 与正分压 p，若每个组分均满足气液化学势平衡 idealChemicalPotential R T mu0 N i = mu0 i + R · T · log(p i / pStar i)，则每个组分的分压必满足 Raoult 定律 p i = raoultPressure pStar N i。"
+  },
+  "ChemPaperLib.Thermodynamics.IdealSolutionMixing.firstPrinciples_idealSolution_witness": {
+    "en": "Exhibits an equimolar binary ideal-solution witness with amounts (1, 1), zero standard potentials, pure vapor pressures (2, 4), and partial pressures (1, 2): there exists an extensive differentiable Gibbs potential G realizing the ideal chemical potentials, phase equilibrium, Raoult's law, negative mixing Gibbs energy -2 · log 2, and total vapor pressure 3.",
+    "zh": "给出了等摩尔二元理想溶液的第一性原理见证实例（物质的量 (1, 1)、标准化学势为零、纯蒸气压 (2, 4)、分压 (1, 2)）：存在广延可微 Gibbs 势 G 同时实现理想化学势、气液相平衡、Raoult 定律、负混合 Gibbs 能 -2 · log 2 以及总蒸气压 3。"
+  },
+  "ChemPaperLib.Thermodynamics.IdealSolutionMixing.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for ideal-solution mixing Gibbs energy, entropy, and Raoult's law is nonempty for a binary (two-component) mixture.",
+    "zh": "在二元（双组分）混合物情形下，理想溶液混合 Gibbs 能、熵与 Raoult 定律模型的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.Thermodynamics.LeverRule.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for thermodynamic two-phase mass balance and the lever rule is nonempty, confirming that its phase-composition balance assumptions are satisfiable.",
+    "zh": "热力学两相物料衡算与杠杆规则模型的前提记录 ModelAssumptions 非空，确认其相组成衡算假设可满足。"
+  },
+  "ChemPaperLib.Thermodynamics.ClausiusInequality.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the Clausius inequality and entropy increase in isolated systems is nonempty when taking the real line ℝ as the entropy-parametrized state space.",
+    "zh": "以实数轴 ℝ 作为熵参数化状态空间时，Clausius 不等式与孤立系统熵增模型的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.Thermodynamics.MaxwellRelations.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for Maxwell relations from exact thermodynamic differentials is nonempty for the quadratic potential (x₁² - x₂²) / 2 with identity coordinate maps at the state (1, 1).",
+    "zh": "在二次势函数 (x₁² - x₂²) / 2 与恒等坐标映射于状态 (1, 1) 处的情形下，由热力学微分恰当性导出 Maxwell 关系的模型前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.Thermodynamics.FirstLawCycle.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the first law of thermodynamics, cyclic processes, and path independence of internal energy is nonempty for the canonical energy-change process energyChangeProcess.",
+    "zh": "在标准能量变化过程 energyChangeProcess 下，热力学第一定律、循环过程与内能路径无关性模型的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.Thermodynamics.Thermochemistry.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for Hess's law and Kirchhoff's law of reaction enthalpies is nonempty for two species with linear enthalpy T, unit heat capacity, and temperature interval from 1 to 2.",
+    "zh": "在两物种具有线性焓 T、单位热容及温度区间 1 至 2 的情形下，反应焓 Hess 定律与 Kirchhoff 定律模型的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.Thermodynamics.ActivityCoefficients.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for activities, activity coefficients, and Henry's law in non-ideal mixtures is nonempty for a two-component mixture with zero excess Gibbs energy on the full domain at unit temperature scale.",
+    "zh": "在全定义域上过量 Gibbs 能为零且温度标度为单位值的双组分体系下，非理想混合物活度、活度系数与 Henry 定律模型的前提记录 ModelAssumptions 非空。"
+  },
+  "ChemPaperLib.Thermodynamics.VanDerWaals.modelAssumptions_nonempty": {
+    "en": "The premise record ModelAssumptions for the van der Waals equation of state, critical point, and law of corresponding states is nonempty at unit gas and interaction parameters (1, 1, 1).",
+    "zh": "在单位参数 (1, 1, 1) 下，van der Waals 状态方程、临界点与对应态定律模型的前提记录 ModelAssumptions 非空。"
+  }
+}

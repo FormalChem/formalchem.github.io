@@ -1,0 +1,614 @@
+{
+  "ChemPaperLib.QuantumChemistry.PerturbationSeries.model_nonempty": {
+    "en": "For every natural number n, the nondegenerate Rayleigh-Schrödinger perturbation ModelAssumptions record with n complementary levels is nonempty.",
+    "zh": "对任意自然数 n，包含 n 个互补能级的非简并 Rayleigh-Schrödinger 微扰 ModelAssumptions 记录均非空。"
+  },
+  "ChemPaperLib.QuantumChemistry.PerturbationSeries.ModelAssumptions.row_zero": {
+    "en": "Under the nondegenerate Rayleigh-Schrödinger perturbation ModelAssumptions, evaluating the reduced energy-row functional at zero complementary amplitude returns the diagonal perturbation matrix element.",
+    "zh": "在非简并 Rayleigh-Schrödinger 微扰 ModelAssumptions 下，将约化能量行泛函在零互补振幅处求值即得对角微扰矩阵元。"
+  },
+  "ChemPaperLib.QuantumChemistry.PerturbationSeries.ModelAssumptions.rows_zero": {
+    "en": "Under the nondegenerate Rayleigh-Schrödinger perturbation ModelAssumptions, evaluating the i-th complementary perturbation-row functional at zero amplitude returns the i-th off-diagonal coupling element.",
+    "zh": "在非简并 Rayleigh-Schrödinger 微扰 ModelAssumptions 下，将第 i 个互补微扰行泛函在零振幅处求值即得第 i 个非对角耦合元。"
+  },
+  "ChemPaperLib.QuantumChemistry.PerturbationSeries.ModelAssumptions.unperturbed": {
+    "en": "Under the nondegenerate Rayleigh-Schrödinger perturbation ModelAssumptions, the unperturbed base energy and zero complementary amplitude form an eigenpair at coupling parameter t = 0.",
+    "zh": "在非简并 Rayleigh-Schrödinger 微扰 ModelAssumptions 下，未微扰基准能量与零互补振幅在耦合参数 t = 0 处构成一组本征对。"
+  },
+  "ChemPaperLib.QuantumChemistry.PerturbationSeries.ModelAssumptions.gap_ne_zero": {
+    "en": "Under the nondegenerate Rayleigh-Schrödinger perturbation ModelAssumptions, every complementary unperturbed level differs from the simple base level, so every complex energy gap is nonzero.",
+    "zh": "在非简并 Rayleigh-Schrödinger 微扰 ModelAssumptions 下，每个互补未微扰能级均不同于单重基准能级，因而所有复能隙均非零。"
+  },
+  "ChemPaperLib.QuantumChemistry.PerturbationSeries.ModelAssumptions.perturbation_hermitian": {
+    "en": "Under the nondegenerate Rayleigh-Schrödinger perturbation ModelAssumptions, the full perturbation matrix assembled from the real diagonal element, coupling vector, and Hermitian complementary block is Hermitian.",
+    "zh": "在非简并 Rayleigh-Schrödinger 微扰 ModelAssumptions 下，由实对角元、耦合向量和厄米互补块拼装而成的完整微扰矩阵是厄米矩阵。"
+  },
+  "ChemPaperLib.QuantumChemistry.PerturbationSeries.ModelAssumptions.unperturbed_hermitian": {
+    "en": "Under the nondegenerate Rayleigh-Schrödinger perturbation ModelAssumptions, the diagonal unperturbed Hamiltonian matrix is Hermitian.",
+    "zh": "在非简并 Rayleigh-Schrödinger 微扰 ModelAssumptions 下，对角形式的未微扰哈密顿矩阵是厄米矩阵。"
+  },
+  "ChemPaperLib.QuantumChemistry.PerturbationSeries.ModelAssumptions.matrix_eigenpair_iff": {
+    "en": "Under the nondegenerate Rayleigh-Schrödinger perturbation ModelAssumptions, a complex energy e and intermediate-normalized state satisfy the matrix eigenvalue equation for H₀ + t V if and only if they satisfy the reduced Eigenpair equations.",
+    "zh": "在非简并 Rayleigh-Schrödinger 微扰 ModelAssumptions 下，复能量 e 与中间归一化态满足 H₀ + t V 的矩阵本征值方程当且仅当它们满足约化 Eigenpair 方程。"
+  },
+  "ChemPaperLib.QuantumChemistry.PerturbationSeries.ModelAssumptions.eigenpair_iff": {
+    "en": "Under the nondegenerate Rayleigh-Schrödinger perturbation ModelAssumptions, the reduced Eigenpair relation holds if and only if e equals the base energy plus t times the row functional and each complementary amplitude solves the resolvent fixed-point equation.",
+    "zh": "在非简并 Rayleigh-Schrödinger 微扰 ModelAssumptions 下，约化 Eigenpair 关系成立当且仅当 e 等于基准能量加上 t 倍行泛函且每个互补振幅满足预解式不动点方程。"
+  },
+  "ChemPaperLib.QuantumChemistry.PerturbationSeries.ModelAssumptions.analytic_eigenpair": {
+    "en": "Under the nondegenerate Rayleigh-Schrödinger perturbation ModelAssumptions, there exist complex-analytic energy and complementary-amplitude branches around t = 0 passing through the base level and zero amplitude that form an eigenpair on a neighborhood of 0.",
+    "zh": "在非简并 Rayleigh-Schrödinger 微扰 ModelAssumptions 下，存在在 t = 0 处复解析、初值为基准能级与零振幅的能量和互补振幅分支，并在 0 的某个邻域内满足本征对条件。"
+  },
+  "ChemPaperLib.QuantumChemistry.PerturbationSeries.ModelAssumptions.convergent_series": {
+    "en": "Under the nondegenerate Rayleigh-Schrödinger perturbation ModelAssumptions, there exist formal power series converging on a common neighborhood of t = 0 to analytic energy and amplitude branches solving the perturbed eigenpair equations from the unperturbed state.",
+    "zh": "在非简并 Rayleigh-Schrödinger 微扰 ModelAssumptions 下，存在形式幂级数在 t = 0 的公共邻域内收敛到解析能量与振幅分支，并从未微扰态出发满足微扰本征对方程。"
+  },
+  "ChemPaperLib.QuantumChemistry.PerturbationSeries.ModelAssumptions.energy_row": {
+    "en": "For any eigenpair branch solving the nondegenerate Rayleigh-Schrödinger perturbation ModelAssumptions near t = 0, the energy agrees locally with the base energy plus t times the row functional evaluated at the amplitude branch.",
+    "zh": "对在 t = 0 邻域内满足非简并 Rayleigh-Schrödinger 微扰 ModelAssumptions 的任意本征对分支，其能量在局部等于基准能量加上 t 倍振幅分支处的行泛函。"
+  },
+  "ChemPaperLib.QuantumChemistry.PerturbationSeries.ModelAssumptions.first_order": {
+    "en": "For any analytic eigenpair branch with zero unperturbed complementary amplitude in the nondegenerate Rayleigh-Schrödinger perturbation ModelAssumptions, the first derivative of the energy at t = 0 equals the diagonal perturbation matrix element.",
+    "zh": "对非简并 Rayleigh-Schrödinger 微扰 ModelAssumptions 中满足零初始互补振幅的任意解析本征对分支，能量在 t = 0 处的一阶导数等于对角微扰矩阵元。"
+  },
+  "ChemPaperLib.QuantumChemistry.PerturbationSeries.ModelAssumptions.first_order_expectation": {
+    "en": "For any analytic eigenpair branch with zero unperturbed complementary amplitude in the nondegenerate Rayleigh-Schrödinger perturbation ModelAssumptions, the first-order energy derivative at t = 0 equals the Hellmann-Feynman expectation value of the perturbation in the unperturbed state.",
+    "zh": "对非简并 Rayleigh-Schrödinger 微扰 ModelAssumptions 中满足零初始互补振幅的任意解析本征对分支，能量在 t = 0 处的一阶导数等于微扰矩阵在未微扰态中的 Hellmann-Feynman 期望值。"
+  },
+  "ChemPaperLib.QuantumChemistry.PerturbationSeries.ModelAssumptions.complementary_amplitude": {
+    "en": "For any analytic eigenpair branch with zero unperturbed complementary amplitude in the nondegenerate Rayleigh-Schrödinger perturbation ModelAssumptions, the derivative at t = 0 of the i-th complementary amplitude equals minus the i-th coupling divided by its energy gap.",
+    "zh": "对非简并 Rayleigh-Schrödinger 微扰 ModelAssumptions 中满足零初始互补振幅的任意解析本征对分支，第 i 个互补振幅在 t = 0 处的导数等于负的第 i 个耦合元除以对应能隙。"
+  },
+  "ChemPaperLib.QuantumChemistry.PerturbationSeries.ModelAssumptions.quadratic_remainder": {
+    "en": "For any analytic eigenpair branch with zero unperturbed complementary amplitude in the nondegenerate Rayleigh-Schrödinger perturbation ModelAssumptions, there exists a locally analytic remainder r(t) such that e(t) = E₀ + t V₀₀ + t² r(t) near 0 with r(0) equal to minus the sum of squared coupling norms over energy gaps.",
+    "zh": "对非简并 Rayleigh-Schrödinger 微扰 ModelAssumptions 中满足零初始互补振幅的任意解析本征对分支，存在局部解析余项 r(t) 使能量在 0 附近等于 E₀ + t V₀₀ + t² r(t)，且 r(0) 等于耦合模长平方除以能隙之和的相反数。"
+  },
+  "ChemPaperLib.QuantumChemistry.PerturbationSeries.ModelAssumptions.second_order": {
+    "en": "For any analytic eigenpair branch with zero unperturbed complementary amplitude in the nondegenerate Rayleigh-Schrödinger perturbation ModelAssumptions, the second-order Taylor coefficient e''(0) / 2 equals minus the sum over complementary levels of squared coupling norms divided by energy gaps.",
+    "zh": "对非简并 Rayleigh-Schrödinger 微扰 ModelAssumptions 中满足零初始互补振幅的任意解析本征对分支，二阶泰勒系数 e''(0) / 2 等于各互补能级上耦合模长平方除以能隙之和的相反数。"
+  },
+  "ChemPaperLib.QuantumChemistry.PerturbationSeries.ModelAssumptions.ground_quadratic_nonpositive": {
+    "en": "Under the nondegenerate Rayleigh-Schrödinger perturbation ModelAssumptions, if the base level is strictly below every complementary level, the real second-order energy correction sum is nonpositive (≤ 0).",
+    "zh": "在非简并 Rayleigh-Schrödinger 微扰 ModelAssumptions 下，若基准能级严格低于所有互补能级，则实数二阶能量修正和为非正值（≤ 0）。"
+  },
+  "ChemPaperLib.QuantumChemistry.PerturbationSeries.ModelAssumptions.ground_second_order": {
+    "en": "For any analytic eigenpair branch with zero unperturbed complementary amplitude in the nondegenerate Rayleigh-Schrödinger perturbation ModelAssumptions, if the base level is strictly below every complementary level, the real part of the second-order energy correction e''(0) / 2 is nonpositive (≤ 0).",
+    "zh": "对非简并 Rayleigh-Schrödinger 微扰 ModelAssumptions 中满足零初始互补振幅的任意解析本征对分支，若基准能级严格低于所有互补能级，则二阶能量修正 e''(0) / 2 的实部为非正值（≤ 0）。"
+  },
+  "ChemPaperLib.QuantumChemistry.PerturbationSeries.projection_complement": {
+    "en": "For a Cartesian angular-momentum representation with an n-step ladder basis in the Rayleigh-Schrödinger perturbation module, a complex number z is a non-highest eigenvalue of the projection operator Z if and only if z − n/2 equals −(i + 1) for some index i in Fin n.",
+    "zh": "在 Rayleigh-Schrödinger 微扰模块的笛卡尔角动量表示及 n 步阶梯基中，复数 z 是投影算符 Z 的非最高权重本征值当且仅当存在 Fin n 中的指标 i 使 z − n/2 = −(i + 1)。"
+  },
+  "ChemPaperLib.QuantumChemistry.PerturbationSeries.modelAssumptions_nonempty": {
+    "en": "The single-complement-level instance ModelAssumptions 1 of the nondegenerate Rayleigh-Schrödinger perturbation model is nonempty.",
+    "zh": "非简并 Rayleigh-Schrödinger 微扰模型的单互补能级实例 ModelAssumptions 1 非空。"
+  },
+  "ChemPaperLib.QuantumChemistry.BrillouinTheorem.reference_normalized": {
+    "en": "In the closed-shell Hartree-Fock Brillouin model, the occupation-basis vector of the n-electron reference Slater determinant built from canonical orthonormal orbitals has unit Euclidean norm.",
+    "zh": "在闭壳层 Hartree-Fock 的 Brillouin 模型中，由正则正交归一轨道构成的 n 电子参考 Slater 行列式的占据基向量具有单位欧几里得范数。"
+  },
+  "ChemPaperLib.QuantumChemistry.BrillouinTheorem.rotation_expansion": {
+    "en": "In the closed-shell Hartree-Fock Brillouin model, rotating occupied orbital a into virtual orbital r by angle t expands the determinant as cos t times the reference determinant plus sin t times the singly excited determinant.",
+    "zh": "在闭壳层 Hartree-Fock 的 Brillouin 模型中，将占据轨道 a 向虚轨道 r 旋转角度 t 后，所得行列式可展开为 cos t 倍参考行列式与 sin t 倍单激发行列式之和。"
+  },
+  "ChemPaperLib.QuantumChemistry.BrillouinTheorem.rotation_zero": {
+    "en": "In the closed-shell Hartree-Fock Brillouin model, an occupied-virtual orbital rotation by angle t = 0 reproduces the reference Slater determinant.",
+    "zh": "在闭壳层 Hartree-Fock 的 Brillouin 模型中，旋转角 t = 0 的占据-虚轨道旋转精确还原参考 Slater 行列式。"
+  },
+  "ChemPaperLib.QuantumChemistry.BrillouinTheorem.energy_expansion": {
+    "en": "For any symmetric bilinear Hamiltonian in the closed-shell Hartree-Fock Brillouin model, the energy along an occupied-virtual rotation by angle t expands into cos² t times the reference energy, 2 cos t sin t times the single-excitation coupling, and sin² t times the singly excited energy.",
+    "zh": "在闭壳层 Hartree-Fock 的 Brillouin 模型中，对任意对称双线性哈密顿量，占据-虚轨道旋转角 t 对应的能量展开为 cos² t 倍参考态能量、2 cos t sin t 倍单激发耦合元与 sin² t 倍单激发态能量之和。"
+  },
+  "ChemPaperLib.QuantumChemistry.BrillouinTheorem.energy_derivative": {
+    "en": "For any symmetric bilinear Hamiltonian in the closed-shell Hartree-Fock Brillouin model, the derivative of the rotated energy at t = 0 equals twice the Hamiltonian coupling between the reference and the singly excited determinant.",
+    "zh": "在闭壳层 Hartree-Fock 的 Brillouin 模型中，对任意对称双线性哈密顿量，旋转能量在 t = 0 处的一阶导数等于参考态与对应单激发行列式之间哈密顿耦合元的两倍。"
+  },
+  "ChemPaperLib.QuantumChemistry.BrillouinTheorem.stationary_iff_coupling_zero": {
+    "en": "For any symmetric bilinear Hamiltonian in the closed-shell Hartree-Fock Brillouin model, the rotated energy is stationary at t = 0 if and only if the Hamiltonian coupling between the reference and the singly excited determinant vanishes.",
+    "zh": "在闭壳层 Hartree-Fock 的 Brillouin 模型中，对任意对称双线性哈密顿量，旋转能量在 t = 0 处驻定当且仅当参考态与对应单激发行列式之间的哈密顿耦合元为零。"
+  },
+  "ChemPaperLib.QuantumChemistry.BrillouinTheorem.brillouin": {
+    "en": "Under the closed-shell Hartree-Fock Brillouin ModelAssumptions, the Hamiltonian matrix element between the stationary reference determinant and every singly excited determinant is zero.",
+    "zh": "在闭壳层 Hartree-Fock 的 Brillouin ModelAssumptions 下，驻定参考行列式与每个单激发行列式之间的哈密顿矩阵元均为零。"
+  },
+  "ChemPaperLib.QuantumChemistry.BrillouinTheorem.fock_entry_zero": {
+    "en": "Under the closed-shell Hartree-Fock Brillouin ModelAssumptions, every occupied-virtual entry of the Fock matrix vanishes.",
+    "zh": "在闭壳层 Hartree-Fock 的 Brillouin ModelAssumptions 下，Fock 矩阵的每个占据-虚轨道矩阵元均为零。"
+  },
+  "ChemPaperLib.QuantumChemistry.BrillouinTheorem.couplings_iff_zero_block": {
+    "en": "Under the closed-shell Hartree-Fock Brillouin ModelAssumptions, all reference-to-single Hamiltonian couplings vanish if and only if the occupied-virtual off-diagonal block of the Fock matrix is identically zero.",
+    "zh": "在闭壳层 Hartree-Fock 的 Brillouin ModelAssumptions 下，所有参考态到单激发态的哈密顿耦合元均为零当且仅当 Fock 矩阵的占据-虚轨道非对角块恒为零。"
+  },
+  "ChemPaperLib.QuantumChemistry.BrillouinTheorem.reverse_fock_entry_zero": {
+    "en": "Under the closed-shell Hartree-Fock Brillouin ModelAssumptions, every virtual-occupied entry of the Hermitian Fock matrix also vanishes.",
+    "zh": "在闭壳层 Hartree-Fock 的 Brillouin ModelAssumptions 下，厄米 Fock 矩阵的每个虚-占据轨道矩阵元同样为零。"
+  },
+  "ChemPaperLib.QuantumChemistry.BrillouinTheorem.fock_block_diagonal": {
+    "en": "Under the closed-shell Hartree-Fock Brillouin ModelAssumptions, the full Fock matrix is block-diagonal with zero off-diagonal blocks between the occupied and virtual orbital subspaces.",
+    "zh": "在闭壳层 Hartree-Fock 的 Brillouin ModelAssumptions 下，完整 Fock 矩阵呈分块对角形式，占据子空间与虚轨道子空间之间的非对角块均为零。"
+  },
+  "ChemPaperLib.QuantumChemistry.BrillouinTheorem.canonical_block_basis": {
+    "en": "Under the closed-shell Hartree-Fock Brillouin ModelAssumptions, every principal submatrix of the Hermitian Fock matrix selected by an orbital map admits an orthonormal eigenbasis of canonical orbitals with real orbital energies.",
+    "zh": "在闭壳层 Hartree-Fock 的 Brillouin ModelAssumptions 下，由轨道映射选取的任意厄米 Fock 主子矩阵都存在一组具有实轨道能量的正交归一正则轨道本征基。"
+  },
+  "ChemPaperLib.QuantumChemistry.BrillouinTheorem.stationary_energy_change": {
+    "en": "Under the closed-shell Hartree-Fock Brillouin ModelAssumptions, the energy change under an occupied-virtual rotation by angle t equals sin² t times the energy difference between the singly excited and reference determinants.",
+    "zh": "在闭壳层 Hartree-Fock 的 Brillouin ModelAssumptions 下，占据-虚轨道旋转角 t 引起的能量变化等于 sin² t 乘以单激发态与参考态的能量之差。"
+  },
+  "ChemPaperLib.QuantumChemistry.BrillouinTheorem.singles_linear_contribution": {
+    "en": "Under the closed-shell Hartree-Fock Brillouin ModelAssumptions, the Hamiltonian matrix element between the reference determinant and any real linear combination of singly excited determinants is zero.",
+    "zh": "在闭壳层 Hartree-Fock 的 Brillouin ModelAssumptions 下，参考行列式与单激发行列式任意实线性组合之间的哈密顿矩阵元均为零。"
+  },
+  "ChemPaperLib.QuantumChemistry.BrillouinTheorem.singles_second_order": {
+    "en": "Under the closed-shell Hartree-Fock Brillouin ModelAssumptions, for any supplied array of excitation energy denominators, the second-order perturbative sum over all single excitations vanishes identically.",
+    "zh": "在闭壳层 Hartree-Fock 的 Brillouin ModelAssumptions 下，对任意给定的激发能分母数组，全部单激发态贡献的二阶微扰能量之和恒为零。"
+  },
+  "ChemPaperLib.QuantumChemistry.BrillouinTheorem.model_nonempty": {
+    "en": "For every number n of occupied orbitals and m of virtual orbitals, the closed-shell Hartree-Fock Brillouin ModelAssumptions record is nonempty.",
+    "zh": "对任意数量的占据轨道 n 和虚轨道 m，闭壳层 Hartree-Fock 的 Brillouin ModelAssumptions 记录均非空。"
+  },
+  "ChemPaperLib.QuantumChemistry.BrillouinTheorem.modelAssumptions_nonempty": {
+    "en": "The minimal one-occupied, one-virtual instance ModelAssumptions 1 1 of the closed-shell Hartree-Fock Brillouin model is nonempty.",
+    "zh": "闭壳层 Hartree-Fock 的 Brillouin 模型中单占据轨道、单虚轨道的最小实例 ModelAssumptions 1 1 非空。"
+  },
+  "ChemPaperLib.QuantumChemistry.LowdinOrthogonalization.overlapSqrt_posDef": {
+    "en": "For any positive-definite overlap matrix S in the Löwdin symmetric orthogonalization model, its spectral square root S^(1/2) is positive definite.",
+    "zh": "在 Löwdin 对称正交化模型中，任意正定重叠矩阵 S 的谱平方根 S^(1/2) 都是正定矩阵。"
+  },
+  "ChemPaperLib.QuantumChemistry.LowdinOrthogonalization.inverseSqrt_posDef": {
+    "en": "For any positive-definite overlap matrix S in the Löwdin symmetric orthogonalization model, its spectral inverse square root S^(−1/2) is positive definite.",
+    "zh": "在 Löwdin 对称正交化模型中，任意正定重叠矩阵 S 的谱逆平方根 S^(−1/2) 都是正定矩阵。"
+  },
+  "ChemPaperLib.QuantumChemistry.LowdinOrthogonalization.overlapSqrt_sq": {
+    "en": "For any positive-definite overlap matrix S in the Löwdin symmetric orthogonalization model, the square of its spectral square root S^(1/2) equals S.",
+    "zh": "在 Löwdin 对称正交化模型中，任意正定重叠矩阵 S 的谱平方根 S^(1/2) 的平方等于 S。"
+  },
+  "ChemPaperLib.QuantumChemistry.LowdinOrthogonalization.overlapSqrt_mul_inverseSqrt": {
+    "en": "For any positive-definite overlap matrix S in the Löwdin symmetric orthogonalization model, multiplying S^(1/2) on the right by S^(−1/2) produces the identity matrix.",
+    "zh": "在 Löwdin 对称正交化模型中，任意正定重叠矩阵 S 的平方根 S^(1/2) 右乘逆平方根 S^(−1/2) 等于单位矩阵。"
+  },
+  "ChemPaperLib.QuantumChemistry.LowdinOrthogonalization.inverseSqrt_mul_overlapSqrt": {
+    "en": "For any positive-definite overlap matrix S in the Löwdin symmetric orthogonalization model, multiplying S^(−1/2) on the right by S^(1/2) produces the identity matrix.",
+    "zh": "在 Löwdin 对称正交化模型中，任意正定重叠矩阵 S 的逆平方根 S^(−1/2) 右乘平方根 S^(1/2) 等于单位矩阵。"
+  },
+  "ChemPaperLib.QuantumChemistry.LowdinOrthogonalization.inverseSqrt_sq": {
+    "en": "For any positive-definite overlap matrix S in the Löwdin symmetric orthogonalization model, the square of its inverse square root S^(−1/2) equals S⁻¹.",
+    "zh": "在 Löwdin 对称正交化模型中，任意正定重叠矩阵 S 的逆平方根 S^(−1/2) 的平方等于 S⁻¹。"
+  },
+  "ChemPaperLib.QuantumChemistry.LowdinOrthogonalization.overlapSqrt_unique": {
+    "en": "For any positive-definite overlap matrix S in the Löwdin symmetric orthogonalization model, any positive-definite matrix A satisfying A² = S must equal the spectral square root S^(1/2).",
+    "zh": "在 Löwdin 对称正交化模型中，对任意正定重叠矩阵 S，任何满足 A² = S 的正定矩阵 A 必等于谱平方根 S^(1/2)。"
+  },
+  "ChemPaperLib.QuantumChemistry.LowdinOrthogonalization.inverseSqrt_unique": {
+    "en": "For any positive-definite overlap matrix S in the Löwdin symmetric orthogonalization model, any positive-definite matrix A satisfying A² = S⁻¹ must equal the Löwdin inverse square root S^(−1/2).",
+    "zh": "在 Löwdin 对称正交化模型中，对任意正定重叠矩阵 S，任何满足 A² = S⁻¹ 的正定矩阵 A 必等于 Löwdin 逆平方根 S^(−1/2)。"
+  },
+  "ChemPaperLib.QuantumChemistry.LowdinOrthogonalization.inverseSqrt_isUnit": {
+    "en": "For any positive-definite overlap matrix S in the Löwdin symmetric orthogonalization model, the inverse square root matrix S^(−1/2) is invertible.",
+    "zh": "在 Löwdin 对称正交化模型中，任意正定重叠矩阵 S 的逆平方根矩阵 S^(−1/2) 都是可逆矩阵。"
+  },
+  "ChemPaperLib.QuantumChemistry.LowdinOrthogonalization.inverseSqrt_orthogonalizes": {
+    "en": "For any positive-definite overlap matrix S in the Löwdin symmetric orthogonalization model, the Hermitian congruence (S^(−1/2))† S S^(−1/2) equals the identity matrix.",
+    "zh": "在 Löwdin 对称正交化模型中，任意正定重叠矩阵 S 在逆平方根下的厄米合同变换 (S^(−1/2))† S S^(−1/2) 等于单位矩阵。"
+  },
+  "ChemPaperLib.QuantumChemistry.LowdinOrthogonalization.gram_mixOrbitals": {
+    "en": "In the Löwdin symmetric orthogonalization model, mixing a finite orbital family φ by a coefficient matrix X transforms its Gram overlap matrix into X† G(φ) X.",
+    "zh": "在 Löwdin 对称正交化模型中，用系数矩阵 X 对有限轨道族 φ 作线性混合后，其 Gram 重叠矩阵变换为 X† G(φ) X。"
+  },
+  "ChemPaperLib.QuantumChemistry.LowdinOrthogonalization.lowdin_orthonormal": {
+    "en": "In the Löwdin symmetric orthogonalization model, whenever an orbital family φ has a positive-definite Gram matrix, mixing φ by S^(−1/2) yields an orthonormal orbital family.",
+    "zh": "在 Löwdin 对称正交化模型中，只要轨道族 φ 的 Gram 矩阵正定，用 S^(−1/2) 混合 φ 即可得到正交归一轨道族。"
+  },
+  "ChemPaperLib.QuantumChemistry.LowdinOrthogonalization.lowdin_span": {
+    "en": "In the Löwdin symmetric orthogonalization model, whenever an orbital family φ has a positive-definite Gram matrix, the Löwdin-orthogonalized orbitals span the exact same linear subspace as φ.",
+    "zh": "在 Löwdin 对称正交化模型中，只要轨道族 φ 的 Gram 矩阵正定，经 Löwdin 正交化得到的轨道与原轨道族 φ 张成完全相同的线性子空间。"
+  },
+  "ChemPaperLib.QuantumChemistry.LowdinOrthogonalization.lowdin_of_gram_det_pos": {
+    "en": "In the Löwdin symmetric orthogonalization model, for any finite real orbital family whose Gram determinant is strictly positive, there exists a positive-definite matrix X producing an orthonormal family with the same linear span.",
+    "zh": "在 Löwdin 对称正交化模型中，对任意 Gram 行列式严格为正的有限实内积轨道族，存在正定矩阵 X 使其混合后正交归一且保持线性张成空间不变。"
+  },
+  "ChemPaperLib.QuantumChemistry.LowdinOrthogonalization.unitary_factor_eq": {
+    "en": "For any positive-definite overlap matrix S in the Löwdin symmetric orthogonalization model, if an orthogonalizing matrix factors as X = S^(−1/2) U for a unitary matrix U, then U equals S^(1/2) X.",
+    "zh": "在 Löwdin 对称正交化模型中，若正交化矩阵可分解为 X = S^(−1/2) U（其中 U 为酉矩阵），则左乘 S^(1/2) 精确恢复 U = S^(1/2) X。"
+  },
+  "ChemPaperLib.QuantumChemistry.LowdinOrthogonalization.orthogonalizes_iff_unique_unitary": {
+    "en": "For any positive-definite overlap matrix S in the Löwdin symmetric orthogonalization model, a matrix X satisfies X† S X = 1 if and only if there exists a unique unitary matrix U such that X = S^(−1/2) U.",
+    "zh": "在 Löwdin 对称正交化模型中，矩阵 X 满足 X† S X = 1 当且仅当存在唯一酉矩阵 U 使 X = S^(−1/2) U。"
+  },
+  "ChemPaperLib.QuantumChemistry.LowdinOrthogonalization.unitary_between": {
+    "en": "For any positive-definite overlap matrix S in the Löwdin symmetric orthogonalization model, any two matrices X and Y orthogonalizing S are related by a right unitary factor Y = X U.",
+    "zh": "在 Löwdin 对称正交化模型中，任意两个将正定重叠矩阵 S 正交化的矩阵 X 与 Y 之间都相差一个右乘酉矩阵 U，即 Y = X U。"
+  },
+  "ChemPaperLib.QuantumChemistry.LowdinOrthogonalization.distance_trace_matrix": {
+    "en": "For an orbital family with positive-definite Gram matrix in the Löwdin symmetric orthogonalization model, the squared orbital displacement of X = S^(−1/2) U equals the trace of 1 + S − S^(1/2) U − U† S^(1/2).",
+    "zh": "在 Löwdin 对称正交化模型中，对 Gram 矩阵正定的轨道族，变换 X = S^(−1/2) U 产生的轨道总位移平方等于矩阵 1 + S − S^(1/2) U − U† S^(1/2) 的迹。"
+  },
+  "ChemPaperLib.QuantumChemistry.LowdinOrthogonalization.distance_trace": {
+    "en": "For an orbital family with positive-definite Gram matrix in the Löwdin symmetric orthogonalization model, the real squared orbital displacement of X = S^(−1/2) U equals Re tr(S) + n − 2 Re tr(S^(1/2) U).",
+    "zh": "在 Löwdin 对称正交化模型中，对 Gram 矩阵正定的轨道族，变换 X = S^(−1/2) U 的实数轨道总位移平方等于 Re tr(S) + n − 2 Re tr(S^(1/2) U)。"
+  },
+  "ChemPaperLib.QuantumChemistry.LowdinOrthogonalization.trace_overlapSqrt_unitary_lt": {
+    "en": "For any positive-definite overlap matrix S in the Löwdin symmetric orthogonalization model and any non-identity unitary matrix U ≠ 1, Re tr(S^(1/2) U) is strictly less than Re tr(S^(1/2)).",
+    "zh": "在 Löwdin 对称正交化模型中，对任意正定重叠矩阵 S 和非单位酉矩阵 U ≠ 1，Re tr(S^(1/2) U) 严格小于 Re tr(S^(1/2))。"
+  },
+  "ChemPaperLib.QuantumChemistry.LowdinOrthogonalization.lowdin_distance_strict": {
+    "en": "For an orbital family with positive-definite Gram matrix in the Löwdin symmetric orthogonalization model, every orthogonalizing matrix X ≠ S^(−1/2) has strictly greater squared orbital displacement than S^(−1/2).",
+    "zh": "在 Löwdin 对称正交化模型中，对 Gram 矩阵正定的轨道族，任何不同于 S^(−1/2) 的正交化变换 X 的轨道总位移平方都严格大于 S^(−1/2)。"
+  },
+  "ChemPaperLib.QuantumChemistry.LowdinOrthogonalization.lowdin_distance_minimal": {
+    "en": "For an orbital family with positive-definite Gram matrix in the Löwdin symmetric orthogonalization model, the Löwdin transformation S^(−1/2) achieves a squared orbital displacement less than or equal to that of every orthogonalizing matrix X.",
+    "zh": "在 Löwdin 对称正交化模型中，对 Gram 矩阵正定的轨道族，Löwdin 变换 S^(−1/2) 的轨道总位移平方小于或等于任意正交化矩阵 X 的位移平方。"
+  },
+  "ChemPaperLib.QuantumChemistry.LowdinOrthogonalization.modelAssumptions_bridge": {
+    "en": "Under the Löwdin symmetric orthogonalization ModelAssumptions of linearly independent orbitals, mixing by the inverse square root of the Gram matrix yields a spanning orthonormal family with strictly smaller squared displacement than any other orthonormalizing matrix.",
+    "zh": "在由线性无关轨道构成的 Löwdin 对称正交化 ModelAssumptions 下，用 Gram 矩阵逆平方根混合所得的正交归一轨道族保持原张成空间，且其总位移平方严格小于其他任意正交归一化矩阵。"
+  },
+  "ChemPaperLib.QuantumChemistry.LowdinOrthogonalization.modelAssumptions_nonempty": {
+    "en": "The two-orbital complex Euclidean instance of the Löwdin symmetric orthogonalization ModelAssumptions record is nonempty.",
+    "zh": "Löwdin 对称正交化模型在二维复欧几里得空间中的双轨道 ModelAssumptions 实例非空。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.distanceSq_eq_norm_sq": {
+    "en": "In the Cartesian Gaussian integral model, the coordinate-sum squared distance between two 3D points equals the squared Euclidean L² norm of their difference.",
+    "zh": "在笛卡尔高斯积分模型中，两点间的坐标差平方和等于其差向量的三维欧几里得 L² 范数平方。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.gaussian_product_1D": {
+    "en": "In the Cartesian Gaussian integral model, for positive exponents a and b, the product of two 1D primitive Gaussians at centers A and B factors into the reduced-exponent prefactor times a single Gaussian of exponent a + b at the weighted midpoint.",
+    "zh": "在笛卡尔高斯积分模型中，对正指数 a 与 b，两个分别中心在 A 和 B 的一维原始高斯函数之积可分解为约化指数前置因子与中心在加权中点、指数为 a + b 的单个高斯函数之积。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.gaussian_product_3D": {
+    "en": "In the Cartesian Gaussian integral model, for positive exponents a and b, the product of two 3D spherical Gaussians at centers A and B factors into the reduced-exponent inter-center prefactor times a single 3D Gaussian of exponent a + b at the weighted midpoint.",
+    "zh": "在笛卡尔高斯积分模型中，对正指数 a 与 b，两个分别中心在 A 和 B 的三维球对称高斯函数之积可分解为约化指数核间前置因子与中心在加权中点、指数为 a + b 的单个三维高斯函数之积。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.overlap_cartesian": {
+    "en": "In the Cartesian Gaussian integral model, the 3D overlap integral between two Cartesian Gaussian primitives factorizes as the product of the three 1D overlap integrals along the Cartesian axes.",
+    "zh": "在笛卡尔高斯积分模型中，两个三维笛卡尔原始高斯函数的重叠积分分解为沿三个坐标轴的一维重叠积分之积。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.moment_zero": {
+    "en": "In the Cartesian Gaussian integral model, the zeroth Gaussian moment integral of exp(−p x²) over the real line equals √(π / p).",
+    "zh": "在笛卡尔高斯积分模型中，exp(−p x²) 在整个实轴上的零阶高斯矩积分等于 √(π / p)。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.moment_odd": {
+    "en": "In the Cartesian Gaussian integral model, every odd-order Gaussian moment integral of x^(2k+1) exp(−p x²) over the real line vanishes.",
+    "zh": "在笛卡尔高斯积分模型中，任意奇数阶高斯矩积分 ∫ x^(2k+1) exp(−p x²) dx 在实轴上均为零。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.moment_recurrence": {
+    "en": "In the Cartesian Gaussian integral model, for every positive exponent p and natural number n, the (n + 2)-th Gaussian moment equals (n + 1) / (2p) times the n-th Gaussian moment.",
+    "zh": "在笛卡尔高斯积分模型中，对任意正指数 p 与自然数 n，第 n + 2 阶高斯矩等于 (n + 1) / (2p) 乘以第 n 阶高斯矩。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.moment_even": {
+    "en": "In the Cartesian Gaussian integral model, for every positive exponent p and natural number k, the (2k)-th Gaussian moment equals (2k − 1)!! / (2p)^k times √(π / p).",
+    "zh": "在笛卡尔高斯积分模型中，对任意正指数 p 与自然数 k，第 2k 阶高斯矩等于 (2k − 1)!! / (2p)^k 乘以 √(π / p)。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.boys_recurrence": {
+    "en": "In the Gaussian-integral Boys function model, for every order m and real argument T, 2T times F_(m+1)(T) equals (2m + 1) times F_m(T) minus exp(−T).",
+    "zh": "在高斯积分的 Boys 函数模型中，对任意阶数 m 和实自变量 T，2T 倍的 F_(m+1)(T) 等于 (2m + 1) 倍的 F_m(T) 减去 exp(−T)。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.boys_zero": {
+    "en": "In the Gaussian-integral Boys function model, the m-th Boys function evaluated at T = 0 equals 1 / (2m + 1).",
+    "zh": "在高斯积分的 Boys 函数模型中，第 m 阶 Boys 函数在 T = 0 处的取值等于 1 / (2m + 1)。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.boys_pos": {
+    "en": "In the Gaussian-integral Boys function model, the m-th Boys function F_m(T) is strictly positive for every order m and every real argument T.",
+    "zh": "在高斯积分的 Boys 函数模型中，对任意阶数 m 和任意实数 T，第 m 阶 Boys 函数 F_m(T) 均严格为正。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.boys_le": {
+    "en": "In the Gaussian-integral Boys function model, for every nonnegative argument T ≥ 0 and every order m, the Boys function satisfies F_m(T) ≤ 1 / (2m + 1).",
+    "zh": "在高斯积分的 Boys 函数模型中，对任意非负实数 T ≥ 0 与任意阶数 m，Boys 函数满足上界 F_m(T) ≤ 1 / (2m + 1)。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.overlap_one_center": {
+    "en": "In the Cartesian Gaussian integral model, for positive exponents a and b, any 1D primitive overlap integral reduces to the Gaussian-product prefactor times a binomial moment sum centered at the weighted midpoint with exponent a + b.",
+    "zh": "在笛卡尔高斯积分模型中，对正指数 a 与 b，任意一维原始高斯重叠积分都可化归为高斯乘积前置因子乘以在加权中点处、指数为 a + b 的二项矩展开和。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.moment_eq_closed": {
+    "en": "In the Cartesian Gaussian integral model, for every positive exponent p and natural number n, the n-th Gaussian moment integral equals its closed-form double-factorial evaluation.",
+    "zh": "在笛卡尔高斯积分模型中，对任意正指数 p 与自然数 n，第 n 阶高斯矩积分精确等于其闭式双阶乘表达式。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.overlap_closed_1D": {
+    "en": "In the Cartesian Gaussian integral model, for positive exponents a and b, every 1D Cartesian Gaussian overlap integral equals its closed-form binomial-and-double-factorial formula.",
+    "zh": "在笛卡尔高斯积分模型中，对正指数 a 与 b，任意一维笛卡尔高斯重叠积分均等于其闭式二项与双阶乘公式。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.overlap_closed_3D": {
+    "en": "In the Cartesian Gaussian integral model, for positive exponents a and b, every 3D Cartesian Gaussian overlap integral equals the product over the three axes of the closed-form 1D overlap formulas.",
+    "zh": "在笛卡尔高斯积分模型中，对正指数 a 与 b，任意三维笛卡尔高斯重叠积分均等于三轴闭式一维重叠公式之积。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.overlap_ss_1D": {
+    "en": "In the Cartesian Gaussian integral model, for positive exponents a and b, the 1D s-s primitive overlap integral equals the 1D s-s factor √(π / (a + b)) exp(−ab/(a + b) (A − B)²).",
+    "zh": "在笛卡尔高斯积分模型中，对正指数 a 与 b，一维 s-s 原始高斯重叠积分等于一维 s-s 因子 √(π / (a + b)) exp(−ab/(a + b) (A − B)²)。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.overlap_sp_1D": {
+    "en": "In the Cartesian Gaussian integral model, for positive exponents a and b, the 1D s-p primitive overlap integral equals (P − B) times the 1D s-s overlap factor, where P is the weighted Gaussian product center.",
+    "zh": "在笛卡尔高斯积分模型中，对正指数 a 与 b，一维 s-p 原始高斯重叠积分等于 (P − B) 乘以一维 s-s 重叠因子，其中 P 为加权高斯乘积中心。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.overlap_ps_1D": {
+    "en": "In the Cartesian Gaussian integral model, for positive exponents a and b, the 1D p-s primitive overlap integral equals (P − A) times the 1D s-s overlap factor, where P is the weighted Gaussian product center.",
+    "zh": "在笛卡尔高斯积分模型中，对正指数 a 与 b，一维 p-s 原始高斯重叠积分等于 (P − A) 乘以一维 s-s 重叠因子，其中 P 为加权高斯乘积中心。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.overlap_pp_1D": {
+    "en": "In the Cartesian Gaussian integral model, for positive exponents a and b, the 1D p-p primitive overlap integral equals ((P − A)(P − B) + 1 / (2(a + b))) times the 1D s-s overlap factor.",
+    "zh": "在笛卡尔高斯积分模型中，对正指数 a 与 b，一维 p-p 原始高斯重叠积分等于 ((P − A)(P − B) + 1 / (2(a + b))) 乘以一维 s-s 重叠因子。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.overlap_ss_3D": {
+    "en": "In the Cartesian Gaussian integral model, for positive exponents a and b, the 3D s-s primitive overlap integral equals the 3D s-s factor (π / (a + b))^(3/2) exp(−ab/(a + b) |A − B|²).",
+    "zh": "在笛卡尔高斯积分模型中，对正指数 a 与 b，三维 s-s 原始高斯重叠积分等于三维 s-s 因子 (π / (a + b))^(3/2) exp(−ab/(a + b) |A − B|²)。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.overlap_sp_3D": {
+    "en": "In the Cartesian Gaussian integral model, for positive exponents a and b, the 3D overlap between an s-type and a j-axis p-type Gaussian equals (P_j − B_j) times the 3D s-s overlap factor.",
+    "zh": "在笛卡尔高斯积分模型中，对正指数 a 与 b，三维 s 型与沿 j 轴的 p 型高斯函数重叠积分等于 (P_j − B_j) 乘以三维 s-s 重叠因子。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.overlap_pp_3D": {
+    "en": "In the Cartesian Gaussian integral model, for positive exponents a and b, the 3D overlap between i-axis and j-axis p-type Gaussians equals ((P_i − A_i)(P_j − B_j) plus 1 / (2(a + b)) if i = j else 0) times the 3D s-s overlap factor.",
+    "zh": "在笛卡尔高斯积分模型中，对正指数 a 与 b，沿 i 轴与 j 轴的两个三维 p 型高斯函数重叠积分等于 ((P_i − A_i)(P_j − B_j) 加上同轴项 δ_ij / (2(a + b))) 乘以三维 s-s 重叠因子。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.g3D_memLp": {
+    "en": "In the Cartesian Gaussian integral model, every 3D Cartesian Gaussian primitive with strictly positive exponent belongs to the real square-integrable space L².",
+    "zh": "在笛卡尔高斯积分模型中，任意具有严格正指数的三维笛卡尔原始高斯函数都属于实平方可积空间 L²。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.slater_amplitude_closed": {
+    "en": "For two families of primitive Gaussian orbitals satisfying ModelAssumptions in the Cartesian Gaussian integral model, the Slater determinant amplitude with electron permutation σ equals the sign of σ times the determinant of the closed-form 3D Gaussian overlap matrix.",
+    "zh": "在笛卡尔高斯积分模型中，对两组满足 ModelAssumptions 的原始高斯轨道族，施加电子置换 σ 后的 Slater 行列式振幅等于 σ 的符号乘以闭式三维高斯重叠矩阵的行列式。"
+  },
+  "ChemPaperLib.QuantumChemistry.GaussianIntegrals.modelAssumptions_nonempty": {
+    "en": "The primitive Cartesian Gaussian ModelAssumptions record of positive exponent, 3D center, and Cartesian angular-momentum triple is nonempty.",
+    "zh": "包含正指数、三维中心坐标与笛卡尔角动量三元组的原始笛卡尔高斯 ModelAssumptions 记录非空。"
+  },
+  "ChemPaperLib.QuantumChemistry.SlaterCondonRules.overlap_eq_amplitude": {
+    "en": "In the Slater-Condon determinant matrix-element model, for any orthonormal real spin-orbital family, the relative-permutation determinant overlap equals the Slater determinant amplitude of the two indexed orbital tuples.",
+    "zh": "在 Slater-Condon 行列式矩阵元模型中，对任意实正交归一自旋轨道族，相对置换重叠和等于两组索引轨道元组对应的 Slater 行列式振幅。"
+  },
+  "ChemPaperLib.QuantumChemistry.SlaterCondonRules.overlap_eq_slater_inner": {
+    "en": "In the Slater-Condon determinant matrix-element model, for any finite-dimensional orthonormal basis and orthonormal spin-orbital family, the permutation-sum determinant overlap equals the Hilbert inner product of the two exterior Slater occupation vectors.",
+    "zh": "在 Slater-Condon 行列式矩阵元模型中，对任意有限维正交归一基与正交归一自旋轨道族，置换重叠和等于两个外代数 Slater 行列式占据向量的希尔伯特内积。"
+  },
+  "ChemPaperLib.QuantumChemistry.SlaterCondonRules.hamiltonian_permutation": {
+    "en": "In the Slater-Condon determinant matrix-element model, independently permuting the bra and ket orbital tuples by permutations s and t multiplies the full Hamiltonian matrix element by the product of their permutation signs.",
+    "zh": "在 Slater-Condon 行列式矩阵元模型中，对左矢与右矢轨道元组分别施加置换 s 和 t 会使完整哈密顿矩阵元乘以两置换符号之积。"
+  },
+  "ChemPaperLib.QuantumChemistry.SlaterCondonRules.overlap_electron_permutation": {
+    "en": "In the Slater-Condon determinant matrix-element model, for an orthonormal spin-orbital family, permuting the bra electron tuple by permutation s multiplies the determinant overlap by the sign of s.",
+    "zh": "在 Slater-Condon 行列式矩阵元模型中，对正交归一自旋轨道族，用置换 s 重排左矢电子轨道元组会使行列式重叠乘以 s 的符号。"
+  },
+  "ChemPaperLib.QuantumChemistry.SlaterCondonRules.overlap_double_expansion": {
+    "en": "In the Slater-Condon determinant matrix-element model, antisymmetrizing both the bra and ket orbital tuples and dividing by N! reduces the double permutation sum to the single relative-permutation determinant overlap.",
+    "zh": "在 Slater-Condon 行列式矩阵元模型中，同时对左矢和右矢作反对称化求和并除以 N!，二重置换和即化简为单重相对置换行列式重叠。"
+  },
+  "ChemPaperLib.QuantumChemistry.SlaterCondonRules.diagonal_oneBody": {
+    "en": "Under Slater-Condon Rule 0 for an injective orbital occupation tuple A, the diagonal one-body matrix element equals the sum of diagonal one-electron integrals h(A k, A k) over all occupied slots.",
+    "zh": "在单射轨道占据元组 A 的 Slater-Condon 第零规则下，对角单体矩阵元等于全部占据槽位上的对角单电子积分 h(A k, A k) 之和。"
+  },
+  "ChemPaperLib.QuantumChemistry.SlaterCondonRules.diagonal_twoBody": {
+    "en": "Under Slater-Condon Rule 0 for an injective orbital occupation tuple A, the diagonal two-body matrix element equals one half of the double sum of antisymmetrized direct-minus-exchange two-electron integrals over all occupied slot pairs.",
+    "zh": "在单射轨道占据元组 A 的 Slater-Condon 第零规则下，对角二体矩阵元等于全部占据槽位对上反对称化（直接减交换）双电子积分二重和的一半。"
+  },
+  "ChemPaperLib.QuantumChemistry.SlaterCondonRules.diagonal_twoBody_distinct": {
+    "en": "Under Slater-Condon Rule 0 for an injective orbital occupation tuple A, the diagonal two-body matrix element equals one half of the sum of direct minus exchange two-electron integrals restricted to distinct occupied electron slots.",
+    "zh": "在单射轨道占据元组 A 的 Slater-Condon 第零规则下，对角二体矩阵元等价于仅对互异占据电子槽位求和的直接减交换双电子积分之和的一半。"
+  },
+  "ChemPaperLib.QuantumChemistry.SlaterCondonRules.diagonal_hamiltonian": {
+    "en": "Under Slater-Condon Rule 0 for an injective orbital occupation tuple A, the diagonal electronic Hamiltonian expectation value equals the sum of occupied one-electron integrals plus one half the double sum of antisymmetrized two-electron integrals.",
+    "zh": "在单射轨道占据元组 A 的 Slater-Condon 第零规则下，对角电子哈密顿期望值等于占据轨道单电子积分之和加上反对称化双电子积分二重和的一半。"
+  },
+  "ChemPaperLib.QuantumChemistry.SlaterCondonRules.aligned_single": {
+    "en": "In the Slater-Condon determinant matrix-element model, two injective occupation tuples A and B that differ at a single slot m and coincide at all other slots satisfy the maximum-coincidence alignment predicate on that singleton difference set.",
+    "zh": "在 Slater-Condon 行列式矩阵元模型中，仅在单个槽位 m 处不同而在其余所有槽位一致的两个单射占据元组 A 与 B 满足该单点差异集上的最大重合对齐条件。"
+  },
+  "ChemPaperLib.QuantumChemistry.SlaterCondonRules.single_oneBody": {
+    "en": "Under Slater-Condon Rule 1, for two determinants aligned to differ only at slot m, the one-body matrix element equals the off-diagonal one-electron integral h(A m, B m).",
+    "zh": "在 Slater-Condon 第一规则下，对已对齐且仅在槽位 m 不同的两个行列式，单体矩阵元等于非对角单电子积分 h(A m, B m)。"
+  },
+  "ChemPaperLib.QuantumChemistry.SlaterCondonRules.single_twoBody": {
+    "en": "Under Slater-Condon Rule 1 with a pair-symmetric two-electron integral tensor g, for two determinants aligned to differ only at slot m, the two-body matrix element equals the sum over all occupied slots j of the antisymmetrized integral between (A m, A j) and (B m, A j).",
+    "zh": "在双电子积分张量 g 满足对对称性的 Slater-Condon 第一规则下，对已对齐且仅在槽位 m 不同的两个行列式，二体矩阵元等于全部占据槽位 j 上 (A m, A j) 与 (B m, A j) 之间反对称化积分之和。"
+  },
+  "ChemPaperLib.QuantumChemistry.SlaterCondonRules.single_twoBody_common": {
+    "en": "Under Slater-Condon Rule 1 with a pair-symmetric two-electron integral tensor g, for two determinants aligned to differ only at slot m, the two-body matrix element equals the sum of direct minus exchange integrals over just the unchanged spectator slots j ≠ m.",
+    "zh": "在双电子积分张量 g 满足对对称性的 Slater-Condon 第一规则下，对已对齐且仅在槽位 m 不同的两个行列式，二体矩阵元等于仅对未变旁观槽位 j ≠ m 求和的直接减交换积分之和。"
+  },
+  "ChemPaperLib.QuantumChemistry.SlaterCondonRules.single_hamiltonian": {
+    "en": "Under Slater-Condon Rule 1 with a pair-symmetric two-electron integral tensor g, for two determinants aligned to differ only at slot m, the full Hamiltonian matrix element equals the Fock matrix element between A m and B m.",
+    "zh": "在双电子积分张量 g 满足对对称性的 Slater-Condon 第一规则下，对已对齐且仅在槽位 m 不同的两个行列式，完整哈密顿矩阵元等于轨道 A m 与 B m 之间的 Fock 矩阵元。"
+  },
+  "ChemPaperLib.QuantumChemistry.SlaterCondonRules.double_oneBody": {
+    "en": "Under Slater-Condon Rule 2, for two determinants aligned to differ at two distinct slots m ≠ n, the one-body matrix element vanishes identically.",
+    "zh": "在 Slater-Condon 第二规则下，对已对齐且在两个互异槽位 m ≠ n 不同的两个行列式，单体矩阵元恒为零。"
+  },
+  "ChemPaperLib.QuantumChemistry.SlaterCondonRules.double_twoBody": {
+    "en": "Under Slater-Condon Rule 2 with a pair-symmetric two-electron integral tensor g, for two determinants aligned to differ at two distinct slots m ≠ n, the two-body matrix element equals the antisymmetrized two-electron integral between (A m, A n) and (B m, B n).",
+    "zh": "在双电子积分张量 g 满足对对称性的 Slater-Condon 第二规则下，对已对齐且在两个互异槽位 m ≠ n 不同的两个行列式，二体矩阵元等于 (A m, A n) 与 (B m, B n) 之间的反对称化双电子积分。"
+  },
+  "ChemPaperLib.QuantumChemistry.SlaterCondonRules.more_than_two_vanish": {
+    "en": "Under Slater-Condon Rule 3 in arbitrary orbital order, whenever determinant A has at least three occupied orbitals absent from determinant B, the one-body, two-body, and full Hamiltonian matrix elements all vanish.",
+    "zh": "在任意轨道排序下的 Slater-Condon 第三规则中，只要行列式 A 至少有三个占据轨道未出现在行列式 B 中，单体、二体及完整哈密顿矩阵元便全部为零。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.admissible_spin": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, reversing the channel index k enumerates the coupled doubled-spin values from |a − b| upward in steps of 2.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，将通道指标 k 反转即可按步长 2 从 |a − b| 向上枚举所有容许的耦合二倍自旋值。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.dimension_identity": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, summing the multiplet dimensions over all admissible coupled channels equals the product space dimension (a + 1)(b + 1).",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，所有容许耦合通道的多重态维数之和等于乘积空间维数 (a + 1)(b + 1)。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.character_series": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, the product of two spin characters at rotation angle θ equals the sum of characters over all admissible coupled spin channels.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，两个自旋表示在旋转角 θ 处的特征标之积等于所有容许耦合自旋通道特征标之和。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.spin_cartesian": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, the standard spin-n/2 matrices xAxis, yAxis, and zAxis satisfy the Cartesian angular-momentum commutation relations.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，标准自旋 n/2 矩阵 xAxis、yAxis 与 zAxis 满足笛卡尔角动量对易关系。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.total_cartesian": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, the Kronecker-sum total angular-momentum matrices for spins a/2 and b/2 satisfy the Cartesian angular-momentum commutation relations.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，自旋 a/2 与 b/2 的克罗内克和总角动量矩阵满足笛卡尔角动量对易关系。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.tensor_sum_matrix": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, relative to the product basis, the Kronecker sum matrix total A B represents the operator A ⊗ id + id ⊗ B on the tensor product of the two spin spaces.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，在乘积基下，克罗内克和矩阵 total A B 表示两自旋张量积空间上的线性算符 A ⊗ id + id ⊗ B。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.total_raising": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, the total raising operator equals the Euclidean linear map of the Kronecker sum of the two subsystem raising matrices.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，总升算符等于两个子系统升算符矩阵克罗内克和所诱导的欧几里得线性映射。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.total_lowering": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, the total lowering operator equals the Euclidean linear map of the Kronecker sum of the two subsystem lowering matrices.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，总降算符等于两个子系统降算符矩阵克罗内克和所诱导的欧几里得线性映射。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.total_projection": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, the total z-projection operator acts on each product-basis coordinate by multiplying by the sum of the two subsystem magnetic weights.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，总 z 轴投影算符在每个乘积基分量上的作用为乘以两个子系统磁量子数之和。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.projection_casimir_commute": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, the total z-projection operator commutes with the total angular-momentum Casimir operator.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，总 z 轴投影算符与总角动量 Casimir 算符对易。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.highest_spec": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, the highest-weight vector of each channel r is nonzero, has total Z eigenvalue spin(a, b, r) / 2, and is annihilated by the total raising operator.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，每个通道 r 构造的最高权重向量均非零，具有总 Z 本征值 spin(a, b, r) / 2，且被总升算符湮灭。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.coupled_projection": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, every orthonormal coupled basis vector is an eigenvector of the total z-projection operator with its labeled magnetic weight.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，每个正交归一耦合基向量都是总 z 轴投影算符对应其标记磁权重的本征向量。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.coupled_casimir": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, every orthonormal coupled basis vector is an eigenvector of the total Casimir operator with eigenvalue J(J + 1) for its channel spin J.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，每个正交归一耦合基向量都是总 Casimir 算符对应其通道自旋 J 的本征值 J(J + 1) 的本征向量。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.cg_overlap": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, each entry of the Clebsch-Gordan matrix equals the complex inner product between product basis vector p and coupled basis vector q.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，Clebsch-Gordan 矩阵的每个矩阵元等于乘积基向量 p 与耦合基向量 q 的复内积。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.cg_from_ladder": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, each Clebsch-Gordan coefficient equals the p-th coordinate of the normalized state obtained by applying the total lowering operator the indicated number of steps to the channel highest-weight vector.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，每个 Clebsch-Gordan 系数等于对通道最高权重向量施加指定次数总降算符并归一化后所得态的第 p 个分量。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.cg_unitary": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, the Clebsch-Gordan transformation matrix C is unitary, satisfying both C† C = 1 and C C† = 1.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，Clebsch-Gordan 变换矩阵 C 是酉矩阵，同时满足 C† C = 1 与 C C† = 1。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.magnetic_selection": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, a Clebsch-Gordan coefficient vanishes whenever the sum of the two subsystem magnetic weights differs from the coupled magnetic weight.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，只要两个子系统磁权重之和不等于耦合态的磁权重，对应的 Clebsch-Gordan 系数必为零。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.multiplet_casimir": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, each coupled channel multiplet subspace is contained in the total Casimir eigenspace for its channel spin.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，每个耦合通道多重态子空间都包含于对应通道自旋的总 Casimir 本征子空间内。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.multiplet_dimension": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, the complex dimension of the coupled multiplet for channel r equals spin(a, b, r) + 1.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，通道 r 对应的耦合多重态子空间的复维数等于 spin(a, b, r) + 1。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.multiplets_orthogonal": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, the coupled channel multiplet subspaces form a pairwise orthogonal family in the product coordinate Hilbert space.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，各耦合通道多重态子空间在乘积坐标希尔伯特空间中构成两两正交的子空间族。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.multiplet_direct_sum": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, the coupled channel multiplet subspaces form an internal direct sum decomposition of the product coordinate space.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，各耦合通道多重态子空间构成乘积坐标空间的内直和分解。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.tensor_product_decomposition": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, the tensor product of the two spin Hilbert spaces decomposes as an internal orthogonal direct sum of the coupled channel multiplets.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，两个自旋希尔伯特空间的张量积分解为各耦合通道多重态的内正交直和。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.multiplet_invariant": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, every coupled channel multiplet subspace is invariant under all three total angular-momentum operators X, Y, and Z.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，每个耦合通道多重态子空间都在总角动量三算符 X、Y、Z 作用下保持不变。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.multiplet_projection_spectrum": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, a complex number m is an eigenvalue of the total Z operator restricted to channel multiplet r if and only if m equals one of the channel magnetic weights from J down to −J.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，复数 m 是总 Z 算符限制在通道多重态 r 上的本征值当且仅当 m 等于该通道从 J 到 −J 的某一磁权重。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.multiplet_irreducible": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, every nonzero subspace of a coupled channel multiplet that is invariant under total X, Y, and Z must equal the entire multiplet.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，耦合通道多重态内任意在总 X、Y、Z 下不变的非零子空间必等于整个多重态，从而证明其不可约性。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.column_orthogonality": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, summing star(C(p, q)) C(p, q') over all product indices p equals 1 when q = q' and 0 otherwise.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，对所有乘积指标 p 求和 star(C(p, q)) C(p, q') 在 q = q' 时等于 1，否则等于 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.row_orthogonality": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model, summing C(p, q) star(C(p', q)) over all coupled indices q equals 1 when p = p' and 0 otherwise.",
+    "zh": "在 Clebsch-Gordan 角动量合成模型中，对所有耦合指标 q 求和 C(p, q) star(C(p', q)) 在 p = p' 时等于 1，否则等于 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.ClebschGordan.two_spin_half_coefficients": {
+    "en": "In the Clebsch-Gordan angular-momentum coupling model for two spin-½ particles, the Clebsch-Gordan matrix yields the three symmetric triplet columns (M = 1, 0, −1) and the antisymmetric singlet column with positive coefficient 1/√2 on ↑↓.",
+    "zh": "在两自旋 ½ 粒子的 Clebsch-Gordan 角动量合成模型中，Clebsch-Gordan 矩阵显式给出三个对称三重态列（M = 1, 0, −1）及在 ↑↓ 上系数为 +1/√2 的反对称单重态列。"
+  },
+  "ChemPaperLib.QuantumChemistry.AdditionTheorem.addition_theorem": {
+    "en": "In the spherical harmonic addition and Unsöld model, for every integer angular momentum l and any two unit directions u and v, (4π / (2l + 1)) times the sum of harmonic(l, j, u) conj(harmonic(l, j, v)) equals the degree-l Legendre polynomial at u · v.",
+    "zh": "在球谐函数加法与 Unsöld 模型中，对任意整数角动量 l 与任意两个单位方向 u、v，(4π / (2l + 1)) 乘以各球谐函数乘积和 ∑ Y_(l,j)(u) conj(Y_(l,j)(v)) 等于 l 阶 Legendre 多项式在 u · v 处的值。"
+  },
+  "ChemPaperLib.QuantumChemistry.AdditionTheorem.legendre_one": {
+    "en": "In the spherical harmonic addition and Unsöld model, every degree-l Legendre polynomial evaluates to 1 at x = 1.",
+    "zh": "在球谐函数加法与 Unsöld 模型中，任意阶数 l 的 Legendre 多项式在 x = 1 处均取值 1。"
+  },
+  "ChemPaperLib.QuantumChemistry.AdditionTheorem.unsold": {
+    "en": "Under Unsöld's theorem in the spherical harmonic addition model, for every integer degree l and unit direction u, the sum of squared moduli of the 2l + 1 spherical harmonics at u equals the constant (2l + 1) / (4π).",
+    "zh": "在球谐函数加法模型的 Unsöld 定理下，对任意整数阶数 l 和单位方向 u，2l + 1 个球谐函数在 u 处的模长平方之和恒等于常数 (2l + 1) / (4π)。"
+  },
+  "ChemPaperLib.QuantumChemistry.AdditionTheorem.closed_subshell": {
+    "en": "In the spherical harmonic addition and Unsöld model, the spin-paired electron density of a closed angular-momentum-l subshell with radial wavefunction R(r) equals ((2l + 1) / (2π)) |R(r)|² at every unit direction u.",
+    "zh": "在球谐函数加法与 Unsöld 模型中，径向波函数为 R(r) 的满壳层角动量 l 亚层的自旋配对电子密度在任意单位方向 u 上均等于 ((2l + 1) / (2π)) |R(r)|²。"
+  },
+  "ChemPaperLib.QuantumChemistry.AdditionTheorem.density_direction_independent": {
+    "en": "In the spherical harmonic addition and Unsöld model, the closed-subshell electron density at fixed radius r takes the exact same value along any two unit directions u and v.",
+    "zh": "在球谐函数加法与 Unsöld 模型中，固定半径 r 处的满亚层电子密度在任意两个单位方向 u 和 v 上取值完全相同。"
+  },
+  "ChemPaperLib.QuantumChemistry.AdditionTheorem.s_subshell": {
+    "en": "In the spherical harmonic addition and Unsöld model, the electron density of a filled s-subshell (l = 0) with radial wavefunction R(r) equals (1 / (2π)) |R(r)|² in every direction.",
+    "zh": "在球谐函数加法与 Unsöld 模型中，径向波函数为 R(r) 的满 s 亚层（l = 0）电子密度在任意方向上均等于 (1 / (2π)) |R(r)|²。"
+  },
+  "ChemPaperLib.QuantumChemistry.AdditionTheorem.p_subshell": {
+    "en": "In the spherical harmonic addition and Unsöld model, the electron density of a filled p-subshell (l = 1) with radial wavefunction R(r) equals (3 / (2π)) |R(r)|² in every direction.",
+    "zh": "在球谐函数加法与 Unsöld 模型中，径向波函数为 R(r) 的满 p 亚层（l = 1）电子密度在任意方向上均等于 (3 / (2π)) |R(r)|²。"
+  },
+  "ChemPaperLib.QuantumChemistry.AdditionTheorem.d_subshell": {
+    "en": "In the spherical harmonic addition and Unsöld model, the electron density of a filled d-subshell (l = 2) with radial wavefunction R(r) equals (5 / (2π)) |R(r)|² in every direction.",
+    "zh": "在球谐函数加法与 Unsöld 模型中，径向波函数为 R(r) 的满 d 亚层（l = 2）电子密度在任意方向上均等于 (5 / (2π)) |R(r)|²。"
+  },
+  "ChemPaperLib.QuantumChemistry.AdditionTheorem.kernel_rotation_invariant": {
+    "en": "In the spherical harmonic addition and Unsöld model, the degree-l spherical-harmonic reproducing kernel is invariant under simultaneously rotating both unit directions u and v by any proper 3D rotation in SO(3).",
+    "zh": "在球谐函数加法与 Unsöld 模型中，l 阶球谐再生核在用任意三维固有旋转 SO(3) 同时旋转两个单位方向 u 和 v 时保持不变。"
+  },
+  "ChemPaperLib.QuantumChemistry.AdditionTheorem.density_rotation_invariant": {
+    "en": "In the spherical harmonic addition and Unsöld model, rotating the unit direction u by any proper 3D rotation in SO(3) leaves the closed-subshell electron density unchanged.",
+    "zh": "在球谐函数加法与 Unsöld 模型中，用任意三维固有旋转 SO(3) 旋转单位方向 u 时，满亚层电子密度保持不变。"
+  },
+  "ChemPaperLib.QuantumChemistry.AdditionTheorem.legendre_rodrigues": {
+    "en": "In the spherical harmonic addition and Unsöld model, the degree-l Legendre polynomial satisfies Rodrigues' formula 2^l l! P_l(X) = (d/dX)^l ((X² − 1)^l).",
+    "zh": "在球谐函数加法与 Unsöld 模型中，l 阶 Legendre 多项式满足 Rodrigues 公式 2^l l! P_l(X) = (d/dX)^l ((X² − 1)^l)。"
+  },
+  "ChemPaperLib.QuantumChemistry.AdditionTheorem.hopf_surjective": {
+    "en": "In the spherical harmonic addition and Unsöld model, the Hopf map from the unit-quaternion spin group onto the unit direction sphere is surjective.",
+    "zh": "在球谐函数加法与 Unsöld 模型中，从单位四元数自旋群到单位方向球面的 Hopf 映射是满射。"
+  },
+  "ChemPaperLib.QuantumChemistry.AdditionTheorem.surface_area": {
+    "en": "In the spherical harmonic addition and Unsöld model, the spherical surface integral of the constant function 1 equals 4π.",
+    "zh": "在球谐函数加法与 Unsöld 模型中，常数函数 1 在单位球面上的面积分等于 4π。"
+  },
+  "ChemPaperLib.QuantumChemistry.AdditionTheorem.harmonic_orthonormal": {
+    "en": "In the spherical harmonic addition and Unsöld model, the 2l + 1 spherical harmonics of degree l are orthonormal under the unit-sphere surface integral, integrating to 1 when i = j and 0 when i ≠ j.",
+    "zh": "在球谐函数加法与 Unsöld 模型中，l 阶的 2l + 1 个球谐函数在单位球面面积分下两两正交归一，i = j 时积分为 1，否则为 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.AdditionTheorem.orbital_cartesian": {
+    "en": "In the spherical harmonic addition and Unsöld model, the degree-l polynomial differential operators orbitalX, orbitalY, and projection satisfy the Cartesian angular-momentum commutation relations.",
+    "zh": "在球谐函数加法与 Unsöld 模型中，l 阶多项式微分算符 orbitalX、orbitalY 与 projection 满足笛卡尔角动量对易关系。"
+  },
+  "ChemPaperLib.QuantumChemistry.AdditionTheorem.harmonic_multiplet": {
+    "en": "In the spherical harmonic addition and Unsöld model, each monomial X^j for j in Fin (2l + 1) is an eigenvector of the projection operator with eigenvalue l − j and of the Casimir operator with eigenvalue l(l + 1), and its rescaled zonal component equals the spherical harmonic Y_(l,j)(u).",
+    "zh": "在球谐函数加法与 Unsöld 模型中，对 Fin (2l + 1) 中的每个 j，单项式 X^j 是投影算符对应本征值 l − j 以及 Casimir 算符对应本征值 l(l + 1) 的本征向量，且其重标度纬向分量给出球谐函数 Y_(l,j)(u)。"
+  },
+  "ChemPaperLib.QuantumChemistry.AdditionTheorem.legendre_natDegree": {
+    "en": "In the spherical harmonic addition and Unsöld model, the degree-l Legendre polynomial has exact polynomial degree l.",
+    "zh": "在球谐函数加法与 Unsöld 模型中，l 阶 Legendre 多项式的精确多项式次数等于 l。"
+  },
+  "ChemPaperLib.QuantumChemistry.AdditionTheorem.solid_homogeneous": {
+    "en": "In the spherical harmonic addition and Unsöld model, the degree-l solid-harmonic generating polynomial in three Cartesian variables is homogeneous of degree l.",
+    "zh": "在球谐函数加法与 Unsöld 模型中，三元笛卡尔变量的 l 阶立体谐函数生成多项式是 l 次齐次多项式。"
+  },
+  "ChemPaperLib.QuantumChemistry.AdditionTheorem.solid_harmonic": {
+    "en": "In the spherical harmonic addition and Unsöld model, the degree-l solid-harmonic generating polynomial is harmonic, meaning its three-variable Cartesian Laplacian vanishes identically.",
+    "zh": "在球谐函数加法与 Unsöld 模型中，l 阶立体谐函数生成多项式是调和的，即其三元笛卡尔拉普拉斯算子作用结果恒为零。"
+  },
+  "ChemPaperLib.QuantumChemistry.AdditionTheorem.harmonic_from_solid": {
+    "en": "In the spherical harmonic addition and Unsöld model, evaluating the degree-l Cartesian solid-harmonic generator on a unit direction u and rescaling its j-th coefficient reproduces the spin-frame spherical harmonic Y_(l,j)(u).",
+    "zh": "在球谐函数加法与 Unsöld 模型中，将 l 阶笛卡尔立体谐函数生成多项式在单位方向 u 处求值并对其第 j 项系数作归一化标度，即得自旋标架定义的球谐函数 Y_(l,j)(u)。"
+  }
+}

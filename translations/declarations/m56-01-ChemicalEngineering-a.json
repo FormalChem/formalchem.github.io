@@ -1,0 +1,474 @@
+{
+  "ChemPaperLib.ChemicalEngineering.BubbleDewPoint.raoult_of_equilibrium": {
+    "en": "In the ideal-mixture bubble-and-dew-point model, if a pure component at saturation pressure s and unit activity and a mixture component at partial pressure p and positive liquid mole fraction x both satisfy Henry-law phase equilibrium at positive R, T, and reference pressure, then p equals x times s (Raoult's law).",
+    "zh": "在理想混合物泡露点模型中，若纯组分在饱和蒸气压 s 与单位活度下、以及混合组分在分压 p 与正液相摩尔分数 x 下，均在正的 R、T 与参考压力处满足亨利定律相平衡，则 p 等于 x 与 s 的乘积（拉乌尔定律）。"
+  },
+  "ChemPaperLib.ChemicalEngineering.BubbleDewPoint.modelAssumptions_nonempty": {
+    "en": "In the ideal-mixture bubble-and-dew-point model, the two-component ModelAssumptions record over Bool is inhabited by a consistent vapor-liquid equilibrium state.",
+    "zh": "在理想混合物泡露点模型中，基于二元索引 Bool 的模型假设记录 ModelAssumptions 非空，存在自洽的气液平衡状态。"
+  },
+  "ChemPaperLib.ChemicalEngineering.BubbleDewPoint.component_balance": {
+    "en": "Under the ideal-mixture bubble-and-dew-point ModelAssumptions, every component i satisfies the Raoult-Dalton vapor-liquid balance x_i × sat_i = y_i × P.",
+    "zh": "在理想混合物泡露点模型假设 ModelAssumptions 下，每个组分 i 均满足拉乌尔-道尔顿气液平衡关系 x_i × sat_i = y_i × P。"
+  },
+  "ChemPaperLib.ChemicalEngineering.BubbleDewPoint.bubble_equation": {
+    "en": "Under the ideal-mixture bubble-and-dew-point ModelAssumptions, summing x_i × sat_i over all components yields the total bubble pressure P.",
+    "zh": "在理想混合物泡露点模型假设 ModelAssumptions 下，对所有组分求和 ∑ x_i × sat_i 等于总泡点压力 P。"
+  },
+  "ChemPaperLib.ChemicalEngineering.BubbleDewPoint.liquid_fraction": {
+    "en": "Under the ideal-mixture bubble-and-dew-point ModelAssumptions, each component's liquid mole fraction x_i equals y_i × P / sat_i.",
+    "zh": "在理想混合物泡露点模型假设 ModelAssumptions 下，每个组分的液相摩尔分数 x_i 等于 y_i × P / sat_i。"
+  },
+  "ChemPaperLib.ChemicalEngineering.BubbleDewPoint.dew_equation": {
+    "en": "Under the ideal-mixture bubble-and-dew-point ModelAssumptions, the dew-point sum ∑ y_i × P / sat_i over all components equals 1.",
+    "zh": "在理想混合物泡露点模型假设 ModelAssumptions 下，露点方程求和 ∑ y_i × P / sat_i 等于 1。"
+  },
+  "ChemPaperLib.ChemicalEngineering.BubbleDewPoint.distribution_ratio": {
+    "en": "Under the ideal-mixture bubble-and-dew-point ModelAssumptions, for any component i with positive liquid mole fraction x_i, the vapor-liquid distribution ratio y_i / x_i equals sat_i / P.",
+    "zh": "在理想混合物泡露点模型假设 ModelAssumptions 下，对任意液相摩尔分数 x_i 为正的组分 i，气液分配比 y_i / x_i 等于 sat_i / P。"
+  },
+  "ChemPaperLib.ChemicalEngineering.BubbleDewPoint.relative_volatility": {
+    "en": "Under the ideal-mixture bubble-and-dew-point ModelAssumptions, for any two components i and j with positive liquid mole fractions, the relative volatility (y_i / x_i) / (y_j / x_j) equals the saturation-pressure ratio sat_i / sat_j.",
+    "zh": "在理想混合物泡露点模型假设 ModelAssumptions 下，对任意两个液相摩尔分数为正的组分 i 与 j，相对挥发度 (y_i / x_i) / (y_j / x_j) 等于饱和蒸气压之比 sat_i / sat_j。"
+  },
+  "ChemPaperLib.ChemicalEngineering.BubbleDewPoint.binary_bubble_pressure": {
+    "en": "Under the binary ideal-mixture bubble-and-dew-point ModelAssumptions, the total pressure P equals the linear bubble-pressure combination x_light × sat_light + (1 − x_light) × sat_heavy.",
+    "zh": "在二元理想混合物泡露点模型假设 ModelAssumptions 下，总压力 P 等于泡点压力线性表达式 x_light × sat_light + (1 − x_light) × sat_heavy。"
+  },
+  "ChemPaperLib.ChemicalEngineering.BubbleDewPoint.bubble_pressure_strictMono": {
+    "en": "In the binary ideal-mixture bubble-and-dew-point model, when the light component's saturation pressure a strictly exceeds the heavy component's saturation pressure b, the bubble pressure is strictly increasing in the light-component liquid mole fraction.",
+    "zh": "在二元理想混合物泡露点模型中，当轻组分饱和蒸气压 a 严格大于重组分饱和蒸气压 b 时，泡点压力关于轻组分液相摩尔分数严格单调递增。"
+  },
+  "ChemPaperLib.ChemicalEngineering.BubbleDewPoint.light_enrichment": {
+    "en": "Under the binary ideal-mixture bubble-and-dew-point ModelAssumptions, if the light component has strictly higher saturation pressure than the heavy component and its liquid mole fraction lies strictly between 0 and 1, then its vapor mole fraction strictly exceeds its liquid mole fraction.",
+    "zh": "在二元理想混合物泡露点模型假设 ModelAssumptions 下，若轻组分饱和蒸气压严格高于重组分且其液相摩尔分数严格介于 0 与 1 之间，则其气相摩尔分数严格大于液相摩尔分数。"
+  },
+  "ChemPaperLib.ChemicalEngineering.BubbleDewPoint.bubble_pressure_temperature_strictMono": {
+    "en": "In the binary ideal-mixture bubble-and-dew-point model, if both pure-component saturation-pressure curves A and B are strictly increasing in temperature and the liquid mole fraction x lies in the closed interval [0, 1], then the mixture bubble pressure is strictly increasing in temperature.",
+    "zh": "在二元理想混合物泡露点模型中，若两纯组分饱和蒸气压曲线 A 与 B 均关于温度严格递增且液相摩尔分数 x 属于闭区间 [0, 1]，则混合物泡点压力关于温度严格单调递增。"
+  },
+  "ChemPaperLib.ChemicalEngineering.BubbleDewPoint.bubble_temperature_unique": {
+    "en": "In the binary ideal-mixture bubble-and-dew-point model, when both saturation-pressure curves A and B are strictly increasing in temperature and x lies in [0, 1], at most one bubble temperature solves bubblePressure(A(u), B(u), x) = P.",
+    "zh": "在二元理想混合物泡露点模型中，当两饱和蒸气压曲线 A 与 B 均关于温度严格递增且 x 属于闭区间 [0, 1] 时，给定总压 P 的泡点温度方程至多有唯一解。"
+  },
+  "ChemPaperLib.ChemicalEngineering.BubbleDewPoint.bubble_temperature_strictAntiOn": {
+    "en": "In the binary ideal-mixture bubble-and-dew-point model, if A and B are strictly increasing with B(u) strictly less than A(u) for all u and t(z) solves the fixed-pressure bubble equation on [0, 1], then the bubble temperature t is strictly decreasing in the light-component mole fraction on [0, 1].",
+    "zh": "在二元理想混合物泡露点模型中，若 A 与 B 均严格递增且对一切 u 有 B(u) 严格小于 A(u)，且 t(z) 在闭区间 [0, 1] 上满足定压泡点方程，则泡点温度 t 在 [0, 1] 上关于轻组分摩尔分数严格单调递减。"
+  },
+  "ChemPaperLib.ChemicalEngineering.BubbleDewPoint.bubble_temperature_heavy_strictMonoOn": {
+    "en": "In the binary ideal-mixture bubble-and-dew-point model, under strictly increasing saturation curves with B strictly below A and a fixed-pressure bubble-temperature root function t on [0, 1], the bubble temperature w ↦ t(1 − w) is strictly increasing in the heavy-component mole fraction w on [0, 1].",
+    "zh": "在二元理想混合物泡露点模型中，在严格递增且恒有 B 严格小于 A 的饱和蒸气压曲线与定压泡点温度解函数 t 下，泡点温度 w ↦ t(1 − w) 在闭区间 [0, 1] 上关于重组分摩尔分数 w 严格单调递增。"
+  },
+  "ChemPaperLib.ChemicalEngineering.BubbleDewPoint.dew_pressure_le_bubble_pressure": {
+    "en": "In the binary ideal-mixture bubble-and-dew-point model, for positive saturation pressures a and b and composition x in [0, 1], any pressure P satisfying the dew-point equation x × P / a + (1 − x) × P / b = 1 satisfies P ≤ bubblePressure(a, b, x).",
+    "zh": "在二元理想混合物泡露点模型中，对正饱和蒸气压 a、b 及属于闭区间 [0, 1] 的组成 x，凡满足露点方程 x × P / a + (1 − x) × P / b = 1 的压力 P 均有 P ≤ bubblePressure(a, b, x)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.BubbleDewPoint.bubble_temperature_le_dew_temperature": {
+    "en": "In the binary ideal-mixture bubble-and-dew-point model, for strictly increasing saturation curves A and B that are positive at dew temperature v and composition x in [0, 1], any bubble temperature u and dew temperature v at the same pressure P satisfy u ≤ v.",
+    "zh": "在二元理想混合物泡露点模型中，对严格递增且在露点温度 v 处为正的饱和蒸气压曲线 A 与 B 以及属于闭区间 [0, 1] 的组成 x，同一总压 P 下的泡点温度 u 与露点温度 v 满足 u ≤ v。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FilmTheory.modelAssumptions_bridge": {
+    "en": "In the two-film mass-transfer model, any ModelAssumptions state yields positive film coefficients kG = DG / δG, kL = DL / δL, a positive Henry constant m, and a SteadyInterface balance with the common diffusive flux.",
+    "zh": "在双膜传质理论模型中，任意满足模型假设记录 ModelAssumptions 的状态均导出正膜传质系数 kG = DG / δG、kL = DL / δL、正亨利常数 m 以及满足公共扩散通量的稳态界面关系 SteadyInterface。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FilmTheory.balanced_iff_coordinates": {
+    "en": "In the two-film mass-transfer model with positive kG, kL, and Henry constant m, equal gas-film and liquid-film fluxes together with interfacial Henry equilibrium pi = m × ci hold if and only if ci = interfaceC(kG, kL, m, pG, cL) and pi = m × interfaceC(kG, kL, m, pG, cL).",
+    "zh": "在双膜传质理论模型中，当 kG、kL 与亨利常数 m 为正时，气膜与液膜通量相等且满足界面亨利平衡 pi = m × ci，当且仅当 ci = interfaceC(kG, kL, m, pG, cL) 且 pi = m × interfaceC(kG, kL, m, pG, cL)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FilmTheory.tieLine_iff_balance": {
+    "en": "In the two-film mass-transfer model with positive gas-film coefficient kG, the operating tie-line equation pi − pG = −(kL / kG) × (ci − cL) holds if and only if the gas-film flux kG × (pG − pi) equals the liquid-film flux kL × (ci − cL).",
+    "zh": "在双膜传质理论模型中，当气膜传质系数 kG 为正时，操作连接线方程 pi − pG = −(kL / kG) × (ci − cL) 成立当且仅当气膜通量 kG × (pG − pi) 等于液膜通量 kL × (ci − cL)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FilmTheory.unique_tieLine_intersection": {
+    "en": "In the two-film mass-transfer model with positive kG, kL, and m, the operating tie-line intersects the Henry equilibrium line at a unique interfacial (liquid, gas) coordinate pair.",
+    "zh": "在双膜传质理论模型中，当 kG、kL 与 m 为正时，操作连接线与亨利平衡线相交于唯一的界面（液相、气相）坐标对。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FilmTheory.overallLiquid_eq_mul_overallGas": {
+    "en": "In the two-film mass-transfer model, the liquid-basis overall mass-transfer coefficient overallLiquid(kG, kL, m) equals the Henry constant m times the gas-basis overall coefficient overallGas(kG, kL, m).",
+    "zh": "在双膜传质理论模型中，以液相为基准的总传质系数 overallLiquid(kG, kL, m) 等于亨利常数 m 乘以气相基准总传质系数 overallGas(kG, kL, m)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FilmTheory.overall_flux": {
+    "en": "In the two-film mass-transfer model with positive kG, kL, and m, any SteadyInterface state has common flux N equal both to overallGas(kG, kL, m) × (pG − m × cL) and to overallLiquid(kG, kL, m) × (pG / m − cL).",
+    "zh": "在双膜传质理论模型中，当 kG、kL 与 m 为正时，任意稳态界面状态 SteadyInterface 的公共通量 N 同时等于 overallGas(kG, kL, m) × (pG − m × cL) 与 overallLiquid(kG, kL, m) × (pG / m − cL)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FilmTheory.resistances_in_series": {
+    "en": "In the two-film mass-transfer model with positive kG, kL, and m, the gas-basis total resistance equals gasResistance(kG) + liquidResistance(kL, m), and the liquid-basis reciprocal coefficient satisfies 1 / overallLiquid(kG, kL, m) = 1 / kL + 1 / (m × kG).",
+    "zh": "在双膜传质理论模型中，当 kG、kL 与 m 为正时，气相基准总传质阻力等于 gasResistance(kG) 与 liquidResistance(kL, m) 之和，且液相基准总传质系数倒数满足 1 / overallLiquid(kG, kL, m) = 1 / kL + 1 / (m × kG)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FilmTheory.overallGas_bounds": {
+    "en": "In the two-film mass-transfer model with positive kG, kL, and m, the gas-basis overall mass-transfer coefficient is strictly positive and strictly less than min(kG, kL / m).",
+    "zh": "在双膜传质理论模型中，当 kG、kL 与 m 为正时，气相基准总传质系数严格为正且严格小于 min(kG, kL / m)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FilmTheory.resistance_fractions": {
+    "en": "In the two-film mass-transfer model with positive kG, kL, and m, the gas-film and liquid-film resistance fractions both lie strictly in the open interval (0, 1) and sum to 1.",
+    "zh": "在双膜传质理论模型中，当 kG、kL 与 m 为正时，气膜阻力分率与液膜阻力分率均严格属于开区间 (0, 1) 且两者之和为 1。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FilmTheory.totalResistance_bounds": {
+    "en": "In the two-film mass-transfer model with positive kG, kL, and m, letting R be the maximum of gasResistance(kG) and liquidResistance(kL, m), the total resistance satisfies R strictly less than totalResistance and totalResistance ≤ 2 × R.",
+    "zh": "在双膜传质理论模型中，当 kG、kL 与 m 为正时，记 R 为气膜阻力与液膜阻力的较大值，则总传质阻力严格大于 R 且不超过 2 × R。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FilmTheory.gas_controlled_limit": {
+    "en": "In the two-film mass-transfer model with fixed positive kG and m, the gas-basis overall mass-transfer coefficient overallGas(kG, kL, m) converges to kG as the liquid-film coefficient kL tends to +∞.",
+    "zh": "在双膜传质理论模型中，固定正的 kG 与 m，当液膜传质系数 kL 趋于正无穷时，气相基准总传质系数 overallGas(kG, kL, m) 收敛于 kG。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FilmTheory.liquid_controlled_limit": {
+    "en": "In the two-film mass-transfer model with fixed positive kL and m, the gas-basis overall mass-transfer coefficient overallGas(kG, kL, m) converges to kL / m as the gas-film coefficient kG tends to +∞.",
+    "zh": "在双膜传质理论模型中，固定正的 kL 与 m，当气膜传质系数 kG 趋于正无穷时，气相基准总传质系数 overallGas(kG, kL, m) 收敛于 kL / m。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FilmTheory.interfaceC_eq_ratioC": {
+    "en": "In the two-film mass-transfer model with positive kG, kL, and m, the interfacial liquid concentration interfaceC(kG, kL, m, pG, cL) depends on the film coefficients only through their ratio r = kL / kG via ratioC(m, pG, cL, kL / kG).",
+    "zh": "在双膜传质理论模型中，当 kG、kL 与 m 为正时，界面液相浓度 interfaceC(kG, kL, m, pG, cL) 等于仅依赖传质系数比 r = kL / kG 的函数 ratioC(m, pG, cL, kL / kG)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FilmTheory.interfaceC_between": {
+    "en": "In the two-film mass-transfer model with positive kG, kL, and m and a nonzero driving force pG ≠ m × cL, the interfacial liquid coordinate lies strictly between min(cL, pG / m) and max(cL, pG / m).",
+    "zh": "在双膜传质理论模型中，当 kG、kL、m 为正且存在非零传质推动力 pG ≠ m × cL 时，界面液相坐标严格介于 min(cL, pG / m) 与 max(cL, pG / m) 之间。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FilmTheory.interface_strictAntiOn_ratio": {
+    "en": "In the two-film mass-transfer model under absorption (m × cL strictly less than pG with positive m), both the interfacial liquid coordinate ratioC and interfacial pressure m × ratioC are strictly decreasing in the coefficient ratio r = kL / kG on the open ray (0, +∞).",
+    "zh": "在双膜传质理论模型的吸收工况下（m 为正且 m × cL 严格小于 pG），界面液相坐标 ratioC 与界面分压 m × ratioC 在开射线 (0, +∞) 上均关于传质系数比 r = kL / kG 严格单调递减。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FilmTheory.interface_strictMonoOn_ratio": {
+    "en": "In the two-film mass-transfer model under desorption (pG strictly less than m × cL with positive m), both the interfacial liquid coordinate ratioC and interfacial pressure m × ratioC are strictly increasing in the coefficient ratio r = kL / kG on the open ray (0, +∞).",
+    "zh": "在双膜传质理论模型的解吸工况下（m 为正且 pG 严格小于 m × cL），界面液相坐标 ratioC 与界面分压 m × ratioC 在开射线 (0, +∞) 上均关于传质系数比 r = kL / kG 严格单调递增。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FilmTheory.interface_ratio_limit": {
+    "en": "In the two-film mass-transfer model, as the film-coefficient ratio r = kL / kG tends to +∞, the interfacial liquid coordinate ratioC converges to the bulk liquid concentration cL and the interfacial pressure converges to m × cL.",
+    "zh": "在双膜传质理论模型中，当传质系数比 r = kL / kG 趋于正无穷时，界面液相坐标 ratioC 收敛于液相主体浓度 cL，界面分压收敛于 m × cL。"
+  },
+  "ChemPaperLib.ChemicalEngineering.FilmTheory.modelAssumptions_nonempty": {
+    "en": "In the two-film mass-transfer model, the ModelAssumptions record is inhabited by a concrete steady two-film state.",
+    "zh": "在双膜传质理论模型中，模型假设记录 ModelAssumptions 非空，存在具体的稳态双膜传质实例。"
+  },
+  "ChemPaperLib.ChemicalEngineering.DryingKinetics.constantRate_pos": {
+    "en": "Under the convective drying-kinetics ModelAssumptions, the constant-rate drying flux constantRate(d, v) is strictly positive for every positive air velocity v.",
+    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，对任意正空气流速 v，恒速干燥通量 constantRate(d, v) 严格为正。"
+  },
+  "ChemPaperLib.ChemicalEngineering.DryingKinetics.constantRate_of_surface_equilibrium": {
+    "en": "Under the convective drying-kinetics ModelAssumptions, if the wet-surface vapor pressure satisfies Henry-law equilibrium with positive surface activity at positive R, T, and reference pressure, then constantRate(d, v) equals d.transfer(v) × (henryConstant × activity − d.bulk).",
+    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，若湿表面蒸气压在正的 R、T 与参考压力处与正表面活度满足亨利定律平衡，则 constantRate(d, v) 等于 d.transfer(v) × (henryConstant × activity − d.bulk)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.DryingKinetics.rate_of_critical_le": {
+    "en": "Under the convective drying-kinetics ModelAssumptions, for any moisture content x ≥ d.critical, the drying flux rate(d, v, x) equals the constant-rate value d.transfer(v) × (d.surface − d.bulk).",
+    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，对任意满足 x ≥ d.critical 的含湿量 x，干燥通量 rate(d, v, x) 等于恒速干燥通量 d.transfer(v) × (d.surface − d.bulk)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.DryingKinetics.rate_of_le_critical": {
+    "en": "Under the convective drying-kinetics ModelAssumptions, for any moisture content x ≤ d.critical, the drying flux rate(d, v, x) scales linearly with free moisture as constantRate(d, v) × (x − d.equilibrium) / (d.critical − d.equilibrium).",
+    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，对任意满足 x ≤ d.critical 的含湿量 x，干燥通量 rate(d, v, x) 与自由含湿量成线性比例，等于 constantRate(d, v) × (x − d.equilibrium) / (d.critical − d.equilibrium)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.DryingKinetics.rate_continuous": {
+    "en": "Under the convective drying-kinetics ModelAssumptions, the piecewise drying-flux function rate(d, v) is continuous in moisture content everywhere on ℝ.",
+    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，分段干燥通量函数 rate(d, v) 在整个实数轴上关于含湿量连续。"
+  },
+  "ChemPaperLib.ChemicalEngineering.DryingKinetics.rate_critical": {
+    "en": "Under the convective drying-kinetics ModelAssumptions, the drying flux evaluated at the critical moisture content d.critical equals constantRate(d, v).",
+    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，临界含湿量 d.critical 处的干燥通量等于恒速干燥通量 constantRate(d, v)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.DryingKinetics.rate_equilibrium": {
+    "en": "Under the convective drying-kinetics ModelAssumptions, the drying flux evaluated at the equilibrium moisture content d.equilibrium equals 0.",
+    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，平衡含湿量 d.equilibrium 处的干燥通量等于 0。"
+  },
+  "ChemPaperLib.ChemicalEngineering.DryingKinetics.balance_iff_flux": {
+    "en": "Under the convective drying-kinetics ModelAssumptions, for a moisture trajectory X with time derivative u at t, the differential balance BalanceAt(d, v, X, t) holds if and only if −(d.mass / d.area) × u = rate(d, v, X(t)).",
+    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，若含湿量轨迹 X 在时刻 t 的时间导数为 u，则微分物料平衡 BalanceAt(d, v, X, t) 成立当且仅当 −(d.mass / d.area) × u = rate(d, v, X(t))。"
+  },
+  "ChemPaperLib.ChemicalEngineering.DryingKinetics.linear_balance": {
+    "en": "Under the convective drying-kinetics ModelAssumptions, the linear moisture trajectory s ↦ x₀ − speed(d, v) × s satisfies BalanceAt at any time t where x₀ − speed(d, v) × t ≥ d.critical.",
+    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，线性含湿量轨迹 s ↦ x₀ − speed(d, v) × s 在任意满足 x₀ − speed(d, v) × t ≥ d.critical 的时刻 t 满足微分平衡 BalanceAt。"
+  },
+  "ChemPaperLib.ChemicalEngineering.DryingKinetics.constant_trajectory": {
+    "en": "Under the convective drying-kinetics ModelAssumptions, any moisture trajectory X that satisfies BalanceAt and remains at or above d.critical throughout the closed interval between 0 and t obeys X(t) = X(0) − speed(d, v) × t.",
+    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，若含湿量轨迹 X 在 0 与 t 之间的闭区间上处处满足 BalanceAt 且不低于临界含湿量 d.critical，则必有 X(t) = X(0) − speed(d, v) × t。"
+  },
+  "ChemPaperLib.ChemicalEngineering.DryingKinetics.exponential_balance": {
+    "en": "Under the convective drying-kinetics ModelAssumptions, for positive air velocity v and tc ≤ t, the exponentially decaying moisture curve s ↦ d.equilibrium + (d.critical − d.equilibrium) × exp(−decay(d, v) × (s − tc)) satisfies BalanceAt at time t.",
+    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，对正空气流速 v 与 tc ≤ t，指数衰减含湿量曲线 s ↦ d.equilibrium + (d.critical − d.equilibrium) × exp(−decay(d, v) × (s − tc)) 在时刻 t 满足微分平衡 BalanceAt。"
+  },
+  "ChemPaperLib.ChemicalEngineering.DryingKinetics.falling_trajectory": {
+    "en": "Under the convective drying-kinetics ModelAssumptions, any moisture trajectory X starting at X(tc) = d.critical that satisfies BalanceAt and stays at or below d.critical throughout the closed interval between tc and t has free moisture X(t) − d.equilibrium = (d.critical − d.equilibrium) × exp(−decay(d, v) × (t − tc)).",
+    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，若含湿量轨迹 X 满足 X(tc) = d.critical 并在 tc 与 t 之间的闭区间上处处满足 BalanceAt 且不超过 d.critical，则其自由含湿量满足 X(t) − d.equilibrium = (d.critical − d.equilibrium) × exp(−decay(d, v) × (t − tc))。"
+  },
+  "ChemPaperLib.ChemicalEngineering.DryingKinetics.constantTime_eq": {
+    "en": "Under the convective drying-kinetics ModelAssumptions, for any initial moisture x₀ ≥ d.critical, the integral constant-rate drying duration constantTime(d, v, x₀) equals d.mass / (d.area × constantRate(d, v)) × (x₀ − d.critical).",
+    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，对任意满足 x₀ ≥ d.critical 的初始含湿量 x₀，恒速干燥时间积分 constantTime(d, v, x₀) 等于 d.mass / (d.area × constantRate(d, v)) × (x₀ − d.critical)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.DryingKinetics.fallingTime_eq": {
+    "en": "Under the convective drying-kinetics ModelAssumptions, for any final moisture xf in the half-open interval (d.equilibrium, d.critical], the falling-rate drying duration fallingTime(d, v, xf) equals d.mass × (d.critical − d.equilibrium) / (d.area × constantRate(d, v)) × log((d.critical − d.equilibrium) / (xf − d.equilibrium)).",
+    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，对任意属于半开区间 (d.equilibrium, d.critical] 的终了含湿量 xf，降速干燥时间 fallingTime(d, v, xf) 等于 d.mass × (d.critical − d.equilibrium) / (d.area × constantRate(d, v)) × log((d.critical − d.equilibrium) / (xf − d.equilibrium))。"
+  },
+  "ChemPaperLib.ChemicalEngineering.DryingKinetics.constant_hitting_time": {
+    "en": "Under the convective drying-kinetics ModelAssumptions, for positive velocity v and a trajectory X starting at X(0) ≥ d.critical that satisfies BalanceAt and stays at or above d.critical on the closed interval between 0 and t, X(t) = d.critical holds if and only if t = constantTime(d, v, X(0)).",
+    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，对正流速 v 及满足 X(0) ≥ d.critical 且在 0 与 t 闭区间上满足 BalanceAt 并始终不低于 d.critical 的轨迹 X，X(t) = d.critical 当且仅当 t = constantTime(d, v, X(0))。"
+  },
+  "ChemPaperLib.ChemicalEngineering.DryingKinetics.falling_hitting_time": {
+    "en": "Under the convective drying-kinetics ModelAssumptions, for positive velocity v, final moisture xf in (d.equilibrium, d.critical], and a trajectory X with X(tc) = d.critical obeying BalanceAt and staying at or below d.critical on the closed interval between tc and t, X(t) = xf holds if and only if t − tc = fallingTime(d, v, xf).",
+    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，对正流速 v、属于半开区间 (d.equilibrium, d.critical] 的终了含湿量 xf 以及满足 X(tc) = d.critical 并在 tc 与 t 闭区间上满足 BalanceAt 且不超过 d.critical 的轨迹 X，X(t) = xf 当且仅当 t − tc = fallingTime(d, v, xf)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.DryingKinetics.totalTime_eq": {
+    "en": "Under the convective drying-kinetics ModelAssumptions, for initial moisture x₀ ≥ d.critical and final moisture xf in (d.equilibrium, d.critical], the total drying time totalTime(d, v, x₀, xf) equals d.mass / (d.area × d.transfer(v) × (d.surface − d.bulk)) times ((x₀ − d.critical) + (d.critical − d.equilibrium) × log((d.critical − d.equilibrium) / (xf − d.equilibrium))).",
+    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，对满足 x₀ ≥ d.critical 的初始含湿量与属于半开区间 (d.equilibrium, d.critical] 的终了含湿量 xf，总干燥时间 totalTime(d, v, x₀, xf) 等于 d.mass / (d.area × d.transfer(v) × (d.surface − d.bulk)) 乘以 ((x₀ − d.critical) + (d.critical − d.equilibrium) × log((d.critical − d.equilibrium) / (xf − d.equilibrium)))。"
+  },
+  "ChemPaperLib.ChemicalEngineering.DryingKinetics.totalTime_of_balance": {
+    "en": "Under the convective drying-kinetics ModelAssumptions, for positive velocity v and a trajectory X satisfying BalanceAt that stays at or above d.critical on the closed interval between 0 and tc, hits d.critical at tc, and stays at or below d.critical on the closed interval between tc and t with X(t) in (d.equilibrium, d.critical], the elapsed time t equals totalTime(d, v, X(0), X(t)).",
+    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，对正流速 v 及满足 BalanceAt 的含湿量轨迹 X，若其在 0 与 tc 闭区间上不低于 d.critical、在 tc 处达到 d.critical、并在 tc 与 t 闭区间上不超过 d.critical 且终值 X(t) 属于 (d.equilibrium, d.critical]，则总耗时 t 等于 totalTime(d, v, X(0), X(t))。"
+  },
+  "ChemPaperLib.ChemicalEngineering.DryingKinetics.totalTime_critical_self": {
+    "en": "Under the convective drying-kinetics ModelAssumptions, the total drying time from d.critical to d.critical at any velocity v equals 0.",
+    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，任意空气流速 v 下从临界含湿量 d.critical 干燥至 d.critical 的总时间为 0。"
+  },
+  "ChemPaperLib.ChemicalEngineering.DryingKinetics.totalTime_strictMono_initial": {
+    "en": "Under the convective drying-kinetics ModelAssumptions, for fixed positive velocity v and final moisture xf in (d.equilibrium, d.critical], totalTime(d, v, x₀, xf) is strictly increasing in the initial moisture x₀ on the closed ray [d.critical, +∞).",
+    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，固定正流速 v 与属于 (d.equilibrium, d.critical] 的终了含湿量 xf，总干燥时间 totalTime(d, v, x₀, xf) 在闭射线 [d.critical, +∞) 上关于初始含湿量 x₀ 严格单调递增。"
+  },
+  "ChemPaperLib.ChemicalEngineering.DryingKinetics.totalTime_strictAnti_final": {
+    "en": "Under the convective drying-kinetics ModelAssumptions, for fixed positive velocity v and initial moisture x₀ ≥ d.critical, totalTime(d, v, x₀, xf) is strictly decreasing in the final moisture xf on the half-open interval (d.equilibrium, d.critical].",
+    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，固定正流速 v 与不小于 d.critical 的初始含湿量 x₀，总干燥时间 totalTime(d, v, x₀, xf) 在半开区间 (d.equilibrium, d.critical] 上关于终了含湿量 xf 严格单调递减。"
+  },
+  "ChemPaperLib.ChemicalEngineering.DryingKinetics.totalTime_strictAnti_velocity": {
+    "en": "Under the convective drying-kinetics ModelAssumptions, when x₀ ≥ d.critical, xf lies in (d.equilibrium, d.critical], and xf is strictly less than x₀, the total drying time is strictly decreasing in the air velocity v on the open ray (0, +∞).",
+    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，当 x₀ ≥ d.critical、xf 属于 (d.equilibrium, d.critical] 且 xf 严格小于 x₀ 时，总干燥时间在开射线 (0, +∞) 上关于空气流速 v 严格单调递减。"
+  },
+  "ChemPaperLib.ChemicalEngineering.DryingKinetics.totalTime_tendsto_at_equilibrium": {
+    "en": "Under the convective drying-kinetics ModelAssumptions, for fixed positive velocity v and initial moisture x₀ ≥ d.critical, the total drying time totalTime(d, v, x₀, xf) diverges to +∞ as xf approaches d.equilibrium from above.",
+    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，固定正流速 v 与不小于 d.critical 的初始含湿量 x₀，当终了含湿量 xf 从右侧趋近于平衡含湿量 d.equilibrium 时，总干燥时间趋于正无穷。"
+  },
+  "ChemPaperLib.ChemicalEngineering.DryingKinetics.modelAssumptions_nonempty": {
+    "en": "In the convective drying-kinetics model, the ModelAssumptions record is inhabited by a concrete physical parameter set.",
+    "zh": "在对流干燥动力学模型中，模型假设记录 ModelAssumptions 非空，存在具体的物理参数实例。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AdiabaticReactor.enthalpy_balance_iff": {
+    "en": "In the lumped adiabatic reactor model with positive normalized feed heat capacity and zero reaction heat-capacity change ∑ ν_i × cp_i = 0, zero outlet-minus-inlet enthalpy flow holds if and only if T = T₀ + adiabaticRise(ΔH_ref, C_feed) × X.",
+    "zh": "在集总绝热反应器模型中，当归一化进料热容流率为正且反应热容变化 ∑ ν_i × cp_i = 0 时，出口与进口焓流之差为零当且仅当 T = T₀ + adiabaticRise(ΔH_ref, C_feed) × X。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AdiabaticReactor.exothermic_rise": {
+    "en": "In the adiabatic reactor energy balance, for a strictly exothermic reaction (ΔH strictly less than 0) and positive feed heat capacity C, adiabaticRise(ΔH, C) is strictly positive, satisfies adiabaticRise(ΔH, C) × X = |ΔH| × X / C for all X, and gives a strictly increasing temperature rise in conversion X.",
+    "zh": "在绝热反应器能量平衡模型中，对严格放热反应（ΔH 严格小于 0）与正进料热容 C，绝热温升 adiabaticRise(ΔH, C) 严格为正，对一切 X 满足 adiabaticRise(ΔH, C) × X = |ΔH| × X / C，且关于转化率 X 严格单调递增。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AdiabaticReactor.endothermic_temperature_strictAnti": {
+    "en": "In the adiabatic reactor energy balance, for a strictly endothermic reaction (ΔH strictly greater than 0) and positive feed heat capacity C, the adiabatic outlet temperature T₀ + adiabaticRise(ΔH, C) × X is strictly decreasing in conversion X.",
+    "zh": "在绝热反应器能量平衡模型中，对严格吸热反应（ΔH 严格大于 0）与正进料热容 C，绝热出口温度 T₀ + adiabaticRise(ΔH, C) × X 关于转化率 X 严格单调递减。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AdiabaticReactor.rise_strictAnti_capacity": {
+    "en": "In the adiabatic reactor energy balance, for a strictly exothermic reaction (ΔH strictly less than 0), the full-conversion adiabatic temperature rise adiabaticRise(ΔH, C) is strictly decreasing in feed heat capacity C on the open ray (0, +∞).",
+    "zh": "在绝热反应器能量平衡模型中，对严格放热反应（ΔH 严格小于 0），完全转化绝热温升 adiabaticRise(ΔH, C) 在开射线 (0, +∞) 上关于进料热容 C 严格单调递减。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AdiabaticReactor.massConversion_mem": {
+    "en": "In the adiabatic first-order CSTR model, for positive space time τ and positive rate constant k, the material-balance conversion massConversion(τ, k) = τ × k / (1 + τ × k) lies strictly in the open interval (0, 1).",
+    "zh": "在绝热一级连续搅拌釜式反应器模型中，对正空时 τ 与正速率常数 k，物料衡算转化率 massConversion(τ, k) = τ × k / (1 + τ × k) 严格属于开区间 (0, 1)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AdiabaticReactor.residence_time_iff": {
+    "en": "In the adiabatic first-order CSTR model, for positive τ and k and conversion X strictly less than 1, the CSTR design equation tauCSTR(c ↦ k × c, 1 − X, 1) = τ holds if and only if X = massConversion(τ, k).",
+    "zh": "在绝热一级连续搅拌釜式反应器模型中，对正的 τ、k 及严格小于 1 的转化率 X，CSTR 设计方程 tauCSTR(c ↦ k × c, 1 − X, 1) = τ 成立当且仅当 X = massConversion(τ, k)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AdiabaticReactor.intersection_iff": {
+    "en": "In the exothermic adiabatic CSTR model (ΔH strictly less than 0 and positive C), the heat-balance residual vanishes at temperature T if and only if massConversion(τ, k(T)) equals (T − T₀) / adiabaticRise(ΔH, C).",
+    "zh": "在放热绝热 CSTR 模型中（ΔH 严格小于 0 且 C 为正），热量衡算残差在温度 T 处为零当且仅当 massConversion(τ, k(T)) 等于 (T − T₀) / adiabaticRise(ΔH, C)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AdiabaticReactor.coupled_balances_iff": {
+    "en": "In the exothermic adiabatic first-order CSTR model with positive τ, k(T), and feed heat capacity and zero reaction heat-capacity change, there exists a conversion X strictly in (0, 1) solving both the CSTR material balance and the adiabatic enthalpy balance at temperature T if and only if the heat-balance residual vanishes at T.",
+    "zh": "在放热绝热一级 CSTR 模型中，当 τ、k(T) 与进料热容为正且反应热容变化为零时，在温度 T 处存在严格属于开区间 (0, 1) 的转化率 X 同时满足 CSTR 物料衡算与绝热焓衡算，当且仅当热量衡算残差在 T 处为零。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AdiabaticReactor.steady_temperature_bounds": {
+    "en": "In the exothermic adiabatic first-order CSTR model with positive τ, k(T), and C and ΔH strictly less than 0, any steady-state temperature T where the heat-balance residual vanishes lies strictly in the open interval (T₀, T₀ + adiabaticRise(ΔH, C)).",
+    "zh": "在放热绝热一级 CSTR 模型中，当 τ、k(T)、C 为正且 ΔH 严格小于 0 时，任何使热量衡算残差为零的稳态温度 T 均严格属于开区间 (T₀, T₀ + adiabaticRise(ΔH, C))。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AdiabaticReactor.exists_steady": {
+    "en": "In the exothermic adiabatic first-order CSTR model with positive τ and C and ΔH strictly less than 0, if the rate constant k is continuous and strictly positive on the closed operating interval [T₀, T₀ + adiabaticRise(ΔH, C)], then at least one steady-state temperature exists strictly inside (T₀, T₀ + adiabaticRise(ΔH, C)).",
+    "zh": "在放热绝热一级 CSTR 模型中，当 τ、C 为正且 ΔH 严格小于 0 时，若速率常数 k 在闭操作区间 [T₀, T₀ + adiabaticRise(ΔH, C)] 上连续且严格为正，则开区间 (T₀, T₀ + adiabaticRise(ΔH, C)) 内至少存在一个稳态温度。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AdiabaticReactor.unique_heat_intersection": {
+    "en": "In the adiabatic reactor heat-balance model, if a heat-generation curve G is continuous on [a, b] with a strictly less than b, satisfies G(a) strictly greater than 0 and G(b) strictly less than C × (b − a), and is differentiable on (a, b) with derivative strictly less than C everywhere on (a, b), then G(t) = C × (t − a) has a unique solution in the open interval (a, b).",
+    "zh": "在绝热反应器热量衡算模型中，若放热曲线 G 在闭区间 [a, b]（a 严格小于 b）上连续、满足 G(a) 严格大于 0 且 G(b) 严格小于 C × (b − a)，且在开区间 (a, b) 上处处可微且导数严格小于 C，则方程 G(t) = C × (t − a) 在开区间 (a, b) 内存在唯一解。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AdiabaticReactor.unique_heat_intersection_of_sup_lt": {
+    "en": "In the adiabatic reactor heat-balance model, if G is continuous on [a, b] with a strictly less than b, satisfies G(a) strictly positive and G(b) strictly less than C × (b − a), is differentiable on (a, b), and has a bounded-above derivative set whose supremum over (a, b) is strictly less than C, then G(t) = C × (t − a) has a unique root in (a, b).",
+    "zh": "在绝热反应器热量衡算模型中，若放热曲线 G 在闭区间 [a, b]（a 严格小于 b）上连续、满足 G(a) 严格为正且 G(b) 严格小于 C × (b − a)、在开区间 (a, b) 上可微，且其导数集有上界并满足上确界严格小于 C，则 G(t) = C × (t − a) 在开区间 (a, b) 内有唯一解。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AdiabaticReactor.consecutive_stability": {
+    "en": "In the adiabatic reactor steady-state multiplicity model, if heat-generation and heat-removal curves G and R meet transversely at consecutive roots a strictly less than b with G − R continuous and nonzero throughout (a, b), then the generation-minus-removal slopes at a and b have opposite signs.",
+    "zh": "在绝热反应器稳态多重性模型中，若放热曲线 G 与移热曲线 R 在相邻横截交点 a 与 b（a 严格小于 b）处相交，且 G − R 在开区间 (a, b) 上连续且非零，则两点处放热斜率与移热斜率之差必异号。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AdiabaticReactor.first_steady_stable": {
+    "en": "In the adiabatic reactor steady-state multiplicity model, if G − R is continuous on [a, b] with a strictly less than b, positive net heating R(a) strictly less than G(a) at a, no intersections on (a, b), and a transverse intersection at b with derivatives g ≠ r, then the first steady state satisfies the slope-stability condition g strictly less than r.",
+    "zh": "在绝热反应器稳态多重性模型中，若 G − R 在闭区间 [a, b]（a 严格小于 b）上连续、在 a 处净放热为正（R(a) 严格小于 G(a)）、在开区间 (a, b) 上无交点且在 b 处横截相交（导数 g ≠ r），则首个稳态满足斜率稳定性条件 g 严格小于 r。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AdiabaticReactor.arrhenius_three_steady": {
+    "en": "In the adiabatic Arrhenius first-order CSTR model with pre-exponential factor 729 / 2, activation parameter E_a / R = 8 × log 3, and unit τ, −ΔH, C, and T₀, the heat-balance residual vanishes at a real temperature t if and only if t is 8 / 7, 4 / 3, or 8 / 5, with strict ordering 8 / 7 strictly less than 4 / 3 strictly less than 8 / 5 and alternating residual derivative signs negative, positive, and negative.",
+    "zh": "在取指前因子 729 / 2、活化参数 E_a / R = 8 × log 3 且 τ、−ΔH、C 与 T₀ 均为 1 的绝热阿伦尼乌斯一级 CSTR 实例中，热量衡算残差在实温度 t 处为零当且仅当 t 等于 8 / 7、4 / 3 或 8 / 5，三根严格递增且残差导数符号依次为负、正、负。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AxialDispersion.closedVariance_eq": {
+    "en": "In the closed-closed Danckwerts axial dispersion model, for every positive Peclet number p, the dimensionless residence-time variance closedVariance(p) equals 2 / p − 2 × (1 − exp(−p)) / p².",
+    "zh": "在闭-闭丹克沃茨轴向弥散模型中，对任意正佩克莱数 p，无量纲停留时间方差 closedVariance(p) 等于 2 / p − 2 × (1 − exp(−p)) / p²。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AxialDispersion.closedVariance_moment": {
+    "en": "In the closed-closed Danckwerts axial dispersion model, for every positive Peclet number p, twice the triangular integral ∫₀¹ ∫₀ˣ exp(p × (s − x)) ds dx equals closedVariance(p).",
+    "zh": "在闭-闭丹克沃茨轴向弥散模型中，对任意正佩克莱数 p，下三角区域二重积分的两倍 2 × ∫₀¹ ∫₀ˣ exp(p × (s − x)) ds dx 等于 closedVariance(p)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AxialDispersion.closedVariance_from_balances": {
+    "en": "In the closed-closed Danckwerts axial dispersion model with positive Peclet number p, if the first and second tracer moment profiles satisfy the conservative MomentBalance boundary-value equations with sources 1 and 2 × m, then the outlet mean residence time m(1) equals 1 and the outlet central variance n(1) − m(1)² equals closedVariance(p).",
+    "zh": "在闭-闭丹克沃茨轴向弥散模型中，对正佩克莱数 p，若一阶与二阶示踪剂矩分布满足源项分别为 1 与 2 × m 的守恒矩平衡边值条件 MomentBalance，则出口无量纲平均停留时间 m(1) 等于 1 且出口中心方差 n(1) − m(1)² 等于 closedVariance(p)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AxialDispersion.closedVariance_at_zero": {
+    "en": "In the closed-closed Danckwerts axial dispersion model, the dimensionless variance closedVariance(p) converges to 1 (the ideal CSTR variance) as the Peclet number p approaches 0 from above.",
+    "zh": "在闭-闭丹克沃茨轴向弥散模型中，当佩克莱数 p 从右侧趋近于 0 时，无量纲停留时间方差 closedVariance(p) 收敛于 1（理想 CSTR 方差）。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AxialDispersion.closedVariance_atTop": {
+    "en": "In the closed-closed Danckwerts axial dispersion model, the dimensionless variance closedVariance(p) converges to 0 (the ideal PFR variance) as the Peclet number p tends to +∞.",
+    "zh": "在闭-闭丹克沃茨轴向弥散模型中，当佩克莱数 p 趋于正无穷时，无量纲停留时间方差 closedVariance(p) 收敛于 0（理想 PFR 方差）。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AxialDispersion.closedVariance_derivative": {
+    "en": "In the closed-closed Danckwerts axial dispersion model, at every positive Peclet number p, closedVariance is differentiable with a strictly negative derivative.",
+    "zh": "在闭-闭丹克沃茨轴向弥散模型中，在任意正佩克莱数 p 处，无量纲方差 closedVariance 均可微且导数严格为负。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AxialDispersion.closedVariance_strictAnti": {
+    "en": "In the closed-closed Danckwerts axial dispersion model, the dimensionless variance closedVariance is strictly decreasing in the Peclet number on the open ray (0, +∞).",
+    "zh": "在闭-闭丹克沃茨轴向弥散模型中，无量纲停留时间方差 closedVariance 在开射线 (0, +∞) 上关于佩克莱数严格单调递减。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AxialDispersion.closedVariance_ideal_bounds": {
+    "en": "In the closed-closed Danckwerts axial dispersion model, for every positive Peclet number p, closedVariance(p) lies strictly between the ideal plug-flow Dirac variance and the unit-space-time ideal CSTR residence-time variance.",
+    "zh": "在闭-闭丹克沃茨轴向弥散模型中，对任意正佩克莱数 p，closedVariance(p) 严格介于理想平推流狄拉克测度方差与单位空时理想 CSTR 停留时间分布方差之间。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AxialDispersion.closedVariance_mem_Ioo": {
+    "en": "In the closed-closed Danckwerts axial dispersion model, for every positive Peclet number p, the dimensionless variance closedVariance(p) lies strictly in the open interval (0, 1).",
+    "zh": "在闭-闭丹克沃茨轴向弥散模型中，对任意正佩克莱数 p，无量纲停留时间方差 closedVariance(p) 严格属于开区间 (0, 1)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AxialDispersion.openVariance_at_zero": {
+    "en": "In the open-open axial dispersion model, the dimensionless variance openVariance(p) = 2 / p + 8 / p² diverges to +∞ as the Peclet number p approaches 0 from above.",
+    "zh": "在开-开轴向弥散模型中，无量纲停留时间方差 openVariance(p) = 2 / p + 8 / p² 在佩克莱数 p 从右侧趋近于 0 时趋于正无穷。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AxialDispersion.conversion_strictMono": {
+    "en": "In the closed-closed Danckwerts axial dispersion reactor with first-order decay, for any fixed positive Damkohler number d, the conversion is strictly increasing in the Peclet number on the open ray (0, +∞).",
+    "zh": "在带一级反应的闭-闭丹克沃茨轴向弥散反应器模型中，固定任意正丹姆科勒数 d，转化率在开射线 (0, +∞) 上关于佩克莱数严格单调递增。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AxialDispersion.conversion_at_zero": {
+    "en": "In the closed-closed Danckwerts axial dispersion reactor with first-order decay, for any fixed positive Damkohler number d, conversion(d, p) converges to the ideal CSTR conversion d / (1 + d) as the Peclet number p approaches 0 from above.",
+    "zh": "在带一级反应的闭-闭丹克沃茨轴向弥散反应器模型中，固定任意正丹姆科勒数 d，当佩克莱数 p 从右侧趋近于 0 时，转化率 conversion(d, p) 收敛于理想 CSTR 转化率 d / (1 + d)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AxialDispersion.conversion_atTop": {
+    "en": "In the closed-closed Danckwerts axial dispersion reactor with first-order decay, for any fixed positive Damkohler number d, conversion(d, p) converges to the ideal PFR conversion 1 − exp(−d) as the Peclet number p tends to +∞.",
+    "zh": "在带一级反应的闭-闭丹克沃茨轴向弥散反应器模型中，固定任意正丹姆科勒数 d，当佩克莱数 p 趋于正无穷时，转化率 conversion(d, p) 收敛于理想 PFR 转化率 1 − exp(−d)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AxialDispersion.conversion_ideal_bounds": {
+    "en": "In the closed-closed Danckwerts axial dispersion reactor with first-order decay, for all positive Damkohler number d and positive Peclet number p, conversion(d, p) lies strictly between the ideal CSTR conversion d / (1 + d) and the ideal PFR conversion 1 − exp(−d).",
+    "zh": "在带一级反应的闭-闭丹克沃茨轴向弥散反应器模型中，对任意正丹姆科勒数 d 与正佩克莱数 p，转化率 conversion(d, p) 严格介于理想 CSTR 转化率 d / (1 + d) 与理想 PFR 转化率 1 − exp(−d) 之间。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AxialDispersion.ideal_space_times": {
+    "en": "In the first-order axial dispersion comparison, for every positive Damkohler number d, both the CSTR limit d / (1 + d) and the PFR limit 1 − exp(−d) attain space time d under unit-rate-constant first-order design equations, with d / (1 + d) strictly less than 1 − exp(−d).",
+    "zh": "在一级反应轴向弥散极限对照中，对任意正丹姆科勒数 d，CSTR 极限转化率 d / (1 + d) 与 PFR 极限转化率 1 − exp(−d) 在单位速率常数一级设计方程下均对应空时 d，且 d / (1 + d) 严格小于 1 − exp(−d)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AxialDispersion.concentration_derivatives": {
+    "en": "In the closed-closed Danckwerts axial dispersion reactor with positive d and p, the explicit steady concentration profile is twice differentiable everywhere on ℝ and satisfies c''(x) = p × (c'(x) + d × c(x)).",
+    "zh": "在带一级反应的闭-闭丹克沃茨轴向弥散反应器模型中，对正参数 d 与 p，显式稳态浓度分布在整个实数轴上二阶可微并满足微分方程 c''(x) = p × (c'(x) + d × c(x))。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AxialDispersion.concentration_solves": {
+    "en": "In the closed-closed Danckwerts axial dispersion reactor with positive Damkohler number d and positive Peclet number p, the explicit concentration profile and its derivative satisfy the SolvesDanckwerts boundary-value problem on [0, 1].",
+    "zh": "在带一级反应的闭-闭丹克沃茨轴向弥散反应器模型中，对正丹姆科勒数 d 与正佩克莱数 p，显式浓度分布及其导数满足闭区间 [0, 1] 上的丹克沃茨边值问题 SolvesDanckwerts。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AxialDispersion.conversion_eq_outlet": {
+    "en": "In the closed-closed Danckwerts axial dispersion reactor model, for all real d and p, the reactor conversion conversion(d, p) equals 1 minus the dimensionless outlet concentration concentration(d, p, 1).",
+    "zh": "在闭-闭丹克沃茨轴向弥散反应器模型中，对任意实数 d 与 p，反应器转化率 conversion(d, p) 等于 1 减去无量纲出口浓度 concentration(d, p, 1)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AxialDispersion.wehner_wilhelm": {
+    "en": "In the closed-closed Danckwerts axial dispersion reactor with positive d and p, letting q = √(1 + 4 × d / p), the dimensionless outlet concentration concentration(d, p, 1) equals the Wehner-Wilhelm formula 4 × q × exp(p / 2) / ((1 + q)² × exp(q × p / 2) − (1 − q)² × exp(−q × p / 2)).",
+    "zh": "在闭-闭丹克沃茨轴向弥散反应器模型中，对正参数 d 与 p，令 q = √(1 + 4 × d / p)，则无量纲出口浓度 concentration(d, p, 1) 等于韦纳-威廉姆公式 4 × q × exp(p / 2) / ((1 + q)² × exp(q × p / 2) − (1 − q)² × exp(−q × p / 2))。"
+  },
+  "ChemPaperLib.ChemicalEngineering.AxialDispersion.concentration_unique": {
+    "en": "In the closed-closed Danckwerts axial dispersion reactor with positive d and p, any pair of functions (y, v) satisfying SolvesDanckwerts agrees with the explicit concentration profile and its derivative everywhere on the closed reactor interval [0, 1].",
+    "zh": "在闭-闭丹克沃茨轴向弥散反应器模型中，对正参数 d 与 p，任意满足丹克沃茨边值问题 SolvesDanckwerts 的函数对 (y, v) 在闭区间 [0, 1] 上均与显式浓度分布及其导数处处相等。"
+  },
+  "ChemPaperLib.ChemicalEngineering.MembraneSeparation.sorption_eq": {
+    "en": "In the solution-diffusion membrane separation model, if gas partial pressure p and sorbed activity c satisfy Henry-law equilibrium with positive R, T, reference pressure, p, and c, then c equals the solubility 1 / henryConstant times p.",
+    "zh": "在膜气体分离溶解-扩散模型中，若气体分压 p 与溶解活度 c 在正的 R、T、参考压力、p 与 c 处满足亨利定律平衡，则 c 等于溶解度系数 1 / henryConstant 与 p 的乘积。"
+  },
+  "ChemPaperLib.ChemicalEngineering.MembraneSeparation.modelAssumptions_bridge": {
+    "en": "Under the solution-diffusion membrane separation ModelAssumptions, at every coordinate z in the closed slab [0, L], the steady permeation flux J(z) equals the membrane permeance (D × S / L, with S = 1 / henryConstant) times the partial-pressure difference pf − pp.",
+    "zh": "在膜气体分离溶解-扩散模型假设 ModelAssumptions 下，在膜厚度闭区间 [0, L] 的任意位置 z 处，稳态渗透通量 J(z) 等于膜渗透率（D × S / L，其中 S = 1 / henryConstant）乘以分压差 pf − pp。"
+  },
+  "ChemPaperLib.ChemicalEngineering.MembraneSeparation.idealSelectivity_factorization": {
+    "en": "In the solution-diffusion membrane separation model, the ideal permeability selectivity permeability(DA, SA) / permeability(DB, SB) factors into the diffusivity selectivity DA / DB times the solubility selectivity SA / SB.",
+    "zh": "在膜气体分离溶解-扩散模型中，理想渗透选择性 permeability(DA, SA) / permeability(DB, SB) 可分解为扩散选择性 DA / DB 与溶解选择性 SA / SB 的乘积。"
+  },
+  "ChemPaperLib.ChemicalEngineering.MembraneSeparation.permeance_ratio": {
+    "en": "In the solution-diffusion membrane separation model, for any positive membrane thickness L, the ratio of component permeances equals the ratio of component permeabilities.",
+    "zh": "在膜气体分离溶解-扩散模型中，对任意正膜厚 L，两组分的渗透率之比等于其渗透系数之比。"
+  },
+  "ChemPaperLib.ChemicalEngineering.MembraneSeparation.stageCut_balance": {
+    "en": "In the membrane separation stage material balance, for positive feed flow F satisfying F = R + P and F × xF = R × xR + P × yP, the feed mole fraction xF equals (1 − stageCut(P, F)) × xR + stageCut(P, F) × yP.",
+    "zh": "在膜分离单级物料衡算中，对正进料流量 F 及满足 F = R + P 与 F × xF = R × xR + P × yP 的流股，进料摩尔分数 xF 等于 (1 − stageCut(P, F)) × xR + stageCut(P, F) × yP。"
+  },
+  "ChemPaperLib.ChemicalEngineering.MembraneSeparation.stageCut_enrichment": {
+    "en": "In the membrane separation stage material balance, when feed flow F is positive, total and component balances hold, the stage cut lies strictly in (0, 1), and retentate fraction xR is strictly less than permeate fraction yP, the feed fraction xF lies strictly between xR and yP.",
+    "zh": "在膜分离单级物料衡算中，当进料流量 F 为正、总物料与组分衡算成立、级割率严格属于开区间 (0, 1) 且截留侧分率 xR 严格小于渗透侧分率 yP 时，进料分率 xF 严格介于 xR 与 yP 之间。"
+  },
+  "ChemPaperLib.ChemicalEngineering.MembraneSeparation.cumulativeFraction_eq": {
+    "en": "In the cross-flow membrane area-collection model, when component fluxes jA and jB are interval-integrable on [a, b], the cumulative permeate mole fraction equals the integral of jA divided by the integral of the total flux jA + jB.",
+    "zh": "在错流膜面积累积收集模型中，当组分通量 jA 与 jB 在区间 [a, b] 上可积时，累积渗透摩尔分数等于 jA 的积分除以总通量 jA + jB 的积分。"
+  },
+  "ChemPaperLib.ChemicalEngineering.MembraneSeparation.cumulativeFraction_weighted": {
+    "en": "In the cross-flow membrane area-collection model, when jA and jB are interval-integrable and the total flux is strictly positive on the closed interval between a and b, the cumulative permeate fraction equals the total-flux-weighted average of the local permeate fraction.",
+    "zh": "在错流膜面积累积收集模型中，当 jA 与 jB 区间可积且总通量在 a 与 b 之间的闭区间上严格为正时，累积渗透摩尔分数等于局部渗透摩尔分数按总通量加权的平均值。"
+  },
+  "ChemPaperLib.ChemicalEngineering.MembraneSeparation.cumulativeFraction_bounds": {
+    "en": "In the cross-flow membrane area-collection model, if a is strictly less than b, jA and jB are continuous on [a, b], and total flux is strictly positive on [a, b], then the cumulative permeate fraction lies in the closed interval from the infimum to the supremum of the local permeate fraction on [a, b].",
+    "zh": "在错流膜面积累积收集模型中，若 a 严格小于 b、jA 与 jB 在闭区间 [a, b] 上连续且总通量在 [a, b] 上严格为正，则累积渗透摩尔分数位于局部渗透摩尔分数在 [a, b] 上的下确界与上确界构成的闭区间内。"
+  },
+  "ChemPaperLib.ChemicalEngineering.MembraneSeparation.cumulativeFraction_strictBounds": {
+    "en": "In the cross-flow membrane area-collection model, under the continuity and positive-total-flux conditions on [a, b] with a strictly less than b, if two points u and v in [a, b] have strictly different local permeate fractions, then the cumulative permeate fraction lies strictly inside the open interval between the infimum and supremum of the local permeate fraction.",
+    "zh": "在错流膜面积累积收集模型中，在闭区间 [a, b]（a 严格小于 b）上连续且总通量严格为正的条件下，若存在两点 u 与 v 具有严格不同的局部渗透摩尔分数，则累积渗透摩尔分数严格位于局部渗透摩尔分数下确界与上确界构成的开区间内。"
+  },
+  "ChemPaperLib.ChemicalEngineering.MembraneSeparation.wellerSteiner_of_fluxes": {
+    "en": "In the perfectly mixed binary membrane stage model, if permeate pressure pLow, slow-component permeance QB, and slow-component flux jB are strictly positive, fast-component flux jA is nonnegative, both component fluxes obey the solution-diffusion pressure-drop law, and y = jA / (jA + jB), then the Weller-Steiner equation holds with selectivity QA / QB and pressure ratio pHigh / pLow.",
+    "zh": "在全混二元膜分离级模型中，若渗透侧压力 pLow、慢组分渗透率 QB 与通量 jB 严格为正、快组分通量 jA 非负、两组分通量均遵循溶解-扩散压差定律且 y = jA / (jA + jB)，则满足选择性为 QA / QB、压力比为 pHigh / pLow 的韦勒-施泰纳方程 WellerSteiner。"
+  },
+  "ChemPaperLib.ChemicalEngineering.MembraneSeparation.wellerSteiner_iff_quadratic": {
+    "en": "In the perfectly mixed binary membrane stage model, for pressure ratio φ strictly greater than 1, retentate fraction x strictly less than 1, and permeate fraction y strictly in (x, 1), the Weller-Steiner relation holds if and only if y satisfies the quadratic equation (α − 1) × y² − (φ × (1 + (α − 1) × x) + (α − 1)) × y + α × φ × x = 0.",
+    "zh": "在全混二元膜分离级模型中，当压力比 φ 严格大于 1、截留分率 x 严格小于 1 且渗透分率 y 严格属于开区间 (x, 1) 时，韦勒-施泰纳关系 WellerSteiner 成立当且仅当 y 满足二次方程 (α − 1) × y² − (φ × (1 + (α − 1) × x) + (α − 1)) × y + α × φ × x = 0。"
+  },
+  "ChemPaperLib.ChemicalEngineering.MembraneSeparation.existsUnique_permeate": {
+    "en": "In the perfectly mixed binary membrane stage model, for ideal selectivity α strictly greater than 1, pressure ratio φ strictly greater than 1, and retentate fraction x strictly in (0, 1), there exists a unique permeate mole fraction y strictly in (x, 1) satisfying the Weller-Steiner equation.",
+    "zh": "在全混二元膜分离级模型中，当理想选择性 α 严格大于 1、压力比 φ 严格大于 1 且截留分率 x 严格属于开区间 (0, 1) 时，在开区间 (x, 1) 内存在唯一的渗透摩尔分数 y 满足韦勒-施泰纳方程 WellerSteiner。"
+  },
+  "ChemPaperLib.ChemicalEngineering.MembraneSeparation.permeateFraction_spec": {
+    "en": "In the perfectly mixed binary membrane stage model, for α strictly greater than 1, φ strictly greater than 1, and x strictly in (0, 1), the explicit function permeateFraction(α, x, φ) lies strictly in (x, 1) and solves the Weller-Steiner equation.",
+    "zh": "在全混二元膜分离级模型中，当 α 严格大于 1、φ 严格大于 1 且 x 严格属于开区间 (0, 1) 时，显式函数 permeateFraction(α, x, φ) 严格属于开区间 (x, 1) 且满足韦勒-施泰纳方程 WellerSteiner。"
+  },
+  "ChemPaperLib.ChemicalEngineering.MembraneSeparation.enrichment_lt_pressureRatio": {
+    "en": "In the perfectly mixed binary membrane stage model, for α strictly greater than 1, φ strictly greater than 1, x strictly in (0, 1), and y strictly in (x, 1) satisfying WellerSteiner(α, φ, x, y), the enrichment ratio y / x is strictly less than the pressure ratio φ.",
+    "zh": "在全混二元膜分离级模型中，当 α 严格大于 1、φ 严格大于 1、x 属于 (0, 1) 且属于 (x, 1) 的 y 满足 WellerSteiner(α, φ, x, y) 时，富集比 y / x 严格小于压力比 φ。"
+  },
+  "ChemPaperLib.ChemicalEngineering.MembraneSeparation.separationFactor_bounds": {
+    "en": "In the perfectly mixed binary membrane stage model, for α strictly greater than 1, φ strictly greater than 1, x strictly in (0, 1), and y strictly in (x, 1) solving WellerSteiner(α, φ, x, y), the odds-ratio separation factor lies strictly between 1 and the ideal selectivity α.",
+    "zh": "在全混二元膜分离级模型中，当 α 严格大于 1、φ 严格大于 1、x 属于 (0, 1) 且属于 (x, 1) 的 y 满足 WellerSteiner(α, φ, x, y) 时，分离因子 separationFactor(x, y) 严格介于 1 与理想选择性 α 之间。"
+  },
+  "ChemPaperLib.ChemicalEngineering.MembraneSeparation.pressureRatio_counterexample": {
+    "en": "In the perfectly mixed binary membrane stage model, the concrete state α = 9, φ = 2, x = 1 / 2, and y = 3 / 4 satisfies the Weller-Steiner equation and achieves separationFactor(1 / 2, 3 / 4) = 3, which strictly exceeds the pressure ratio φ = 2.",
+    "zh": "在全混二元膜分离级模型中，具体反例 α = 9、φ = 2、x = 1 / 2、y = 3 / 4 满足韦勒-施泰纳方程 WellerSteiner，其分离因子 separationFactor(1 / 2, 3 / 4) 等于 3，严格大于压力比 φ = 2。"
+  },
+  "ChemPaperLib.ChemicalEngineering.MembraneSeparation.permeateFraction_strictMonoOn": {
+    "en": "In the perfectly mixed binary membrane stage model, for fixed α strictly greater than 1 and x strictly in (0, 1), permeateFraction(α, x, φ) is strictly increasing in the pressure ratio φ on the open ray (1, +∞).",
+    "zh": "在全混二元膜分离级模型中，固定严格大于 1 的理想选择性 α 与属于 (0, 1) 的截留分率 x，渗透摩尔分数 permeateFraction(α, x, φ) 在开射线 (1, +∞) 上关于压力比 φ 严格单调递增。"
+  },
+  "ChemPaperLib.ChemicalEngineering.MembraneSeparation.separationFactor_strictMonoOn": {
+    "en": "In the perfectly mixed binary membrane stage model, for fixed α strictly greater than 1 and x strictly in (0, 1), the stage separation factor separationFactor(x, permeateFraction(α, x, φ)) is strictly increasing in the pressure ratio φ on the open ray (1, +∞).",
+    "zh": "在全混二元膜分离级模型中，固定严格大于 1 的理想选择性 α 与属于 (0, 1) 的截留分率 x，单级分离因子 separationFactor(x, permeateFraction(α, x, φ)) 在开射线 (1, +∞) 上关于压力比 φ 严格单调递增。"
+  },
+  "ChemPaperLib.ChemicalEngineering.MembraneSeparation.permeateFraction_tendsto_atTop": {
+    "en": "In the perfectly mixed binary membrane stage model, for fixed α strictly greater than 1 and x strictly in (0, 1), permeateFraction(α, x, φ) converges to the zero-permeate-pressure ideal fraction α × x / (1 + (α − 1) × x) as the pressure ratio φ tends to +∞.",
+    "zh": "在全混二元膜分离级模型中，固定严格大于 1 的理想选择性 α 与属于 (0, 1) 的截留分率 x，当压力比 φ 趋于正无穷时，渗透摩尔分数 permeateFraction(α, x, φ) 收敛于理想分率 α × x / (1 + (α − 1) × x)。"
+  },
+  "ChemPaperLib.ChemicalEngineering.MembraneSeparation.permeateFraction_tendsto_one": {
+    "en": "In the perfectly mixed binary membrane stage model, for fixed α strictly greater than 1 and x strictly in (0, 1), permeateFraction(α, x, φ) converges to the retentate fraction x as the pressure ratio φ approaches 1 from above.",
+    "zh": "在全混二元膜分离级模型中，固定严格大于 1 的理想选择性 α 与属于 (0, 1) 的截留分率 x，当压力比 φ 从右侧趋近于 1 时，渗透摩尔分数 permeateFraction(α, x, φ) 收敛于截留分率 x。"
+  },
+  "ChemPaperLib.ChemicalEngineering.MembraneSeparation.separationFactor_tendsto_atTop": {
+    "en": "In the perfectly mixed binary membrane stage model, for fixed α strictly greater than 1 and x strictly in (0, 1), the stage separation factor converges to the ideal selectivity α as the pressure ratio φ tends to +∞.",
+    "zh": "在全混二元膜分离级模型中，固定严格大于 1 的理想选择性 α 与属于 (0, 1) 的截留分率 x，当压力比 φ 趋于正无穷时，单级分离因子收敛于理想选择性 α。"
+  },
+  "ChemPaperLib.ChemicalEngineering.MembraneSeparation.separationFactor_tendsto_one": {
+    "en": "In the perfectly mixed binary membrane stage model, for fixed α strictly greater than 1 and x strictly in (0, 1), the stage separation factor converges to 1 as the pressure ratio φ approaches 1 from above.",
+    "zh": "在全混二元膜分离级模型中，固定严格大于 1 的理想选择性 α 与属于 (0, 1) 的截留分率 x，当压力比 φ 从右侧趋近于 1 时，单级分离因子收敛于 1。"
+  },
+  "ChemPaperLib.ChemicalEngineering.MembraneSeparation.modelAssumptions_nonempty": {
+    "en": "In the solution-diffusion membrane separation model, the ModelAssumptions record is inhabited by an explicit affine-concentration, constant-flux slab permeation instance with unit D, L, R, T, and reference pressure.",
+    "zh": "在膜气体分离溶解-扩散模型中，模型假设记录 ModelAssumptions 非空，存在以单位 D、L、R、T 与参考压力构造的线性浓度、恒定通量平板渗透实例。"
+  }
+}

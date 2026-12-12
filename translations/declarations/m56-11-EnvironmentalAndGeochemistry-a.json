@@ -1,0 +1,602 @@
+{
+  "ChemPaperLib.EnvironmentalAndGeochemistry.ContaminantTransport.one_le_retardation": {
+    "en": "In the retarded advective-dispersive contaminant transport model, for positive porosity θ and nonnegative bulk density ρ and linear distribution coefficient K, the retardation factor 1 + (ρ / θ) * K is at least 1.",
+    "zh": "在阻滞平流-弥散污染物输运模型中，当孔隙度 θ 为正且干容重 ρ 与线性分配系数 K 非负时，阻滞因子 1 + (ρ / θ) * K 不小于 1。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.ContaminantTransport.neg_flux_deriv": {
+    "en": "In the retarded advective-dispersive contaminant transport model, when hydrodynamic dispersion D is positive and the aqueous concentration profile c has first derivative g and second derivative h at position x, the negative spatial derivative of the aqueous flux equals θ * D * h - θ * (q / θ) * g.",
+    "zh": "在阻滞平流-弥散污染物输运模型中，当水动力弥散系数 D 为正且水相浓度分布 c 在位置 x 处具有一阶导数 g 和二阶导数 h 时，水相通量的负空间导数等于 θ * D * h - θ * (q / θ) * g。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.ContaminantTransport.retardedADE_of_massBalance": {
+    "en": "In the retarded advective-dispersive contaminant transport model, for positive porosity θ, if the aqueous concentration C has time derivative ct at (x, t), the sorbed concentration satisfies S(x, s) = K * C(x, s) for all s, and the saturated mass balance holds, then retardation(θ, ρ, K) * ct equals the dispersion term minus the advection term.",
+    "zh": "在阻滞平流-弥散污染物输运模型中，对正孔隙度 θ，若水相浓度 C 在 (x, t) 处的时间导数为 ct、吸附相浓度对所有 s 满足线性平衡 S(x, s) = K * C(x, s) 且满足饱和质量守恒方程，则阻滞因子与 ct 的乘积等于弥散项减去平流项。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.ContaminantTransport.modelAssumptions_bridge": {
+    "en": "Under the contaminant transport ModelAssumptions, at every position x and positive time t, the retardation factor is at least 1 and the aqueous concentration satisfies the retarded advection-dispersion partial differential equation.",
+    "zh": "在污染物输运模型的 ModelAssumptions 假设下，对任意位置 x 与正时间 t，阻滞因子均不小于 1，且水相浓度满足阻滞平流-弥散偏微分方程。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.ContaminantTransport.frontVelocity_bounds": {
+    "en": "In the retarded advective-dispersive contaminant transport model, for positive pore-water velocity v and porosity θ with nonnegative bulk density ρ and distribution coefficient K, the retarded front velocity v / R is strictly positive and at most v.",
+    "zh": "在阻滞平流-弥散污染物输运模型中，当孔隙水流速 v 与孔隙度 θ 为正且干容重 ρ 与分配系数 K 非负时，阻滞锋面速度 v / R 严格为正且不超过 v。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.ContaminantTransport.arrivalTime_eq": {
+    "en": "In the retarded advective-dispersive contaminant transport model, the front arrival time at distance L for pore-water velocity v equals the unretarded travel time L / v multiplied by the retardation factor retardation(θ, ρ, K).",
+    "zh": "在阻滞平流-弥散污染物输运模型中，孔隙水流速为 v 时锋面到达距离 L 所需的时间等于无阻滞迁移时间 L / v 乘以阻滞因子 retardation(θ, ρ, K)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.ContaminantTransport.arrivalTime_strictMono_distribution": {
+    "en": "In the retarded advective-dispersive contaminant transport model, when distance L, pore-water velocity v, porosity θ, and bulk density ρ are all positive, the front arrival time is strictly increasing in the distribution coefficient K.",
+    "zh": "在阻滞平流-弥散污染物输运模型中，当距离 L、孔隙水流速 v、孔隙度 θ 与干容重 ρ 均为正时，锋面到达时间随线性分配系数 K 严格递增。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.ContaminantTransport.arrivalTime_strictMono_density": {
+    "en": "In the retarded advective-dispersive contaminant transport model, when distance L, pore-water velocity v, porosity θ, and distribution coefficient K are all positive, the front arrival time is strictly increasing in the dry bulk density ρ.",
+    "zh": "在阻滞平流-弥散污染物输运模型中，当距离 L、孔隙水流速 v、孔隙度 θ 与分配系数 K 均为正时，锋面到达时间随干容重 ρ 严格递增。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.ContaminantTransport.arrivalTime_strictAntiOn_porosity": {
+    "en": "In the retarded advective-dispersive contaminant transport model, at fixed positive distance L, pore-water velocity v, bulk density ρ, and distribution coefficient K, the front arrival time is strictly decreasing in porosity θ on the open interval (0, ∞).",
+    "zh": "在阻滞平流-弥散污染物输运模型中，当距离 L、孔隙水流速 v、干容重 ρ 与分配系数 K 均固定为正时，锋面到达时间在开区间 (0, ∞) 上随孔隙度 θ 严格递减。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.ContaminantTransport.arrivalTime_fixed_discharge": {
+    "en": "In the retarded advective-dispersive contaminant transport model, when Darcy discharge q is held fixed and porosity θ is positive, the front arrival time to distance L equals (L / q) * (θ + ρ * K).",
+    "zh": "在阻滞平流-弥散污染物输运模型中，当 Darcy 流量 q 固定且孔隙度 θ 为正时，锋面到达距离 L 的时间等于 (L / q) * (θ + ρ * K)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.ContaminantTransport.erfc_zero": {
+    "en": "In the retarded advective-dispersive contaminant transport module, the complementary error function erfc evaluates to 1 at 0.",
+    "zh": "在阻滞平流-弥散污染物输运模块中，互补误差函数 erfc 在 0 处的值等于 1。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.ContaminantTransport.erfc_hasDerivAt": {
+    "en": "In the retarded advective-dispersive contaminant transport module, for every real u, the complementary error function erfc has derivative -(2 / √π) * exp(-u²) at u.",
+    "zh": "在阻滞平流-弥散污染物输运模块中，对任意实数 u，互补误差函数 erfc 在 u 处的导数等于 -(2 / √π) * exp(-u²)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.ContaminantTransport.erfc_tendsto_atTop": {
+    "en": "In the retarded advective-dispersive contaminant transport module, the complementary error function erfc converges to 0 as its argument tends to +∞.",
+    "zh": "在阻滞平流-弥散污染物输运模块中，当自变量趋于 +∞ 时，互补误差函数 erfc 收敛于 0。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.ContaminantTransport.erfc_tendsto_atBot": {
+    "en": "In the retarded advective-dispersive contaminant transport module, the complementary error function erfc converges to 2 as its argument tends to -∞.",
+    "zh": "在阻滞平流-弥散污染物输运模块中，当自变量趋于 -∞ 时，互补误差函数 erfc 收敛于 2。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.ContaminantTransport.stepSolution_at_zero": {
+    "en": "In the retarded advective-dispersive contaminant transport model, the whole-line step solution evaluated at time t = 0 equals the initial step datum stepDatum(C₀, x) at every position x.",
+    "zh": "在阻滞平流-弥散污染物输运模型中，全直线阶跃解在初始时刻 t = 0 处对任意位置 x 均等于初始阶跃分布 stepDatum(C₀, x)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.ContaminantTransport.stepSolution_of_pos": {
+    "en": "In the retarded advective-dispersive contaminant transport model, for every positive time t, the whole-line step solution equals (C₀ / 2) * erfc((x - v * t / R) / (2 * √(D * t / R))).",
+    "zh": "在阻滞平流-弥散污染物输运模型中，对任意正时间 t，全直线阶跃解等于 (C₀ / 2) * erfc((x - v * t / R) / (2 * √(D * t / R)))。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.ContaminantTransport.stepSolution_retardedADE": {
+    "en": "In the retarded advective-dispersive contaminant transport model, for positive dispersion D, retardation factor R, and time t, the step solution classically satisfies the retarded advection-dispersion equation at every spatial position x.",
+    "zh": "在阻滞平流-弥散污染物输运模型中，当弥散系数 D、阻滞因子 R 与时间 t 均为正时，阶跃解在任意空间位置 x 处都经典满足阻滞平流-弥散方程。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.ContaminantTransport.stepSolution_initial_trace": {
+    "en": "In the retarded advective-dispersive contaminant transport model, for positive dispersion D and retardation factor R and every nonzero position x ≠ 0, the step solution converges to the initial step datum as time approaches 0 from above.",
+    "zh": "在阻滞平流-弥散污染物输运模型中，当弥散系数 D 与阻滞因子 R 为正且位置 x ≠ 0 时，随着时间从正侧趋于 0，阶跃解收敛于初始阶跃分布。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.ContaminantTransport.stepSolution_midpoint": {
+    "en": "In the retarded advective-dispersive contaminant transport model, at every positive time t, the step solution evaluated at the moving front position x = v * t / R equals half the input concentration C₀ / 2.",
+    "zh": "在阻滞平流-弥散污染物输运模型中，在任意正时间 t 下，阶跃解在移动锋面位置 x = v * t / R 处的浓度恒等于入口浓度的一半 C₀ / 2。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.ContaminantTransport.stepSolution_at_arrival": {
+    "en": "In the retarded advective-dispersive contaminant transport model, for positive distance L, pore-water velocity v, and porosity θ with nonnegative bulk density ρ and distribution coefficient K, the step solution at station L and the predicted arrival time equals C₀ / 2.",
+    "zh": "在阻滞平流-弥散污染物输运模型中，当距离 L、孔隙水流速 v 与孔隙度 θ 为正且干容重 ρ 与分配系数 K 非负时，观测点 L 在预测到达时刻处的阶跃解浓度等于 C₀ / 2。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.ContaminantTransport.midpoint_hasDerivAt": {
+    "en": "In the retarded advective-dispersive contaminant transport model, the half-concentration midpoint trajectory t ↦ v * t / R has time derivative equal to the retarded front velocity v / R at every real t.",
+    "zh": "在阻滞平流-弥散污染物输运模型中，半浓度中点轨迹 t ↦ v * t / R 在任意实数时间 t 处的导数都等于阻滞锋面速度 v / R。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.ContaminantTransport.stepSolution_sharp_front": {
+    "en": "In the retarded advective-dispersive contaminant transport model, at any fixed position x, positive retardation factor R, and positive time t, as dispersion D approaches 0 from above the step solution converges to the rigidly transported step datum at x - v * t / R.",
+    "zh": "在阻滞平流-弥散污染物输运模型中，在任意固定位置 x、正阻滞因子 R 与正时间 t 下，当弥散系数 D 从正侧趋于 0 时，阶跃解收敛于平移后的阶跃分布 stepDatum(C₀, x - v * t / R)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.ContaminantTransport.modelAssumptions_nonempty": {
+    "en": "The contaminant transport ModelAssumptions record is satisfiable, witnessed by θ = 1/2, ρ = K = q = D = 1, and constant unit aqueous and sorbed concentration fields.",
+    "zh": "污染物输运模型的 ModelAssumptions 记录是可满足的，可由 θ = 1/2、ρ = K = q = D = 1 及常值 1 的水相与吸附相浓度场见证。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.affinity_eq_log": {
+    "en": "In the transition-state theory mineral dissolution model, for positive reaction quotient Q and equilibrium constant K, the dissolution affinity equals R * T * log(K / Q).",
+    "zh": "在过渡态理论矿物溶解模型中，当反应商 Q 与平衡常数 K 均为正时，溶解亲和势等于 R * T * log(K / Q)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.saturationRatio_eq_exp": {
+    "en": "In the transition-state theory mineral dissolution model, for positive molar thermal energy R * T, reaction quotient Q, and equilibrium constant K, the saturation ratio Q / K equals exp(-A / (R * T)) where A is the dissolution affinity.",
+    "zh": "在过渡态理论矿物溶解模型中，当摩尔热能 R * T、反应商 Q 与平衡常数 K 均为正时，饱和比 Q / K 等于 exp(-A / (R * T))，其中 A 为溶解亲和势。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.eyring_balance": {
+    "en": "In the transition-state theory mineral dissolution model, for positive Boltzmann constant kB, Planck constant h, gas constant R, and temperature T, Eyring forward and reverse rates sharing a common transition-state saddle satisfy ModelAssumptions with equilibrium constant exp(-(aqueous - solid) / (R * T)).",
+    "zh": "在过渡态理论矿物溶解模型中，当 Boltzmann 常数 kB、Planck 常数 h、气体常数 R 与温度 T 均为正时，共享同一过渡态鞍点的 Eyring 正逆速率满足 ModelAssumptions，其平衡常数为 exp(-(aqueous - solid) / (R * T))。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.eyring_balance_of_activationRatios": {
+    "en": "In the transition-state theory mineral dissolution model, for positive kB, h, R, T and positive activated-complex equilibrium ratios F and B, the corresponding Eyring Gibbs rates satisfy ModelAssumptions with equilibrium constant F / B.",
+    "zh": "在过渡态理论矿物溶解模型中，当 kB、h、R、T 以及正逆活化络合物平衡比 F 与 B 均为正时，对应的 Eyring 速率满足 ModelAssumptions，其平衡常数为 F / B。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.netRate_eq_saturation": {
+    "en": "Under the mineral dissolution ModelAssumptions, for any aqueous reaction quotient Q, the net dissolution rate kf - kr * Q equals kf * (1 - Q / K).",
+    "zh": "在矿物溶解模型的 ModelAssumptions 假设下，对任意水相反应商 Q，净溶解速率 kf - kr * Q 等于 kf * (1 - Q / K)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.affinityRate_eq": {
+    "en": "In the transition-state theory mineral dissolution model, the affinity-form dissolution rate affinityRate(k, u, A) equals k * (1 - exp(-A / u)).",
+    "zh": "在过渡态理论矿物溶解模型中，亲和势形式的溶解速率 affinityRate(k, u, A) 等于 k * (1 - exp(-A / u))。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.netRate_eq_affinityRate": {
+    "en": "Under the mineral dissolution ModelAssumptions, for positive molar thermal energy R * T and positive reaction quotient Q, the net dissolution rate equals affinityRate evaluated at forward constant kf, thermal energy R * T, and dissolution affinity A.",
+    "zh": "在矿物溶解模型的 ModelAssumptions 假设下，当摩尔热能 R * T 与反应商 Q 均为正时，净溶解速率等于以正向速率常数 kf、热能 R * T 与溶解亲和势 A 求值的 affinityRate。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.netRate_eq_lasaga": {
+    "en": "Under the mineral dissolution ModelAssumptions, for positive molar thermal energy R * T and positive reaction quotient Q, the net dissolution rate equals the Lasaga law kf * (1 - exp(-A / (R * T))).",
+    "zh": "在矿物溶解模型的 ModelAssumptions 假设下，当摩尔热能 R * T 与反应商 Q 均为正时，净溶解速率满足 Lasaga 公式 kf * (1 - exp(-A / (R * T)))。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.affinityRate_hasDerivAt": {
+    "en": "In the transition-state theory mineral dissolution model, the affinity-form dissolution rate has derivative (k / u) * exp(-A / u) with respect to affinity A at every real A.",
+    "zh": "在过渡态理论矿物溶解模型中，亲和势溶解速率对任意实数亲和势 A 的导数等于 (k / u) * exp(-A / u)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.affinityRate_deriv_pos": {
+    "en": "In the transition-state theory mineral dissolution model, when forward rate constant k and molar thermal energy u are positive, the derivative of the affinity-form dissolution rate with respect to affinity is strictly positive at every real A.",
+    "zh": "在过渡态理论矿物溶解模型中，当正向速率常数 k 与摩尔热能 u 均为正时，亲和势溶解速率对亲和势的导数在任意实数 A 处都严格为正。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.affinityRate_strictMono": {
+    "en": "In the transition-state theory mineral dissolution model, when forward rate constant k and molar thermal energy u are positive, the affinity-form dissolution rate is strictly increasing across all real affinities.",
+    "zh": "在过渡态理论矿物溶解模型中，当正向速率常数 k 与摩尔热能 u 均为正时，亲和势溶解速率在整个实数亲和势域上严格递增。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.affinityRate_deriv2_neg": {
+    "en": "In the transition-state theory mineral dissolution model, when forward rate constant k and molar thermal energy u are positive, the second derivative of the affinity-form dissolution rate with respect to affinity is strictly negative at every real A.",
+    "zh": "在过渡态理论矿物溶解模型中，当正向速率常数 k 与摩尔热能 u 均为正时，亲和势溶解速率对亲和势的二阶导数在任意实数 A 处都严格为负。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.affinityRate_strictConcaveOn": {
+    "en": "In the transition-state theory mineral dissolution model, when forward rate constant k and molar thermal energy u are positive, the affinity-form dissolution rate is strictly concave on the entire real line.",
+    "zh": "在过渡态理论矿物溶解模型中，当正向速率常数 k 与摩尔热能 u 均为正时，亲和势溶解速率在整个实数集上严格凹。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.netRate_sign": {
+    "en": "Under the mineral dissolution ModelAssumptions with positive molar thermal energy R * T and positive reaction quotient Q, the net dissolution rate is zero, strictly positive, or strictly negative if and only if the dissolution affinity is zero, strictly positive, or strictly negative, respectively.",
+    "zh": "在矿物溶解模型的 ModelAssumptions 假设下，当摩尔热能 R * T 与反应商 Q 为正时，净溶解速率为零、严格为正或严格为负分别当且仅当溶解亲和势为零、严格为正或严格为负。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.equilibrium_hasDerivAt": {
+    "en": "In the transition-state theory mineral dissolution model, at zero affinity (equilibrium), the affinity-form dissolution rate has derivative k / u.",
+    "zh": "在过渡态理论矿物溶解模型中，在零亲和势（平衡态）处，亲和势溶解速率对亲和势的导数等于 k / u。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.nearEquilibrium_ratio": {
+    "en": "In the transition-state theory mineral dissolution model, when forward rate constant k and molar thermal energy u are positive, the ratio of the affinity-form dissolution rate to its linear approximation k * A / u converges to 1 as affinity A approaches 0 through nonzero values.",
+    "zh": "在过渡态理论矿物溶解模型中，当正向速率常数 k 与摩尔热能 u 为正时，随着亲和势 A 经非零值趋于 0，亲和势溶解速率与其线性近似 k * A / u 的比值收敛于 1。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.affinityRate_le_linear": {
+    "en": "In the transition-state theory mineral dissolution model, for positive forward rate constant k and any real thermal energy u and affinity A, the affinity-form dissolution rate never exceeds its linear tangent k * A / u.",
+    "zh": "在过渡态理论矿物溶解模型中，对正正向速率常数 k 以及任意实数热能 u 与亲和势 A，亲和势溶解速率始终不超过其线性切线近似 k * A / u。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.affinityRate_lt_forward": {
+    "en": "In the transition-state theory mineral dissolution model, for positive forward rate constant k and any real thermal energy u and affinity A, the affinity-form dissolution rate is strictly less than the forward rate constant k.",
+    "zh": "在过渡态理论矿物溶解模型中，对正正向速率常数 k 以及任意实数热能 u 与亲和势 A，亲和势溶解速率严格小于正向速率常数 k。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.farFromEquilibrium_plateau": {
+    "en": "In the transition-state theory mineral dissolution model, for positive molar thermal energy u, the affinity-form dissolution rate converges to the far-from-equilibrium plateau k as affinity tends to +∞.",
+    "zh": "在过渡态理论矿物溶解模型中，当摩尔热能 u 为正时，随着亲和势趋于 +∞，亲和势溶解速率收敛于远离平衡平台值 k。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.fixedSaturation_strictMonoOn": {
+    "en": "In the transition-state theory mineral dissolution model with an Arrhenius forward rate constant of positive prefactor C, activation energy E, and gas constant R, at any fixed undersaturated ratio Ω in the open interval (0, 1), the net dissolution rate is strictly increasing in positive temperature T on (0, ∞).",
+    "zh": "在采用正指前因子 C、正活化能 E 与正气体常数 R 的 Arrhenius 正向速率常数的矿物溶解模型中，对固定在开区间 (0, 1) 内的未饱和比 Ω，净溶解速率在 (0, ∞) 上随正温度 T 严格递增。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.fixedAffinity_hasDerivAt": {
+    "en": "In the transition-state theory mineral dissolution model with an Arrhenius forward rate constant and positive C, R, T, at fixed affinity A the temperature derivative of the dissolution rate at T equals arrhenius(C, E, R, T) * exp(-A / (R * T)) / (R * T²) * (E * (exp(A / (R * T)) - 1) - A).",
+    "zh": "在采用 Arrhenius 正向速率常数的矿物溶解模型中，当 C、R、T 为正时，在固定亲和势 A 下溶解速率在温度 T 处对温度的导数等于 arrhenius(C, E, R, T) * exp(-A / (R * T)) / (R * T²) * (E * (exp(A / (R * T)) - 1) - A)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.fixedAffinity_deriv_pos_iff": {
+    "en": "In the transition-state theory mineral dissolution model with positive prefactor C, gas constant R, temperature T, and affinity A, the fixed-affinity temperature derivative of the dissolution rate at T is strictly positive if and only if the activation energy E strictly exceeds A / (exp(A / (R * T)) - 1).",
+    "zh": "在过渡态理论矿物溶解模型中，当指前因子 C、气体常数 R、温度 T 与亲和势 A 均为正时，固定亲和势下的溶解速率在 T 处对温度的导数严格为正当且仅当活化能 E 严格大于 A / (exp(A / (R * T)) - 1)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.fixedAffinity_deriv_pos_of_thermalEnergy_le": {
+    "en": "In the transition-state theory mineral dissolution model, when C, R, T, and A are positive and the activation energy E satisfies R * T ≤ E, the fixed-affinity temperature derivative of the dissolution rate at T is strictly positive.",
+    "zh": "在过渡态理论矿物溶解模型中，当 C、R、T、A 为正且活化能 E 满足 R * T ≤ E 时，固定亲和势下的溶解速率在 T 处对温度的导数严格为正。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.fixedAffinity_deriv_pos_eventually": {
+    "en": "In the transition-state theory mineral dissolution model, for positive C, R, T, and activation energy E, the fixed-affinity temperature derivative of the dissolution rate at T is strictly positive for all sufficiently large affinities A.",
+    "zh": "在过渡态理论矿物溶解模型中，当 C、R、T 与活化能 E 均为正时，对所有充分大的亲和势 A，固定亲和势下的溶解速率在 T 处对温度的导数都严格为正。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.modelAssumptions_nonempty": {
+    "en": "The mineral dissolution ModelAssumptions record is satisfiable, witnessed by unit forward rate constant, reverse rate constant, and equilibrium constant (1, 1, 1).",
+    "zh": "矿物溶解模型的 ModelAssumptions 记录是可满足的，可由正向速率常数、逆向速率常数与平衡常数均为 1 的实例 (1, 1, 1) 见证。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.FugacityModel.fugacity_eq": {
+    "en": "In the Level-I multimedia environmental fugacity partitioning model, for any EquilibriumState, every pair of compartments i and j shares the exact same equilibrium fugacity s.f(i) = s.f(j).",
+    "zh": "在一级多介质环境逸度分配模型中，对任意平衡态 EquilibriumState，任意两个环境室 i 与 j 具有完全相同的平衡逸度 s.f(i) = s.f(j)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.FugacityModel.common_fugacity_and_amounts": {
+    "en": "In the Level-I multimedia environmental fugacity partitioning model over a nonempty finite set of compartments, any EquilibriumState admits a positive common fugacity f such that every compartment i has fugacity f and solute amount Z(i) * V(i) * f.",
+    "zh": "在非空有限室集合上的一级多介质环境逸度分配模型中，任意平衡态 EquilibriumState 都存在一个正公共逸度 f，使得每个环境室 i 的逸度均为 f 且溶质量为 Z(i) * V(i) * f。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.FugacityModel.partition_coefficient": {
+    "en": "In the Level-I multimedia environmental fugacity partitioning model, for any EquilibriumState and any two compartments i and j, the equilibrium concentration ratio s.C(i) / s.C(j) equals the fugacity capacity ratio Z(i) / Z(j).",
+    "zh": "在一级多介质环境逸度分配模型中，对任意平衡态 EquilibriumState 与任意两室 i、j，平衡浓度比 s.C(i) / s.C(j) 等于逸度容量比 Z(i) / Z(j)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.FugacityModel.air_water_capacity_ratio": {
+    "en": "In the Level-I multimedia environmental fugacity partitioning model, under positive R, T, pRef, p, x, c and Henry-law phase equilibrium with ideal-gas air capacity Zair * p = p / (R * T) and aqueous capacity Zwater * p = c * x, the air-to-water capacity ratio Zair / Zwater equals (henryConstant / c) / (R * T).",
+    "zh": "在一级多介质环境逸度分配模型中，当 R、T、pRef、p、x、c 为正且满足 Henry 定律相平衡、理想气体空气容量 Zair * p = p / (R * T) 与水相容量 Zwater * p = c * x 时，气水逸度容量比 Zair / Zwater 等于 (henryConstant / c) / (R * T)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.FugacityModel.unique_balancing_fugacity": {
+    "en": "In the Level-I multimedia environmental fugacity partitioning model over a nonempty finite set of compartments with positive volumes V and capacities Z, for every total solute amount M there exists a unique common fugacity f satisfying ∑ i, V(i) * Z(i) * f = M.",
+    "zh": "在非空有限室集合上的一级多介质环境逸度分配模型中，当各室体积 V 与逸度容量 Z 均为正时，对任意溶质总量 M 存在唯一的公共逸度 f 满足 ∑ i, V(i) * Z(i) * f = M。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.FugacityModel.fugacity_of_balance": {
+    "en": "In the Level-I multimedia environmental fugacity partitioning model, for any EquilibriumState with total solute amount M, every compartment i has equilibrium fugacity M / totalCapacity(V, Z).",
+    "zh": "在一级多介质环境逸度分配模型中，对溶质总量为 M 的任意平衡态 EquilibriumState，每个环境室 i 的平衡逸度均等于 M / totalCapacity(V, Z)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.FugacityModel.amount_of_balance": {
+    "en": "In the Level-I multimedia environmental fugacity partitioning model, for any EquilibriumState with total solute amount M, the equilibrium solute amount in compartment i equals M * (V(i) * Z(i)) / totalCapacity(V, Z).",
+    "zh": "在一级多介质环境逸度分配模型中，对溶质总量为 M 的任意平衡态 EquilibriumState，第 i 室的平衡溶质量等于 M * (V(i) * Z(i)) / totalCapacity(V, Z)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.FugacityModel.mass_fraction": {
+    "en": "In the Level-I multimedia environmental fugacity partitioning model, for any EquilibriumState, the equilibrium mass fraction s.n(i) / M in compartment i equals its capacity share V(i) * Z(i) / totalCapacity(V, Z).",
+    "zh": "在一级多介质环境逸度分配模型中，对任意平衡态 EquilibriumState，第 i 室的平衡质量分数 s.n(i) / M 等于其容量份额 V(i) * Z(i) / totalCapacity(V, Z)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.FugacityModel.mass_fraction_pos": {
+    "en": "In the Level-I multimedia environmental fugacity partitioning model, for any EquilibriumState, the equilibrium mass fraction s.n(i) / M of every compartment i is strictly positive.",
+    "zh": "在一级多介质环境逸度分配模型中，对任意平衡态 EquilibriumState，每个环境室 i 的平衡质量分数 s.n(i) / M 都严格为正。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.FugacityModel.mass_fractions_sum_one": {
+    "en": "In the Level-I multimedia environmental fugacity partitioning model, for any EquilibriumState, the equilibrium mass fractions s.n(i) / M summed over all compartments equal 1.",
+    "zh": "在一级多介质环境逸度分配模型中，对任意平衡态 EquilibriumState，所有环境室的平衡质量分数 s.n(i) / M 之和等于 1。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.FugacityModel.fraction_independent_of_total": {
+    "en": "In the Level-I multimedia environmental fugacity partitioning model, two EquilibriumStates sharing the same compartment volumes V and capacities Z have the exact same equilibrium mass fraction in every compartment i regardless of their total solute loads M and N.",
+    "zh": "在一级多介质环境逸度分配模型中，具有相同室体积 V 与逸度容量 Z 的任意两个平衡态 EquilibriumState，不论溶质总量 M 与 N 是否相同，在每个环境室 i 中的平衡质量分数都完全一致。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.FugacityModel.amount_independent_of_initial_distribution": {
+    "en": "In the Level-I multimedia environmental fugacity partitioning model, if two initial compartment inventories a and b have the same total solute sum, then any EquilibriumStates for those totals have the exact same final solute amount in every compartment i.",
+    "zh": "在一级多介质环境逸度分配模型中，若两种初始分配方案 a 与 b 的溶质总和相等，则对应的任意平衡态 EquilibriumState 在每个环境室 i 中的最终溶质量都完全相同。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.FugacityModel.strictMonoOn_own_capacity": {
+    "en": "In the Level-I multimedia environmental fugacity partitioning model with at least two compartments and positive volumes V and capacities Z, updating compartment i's own capacity makes its capacity share strictly increasing on (0, ∞).",
+    "zh": "在至少包含两个环境室且体积 V 与容量 Z 均为正的一级多介质环境逸度分配模型中，单独改变第 i 室的逸度容量时，该室的容量份额在 (0, ∞) 上严格递增。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.FugacityModel.strictMonoOn_own_volume": {
+    "en": "In the Level-I multimedia environmental fugacity partitioning model with at least two compartments and positive volumes V and capacities Z, updating compartment i's own volume makes its capacity share strictly increasing on (0, ∞).",
+    "zh": "在至少包含两个环境室且体积 V 与容量 Z 均为正的一级多介质环境逸度分配模型中，单独改变第 i 室的体积时，该室的容量份额在 (0, ∞) 上严格递增。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.FugacityModel.own_capacity_hasDerivAt": {
+    "en": "In the Level-I multimedia environmental fugacity partitioning model with at least two compartments and positive V and Z, the partial derivative of compartment i's capacity share with respect to its positive capacity x equals V(i) * remainingCapacity(V, Z, i) / (V(i) * x + remainingCapacity(V, Z, i))² and is strictly positive.",
+    "zh": "在至少包含两个室且 V、Z 均为正的一级多介质环境逸度分配模型中，第 i 室容量份额对其正逸度容量 x 的偏导数等于 V(i) * remainingCapacity(V, Z, i) / (V(i) * x + remainingCapacity(V, Z, i))² 且严格为正。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.FugacityModel.own_volume_hasDerivAt": {
+    "en": "In the Level-I multimedia environmental fugacity partitioning model with at least two compartments and positive V and Z, the partial derivative of compartment i's capacity share with respect to its positive volume x equals Z(i) * remainingCapacity(Z, V, i) / (Z(i) * x + remainingCapacity(Z, V, i))² and is strictly positive.",
+    "zh": "在至少包含两个室且 V、Z 均为正的一级多介质环境逸度分配模型中，第 i 室容量份额对其正体积 x 的偏导数等于 Z(i) * remainingCapacity(Z, V, i) / (Z(i) * x + remainingCapacity(Z, V, i))² 且严格为正。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.FugacityModel.strictAntiOn_other_capacity": {
+    "en": "In the Level-I multimedia environmental fugacity partitioning model with positive volumes V and capacities Z, for distinct compartments i ≠ k, compartment i's capacity share is strictly decreasing in compartment k's positive capacity on (0, ∞).",
+    "zh": "在体积 V 与容量 Z 均为正的一级多介质环境逸度分配模型中，对不同环境室 i ≠ k，第 i 室的容量份额随第 k 室正逸度容量在 (0, ∞) 上严格递减。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion.concentration_pos": {
+    "en": "In the one-dimensional planar-source transient diffusion model, for positive released mass per area M, diffusivity D, and time t, the Gaussian plume concentration is strictly positive at every spatial position x.",
+    "zh": "在一维平面瞬时源瞬态扩散模型中，当单位面积释放质量 M、扩散系数 D 与时间 t 均为正时，高斯羽流浓度在任意空间位置 x 处均严格为正。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion.hasDerivAt_space": {
+    "en": "In the one-dimensional planar-source transient diffusion model, the spatial derivative of the Gaussian concentration profile at position x equals (-x / (2 * D * t)) * concentration(M, D, x, t).",
+    "zh": "在一维平面瞬时源瞬态扩散模型中，高斯浓度分布在位置 x 处的空间导数等于 (-x / (2 * D * t)) * concentration(M, D, x, t)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion.hasDerivAt_time": {
+    "en": "In the one-dimensional planar-source transient diffusion model, for positive diffusivity D and positive time t, the time derivative of the Gaussian concentration at (x, t) equals concentration(M, D, x, t) * (x² - 2 * D * t) / (4 * D * t²).",
+    "zh": "在一维平面瞬时源瞬态扩散模型中，当扩散系数 D 与时间 t 为正时，高斯浓度在 (x, t) 处的时间导数等于 concentration(M, D, x, t) * (x² - 2 * D * t) / (4 * D * t²)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion.hasDerivAt_space_second": {
+    "en": "In the one-dimensional planar-source transient diffusion model, the second spatial derivative of the Gaussian concentration at position x equals ((x² - 2 * D * t) / (4 * D² * t²)) * concentration(M, D, x, t).",
+    "zh": "在一维平面瞬时源瞬态扩散模型中，高斯浓度在位置 x 处的二阶空间导数等于 ((x² - 2 * D * t) / (4 * D² * t²)) * concentration(M, D, x, t)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion.diffusion_equation": {
+    "en": "In the one-dimensional planar-source transient diffusion model, for positive diffusivity D and positive time t, the Gaussian plume concentration satisfies the one-dimensional diffusion equation ∂C/∂t = D * ∂²C/∂x² at every position x.",
+    "zh": "在一维平面瞬时源瞬态扩散模型中，当扩散系数 D 与时间 t 为正时，高斯羽流浓度在任意位置 x 处均满足一维扩散方程 ∂C/∂t = D * ∂²C/∂x²。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion.slabFlux_tendsto": {
+    "en": "In the one-dimensional planar-source transient diffusion model with positive diffusivity D, as the slab thickness L approaches 0 from above, the steady Fick slab flux across [x, x + L] computed from the plume concentrations converges to the local Fick diffusive flux -D * (-x / (2 * D * t)) * concentration(M, D, x, t).",
+    "zh": "在扩散系数 D 为正的一维平面瞬时源瞬态扩散模型中，当平板厚度 L 从正侧趋于 0 时，由羽流浓度差计算的 [x, x + L] 稳态 Fick 平板通量收敛于局部 Fick 扩散通量 -D * (-x / (2 * D * t)) * concentration(M, D, x, t)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion.mass_conservation": {
+    "en": "In the one-dimensional planar-source transient diffusion model, for positive diffusivity D and positive time t, the spatial integral of the Gaussian concentration over the entire real line equals the released mass M.",
+    "zh": "在一维平面瞬时源瞬态扩散模型中，当扩散系数 D 与时间 t 为正时，高斯浓度在整个实数轴上的空间积分等于释放总质量 M。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion.first_moment": {
+    "en": "In the one-dimensional planar-source transient diffusion model, the first spatial moment ∫ x * concentration(M, D, x, t) dx over the real line vanishes for all real M, D, and t.",
+    "zh": "在一维平面瞬时源瞬态扩散模型中，对任意实数 M、D 与 t，浓度分布在整个实数轴上的一阶空间矩 ∫ x * concentration(M, D, x, t) dx 恒等于 0。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion.second_moment": {
+    "en": "In the one-dimensional planar-source transient diffusion model, for positive diffusivity D and positive time t, the second spatial moment ∫ x² * concentration(M, D, x, t) dx equals 2 * D * t * M.",
+    "zh": "在一维平面瞬时源瞬态扩散模型中，当扩散系数 D 与时间 t 为正时，浓度分布的二阶空间矩 ∫ x² * concentration(M, D, x, t) dx 等于 2 * D * t * M。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion.variance_growth": {
+    "en": "In the one-dimensional planar-source transient diffusion model, for positive mass M, diffusivity D, and time t, the mass-normalized spatial variance (1 / M) * ∫ x² * concentration(M, D, x, t) dx grows linearly as 2 * D * t.",
+    "zh": "在一维平面瞬时源瞬态扩散模型中，当质量 M、扩散系数 D 与时间 t 均为正时，质量归一化的空间方差 (1 / M) * ∫ x² * concentration(M, D, x, t) dx 按 2 * D * t 线性增长。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion.concentration_origin": {
+    "en": "In the one-dimensional planar-source transient diffusion model, the plume concentration at the release origin x = 0 equals M / (2 * √(π * D * t)).",
+    "zh": "在一维平面瞬时源瞬态扩散模型中，释放原点 x = 0 处的羽流浓度等于 M / (2 * √(π * D * t))。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion.tendsto_origin": {
+    "en": "In the one-dimensional planar-source transient diffusion model, for positive mass M and diffusivity D, the concentration at the origin x = 0 diverges to +∞ as time approaches 0 from above.",
+    "zh": "在一维平面瞬时源瞬态扩散模型中，当质量 M 与扩散系数 D 为正时，随着时间从正侧趋于 0，原点 x = 0 处的浓度发散至 +∞。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion.tendsto_off_origin": {
+    "en": "In the one-dimensional planar-source transient diffusion model, for positive diffusivity D and any nonzero observation point x ≠ 0, the concentration at x converges to 0 as time approaches 0 from above.",
+    "zh": "在一维平面瞬时源瞬态扩散模型中，当扩散系数 D 为正且观测位置 x ≠ 0 时，随着时间从正侧趋于 0，位置 x 处的浓度收敛于 0。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion.tendsto_local_mass": {
+    "en": "In the one-dimensional planar-source transient diffusion model, for positive mass M, diffusivity D, and observation half-width ε, the mass integrated over the open interval (-ε, ε) converges to M as time approaches 0 from above.",
+    "zh": "在一维平面瞬时源瞬态扩散模型中，当质量 M、扩散系数 D 与观测半宽 ε 均为正时，随着时间从正侧趋于 0，开区间 (-ε, ε) 内的积分质量收敛于总释放质量 M。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion.peakTime_pos": {
+    "en": "In the one-dimensional planar-source transient diffusion model, for positive diffusivity D and any nonzero position x ≠ 0, the peak arrival time x² / (2 * D) is strictly positive.",
+    "zh": "在一维平面瞬时源瞬态扩散模型中，当扩散系数 D 为正且位置 x ≠ 0 时，峰值到达时间 x² / (2 * D) 严格为正。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion.time_deriv_pos": {
+    "en": "In the one-dimensional planar-source transient diffusion model, for positive M, D, and t strictly before peakTime(D, x), the time derivative of concentration at x is strictly positive.",
+    "zh": "在一维平面瞬时源瞬态扩散模型中，当 M、D、t 为正且 t 严格小于峰值时间 peakTime(D, x) 时，位置 x 处浓度对时间的导数严格为正。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion.time_deriv_zero_iff": {
+    "en": "In the one-dimensional planar-source transient diffusion model, for positive mass M, diffusivity D, and time t, the time derivative of concentration at x vanishes if and only if t equals peakTime(D, x) = x² / (2 * D).",
+    "zh": "在一维平面瞬时源瞬态扩散模型中，当质量 M、扩散系数 D 与时间 t 均为正时，位置 x 处浓度的时间导数为零当且仅当 t 等于峰值时间 peakTime(D, x) = x² / (2 * D)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion.time_deriv_neg": {
+    "en": "In the one-dimensional planar-source transient diffusion model, for positive M, D, and t strictly after peakTime(D, x), the time derivative of concentration at x is strictly negative.",
+    "zh": "在一维平面瞬时源瞬态扩散模型中，当 M、D、t 为正且 t 严格大于峰值时间 peakTime(D, x) 时，位置 x 处浓度对时间的导数严格为负。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion.strictMonoOn_before_peak": {
+    "en": "In the one-dimensional planar-source transient diffusion model, for positive mass M and diffusivity D, the concentration at any position x is strictly increasing in time on the half-open interval (0, peakTime(D, x)].",
+    "zh": "在一维平面瞬时源瞬态扩散模型中，当质量 M 与扩散系数 D 为正时，任意位置 x 处的浓度在半开时间区间 (0, peakTime(D, x)] 上随时间严格递增。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion.strictAntiOn_after_peak": {
+    "en": "In the one-dimensional planar-source transient diffusion model, for positive mass M, positive diffusivity D, and any nonzero position x ≠ 0, the concentration at x is strictly decreasing in time on the closed ray [peakTime(D, x), ∞).",
+    "zh": "在一维平面瞬时源瞬态扩散模型中，当质量 M 与扩散系数 D 为正且位置 x ≠ 0 时，位置 x 处的浓度在闭射线 [peakTime(D, x), ∞) 上随时间严格递减。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion.unique_peak": {
+    "en": "In the one-dimensional planar-source transient diffusion model, for positive M, D, nonzero x ≠ 0, and any positive time t ≠ peakTime(D, x), the concentration at (x, t) is strictly less than the peak concentration at (x, peakTime(D, x)).",
+    "zh": "在一维平面瞬时源瞬态扩散模型中，当 M、D 为正、位置 x ≠ 0 且正时间 t ≠ peakTime(D, x) 时，(x, t) 处的浓度严格小于峰值时刻 peakTime(D, x) 处的浓度。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion.peak_height": {
+    "en": "In the one-dimensional planar-source transient diffusion model, for positive diffusivity D and nonzero position x ≠ 0, the peak concentration at peakTime(D, x) equals M / (|x| * √(2 * π * exp(1))), independent of D.",
+    "zh": "在一维平面瞬时源瞬态扩散模型中，当扩散系数 D 为正且位置 x ≠ 0 时，峰值时刻 peakTime(D, x) 处的浓度等于 M / (|x| * √(2 * π * exp(1)))，与 D 无关。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion.tendsto_at_infty": {
+    "en": "In the one-dimensional planar-source transient diffusion model, for positive diffusivity D and every position x, the plume concentration converges to 0 as time tends to +∞.",
+    "zh": "在一维平面瞬时源瞬态扩散模型中，当扩散系数 D 为正时，对任意位置 x，随着时间趋于 +∞，羽流浓度收敛于 0。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion.modelAssumptions_bridge": {
+    "en": "Under the transient diffusion ModelAssumptions, for every positive time t, position x, and positive radius ε, the Gaussian concentration solves the diffusion equation, conserves total mass M over the real line, and concentrates all mass M into (-ε, ε) as time approaches 0 from above.",
+    "zh": "在瞬态扩散模型的 ModelAssumptions 假设下，对任意正时间 t、位置 x 与正半径 ε，高斯浓度满足扩散方程、在实数轴上守恒总质量 M，且在时间从正侧趋于 0 时全部质量 M 集中于区间 (-ε, ε) 内。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.TransientDiffusion.modelAssumptions_nonempty": {
+    "en": "The transient diffusion ModelAssumptions record is satisfiable, witnessed by unit released mass M = 1 and unit diffusivity D = 1.",
+    "zh": "瞬态扩散模型的 ModelAssumptions 记录是可满足的，可由单位释放质量 M = 1 与单位扩散系数 D = 1 见证。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.DepositionVelocity.fluxBalance_iff": {
+    "en": "In the three-resistance dry deposition model with positive aerodynamic, quasi-laminar sublayer, and surface resistances ra, rb, rc, the FluxBalance equations hold if and only if F = velocity(ra, rb, rc) * Cz, C₁ = F * (rb + rc), and Cs = F * rc.",
+    "zh": "在空气动力学阻力 ra、准层流底层阻力 rb 与表面阻力 rc 均为正的三阻力干沉降模型中，通量平衡条件 FluxBalance 成立当且仅当 F = velocity(ra, rb, rc) * Cz、C₁ = F * (rb + rc) 且 Cs = F * rc。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.DepositionVelocity.existsUnique_fluxBalance": {
+    "en": "In the three-resistance dry deposition model with positive resistances ra, rb, rc and any reference concentration Cz, there exists a unique triple (F, C₁, Cs) satisfying FluxBalance.",
+    "zh": "在阻力 ra、rb、rc 均为正的三阻力干沉降模型中，对任意参考浓度 Cz，存在唯一的三元组 (F, C₁, Cs) 满足通量平衡条件 FluxBalance。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.DepositionVelocity.velocity_pos": {
+    "en": "In the three-resistance dry deposition model, when aerodynamic resistance ra, sublayer resistance rb, and surface resistance rc are all positive, the dry deposition velocity 1 / (ra + rb + rc) is strictly positive.",
+    "zh": "在三阻力干沉降模型中，当空气动力学阻力 ra、底层阻力 rb 与表面阻力 rc 均为正时，干沉降速度 1 / (ra + rb + rc) 严格为正。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.DepositionVelocity.velocity_strictAntiOn": {
+    "en": "In the three-resistance dry deposition model with positive resistances ra, rb, rc, the dry deposition velocity is strictly decreasing on (0, ∞) in each of the three resistances when the other two are held fixed.",
+    "zh": "在三阻力干沉降模型中，当 ra、rb、rc 为正时，固定其余两个阻力，干沉降速度在 (0, ∞) 上对三个阻力中的每一个都严格递减。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.DepositionVelocity.velocity_hasDerivAt": {
+    "en": "In the three-resistance dry deposition model with positive resistances ra, rb, rc, the partial derivative of the dry deposition velocity with respect to each resistance equals the common strictly negative slope -1 / (ra + rb + rc)².",
+    "zh": "在三阻力干沉降模型中，当阻力 ra、rb、rc 均为正时，干沉降速度对三个阻力各自的偏导数均等于相同的严格负斜率 -1 / (ra + rb + rc)²。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.DepositionVelocity.velocity_bounds": {
+    "en": "In the three-resistance dry deposition model with positive resistances ra, rb, rc, the dry deposition velocity is bounded below by 1 / (3 * max(ra, rb, rc)) and above by min(1 / ra, 1 / rb, 1 / rc).",
+    "zh": "在三阻力干沉降模型中，当阻力 ra、rb、rc 均为正时，干沉降速度下界为 1 / (3 * max(ra, rb, rc))，上界为 min(1 / ra, 1 / rb, 1 / rc)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.DepositionVelocity.surface_dominates": {
+    "en": "In the three-resistance dry deposition model, for fixed atmospheric resistances ra and rb, the product rc * velocity(ra, rb, rc) converges to 1 as the surface resistance rc tends to +∞.",
+    "zh": "在三阻力干沉降模型中，当大气阻力 ra 与 rb 固定时，随着表面阻力 rc 趋于 +∞，乘积 rc * velocity(ra, rb, rc) 收敛于 1。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.DepositionVelocity.parallel_surface_iff": {
+    "en": "In the three-resistance dry deposition model, for positive resistances rs, rk, r and nonzero surface concentration Cs ≠ 0, the parallel uptake flux equation Cs / r = Cs / rs + Cs / rk holds if and only if the equivalent surface resistance equals rs * rk / (rs + rk).",
+    "zh": "在三阻力干沉降模型中，当阻力 rs、rk、r 均为正且表面浓度 Cs ≠ 0 时，并联吸收通量方程 Cs / r = Cs / rs + Cs / rk 成立当且仅当等效表面阻力 r 等于 rs * rk / (rs + rk)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.DepositionVelocity.lifetime_eq": {
+    "en": "In the three-resistance dry deposition mixed-layer model, the dry deposition e-folding lifetime H / velocity(ra, rb, rc) equals H * (ra + rb + rc).",
+    "zh": "在三阻力干沉降混合层模型中，干沉降 e 折寿命 H / velocity(ra, rb, rc) 等于 H * (ra + rb + rc)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.DepositionVelocity.column_firstOrderLoss": {
+    "en": "Under the dry deposition mixed-layer ModelAssumptions, the bulk column concentration C satisfies the FirstOrderLoss equation with combined rate constant velocity(ra, rb, rc) / H + J.",
+    "zh": "在干沉降混合层模型的 ModelAssumptions 假设下，混合层柱平均浓度 C 满足总一级衰减常数等于 velocity(ra, rb, rc) / H + J 的 FirstOrderLoss 方程。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.DepositionVelocity.modelAssumptions_bridge": {
+    "en": "Under the dry deposition mixed-layer ModelAssumptions, for every nonnegative time t ≥ 0, the bulk concentration decays exponentially as C(t) = C(0) * exp(-(velocity(ra, rb, rc) / H + J) * t).",
+    "zh": "在干沉降混合层模型的 ModelAssumptions 假设下，对任意非负时间 t ≥ 0，主体浓度按 C(t) = C(0) * exp(-(velocity(ra, rb, rc) / H + J) * t) 指数衰减。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.DepositionVelocity.exponential_hasDerivAt": {
+    "en": "In the dry deposition mixed-layer removal model, the exponential decay function u ↦ C₀ * exp(-k * u) has derivative -k * (C₀ * exp(-k * t)) at every real time t.",
+    "zh": "在干沉降混合层去除模型中，指数衰减函数 u ↦ C₀ * exp(-k * u) 在任意实数时间 t 处的导数等于 -k * (C₀ * exp(-k * t))。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.DepositionVelocity.loss_unique": {
+    "en": "In the dry deposition mixed-layer removal model, any two concentration trajectories satisfying FirstOrderLoss with the same rate constant k and identical initial value at t = 0 coincide everywhere on the nonnegative half-line [0, ∞).",
+    "zh": "在干沉降混合层去除模型中，满足相同速率常数 k 的 FirstOrderLoss 条件且在 t = 0 处初值相等的任意两条浓度轨迹在非负半轴 [0, ∞) 上处处重合。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.DepositionVelocity.deposition_decay": {
+    "en": "In the dry deposition mixed-layer removal model, if concentration C satisfies FirstOrderLoss with pure dry deposition rate velocity(ra, rb, rc) / H, then for every t ≥ 0 it equals C(0) * exp(-t / lifetime(H, ra, rb, rc)).",
+    "zh": "在干沉降混合层去除模型中，若浓度 C 满足纯干沉降速率 velocity(ra, rb, rc) / H 的 FirstOrderLoss 条件，则对任意 t ≥ 0 有 C(t) = C(0) * exp(-t / lifetime(H, ra, rb, rc))。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.DepositionVelocity.deposition_eFoldingTime_iff": {
+    "en": "In the dry deposition mixed-layer removal model under pure dry deposition FirstOrderLoss with positive initial concentration C(0), mixing height H, and resistances ra, rb, rc, for any t ≥ 0 the concentration equals C(0) * exp(-1) if and only if t equals lifetime(H, ra, rb, rc).",
+    "zh": "在纯干沉降 FirstOrderLoss 条件下，当初始浓度 C(0)、混合层高度 H 与阻力 ra、rb、rc 均为正时，对任意 t ≥ 0，浓度等于 C(0) * exp(-1) 当且仅当 t 等于干沉降寿命 lifetime(H, ra, rb, rc)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.DepositionVelocity.deposition_halfLife_iff": {
+    "en": "In the dry deposition mixed-layer removal model under pure dry deposition FirstOrderLoss with positive C(0), H, ra, rb, rc, for any t ≥ 0 the concentration equals C(0) / 2 if and only if t equals log(2) * lifetime(H, ra, rb, rc).",
+    "zh": "在纯干沉降 FirstOrderLoss 条件下，当 C(0)、H、ra、rb、rc 均为正时，对任意 t ≥ 0，浓度降至 C(0) / 2 当且仅当 t 等于半衰期 log(2) * lifetime(H, ra, rb, rc)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.DepositionVelocity.deposition_photolysis_lifetime": {
+    "en": "In the dry deposition mixed-layer model coupled with spectral photolysis BandBalance and FirstOrderLoss at positive C(0), H, ra, rb, rc, and band photolysis frequency, for any t ≥ 0 the concentration reaches C(0) * exp(-1) if and only if t equals the total lifetime τtot, whose reciprocal equals 1 / lifetime(H, ra, rb, rc) + 1 / τJ.",
+    "zh": "在耦合光谱光解 BandBalance 与 FirstOrderLoss 的干沉降混合层模型中，当 C(0)、H、ra、rb、rc 及波段光解频率均为正时，对任意 t ≥ 0，浓度达到 C(0) * exp(-1) 当且仅当 t 等于总寿命 τtot，且 1 / τtot = 1 / lifetime(H, ra, rb, rc) + 1 / τJ。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.DepositionVelocity.modelAssumptions_nonempty": {
+    "en": "The dry deposition mixed-layer ModelAssumptions record is satisfiable, witnessed by H = ra = rb = rc = 1, J = 0, and identically zero concentration and flux functions.",
+    "zh": "干沉降混合层模型的 ModelAssumptions 记录是可满足的，可由 H = ra = rb = rc = 1、J = 0 以及恒为零的浓度与通量函数见证。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.modified_raoult": {
+    "en": "Under the Pankow absorptive gas-particle partitioning ModelAssumptions, the gas-phase partial pressure of the semivolatile solute satisfies the modified Raoult law p = x * gamma * pL.",
+    "zh": "在 Pankow 吸收型气-粒分配模型的 ModelAssumptions 假设下，半挥发性溶质的气相分压满足修正 Raoult 定律 p = x * gamma * pL。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.partitionCoefficient_eq_pankow": {
+    "en": "Under the Pankow absorptive gas-particle partitioning ModelAssumptions, the observed partition coefficient (cp / tsp) / cg equals the Pankow coefficient R * T * f / (M * gamma * pL).",
+    "zh": "在 Pankow 吸收型气-粒分配模型的 ModelAssumptions 假设下，观测气-粒分配系数 (cp / tsp) / cg 等于 Pankow 系数 R * T * f / (M * gamma * pL)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.partitionCoefficient_eq_density_form": {
+    "en": "Under the Pankow absorptive gas-particle partitioning ModelAssumptions, if the organic-phase mean molar mass satisfies M = rho * Vm, then the partition coefficient equals R * T * f / (rho * Vm * gamma * pL).",
+    "zh": "在 Pankow 吸收型气-粒分配模型的 ModelAssumptions 假设下，若有机相平均摩尔质量满足 M = rho * Vm，则气-粒分配系数等于 R * T * f / (rho * Vm * gamma * pL)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.partitionCoefficient_density_proportionality": {
+    "en": "Under the Pankow absorptive gas-particle partitioning ModelAssumptions with M = rho * Vm, the partition coefficient factors into the temperature-molar-volume prefactor (R * T / Vm) times f / (rho * gamma * pL).",
+    "zh": "在满足 M = rho * Vm 的 Pankow 吸收型气-粒分配模型 ModelAssumptions 假设下，气-粒分配系数可分解为前因子 (R * T / Vm) 与 f / (rho * gamma * pL) 的乘积。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.fraction_of_mass_balance": {
+    "en": "In the Pankow absorptive gas-particle partitioning model, when gas concentration cg is positive, total concentration equals cg + cp, and particle concentration satisfies cp = K * tsp * cg, the particle-bound fraction cp / total equals boundFraction(K, tsp) = K * tsp / (1 + K * tsp).",
+    "zh": "在 Pankow 吸收型气-粒分配模型中，当气相浓度 cg 为正、总浓度满足 total = cg + cp 且颗粒相浓度满足 cp = K * tsp * cg 时，颗粒相占比 cp / total 等于 boundFraction(K, tsp) = K * tsp / (1 + K * tsp)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.equilibrium_boundFraction": {
+    "en": "Under the Pankow absorptive gas-particle partitioning ModelAssumptions, when total solute concentration equals cg + cp, the equilibrium particle-bound fraction cp / total equals boundFraction evaluated at the Pankow coefficient and TSP.",
+    "zh": "在 Pankow 吸收型气-粒分配模型的 ModelAssumptions 假设下，当总浓度满足 total = cg + cp 时，平衡颗粒相占比 cp / total 等于以 Pankow 系数和总悬浮颗粒物浓度 tsp 求值的 boundFraction。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.boundFraction_mem_Ioo": {
+    "en": "In the Pankow absorptive gas-particle partitioning model, for positive partition coefficient K and positive suspended particle concentration tsp, the particle-bound fraction lies strictly in the open interval (0, 1).",
+    "zh": "在 Pankow 吸收型气-粒分配模型中，当分配系数 K 与总悬浮颗粒物浓度 tsp 均为正时，颗粒相占比严格落在开区间 (0, 1) 内。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.boundFraction_half_iff": {
+    "en": "In the Pankow absorptive gas-particle partitioning model, for positive K and tsp, the particle-bound fraction equals 1 / 2 if and only if the dimensionless product K * tsp equals 1.",
+    "zh": "在 Pankow 吸收型气-粒分配模型中，当 K 与 tsp 均为正时，颗粒相占比等于 1 / 2 当且仅当无量纲乘积 K * tsp 等于 1。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.boundFraction_hasDerivAt_tsp": {
+    "en": "In the Pankow absorptive gas-particle partitioning model, for positive K and tsp, the derivative of the particle-bound fraction with respect to tsp equals K / (1 + K * tsp)² and is strictly positive.",
+    "zh": "在 Pankow 吸收型气-粒分配模型中，当 K 与 tsp 均为正时，颗粒相占比对 tsp 的导数等于 K / (1 + K * tsp)² 且严格为正。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.boundFraction_hasDerivAt_coefficient": {
+    "en": "In the Pankow absorptive gas-particle partitioning model, for positive K and tsp, the derivative of the particle-bound fraction with respect to the partition coefficient K equals tsp / (1 + tsp * K)² and is strictly positive.",
+    "zh": "在 Pankow 吸收型气-粒分配模型中，当 K 与 tsp 均为正时，颗粒相占比对分配系数 K 的导数等于 tsp / (1 + tsp * K)² 且严格为正。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.boundFraction_strictMonoOn_tsp": {
+    "en": "In the Pankow absorptive gas-particle partitioning model, for positive partition coefficient K, the particle-bound fraction is strictly increasing in suspended particle concentration tsp on (0, ∞).",
+    "zh": "在 Pankow 吸收型气-粒分配模型中，当分配系数 K 为正时，颗粒相占比在 (0, ∞) 上随总悬浮颗粒物浓度 tsp 严格递增。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.boundFraction_strictMonoOn_coefficient": {
+    "en": "In the Pankow absorptive gas-particle partitioning model, for positive suspended particle concentration tsp, the particle-bound fraction is strictly increasing in the partition coefficient K on (0, ∞).",
+    "zh": "在 Pankow 吸收型气-粒分配模型中，当总悬浮颗粒物浓度 tsp 为正时，颗粒相占比在 (0, ∞) 上随分配系数 K 严格递增。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.boundFraction_tendsto_tsp_zero": {
+    "en": "In the Pankow absorptive gas-particle partitioning model, for any fixed partition coefficient K, the particle-bound fraction converges to 0 as suspended particle concentration tsp approaches 0 from above.",
+    "zh": "在 Pankow 吸收型气-粒分配模型中，对任意固定分配系数 K，随着总悬浮颗粒物浓度 tsp 从正侧趋于 0，颗粒相占比收敛于 0。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.boundFraction_tendsto_tsp_atTop": {
+    "en": "In the Pankow absorptive gas-particle partitioning model, for positive partition coefficient K, the particle-bound fraction converges to 1 as suspended particle concentration tsp tends to +∞.",
+    "zh": "在 Pankow 吸收型气-粒分配模型中，当分配系数 K 为正时，随着总悬浮颗粒物浓度 tsp 趋于 +∞，颗粒相占比收敛于 1。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.particleFraction_hasDerivAt_pressure": {
+    "en": "In the Pankow absorptive gas-particle partitioning model with positive R, T, f, M, gamma, pL, and tsp, the derivative of the particle fraction with respect to subcooled-liquid vapor pressure pL equals tsp / (1 + tsp * (a / pL))² * (-(a / pL²)) where a = R * T * f / (M * gamma), and is strictly negative.",
+    "zh": "在 R、T、f、M、gamma、pL 与 tsp 均为正的 Pankow 吸收型气-粒分配模型中，颗粒相占比对过冷液态蒸气压 pL 的导数等于 tsp / (1 + tsp * (a / pL))² * (-(a / pL²))（其中 a = R * T * f / (M * gamma)）且严格为负。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.particleFraction_hasDerivAt_gamma": {
+    "en": "In the Pankow absorptive gas-particle partitioning model with positive R, T, f, M, gamma, pL, and tsp, the derivative of the particle fraction with respect to activity coefficient gamma equals tsp / (1 + tsp * (a / gamma))² * (-(a / gamma²)) where a = R * T * f / (M * pL), and is strictly negative.",
+    "zh": "在 R、T、f、M、gamma、pL 与 tsp 均为正的 Pankow 吸收型气-粒分配模型中，颗粒相占比对活度系数 gamma 的导数等于 tsp / (1 + tsp * (a / gamma))² * (-(a / gamma²))（其中 a = R * T * f / (M * pL)）且严格为负。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.particleFraction_strictAntiOn_pressure": {
+    "en": "In the Pankow absorptive gas-particle partitioning model with positive R, T, f, M, gamma, and tsp, the particle fraction is strictly decreasing in subcooled-liquid vapor pressure pL on (0, ∞).",
+    "zh": "在 R、T、f、M、gamma 与 tsp 均为正的 Pankow 吸收型气-粒分配模型中，颗粒相占比在 (0, ∞) 上随过冷液态蒸气压 pL 严格递减。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.particleFraction_strictAntiOn_gamma": {
+    "en": "In the Pankow absorptive gas-particle partitioning model with positive R, T, f, M, pL, and tsp, the particle fraction is strictly decreasing in activity coefficient gamma on (0, ∞).",
+    "zh": "在 R、T、f、M、pL 与 tsp 均为正的 Pankow 吸收型气-粒分配模型中，颗粒相占比在 (0, ∞) 上随活度系数 gamma 严格递减。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.particleFraction_strictMonoOn_organicFraction": {
+    "en": "In the Pankow absorptive gas-particle partitioning model with positive R, T, M, gamma, pL, and tsp, the particle fraction is strictly increasing in the absorbing organic mass fraction f on (0, ∞).",
+    "zh": "在 R、T、M、gamma、pL 与 tsp 均为正的 Pankow 吸收型气-粒分配模型中，颗粒相占比在 (0, ∞) 上随吸收性有机质分数 f 严格递增。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.particleFraction_tendsto_pressure_zero": {
+    "en": "In the Pankow absorptive gas-particle partitioning model with positive R, T, f, M, gamma, and tsp, the particle fraction converges to 1 as subcooled-liquid vapor pressure pL approaches 0 from above.",
+    "zh": "在 R、T、f、M、gamma 与 tsp 均为正的 Pankow 吸收型气-粒分配模型中，随着过冷液态蒸气压 pL 从正侧趋于 0，颗粒相占比收敛于 1。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.particleFraction_tendsto_pressure_atTop": {
+    "en": "In the Pankow absorptive gas-particle partitioning model, the particle fraction converges to 0 as subcooled-liquid vapor pressure pL tends to +∞.",
+    "zh": "在 Pankow 吸收型气-粒分配模型中，随着过冷液态蒸气压 pL 趋于 +∞，颗粒相占比收敛于 0。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.log_pankowCoefficient_hasDerivAt": {
+    "en": "In the Pankow absorptive gas-particle partitioning model with positive R, T, f, M, and gamma, the logarithm of the Pankow coefficient expressed as a function of log-vapor-pressure u = log(pL) has constant derivative -1 at every real u.",
+    "zh": "在 R、T、f、M 与 gamma 均为正的 Pankow 吸收型气-粒分配模型中，以对数蒸气压 u = log(pL) 为自变量时，Pankow 系数对数在任意实数 u 处的导数恒等于 -1。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.modelAssumptions_nonempty": {
+    "en": "The Pankow absorptive gas-particle partitioning ModelAssumptions record is satisfiable, witnessed by an explicit equilibrium state with R = T = pRef = pL = gamma = tsp = M = 1, p = x = f = cg = 1/2, and cp = 1/4.",
+    "zh": "Pankow 吸收型气-粒分配模型的 ModelAssumptions 记录是可满足的，可由 R = T = pRef = pL = gamma = tsp = M = 1、p = x = f = cg = 1/2 且 cp = 1/4 的显式平衡态见证。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.KohlerActivation.raoultLog_firstOrder": {
+    "en": "In the Köhler cloud droplet activation model, the ideal Raoult log-activity q ↦ log(1 / (1 + q)) equals 0 at q = 0 and has first derivative -1 at q = 0.",
+    "zh": "在 Köhler 云滴活化模型中，理想 Raoult 对数活度 q ↦ log(1 / (1 + q)) 在 q = 0 处取值为 0，且在 q = 0 处的一阶导数等于 -1。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.KohlerActivation.kohlerCurve": {
+    "en": "Under the Köhler cloud droplet activation ModelAssumptions, the Kelvin coefficient A and solute coefficient B are both strictly positive, kelvinFactor = exp(A / r), waterActivity = exp(-B / r³), saturationRatio = exp(A / r - B / r³), and log(saturationRatio) equals logSupersaturation(A, B, r).",
+    "zh": "在 Köhler 云滴活化模型的 ModelAssumptions 假设下，Kelvin 系数 A 与溶质系数 B 均严格为正，且满足 kelvinFactor = exp(A / r)、waterActivity = exp(-B / r³)、saturationRatio = exp(A / r - B / r³) 以及 log(saturationRatio) = logSupersaturation(A, B, r)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.KohlerActivation.excessSaturation_firstOrder": {
+    "en": "In the Köhler cloud droplet activation model, the excess saturation ratio s ↦ exp(s) - 1 has derivative 1 at s = 0.",
+    "zh": "在 Köhler 云滴活化模型中，过饱和度函数 s ↦ exp(s) - 1 在 s = 0 处的导数等于 1。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.KohlerActivation.logSupersaturation_hasDerivAt": {
+    "en": "In the Köhler cloud droplet activation model, at every positive droplet radius r, the logarithmic supersaturation A / r - B / r³ has derivative -A / r² + 3 * B / r⁴.",
+    "zh": "在 Köhler 云滴活化模型中，对任意正液滴半径 r，对数过饱和度 A / r - B / r³ 的导数等于 -A / r² + 3 * B / r⁴。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.KohlerActivation.logSupersaturation_deriv": {
+    "en": "In the Köhler cloud droplet activation model, at every positive droplet radius r, the derivative of logarithmic supersaturation equals (3 * B - A * r²) / r⁴.",
+    "zh": "在 Köhler 云滴活化模型中，对任意正液滴半径 r，对数过饱和度的导数可写为 (3 * B - A * r²) / r⁴。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.KohlerActivation.stationary_iff": {
+    "en": "In the Köhler cloud droplet activation model with positive Kelvin coefficient A and solute coefficient B, at any positive droplet radius r, the derivative of logarithmic supersaturation vanishes if and only if r equals the critical radius √(3 * B / A).",
+    "zh": "在 Kelvin 系数 A 与溶质系数 B 均为正的 Köhler 云滴活化模型中，对任意正液滴半径 r，对数过饱和度的导数为零当且仅当 r 等于临界半径 √(3 * B / A)。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.KohlerActivation.strictBranches": {
+    "en": "In the Köhler cloud droplet activation model with positive A and B, the logarithmic supersaturation is strictly increasing on the half-open interval (0, criticalRadius(A, B)] and strictly decreasing on the closed ray [criticalRadius(A, B), ∞).",
+    "zh": "在 A 与 B 均为正的 Köhler 云滴活化模型中，对数过饱和度在半开区间 (0, criticalRadius(A, B)] 上严格递增，并在闭射线 [criticalRadius(A, B), ∞) 上严格递减。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.KohlerActivation.criticalValue": {
+    "en": "In the Köhler cloud droplet activation model with positive A and B, evaluating logarithmic supersaturation at the critical radius yields the critical supersaturation √(4 * A³ / (27 * B)), which equals 2 * A / (3 * criticalRadius(A, B)), is strictly positive, and satisfies exp(criticalSupersaturation(A, B)) strictly exceeding 1.",
+    "zh": "在 A 与 B 均为正的 Köhler 云滴活化模型中，对数过饱和度在临界半径处的值等于临界过饱和度 √(4 * A³ / (27 * B)) = 2 * A / (3 * criticalRadius(A, B))，该值严格为正且其指数严格大于 1。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.KohlerActivation.strictGlobalMaximum": {
+    "en": "In the Köhler cloud droplet activation model with positive A and B, for every positive radius r ≠ criticalRadius(A, B), the logarithmic supersaturation at r is strictly less than the critical supersaturation.",
+    "zh": "在 A 与 B 均为正的 Köhler 云滴活化模型中，对任意不等于临界半径的正液滴半径 r，该处的对数过饱和度严格小于临界过饱和度。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.KohlerActivation.soluteCoefficient_volume": {
+    "en": "In the Köhler cloud droplet activation model, at fixed van 't Hoff factor i, dry molar density, water molar mass M, and water density ρ, the solute coefficient scales linearly with dry solute volume V.",
+    "zh": "在 Köhler 云滴活化模型中，当 van 't Hoff 因子 i、干溶质摩尔密度、水摩尔质量 M 与水密度 ρ 固定时，溶质系数随干溶质体积 V 线性缩放。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.KohlerActivation.soluteScaling": {
+    "en": "In the Köhler cloud droplet activation model, multiplying the solute coefficient B by a positive factor k scales the critical radius by √k and divides the critical supersaturation by √k.",
+    "zh": "在 Köhler 云滴活化模型中，将溶质系数 B 乘以正因子 k 会使临界半径按 √k 倍缩放，并使临界过饱和度除以 √k。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.KohlerActivation.curvatureScaling": {
+    "en": "In the Köhler cloud droplet activation model, multiplying the Kelvin curvature coefficient A by a positive factor k divides the critical radius by √k.",
+    "zh": "在 Köhler 云滴活化模型中，将 Kelvin 曲率系数 A 乘以正因子 k 会使临界半径除以 √k。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.KohlerActivation.dryRadiusScaling": {
+    "en": "In the Köhler cloud droplet activation model, scaling the dry spherical solute radius d by a positive factor k scales the critical radius by k^(3/2) and scales the critical supersaturation by k^(-3/2).",
+    "zh": "在 Köhler 云滴活化模型中，将干球形溶质颗粒半径 d 缩放正因子 k 倍会使临界半径按 k^(3/2) 倍缩放，并使临界过饱和度按 k^(-3/2) 倍缩放。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.KohlerActivation.criticalSupersaturation_strictAnti": {
+    "en": "In the Köhler cloud droplet activation model with positive Kelvin coefficient A, the critical supersaturation is strictly decreasing in the solute coefficient B on (0, ∞).",
+    "zh": "在 Kelvin 系数 A 为正的 Köhler 云滴活化模型中，临界过饱和度在 (0, ∞) 上随溶质系数 B 严格递减。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.KohlerActivation.subcriticalEquilibria": {
+    "en": "In the Köhler cloud droplet activation model with positive A, B, growth factor G, and subcritical ambient supersaturation strictly between 0 and criticalSupersaturation(A, B), there exist a stable equilibrium radius x in (0, criticalRadius(A, B)) with positive curve slope and an unstable equilibrium radius y strictly greater than criticalRadius(A, B) with negative curve slope, which are the sole zeros of growthRate on (0, ∞), with growthRate strictly positive on (0, x) and (y, ∞) and strictly negative on (x, y).",
+    "zh": "在 A、B、生长系数 G 为正且环境过饱和度严格介于 0 与临界过饱和度之间的 Köhler 云滴活化模型中，存在开区间 (0, criticalRadius(A, B)) 内曲线斜率为正的稳定平衡半径 x 与严格大于 criticalRadius(A, B) 且曲线斜率为负的不稳定平衡半径 y，它们是 growthRate 在 (0, ∞) 上的全部零点，且 growthRate 在 (0, x) 与 (y, ∞) 上严格为正、在 (x, y) 上严格为负。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.KohlerActivation.supercriticalGap": {
+    "en": "In the Köhler cloud droplet activation model with positive A and B, whenever ambient supersaturation strictly exceeds criticalSupersaturation(A, B), the supercritical margin ambient - criticalSupersaturation(A, B) is strictly positive and lower-bounds ambient - logSupersaturation(A, B, r) at every positive droplet radius r.",
+    "zh": "在 A 与 B 均为正的 Köhler 云滴活化模型中，只要环境过饱和度严格大于临界过饱和度，超临界裕度 ambient - criticalSupersaturation(A, B) 就严格为正，并在任意正液滴半径 r 处构成 ambient - logSupersaturation(A, B, r) 的下界。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.KohlerActivation.supercriticalGrowth": {
+    "en": "In the Köhler cloud droplet activation model with positive A, B, G and supercritical ambient supersaturation, any positive trajectory r on [0, ∞) satisfying the droplet growth ODE on [0, ∞) obeys the linear lower bound r(0) + G * (ambient - criticalSupersaturation(A, B)) * t ≤ r(t) for all t ≥ 0 and diverges to +∞ as t tends to +∞.",
+    "zh": "在 A、B、G 为正且环境过饱和度处于超临界状态的 Köhler 云滴活化模型中，[0, ∞) 上满足液滴生长常微分方程的任意正半径轨迹 r 对所有 t ≥ 0 满足线性下界 r(0) + G * (ambient - criticalSupersaturation(A, B)) * t ≤ r(t)，并随 t 趋于 +∞ 而发散至 +∞。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.KohlerActivation.exists_supercriticalTrajectory": {
+    "en": "In the Köhler cloud droplet activation model with positive A, B, G, supercritical ambient supersaturation, and positive initial radius, there exists a droplet radius trajectory r starting at that initial radius that solves the growth ODE for all t ≥ 0, satisfies the linear lower bound initial + G * (ambient - criticalSupersaturation(A, B)) * t ≤ r(t) for all t ≥ 0, and diverges to +∞ as t tends to +∞.",
+    "zh": "在 A、B、G 为正、环境过饱和度超临界且初始半径为正的 Köhler 云滴活化模型中，存在从该初始半径出发的液滴半径轨迹 r，对所有 t ≥ 0 满足生长常微分方程及线性下界 initial + G * (ambient - criticalSupersaturation(A, B)) * t ≤ r(t)，并随 t 趋于 +∞ 而发散至 +∞。"
+  },
+  "ChemPaperLib.EnvironmentalAndGeochemistry.KohlerActivation.modelAssumptions_nonempty": {
+    "en": "The Köhler cloud droplet activation ModelAssumptions record is satisfiable, witnessed by unit physical constants γ = M = ρ = R = T = i = n = r = 1, Laplace pressure dp = 2, and waterMoles = 4 * π / 3.",
+    "zh": "Köhler 云滴活化模型的 ModelAssumptions 记录是可满足的，可由单位物理常数 γ = M = ρ = R = T = i = n = r = 1、Laplace 压差 dp = 2 及 waterMoles = 4 * π / 3 的实例见证。"
+  }
+}

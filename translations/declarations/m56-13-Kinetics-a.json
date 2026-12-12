@@ -1,0 +1,562 @@
+{
+  "ChemPaperLib.Kinetics.LindemannFalloff.mass_conservation": {
+    "en": "In the Lindemann–Hinshelwood unimolecular falloff model with positive rate constants, any solution of the constant-bath differential balances conserves the total concentration a(t) + a*(t) + p(t) = a(0) + a*(0) + p(0) for all real times t.",
+    "zh": "在速率常数均为正的 Lindemann–Hinshelwood 单分子压力下降模型中，恒定浴气微分平衡方程的任意解在所有实数时间 t 上均守恒总浓度 a(t) + a*(t) + p(t) = a(0) + a*(0) + p(0)。"
+  },
+  "ChemPaperLib.Kinetics.LindemannFalloff.qssa_iff": {
+    "en": "In the Lindemann–Hinshelwood unimolecular falloff model, for any nonnegative bath concentration m ≥ 0 and real concentrations a and a*, the energized-intermediate balance vanishes if and only if a* equals the activation flux divided by the total loss frequency k_r m + k₂.",
+    "zh": "在 Lindemann–Hinshelwood 单分子压力下降模型中，对任意非负浴气浓度 m ≥ 0 与实数浓度 a、a*，活化中间体净平衡为零当且仅当 a* 等于活化通量除以总损耗频率 k_r m + k₂。"
+  },
+  "ChemPaperLib.Kinetics.LindemannFalloff.qssa_existsUnique": {
+    "en": "In the Lindemann–Hinshelwood unimolecular falloff model, for every nonnegative bath concentration m ≥ 0 and every reactant concentration a, there exists a unique energized-intermediate concentration a* at which the intermediate balance vanishes.",
+    "zh": "在 Lindemann–Hinshelwood 单分子压力下降模型中，对任意非负浴气浓度 m ≥ 0 与反应物浓度 a，存在唯一的活化中间体浓度 a* 使中间体净平衡为零。"
+  },
+  "ChemPaperLib.Kinetics.LindemannFalloff.effectiveRate_eq": {
+    "en": "In the Lindemann–Hinshelwood unimolecular falloff model, the quasi-steady-state effective first-order rate constant at bath concentration m equals k₁ k₂ m / (k_r m + k₂) for every real m.",
+    "zh": "在 Lindemann–Hinshelwood 单分子压力下降模型中，浴气浓度 m 处的准稳态有效一级速率常数对任意实数 m 均等于 k₁ k₂ m / (k_r m + k₂)。"
+  },
+  "ChemPaperLib.Kinetics.LindemannFalloff.qssa_product_flux": {
+    "en": "In the Lindemann–Hinshelwood unimolecular falloff model, whenever m ≥ 0 and the energized-intermediate balance is zero, the elementary product flux k₂ a* equals the effective rate constant at m multiplied by the reactant concentration a.",
+    "zh": "在 Lindemann–Hinshelwood 单分子压力下降模型中，只要 m ≥ 0 且活化中间体净平衡为零，基元产物生成通量 k₂ a* 即等于 m 处有效速率常数与反应物浓度 a 的乘积。"
+  },
+  "ChemPaperLib.Kinetics.LindemannFalloff.qssa_product_rate": {
+    "en": "In the Lindemann–Hinshelwood unimolecular falloff model, for any solution of the constant-bath balances, if the energized-intermediate concentration has zero time derivative at time t, then the product concentration has derivative equal to the effective rate constant times a(t) at t.",
+    "zh": "在 Lindemann–Hinshelwood 单分子压力下降模型中，对恒定浴气平衡方程的任意解，若活化中间体浓度在时刻 t 的时间导数为零，则产物浓度在时刻 t 的导数等于有效速率常数乘以 a(t)。"
+  },
+  "ChemPaperLib.Kinetics.LindemannFalloff.generator_mulVec": {
+    "en": "In the Lindemann–Hinshelwood unimolecular falloff model, multiplying the 2-by-2 constant-bath generator matrix by the state vector (a, a*) reproduces the exact pair of reactant and energized-intermediate mass-action balances for all real m, a, and a*.",
+    "zh": "在 Lindemann–Hinshelwood 单分子压力下降模型中，2×2 恒定浴气生成矩阵作用于状态向量 (a, a*) 对任意实数 m、a、a* 均精确给出反应物与活化中间体的质量作用净平衡向量。"
+  },
+  "ChemPaperLib.Kinetics.LindemannFalloff.generator_spectrum": {
+    "en": "In the Lindemann–Hinshelwood unimolecular falloff model, for any strictly positive bath concentration m, a real number z lies in the real spectrum of the 2-by-2 generator matrix if and only if z equals either the slow eigenvalue or the fast eigenvalue.",
+    "zh": "在 Lindemann–Hinshelwood 单分子压力下降模型中，对任意严格正浴气浓度 m，实数 z 属于 2×2 生成矩阵的实谱当且仅当 z 等于慢特征值或快特征值。"
+  },
+  "ChemPaperLib.Kinetics.LindemannFalloff.eigenvalue_order": {
+    "en": "In the Lindemann–Hinshelwood unimolecular falloff model, for every strictly positive bath concentration m, the fast eigenvalue is strictly less than the slow eigenvalue, and the slow eigenvalue is strictly negative.",
+    "zh": "在 Lindemann–Hinshelwood 单分子压力下降模型中，对任意严格正浴气浓度 m，快特征值严格小于慢特征值，且慢特征值严格小于零。"
+  },
+  "ChemPaperLib.Kinetics.LindemannFalloff.slow_relative_bounds": {
+    "en": "In the Lindemann–Hinshelwood unimolecular falloff model, for every strictly positive bath concentration m, the ratio of the exact slow relaxation rate to the quasi-steady-state effective rate lies strictly between 1 / (1 + activation/loss) and 1.",
+    "zh": "在 Lindemann–Hinshelwood 单分子压力下降模型中，对任意严格正浴气浓度 m，精确慢弛豫速率与准稳态有效速率之比严格介于 1 / (1 + 活化频率/总损耗频率) 与 1 之间。"
+  },
+  "ChemPaperLib.Kinetics.LindemannFalloff.slow_rate_bounds": {
+    "en": "In the Lindemann–Hinshelwood unimolecular falloff model, for every strictly positive bath concentration m, the exact slow relaxation rate (the negated slow eigenvalue) is strictly positive and strictly less than the quasi-steady-state effective rate constant.",
+    "zh": "在 Lindemann–Hinshelwood 单分子压力下降模型中，对任意严格正浴气浓度 m，精确慢弛豫速率（慢特征值的相反数）严格大于零且严格小于准稳态有效速率常数。"
+  },
+  "ChemPaperLib.Kinetics.LindemannFalloff.slow_rate_asymptotic": {
+    "en": "In the Lindemann–Hinshelwood unimolecular falloff model, along any filtered family of rate constants and eventually strictly positive bath concentrations where the activation-to-loss frequency ratio tends to 0, the ratio of the exact slow relaxation rate to the quasi-steady-state effective rate tends to 1.",
+    "zh": "在 Lindemann–Hinshelwood 单分子压力下降模型中，沿任意满足浴气浓度最终严格为正且活化频率与总损耗频率之比趋于 0 的滤子参数族，精确慢弛豫速率与准稳态有效速率之比趋于 1。"
+  },
+  "ChemPaperLib.Kinetics.LindemannFalloff.high_pressure_limit": {
+    "en": "In the Lindemann–Hinshelwood unimolecular falloff model, as the bath concentration m tends to positive infinity, the effective first-order rate constant converges to the high-pressure limit k₁ k₂ / k_r.",
+    "zh": "在 Lindemann–Hinshelwood 单分子压力下降模型中，当浴气浓度 m 趋于正无穷时，有效一级速率常数收敛至高压极限 k₁ k₂ / k_r。"
+  },
+  "ChemPaperLib.Kinetics.LindemannFalloff.high_pressure_limit_normalized": {
+    "en": "In the Lindemann–Hinshelwood unimolecular falloff model, when the activation and deactivation rate constants are equal (k₁ = k_r), the effective first-order rate constant converges to the unimolecular reaction frequency k₂ as bath concentration tends to positive infinity.",
+    "zh": "在 Lindemann–Hinshelwood 单分子压力下降模型中，当活化与去活速率常数相等（k₁ = k_r）时，有效一级速率常数随浴气浓度趋于正无穷而收敛至单分子反应频率 k₂。"
+  },
+  "ChemPaperLib.Kinetics.LindemannFalloff.high_pressure_tst": {
+    "en": "In the Lindemann–Hinshelwood unimolecular falloff model, if k₁ and k_r are Eyring transition-state rates sharing a positive prefactor and temperature T across the same saddle free energy, then the high-pressure rate equals exp(−(g_excited − g_A) / (R T)) times k₂.",
+    "zh": "在 Lindemann–Hinshelwood 单分子压力下降模型中，若 k₁ 与 k_r 是在同一鞍点自由能、相同正前因子与正温度 T 下的 Eyring 过渡态速率，则高压极限速率等于 exp(−(g_excited − g_A) / (R T)) 乘以 k₂。"
+  },
+  "ChemPaperLib.Kinetics.LindemannFalloff.low_pressure_limit": {
+    "en": "In the Lindemann–Hinshelwood unimolecular falloff model, as the bath concentration m approaches 0 from the positive side, the ratio effectiveRate(m) / m converges to the bimolecular activation rate constant k₁.",
+    "zh": "在 Lindemann–Hinshelwood 单分子压力下降模型中，当浴气浓度 m 从正方向趋于 0 时，比值 effectiveRate(m) / m 收敛至双分子活化速率常数 k₁。"
+  },
+  "ChemPaperLib.Kinetics.LindemannFalloff.low_pressure_product_flux": {
+    "en": "In the Lindemann–Hinshelwood unimolecular falloff model, for fixed reactant concentration a and any stationary intermediate branch on strictly positive bath concentrations m, the product flux divided by m converges to k₁ a as m approaches 0 from above.",
+    "zh": "在 Lindemann–Hinshelwood 单分子压力下降模型中，对固定反应物浓度 a 及严格正浴气浓度 m 上的任意稳态中间体分支，产物通量除以 m 在 m 从正方向趋于 0 时收敛至 k₁ a。"
+  },
+  "ChemPaperLib.Kinetics.LindemannFalloff.inverse_plot": {
+    "en": "In the Lindemann–Hinshelwood unimolecular falloff model, for every strictly positive bath concentration m, the reciprocal effective rate satisfies the linear Lindemann plot identity 1 / effectiveRate(m) = 1 / highPressureRate + 1 / (k₁ m).",
+    "zh": "在 Lindemann–Hinshelwood 单分子压力下降模型中，对任意严格正浴气浓度 m，有效速率倒数满足线性 Lindemann 关系 1 / effectiveRate(m) = 1 / highPressureRate + 1 / (k₁ m)。"
+  },
+  "ChemPaperLib.Kinetics.LindemannFalloff.secant_slope": {
+    "en": "In the Lindemann–Hinshelwood unimolecular falloff model, for any strictly positive bath concentrations x and y with x strictly less than y, the secant slope of the effective rate between x and y equals k₁ k₂² divided by the product of the loss frequencies at x and y.",
+    "zh": "在 Lindemann–Hinshelwood 单分子压力下降模型中，对任意满足 0 严格小于 x 且 x 严格小于 y 的浴气浓度，有效速率在 x 与 y 间的割线斜率等于 k₁ k₂² 除以 x 与 y 处总损耗频率之积。"
+  },
+  "ChemPaperLib.Kinetics.LindemannFalloff.effectiveRate_strictMono": {
+    "en": "In the Lindemann–Hinshelwood unimolecular falloff model, the effective first-order rate constant is strictly increasing with bath concentration on the open interval (0, +∞).",
+    "zh": "在 Lindemann–Hinshelwood 单分子压力下降模型中，有效一级速率常数在开区间 (0, +∞) 上随浴气浓度严格单调递增。"
+  },
+  "ChemPaperLib.Kinetics.LindemannFalloff.effectiveRate_strictConcave": {
+    "en": "In the Lindemann–Hinshelwood unimolecular falloff model, the effective first-order rate constant is strictly concave as a function of bath concentration on the open interval (0, +∞).",
+    "zh": "在 Lindemann–Hinshelwood 单分子压力下降模型中，有效一级速率常数在开区间 (0, +∞) 上是浴气浓度的严格凹函数。"
+  },
+  "ChemPaperLib.Kinetics.LindemannFalloff.half_pressure_iff": {
+    "en": "In the Lindemann–Hinshelwood unimolecular falloff model, for any strictly positive bath concentration m, the effective rate equals half the high-pressure limit if and only if m equals k₂ / k_r.",
+    "zh": "在 Lindemann–Hinshelwood 单分子压力下降模型中，对任意严格正浴气浓度 m，有效速率等于高压极限速率的一半当且仅当 m 等于 k₂ / k_r。"
+  },
+  "ChemPaperLib.Kinetics.LindemannFalloff.effectiveRate_hasDerivAt": {
+    "en": "In the Lindemann–Hinshelwood unimolecular falloff model, at every strictly positive bath concentration m, the effective rate constant has first derivative k₁ k₂² / (k_r m + k₂)² with respect to m.",
+    "zh": "在 Lindemann–Hinshelwood 单分子压力下降模型中，在任意严格正浴气浓度 m 处，有效速率常数对 m 的一阶导数为 k₁ k₂² / (k_r m + k₂)²。"
+  },
+  "ChemPaperLib.Kinetics.LindemannFalloff.effectiveRate_second_hasDerivAt": {
+    "en": "In the Lindemann–Hinshelwood unimolecular falloff model, at every strictly positive bath concentration m, the first derivative of the effective rate has derivative −2 k₁ k₂² k_r / (k_r m + k₂)³ with respect to m.",
+    "zh": "在 Lindemann–Hinshelwood 单分子压力下降模型中，在任意严格正浴气浓度 m 处，有效速率一阶导数的导数等于 −2 k₁ k₂² k_r / (k_r m + k₂)³。"
+  },
+  "ChemPaperLib.Kinetics.LindemannFalloff.effectiveRate_derivative_signs": {
+    "en": "In the Lindemann–Hinshelwood unimolecular falloff model, at every strictly positive bath concentration m, the first derivative of the effective rate is strictly positive and its second derivative is strictly negative.",
+    "zh": "在 Lindemann–Hinshelwood 单分子压力下降模型中，在任意严格正浴气浓度 m 处，有效速率的一阶导数严格为正而二阶导数严格为负。"
+  },
+  "ChemPaperLib.Kinetics.ReversibleFirstOrder.total_conserved": {
+    "en": "In the reversible first-order reaction model under positive rate coefficients (ModelAssumptions), any solution (A, B) of the coupled differential balances conserves total concentration A(t) + B(t) = A(0) + B(0) for all real times t.",
+    "zh": "在满足正速率系数假设（ModelAssumptions）的可逆一级反应模型中，耦合微分平衡方程的任意解 (A, B) 在所有实数时间 t 上均守恒总浓度 A(t) + B(t) = A(0) + B(0)。"
+  },
+  "ChemPaperLib.Kinetics.ReversibleFirstOrder.equilibrium_iff_derivatives_zero": {
+    "en": "In the reversible first-order reaction model under ModelAssumptions, a solution (A, B) is at chemical equilibrium at real time t if and only if both concentration derivatives A′(t) and B′(t) vanish at t.",
+    "zh": "在满足 ModelAssumptions 的可逆一级反应模型中，解 (A, B) 在实数时刻 t 处于化学平衡当且仅当 A′(t) 与 B′(t) 在时刻 t 同时为零。"
+  },
+  "ChemPaperLib.Kinetics.ReversibleFirstOrder.equilibrium_iff": {
+    "en": "In the reversible first-order reaction model under ModelAssumptions, a concentration pair (a, b) is at equilibrium with total concentration a + b = C if and only if it equals the explicit equilibrium pair (k_r C / (k_f + k_r), k_f C / (k_f + k_r)).",
+    "zh": "在满足 ModelAssumptions 的可逆一级反应模型中，浓度对 (a, b) 处于平衡且总浓度满足 a + b = C 当且仅当其等于显式平衡浓度对 (k_r C / (k_f + k_r), k_f C / (k_f + k_r))。"
+  },
+  "ChemPaperLib.Kinetics.ReversibleFirstOrder.equilibrium_existsUnique": {
+    "en": "In the reversible first-order reaction model under ModelAssumptions, for every real total concentration C there exists a unique concentration pair satisfying both the equilibrium balances and the total-concentration constraint.",
+    "zh": "在满足 ModelAssumptions 的可逆一级反应模型中，对任意实数总浓度 C 均存在唯一的浓度对同时满足平衡条件与总浓度约束。"
+  },
+  "ChemPaperLib.Kinetics.ReversibleFirstOrder.equilibrium_ratio": {
+    "en": "In the reversible first-order reaction model under ModelAssumptions, if (a, b) is at equilibrium with strictly positive total concentration C = a + b, then the equilibrium concentration ratio b / a equals the rate-constant ratio k_f / k_r.",
+    "zh": "在满足 ModelAssumptions 的可逆一级反应模型中，若 (a, b) 处于平衡且总浓度 C = a + b 严格为正，则平衡浓度比 b / a 等于速率常数之比 k_f / k_r。"
+  },
+  "ChemPaperLib.Kinetics.ReversibleFirstOrder.integrating_factor_hasDerivAt": {
+    "en": "In the reversible first-order reaction model under ModelAssumptions, for any solution (A, B) and real time t, multiplying the deviation of A from equilibrium by exp((k_f + k_r) t) yields a function with zero derivative at t.",
+    "zh": "在满足 ModelAssumptions 的可逆一级反应模型中，对任意解 (A, B) 与实数时刻 t，将 A 对平衡浓度的偏差乘以积分因子 exp((k_f + k_r) t) 所得函数在 t 处导数为零。"
+  },
+  "ChemPaperLib.Kinetics.ReversibleFirstOrder.deviation_decay": {
+    "en": "In the reversible first-order reaction model under ModelAssumptions, for any solution (A, B) and real time t, both A(t) and B(t) deviate from their equilibrium values by their initial deviations multiplied by exp(−(k_f + k_r) t).",
+    "zh": "在满足 ModelAssumptions 的可逆一级反应模型中，对任意解 (A, B) 与实数时刻 t，A(t) 与 B(t) 对各自平衡值的偏差均等于初始偏差乘以 exp(−(k_f + k_r) t)。"
+  },
+  "ChemPaperLib.Kinetics.ReversibleFirstOrder.solution_existsUnique": {
+    "en": "In the reversible first-order reaction model under ModelAssumptions, every real initial concentration pair (a, b) at time 0 determines a unique global solution (A, B) of the coupled first-order differential equations.",
+    "zh": "在满足 ModelAssumptions 的可逆一级反应模型中，时刻 0 的任意实数初始浓度对 (a, b) 唯一确定耦合一级微分方程组的全局解 (A, B)。"
+  },
+  "ChemPaperLib.Kinetics.ReversibleFirstOrder.concentrations_nonneg": {
+    "en": "In the reversible first-order reaction model under ModelAssumptions, any solution (A, B) starting from nonnegative initial concentrations A(0) ≥ 0 and B(0) ≥ 0 remains nonnegative at all nonnegative times t ≥ 0.",
+    "zh": "在满足 ModelAssumptions 的可逆一级反应模型中，从非负初始浓度 A(0) ≥ 0 与 B(0) ≥ 0 出发的任意解 (A, B) 在所有非负时间 t ≥ 0 上均保持非负。"
+  },
+  "ChemPaperLib.Kinetics.ReversibleFirstOrder.concentrations_tendsto_equilibrium": {
+    "en": "In the reversible first-order reaction model under ModelAssumptions, for every solution (A, B), both concentrations converge to their respective equilibrium values determined by A(0) + B(0) as time tends to positive infinity.",
+    "zh": "在满足 ModelAssumptions 的可逆一级反应模型中，对任意解 (A, B)，随着时间趋于正无穷，A(t) 与 B(t) 均收敛至由总浓度 A(0) + B(0) 决定的各自平衡浓度。"
+  },
+  "ChemPaperLib.Kinetics.ReversibleFirstOrder.relaxation_rate_bound": {
+    "en": "In the reversible first-order reaction model under ModelAssumptions, the relaxation rate k_f + k_r is at least 2 √(k_f k_r), with equality holding if and only if k_f = k_r.",
+    "zh": "在满足 ModelAssumptions 的可逆一级反应模型中，弛豫速率 k_f + k_r 不小于 2 √(k_f k_r)，且等号成立当且仅当 k_f = k_r。"
+  },
+  "ChemPaperLib.Kinetics.ReversibleFirstOrder.relaxation_time_bound": {
+    "en": "In the reversible first-order reaction model under ModelAssumptions, the relaxation time 1 / (k_f + k_r) is at most 1 / (2 √(k_f k_r)).",
+    "zh": "在满足 ModelAssumptions 的可逆一级反应模型中，弛豫时间 1 / (k_f + k_r) 不超过 1 / (2 √(k_f k_r))。"
+  },
+  "ChemPaperLib.Kinetics.ReversibleFirstOrder.modelAssumptions_nonempty": {
+    "en": "The ModelAssumptions record of the reversible first-order reaction model is nonempty, confirming that its positivity axioms on forward and reverse rate coefficients are satisfiable.",
+    "zh": "可逆一级反应模型的 ModelAssumptions 假设记录非空，表明其关于正、逆速率系数均为正的公理体系是可满足的。"
+  },
+  "ChemPaperLib.Kinetics.EnzymeInhibition.single_turnover_flux": {
+    "en": "In the rapid-equilibrium enzyme inhibition model with Michaelis–Menten parameters P, if the catalytic channel consumes ES by first-order decay with rate constant k₂ starting from c.es at t = 0, then the loss flux −x′(t) equals the turnover velocity of c times exp(−k₂ t) for all real t.",
+    "zh": "在含 Michaelis–Menten 参数 P 的快速平衡酶抑制模型中，若催化通道按速率常数 k₂ 对初始值为 c.es 的 ES 复合物进行一级衰减，则对所有实数时间 t，损耗通量 −x′(t) 等于状态 c 的催化速率乘以 exp(−k₂ t)。"
+  },
+  "ChemPaperLib.Kinetics.EnzymeInhibition.mixed_mass_action_iff": {
+    "en": "In the rapid-equilibrium enzyme inhibition model with strictly positive dissociation constants K_i and K_i′, a species tuple satisfies the dimensionless equilibrium predicate with loads I / K_i and I / K_i′ if and only if it satisfies enzyme conservation, the Michaelis substrate balance, and both mass-action inhibitor binding equations.",
+    "zh": "在含严格正抑制解离常数 K_i 与 K_i′ 的快速平衡酶抑制模型中，物种浓度组满足无量纲负载为 I / K_i 与 I / K_i′ 的平衡谓词当且仅当其满足总酶守恒、Michaelis 底物平衡以及两条质量作用抑制剂结合方程。"
+  },
+  "ChemPaperLib.Kinetics.EnzymeInhibition.active_complex_eq": {
+    "en": "In the rapid-equilibrium enzyme inhibition model, for any equilibrium species state at nonnegative substrate concentration S ≥ 0 and nonnegative inhibitor loads r ≥ 0 and r′ ≥ 0, the active complex concentration equals e₀ S / (K_M (1 + r) + S (1 + r′)).",
+    "zh": "在快速平衡酶抑制模型中，对任意非负底物浓度 S ≥ 0 与非负抑制剂负载 r ≥ 0、r′ ≥ 0 下的平衡状态，活性复合物 ES 的浓度等于 e₀ S / (K_M (1 + r) + S (1 + r′))。"
+  },
+  "ChemPaperLib.Kinetics.EnzymeInhibition.populations_equilibrium": {
+    "en": "In the rapid-equilibrium enzyme inhibition model, for every nonnegative substrate concentration S ≥ 0 and nonnegative inhibitor loads r ≥ 0 and r′ ≥ 0, the normalized species-population formula satisfies the full equilibrium system.",
+    "zh": "在快速平衡酶抑制模型中，对任意非负底物浓度 S ≥ 0 与非负抑制剂负载 r ≥ 0、r′ ≥ 0，由归一化分配公式构造的物种浓度组满足全部平衡方程。"
+  },
+  "ChemPaperLib.Kinetics.EnzymeInhibition.rate_eq": {
+    "en": "In the rapid-equilibrium enzyme inhibition model, for any S ≥ 0, r ≥ 0, and r′ ≥ 0, the catalytic assay rate equals V_max S / (K_M (1 + r) + S (1 + r′)).",
+    "zh": "在快速平衡酶抑制模型中，对任意 S ≥ 0、r ≥ 0 与 r′ ≥ 0，催化反应速率等于 V_max S / (K_M (1 + r) + S (1 + r′))。"
+  },
+  "ChemPaperLib.Kinetics.EnzymeInhibition.mixed_rate": {
+    "en": "In the rapid-equilibrium enzyme inhibition model, for nonnegative S ≥ 0 and I ≥ 0 with strictly positive K_i and K_i′, the mixed-inhibition velocity equals V_max S / (K_M (1 + I / K_i) + S (1 + I / K_i′)).",
+    "zh": "在快速平衡酶抑制模型中，对非负 S ≥ 0、I ≥ 0 与严格正的 K_i、K_i′，混合抑制速率等于 V_max S / (K_M (1 + I / K_i) + S (1 + I / K_i′))。"
+  },
+  "ChemPaperLib.Kinetics.EnzymeInhibition.competitive_conservation": {
+    "en": "In the rapid-equilibrium enzyme inhibition model, any equilibrium state with zero ES-inhibitor load (r′ = 0) has zero ternary complex ESI concentration and conserves total enzyme across E + ES + EI = e₀.",
+    "zh": "在快速平衡酶抑制模型中，ES 复合物抑制剂负载为零（r′ = 0）的任意平衡状态均满足三元复合物浓度 ESI = 0 且总酶守恒于 E + ES + EI = e₀。"
+  },
+  "ChemPaperLib.Kinetics.EnzymeInhibition.competitive_rate": {
+    "en": "In the rapid-equilibrium enzyme inhibition model, for S ≥ 0, I ≥ 0, and strictly positive K_i, the purely competitive inhibition velocity equals V_max S / (K_M (1 + I / K_i) + S).",
+    "zh": "在快速平衡酶抑制模型中，对 S ≥ 0、I ≥ 0 与严格正的 K_i，纯竞争性抑制速率等于 V_max S / (K_M (1 + I / K_i) + S)。"
+  },
+  "ChemPaperLib.Kinetics.EnzymeInhibition.noncompetitive_rate": {
+    "en": "In the rapid-equilibrium enzyme inhibition model, for S ≥ 0, I ≥ 0, and strictly positive equal binding constant K_i, the pure noncompetitive inhibition velocity equals (V_max / (1 + I / K_i)) S / (K_M + S).",
+    "zh": "在快速平衡酶抑制模型中，对 S ≥ 0、I ≥ 0 与严格正的等亲和力解离常数 K_i，纯非竞争性抑制速率等于 (V_max / (1 + I / K_i)) S / (K_M + S)。"
+  },
+  "ChemPaperLib.Kinetics.EnzymeInhibition.uncompetitive_rate": {
+    "en": "In the rapid-equilibrium enzyme inhibition model, for S ≥ 0, I ≥ 0, and strictly positive K_i′, the uncompetitive inhibition velocity equals (V_max / (1 + I / K_i′)) S / (K_M / (1 + I / K_i′) + S).",
+    "zh": "在快速平衡酶抑制模型中，对 S ≥ 0、I ≥ 0 与严格正的 K_i′，反竞争性抑制速率等于 (V_max / (1 + I / K_i′)) S / (K_M / (1 + I / K_i′) + S)。"
+  },
+  "ChemPaperLib.Kinetics.EnzymeInhibition.noncompetitive_half_saturation_iff": {
+    "en": "In the rapid-equilibrium enzyme inhibition model, for S ≥ 0, I ≥ 0, and strictly positive K_i, the pure noncompetitive rate equals half of the apparent maximal velocity V_max / (1 + I / K_i) if and only if S equals K_M.",
+    "zh": "在快速平衡酶抑制模型中，对 S ≥ 0、I ≥ 0 与严格正的 K_i，纯非竞争性抑制速率等于表观最大速率 V_max / (1 + I / K_i) 的一半当且仅当 S 等于 K_M。"
+  },
+  "ChemPaperLib.Kinetics.EnzymeInhibition.competitive_saturation": {
+    "en": "In the rapid-equilibrium enzyme inhibition model, for any fixed I ≥ 0 and strictly positive K_i, the competitively inhibited rate converges to the uninhibited maximal velocity V_max as substrate concentration S tends to positive infinity.",
+    "zh": "在快速平衡酶抑制模型中，对任意固定 I ≥ 0 与严格正的 K_i，竞争性抑制速率在底物浓度 S 趋于正无穷时收敛至未抑制最大速率 V_max。"
+  },
+  "ChemPaperLib.Kinetics.EnzymeInhibition.noncompetitive_saturation": {
+    "en": "In the rapid-equilibrium enzyme inhibition model, for any fixed I ≥ 0 and strictly positive K_i, the purely noncompetitively inhibited rate converges to V_max / (1 + I / K_i) as substrate concentration S tends to positive infinity.",
+    "zh": "在快速平衡酶抑制模型中，对任意固定 I ≥ 0 与严格正的 K_i，纯非竞争性抑制速率在底物浓度 S 趋于正无穷时收敛至 V_max / (1 + I / K_i)。"
+  },
+  "ChemPaperLib.Kinetics.EnzymeInhibition.competitive_strictAntiOn": {
+    "en": "In the rapid-equilibrium enzyme inhibition model, for every strictly positive substrate concentration S and strictly positive K_i, the competitively inhibited velocity is strictly decreasing in inhibitor concentration I on [0, +∞).",
+    "zh": "在快速平衡酶抑制模型中，对任意严格正底物浓度 S 与严格正的 K_i，竞争性抑制速率在区间 [0, +∞) 上随抑制剂浓度 I 严格单调递减。"
+  },
+  "ChemPaperLib.Kinetics.EnzymeInhibition.competitive_lineweaver_burk": {
+    "en": "In the rapid-equilibrium enzyme inhibition model, for strictly positive S, nonnegative I ≥ 0, and strictly positive K_i, the reciprocal competitive velocity 1 / v equals the Lineweaver–Burk line with slope (1 + I / K_i)(K_M / V_max) and intercept 1 / V_max evaluated at 1 / S.",
+    "zh": "在快速平衡酶抑制模型中，对严格正 S、非负 I ≥ 0 与严格正 K_i，竞争性抑制速率倒数 1 / v 等于斜率为 (1 + I / K_i)(K_M / V_max)、截距为 1 / V_max 的 Lineweaver–Burk 直线在 1 / S 处的取值。"
+  },
+  "ChemPaperLib.Kinetics.EnzymeInhibition.competitive_slope_and_intercept": {
+    "en": "In the rapid-equilibrium enzyme inhibition model, for strictly positive inhibitor concentration I and strictly positive K_i, the competitive Lineweaver–Burk slope is strictly larger than the uninhibited slope K_M / V_max while the vertical intercept at 0 remains 1 / V_max.",
+    "zh": "在快速平衡酶抑制模型中，对严格正抑制剂浓度 I 与严格正 K_i，竞争性抑制的 Lineweaver–Burk 斜率严格大于未抑制斜率 K_M / V_max，而 x = 0 处的纵截距保持为 1 / V_max。"
+  },
+  "ChemPaperLib.Kinetics.EnzymeInhibition.noncompetitive_lineweaver_burk": {
+    "en": "In the rapid-equilibrium enzyme inhibition model, for strictly positive S, nonnegative I ≥ 0, and strictly positive K_i, the reciprocal pure noncompetitive velocity equals the Lineweaver–Burk line with slope (1 + I / K_i)(K_M / V_max) and intercept (1 + I / K_i) / V_max evaluated at 1 / S.",
+    "zh": "在快速平衡酶抑制模型中，对严格正 S、非负 I ≥ 0 与严格正 K_i，纯非竞争性抑制速率倒数等于斜率为 (1 + I / K_i)(K_M / V_max)、截距为 (1 + I / K_i) / V_max 的 Lineweaver–Burk 直线在 1 / S 处的取值。"
+  },
+  "ChemPaperLib.Kinetics.EnzymeInhibition.noncompetitive_x_intercept": {
+    "en": "In the rapid-equilibrium enzyme inhibition model, for any I ≥ 0, strictly positive K_i, and real x, the pure noncompetitive Lineweaver–Burk line vanishes at x if and only if x equals −1 / K_M.",
+    "zh": "在快速平衡酶抑制模型中，对任意 I ≥ 0、严格正 K_i 与实数 x，纯非竞争性抑制的 Lineweaver–Burk 直线在 x 处取值为零当且仅当 x 等于 −1 / K_M。"
+  },
+  "ChemPaperLib.Kinetics.EnzymeInhibition.ic50_spec": {
+    "en": "In the rapid-equilibrium enzyme inhibition model, if an inhibition assay response function v admits a unique half-inhibitory concentration, then any real I is half-inhibitory for v if and only if I equals ic50(v).",
+    "zh": "在快速平衡酶抑制模型中，若抑制测定响应函数 v 存在唯一的半数抑制浓度，则任意实数 I 为 v 的半数抑制浓度当且仅当 I 等于 ic50(v)。"
+  },
+  "ChemPaperLib.Kinetics.EnzymeInhibition.mixed_ic50": {
+    "en": "In the rapid-equilibrium enzyme inhibition model, for strictly positive S, K_i, and K_i′, the mixed-inhibition response has a unique half-inhibitory concentration equal to (K_M + S) / (K_M / K_i + S / K_i′).",
+    "zh": "在快速平衡酶抑制模型中，对严格正的 S、K_i 与 K_i′，混合抑制响应存在唯一的半数抑制浓度，其值等于 (K_M + S) / (K_M / K_i + S / K_i′)。"
+  },
+  "ChemPaperLib.Kinetics.EnzymeInhibition.competitive_ic50": {
+    "en": "In the rapid-equilibrium enzyme inhibition model, for strictly positive S and K_i, the competitive-inhibition response has a unique half-inhibitory concentration satisfying the Cheng–Prusoff relation IC₅₀ = K_i (1 + S / K_M).",
+    "zh": "在快速平衡酶抑制模型中，对严格正的 S 与 K_i，竞争性抑制响应存在唯一的半数抑制浓度，满足 Cheng–Prusoff 关系 IC₅₀ = K_i (1 + S / K_M)。"
+  },
+  "ChemPaperLib.Kinetics.EnzymeInhibition.competitive_ic50_gt_ki": {
+    "en": "In the rapid-equilibrium enzyme inhibition model, for every strictly positive substrate concentration S and strictly positive K_i, the competitive half-inhibitory concentration IC₅₀ is strictly greater than K_i.",
+    "zh": "在快速平衡酶抑制模型中，对任意严格正底物浓度 S 与严格正 K_i，竞争性抑制的半数抑制浓度 IC₅₀ 严格大于 K_i。"
+  },
+  "ChemPaperLib.Kinetics.EnzymeInhibition.noncompetitive_ic50": {
+    "en": "In the rapid-equilibrium enzyme inhibition model, for strictly positive S and K_i, the pure noncompetitive inhibition response has a unique half-inhibitory concentration equal to K_i, independent of S.",
+    "zh": "在快速平衡酶抑制模型中，对严格正的 S 与 K_i，纯非竞争性抑制响应存在唯一的半数抑制浓度且等于 K_i，与底物浓度 S 无关。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.weights_sum": {
+    "en": "In the Gillespie stochastic simulation reaction-system model, whenever the total propensity at state x is strictly positive, the normalized channel selection weights summed over all finite reaction channels equal 1.",
+    "zh": "在 Gillespie 随机模拟反应系统模型中，只要状态 x 处的总反应倾向严格为正，所有有限反应通道的归一化选择权重之和等于 1。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.inactive_weight": {
+    "en": "In the Gillespie stochastic simulation reaction-system model, any reaction channel r whose propensity at state x is zero has channel selection weight equal to 0.",
+    "zh": "在 Gillespie 随机模拟反应系统模型中，状态 x 处倾向为零的任意反应通道 r 其通道选择权重等于 0。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.product_survival": {
+    "en": "In the Gillespie stochastic simulation model, for any finite family of channel propensities a and real time t, the product of individual exponential survival factors exp(−a_r t) equals exp(−(∑_r a_r) t).",
+    "zh": "在 Gillespie 随机模拟模型中，对任意有限反应通道倾向族 a 与实数时间 t，各通道指数生存因子 exp(−a_r t) 的乘积等于 exp(−(∑_r a_r) t)。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.survival_rate_law": {
+    "en": "In the Gillespie stochastic simulation model, for any finite propensity vector a, the joint first-firing survival probability ∏_r exp(−a_r t) solves the first-order decay differential equation with total rate ∑_r a_r.",
+    "zh": "在 Gillespie 随机模拟模型中，对任意有限倾向向量 a，首次反应尚未发生的联合生存概率 ∏_r exp(−a_r t) 满足总速率为 ∑_r a_r 的一级衰减微分方程。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.waiting_density": {
+    "en": "In the Gillespie stochastic simulation model, for any finite propensity vector a and real time t, the cumulative first-firing probability 1 − ∏_r exp(−a_r u) has derivative (∑_r a_r) exp(−(∑_r a_r) t) at t.",
+    "zh": "在 Gillespie 随机模拟模型中，对任意有限倾向向量 a 与实数时间 t，首次反应累积分布函数 1 − ∏_r exp(−a_r u) 在 t 处的导数为 (∑_r a_r) exp(−(∑_r a_r) t)。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.mean_wait": {
+    "en": "In the Gillespie stochastic simulation model, for any strictly positive total rate b, integrating t times the exponential waiting-time density b exp(−b t) over the open interval (0, +∞) yields the mean waiting time 1 / b.",
+    "zh": "在 Gillespie 随机模拟模型中，对任意严格正总速率 b，将 t 乘以指数等待时间密度 b exp(−b t) 在开区间 (0, +∞) 上积分得到平均等待时间 1 / b。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.noFiring_probability": {
+    "en": "In the Gillespie stochastic simulation model, for any reaction system D, state x, and nonnegative time t ≥ 0, the product clock probability that no enabled reaction fires by time t equals exp(−total(D, x) t).",
+    "zh": "在 Gillespie 随机模拟模型中，对任意反应系统 D、状态 x 与非负时间 t ≥ 0，在独立时钟乘积测度下所有激活反应在时间 t 前均未触发的概率等于 exp(−total(D, x) t)。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.race_joint_law": {
+    "en": "In the Gillespie stochastic simulation model with n + 1 indexed channels, when total propensity at state x is strictly positive, the product clock probability that channel r strictly wins inside a measurable time set B equals weight(D, x, r) times the exponential measure of B with rate total(D, x).",
+    "zh": "在含 n + 1 个编号通道的 Gillespie 随机模拟模型中，当状态 x 处总倾向严格为正时，通道 r 在可测时间集 B 内严格率先触发的乘积时钟概率等于 weight(D, x, r) 乘以速率为 total(D, x) 的指数测度对 B 的测度。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.winner_probability": {
+    "en": "In the Gillespie stochastic simulation model with n + 1 indexed channels, when total propensity at state x is strictly positive, the product clock probability that channel r strictly wins over all times equals its normalized weight weight(D, x, r).",
+    "zh": "在含 n + 1 个编号通道的 Gillespie 随机模拟模型中，当状态 x 处总倾向严格为正时，通道 r 在全部时间上严格率先触发的乘积时钟概率等于其归一化权重 weight(D, x, r)。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.race_independent": {
+    "en": "In the Gillespie stochastic simulation model with n + 1 indexed channels, when total propensity at state x is strictly positive, the next firing time and the winning channel index are statistically independent under the independent exponential clock product measure.",
+    "zh": "在含 n + 1 个编号通道的 Gillespie 随机模拟模型中，当状态 x 处总倾向严格为正时，在独立指数时钟乘积测度下，下次反应等待时间与获胜通道编号相互独立。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.nextTime_law": {
+    "en": "In the Gillespie stochastic simulation model with n + 1 indexed channels, when total propensity at state x is strictly positive, the distribution of the next firing time on every measurable set B equals the exponential law with rate total(D, x).",
+    "zh": "在含 n + 1 个编号通道的 Gillespie 随机模拟模型中，当状态 x 处总倾向严格为正时，下次反应等待时间在任意可测集 B 上的分布等于速率为 total(D, x) 的指数分布。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.nextTime_is_minimum": {
+    "en": "In the Gillespie stochastic simulation model with n + 1 indexed channels, when total propensity at state x is strictly positive, almost surely under the product clock law the next firing time is the least element among all enabled channel clock times.",
+    "zh": "在含 n + 1 个编号通道的 Gillespie 随机模拟模型中，当状态 x 处总倾向严格为正时，在乘积时钟测度下几乎必然地，下次反应等待时间是所有激活通道时钟中的最小值。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.joint_density_factorization": {
+    "en": "In the Gillespie stochastic simulation model, whenever total propensity at state x is strictly positive, the joint reaction density rate(x, r) exp(−total(D, x) t) factors into the waiting-time density total(D, x) exp(−total(D, x) t) times the channel weight weight(D, x, r) for all real t.",
+    "zh": "在 Gillespie 随机模拟模型中，只要状态 x 处总倾向严格为正，对所有实数时间 t，联合反应密度 rate(x, r) exp(−total(D, x) t) 均可分解为等待时间密度 total(D, x) exp(−total(D, x) t) 与通道权重 weight(D, x, r) 的乘积。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.race_joint_density": {
+    "en": "In the Gillespie stochastic simulation model with n + 1 indexed channels, when total propensity at state x is strictly positive, the product clock probability that channel r strictly wins in any measurable subset B of [0, +∞) equals the Lebesgue integral over B of rate(x, r) exp(−total(D, x) t).",
+    "zh": "在含 n + 1 个编号通道的 Gillespie 随机模拟模型中，当状态 x 处总倾向严格为正时，通道 r 在 [0, +∞) 的任意可测子集 B 内严格获胜的乘积时钟概率等于 rate(x, r) exp(−total(D, x) t) 在 B 上的 Lebesgue 积分。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.exponential_mean": {
+    "en": "In the Gillespie stochastic simulation model, for every strictly positive rate b, the expectation of the identity function under the exponential probability measure expMeasure(b) equals 1 / b.",
+    "zh": "在 Gillespie 随机模拟模型中，对任意严格正速率 b，恒等函数在指数概率测度 expMeasure(b) 下的数学期望等于 1 / b。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.nextTime_mean": {
+    "en": "In the Gillespie stochastic simulation model with n + 1 indexed channels, when total propensity at state x is strictly positive, the expected next firing time under the independent clock product measure equals 1 / total(D, x).",
+    "zh": "在含 n + 1 个编号通道的 Gillespie 随机模拟模型中，当状态 x 处总倾向严格为正时，下次反应时间在独立时钟乘积测度下的期望值等于 1 / total(D, x)。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.uniform_channel": {
+    "en": "In the Gillespie direct-method stochastic simulation model with n indexed channels, when total propensity at state x is strictly positive, the Lebesgue measure on [0, 1) of the cumulative channel bin for reaction r equals weight(D, x, r).",
+    "zh": "在含 n 个编号通道的 Gillespie 直接法随机模拟模型中，当状态 x 处总倾向严格为正时，通道 r 对应的累积权重区间在 [0, 1) 上的 Lebesgue 测度等于 weight(D, x, r)。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.uniform_wait": {
+    "en": "In the Gillespie direct-method stochastic simulation model, for any strictly positive rate b and nonnegative time t ≥ 0, the Lebesgue measure on (0, 1) of uniform draws u satisfying −ln(u) / b strictly greater than t equals exp(−b t).",
+    "zh": "在 Gillespie 直接法随机模拟模型中，对任意严格正速率 b 与非负时间 t ≥ 0，区间 (0, 1) 上满足 −ln(u) / b 严格大于 t 的均匀样本 u 的 Lebesgue 测度等于 exp(−b t)。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.direct_method_rectangle": {
+    "en": "In the Gillespie direct-method stochastic simulation model with n indexed channels, when total propensity at state x is strictly positive and t ≥ 0, the product uniform measure on (0, 1) × [0, 1) of waiting time exceeding t and selecting channel r equals exp(−total(D, x) t) times weight(D, x, r).",
+    "zh": "在含 n 个编号通道的 Gillespie 直接法随机模拟模型中，当状态 x 处总倾向严格为正且 t ≥ 0 时，(0, 1) × [0, 1) 上等待时间超过 t 且抽中通道 r 的乘积均匀测度等于 exp(−total(D, x) t) 乘以 weight(D, x, r)。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.channelBin_unique": {
+    "en": "In the Gillespie direct-method stochastic simulation model with n + 1 indexed channels, when total propensity at state x is strictly positive, every point u in the half-open interval [0, 1) belongs to a unique cumulative channel bin.",
+    "zh": "在含 n + 1 个编号通道的 Gillespie 直接法随机模拟模型中，当状态 x 处总倾向严格为正时，半开区间 [0, 1) 中的任意点 u 属于唯一的累积通道区间。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.inverse_wait_law": {
+    "en": "In the Gillespie direct-method stochastic simulation model, for every strictly positive rate b, the inverse-transform map u ↦ −ln(u) / b is measure-preserving from the restricted Lebesgue measure on (0, 1) to the exponential measure expMeasure(b).",
+    "zh": "在 Gillespie 直接法随机模拟模型中，对任意严格正速率 b，逆变换映射 u ↦ −ln(u) / b 是从 (0, 1) 上限制 Lebesgue 测度到指数测度 expMeasure(b) 的保测映射。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.direct_eq_race": {
+    "en": "In the Gillespie stochastic simulation model with n + 1 indexed channels, for any independent uniform random variables U and V on (0, 1), strictly positive total propensity at state x, channel r, and measurable time set B, the direct-method joint probability equals the competing-clocks race probability.",
+    "zh": "在含 n + 1 个编号通道的 Gillespie 随机模拟模型中，对 (0, 1) 上任意独立均匀随机变量 U 与 V、状态 x 处严格正总倾向、通道 r 与可测时间集 B，直接法抽样的联合概率与多时钟竞争概率完全相等。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.generator_off_diagonal": {
+    "en": "In the Gillespie chemical master equation model, for any reaction system D and distinct states x ≠ y, the off-diagonal generator entry Q(x, y) equals the sum of propensities over all reaction channels jumping from x to y.",
+    "zh": "在 Gillespie 化学主方程模型中，对任意反应系统 D 与互异状态 x ≠ y，生成矩阵的非对角元 Q(x, y) 等于所有从 x 跃迁至 y 的反应通道倾向之和。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.generator_row_sum": {
+    "en": "In the Gillespie chemical master equation model on a finite state space S, every row of the Markov generator matrix Q sums to 0.",
+    "zh": "在有限状态空间 S 上的 Gillespie 化学主方程模型中，Markov 生成矩阵 Q 的每一行元素之和均为 0。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.generator_diagonal": {
+    "en": "In the Gillespie chemical master equation model on a finite state space S, each diagonal entry Q(x, x) of the generator matrix equals the negative sum of all off-diagonal entries in row x.",
+    "zh": "在有限状态空间 S 上的 Gillespie 化学主方程模型中，生成矩阵的每个对角元 Q(x, x) 等于第 x 行所有非对角元之和的相反数。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.firstJump_normalized": {
+    "en": "In the Gillespie chemical master equation model, any matrix kernel P satisfying the first-jump renewal equation satisfies the normalized jump-chain integral form for all nonnegative times t ≥ 0 and states x, y, including absorbing trap states.",
+    "zh": "在 Gillespie 化学主方程模型中，满足首次跃迁更新方程的任意矩阵核 P 对所有非负时间 t ≥ 0 与状态 x、y（包括吸收态）均满足归一化跃迁链积分形式。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.firstJump_iff_transition": {
+    "en": "In the Gillespie chemical master equation model on a finite state space, a matrix-valued function P continuous on [0, +∞) satisfies the first-jump renewal equation if and only if P agrees with the matrix-exponential transition semigroup on [0, +∞).",
+    "zh": "在有限状态空间上的 Gillespie 化学主方程模型中，在 [0, +∞) 上连续的矩阵值函数 P 满足首次跃迁更新方程当且仅当 P 在 [0, +∞) 上与矩阵指数转移半群完全一致。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.firstJump_iff_forward": {
+    "en": "In the Gillespie chemical master equation model on a finite state space, a matrix-valued function P continuous on [0, +∞) satisfies the first-jump renewal equation if and only if P(0) = I and P satisfies the Kolmogorov forward equation P′(t) = P(t) Q within [0, +∞) for all t ≥ 0.",
+    "zh": "在有限状态空间上的 Gillespie 化学主方程模型中，在 [0, +∞) 上连续的矩阵值函数 P 满足首次跃迁更新方程当且仅当 P(0) = I 且对所有 t ≥ 0 在 [0, +∞) 内满足 Kolmogorov 前向方程 P′(t) = P(t) Q。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.cme_derivative": {
+    "en": "In the Gillespie chemical master equation model on a finite state space, for every initial distribution vector p₀ and real time t, the forward chemical master equation solution cme(D, p₀) has derivative Qᵀ cme(D, p₀, t) at t.",
+    "zh": "在有限状态空间上的 Gillespie 化学主方程模型中，对任意初始分布向量 p₀ 与实数时间 t，化学主方程前向解 cme(D, p₀) 在 t 处的导数为 Qᵀ cme(D, p₀, t)。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.cme_unique": {
+    "en": "In the Gillespie chemical master equation model on a finite state space, any probability-vector trajectory p satisfying p′(t) = Qᵀ p(t) within [0, +∞) for all t ≥ 0 agrees with the matrix-exponential CME solution cme(D, p(0)) on [0, +∞).",
+    "zh": "在有限状态空间上的 Gillespie 化学主方程模型中，对所有 t ≥ 0 在 [0, +∞) 内满足 p′(t) = Qᵀ p(t) 的任意概率向量轨迹 p 在 [0, +∞) 上与矩阵指数主方程解 cme(D, p(0)) 处处一致。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.cme_from_state": {
+    "en": "In the Gillespie chemical master equation model on a finite state space, starting from a point mass at state x, the CME probability at state y and real time t equals the transition matrix entry transition(D, t, x, y).",
+    "zh": "在有限状态空间上的 Gillespie 化学主方程模型中，从状态 x 的点质量初值出发，化学主方程在实数时间 t 处于状态 y 的概率等于转移矩阵元 transition(D, t, x, y)。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.renewStep_uniform_draws": {
+    "en": "In the Gillespie direct-method model with n + 1 channels, when total propensity at x is strictly positive, applying one renewal step to a continuous kernel P at t ≥ 0 equals the no-firing probability times the identity matrix entry plus the expected continuation over independent uniform draws U, V on (0, 1) firing in (0, t].",
+    "zh": "在含 n + 1 个通道的 Gillespie 直接法模型中，当状态 x 处总倾向严格为正时，对连续核 P 在 t ≥ 0 施加一步更新算子等于未触发概率乘以单位矩阵元加上 (0, 1) 上独立均匀抽样 U、V 在 (0, t] 内触发时的期望延拓。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.transition_firstJump": {
+    "en": "In the Gillespie chemical master equation model on a finite state space, the matrix-exponential transition semigroup transition(D) satisfies the first-jump renewal equation.",
+    "zh": "在有限状态空间上的 Gillespie 化学主方程模型中，矩阵指数转移半群 transition(D) 满足首次跃迁更新方程。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.finiteHistories_converge": {
+    "en": "In the Gillespie chemical master equation model on a finite state space, for every nonnegative horizon T ≥ 0 and states x, y, the k-step finite-history direct-method probability sum converges to transition(D, T, x, y) as k tends to infinity.",
+    "zh": "在有限状态空间上的 Gillespie 化学主方程模型中，对任意非负时刻 T ≥ 0 与状态 x、y，由至多 k 步有限直接法历史求和得到的转移概率随 k 趋于无穷收敛至 transition(D, T, x, y)。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.transition_nonneg": {
+    "en": "In the Gillespie chemical master equation model on a finite state space, every entry of the transition matrix transition(D, t, x, y) is nonnegative for all nonnegative times t ≥ 0 and states x, y.",
+    "zh": "在有限状态空间上的 Gillespie 化学主方程模型中，对所有非负时间 t ≥ 0 与状态 x、y，转移矩阵元 transition(D, t, x, y) 均为非负实数。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.transition_row_sum": {
+    "en": "In the Gillespie chemical master equation model on a finite state space, every row of the transition matrix transition(D, t) sums to 1 for all real times t.",
+    "zh": "在有限状态空间上的 Gillespie 化学主方程模型中，对任意实数时间 t，转移矩阵 transition(D, t) 的每一行元素之和均为 1。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.empirical_moments": {
+    "en": "In the Gillespie stochastic simulation empirical-estimation model, for M ≥ 1 independent measurable state observations each hitting state y with probability p, the empirical frequency has exact mean p and exact variance p(1 − p) / M, which is at most 1 / (4 M).",
+    "zh": "在 Gillespie 随机模拟经验估计模型中，对 M ≥ 1 次各自以概率 p 命中状态 y 的独立可测状态观测，经验频率的精确均值为 p、精确方差为 p(1 − p) / M，且不超过 1 / (4 M)。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.empirical_chebyshev": {
+    "en": "In the Gillespie stochastic simulation empirical-estimation model, for M ≥ 1 independent measurable observations each hitting state y with probability p and any strictly positive tolerance ε, the probability that the empirical frequency deviates from p by at least ε is at most 1 / (4 M ε²).",
+    "zh": "在 Gillespie 随机模拟经验估计模型中，对 M ≥ 1 次各自以概率 p 命中状态 y 的独立可测观测及任意严格正容差 ε，经验频率偏离 p 至少为 ε 的概率不超过 1 / (4 M ε²)。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.empirical_convergence": {
+    "en": "In the Gillespie stochastic simulation empirical-estimation model, for independent measurable observations each hitting state y with probability p and any strictly positive tolerance ε, the probability that the M-sample empirical frequency deviates from p by at least ε converges to 0 as M tends to infinity.",
+    "zh": "在 Gillespie 随机模拟经验估计模型中，对各自以概率 p 命中状态 y 的独立可测观测及任意严格正容差 ε，M 次抽样经验频率偏离 p 至少为 ε 的概率随 M 趋于无穷收敛至 0。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.gillespie_empirical_moments": {
+    "en": "In the Gillespie stochastic simulation model on a finite state space, under the infinite product of endpoint laws at t ≥ 0 from initial state x, the M-trajectory empirical occupation frequency of state y (for M ≥ 1 and strictly positive ε) has mean p = cme(D, δ_x, t, y), variance p(1 − p) / M ≤ 1 / (4 M), and tail deviation probability at most 1 / (4 M ε²).",
+    "zh": "在有限状态空间上的 Gillespie 随机模拟模型中，在初态 x 于 t ≥ 0 处终点分布的无穷乘积测度下，对 M ≥ 1 与严格正 ε，状态 y 的 M 条轨迹经验占有频率均值为 p = cme(D, δ_x, t, y)、方差为 p(1 − p) / M ≤ 1 / (4 M)，且偏差不小于 ε 的概率不超过 1 / (4 M ε²)。"
+  },
+  "ChemPaperLib.Kinetics.StochasticSimulation.gillespie_empirical_limit": {
+    "en": "In the Gillespie stochastic simulation model on a finite state space, under the infinite product of direct-method endpoint laws at t ≥ 0 from initial state x, for every strictly positive tolerance ε the probability that the M-trajectory empirical frequency of state y differs from the forward CME probability cme(D, δ_x, t, y) by at least ε converges to 0 as M tends to infinity.",
+    "zh": "在有限状态空间上的 Gillespie 随机模拟模型中，在初态 x 于 t ≥ 0 处直接法终点分布的无穷乘积测度下，对任意严格正容差 ε，状态 y 的 M 条轨迹经验频率与前向主方程概率 cme(D, δ_x, t, y) 之差不小于 ε 的概率随 M 趋于无穷收敛至 0。"
+  },
+  "ChemPaperLib.Kinetics.ParallelReactions.totalRate_pos": {
+    "en": "In the parallel competing first-order reactions model over a nonempty finite set of channels, if every channel rate constant k_i is strictly positive, then the total rate constant ∑_i k_i is strictly positive.",
+    "zh": "在非空有限通道集上的平行竞争一级反应模型中，若每个通道的速率常数 k_i 均严格为正，则总速率常数 ∑_i k_i 严格为正。"
+  },
+  "ChemPaperLib.Kinetics.ParallelReactions.mass_conservation": {
+    "en": "In the parallel competing first-order reactions model, any solution (A, P) with positive channel rates and positive initial reactant concentration A₀ conserves total concentration A(t) + ∑_i P_i(t) = A₀ for all real times t.",
+    "zh": "在平行竞争一级反应模型中，具有正通道速率常数与正初始反应物浓度 A₀ 的任意解 (A, P) 在所有实数时间 t 上均守恒总浓度 A(t) + ∑_i P_i(t) = A₀。"
+  },
+  "ChemPaperLib.Kinetics.ParallelReactions.reactant_trajectory": {
+    "en": "In the parallel competing first-order reactions model, for any solution (A, P) and real time t, the common reactant concentration follows the single exponential decay A(t) = A₀ exp(−k_total t).",
+    "zh": "在平行竞争一级反应模型中，对任意解 (A, P) 与实数时间 t，公共反应物浓度服从单指数衰减 A(t) = A₀ exp(−k_total t)。"
+  },
+  "ChemPaperLib.Kinetics.ParallelReactions.remainingFraction_eq_exp": {
+    "en": "In the parallel competing first-order reactions model, for any solution (A, P) and real time t, the remaining reactant fraction A(t) / A₀ equals exp(−k_total t).",
+    "zh": "在平行竞争一级反应模型中，对任意解 (A, P) 与实数时间 t，剩余反应物分率 A(t) / A₀ 等于 exp(−k_total t)。"
+  },
+  "ChemPaperLib.Kinetics.ParallelReactions.consumedFraction_eq_one_sub_exp": {
+    "en": "In the parallel competing first-order reactions model, for any solution (A, P) and real time t, the consumed reactant fraction (A₀ − A(t)) / A₀ equals 1 − exp(−k_total t).",
+    "zh": "在平行竞争一级反应模型中，对任意解 (A, P) 与实数时间 t，已消耗反应物分率 (A₀ − A(t)) / A₀ 等于 1 − exp(−k_total t)。"
+  },
+  "ChemPaperLib.Kinetics.ParallelReactions.reactant_tendsto_zero": {
+    "en": "In the parallel competing first-order reactions model over a nonempty finite channel set, the common reactant concentration A(t) of any solution converges to 0 as time tends to positive infinity.",
+    "zh": "在非空有限通道集上的平行竞争一级反应模型中，任意解的公共反应物浓度 A(t) 随着时间趋于正无穷而收敛至 0。"
+  },
+  "ChemPaperLib.Kinetics.ParallelReactions.product_eq_share_consumed": {
+    "en": "In the parallel competing first-order reactions model over a nonempty finite channel set, for any solution (A, P), channel i, and real time t, the product concentration P_i(t) equals the rate fraction k_i / k_total times the consumed reactant A₀ − A(t).",
+    "zh": "在非空有限通道集上的平行竞争一级反应模型中，对任意解 (A, P)、通道 i 与实数时间 t，产物浓度 P_i(t) 等于速率占比 k_i / k_total 乘以已消耗反应物浓度 A₀ − A(t)。"
+  },
+  "ChemPaperLib.Kinetics.ParallelReactions.product_trajectory": {
+    "en": "In the parallel competing first-order reactions model over a nonempty finite channel set, for any solution (A, P), channel i, and real time t, the product concentration equals (k_i / k_total) A₀ (1 − exp(−k_total t)).",
+    "zh": "在非空有限通道集上的平行竞争一级反应模型中，对任意解 (A, P)、通道 i 与实数时间 t，产物浓度等于 (k_i / k_total) A₀ (1 − exp(−k_total t))。"
+  },
+  "ChemPaperLib.Kinetics.ParallelReactions.solution_existsUnique": {
+    "en": "In the parallel competing first-order reactions model over a nonempty finite channel set, any strictly positive channel rate constants k and strictly positive initial concentration A₀ determine a unique global solution (A, P).",
+    "zh": "在非空有限通道集上的平行竞争一级反应模型中，任意严格正通道速率常数 k 与严格正初始反应物浓度 A₀ 唯一确定全局解 (A, P)。"
+  },
+  "ChemPaperLib.Kinetics.ParallelReactions.branching_ratio": {
+    "en": "In the parallel competing first-order reactions model over a nonempty finite channel set, for any solution (A, P), any two channels i and j, and every strictly positive time t, the product ratio P_i(t) / P_j(t) equals the constant rate ratio k_i / k_j.",
+    "zh": "在非空有限通道集上的平行竞争一级反应模型中，对任意解 (A, P)、任意两通道 i 与 j 及任意严格正时间 t，产物浓度比 P_i(t) / P_j(t) 恒等于速率常数比 k_i / k_j。"
+  },
+  "ChemPaperLib.Kinetics.ParallelReactions.selectivity_eq_rate_fraction": {
+    "en": "In the parallel competing first-order reactions model over a nonempty finite channel set, for any solution (A, P), channel i, and strictly positive time t, the product selectivity P_i(t) / ∑_j P_j(t) equals the rate fraction k_i / k_total.",
+    "zh": "在非空有限通道集上的平行竞争一级反应模型中，对任意解 (A, P)、通道 i 与严格正时间 t，产物选择性 P_i(t) / ∑_j P_j(t) 等于速率占比 k_i / k_total。"
+  },
+  "ChemPaperLib.Kinetics.ParallelReactions.selectivity_pos": {
+    "en": "In the parallel competing first-order reactions model over a nonempty finite channel set, for any solution (A, P), channel i, and strictly positive time t, the product selectivity is strictly positive.",
+    "zh": "在非空有限通道集上的平行竞争一级反应模型中，对任意解 (A, P)、通道 i 与严格正时间 t，产物选择性严格大于零。"
+  },
+  "ChemPaperLib.Kinetics.ParallelReactions.selectivity_lt_one": {
+    "en": "In the parallel competing first-order reactions model with at least two competing channels, for any solution (A, P), channel i, and strictly positive time t, the selectivity of channel i is strictly less than 1.",
+    "zh": "在至少包含两条竞争通道的平行竞争一级反应模型中，对任意解 (A, P)、通道 i 与严格正时间 t，通道 i 的产物选择性严格小于 1。"
+  },
+  "ChemPaperLib.Kinetics.ParallelReactions.sum_selectivity_eq_one": {
+    "en": "In the parallel competing first-order reactions model over a nonempty finite channel set, for any solution (A, P) and strictly positive time t, the selectivities summed over all channels equal 1.",
+    "zh": "在非空有限通道集上的平行竞争一级反应模型中，对任意解 (A, P) 与严格正时间 t，所有通道的产物选择性之和等于 1。"
+  },
+  "ChemPaperLib.Kinetics.ParallelReactions.final_product_yield": {
+    "en": "In the parallel competing first-order reactions model over a nonempty finite channel set, for any solution (A, P) and channel i, the product concentration P_i(t) converges to the asymptotic yield (k_i / k_total) A₀ as time tends to positive infinity.",
+    "zh": "在非空有限通道集上的平行竞争一级反应模型中，对任意解 (A, P) 与通道 i，产物浓度 P_i(t) 随时间趋于正无穷收敛至最终收率 (k_i / k_total) A₀。"
+  },
+  "ChemPaperLib.Kinetics.SecondOrderRateLaws.concentration_pos": {
+    "en": "In the single-reactant second-order batch rate-law model, any solution c of c′(t) = −k c(t)² on [0, +∞) with strictly positive initial concentration c(0) remains strictly positive for all nonnegative times t ≥ 0.",
+    "zh": "在单反应物二阶间歇速率定律模型中，在 [0, +∞) 上满足 c′(t) = −k c(t)² 且初始浓度 c(0) 严格为正的任意解 c 在所有非负时间 t ≥ 0 上均保持严格为正。"
+  },
+  "ChemPaperLib.Kinetics.SecondOrderRateLaws.inverse_concentration_hasDerivAt": {
+    "en": "In the single-reactant second-order batch rate-law model, for any solution c with strictly positive c(0) and any nonnegative time t ≥ 0, the reciprocal concentration 1 / c has constant derivative k at t.",
+    "zh": "在单反应物二阶间歇速率定律模型中，对初始浓度 c(0) 严格为正的任意解 c 与任意非负时间 t ≥ 0，浓度倒数 1 / c 在时刻 t 的导数恒等于 k。"
+  },
+  "ChemPaperLib.Kinetics.SecondOrderRateLaws.inverse_concentration_affine": {
+    "en": "In the single-reactant second-order batch rate-law model, for any solution c with strictly positive c(0) and any nonnegative time t ≥ 0, the reciprocal concentration satisfies the linear relation 1 / c(t) − 1 / c(0) = k t.",
+    "zh": "在单反应物二阶间歇速率定律模型中，对初始浓度 c(0) 严格为正的任意解 c 与任意非负时间 t ≥ 0，浓度倒数满足线性关系 1 / c(t) − 1 / c(0) = k t。"
+  },
+  "ChemPaperLib.Kinetics.SecondOrderRateLaws.integrated_rate_law": {
+    "en": "In the single-reactant second-order batch rate-law model, for any solution c with strictly positive rate constant k and strictly positive c(0), the concentration at every nonnegative time t ≥ 0 equals c(0) / (1 + k c(0) t).",
+    "zh": "在单反应物二阶间歇速率定律模型中，对速率常数 k 与初始浓度 c(0) 均严格为正的任意解 c，在任意非负时间 t ≥ 0 处的浓度等于 c(0) / (1 + k c(0) t)。"
+  },
+  "ChemPaperLib.Kinetics.SecondOrderRateLaws.explicit_isSolution": {
+    "en": "In the single-reactant second-order batch rate-law model, for strictly positive k and a, the explicit rational function s ↦ a / (1 + k a s) solves the second-order balance on [0, +∞) and equals a at t = 0.",
+    "zh": "在单反应物二阶间歇速率定律模型中，对严格正的 k 与 a，显式有理函数 s ↦ a / (1 + k a s) 在 [0, +∞) 上满足二阶微分平衡方程且在 t = 0 处取值为 a。"
+  },
+  "ChemPaperLib.Kinetics.SecondOrderRateLaws.solution_unique": {
+    "en": "In the single-reactant second-order batch rate-law model, any two solutions c and b with strictly positive rate constant k and equal strictly positive initial concentration c(0) = b(0) coincide at all nonnegative times t ≥ 0.",
+    "zh": "在单反应物二阶间歇速率定律模型中，具有相同严格正速率常数 k 与相同严格正初始浓度 c(0) = b(0) 的任意两个解 c 与 b 在所有非负时间 t ≥ 0 上处处相等。"
+  },
+  "ChemPaperLib.Kinetics.SecondOrderRateLaws.concentration_strictAntiOn": {
+    "en": "In the single-reactant second-order batch rate-law model, any solution c with strictly positive rate constant k and strictly positive c(0) is strictly decreasing on [0, +∞).",
+    "zh": "在单反应物二阶间歇速率定律模型中，速率常数 k 与初始浓度 c(0) 均严格为正的任意解 c 在区间 [0, +∞) 上严格单调递减。"
+  },
+  "ChemPaperLib.Kinetics.SecondOrderRateLaws.concentration_tendsto_zero": {
+    "en": "In the single-reactant second-order batch rate-law model, any solution c with strictly positive rate constant k and strictly positive c(0) converges to 0 as time tends to positive infinity.",
+    "zh": "在单反应物二阶间歇速率定律模型中，速率常数 k 与初始浓度 c(0) 均严格为正的任意解 c 随时间趋于正无穷收敛至 0。"
+  },
+  "ChemPaperLib.Kinetics.SecondOrderRateLaws.half_life_iff": {
+    "en": "In the single-reactant second-order batch rate-law model, for any solution c with strictly positive k and c(0) and any nonnegative time t ≥ 0, the concentration equals c(0) / 2 if and only if t equals the first half-life 1 / (k c(0)).",
+    "zh": "在单反应物二阶间歇速率定律模型中，对 k 与 c(0) 均严格为正的任意解 c 及任意非负时间 t ≥ 0，浓度等于 c(0) / 2 当且仅当 t 等于首个半衰期 1 / (k c(0))。"
+  },
+  "ChemPaperLib.Kinetics.SecondOrderRateLaws.concentration_after_halvings": {
+    "en": "In the single-reactant second-order batch rate-law model, for any solution c with strictly positive k and c(0) and every natural number m, the concentration at time (2^m − 1) / (k c(0)) equals c(0) / 2^m.",
+    "zh": "在单反应物二阶间歇速率定律模型中，对 k 与 c(0) 均严格为正的任意解 c 及任意自然数 m，时刻 (2^m − 1) / (k c(0)) 处的浓度等于 c(0) / 2^m。"
+  },
+  "ChemPaperLib.Kinetics.SecondOrderRateLaws.concentration_at_three_half_lives": {
+    "en": "In the single-reactant second-order batch rate-law model, for any solution c with strictly positive k and c(0), the concentration at three times the initial half-life 3 / (k c(0)) equals c(0) / 4.",
+    "zh": "在单反应物二阶间歇速率定律模型中，对 k 与 c(0) 均严格为正的任意解 c，在三倍初始半衰期时刻 3 / (k c(0)) 处的浓度等于 c(0) / 4。"
+  },
+  "ChemPaperLib.Kinetics.SecondOrderRateLaws.halving_intervals": {
+    "en": "In the second-order versus first-order batch rate-law comparison for strictly positive k and c(0), the (m + 1)-th second-order halving interval has duration 2^m / (k c(0)) reaching c(0) / 2^m at (2^m − 1) / (k c(0)), whereas a first-order solution b with the same k reaches b(0) / 2^m after m equal intervals of ln(2) / k.",
+    "zh": "在严格正 k 与 c(0) 下的二阶与一级间歇速率定律对比中，二阶反应第 m + 1 次半衰期时长为 2^m / (k c(0)) 并在时刻 (2^m − 1) / (k c(0)) 达到 c(0) / 2^m，而同速率常数 k 的一级解 b 经 m 个等长间隔 ln(2) / k 即达到 b(0) / 2^m。"
+  },
+  "ChemPaperLib.Kinetics.SecondOrderRateLaws.stoichiometric_difference": {
+    "en": "In the two-reactant unit-stoichiometry second-order batch rate-law model, any solution pair (A, B) on [0, +∞) conserves the concentration excess B(t) − A(t) = B(0) − A(0) for all nonnegative times t ≥ 0.",
+    "zh": "在单位化学计量双反应物二阶间歇速率定律模型中，[0, +∞) 上的任意解对 (A, B) 对所有非负时间 t ≥ 0 均守恒浓度差 B(t) − A(t) = B(0) − A(0)。"
+  },
+  "ChemPaperLib.Kinetics.SecondOrderRateLaws.pair_concentrations_pos": {
+    "en": "In the two-reactant second-order batch rate-law model, any solution pair (A, B) with strictly positive initial concentrations A(0) and B(0) has both A(t) and B(t) strictly positive for all nonnegative times t ≥ 0.",
+    "zh": "在双反应物二阶间歇速率定律模型中，初始浓度 A(0) 与 B(0) 均严格为正的任意解对 (A, B) 在所有非负时间 t ≥ 0 上均保持 A(t) 与 B(t) 严格为正。"
+  },
+  "ChemPaperLib.Kinetics.SecondOrderRateLaws.log_ratio_hasDerivAt": {
+    "en": "In the two-reactant second-order batch rate-law model, for any solution pair (A, B) with strictly positive A(0) and B(0) and any t ≥ 0, the log concentration ratio ln(B(s) / A(s)) has constant derivative (B(0) − A(0)) k at t.",
+    "zh": "在双反应物二阶间歇速率定律模型中，对 A(0) 与 B(0) 均严格为正的任意解对 (A, B) 及任意 t ≥ 0，浓度比对数 ln(B(s) / A(s)) 在时刻 t 的导数恒等于 (B(0) − A(0)) k。"
+  },
+  "ChemPaperLib.Kinetics.SecondOrderRateLaws.log_ratio_affine": {
+    "en": "In the two-reactant second-order batch rate-law model, for any solution pair (A, B) with strictly positive A(0) and B(0) and any t ≥ 0, the log ratio change ln(B(t) / A(t)) − ln(B(0) / A(0)) equals (B(0) − A(0)) k t.",
+    "zh": "在双反应物二阶间歇速率定律模型中，对 A(0) 与 B(0) 均严格为正的任意解对 (A, B) 及任意 t ≥ 0，浓度比对数变化量 ln(B(t) / A(t)) − ln(B(0) / A(0)) 等于 (B(0) − A(0)) k t。"
+  },
+  "ChemPaperLib.Kinetics.SecondOrderRateLaws.unequal_integrated_rate_law": {
+    "en": "In the two-reactant second-order batch rate-law model, for any solution pair (A, B) with strictly positive and unequal initial concentrations B(0) ≠ A(0) and any t ≥ 0, (1 / (B(0) − A(0))) ln((A(0) B(t)) / (B(0) A(t))) equals k t.",
+    "zh": "在双反应物二阶间歇速率定律模型中，对初始浓度均严格为正且互异（B(0) ≠ A(0)）的任意解对 (A, B) 及任意 t ≥ 0，有 (1 / (B(0) − A(0))) ln((A(0) B(t)) / (B(0) A(t))) = k t。"
+  },
+  "ChemPaperLib.Kinetics.SecondOrderRateLaws.pair_explicit_solution": {
+    "en": "In the two-reactant second-order batch rate-law model, for any solution pair (A, B) with strictly positive k, strictly positive and unequal A(0) ≠ B(0), and any t ≥ 0, A(t) equals the closed-form pairFirst trajectory and B(t) equals A(t) + (B(0) − A(0)).",
+    "zh": "在双反应物二阶间歇速率定律模型中，对速率常数 k 严格为正、初始浓度严格为正且互异（A(0) ≠ B(0)）的任意解对 (A, B) 及任意 t ≥ 0，A(t) 等于显式函数 pairFirst 轨迹且 B(t) 等于 A(t) + (B(0) − A(0))。"
+  },
+  "ChemPaperLib.Kinetics.SecondOrderRateLaws.pair_explicit_isSolution": {
+    "en": "In the two-reactant second-order batch rate-law model, for strictly positive k and b with b ≠ a, the explicit pair (pairFirst(k, a, b), pairFirst(k, a, b) + b − a) solves the coupled second-order equations on [0, +∞) and matches initial values a and b at t = 0.",
+    "zh": "在双反应物二阶间歇速率定律模型中，对严格正的 k 与 b 且 b ≠ a，显式函数对 (pairFirst(k, a, b), pairFirst(k, a, b) + b − a) 在 [0, +∞) 上满足耦合二阶微分方程组且在 t = 0 处分别取初值 a 与 b。"
+  },
+  "ChemPaperLib.Kinetics.SecondOrderRateLaws.pair_solution_unique": {
+    "en": "In the two-reactant second-order batch rate-law model, any two solution pairs (A, B) and (C, D) with strictly positive k and matching strictly positive unequal initial concentrations A(0) = C(0) ≠ B(0) = D(0) coincide on all of [0, +∞).",
+    "zh": "在双反应物二阶间歇速率定律模型中，速率常数 k 严格为正且严格正互异初始浓度相同（A(0) = C(0) ≠ B(0) = D(0)）的任意两对解 (A, B) 与 (C, D) 在整个 [0, +∞) 上处处相等。"
+  },
+  "ChemPaperLib.Kinetics.SecondOrderRateLaws.limiting_reactant_depletion": {
+    "en": "In the two-reactant second-order batch rate-law model, for any solution pair (A, B) with strictly positive k and 0 strictly less than A(0) strictly less than B(0), the limiting reactant A(t) converges to 0 while the excess reactant B(t) converges to B(0) − A(0) as time tends to positive infinity.",
+    "zh": "在双反应物二阶间歇速率定律模型中，对速率常数 k 严格为正且满足 0 严格小于 A(0) 且 A(0) 严格小于 B(0) 的任意解对 (A, B)，随时间趋于正无穷，限量反应物 A(t) 收敛至 0 而过量反应物 B(t) 收敛至 B(0) − A(0)。"
+  },
+  "ChemPaperLib.Kinetics.SecondOrderRateLaws.equal_initial_limit": {
+    "en": "In the two-reactant second-order batch rate-law model, for any strictly positive a and x, as b approaches a with b ≠ a, the unequal-initial integrated expression (1 / (b − a)) ln((a (x + b − a)) / (b x)) converges to the single-reactant reciprocal difference 1 / x − 1 / a.",
+    "zh": "在双反应物二阶间歇速率定律模型中，对任意严格正实数 a 与 x，当 b 在 b ≠ a 的条件下趋近于 a 时，不等初值积分表达式 (1 / (b − a)) ln((a (x + b − a)) / (b x)) 收敛至单反应物浓度倒数差 1 / x − 1 / a。"
+  },
+  "ChemPaperLib.Kinetics.SecondOrderRateLaws.equal_initial_limit_along_solution": {
+    "en": "In the second-order batch rate-law model, along any single-reactant solution c with strictly positive c(0) and any t ≥ 0, the unequal-initial integrated expression evaluated at x = c(t) converges to k t as b approaches c(0) with b ≠ c(0).",
+    "zh": "在二阶间歇速率定律模型中，沿初始浓度 c(0) 严格为正的任意单反应物解 c 及任意 t ≥ 0，在 x = c(t) 处取值的不等初值积分表达式当 b ≠ c(0) 且 b 趋近于 c(0) 时收敛至 k t。"
+  }
+}

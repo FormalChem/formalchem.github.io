@@ -1,0 +1,330 @@
+{
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.ket_orthonormal": {
+    "en": "In the real fermionic Fock-space second-quantization model, the occupation-number basis states ket S indexed by all subsets S of n spin orbitals form an orthonormal family.",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，以 n 个自旋轨道的全部子集 S 为指标的占据数基态 ket S 构成正交归一族。"
+  },
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.create_ket": {
+    "en": "In the real fermionic Fock-space second-quantization model, applying the creation operator for spin orbital p to an occupation ket S yields 0 if p already belongs to S, and otherwise inserts p into S multiplied by the fermionic parity sign counting occupied orbitals strictly preceding p.",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，自旋轨道 p 的产生算符作用于占据基态 ket S 时，若 p ∈ S 则结果为 0，否则将 p 加入 S 并乘以统计 S 中严格位于 p 之前轨道数的费米子奇偶符号。"
+  },
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.annihilate_ket": {
+    "en": "In the real fermionic Fock-space second-quantization model, applying the annihilation operator for spin orbital p to an occupation ket S removes p with the fermionic parity sign counting occupied orbitals strictly preceding p when p belongs to S, and yields 0 otherwise.",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，自旋轨道 p 的湮灭算符作用于占据基态 ket S 时，若 p ∈ S 则移除 p 并乘以统计 S 中严格位于 p 之前轨道数的费米子奇偶符号，否则结果为 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.create_adjoint": {
+    "en": "In the real fermionic Fock-space second-quantization model, for every spin orbital p and all Fock-space vectors v and w, the creation operator for p is the real inner-product adjoint of the annihilation operator for p.",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，对任意自旋轨道 p 及任意 Fock 空间向量 v、w，产生算符 create p 是湮灭算符 annihilate p 关于实内积的伴随算符。"
+  },
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.car_create": {
+    "en": "In the real fermionic Fock-space second-quantization model, for all spin orbitals p and q, the creation operators satisfy the canonical anticommutation relation create p · create q + create q · create p = 0.",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，对任意自旋轨道 p 和 q，产生算符满足正则反对易关系 create p · create q + create q · create p = 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.car_annihilate": {
+    "en": "In the real fermionic Fock-space second-quantization model, for all spin orbitals p and q, the annihilation operators satisfy the canonical anticommutation relation annihilate p · annihilate q + annihilate q · annihilate p = 0.",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，对任意自旋轨道 p 和 q，湮灭算符满足正则反对易关系 annihilate p · annihilate q + annihilate q · annihilate p = 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.car_mixed": {
+    "en": "In the real fermionic Fock-space second-quantization model, for all spin orbitals p and q, the mixed anticommutator annihilate p · create q + create q · annihilate p equals the identity operator when p = q and 0 when p ≠ q.",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，对任意自旋轨道 p 和 q，混合反对易子 annihilate p · create q + create q · annihilate p 在 p = q 时等于恒等算符，在 p ≠ q 时等于 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.create_square": {
+    "en": "In the real fermionic Fock-space second-quantization model, the square of every spin-orbital creation operator vanishes, expressing the Pauli exclusion principle.",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，任意自旋轨道产生算符的平方均为 0，体现了 Pauli 不相容原理。"
+  },
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.annihilate_square": {
+    "en": "In the real fermionic Fock-space second-quantization model, the square of every spin-orbital annihilation operator vanishes.",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，任意自旋轨道湮灭算符的平方均为 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.number_projection": {
+    "en": "In the real fermionic Fock-space second-quantization model, every spin-orbital occupation-number operator number p is an idempotent projection satisfying (number p)² = number p.",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，每个自旋轨道的占据数算符 number p 均为幂等投影算符，满足 (number p)² = number p。"
+  },
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.number_ket": {
+    "en": "In the real fermionic Fock-space second-quantization model, for every spin orbital p and occupied subset S, the occupation-number operator number p scales ket S by 1 when p ∈ S and by 0 otherwise.",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，对任意自旋轨道 p 与占据子集 S，占据数算符 number p 在 p ∈ S 时将 ket S 缩放 1 倍，否则缩放 0 倍。"
+  },
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.number_self_adjoint": {
+    "en": "In the real fermionic Fock-space second-quantization model, for every spin orbital p and all Fock-space vectors v and w, the occupation-number operator number p is self-adjoint under the real inner product.",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，对任意自旋轨道 p 及任意 Fock 空间向量 v、w，占据数算符 number p 关于实内积自伴。"
+  },
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.number_eigenvalues": {
+    "en": "In the real fermionic Fock-space second-quantization model, for every spin orbital p and real scalar a, a is an eigenvalue of the occupation-number operator number p if and only if a = 0 or a = 1.",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，对任意自旋轨道 p 与实数 a，a 是占据数算符 number p 的本征值当且仅当 a = 0 或 a = 1。"
+  },
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.total_number_ket": {
+    "en": "In the real fermionic Fock-space second-quantization model, for every occupied subset S of spin orbitals, the total particle-number operator summed over all orbitals scales ket S by the cardinality of S.",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，对任意占据轨道子集 S，所有轨道占据数算符之和（总粒子数算符）将 ket S 缩放为 S 的基数倍。"
+  },
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.annihilate_vacuum": {
+    "en": "In the real fermionic Fock-space second-quantization model, every spin-orbital annihilation operator annihilates the empty-occupation vacuum state.",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，每个自旋轨道的湮灭算符作用于空占据真空态均得 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.vacuum_unique": {
+    "en": "In the real fermionic Fock-space second-quantization model, a Fock-space vector v is annihilated by annihilate p for every spin orbital p if and only if v is a real scalar multiple of the vacuum state.",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，Fock 空间向量 v 被所有自旋轨道的湮灭算符 annihilate p 湮灭当且仅当 v 是真空态的实数倍。"
+  },
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.wick": {
+    "en": "In the real fermionic Fock-space second-quantization model, the vacuum Wick theorem states that for any finite word x of m creation and annihilation operators, its vacuum expectation value equals the sum of signed contraction weights over all complete positional pairings of the m positions.",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，真空 Wick 定理表明：对任意长度为 m 的产生与湮灭算符词 x，其真空期望值等于对全部 m 个位置的完整配对求和所得的带符号收缩权重之和。"
+  },
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.wick_odd": {
+    "en": "In the real fermionic Fock-space second-quantization model, for every natural number k, the vacuum expectation value of any odd-length word of 2k + 1 creation and annihilation operators vanishes.",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，对任意自然数 k，长度为奇数 2k + 1 的任意产生与湮灭算符词的真空期望值均为 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.wick_two": {
+    "en": "In the real fermionic Fock-space second-quantization model, for any two creation or annihilation operators a and b, the vacuum expectation value of the two-operator word (a, b) equals their pairwise contraction.",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，对任意两个产生或湮灭算符 a 和 b，二元算符词 (a, b) 的真空期望值等于它们的两两收缩值。"
+  },
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.wick_four": {
+    "en": "In the real fermionic Fock-space second-quantization model, for any four spin orbitals p, q, r, and s, the vacuum expectation value of annihilate p, annihilate q, create r, create s equals δ(p, s)·δ(q, r) − δ(p, r)·δ(q, s).",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，对任意四个自旋轨道 p、q、r、s，算符词 (annihilate p, annihilate q, create r, create s) 的真空期望值等于 δ(p, s)·δ(q, r) − δ(p, r)·δ(q, s)。"
+  },
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.ordered_determinant": {
+    "en": "In the real fermionic Fock-space second-quantization model, applying the creation operators for any subset S of spin orbitals in strictly increasing orbital order to the vacuum produces the occupation basis state ket S.",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，按自旋轨道严格递增顺序将子集 S 的产生算符作用于真空态所构造的行列式态恰好等于占据基态 ket S。"
+  },
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.determinant_overlap": {
+    "en": "In the real fermionic Fock-space second-quantization model, for any two k-orbital lists A and B, the real inner product of their second-quantized determinants equals the first-quantized Slater–Condon overlap of A and B.",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，对任意两个 k 轨道列表 A 和 B，其二次量子化行列式态的实内积等于一次量子化 Slater–Condon 重叠值。"
+  },
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.determinant_exterior_sector": {
+    "en": "In the real fermionic Fock-space second-quantization model, for any k-orbital list A and subset S, the S-coordinate of determinant A equals the orthonormal exterior-product occupation coordinate of the corresponding Slater determinant when S has cardinality k, and 0 in all other particle-number sectors.",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，对任意 k 轨道列表 A 与子集 S，determinant A 的 S 分量在 S 基数为 k 时等于对应 Slater 行列式在正交归一外积占据坐标下的分量，在其余粒子数扇区中为 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.determinant_permutation": {
+    "en": "In the real fermionic Fock-space second-quantization model, permuting any k-orbital list A by a permutation s multiplies its second-quantized determinant by the Slater–Condon permutation parity sign of s.",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，用置换 s 重排任意 k 轨道列表 A 会使其二次量子化行列式态乘以置换 s 的 Slater–Condon 奇偶符号。"
+  },
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.oneBody_matrix_element": {
+    "en": "In the real fermionic Fock-space second-quantization model, for any real one-electron integral kernel h and arbitrary k-orbital lists A and B, the Fock-space matrix element of the second-quantized one-body operator oneBodyOp h between determinant A and determinant B equals the Slater–Condon one-body formula.",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，对任意实单电子积分核 h 及任意 k 轨道列表 A、B，二次量子化单体算符 oneBodyOp h 在行列式态 determinant A 与 determinant B 之间的矩阵元等于 Slater–Condon 单体矩阵元公式。"
+  },
+  "ChemPaperLib.QuantumChemistry.SecondQuantization.twoBody_matrix_element": {
+    "en": "In the real fermionic Fock-space second-quantization model, for any real two-electron integral kernel g and arbitrary k-orbital lists A and B, the Fock-space matrix element of the second-quantized two-body operator twoBodyOp g (with its 1/2 prefactor) between determinant A and determinant B equals the Slater–Condon two-body formula.",
+    "zh": "在实费米子 Fock 空间二次量子化模型中，对任意实双电子积分核 g 及任意 k 轨道列表 A、B，带 1/2 因子的二次量子化二体算符 twoBodyOp g 在行列式态 determinant A 与 determinant B 之间的矩阵元等于 Slater–Condon 二体矩阵元公式。"
+  },
+  "ChemPaperLib.QuantumChemistry.WignerEckart.magnetic_selection_rule": {
+    "en": "In the spherical-tensor Wigner–Eckart model with doubled spin and rank labels, every matrix element of a spherical tensor operator T from doubled spin a with doubled rank b to doubled spin c vanishes whenever the output magnetic weight differs from the sum of the input and tensor magnetic weights.",
+    "zh": "在采用双倍自旋与阶数记号的球张量 Wigner–Eckart 模型中，若输出磁量子权重不等于输入态与张量分量磁量子权重之和，则双倍自旋 a 到 c、双倍阶数 b 的球张量算符 T 的对应矩阵元必为 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.WignerEckart.wigner_eckart": {
+    "en": "In the spherical-tensor Wigner–Eckart model with doubled spin and rank labels, for every admissible Clebsch–Gordan coupling channel r of a and b and any spherical tensor operator T into spin a b r, there exists a unique complex reduced matrix element R such that every matrix element equals the normalized Clebsch–Gordan coefficient times R.",
+    "zh": "在采用双倍自旋与阶数记号的球张量 Wigner–Eckart 模型中，对任意容许 Clebsch–Gordan 耦合通道 r 及映射到该通道自旋的球张量算符 T，存在唯一的复约化矩阵元 R，使所有矩阵元均等于归一化 Clebsch–Gordan 系数乘以 R。"
+  },
+  "ChemPaperLib.QuantumChemistry.WignerEckart.forbidden_channel": {
+    "en": "In the spherical-tensor Wigner–Eckart model with doubled spin and rank labels, if no Clebsch–Gordan coupling channel of a and b has spin equal to c, then every matrix element of any spherical tensor operator T of type (a, b, c) vanishes.",
+    "zh": "在采用双倍自旋与阶数记号的球张量 Wigner–Eckart 模型中，若双倍自旋 a 与双倍阶数 b 的任意 Clebsch–Gordan 耦合通道自旋均不等于 c，则任何 (a, b, c) 型球张量算符 T 的全部矩阵元均为 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.WignerEckart.triangle_selection_rule": {
+    "en": "In the spherical-tensor Wigner–Eckart model with doubled spin and rank labels, every matrix element of a spherical tensor operator T of type (a, b, c) vanishes whenever c violates the angular-momentum triangle inequality by falling strictly below |a − b| or strictly above a + b.",
+    "zh": "在采用双倍自旋与阶数记号的球张量 Wigner–Eckart 模型中，当输出双倍自旋 c 违背角动量三角不等式（严格小于 |a − b| 或严格大于 a + b）时，任意 (a, b, c) 型球张量算符 T 的所有矩阵元均为 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.WignerEckart.orientation_independence": {
+    "en": "In the spherical-tensor Wigner–Eckart model with doubled spin and rank labels, for any admissible channel r and spherical tensor operator T into spin a b r, cross-multiplying any two matrix elements with the opposite Clebsch–Gordan coefficients yields equal products, including when the reduced element vanishes.",
+    "zh": "在采用双倍自旋与阶数记号的球张量 Wigner–Eckart 模型中，对任意容许通道 r 及对应球张量算符 T，任意两个矩阵元与对方 Clebsch–Gordan 系数的交叉乘积相等，且该恒等式在约化矩阵元为 0 时同样成立。"
+  },
+  "ChemPaperLib.QuantumChemistry.WignerEckart.component_ratio": {
+    "en": "In the spherical-tensor Wigner–Eckart model with doubled spin and rank labels, for any admissible channel r and spherical tensor operator T into spin a b r, whenever a reference matrix element and its Clebsch–Gordan coefficient are both nonzero, the ratio of any matrix element to the reference equals the ratio of their Clebsch–Gordan coefficients.",
+    "zh": "在采用双倍自旋与阶数记号的球张量 Wigner–Eckart 模型中，对任意容许通道 r 及对应球张量算符 T，只要参考矩阵元及其 Clebsch–Gordan 系数均非零，任意矩阵元与参考矩阵元之比等于相应 Clebsch–Gordan 系数之比。"
+  },
+  "ChemPaperLib.QuantumChemistry.WignerEckart.scalar_spin_selection": {
+    "en": "In the spherical-tensor Wigner–Eckart model with doubled spin and rank labels, every matrix element of a rank-zero scalar spherical tensor operator T between distinct doubled spins a ≠ c vanishes.",
+    "zh": "在采用双倍自旋与阶数记号的球张量 Wigner–Eckart 模型中，双倍阶数为 0 的标量球张量算符 T 在不同双倍自旋 a ≠ c 之间的所有矩阵元均为 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.WignerEckart.scalar_operator": {
+    "en": "In the spherical-tensor Wigner–Eckart model with doubled spin and rank labels, every rank-zero scalar spherical tensor operator T acting on a single doubled-spin irreducible representation a is a complex scalar multiple of the identity matrix.",
+    "zh": "在采用双倍自旋与阶数记号的球张量 Wigner–Eckart 模型中，作用在单一双倍自旋不可约表示 a 上的零阶标量球张量算符 T 必为单位矩阵的某个复标量倍。"
+  },
+  "ChemPaperLib.QuantumChemistry.WignerEckart.dipole_selection_rules": {
+    "en": "In the spherical-tensor Wigner–Eckart model with doubled spin and rank labels, any nonzero matrix element of a rank-one dipole spherical tensor operator (doubled rank 2) between doubled spins a and c satisfies c + 2 = a, c = a, or c = a + 2, magnetic weight change in −1, 0, or +1, and not both a = 0 and c = 0.",
+    "zh": "在采用双倍自旋与阶数记号的球张量 Wigner–Eckart 模型中，双倍阶数为 2 的一阶偶极球张量算符在双倍自旋 a 与 c 间的任意非零矩阵元必满足 c + 2 = a、c = a 或 c = a + 2，磁量子权重差为 −1、0 或 1，且 a 与 c 不能同时为 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.WignerEckart.angular_momentum_witness": {
+    "en": "In the spherical-tensor Wigner–Eckart model with doubled spin and rank labels, for every positive doubled spin n, the explicit Racah angular-momentum tensor has component family angularComponent n and a nonzero z-component matrix element at index (1, 0, 0).",
+    "zh": "在采用双倍自旋与阶数记号的球张量 Wigner–Eckart 模型中，对任意正双倍自旋 n，显式构造的 Racah 角动量球张量的分量为 angularComponent n，且其在指标 (1, 0, 0) 处的 z 分量矩阵元非零。"
+  },
+  "ChemPaperLib.QuantumChemistry.WignerEckart.angular_momentum_reduced": {
+    "en": "In the spherical-tensor Wigner–Eckart model with doubled spin and rank labels, for every positive doubled spin n, every spherical component entry of the angular-momentum operator equals the middle-channel vector Clebsch–Gordan coefficient multiplied by √(casimirValue n).",
+    "zh": "在采用双倍自旋与阶数记号的球张量 Wigner–Eckart 模型中，对任意正双倍自旋 n，角动量算符的每个球张量分量矩阵元均等于中间矢量耦合通道的 Clebsch–Gordan 系数乘以 √(casimirValue n)。"
+  },
+  "ChemPaperLib.QuantumChemistry.WignerEckart.lande_projection": {
+    "en": "In the spherical-tensor Wigner–Eckart model with doubled spin and rank labels, the Landé projection theorem shows that for any doubled spin n and any rank-one vector spherical tensor operator T within the n-multiplet, there exists a complex scalar s such that all three spherical components of T equal s times the corresponding angular-momentum components.",
+    "zh": "在采用双倍自旋与阶数记号的球张量 Wigner–Eckart 模型中，Landé 投影定理表明：对任意双倍自旋 n 及作用于该多重态内的任意一阶矢量球张量算符 T，存在复常数 s 使 T 的全部三个球张量分量均等于对应角动量分量的 s 倍。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.scale_one": {
+    "en": "In the uniform coordinate-scaling density-functional model, scaling any three-dimensional electron density rho by factor 1 leaves rho unchanged.",
+    "zh": "在均匀坐标标度密度泛函模型中，以标度因子 1 对任意三维电子密度 rho 作均匀坐标标度变换保持 rho 不变。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.scale_mass": {
+    "en": "In the uniform coordinate-scaling density-functional model, for every positive scale factor a and density rho, uniform three-dimensional coordinate scaling preserves the total spatial integral of rho.",
+    "zh": "在均匀坐标标度密度泛函模型中，对任意正标度因子 a 与电子密度 rho，三维均匀坐标标度变换保持 rho 的全空间积分（总电子数）不变。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.weizsaecker_scale": {
+    "en": "In the uniform coordinate-scaling density-functional model, for every positive scale factor a and density rho, the von Weizsäcker kinetic-energy functional scales quadratically as a² times its unscaled value.",
+    "zh": "在均匀坐标标度密度泛函模型中，对任意正标度因子 a 与电子密度 rho，von Weizsäcker 动能泛函按标度因子的平方 a² 齐次标度。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.thomasFermi_scale": {
+    "en": "In the uniform coordinate-scaling density-functional model, for every positive scale factor a, real constant C, and everywhere-nonnegative density rho, the Thomas–Fermi kinetic-energy functional scales quadratically as a² times its unscaled value.",
+    "zh": "在均匀坐标标度密度泛函模型中，对任意正标度因子 a、实常数 C 及处处非负密度 rho，Thomas–Fermi 动能泛函按 a² 齐次标度。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.diracExchange_scale": {
+    "en": "In the uniform coordinate-scaling density-functional model, for every positive scale factor a, real constant C, and everywhere-nonnegative density rho, the Dirac exchange-energy functional scales linearly as a times its unscaled value.",
+    "zh": "在均匀坐标标度密度泛函模型中，对任意正标度因子 a、实常数 C 及处处非负密度 rho，Dirac 交换能泛函按一次幂 a 齐次标度。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.external_pullback": {
+    "en": "In the uniform coordinate-scaling density-functional model, for every positive scale factor a, external potential v, and density rho, the external-potential energy of scale a rho equals the spatial integral of v(a⁻¹ • x)·rho(x).",
+    "zh": "在均匀坐标标度密度泛函模型中，对任意正标度因子 a、外势 v 与密度 rho，标度密度 scale a rho 的外势能等于 v(a⁻¹ • x)·rho(x) 的全空间积分。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.external_homogeneous": {
+    "en": "In the uniform coordinate-scaling density-functional model, for every positive scale factor a, real degree k, density rho, and external potential v positively homogeneous of degree k, the external-potential energy of scale a rho equals a^(−k) times the unscaled external energy.",
+    "zh": "在均匀坐标标度密度泛函模型中，对任意正标度因子 a、实数 k、密度 rho 及满足 k 次正齐次性的外势 v，标度密度 scale a rho 的外势能等于原外势能的 a^(−k) 倍。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.nuclear_scale": {
+    "en": "In the uniform coordinate-scaling density-functional model, for every positive scale factor a, nuclear charge Z, and density rho, the point-nucleus Coulomb attraction energy scales linearly as a times its unscaled value.",
+    "zh": "在均匀坐标标度密度泛函模型中，对任意正标度因子 a、核电荷 Z 与密度 rho，点核库仑吸引能按一次幂 a 齐次标度。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.hartree_scale": {
+    "en": "In the uniform coordinate-scaling density-functional model, for every positive scale factor a and density rho, the classical Hartree Coulomb repulsion functional scales linearly as a times its unscaled value.",
+    "zh": "在均匀坐标标度密度泛函模型中，对任意正标度因子 a 与密度 rho，经典 Hartree 库仑排斥泛函按一次幂 a 齐次标度。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.fockExchange_scale": {
+    "en": "In the uniform coordinate-scaling density-functional model, for every positive scale factor a and family of n complex orbitals, uniformly scaling every orbital multiplies the same-spin Hartree–Fock exchange energy by a.",
+    "zh": "在均匀坐标标度密度泛函模型中，对任意正标度因子 a 及 n 个复轨道族，对每个轨道作均匀坐标标度变换会使同自旋 Hartree–Fock 交换能变为原来的 a 倍。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.state_mass": {
+    "en": "In the uniform coordinate-scaling density-functional model, for every positive scale factor a and n-electron wavefunction u, uniform coordinate compression preserves the squared L² norm integral over configuration space.",
+    "zh": "在均匀坐标标度密度泛函模型中，对任意正标度因子 a 与 n 电子波函数 u，均匀坐标压缩保持波函数在位形空间上的 L² 模平方积分不变。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.stateKinetic_scale": {
+    "en": "In the uniform coordinate-scaling density-functional model, for every positive scale factor a and n-electron wavefunction u, uniform coordinate compression multiplies the many-electron kinetic energy by a².",
+    "zh": "在均匀坐标标度密度泛函模型中，对任意正标度因子 a 与 n 电子波函数 u，均匀坐标压缩使多电子动能变为原来的 a² 倍。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.statePotential_scale": {
+    "en": "In the uniform coordinate-scaling density-functional model, for every positive scale factor a, n-electron wavefunction u, and configuration potential W satisfying a·W(a • x) = W(x) everywhere, uniform coordinate compression multiplies the potential expectation value by a.",
+    "zh": "在均匀坐标标度密度泛函模型中，对任意正标度因子 a、n 电子波函数 u 及处处满足 a·W(a • x) = W(x) 的位形势 W，均匀坐标压缩使其势能期望值变为原来的 a 倍。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.electronRepulsion_scale": {
+    "en": "In the uniform coordinate-scaling density-functional model, for every positive scale factor a and n-electron configuration x, the pairwise electron–electron Coulomb repulsion satisfies a·electronRepulsion(a • x) = electronRepulsion(x).",
+    "zh": "在均匀坐标标度密度泛函模型中，对任意正标度因子 a 与 n 电子位形 x，电子间两两库仑排斥势满足 a·electronRepulsion(a • x) = electronRepulsion(x)。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.HasDensity.compress": {
+    "en": "In the uniform coordinate-scaling density-functional model, if an n-electron wavefunction u has weak one-body density rho, then for every positive scale factor a the compressed wavefunction compressState a u has weak one-body density scale a rho.",
+    "zh": "在均匀坐标标度密度泛函模型中，若 n 电子波函数 u 具有弱单体密度 rho，则对任意正标度因子 a，压缩波函数 compressState a u 具有弱单体密度 scale a rho。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.scaled_fiber": {
+    "en": "In the uniform coordinate-scaling density-functional model, whenever an admissible wavefunction set A is closed under positive coordinate compression, the density fiber of scale a rho in A equals the image of the density fiber of rho under compressState a for every positive scale factor a.",
+    "zh": "在均匀坐标标度密度泛函模型中，只要容许波函数集合 A 对任意正标度坐标压缩封闭，则对任意正标度因子 a 与密度 rho，标度密度 scale a rho 在 A 中的密度纤维等于 rho 的密度纤维在 compressState a 下的像。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.constrainedKinetic_scale": {
+    "en": "In the uniform coordinate-scaling density-functional model, when an admissible wavefunction set A is closed under positive coordinate compression and the density fiber of rho in A is nonempty, the noninteracting constrained-search kinetic functional scales quadratically as a² for every positive scale factor a.",
+    "zh": "在均匀坐标标度密度泛函模型中，当容许波函数集合 A 对正标度坐标压缩封闭且 rho 在 A 中的密度纤维非空时，无相互作用约束搜索动能泛函对任意正标度因子 a 按 a² 齐次标度。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.levyLieb_scale": {
+    "en": "In the uniform coordinate-scaling density-functional model, when an admissible wavefunction set A is closed under positive coordinate compression, the interacting Levy–Lieb functional at scale a rho equals the infimum of a²·stateKinetic u + a·statePotential electronRepulsion u over the unscaled fiber of rho for every positive a.",
+    "zh": "在均匀坐标标度密度泛函模型中，当容许波函数集合 A 对正标度坐标压缩封闭时，对任意正标度因子 a，标度密度处的相互作用 Levy–Lieb 泛函等于在未标度密度纤维上对 a²·stateKinetic u + a·statePotential electronRepulsion u 取下确界。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.Search.correlation_eq_search": {
+    "en": "In the abstract constrained-search record Search of the uniform coordinate-scaling density-functional model, for every positive scale factor a, the reference-relative correlation energy equals the infimum of a²·S.kinetic u + a·S.repulsion u over all states u minus the scaled energy of the kinetic-minimizing reference state.",
+    "zh": "在均匀坐标标度密度泛函模型的抽象约束搜索记录 Search 中，对任意正标度因子 a，相对参考态的相关能等于全体状态上 a²·S.kinetic u + a·S.repulsion u 的下确界减去动能极小参考态的标度能量。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.Search.correlation_ratio_monotone": {
+    "en": "In the abstract constrained-search record Search of the uniform coordinate-scaling density-functional model, the correlation quotient a ↦ S.correlation a / a is monotonically nondecreasing on the open interval of positive real scales.",
+    "zh": "在均匀坐标标度密度泛函模型的抽象约束搜索记录 Search 中，相关能商函数 a ↦ S.correlation a / a 在正实数开区间上单调不减。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.Search.correlation_compression": {
+    "en": "In the abstract constrained-search record Search of the uniform coordinate-scaling density-functional model, for every compression scale a ≥ 1, the correlation energy satisfies a·S.correlation 1 ≤ S.correlation a.",
+    "zh": "在均匀坐标标度密度泛函模型的抽象约束搜索记录 Search 中，对任意压缩标度 a ≥ 1，相关能满足不等式 a·S.correlation 1 ≤ S.correlation a。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.Search.correlation_expansion": {
+    "en": "In the abstract constrained-search record Search of the uniform coordinate-scaling density-functional model, for every expansion scale a positive and at most 1, the correlation energy satisfies S.correlation a ≤ a·S.correlation 1.",
+    "zh": "在均匀坐标标度密度泛函模型的抽象约束搜索记录 Search 中，对任意大于 0 且不超过 1 的膨胀标度 a，相关能满足不等式 S.correlation a ≤ a·S.correlation 1。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.Search.correlation_ratio_deriv": {
+    "en": "In the abstract constrained-search record Search of the uniform coordinate-scaling density-functional model, the derivative of the correlation quotient b ↦ S.correlation b / b is nonnegative at every positive scale a.",
+    "zh": "在均匀坐标标度密度泛函模型的抽象约束搜索记录 Search 中，相关能商函数 b ↦ S.correlation b / b 在任意正标度 a 处的导数非负。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.Search.correlation_compression_strict": {
+    "en": "In the abstract constrained-search record Search of the uniform coordinate-scaling density-functional model, for any scale a strictly greater than 1 and any state u attaining S.trial a u = S.correlation a whose kinetic energy strictly exceeds that of the reference state, a·S.correlation 1 is strictly less than S.correlation a.",
+    "zh": "在均匀坐标标度密度泛函模型的抽象约束搜索记录 Search 中，对任意严格大于 1 的标度 a，若状态 u 达到下确界 S.trial a u = S.correlation a 且其动能严格大于参考态动能，则 a·S.correlation 1 严格小于 S.correlation a。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.Search.strict_of_disjoint_minimizers": {
+    "en": "In the abstract constrained-search record Search of the uniform coordinate-scaling density-functional model, for any scale a strictly greater than 1 and any state u attaining S.trial a u = S.correlation a, if every unit-scale minimizer has kinetic energy strictly exceeding the reference kinetic energy, then a·S.correlation 1 is strictly less than S.correlation a.",
+    "zh": "在均匀坐标标度密度泛函模型的抽象约束搜索记录 Search 中，对任意严格大于 1 的标度 a，若状态 u 达到标度 a 处极小值且每个单位标度极小态的动能均严格大于参考态动能，则 a·S.correlation 1 严格小于 S.correlation a。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.Search.correlation_virial": {
+    "en": "In the abstract constrained-search record Search of the uniform coordinate-scaling density-functional model, if a state u attains the unit-scale minimum S.trial 1 u = S.correlation 1 and S.correlation is differentiable at 1, then its derivative at 1 equals S.correlation 1 plus the excess kinetic energy S.kinetic u − S.kinetic S.reference.",
+    "zh": "在均匀坐标标度密度泛函模型的抽象约束搜索记录 Search 中，若状态 u 达到单位标度极小值 S.trial 1 u = S.correlation 1 且 S.correlation 在 1 处可微，则其在 1 处的导数等于 S.correlation 1 加上超额动能 S.kinetic u − S.kinetic S.reference。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.Search.correlation_not_linear": {
+    "en": "In the abstract constrained-search record Search of the uniform coordinate-scaling density-functional model, if a state u attains S.trial 1 u = S.correlation 1 with kinetic energy strictly greater than the reference kinetic energy, then S.correlation a cannot equal a·S.correlation 1 for all positive scales a.",
+    "zh": "在均匀坐标标度密度泛函模型的抽象约束搜索记录 Search 中，若状态 u 达到单位标度极小值且其动能严格大于参考态动能，则 S.correlation a 不可能对所有正标度 a 恒等于 a·S.correlation 1。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.Search.xc_derivative": {
+    "en": "In the abstract constrained-search record Search of the uniform coordinate-scaling density-functional model, if an exchange functional X scales linearly along scale a rho, a correlation functional C matches S.correlation a for all positive a, u attains S.trial 1 u = S.correlation 1, and S.correlation is differentiable at 1, then a ↦ X(scale a rho) + C(scale a rho) has derivative X rho + C rho + (S.kinetic u − S.kinetic S.reference) at a = 1.",
+    "zh": "在均匀坐标标度密度泛函模型的抽象约束搜索记录 Search 中，若交换泛函 X 沿 scale a rho 线性标度、相关泛函 C 对所有正标度 a 等于 S.correlation a、u 达到单位标度极小值且 S.correlation 在 1 处可微，则 a ↦ X(scale a rho) + C(scale a rho) 在 a = 1 处的导数为 X rho + C rho + (S.kinetic u − S.kinetic S.reference)。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.densitySearch_correlation": {
+    "en": "In the uniform coordinate-scaling density-functional model, given an admissible set A closed under positive coordinate compression and a kinetic minimizer ks in the density fiber of rho, the correlation energy of densitySearch at every positive scale a equals levyLieb A (scale a rho) minus a²·stateKinetic ks + a·statePotential electronRepulsion ks.",
+    "zh": "在均匀坐标标度密度泛函模型中，给定对正标度坐标压缩封闭的容许集 A 与密度纤维中的动能极小态 ks，densitySearch 在任意正标度 a 处的相关能等于 levyLieb A (scale a rho) 减去 a²·stateKinetic ks + a·statePotential electronRepulsion ks。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.densitySearch_correlation_ks": {
+    "en": "In the uniform coordinate-scaling density-functional model, assuming A is closed under positive coordinate compression and ks is a kinetic minimizer in the density fiber of rho with repulsion expectation hartree rho + exchange, the reference-relative search correlation energy equals the physical scaledCorrelation A rho exchange a for every positive scale a.",
+    "zh": "在均匀坐标标度密度泛函模型中，假设容许集 A 对正标度坐标压缩封闭且密度纤维中的动能极小态 ks 满足排斥期望等于 hartree rho + exchange，则对任意正标度 a，相对参考态搜索相关能等于物理标度相关能 scaledCorrelation A rho exchange a。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.scaledCorrelation_scaling": {
+    "en": "In the uniform coordinate-scaling density-functional model, assuming A is closed under positive coordinate compression and ks is a kinetic minimizer in the density fiber of rho with repulsion expectation hartree rho + exchange, the physical correlation energy satisfies the Levy–Perdew inequalities at every positive scale a: a·E_c(1) ≤ E_c(a) for a ≥ 1 and E_c(a) ≤ a·E_c(1) for a ≤ 1.",
+    "zh": "在均匀坐标标度密度泛函模型中，假设容许集 A 对正标度坐标压缩封闭且密度纤维中的动能极小态 ks 满足排斥期望等于 hartree rho + exchange，则物理标度相关能在任意正标度 a 处满足 Levy–Perdew 不等式：当 a ≥ 1 时 a·E_c(1) ≤ E_c(a)，当 a ≤ 1 时 E_c(a) ≤ a·E_c(1)。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.scaledCorrelation_virial": {
+    "en": "In the uniform coordinate-scaling density-functional model, assuming A is closed under positive coordinate compression, ks is a kinetic minimizer in the fiber of rho with repulsion expectation hartree rho + exchange, u is an interacting Levy–Lieb minimizer in the fiber, and scaledCorrelation is differentiable at 1, its derivative at a = 1 equals its unit-scale value plus stateKinetic u − constrainedKinetic A rho.",
+    "zh": "在均匀坐标标度密度泛函模型中，假设容许集 A 对正标度坐标压缩封闭、动能极小态 ks 的排斥期望为 hartree rho + exchange、u 是纤维中的相互作用 Levy–Lieb 极小态且 scaledCorrelation 在 1 处可微，则其在 a = 1 处的导数等于单位标度相关能加上相关动能 stateKinetic u − constrainedKinetic A rho。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.external_derivative": {
+    "en": "In the uniform coordinate-scaling density-functional model, under the local dominated-differentiation hypotheses ExternalRegular v rho, the scaled external-potential energy a ↦ external v (scale a rho) has derivative −externalMoment v rho at a = 1.",
+    "zh": "在均匀坐标标度密度泛函模型中，在局部控制微分前提 ExternalRegular v rho 下，标度外势能函数 a ↦ external v (scale a rho) 在 a = 1 处的导数为 −externalMoment v rho。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.density_virial": {
+    "en": "In the uniform coordinate-scaling density-functional model, under the regularity hypotheses ExternalRegular v rho, if the scaled total energy a ↦ a²·T + a·U + external v (scale a rho) has derivative 0 at a = 1, then the virial identity 2T + U − externalMoment v rho = 0 holds.",
+    "zh": "在均匀坐标标度密度泛函模型中，在正则性前提 ExternalRegular v rho 下，若标度总能量 a ↦ a²·T + a·U + external v (scale a rho) 在 a = 1 处导数为 0，则位力恒等式 2T + U − externalMoment v rho = 0 成立。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.xc_virial": {
+    "en": "In the uniform coordinate-scaling density-functional model, under ExternalRegular v rho and differentiability of a ↦ xc(scale a rho) at 1, stationarity of the scaled Kohn–Sham energy a ↦ a²·Ts + a·J + xc(scale a rho) + external v (scale a rho) at a = 1 implies 2Ts + J + deriv (a ↦ xc(scale a rho)) 1 − externalMoment v rho = 0.",
+    "zh": "在均匀坐标标度密度泛函模型中，在 ExternalRegular v rho 且 a ↦ xc(scale a rho) 于 1 处可微的条件下，若标度 Kohn–Sham 能量在 a = 1 处驻定，则 2Ts + J + deriv (a ↦ xc(scale a rho)) 1 − externalMoment v rho = 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.atomic_virial": {
+    "en": "In the uniform coordinate-scaling density-functional model, if the scaled atomic energy a ↦ a²·T + a·U + nuclear Z (scale a rho) has derivative 0 at a = 1, then with total potential energy V = U + nuclear Z rho the Coulomb virial identities 2T + V = 0, T + V = −T, and T + V = V / 2 all hold.",
+    "zh": "在均匀坐标标度密度泛函模型中，若标度原子能量 a ↦ a²·T + a·U + nuclear Z (scale a rho) 在 a = 1 处导数为 0，则记总势能 V = U + nuclear Z rho，库仑位力恒等式 2T + V = 0、T + V = −T 与 T + V = V / 2 同时成立。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.levyLieb_stationary_virial": {
+    "en": "In the uniform coordinate-scaling density-functional model, given an admissible set A closed under positive coordinate compression, ExternalRegular v rho, and an interacting Levy–Lieb minimizer u in the fiber of rho, stationarity of a ↦ levyLieb A (scale a rho) + external v (scale a rho) at a = 1 implies 2·stateKinetic u + statePotential electronRepulsion u − externalMoment v rho = 0.",
+    "zh": "在均匀坐标标度密度泛函模型中，给定对正标度坐标压缩封闭的容许集 A、正则性前提 ExternalRegular v rho 及纤维中的 Levy–Lieb 极小态 u，若 a ↦ levyLieb A (scale a rho) + external v (scale a rho) 在 a = 1 处导数为 0，则 2·stateKinetic u + statePotential electronRepulsion u − externalMoment v rho = 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.levyLieb_atomic_virial": {
+    "en": "In the uniform coordinate-scaling density-functional model, given an admissible set A closed under positive coordinate compression and an interacting Levy–Lieb minimizer u in the fiber of rho, stationarity of a ↦ levyLieb A (scale a rho) + nuclear Z (scale a rho) at a = 1 implies that with T = stateKinetic u and V = statePotential electronRepulsion u + nuclear Z rho, 2T + V = 0 and levyLieb A rho + nuclear Z rho equals both −T and V / 2.",
+    "zh": "在均匀坐标标度密度泛函模型中，给定对正标度坐标压缩封闭的容许集 A 及纤维中的 Levy–Lieb 极小态 u，若 a ↦ levyLieb A (scale a rho) + nuclear Z (scale a rho) 在 a = 1 处导数为 0，则记 T = stateKinetic u 与 V = statePotential electronRepulsion u + nuclear Z rho，有 2T + V = 0 且总能量 levyLieb A rho + nuclear Z rho 同时等于 −T 与 V / 2。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.kohnSham_stationary_virial": {
+    "en": "In the uniform coordinate-scaling density-functional model, given an admissible set A closed under positive coordinate compression, a nonempty fiber of rho, ExternalRegular v rho, and a functional xc differentiable along scale a rho at 1, stationarity of the scaled Kohn–Sham total energy constrainedKinetic A + hartree + xc + external v at a = 1 implies 2·constrainedKinetic A rho + hartree rho + deriv (a ↦ xc(scale a rho)) 1 − externalMoment v rho = 0.",
+    "zh": "在均匀坐标标度密度泛函模型中，给定对正标度坐标压缩封闭的容许集 A、非空密度纤维、ExternalRegular v rho 及沿 scale a rho 在 1 处可微的交换相关泛函 xc，若标度 Kohn–Sham 总能量 constrainedKinetic A + hartree + xc + external v 在 a = 1 处导数为 0，则 2·constrainedKinetic A rho + hartree rho + deriv (a ↦ xc(scale a rho)) 1 − externalMoment v rho = 0。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.hydrogenDensity_formula": {
+    "en": "In the uniform coordinate-scaling density-functional model, for every positive orbital exponent z and spatial point x, the hydrogenic 1s trial density hydrogenDensity z x equals (z³ / π)·exp(−2z‖x‖).",
+    "zh": "在均匀坐标标度密度泛函模型中，对任意正轨道指数 z 与空间点 x，类氢 1s 试探密度 hydrogenDensity z x 等于 (z³ / π)·exp(−2z‖x‖)。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.hydrogen_mass": {
+    "en": "In the uniform coordinate-scaling density-functional model, for every positive orbital exponent z, the total spatial integral of the hydrogenic 1s trial density hydrogenDensity z equals 1.",
+    "zh": "在均匀坐标标度密度泛函模型中，对任意正轨道指数 z，类氢 1s 试探密度 hydrogenDensity z 的全空间积分等于 1。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.hydrogen_weizsaecker": {
+    "en": "In the uniform coordinate-scaling density-functional model, for every positive orbital exponent z, the von Weizsäcker kinetic energy of the hydrogenic 1s trial density hydrogenDensity z equals z² / 2.",
+    "zh": "在均匀坐标标度密度泛函模型中，对任意正轨道指数 z，类氢 1s 试探密度 hydrogenDensity z 的 von Weizsäcker 动能等于 z² / 2。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.hydrogen_nuclear": {
+    "en": "In the uniform coordinate-scaling density-functional model, for every positive orbital exponent z and nuclear charge Z, the nuclear Coulomb attraction energy of the hydrogenic 1s trial density hydrogenDensity z equals −Z·z.",
+    "zh": "在均匀坐标标度密度泛函模型中，对任意正轨道指数 z 与核电荷 Z，类氢 1s 试探密度 hydrogenDensity z 的核库仑吸引能等于 −Z·z。"
+  },
+  "ChemPaperLib.QuantumChemistry.CoordinateScaling.hydrogen_stationary": {
+    "en": "In the uniform coordinate-scaling density-functional model, for every positive nuclear charge Z, the hydrogenic 1s energy z ↦ weizsaecker (hydrogenDensity z) + nuclear Z (hydrogenDensity z) has derivative 0 at z = Z and satisfies the virial balance 2·weizsaecker (hydrogenDensity Z) + nuclear Z (hydrogenDensity Z) = 0.",
+    "zh": "在均匀坐标标度密度泛函模型中，对任意正核电荷 Z，类氢 1s 能量函数 z ↦ weizsaecker (hydrogenDensity z) + nuclear Z (hydrogenDensity z) 在 z = Z 处导数为 0，且满足位力平衡 2·weizsaecker (hydrogenDensity Z) + nuclear Z (hydrogenDensity Z) = 0。"
+  }
+}

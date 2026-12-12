@@ -1,0 +1,622 @@
+{
+  "ChemPaperLib.Thermodynamics.HeatCapacityRelations.entropy_volume_eq_pressure_temperature": {
+    "en": "In the Helmholtz heat-capacity model, whenever the Helmholtz free energy F is twice continuously differentiable at state x, the volume partial derivative of entropy equals the temperature partial derivative of pressure at x.",
+    "zh": "在亥姆霍兹热容模型中，只要亥姆霍兹自由能 F 在状态 x 处二阶连续可微，熵对体积的偏导数就等于压强对温度的偏导数。"
+  },
+  "ChemPaperLib.Thermodynamics.HeatCapacityRelations.entropy_isobar_chainRule": {
+    "en": "In the Helmholtz heat-capacity model, for a twice continuously differentiable free energy F and a local VolumeBranch v at state x, the temperature derivative of entropy along the constant-pressure branch equals its constant-volume temperature derivative plus its volume derivative times the isobaric temperature derivative of v.",
+    "zh": "在亥姆霍兹热容模型中，对二阶连续可微的自由能 F 与状态 x 处的局部体积分支 VolumeBranch v，熵沿等压分支对温度的偏导数等于其定容温度偏导数加上体积偏导数与 v 的等压温度偏导数之积。"
+  },
+  "ChemPaperLib.Thermodynamics.HeatCapacityRelations.pressure_implicit_partials": {
+    "en": "In the Helmholtz heat-capacity model, for a twice continuously differentiable free energy F and a local VolumeBranch v at state x, the temperature derivative of pressure equals minus its volume derivative times the temperature derivative of v, and the volume derivative of pressure times the pressure derivative of v equals 1.",
+    "zh": "在亥姆霍兹热容模型中，对二阶连续可微的自由能 F 与状态 x 处的局部体积分支 VolumeBranch v，压强对温度的偏导数等于负的压强对体积偏导数乘以 v 对温度的偏导数，且压强对体积的偏导数与 v 对压强的偏导数之积等于 1。"
+  },
+  "ChemPaperLib.Thermodynamics.HeatCapacityRelations.isothermalCompressibility_eq_inverse_slope": {
+    "en": "In the Helmholtz heat-capacity model, for a twice continuously differentiable free energy F and a local VolumeBranch v at state x, the isothermal compressibility equals −1 divided by the product of volume V and the volume partial derivative of pressure at x.",
+    "zh": "在亥姆霍兹热容模型中，对二阶连续可微的自由能 F 与状态 x 处的局部体积分支 VolumeBranch v，等温压缩系数等于 −1 除以体积 V 与压强对体积偏导数的乘积。"
+  },
+  "ChemPaperLib.Thermodynamics.HeatCapacityRelations.pressure_temperature_eq_expansion_div_compressibility": {
+    "en": "In the Helmholtz heat-capacity model, for a twice continuously differentiable free energy F, a local VolumeBranch v at state x, and nonzero volume V ≠ 0, the temperature partial derivative of pressure equals the thermal expansion coefficient divided by the isothermal compressibility.",
+    "zh": "在亥姆霍兹热容模型中，对二阶连续可微的自由能 F、状态 x 处的局部体积分支 VolumeBranch v 以及非零体积 V ≠ 0，压强对温度的偏导数等于热膨胀系数除以等温压缩系数。"
+  },
+  "ChemPaperLib.Thermodynamics.HeatCapacityRelations.mayer_identity": {
+    "en": "In the Helmholtz heat-capacity model, for a twice continuously differentiable free energy F, a local VolumeBranch v at state x, and nonzero volume V ≠ 0, the heat-capacity difference C_p − C_v equals T · V · α² / κ_T.",
+    "zh": "在亥姆霍兹热容模型中，对二阶连续可微的自由能 F、状态 x 处的局部体积分支 VolumeBranch v 以及非零体积 V ≠ 0，定压与定容热容之差 C_p − C_v 等于 T · V · α² / κ_T。"
+  },
+  "ChemPaperLib.Thermodynamics.HeatCapacityRelations.cv_eq_internalEnergy_partial": {
+    "en": "In the Helmholtz heat-capacity model, whenever the Helmholtz free energy F is twice continuously differentiable at state x, the constant-volume heat capacity C_v equals the temperature partial derivative of the internal energy U = F + T · S at x.",
+    "zh": "在亥姆霍兹热容模型中，只要亥姆霍兹自由能 F 在状态 x 处二阶连续可微，定容热容 C_v 就等于内能 U = F + T · S 在 x 处对温度的偏导数。"
+  },
+  "ChemPaperLib.Thermodynamics.HeatCapacityRelations.cv_eq_neg_temperature_mul_curvature": {
+    "en": "In the Helmholtz heat-capacity model, at any state x, the constant-volume heat capacity C_v equals minus temperature T times the second temperature partial derivative of the Helmholtz free energy F.",
+    "zh": "在亥姆霍兹热容模型中，在任意状态 x 处，定容热容 C_v 等于负温度 T 乘以亥姆霍兹自由能 F 对温度的二阶偏导数。"
+  },
+  "ChemPaperLib.Thermodynamics.HeatCapacityRelations.thermal_stability_iff": {
+    "en": "In the Helmholtz heat-capacity model, at any state x with strictly positive temperature T, the second temperature partial derivative of F is ≤ 0 if and only if the constant-volume heat capacity C_v is ≥ 0.",
+    "zh": "在亥姆霍兹热容模型中，在温度 T 严格为正的任意状态 x 处，F 对温度的二阶偏导数 ≤ 0 当且仅当定容热容 C_v ≥ 0。"
+  },
+  "ChemPaperLib.Thermodynamics.HeatCapacityRelations.mechanical_stability_iff": {
+    "en": "In the Helmholtz heat-capacity model, for a twice continuously differentiable free energy F, a local VolumeBranch v at state x, and strictly positive volume V, the second volume partial derivative of F is strictly positive if and only if the isothermal compressibility κ_T is strictly positive.",
+    "zh": "在亥姆霍兹热容模型中，对二阶连续可微的自由能 F、状态 x 处的局部体积分支 VolumeBranch v 以及严格为正的体积 V，F 对体积的二阶偏导数严格为正当且仅当等温压缩系数 κ_T 严格为正。"
+  },
+  "ChemPaperLib.Thermodynamics.HeatCapacityRelations.cv_le_cp": {
+    "en": "In the Helmholtz heat-capacity model, for a twice continuously differentiable free energy F and a local VolumeBranch v at state x with strictly positive temperature, volume, and isothermal compressibility, the constant-volume heat capacity satisfies C_v ≤ C_p.",
+    "zh": "在亥姆霍兹热容模型中，对二阶连续可微的自由能 F 与状态 x 处的局部体积分支 VolumeBranch v，当温度、体积和等温压缩系数均严格为正时，定容热容满足 C_v ≤ C_p。"
+  },
+  "ChemPaperLib.Thermodynamics.HeatCapacityRelations.one_le_heatCapacityRatio": {
+    "en": "In the Helmholtz heat-capacity model, for a twice continuously differentiable free energy F and a local VolumeBranch v at state x with strictly positive temperature, volume, C_v, and isothermal compressibility, the heat capacity ratio C_p / C_v is ≥ 1.",
+    "zh": "在亥姆霍兹热容模型中，对二阶连续可微的自由能 F 与状态 x 处的局部体积分支 VolumeBranch v，当温度、体积、定容热容 C_v 和等温压缩系数均严格为正时，热容比 C_p / C_v ≥ 1。"
+  },
+  "ChemPaperLib.Thermodynamics.HeatCapacityRelations.one_lt_heatCapacityRatio": {
+    "en": "In the Helmholtz heat-capacity model, for a twice continuously differentiable free energy F and a local VolumeBranch v at state x with strictly positive temperature, volume, C_v, and isothermal compressibility, together with nonzero thermal expansion α ≠ 0, the heat capacity ratio C_p / C_v is strictly greater than 1.",
+    "zh": "在亥姆霍兹热容模型中，对二阶连续可微的自由能 F 与状态 x 处的局部体积分支 VolumeBranch v，当温度、体积、定容热容 C_v 和等温压缩系数均严格为正且热膨胀系数 α ≠ 0 时，热容比 C_p / C_v 严格大于 1。"
+  },
+  "ChemPaperLib.Thermodynamics.HeatCapacityRelations.cp_mul_adiabaticCompressibility": {
+    "en": "In the Helmholtz heat-capacity model, for a twice continuously differentiable free energy F, a local VolumeBranch v at x, and a differentiable isentropic temperature curve t(p) passing through x.1 at pressure(F, x) along which entropy is locally constant, C_p times the adiabatic compressibility equals C_v times the isothermal compressibility.",
+    "zh": "在亥姆霍兹热容模型中，对二阶连续可微的自由能 F、x 处的局部体积分支 VolumeBranch v，以及在压强 pressure(F, x) 处可微、取值为 x.1 且沿其熵局部恒定的等熵温度曲线 t(p)，定压热容 C_p 与绝热压缩系数之积等于定容热容 C_v 与等温压缩系数之积。"
+  },
+  "ChemPaperLib.Thermodynamics.HeatCapacityRelations.idealGas_pressure": {
+    "en": "In the Helmholtz heat-capacity model, for an ideal-gas Helmholtz free energy A(T) − n · R · T · ln(V) whose temperature-only part A is twice continuously differentiable at T and with nonzero volume V ≠ 0, the pressure equals n · R · T / V.",
+    "zh": "在亥姆霍兹热容模型中，对理想气体亥姆霍兹自由能 A(T) − n · R · T · ln(V)，当仅依赖温度的部分 A 在 T 处二阶连续可微且体积 V ≠ 0 时，压强等于 n · R · T / V。"
+  },
+  "ChemPaperLib.Thermodynamics.HeatCapacityRelations.idealGas_volumeBranch": {
+    "en": "In the Helmholtz heat-capacity model, when the ideal-gas temperature term A is twice continuously differentiable at T and n, R, T, and V are all strictly positive, the ideal-gas volume map (T, P) ↦ n · R · T / P forms a valid local VolumeBranch at state x.",
+    "zh": "在亥姆霍兹热容模型中，当理想气体的温度项 A 在 T 处二阶连续可微且 n、R、T、V 均严格为正时，理想气体体积映射 (T, P) ↦ n · R · T / P 在状态 x 处构成有效的局部体积分支 VolumeBranch。"
+  },
+  "ChemPaperLib.Thermodynamics.HeatCapacityRelations.idealGas_cp_sub_cv": {
+    "en": "In the Helmholtz heat-capacity model, for an ideal-gas Helmholtz free energy with twice continuously differentiable caloric term A at T and strictly positive n, R, T, and V, the difference between constant-pressure and constant-volume heat capacities equals n · R.",
+    "zh": "在亥姆霍兹热容模型中，对具有在 T 处二阶连续可微的热量项 A 且 n、R、T、V 均严格为正的理想气体亥姆霍兹自由能，定压热容与定容热容之差等于 n · R。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsHelmholtz.legendre_identities": {
+    "en": "In the Gibbs–Helmholtz potential model, under the Maxwell-relations ModelAssumptions at state x, all four Legendre identities hold simultaneously: A = U − T · S, H = U + P · V, G = A + P · V, and G = H − T · S in their respective natural coordinate charts.",
+    "zh": "在吉布斯–亥姆霍兹热力学势模型中，在状态 x 满足麦克斯韦关系 ModelAssumptions 前提下，四个勒让德恒等式在各自自然坐标图中同时成立：A = U − T · S、H = U + P · V、G = A + P · V 与 G = H − T · S。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsHelmholtz.enthalpyTP_eq_enthalpy": {
+    "en": "In the Gibbs–Helmholtz potential model, under the Maxwell-relations ModelAssumptions at state x, the enthalpy expressed in (T, P) coordinates via q(T, P) equals the Maxwell enthalpy expressed in (S, P) coordinates at the corresponding state.",
+    "zh": "在吉布斯–亥姆霍兹热力学势模型中，在状态 x 满足麦克斯韦关系 ModelAssumptions 前提下，经由 q(T, P) 表示在 (T, P) 坐标中的焓等于对应状态在 (S, P) 坐标中的麦克斯韦焓。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsHelmholtz.gibbs_coordinate_derivatives": {
+    "en": "In the Gibbs–Helmholtz potential model, under the local GibbsAt regularity and equation-of-state hypotheses at z = (T, P), the Gibbs energy has temperature derivative −S and pressure derivative V at z.",
+    "zh": "在吉布斯–亥姆霍兹热力学势模型中，在 z = (T, P) 处满足局部 GibbsAt 正则性与状态方程假设时，吉布斯自由能对温度的导数为 −S，对压强的导数为 V。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsHelmholtz.helmholtz_temperature_derivative": {
+    "en": "In the Gibbs–Helmholtz potential model, under the local HelmholtzAt hypotheses at z = (T, V), the Helmholtz energy along constant volume has temperature derivative equal to −s(z).",
+    "zh": "在吉布斯–亥姆霍兹热力学势模型中，在 z = (T, V) 处满足局部 HelmholtzAt 假设时，定容条件下亥姆霍兹自由能对温度的导数等于 −s(z)。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsHelmholtz.gibbs_div_temperature": {
+    "en": "In the Gibbs–Helmholtz potential model, under GibbsAt at z = (T, P) with nonzero temperature T ≠ 0, the derivative of G(t, P) / t with respect to t at T equals −H(T, P) / T².",
+    "zh": "在吉布斯–亥姆霍兹热力学势模型中，在 z = (T, P) 满足 GibbsAt 且温度 T ≠ 0 时，G(t, P) / t 在 T 处对温度 t 的导数等于 −H(T, P) / T²。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsHelmholtz.helmholtz_div_temperature": {
+    "en": "In the Gibbs–Helmholtz potential model, under HelmholtzAt at z = (T, V) with nonzero temperature T ≠ 0, the derivative of A(t, V) / t with respect to t at T equals −U(s(z), V) / T².",
+    "zh": "在吉布斯–亥姆霍兹热力学势模型中，在 z = (T, V) 满足 HelmholtzAt 且温度 T ≠ 0 时，A(t, V) / t 在 T 处对温度 t 的导数等于 −U(s(z), V) / T²。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsHelmholtz.gibbs_inverse_temperature": {
+    "en": "In the Gibbs–Helmholtz potential model, under GibbsAt at z = (T, P) with nonzero temperature T ≠ 0, the derivative of G(β⁻¹, P) / β⁻¹ with respect to inverse temperature β at T⁻¹ equals the enthalpy H(T, P).",
+    "zh": "在吉布斯–亥姆霍兹热力学势模型中，在 z = (T, P) 满足 GibbsAt 且温度 T ≠ 0 时，G(β⁻¹, P) / β⁻¹ 在 T⁻¹ 处对倒数温度 β 的导数等于焓 H(T, P)。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsHelmholtz.helmholtz_inverse_temperature": {
+    "en": "In the Gibbs–Helmholtz potential model, under HelmholtzAt at z = (T, V) with nonzero temperature T ≠ 0, the derivative of A(β⁻¹, V) / β⁻¹ with respect to inverse temperature β at T⁻¹ equals the internal energy U(s(z), V).",
+    "zh": "在吉布斯–亥姆霍兹热力学势模型中，在 z = (T, V) 满足 HelmholtzAt 且温度 T ≠ 0 时，A(β⁻¹, V) / β⁻¹ 在 T⁻¹ 处对倒数温度 β 的导数等于内能 U(s(z), V)。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsHelmholtz.reaction_gibbs_div_temperature": {
+    "en": "In the Gibbs–Helmholtz potential model, when both product and reactant inventories satisfy GibbsAt at z = (T, P) with T ≠ 0, the temperature derivative of the reaction Gibbs-energy quotient ΔG(t, P) / t at T equals −ΔH(T, P) / T².",
+    "zh": "在吉布斯–亥姆霍兹热力学势模型中，当产物与反应物在 z = (T, P) 处均满足 GibbsAt 且 T ≠ 0 时，反应吉布斯自由能商 ΔG(t, P) / t 在 T 处对温度的导数等于 −ΔH(T, P) / T²。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsHelmholtz.van_t_hoff": {
+    "en": "In the Gibbs–Helmholtz potential model, if product and reactant inventories satisfy GibbsAt at z = (T, P) with T ≠ 0 and R ≠ 0, and a positive equilibrium-constant function K(t) obeys ΔG(t, P) = −R · t · ln(K(t)) on a neighborhood of T, then ln(K(t)) has derivative ΔH(T, P) / (R · T²) at T.",
+    "zh": "在吉布斯–亥姆霍兹热力学势模型中，若产物与反应物在 z = (T, P) 处均满足 GibbsAt 且 T ≠ 0、R ≠ 0，且取正值的平衡常数函数 K(t) 在 T 的邻域内满足 ΔG(t, P) = −R · t · ln(K(t))，则 ln(K(t)) 在 T 处对温度的导数为 ΔH(T, P) / (R · T²)。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsHelmholtz.gibbs_integrated": {
+    "en": "In the Gibbs–Helmholtz potential model, if GibbsAt holds at (t, P) and t ≠ 0 for every t in the closed interval between a and b, then G(b, P) / b − G(a, P) / a equals minus the integral from a to b of H(t, P) / t² dt.",
+    "zh": "在吉布斯–亥姆霍兹热力学势模型中，若在 a 与 b 之间的闭区间上每一点 t 均满足 (t, P) 处的 GibbsAt 且 t ≠ 0，则 G(b, P) / b − G(a, P) / a 等于负的从 a 到 b 对 H(t, P) / t² dt 的积分。"
+  },
+  "ChemPaperLib.Thermodynamics.GibbsHelmholtz.quadratic_energy_example": {
+    "en": "In the Gibbs–Helmholtz potential model, for the concrete quadratic internal energy E(S, V) = (S² + (2 − V)²) / 2 at T = 2 and P = V = 1, the temperature derivative of G(t, 1) / t equals −7/8 whereas the temperature derivative of A(t, 1) / t equals −5/8.",
+    "zh": "在吉布斯–亥姆霍兹热力学势模型中，对具体二次内能 E(S, V) = (S² + (2 − V)²) / 2 在 T = 2、P = V = 1 处，G(t, 1) / t 对温度的导数为 −7/8，而 A(t, 1) / t 对温度的导数为 −5/8。"
+  },
+  "ChemPaperLib.Thermodynamics.CarnotTheorems.entropyProduction_nonneg": {
+    "en": "In the cyclic Carnot engine model, any two-reservoir Cycle C has nonnegative total entropy production σ(C) ≥ 0 directly from its cyclic Clausius inequality.",
+    "zh": "在卡诺循环热机模型中，任意双热源循环 Cycle C 由其循环克劳修斯不等式直接满足总熵产生非负，即 σ(C) ≥ 0。"
+  },
+  "ChemPaperLib.Thermodynamics.CarnotTheorems.entropy_balance": {
+    "en": "In the cyclic Carnot engine model, for any two-reservoir Cycle C between temperatures T_h and T_c, the sum of hotHeat / T_h, coldHeat / T_c, and entropyProduction(C) equals 0.",
+    "zh": "在卡诺循环热机模型中，对在温度 T_h 与 T_c 之间运行的任意双热源循环 Cycle C，hotHeat / T_h、coldHeat / T_c 与熵产生 entropyProduction(C) 之和等于 0。"
+  },
+  "ChemPaperLib.Thermodynamics.CarnotTheorems.work_eq_net_heat": {
+    "en": "In the cyclic Carnot engine model, under the first-law ModelAssumptions on process data P, the work delivered by a closed Cycle C equals the sum of its hot and cold signed heats.",
+    "zh": "在卡诺循环热机模型中，在过程数据 P 满足第一定律 ModelAssumptions 前提下，闭合循环 Cycle C 对外做的功等于其高温与低温有符号传热之和。"
+  },
+  "ChemPaperLib.Thermodynamics.CarnotTheorems.efficiency_decomposition": {
+    "en": "In the cyclic Carnot engine model, under ModelAssumptions on P and strictly positive hot heat intake, the engine efficiency equals the Carnot efficiency 1 − T_c / T_h minus (T_c / hotHeat) times the cycle entropy production.",
+    "zh": "在卡诺循环热机模型中，在 P 满足 ModelAssumptions 且高温吸热严格为正时，热机效率等于卡诺效率 1 − T_c / T_h 减去 (T_c / hotHeat) 与循环熵产生之积。"
+  },
+  "ChemPaperLib.Thermodynamics.CarnotTheorems.efficiency_le_carnot": {
+    "en": "In the cyclic Carnot engine model, under ModelAssumptions on P and strictly positive hot heat intake, the cycle efficiency is ≤ the Carnot efficiency 1 − T_c / T_h.",
+    "zh": "在卡诺循环热机模型中，在 P 满足 ModelAssumptions 且高温吸热严格为正时，循环效率 ≤ 卡诺效率 1 − T_c / T_h。"
+  },
+  "ChemPaperLib.Thermodynamics.CarnotTheorems.work_le_carnot": {
+    "en": "In the cyclic Carnot engine model, under ModelAssumptions on P and strictly positive hot heat intake, the work delivered over the cycle is ≤ hotHeat times the Carnot efficiency.",
+    "zh": "在卡诺循环热机模型中，在 P 满足 ModelAssumptions 且高温吸热严格为正时，循环对外做的功 ≤ 高温吸热量与卡诺效率之积。"
+  },
+  "ChemPaperLib.Thermodynamics.CarnotTheorems.rejectedHeat_pos": {
+    "en": "In the cyclic Carnot engine model, any two-reservoir Cycle C with strictly positive hot heat intake necessarily rejects strictly positive heat to the cold reservoir.",
+    "zh": "在卡诺循环热机模型中，任意高温吸热严格为正的双热源循环 Cycle C 必然向低温热源放出严格为正的热量。"
+  },
+  "ChemPaperLib.Thermodynamics.CarnotTheorems.efficiency_lt_one": {
+    "en": "In the cyclic Carnot engine model, under ModelAssumptions on P and strictly positive hot heat intake, the cycle efficiency is strictly less than 1.",
+    "zh": "在卡诺循环热机模型中，在 P 满足 ModelAssumptions 且高温吸热严格为正时，循环效率严格小于 1。"
+  },
+  "ChemPaperLib.Thermodynamics.CarnotTheorems.efficiency_eq_carnot_iff": {
+    "en": "In the cyclic Carnot engine model, under ModelAssumptions on P and strictly positive hot heat intake, the cycle efficiency equals the Carnot efficiency if and only if its entropy production equals 0.",
+    "zh": "在卡诺循环热机模型中，在 P 满足 ModelAssumptions 且高温吸热严格为正时，循环效率等于卡诺效率当且仅当其熵产生等于 0。"
+  },
+  "ChemPaperLib.Thermodynamics.CarnotTheorems.efficiency_lt_carnot_iff": {
+    "en": "In the cyclic Carnot engine model, under ModelAssumptions on P and strictly positive hot heat intake, the cycle efficiency is strictly less than the Carnot efficiency if and only if its entropy production is strictly positive.",
+    "zh": "在卡诺循环热机模型中，在 P 满足 ModelAssumptions 且高温吸热严格为正时，循环效率严格小于卡诺效率当且仅当其熵产生严格为正。"
+  },
+  "ChemPaperLib.Thermodynamics.CarnotTheorems.reversible_efficiencies_eq": {
+    "en": "In the cyclic Carnot engine model, any two reversible cycles operating between the same reservoir temperatures T_h and T_c with strictly positive hot heat intake and ModelAssumptions on their possibly different state spaces and process data have equal efficiencies.",
+    "zh": "在卡诺循环热机模型中，在相同热源温度 T_h 与 T_c 之间运行、高温吸热均严格为正且各自状态空间与过程数据均满足 ModelAssumptions 的任意两个可逆循环具有相同的效率。"
+  },
+  "ChemPaperLib.Thermodynamics.CarnotTheorems.refrigerator_work_pos": {
+    "en": "In the cyclic Carnot engine model, under ModelAssumptions on P, any two-reservoir cycle that extracts strictly positive heat from the cold reservoir necessarily consumes strictly positive work.",
+    "zh": "在卡诺循环热机模型中，在 P 满足 ModelAssumptions 前提下，任意从低温热源吸收严格为正热量的双热源循环必然消耗严格为正的功。"
+  },
+  "ChemPaperLib.Thermodynamics.CarnotTheorems.refrigeratorCOP_le_carnot": {
+    "en": "In the cyclic Carnot engine model, under ModelAssumptions on P and strictly positive cold heat extraction, the refrigerator coefficient of performance is ≤ T_c / (T_h − T_c).",
+    "zh": "在卡诺循环热机模型中，在 P 满足 ModelAssumptions 且低温吸热严格为正时，制冷机的制冷系数 ≤ T_c / (T_h − T_c)。"
+  },
+  "ChemPaperLib.Thermodynamics.CarnotTheorems.heatPumpCOP_le_carnot": {
+    "en": "In the cyclic Carnot engine model, under ModelAssumptions on P and strictly positive cold heat extraction, the heat-pump coefficient of performance is ≤ T_h / (T_h − T_c).",
+    "zh": "在卡诺循环热机模型中，在 P 满足 ModelAssumptions 且低温吸热严格为正时，热泵的制热系数 ≤ T_h / (T_h − T_c)。"
+  },
+  "ChemPaperLib.Thermodynamics.CarnotTheorems.carnot_strictMonoOn_hot": {
+    "en": "In the cyclic Carnot engine model, for any strictly positive cold temperature T_c, the Carnot efficiency 1 − T_c / t is strictly increasing as a function of the hot temperature t on the open interval (0, ∞).",
+    "zh": "在卡诺循环热机模型中，对任意严格为正的低温热源温度 T_c，卡诺效率 1 − T_c / t 作为高温热源温度 t 的函数在开区间 (0, ∞) 上严格单调递增。"
+  },
+  "ChemPaperLib.Thermodynamics.CarnotTheorems.carnot_strictAnti_cold": {
+    "en": "In the cyclic Carnot engine model, for any strictly positive hot temperature T_h, the Carnot efficiency 1 − t / T_h is strictly decreasing as a function of the cold temperature t on all real numbers.",
+    "zh": "在卡诺循环热机模型中，对任意严格为正的高温热源温度 T_h，卡诺效率 1 − t / T_h 作为低温热源温度 t 的函数在整个实数轴上严格单调递减。"
+  },
+  "ChemPaperLib.Thermodynamics.CarnotTheorems.carnot_hasDerivAt_hot": {
+    "en": "In the cyclic Carnot engine model, for any strictly positive hot temperature T_h, the Carnot efficiency viewed as a function of hot temperature has derivative T_c / T_h² at T_h.",
+    "zh": "在卡诺循环热机模型中，对任意严格为正的高温热源温度 T_h，卡诺效率作为高温温度的函数在 T_h 处的导数为 T_c / T_h²。"
+  },
+  "ChemPaperLib.Thermodynamics.CarnotTheorems.carnot_hasDerivAt_cold": {
+    "en": "In the cyclic Carnot engine model, the Carnot efficiency viewed as a function of cold temperature has derivative −1 / T_h at T_c.",
+    "zh": "在卡诺循环热机模型中，卡诺效率作为低温温度的函数在 T_c 处的导数为 −1 / T_h。"
+  },
+  "ChemPaperLib.Thermodynamics.CarnotTheorems.carnot_deriv_hot_pos": {
+    "en": "In the cyclic Carnot engine model, when both T_h and T_c are strictly positive, the derivative of the Carnot efficiency with respect to hot temperature at T_h is strictly positive.",
+    "zh": "在卡诺循环热机模型中，当 T_h 与 T_c 均严格为正时，卡诺效率在 T_h 处对高温温度的导数严格为正。"
+  },
+  "ChemPaperLib.Thermodynamics.CarnotTheorems.carnot_deriv_cold_neg": {
+    "en": "In the cyclic Carnot engine model, when the hot temperature T_h is strictly positive, the derivative of the Carnot efficiency with respect to cold temperature at T_c is strictly negative.",
+    "zh": "在卡诺循环热机模型中，当高温热源温度 T_h 严格为正时，卡诺效率在 T_c 处对低温温度的导数严格为负。"
+  },
+  "ChemPaperLib.Thermodynamics.CarnotTheorems.carnot_tendsto_hot_atTop": {
+    "en": "In the cyclic Carnot engine model, for any real cold temperature T_c, the Carnot efficiency 1 − T_c / t tends to 1 as the hot temperature t tends to +∞.",
+    "zh": "在卡诺循环热机模型中，对任意实数低温温度 T_c，当高温温度 t 趋于 +∞ 时，卡诺效率 1 − T_c / t 趋于 1。"
+  },
+  "ChemPaperLib.Thermodynamics.CarnotTheorems.carnot_tendsto_cold_zero_right": {
+    "en": "In the cyclic Carnot engine model, for any real hot temperature T_h, the Carnot efficiency 1 − t / T_h tends to 1 as the cold temperature t approaches 0 from the right.",
+    "zh": "在卡诺循环热机模型中，对任意实数高温温度 T_h，当低温温度 t 从右侧趋近于 0 时，卡诺效率 1 − t / T_h 趋于 1。"
+  },
+  "ChemPaperLib.Thermodynamics.CarnotTheorems.exists_reversible_carnot_cycle": {
+    "en": "In the cyclic Carnot engine model, there exist process data D on ℝ × ℝ satisfying ModelAssumptions and a cycle E between 400 K and 300 K with hotHeat = 400, rejectedHeat = 300, delivered work = 100, entropy production = 0, and efficiency = 1/4.",
+    "zh": "在卡诺循环热机模型中，存在定义在 ℝ × ℝ 上且满足 ModelAssumptions 的过程数据 D 以及运行于 400 K 与 300 K 之间的循环 E，其高温吸热为 400、低温放热为 300、对外做功为 100、熵产生为 0 且效率为 1/4。"
+  },
+  "ChemPaperLib.Thermodynamics.ColligativeProperties.idealSolventPotential": {
+    "en": "In the ideal-solvent colligative-properties model, if chemical potential μ has derivative R · T / p for all strictly positive fugacity p, fugacities f and f_ref are strictly positive, solute mole fraction x is strictly less than 1, and the solvent activity coefficient at 1 − x equals 1, then μ(f) equals μ(f_ref) + R · T · ln(1 − x).",
+    "zh": "在理想溶剂依数性模型中，若化学势 μ 对一切严格为正的逸度 p 具有导数 R · T / p，逸度 f 与 f_ref 严格为正，溶质摩尔分数 x 严格小于 1，且溶剂在 1 − x 处的活度系数等于 1，则 μ(f) 等于 μ(f_ref) + R · T · ln(1 − x)。"
+  },
+  "ChemPaperLib.Thermodynamics.ColligativeProperties.soluteFraction_molality": {
+    "en": "In the ideal-solvent colligative-properties model, for strictly positive solvent molar mass M and solute mole fraction x strictly less than 1, converting x to molality and back to solute mole fraction recovers x exactly.",
+    "zh": "在理想溶剂依数性模型中，对严格为正的溶剂摩尔质量 M 与严格小于 1 的溶质摩尔分数 x，将 x 换算为质量摩尔浓度再换算回溶质摩尔分数可精确还原 x。"
+  },
+  "ChemPaperLib.Thermodynamics.ColligativeProperties.molality_soluteFraction": {
+    "en": "In the ideal-solvent colligative-properties model, for strictly positive solvent molar mass M and nonnegative molality m ≥ 0, the corresponding solute mole fraction lies in the half-open interval [0, 1) and converts back to molality m.",
+    "zh": "在理想溶剂依数性模型中，对严格为正的溶剂摩尔质量 M 与非负质量摩尔浓度 m ≥ 0，对应的溶质摩尔分数落在半开区间 [0, 1) 内且能精确换算回质量摩尔浓度 m。"
+  },
+  "ChemPaperLib.Thermodynamics.ColligativeProperties.membraneEquilibrium_iff": {
+    "en": "In the ideal-solvent colligative-properties model, for strictly positive solvent partial molar volume V, equality of solvent chemical potential across a semipermeable membrane holds if and only if the pressure increment p equals the osmotic pressure −(R · T / V) · ln(1 − x).",
+    "zh": "在理想溶剂依数性模型中，对严格为正的溶剂偏摩尔体积 V，半透膜两侧溶剂化学势相等当且仅当压强增量 p 等于渗透压 −(R · T / V) · ln(1 − x)。"
+  },
+  "ChemPaperLib.Thermodynamics.ColligativeProperties.osmoticPressure_pos": {
+    "en": "In the ideal-solvent colligative-properties model, when R, T, and V are strictly positive and the solute mole fraction x lies in the open interval (0, 1), the osmotic pressure is strictly positive.",
+    "zh": "在理想溶剂依数性模型中，当 R、T、V 均严格为正且溶质摩尔分数 x 属于开区间 (0, 1) 时，渗透压严格为正。"
+  },
+  "ChemPaperLib.Thermodynamics.ColligativeProperties.osmoticPressure_strictMonoOn": {
+    "en": "In the ideal-solvent colligative-properties model, when R, T, and V are strictly positive, the osmotic pressure is strictly increasing as a function of solute mole fraction on the half-open interval [0, 1).",
+    "zh": "在理想溶剂依数性模型中，当 R、T、V 均严格为正时，渗透压作为溶质摩尔分数的函数在半开区间 [0, 1) 上严格单调递增。"
+  },
+  "ChemPaperLib.Thermodynamics.ColligativeProperties.osmoticPressure_strictConvexOn": {
+    "en": "In the ideal-solvent colligative-properties model, when R, T, and V are strictly positive, the osmotic pressure is strictly convex as a function of solute mole fraction on the half-open interval [0, 1).",
+    "zh": "在理想溶剂依数性模型中，当 R、T、V 均严格为正时，渗透压作为溶质摩尔分数的函数在半开区间 [0, 1) 上严格凸。"
+  },
+  "ChemPaperLib.Thermodynamics.ColligativeProperties.osmoticPressure_lowerBound": {
+    "en": "In the ideal-solvent colligative-properties model, when R, T, and V are strictly positive and solute mole fraction x is strictly less than 1, the linear van 't Hoff term (R · T / V) · x is ≤ the exact osmotic pressure.",
+    "zh": "在理想溶剂依数性模型中，当 R、T、V 均严格为正且溶质摩尔分数 x 严格小于 1 时，线性范特霍夫项 (R · T / V) · x ≤ 精确渗透压。"
+  },
+  "ChemPaperLib.Thermodynamics.ColligativeProperties.vanTHoff_hasDerivAt": {
+    "en": "In the ideal-solvent colligative-properties model, for strictly positive solvent partial molar volume V, the osmotic pressure parametrized by solute concentration c via x = V · c has derivative R · T at c = 0.",
+    "zh": "在理想溶剂依数性模型中，对严格为正的溶剂偏摩尔体积 V，以溶质浓度 c 通过 x = V · c 参数化的渗透压在 c = 0 处的导数为 R · T。"
+  },
+  "ChemPaperLib.Thermodynamics.ColligativeProperties.vanTHoff_tendsto": {
+    "en": "In the ideal-solvent colligative-properties model, when R, T, and V are strictly positive, the ratio of exact osmotic pressure to concentration(V, x) · R · T tends to 1 as solute mole fraction x approaches 0 from the right.",
+    "zh": "在理想溶剂依数性模型中，当 R、T、V 均严格为正时，精确渗透压与 concentration(V, x) · R · T 的比值在溶质摩尔分数 x 从右侧趋近于 0 时趋于 1。"
+  },
+  "ChemPaperLib.Thermodynamics.ColligativeProperties.boilingEquilibrium_iff": {
+    "en": "In the ideal-solvent colligative-properties model, for strictly positive R, T, and vaporization enthalpy H_v obeying the integrated Gibbs–Helmholtz relation between pure vapor and liquid, liquid–vapor solvent chemical potential equality holds if and only if T equals the boiling-point formula (T₀⁻¹ + (R / H_v) · ln(1 − x))⁻¹.",
+    "zh": "在理想溶剂依数性模型中，对严格为正的 R、T 与汽化焓 H_v 且纯气液相满足积分吉布斯–亥姆霍兹关系时，溶液中溶剂与气相化学势相等当且仅当 T 等于沸点公式 (T₀⁻¹ + (R / H_v) · ln(1 − x))⁻¹。"
+  },
+  "ChemPaperLib.Thermodynamics.ColligativeProperties.freezingEquilibrium_iff": {
+    "en": "In the ideal-solvent colligative-properties model, for strictly positive R, T, and fusion enthalpy H_f obeying the integrated Gibbs–Helmholtz relation between pure solid and liquid, liquid–solid solvent chemical potential equality holds if and only if T equals the freezing-point formula (T₀⁻¹ − (R / H_f) · ln(1 − x))⁻¹.",
+    "zh": "在理想溶剂依数性模型中，对严格为正的 R、T 与熔化焓 H_f 且纯固液相满足积分吉布斯–亥姆霍兹关系时，溶液中溶剂与固相化学势相等当且仅当 T 等于凝固点公式 (T₀⁻¹ − (R / H_f) · ln(1 − x))⁻¹。"
+  },
+  "ChemPaperLib.Thermodynamics.ColligativeProperties.boilingPoint_pos_iff": {
+    "en": "In the ideal-solvent colligative-properties model, the boiling-point expression is strictly positive if and only if the reciprocal-temperature denominator T₀⁻¹ + (R / H_v) · ln(1 − x) is strictly positive.",
+    "zh": "在理想溶剂依数性模型中，沸点表达式严格为正当且仅当倒数温度分母 T₀⁻¹ + (R / H_v) · ln(1 − x) 严格为正。"
+  },
+  "ChemPaperLib.Thermodynamics.ColligativeProperties.boilingEquilibrium_existsUnique_iff": {
+    "en": "In the ideal-solvent colligative-properties model, for strictly positive R and H_v and pure liquid and vapor potentials satisfying the integrated Gibbs–Helmholtz relation at all strictly positive temperatures, a unique strictly positive boiling equilibrium temperature exists if and only if T₀⁻¹ + (R / H_v) · ln(1 − x) is strictly positive.",
+    "zh": "在理想溶剂依数性模型中，对严格为正的 R 与 H_v 以及在一切严格为正温度下满足积分吉布斯–亥姆霍兹关系的纯液相与气相化学势，存在唯一严格为正的沸腾平衡温度当且仅当 T₀⁻¹ + (R / H_v) · ln(1 − x) 严格为正。"
+  },
+  "ChemPaperLib.Thermodynamics.ColligativeProperties.boilingPoint_exact": {
+    "en": "In the ideal-solvent colligative-properties model, for strictly positive R, T₀, and H_v, solute mole fraction x in (0, 1), and strictly positive denominator T₀⁻¹ + (R / H_v) · ln(1 − x), the reciprocal-temperature shift T₀⁻¹ − T_b⁻¹ equals −(R / H_v) · ln(1 − x), is strictly positive, and implies T_b is strictly greater than T₀.",
+    "zh": "在理想溶剂依数性模型中，对严格为正的 R、T₀、H_v、属于 (0, 1) 的溶质摩尔分数 x 以及严格为正的分母 T₀⁻¹ + (R / H_v) · ln(1 − x)，倒数温度偏移 T₀⁻¹ − T_b⁻¹ 等于 −(R / H_v) · ln(1 − x) 且严格为正，从而沸点 T_b 严格大于 T₀。"
+  },
+  "ChemPaperLib.Thermodynamics.ColligativeProperties.freezingPoint_exact": {
+    "en": "In the ideal-solvent colligative-properties model, for strictly positive R, T₀, and H_f and solute mole fraction x in (0, 1), the reciprocal-temperature shift T_f⁻¹ − T₀⁻¹ equals −(R / H_f) · ln(1 − x), is strictly positive, and the freezing point T_f lies in the open interval (0, T₀).",
+    "zh": "在理想溶剂依数性模型中，对严格为正的 R、T₀、H_f 与属于 (0, 1) 的溶质摩尔分数 x，倒数温度偏移 T_f⁻¹ − T₀⁻¹ 等于 −(R / H_f) · ln(1 − x) 且严格为正，凝固点 T_f 落在开区间 (0, T₀) 内。"
+  },
+  "ChemPaperLib.Thermodynamics.ColligativeProperties.freezingEquilibrium_existsUnique": {
+    "en": "In the ideal-solvent colligative-properties model, for strictly positive R, T₀, and H_f, solute mole fraction x in the half-open interval [0, 1), and pure liquid and solid potentials satisfying the integrated Gibbs–Helmholtz relation at all strictly positive temperatures, there exists a unique strictly positive freezing equilibrium temperature.",
+    "zh": "在理想溶剂依数性模型中，对严格为正的 R、T₀、H_f、属于半开区间 [0, 1) 的溶质摩尔分数 x，以及在一切严格为正温度下满足积分吉布斯–亥姆霍兹关系的纯液相与固相化学势，存在唯一的严格为正凝固平衡温度。"
+  },
+  "ChemPaperLib.Thermodynamics.ColligativeProperties.ebullioscopicConstant_pos": {
+    "en": "In the ideal-solvent colligative-properties model, when R, T₀, solvent molar mass M, and vaporization enthalpy H_v are strictly positive, the ebullioscopic constant R · T₀² · M / H_v is strictly positive.",
+    "zh": "在理想溶剂依数性模型中，当 R、T₀、溶剂摩尔质量 M 与汽化焓 H_v 均严格为正时，沸点升高常数 R · T₀² · M / H_v 严格为正。"
+  },
+  "ChemPaperLib.Thermodynamics.ColligativeProperties.cryoscopicConstant_pos": {
+    "en": "In the ideal-solvent colligative-properties model, when R, T₀, solvent molar mass M, and fusion enthalpy H_f are strictly positive, the cryoscopic constant R · T₀² · M / H_f is strictly positive.",
+    "zh": "在理想溶剂依数性模型中，当 R、T₀、溶剂摩尔质量 M 与熔化焓 H_f 均严格为正时，凝固点降低常数 R · T₀² · M / H_f 严格为正。"
+  },
+  "ChemPaperLib.Thermodynamics.ColligativeProperties.boilingElevation_hasDerivAt": {
+    "en": "In the ideal-solvent colligative-properties model, for strictly positive pure boiling point T₀, the boiling-point elevation as a function of molality m has derivative equal to the ebullioscopic constant at m = 0.",
+    "zh": "在理想溶剂依数性模型中，对严格为正的纯溶剂沸点 T₀，沸点升高量作为质量摩尔浓度 m 的函数在 m = 0 处的导数等于沸点升高常数。"
+  },
+  "ChemPaperLib.Thermodynamics.ColligativeProperties.boilingPoint_eventually_pos": {
+    "en": "In the ideal-solvent colligative-properties model, for strictly positive pure boiling point T₀, the boiling point as a function of molality m remains strictly positive on a neighborhood of m = 0.",
+    "zh": "在理想溶剂依数性模型中，对严格为正的纯溶剂沸点 T₀，作为质量摩尔浓度 m 函数的沸点在 m = 0 的某个邻域内保持严格为正。"
+  },
+  "ChemPaperLib.Thermodynamics.ColligativeProperties.boilingElevation_tendsto": {
+    "en": "In the ideal-solvent colligative-properties model, when R, T₀, M, and H_v are strictly positive, the ratio of exact boiling-point elevation to K_b · m tends to 1 as molality m approaches 0 from the right.",
+    "zh": "在理想溶剂依数性模型中，当 R、T₀、M 与 H_v 均严格为正时，精确沸点升高量与 K_b · m 的比值在质量摩尔浓度 m 从右侧趋近于 0 时趋于 1。"
+  },
+  "ChemPaperLib.Thermodynamics.ColligativeProperties.freezingDepression_hasDerivAt": {
+    "en": "In the ideal-solvent colligative-properties model, for strictly positive pure freezing point T₀, the freezing-point depression as a function of molality m has derivative equal to the cryoscopic constant at m = 0.",
+    "zh": "在理想溶剂依数性模型中，对严格为正的纯溶剂凝固点 T₀，凝固点降低量作为质量摩尔浓度 m 的函数在 m = 0 处的导数等于凝固点降低常数。"
+  },
+  "ChemPaperLib.Thermodynamics.ColligativeProperties.freezingDepression_tendsto": {
+    "en": "In the ideal-solvent colligative-properties model, when R, T₀, M, and H_f are strictly positive, the ratio of exact freezing-point depression to K_f · m tends to 1 as molality m approaches 0 from the right.",
+    "zh": "在理想溶剂依数性模型中，当 R、T₀、M 与 H_f 均严格为正时，精确凝固点降低量与 K_f · m 的比值在质量摩尔浓度 m 从右侧趋近于 0 时趋于 1。"
+  },
+  "ChemPaperLib.Thermodynamics.ColligativeProperties.shifts_eq_of_molality_eq": {
+    "en": "In the ideal-solvent colligative-properties model, two non-dissociating solutes with mole fractions x and y in [0, 1) and equal molality in the same solvent of positive molar mass M produce identical osmotic pressure, boiling-point elevation, and freezing-point depression.",
+    "zh": "在理想溶剂依数性模型中，摩尔分数 x 与 y 均位于 [0, 1) 且在同一正摩尔质量 M 溶剂中具有相等质量摩尔浓度的两种不解离溶质，产生完全相同的渗透压、沸点升高量与凝固点降低量。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.sigma_flux_force": {
+    "en": "In the Onsager linear entropy-production model, for any System S with symmetric positive-definite conductance matrix L and any force vector X, the entropy production rate σ(X) equals the sum over channels of flux_i(X) · X_i.",
+    "zh": "在昂萨格线性熵产生模型中，对具有对称正定电导矩阵 L 的任意系统 System S 与任意广义力向量 X，熵产生率 σ(X) 等于各通道通量 flux_i(X) 与广义力 X_i 乘积之和。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.sigma_quadratic": {
+    "en": "In the Onsager linear entropy-production model, for any System S and force vector X, the entropy production rate σ(X) equals the double sum over i and j of L_ij · X_i · X_j.",
+    "zh": "在昂萨格线性熵产生模型中，对任意系统 System S 与广义力向量 X，熵产生率 σ(X) 等于对所有通道 i、j 求和的二次型 ∑_i ∑_j L_ij · X_i · X_j。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.sigma_nonneg": {
+    "en": "In the Onsager linear entropy-production model, for any System S and force vector X, the entropy production rate satisfies σ(X) ≥ 0.",
+    "zh": "在昂萨格线性熵产生模型中，对任意系统 System S 与广义力向量 X，熵产生率满足 σ(X) ≥ 0。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.sigma_pos": {
+    "en": "In the Onsager linear entropy-production model, for any System S and any nonzero force vector X ≠ 0, the entropy production rate σ(X) is strictly positive.",
+    "zh": "在昂萨格线性熵产生模型中，对任意系统 System S 与任意非零广义力向量 X ≠ 0，熵产生率 σ(X) 严格为正。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.sigma_zero_iff": {
+    "en": "In the Onsager linear entropy-production model, for any System S and force vector X, the entropy production rate σ(X) equals 0 if and only if X = 0.",
+    "zh": "在昂萨格线性熵产生模型中，对任意系统 System S 与广义力向量 X，熵产生率 σ(X) 等于 0 当且仅当 X = 0。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.flux_zero_iff": {
+    "en": "In the Onsager linear entropy-production model, for any System S and force vector X, the linear flux vector L · X equals 0 if and only if X = 0.",
+    "zh": "在昂萨格线性熵产生模型中，对任意系统 System S 与广义力向量 X，线性通量向量 L · X 等于 0 当且仅当 X = 0。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.clausius_reversible_iff": {
+    "en": "In the Onsager linear entropy-production model, under ClausiusInequality ModelAssumptions M for a possible finite contact transition whose entropy excess equals the integral of σ(X(t)) over [0, 1] for a continuous force trajectory X, the transition is reversible if and only if X(t) = 0 for all t in [0, 1].",
+    "zh": "在昂萨格线性熵产生模型中，在 ClausiusInequality 的 ModelAssumptions M 下，若某可行有限接触过程的熵盈余等于连续广义力轨迹 X 在 [0, 1] 上对 σ(X(t)) 的积分，则该过程可逆当且仅当对所有 t ∈ [0, 1] 均有 X(t) = 0。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.form_apply": {
+    "en": "In the Onsager linear entropy-production model, evaluating the continuous Onsager bilinear form of System S on force vectors X and Y equals the dot product of X with flux(Y).",
+    "zh": "在昂萨格线性熵产生模型中，系统 System S 的连续昂萨格双线性型作用于广义力向量 X 与 Y 的值等于 X 与通量 flux(Y) 的内积。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.form_symmetric": {
+    "en": "In the Onsager linear entropy-production model, the continuous Onsager bilinear form of System S is symmetric in its two force arguments X and Y.",
+    "zh": "在昂萨格线性熵产生模型中，系统 System S 的连续昂萨格双线性型关于两个广义力自变量 X 与 Y 对称。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.sigma_add": {
+    "en": "In the Onsager linear entropy-production model, for any System S and force vectors X and H, σ(X + H) expands as σ(X) + 2 · (H · flux(X)) + σ(H).",
+    "zh": "在昂萨格线性熵产生模型中，对任意系统 System S 与广义力向量 X、H，熵产生率满足展开式 σ(X + H) = σ(X) + 2 · (H · flux(X)) + σ(H)。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.sigma_strictConvex": {
+    "en": "In the Onsager linear entropy-production model, for any System S, the entropy production rate σ is strictly convex on the entire force space.",
+    "zh": "在昂萨格线性熵产生模型中，对任意系统 System S，熵产生率 σ 在整个广义力空间上严格凸。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.sigma_hasFDerivAt": {
+    "en": "In the Onsager linear entropy-production model, for any System S and force vector X, the Fréchet derivative of σ at X is twice the Onsager bilinear form partially applied to X.",
+    "zh": "在昂萨格线性熵产生模型中，对任意系统 System S 与广义力向量 X，σ 在 X 处的 Fréchet 导数等于昂萨格双线性型在 X 处偏应用的 2 倍。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.sigma_fderiv_apply": {
+    "en": "In the Onsager linear entropy-production model, for any System S and force vectors X and H, the Fréchet derivative of σ at X applied to variation H equals 2 · (H · flux(X)).",
+    "zh": "在昂萨格线性熵产生模型中，对任意系统 System S 与广义力向量 X、H，σ 在 X 处的 Fréchet 导数作用于变分 H 等于 2 · (H · flux(X))。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.flux_hasDerivAt": {
+    "en": "In the Onsager linear entropy-production model, if a time-dependent force curve X(s) has derivative V at time t, then the corresponding flux curve flux(X(s)) has derivative flux(V) at t.",
+    "zh": "在昂萨格线性熵产生模型中，若含时广义力曲线 X(s) 在时刻 t 处导数为 V，则相应通量曲线 flux(X(s)) 在时刻 t 处导数为 flux(V)。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.force_flux_variation": {
+    "en": "In the Onsager linear entropy-production model, if X(s) has derivative V at t, then σ(X(s)) has derivative V · flux(X(t)) + X(t) · flux(V) at t, and each of the force-variation and flux-variation terms equals half the time derivative of σ(X(s)) at t.",
+    "zh": "在昂萨格线性熵产生模型中，若 X(s) 在时刻 t 处导数为 V，则 σ(X(s)) 在 t 处的导数为 V · flux(X(t)) + X(t) · flux(V)，且广义力变分项与通量变分项各自均等于 σ(X(s)) 在 t 处时间导数的一半。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.freeBlock_posDef": {
+    "en": "In the Onsager linear entropy-production model, for any System S and any subset U of free channels, the principal submatrix of L restricted to U is positive definite.",
+    "zh": "在昂萨格线性熵产生模型中，对任意系统 System S 与任意自由通道子集 U，电导矩阵 L 限制在 U 上的主子矩阵是正定的。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.stationary_iff_block": {
+    "en": "In the Onsager linear entropy-production model, a force vector X is stationary on free channels U (all free fluxes vanish) if and only if the free-block matrix applied to X_U equals minus the boundary-block matrix applied to the clamped forces outside U.",
+    "zh": "在昂萨格线性熵产生模型中，广义力向量 X 在自由通道 U 上定态（所有自由通量为零）当且仅当自由块矩阵作用于 X_U 等于负的边界块矩阵作用于 U 外固定广义力。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.stationary_excess": {
+    "en": "In the Onsager linear entropy-production model, if X is stationary on free channels U and Y agrees with X on all clamped channels outside U, then σ(Y) equals σ(X) + σ(Y − X).",
+    "zh": "在昂萨格线性熵产生模型中，若 X 在自由通道 U 上定态且 Y 在 U 外所有固定通道上与 X 相同，则 σ(Y) = σ(X) + σ(Y − X)。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.stationary_strict_minimum": {
+    "en": "In the Onsager linear entropy-production model, if X is stationary on free channels U and Y ≠ X agrees with X on all clamped channels outside U, then σ(X) is strictly less than σ(Y).",
+    "zh": "在昂萨格线性熵产生模型中，若 X 在自由通道 U 上定态且 Y ≠ X 在 U 外所有固定通道上与 X 相同，则 σ(X) 严格小于 σ(Y)。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.existsUnique_stationary": {
+    "en": "In the Onsager linear entropy-production model, for any System S, free channel set U, and prescribed boundary forces B, there exists a unique force vector X matching B outside U that is stationary on U.",
+    "zh": "在昂萨格线性熵产生模型中，对任意系统 System S、自由通道集合 U 与给定边界广义力 B，存在唯一在 U 外与 B 一致且在 U 上定态的广义力向量 X。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.minimum_iff_stationary": {
+    "en": "In the Onsager linear entropy-production model, for any force vector X compatible with prescribed boundary forces B outside U, X minimizes σ over all B-compatible force vectors Y if and only if X is stationary on U.",
+    "zh": "在昂萨格线性熵产生模型中，对任意在 U 外与给定边界广义力 B 相容的广义力向量 X，X 在所有与 B 相容的广义力向量 Y 中极小化 σ 当且仅当 X 在 U 上定态。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.existsUnique_minimum": {
+    "en": "In the Onsager linear entropy-production model, for any System S, free channel set U, and prescribed boundary forces B, there exists a unique B-compatible force vector X minimizing the entropy production rate σ.",
+    "zh": "在昂萨格线性熵产生模型中，对任意系统 System S、自由通道集合 U 与给定边界广义力 B，存在唯一与 B 相容并使熵产生率 σ 取最小值的广义力向量 X。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.relaxation_decay": {
+    "en": "In the Onsager linear entropy-production model, when clamped forces have zero velocity outside U and free forces evolve as −M times the free flux J for a positive-definite mobility matrix M, σ(X(s)) has derivative −2 · (J · M · J) ≤ 0 at t, which equals 0 if and only if J = 0.",
+    "zh": "在昂萨格线性熵产生模型中，当 U 外固定广义力的变化率为零且自由广义力按正定迁移率矩阵 M 满足 −M 乘以自由通量 J 演化时，σ(X(s)) 在时刻 t 处导数为 −2 · (J · M · J) ≤ 0，且该导数为 0 当且仅当 J = 0。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.freeFlux_zero_iff_stationary_state": {
+    "en": "In the Onsager linear entropy-production model, if X and the stationary state Z are both compatible with prescribed boundary forces B outside U, then the free-channel flux of X vanishes if and only if X = Z.",
+    "zh": "在昂萨格线性熵产生模型中，若 X 与定态 Z 在 U 外均与给定边界广义力 B 相容，则 X 的自由通道通量为零当且仅当 X = Z。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.steadyField_boundary": {
+    "en": "In the one-dimensional linear entropy-production field model, for strictly positive domain length ℓ, the affine steady field a + ((b − a) / ℓ) · x takes value a at 0 and value b at ℓ.",
+    "zh": "在一维线性熵产生场模型中，对严格为正的区间长度 ℓ，仿射定态场 a + ((b − a) / ℓ) · x 在 0 处取值为 a，在 ℓ 处取值为 b。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.steadyField_stationary": {
+    "en": "In the one-dimensional linear entropy-production field model, for strictly positive length ℓ, the affine steady field has constant flux −κ · (b − a) / ℓ on [0, ℓ] and zero gradient derivative at every interior point of (0, ℓ).",
+    "zh": "在一维线性熵产生场模型中，对严格为正的区间长度 ℓ，仿射定态场在 [0, ℓ] 上具有恒定通量 −κ · (b − a) / ℓ，且在开区间 (0, ℓ) 内每一点的梯度导数均为 0。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.stationary_field_unique": {
+    "en": "In the one-dimensional linear entropy-production field model, for strictly positive length ℓ, any continuously differentiable profile u on [0, ℓ] with endpoint values u(0) = a and u(ℓ) = b whose gradient has zero derivative on (0, ℓ) coincides with the affine steady field on [0, ℓ].",
+    "zh": "在一维线性熵产生场模型中，对严格为正的区间长度 ℓ，任意在 [0, ℓ] 上一阶连续可微、满足端值 u(0) = a 与 u(ℓ) = b 且梯度在 (0, ℓ) 上导数为 0 的分布 u 在 [0, ℓ] 上与仿射定态场一致。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.field_variation": {
+    "en": "In the one-dimensional linear entropy-production field model, for strictly positive length ℓ and any C¹ perturbation η on [0, ℓ], the field entropy production of steadyField + η equals the steady-field production plus 2 · κ times the integral of ((b − a) / ℓ) · gradient(η) plus the field production of η.",
+    "zh": "在一维线性熵产生场模型中，对严格为正的区间长度 ℓ 与 [0, ℓ] 上任意 C¹ 扰动 η，steadyField + η 的场熵产生等于定态场熵产生加上 2 · κ 倍 ((b − a) / ℓ) · gradient(η) 的积分再加上 η 的场熵产生。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.field_cross_term_zero": {
+    "en": "In the one-dimensional linear entropy-production field model, for strictly positive length ℓ and any C¹ perturbation η on [0, ℓ] vanishing at both endpoints 0 and ℓ, the cross-term integral of ((b − a) / ℓ) · gradient(η) over [0, ℓ] equals 0.",
+    "zh": "在一维线性熵产生场模型中，对严格为正的区间长度 ℓ 与在两端点 0 和 ℓ 均取零的 [0, ℓ] 上任意 C¹ 扰动 η，交叉项 ((b − a) / ℓ) · gradient(η) 在 [0, ℓ] 上的积分等于 0。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.field_strict_minimum": {
+    "en": "In the one-dimensional linear entropy-production field model, for strictly positive length ℓ and transport coefficient κ, any C¹ profile u on [0, ℓ] with u(0) = a and u(ℓ) = b that differs from the affine steady field on [0, ℓ] has strictly larger field entropy production.",
+    "zh": "在一维线性熵产生场模型中，对严格为正的区间长度 ℓ 与输运系数 κ，任意在 [0, ℓ] 上满足 u(0) = a、u(ℓ) = b 且在 [0, ℓ] 上不与仿射定态场重合的 C¹ 分布 u 具有严格更大的场熵产生。"
+  },
+  "ChemPaperLib.Thermodynamics.EntropyProduction.field_minimum": {
+    "en": "In the one-dimensional linear entropy-production field model, for strictly positive length ℓ and transport coefficient κ, every C¹ profile u on [0, ℓ] with u(0) = a and u(ℓ) = b has field entropy production ≥ that of the affine steady field, with equality if and only if u coincides with the affine steady field on [0, ℓ].",
+    "zh": "在一维线性熵产生场模型中，对严格为正的区间长度 ℓ 与输运系数 κ，[0, ℓ] 上每个满足 u(0) = a、u(ℓ) = b 的 C¹ 分布 u 的场熵产生均 ≥ 仿射定态场的熵产生，且取等号当且仅当 u 在 [0, ℓ] 上与仿射定态场一致。"
+  },
+  "ChemPaperLib.Thermodynamics.MaxwellConstruction.area_eq_gibbs_sub": {
+    "en": "In the Maxwell equal-area construction model, for any isotherm Loop on [a, b] and any volumes a ≤ x ≤ y ≤ b and pressure q, the signed area ∫_x^y (p(v) − q) dv equals the molar Gibbs energy difference gibbs(f, q, x) − gibbs(f, q, y).",
+    "zh": "在麦克斯韦等面积构造模型中，对 [a, b] 上的任意等温线环 Loop、满足 a ≤ x ≤ y ≤ b 的任意体积以及压强 q，有符号面积 ∫_x^y (p(v) − q) dv 等于摩尔吉布斯自由能差 gibbs(f, q, x) − gibbs(f, q, y)。"
+  },
+  "ChemPaperLib.Thermodynamics.MaxwellConstruction.spinodal_pressure_lt": {
+    "en": "In the Maxwell equal-area construction model, for any isotherm Loop with spinodal volumes s and t, the lower spinodal pressure p(s) is strictly less than the upper spinodal pressure p(t).",
+    "zh": "在麦克斯韦等面积构造模型中，对具有旋节体积 s 与 t 的任意等温线环 Loop，下旋节压强 p(s) 严格小于上旋节压强 p(t)。"
+  },
+  "ChemPaperLib.Thermodynamics.MaxwellConstruction.branch_roots": {
+    "en": "In the Maxwell equal-area construction model, for any isotherm Loop and any pressure q in the closed spinodal interval [p(s), p(t)], the three branch inverse values form a ThreeRoots triple on the liquid, unstable, and vapor branches at pressure q.",
+    "zh": "在麦克斯韦等面积构造模型中，对任意等温线环 Loop 与闭旋节压强区间 [p(s), p(t)] 内的任意压强 q，三个分支反函数值构成压强 q 处分别位于液相、不稳定与气相分支上的三根组 ThreeRoots。"
+  },
+  "ChemPaperLib.Thermodynamics.MaxwellConstruction.phi_eq_gibbs_sub": {
+    "en": "In the Maxwell equal-area construction model, for any isotherm Loop and any pressure q in [p(s), p(t)], the signed area function phi(q) between the liquid and vapor roots equals the liquid molar Gibbs energy minus the vapor molar Gibbs energy at q.",
+    "zh": "在麦克斯韦等面积构造模型中，对任意等温线环 Loop 与 [p(s), p(t)] 内的任意压强 q，液相根与气相根之间的有符号面积函数 phi(q) 等于压强 q 处的液相摩尔吉布斯自由能减去气相摩尔吉布斯自由能。"
+  },
+  "ChemPaperLib.Thermodynamics.MaxwellConstruction.phi_strictAntiOn": {
+    "en": "In the Maxwell equal-area construction model, for any isotherm Loop, the signed area function phi is strictly decreasing on the closed spinodal pressure interval [p(s), p(t)].",
+    "zh": "在麦克斯韦等面积构造模型中，对任意等温线环 Loop，有符号面积函数 phi 在闭旋节压强区间 [p(s), p(t)] 上严格单调递减。"
+  },
+  "ChemPaperLib.Thermodynamics.MaxwellConstruction.phi_continuousOn": {
+    "en": "In the Maxwell equal-area construction model, for any isotherm Loop, the signed area function phi is continuous on the closed spinodal pressure interval [p(s), p(t)].",
+    "zh": "在麦克斯韦等面积构造模型中，对任意等温线环 Loop，有符号面积函数 phi 在闭旋节压强区间 [p(s), p(t)] 上连续。"
+  },
+  "ChemPaperLib.Thermodynamics.MaxwellConstruction.roots_strictly_bracket_spinodals": {
+    "en": "In the Maxwell equal-area construction model, for any ThreeRoots triple (l, m, g) at a pressure q in the open spinodal interval (p(s), p(t)), the roots strictly interleave the spinodal volumes as l strictly less than s, s strictly less than m, m strictly less than t, and t strictly less than g.",
+    "zh": "在麦克斯韦等面积构造模型中，对开旋节压强区间 (p(s), p(t)) 内压强 q 处的任意三根组 ThreeRoots (l, m, g)，三个根与旋节体积严格交错排列：l 严格小于 s、s 严格小于 m、m 严格小于 t 且 t 严格小于 g。"
+  },
+  "ChemPaperLib.Thermodynamics.MaxwellConstruction.equalArea_iff_equalGibbs": {
+    "en": "In the Maxwell equal-area construction model, for any isotherm Loop and ThreeRoots triple (l, m, g) at pressure q, the signed area from l to g equals 0 if and only if the liquid and vapor molar Gibbs energies at l and g are equal.",
+    "zh": "在麦克斯韦等面积构造模型中，对任意等温线环 Loop 与压强 q 处的三根组 ThreeRoots (l, m, g)，从 l 到 g 的有符号面积等于 0 当且仅当液相根 l 与气相根 g 处的摩尔吉布斯自由能相等。"
+  },
+  "ChemPaperLib.Thermodynamics.MaxwellConstruction.equalGibbs_iff_supportingTangent": {
+    "en": "In the Maxwell equal-area construction model, for any isotherm Loop and ThreeRoots triple (l, m, g) at pressure q, equality of molar Gibbs energies at l and g holds if and only if the line of slope −q through (l, f(l)) is a common SupportingTangent to the Helmholtz curve f at l and g across [a, b].",
+    "zh": "在麦克斯韦等面积构造模型中，对任意等温线环 Loop 与压强 q 处的三根组 ThreeRoots (l, m, g)，l 与 g 处摩尔吉布斯自由能相等当且仅当过 (l, f(l)) 且斜率为 −q 的直线是在整个 [a, b] 上支撑亥姆霍兹曲线 f 并切于 l 与 g 的公共支撑切线 SupportingTangent。"
+  },
+  "ChemPaperLib.Thermodynamics.MaxwellConstruction.equal_lobes_iff": {
+    "en": "In the Maxwell equal-area construction model, for any isotherm Loop and ThreeRoots triple (l, m, g) at pressure q, the lower lobe integral ∫_l^m (q − p(v)) dv equals the upper lobe integral ∫_m^g (p(v) − q) dv if and only if the total signed area from l to g equals 0.",
+    "zh": "在麦克斯韦等面积构造模型中，对任意等温线环 Loop 与压强 q 处的三根组 ThreeRoots (l, m, g)，下叶积分 ∫_l^m (q − p(v)) dv 等于上叶积分 ∫_m^g (p(v) − q) dv 当且仅当从 l 到 g 的总有符号面积等于 0。"
+  },
+  "ChemPaperLib.Thermodynamics.MaxwellConstruction.lobe_areas_pos": {
+    "en": "In the Maxwell equal-area construction model, for any isotherm Loop and ThreeRoots triple (l, m, g) at a pressure q in the open spinodal interval (p(s), p(t)), both the lower lobe integral ∫_l^m (q − p(v)) dv and the upper lobe integral ∫_m^g (p(v) − q) dv are strictly positive.",
+    "zh": "在麦克斯韦等面积构造模型中，对任意等温线环 Loop 与开旋节压强区间 (p(s), p(t)) 内压强 q 处的三根组 ThreeRoots (l, m, g)，下叶积分 ∫_l^m (q − p(v)) dv 与上叶积分 ∫_m^g (p(v) − q) dv 均严格为正。"
+  },
+  "ChemPaperLib.Thermodynamics.MaxwellConstruction.phi_endpoint_signs": {
+    "en": "In the Maxwell equal-area construction model, for any isotherm Loop, the signed area function phi is strictly positive at the lower spinodal pressure p(s) and strictly negative at the upper spinodal pressure p(t).",
+    "zh": "在麦克斯韦等面积构造模型中，对任意等温线环 Loop，有符号面积函数 phi 在下旋节压强 p(s) 处严格为正，在上旋节压强 p(t) 处严格为负。"
+  },
+  "ChemPaperLib.Thermodynamics.MaxwellConstruction.existsUnique_coexistence": {
+    "en": "In the Maxwell equal-area construction model, for any isotherm Loop, there exists a unique coexistence pressure q in the open spinodal interval (p(s), p(t)) where phi(q) = 0.",
+    "zh": "在麦克斯韦等面积构造模型中，对任意等温线环 Loop，在开旋节压强区间 (p(s), p(t)) 内存在唯一的共存压强 q 满足 phi(q) = 0。"
+  },
+  "ChemPaperLib.Thermodynamics.MaxwellConstruction.phi_near_spinodals": {
+    "en": "In the Maxwell equal-area construction model, for any isotherm Loop, the signed area function phi is strictly positive for all q in (p(s), p(t)) sufficiently close to p(s) and strictly negative for all q in (p(s), p(t)) sufficiently close to p(t).",
+    "zh": "在麦克斯韦等面积构造模型中，对任意等温线环 Loop，有符号面积函数 phi 在 (p(s), p(t)) 内充分接近 p(s) 处恒严格为正，在充分接近 p(t) 处恒严格为负。"
+  },
+  "ChemPaperLib.Thermodynamics.MaxwellConstruction.existsUnique_equal_lobes": {
+    "en": "In the Maxwell equal-area construction model, for any isotherm Loop, there exists a unique real pressure q admitting a ThreeRoots triple (l, m, g) whose lower and upper lobe areas are equal.",
+    "zh": "在麦克斯韦等面积构造模型中，对任意等温线环 Loop，存在唯一实压强 q 使得存在下叶与上叶面积相等的三根组 ThreeRoots (l, m, g)。"
+  },
+  "ChemPaperLib.Thermodynamics.MaxwellConstruction.example_subcritical": {
+    "en": "For the subcritical van der Waals isotherm witness in the Maxwell construction model (a = 361, b = 36/19, R = 1, T = 50), the temperature 50 is strictly positive and strictly below the critical temperature T_c at critical volume 3 · (36/19).",
+    "zh": "对麦克斯韦构造模型中的亚临界范德华等温线实例（a = 361，b = 36/19，R = 1，T = 50），温度 50 严格为正且严格低于临界体积 3 · (36/19) 对应的临界温度 T_c。"
+  },
+  "ChemPaperLib.Thermodynamics.MaxwellConstruction.example_helmholtz_deriv": {
+    "en": "For the subcritical van der Waals isotherm witness in the Maxwell construction model, at every molar volume x strictly greater than 36/19, the example molar Helmholtz energy has derivative equal to minus the example pressure at x.",
+    "zh": "对麦克斯韦构造模型中的亚临界范德华等温线实例，对任意严格大于 36/19 的摩尔体积 x，该实例的摩尔亥姆霍兹自由能在 x 处的导数等于负的实例压强。"
+  },
+  "ChemPaperLib.Thermodynamics.MaxwellConstruction.example_spinodal_signs": {
+    "en": "For the subcritical van der Waals isotherm witness in the Maxwell construction model, the pressure derivative is strictly negative on (36/19, 4), vanishes at 4, is strictly positive on (4, 9), vanishes at 9, and is strictly negative on (9, ∞).",
+    "zh": "对麦克斯韦构造模型中的亚临界范德华等温线实例，压强导数在 (36/19, 4) 上严格为负、在 4 处为零、在 (4, 9) 上严格为正、在 9 处为零、在 (9, ∞) 上严格为负。"
+  },
+  "ChemPaperLib.Thermodynamics.MaxwellConstruction.example_compressibility_signs": {
+    "en": "For the subcritical van der Waals isotherm witness in the Maxwell construction model, the isothermal compressibility −1 / (v · dp/dv) is strictly positive on (36/19, 4), strictly negative on (4, 9), and strictly positive on (9, ∞).",
+    "zh": "对麦克斯韦构造模型中的亚临界范德华等温线实例，等温压缩系数 −1 / (v · dp/dv) 在 (36/19, 4) 上严格为正、在 (4, 9) 上严格为负、在 (9, ∞) 上严格为正。"
+  },
+  "ChemPaperLib.Thermodynamics.MaxwellConstruction.example_stable_unstable_branches": {
+    "en": "For the subcritical van der Waals isotherm witness in the Maxwell construction model, the example pressure is strictly decreasing on (36/19, 4], strictly increasing on [4, 9], and strictly decreasing on [9, ∞).",
+    "zh": "对麦克斯韦构造模型中的亚临界范德华等温线实例，实例压强在 (36/19, 4] 上严格单调递减、在 [4, 9] 上严格单调递增、在 [9, ∞) 上严格单调递减。"
+  },
+  "ChemPaperLib.Thermodynamics.MaxwellConstruction.example_loop": {
+    "en": "For the subcritical van der Waals isotherm witness in the Maxwell construction model, any volume endpoints a and b satisfying 36/19 strictly less than a ≤ 2 and 100 ≤ b define a valid Loop with spinodals at 4 and 9.",
+    "zh": "对麦克斯韦构造模型中的亚临界范德华等温线实例，任意满足 36/19 严格小于 a ≤ 2 且 100 ≤ b 的体积端点 a 与 b 均构成旋节位于 4 与 9 处的有效等温线环 Loop。"
+  },
+  "ChemPaperLib.Thermodynamics.MaxwellConstruction.example_unique_coexistence": {
+    "en": "For the subcritical van der Waals isotherm witness in the Maxwell construction model on volume interval [2, 100], there exists a unique coexistence pressure q in the open interval (examplePressure(4), examplePressure(9)) where phi(q) = 0.",
+    "zh": "对麦克斯韦构造模型中体积区间 [2, 100] 上的亚临界范德华等温线实例，在开区间 (examplePressure(4), examplePressure(9)) 内存在唯一的共存压强 q 满足 phi(q) = 0。"
+  },
+  "ChemPaperLib.Thermodynamics.MaxwellConstruction.example_global_gibbs_minima": {
+    "en": "For the subcritical van der Waals isotherm witness in the Maxwell construction model, at the coexistence pressure q in (examplePressure(4), examplePressure(9)) with phi(q) = 0, the liquid and vapor roots have equal molar Gibbs energy and minimize molar Gibbs energy over all physical volumes strictly greater than 36/19.",
+    "zh": "对麦克斯韦构造模型中的亚临界范德华等温线实例，在 (examplePressure(4), examplePressure(9)) 内满足 phi(q) = 0 的共存压强 q 处，液相根与气相根具有相等的摩尔吉布斯自由能，并在所有严格大于 36/19 的物理体积上取全局最小值。"
+  },
+  "ChemPaperLib.Thermodynamics.VirialExpansion.compressibility_pressure_eq": {
+    "en": "In the virial expansion model, when R · T ≠ 0, molar density ρ ≠ 0, and b · ρ is strictly less than 1, the compressibility factor p · V / (R · T) of the van der Waals equation of state at V = 1 / ρ equals 1 / (1 − b · ρ) − (a / (R · T)) · ρ.",
+    "zh": "在维里展开模型中，当 R · T ≠ 0、摩尔密度 ρ ≠ 0 且 b · ρ 严格小于 1 时，范德华状态方程在 V = 1 / ρ 处的压缩因子 p · V / (R · T) 等于 1 / (1 − b · ρ) − (a / (R · T)) · ρ。"
+  },
+  "ChemPaperLib.Thermodynamics.VirialExpansion.vdwZ_zero": {
+    "en": "In the virial expansion model, the density-form van der Waals compressibility factor equals 1 at zero density ρ = 0.",
+    "zh": "在维里展开模型中，密度形式的范德华压缩因子在零密度 ρ = 0 处等于 1。"
+  },
+  "ChemPaperLib.Thermodynamics.VirialExpansion.vdwRemainder_eq": {
+    "en": "In the virial expansion model, whenever b · ρ is strictly less than 1, subtracting the ideal and second-virial terms 1 + B₂ · ρ from the van der Waals compressibility factor leaves the exact remainder b² · ρ² / (1 − b · ρ).",
+    "zh": "在维里展开模型中，只要 b · ρ 严格小于 1，范德华压缩因子减去理想项与第二维里项 1 + B₂ · ρ 后的精确余项等于 b² · ρ² / (1 − b · ρ)。"
+  },
+  "ChemPaperLib.Thermodynamics.VirialExpansion.vdwTail_hasSum": {
+    "en": "In the virial expansion model, whenever 0 ≤ b · ρ and b · ρ is strictly less than 1, the infinite series of b^(n+2) · ρ^(n+2) over n ≥ 0 sums to the van der Waals first-order truncation remainder vdwZ − (1 + B₂ · ρ).",
+    "zh": "在维里展开模型中，只要 0 ≤ b · ρ 且 b · ρ 严格小于 1，对所有自然数 n 的级数 ∑ b^(n+2) · ρ^(n+2) 收敛于范德华一阶截断余项 vdwZ − (1 + B₂ · ρ)。"
+  },
+  "ChemPaperLib.Thermodynamics.VirialExpansion.vdwExpansion": {
+    "en": "In the virial expansion model, whenever 0 ≤ b · ρ and b · ρ is strictly less than 1, the van der Waals compressibility factor equals 1 + B₂ · ρ plus the infinite sum of b^(n+2) · ρ^(n+2).",
+    "zh": "在维里展开模型中，只要 0 ≤ b · ρ 且 b · ρ 严格小于 1，范德华压缩因子等于 1 + B₂ · ρ 加上无穷级数 ∑ b^(n+2) · ρ^(n+2)。"
+  },
+  "ChemPaperLib.Thermodynamics.VirialExpansion.vdwSecond_at_boyle": {
+    "en": "In the virial expansion model, under VanDerWaals ModelAssumptions on a, b, and R, the van der Waals second virial coefficient vanishes at the Boyle temperature a / (R · b).",
+    "zh": "在维里展开模型中，在参数 a、b、R 满足 VanDerWaals 的 ModelAssumptions 前提下，范德华第二维里系数在玻意耳温度 a / (R · b) 处为零。"
+  },
+  "ChemPaperLib.Thermodynamics.VirialExpansion.vdwSecond_sign": {
+    "en": "In the virial expansion model, under VanDerWaals ModelAssumptions on a, b, and R and strictly positive temperature T, the van der Waals second virial coefficient is strictly negative if and only if T is strictly below the Boyle temperature, and strictly positive if and only if T is strictly above the Boyle temperature.",
+    "zh": "在维里展开模型中，在参数 a、b、R 满足 VanDerWaals 的 ModelAssumptions 且温度 T 严格为正时，范德华第二维里系数严格为负当且仅当 T 严格低于玻意耳温度，严格为正当且仅当 T 严格高于玻意耳温度。"
+  },
+  "ChemPaperLib.Thermodynamics.VirialExpansion.vdwAbsRemainder_eq": {
+    "en": "In the virial expansion model, whenever b · ρ is strictly less than 1, the absolute value of the van der Waals first-order truncation remainder equals b² · ρ² / (1 − b · ρ).",
+    "zh": "在维里展开模型中，只要 b · ρ 严格小于 1，范德华一阶截断余项的绝对值等于 b² · ρ² / (1 − b · ρ)。"
+  },
+  "ChemPaperLib.Thermodynamics.VirialExpansion.vdwAbsRemainder_bound": {
+    "en": "In the virial expansion model, whenever b · ρ ≤ θ and θ is strictly less than 1, the absolute van der Waals first-order truncation remainder is ≤ (b² / (1 − θ)) · ρ².",
+    "zh": "在维里展开模型中，只要 b · ρ ≤ θ 且 θ 严格小于 1，范德华一阶截断余项的绝对值 ≤ (b² / (1 − θ)) · ρ²。"
+  },
+  "ChemPaperLib.Thermodynamics.VirialExpansion.vdwRemainder_gt_quadratic": {
+    "en": "In the virial expansion model, whenever b · ρ is strictly between 0 and 1, the third-virial quadratic term b² · ρ² is strictly less than the full van der Waals first-order truncation remainder.",
+    "zh": "在维里展开模型中，只要 b · ρ 严格介于 0 与 1 之间，第三维里二次项 b² · ρ² 严格小于完整的范德华一阶截断余项。"
+  },
+  "ChemPaperLib.Thermodynamics.VirialExpansion.vdwFirstOrder_error": {
+    "en": "In the virial expansion model, as density ρ approaches 0, the van der Waals first-order truncation error vdwZ(ρ) − (1 + B₂ · ρ) is big-O of ρ².",
+    "zh": "在维里展开模型中，当密度 ρ 趋近于 0 时，范德华一阶截断误差 vdwZ(ρ) − (1 + B₂ · ρ) 为 ρ² 的大 O 阶。"
+  },
+  "ChemPaperLib.Thermodynamics.VirialExpansion.vdwCubicRemainder": {
+    "en": "In the virial expansion model, as density ρ approaches 0, the van der Waals second-order truncation error vdwZ(ρ) − (1 + B₂ · ρ + b² · ρ²) is big-O of ρ³.",
+    "zh": "在维里展开模型中，当密度 ρ 趋近于 0 时，范德华二阶截断误差 vdwZ(ρ) − (1 + B₂ · ρ + b² · ρ²) 为 ρ³ 的大 O 阶。"
+  },
+  "ChemPaperLib.Thermodynamics.VirialExpansion.vdwAbsRemainder_limit": {
+    "en": "In the virial expansion model, as nonzero density ρ approaches 0, the ratio of the absolute van der Waals first-order truncation remainder to ρ² tends to the third virial coefficient b².",
+    "zh": "在维里展开模型中，当非零密度 ρ 趋近于 0 时，范德华一阶截断余项绝对值与 ρ² 的比值趋于第三维里系数 b²。"
+  },
+  "ChemPaperLib.Thermodynamics.VirialExpansion.remainder_le_of_nonpositive_tail": {
+    "en": "In the virial expansion model, if density ρ ≥ 0 and a convergent tail series ∑ c_n · ρ^(n+3) with all coefficients c_n ≤ 0 sums to z − (1 + B · ρ + C · ρ²), then z − (1 + B · ρ) ≤ C · ρ².",
+    "zh": "在维里展开模型中，若密度 ρ ≥ 0 且系数均满足 c_n ≤ 0 的收敛尾级数 ∑ c_n · ρ^(n+3) 的和等于 z − (1 + B · ρ + C · ρ²)，则有 z − (1 + B · ρ) ≤ C · ρ²。"
+  },
+  "ChemPaperLib.Thermodynamics.VirialExpansion.mayer_nonpos": {
+    "en": "In the virial expansion model, for nonnegative inverse thermal energy β ≥ 0 and nonnegative pair potential value v ≥ 0, the Mayer f-function exp(−β · v) − 1 is ≤ 0.",
+    "zh": "在维里展开模型中，对非负倒数热能 β ≥ 0 与非负对势值 v ≥ 0，迈耶函数 exp(−β · v) − 1 ≤ 0。"
+  },
+  "ChemPaperLib.Thermodynamics.VirialExpansion.pairSecond_nonneg": {
+    "en": "In the virial expansion model, for nonnegative inverse thermal energy β ≥ 0 and any pair potential u that is nonnegative for all r ≥ 0, the radial Mayer second virial coefficient pairSecond(β, u) is ≥ 0.",
+    "zh": "在维里展开模型中，对非负倒数热能 β ≥ 0 与对所有 r ≥ 0 均非负的任意对势 u，径向迈耶第二维里系数 pairSecond(β, u) ≥ 0。"
+  },
+  "ChemPaperLib.Thermodynamics.VirialExpansion.pairSecond_mono": {
+    "en": "In the virial expansion model, for nonnegative inverse thermal energy β ≥ 0 and two pair potentials u and v with integrable weighted Mayer functions on [0, ∞), if u(r) ≤ v(r) for all r ≥ 0, then pairSecond(β, u) ≤ pairSecond(β, v).",
+    "zh": "在维里展开模型中，对非负倒数热能 β ≥ 0 以及加权迈耶函数在 [0, ∞) 上均可积的两个对势 u 与 v，若对所有 r ≥ 0 均有 u(r) ≤ v(r)，则 pairSecond(β, u) ≤ pairSecond(β, v)。"
+  },
+  "ChemPaperLib.Thermodynamics.VirialExpansion.hardSphere_second": {
+    "en": "In the virial expansion model, for any nonnegative hard-sphere diameter σ ≥ 0, the radial Mayer second virial coefficient equals (2 · π / 3) · σ³, which equals 4 times the molecular volume.",
+    "zh": "在维里展开模型中，对任意非负硬球直径 σ ≥ 0，径向迈耶第二维里系数等于 (2 · π / 3) · σ³，即等于单个分子体积的 4 倍。"
+  },
+  "ChemPaperLib.Thermodynamics.VirialExpansion.squareWell_second": {
+    "en": "In the virial expansion model, for hard-core diameter σ ≥ 0, well-width ratio λ ≥ 1, inverse thermal energy β, and well depth ε, the square-well second virial coefficient equals (2 · π / 3) · σ³ · (1 − (λ³ − 1) · (exp(β · ε) − 1)).",
+    "zh": "在维里展开模型中，对硬核直径 σ ≥ 0、势阱宽度比 λ ≥ 1、倒数热能 β 与势阱深度 ε，方阱势第二维里系数等于 (2 · π / 3) · σ³ · (1 − (λ³ − 1) · (exp(β · ε) − 1))。"
+  },
+  "ChemPaperLib.Thermodynamics.VirialExpansion.squareWell_strictMono": {
+    "en": "In the virial expansion model, for strictly positive σ, ε, and k with λ strictly greater than 1, the square-well second virial coefficient is strictly increasing as a function of temperature T on (0, ∞).",
+    "zh": "在维里展开模型中，当 σ、ε、k 均严格为正且 λ 严格大于 1 时，方阱势第二维里系数作为温度 T 的函数在开区间 (0, ∞) 上严格单调递增。"
+  },
+  "ChemPaperLib.Thermodynamics.VirialExpansion.squareWell_boyle_unique": {
+    "en": "In the virial expansion model, for strictly positive σ, ε, and k with λ strictly greater than 1, the square-well Boyle temperature ε / (k · ln(1 + 1 / (λ³ − 1))) is strictly positive and is the unique strictly positive temperature at which the square-well second virial coefficient equals 0.",
+    "zh": "在维里展开模型中，当 σ、ε、k 均严格为正且 λ 严格大于 1 时，方阱势玻意耳温度 ε / (k · ln(1 + 1 / (λ³ − 1))) 严格为正，且是方阱势第二维里系数等于 0 的唯一严格正温度。"
+  },
+  "ChemPaperLib.Thermodynamics.VirialExpansion.density_taylor": {
+    "en": "In the virial expansion model, for any compressibility factor Z(ρ) that is twice continuously differentiable at ρ = 0 with Z(0) = 1, Z'(0) = B, and Z''(0) = 2 · C, the remainder Z(ρ) − (1 + B · ρ + C · ρ²) is little-o of ρ² as ρ approaches 0.",
+    "zh": "在维里展开模型中，对在 ρ = 0 处二阶连续可微且满足 Z(0) = 1、Z'(0) = B 与 Z''(0) = 2 · C 的任意压缩因子 Z(ρ)，当 ρ 趋近于 0 时，余项 Z(ρ) − (1 + B · ρ + C · ρ²) 为 ρ² 的小 o 阶。"
+  },
+  "ChemPaperLib.Thermodynamics.VirialExpansion.density_firstOrder_error": {
+    "en": "In the virial expansion model, for any compressibility factor Z(ρ) that is twice continuously differentiable at ρ = 0 with Z(0) = 1, Z'(0) = B, and Z''(0) = 2 · C, the first-order remainder Z(ρ) − (1 + B · ρ) is big-O of ρ² as ρ approaches 0.",
+    "zh": "在维里展开模型中，对在 ρ = 0 处二阶连续可微且满足 Z(0) = 1、Z'(0) = B 与 Z''(0) = 2 · C 的任意压缩因子 Z(ρ)，当 ρ 趋近于 0 时，一阶截断余项 Z(ρ) − (1 + B · ρ) 为 ρ² 的大 O 阶。"
+  },
+  "ChemPaperLib.Thermodynamics.VirialExpansion.density_absRemainder_limit": {
+    "en": "In the virial expansion model, for any compressibility factor Z(ρ) that is twice continuously differentiable at ρ = 0 with Z(0) = 1, Z'(0) = B, and Z''(0) = 2 · C, the ratio |Z(ρ) − (1 + B · ρ)| / ρ² tends to |C| as nonzero ρ approaches 0.",
+    "zh": "在维里展开模型中，对在 ρ = 0 处二阶连续可微且满足 Z(0) = 1、Z'(0) = B 与 Z''(0) = 2 · C 的任意压缩因子 Z(ρ)，当非零 ρ 趋近于 0 时，比值 |Z(ρ) − (1 + B · ρ)| / ρ² 趋于 |C|。"
+  }
+}

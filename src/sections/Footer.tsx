@@ -1,18 +1,20 @@
 import { Rich } from "../components/Rich"
 import { useLang } from "../components/LangContext"
-import { DATA } from "../lib/data"
-
-const REPO_LINKS = [
-  { href: DATA.repo, key: "foot.repo" },
-  { href: `${DATA.repo}/blob/main/CONTRIBUTING.md`, key: "foot.contr" },
-  { href: `${DATA.repo}/blob/main/AI-POLICY.md`, key: "foot.ai" },
-  { href: `${DATA.repo}/blob/main/ROADMAP.md`, key: "foot.road" },
-  ...(DATA.papers_release_url ? [{ href: DATA.papers_release_url, key: "foot.papers" }] : []),
-  { href: `${DATA.repo}/blob/main/CITATION.cff`, key: "foot.cite" },
-]
+import { assumptionLedgerUrl, DATA } from "../lib/data"
 
 export function Footer() {
-  const { t } = useLang()
+  const { lang, t } = useLang()
+  const ledgerHref = assumptionLedgerUrl(lang)
+
+  const repoLinks = [
+    { href: DATA.repo, key: "foot.repo" },
+    { href: `${DATA.repo}/blob/main/CONTRIBUTING.md`, key: "foot.contr" },
+    { href: `${DATA.repo}/blob/main/AI-POLICY.md`, key: "foot.ai" },
+    { href: `${DATA.repo}/blob/main/ROADMAP.md`, key: "foot.road" },
+    ...(ledgerHref ? [{ href: ledgerHref, key: "foot.ledger" }] : []),
+    ...(DATA.papers_release_url ? [{ href: DATA.papers_release_url, key: "foot.papers" }] : []),
+    { href: `${DATA.repo}/blob/main/CITATION.cff`, key: "foot.cite" },
+  ]
 
   return (
     <footer className="footer">
@@ -22,8 +24,8 @@ export function Footer() {
           <p>{t("foot.tag")}</p>
         </div>
         <nav className="footer-nav" aria-label={t("aria.repoLinks")}>
-          {REPO_LINKS.map((link) => (
-            <a key={link.key} href={link.href} target="_blank" rel="noopener">
+          {repoLinks.map((link) => (
+            <a key={link.key} href={link.href} target="_blank" rel="noopener noreferrer">
               {t(link.key)}
             </a>
           ))}
