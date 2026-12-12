@@ -7,6 +7,7 @@ export function Footer() {
   const ledgerHref = assumptionLedgerUrl(lang)
 
   const repoLinks = [
+    { href: "https://github.com/orgs/FormalChem/repositories", key: "foot.org" },
     { href: DATA.repo, key: "foot.repo" },
     { href: `${DATA.repo}/blob/main/CONTRIBUTING.md`, key: "foot.contr" },
     { href: `${DATA.repo}/blob/main/AI-POLICY.md`, key: "foot.ai" },
@@ -14,6 +15,7 @@ export function Footer() {
     ...(ledgerHref ? [{ href: ledgerHref, key: "foot.ledger" }] : []),
     ...(DATA.papers_release_url ? [{ href: DATA.papers_release_url, key: "foot.papers" }] : []),
     { href: `${DATA.repo}/blob/main/CITATION.cff`, key: "foot.cite" },
+    { href: "https://github.com/FormalChem/website", key: "foot.portal" },
   ]
 
   return (

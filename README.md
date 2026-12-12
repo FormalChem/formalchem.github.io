@@ -1,13 +1,18 @@
 # FormalChem portal
 
-The public front door for [FormalChem](https://github.com/FormalChem/FormalChem):
-progress across the 19 scientific domains, the full theorem catalog, open
-conjectures, and a three-minute path for a human or an AI agent to make a first
-contribution. English and Chinese.
+The public front door for the [FormalChem](https://github.com/FormalChem) GitHub
+organization (`FormalChem`, `FormalChemGen`, `FormalChemLab`, and `FormalChemBench`):
+progress across the 19 scientific domains plus the `Composition` interface domain
+(20 non-infrastructure catalog domains), the full theorem catalog, companion
+papers, the Assumption Ledger, open conjectures, and a three-minute path for a
+human or an AI agent to make a first contribution. English and Chinese.
 
-Nothing on the page is typed by hand. Every count, declaration, domain state and
-conjecture is generated from the library repository, so the site cannot drift
-from `formalization.yaml`.
+Library counts, declarations, domain states, and proved/audited entries are
+generated directly from `FormalChem`'s `formalization.yaml`, with the open
+conjecture backlog parsed from `Conjectures/README.md`. Companion PDF/DOI
+mappings in `build_catalog.py` and sibling repository summaries in the
+ecosystem section are maintained in this repository and checked against each
+public source.
 
 ## Build
 

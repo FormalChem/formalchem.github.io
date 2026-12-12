@@ -49,9 +49,9 @@ export function Masthead() {
           <ButtonLink
             variant="quiet"
             className="gh"
-            href={DATA.repo}
+            href="https://github.com/FormalChem"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
           >
             {t("mast.github")} <span aria-hidden="true">↗</span>
           </ButtonLink>

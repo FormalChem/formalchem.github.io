@@ -66,6 +66,28 @@ export function Hero() {
       <p className="figure-note">
         <Rich text={t("fig.note", { commit: DATA.source_commit, generated: DATA.generated })} />
       </p>
+
+      <nav className="org-strip" aria-label={t("aria.orgProjects")}>
+        <span className="org-strip-label">{t("hero.orgLabel")}</span>
+        <a href={DATA.repo} target="_blank" rel="noopener noreferrer">
+          FormalChem <span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://github.com/FormalChem/FormalChemGen" target="_blank" rel="noopener noreferrer">
+          FormalChemGen <span className="org-tag">v0.3.0</span> <span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://github.com/FormalChem/FormalChemLab" target="_blank" rel="noopener noreferrer">
+          FormalChemLab <span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://github.com/FormalChem/FormalChemBench" target="_blank" rel="noopener noreferrer">
+          FormalChemBench <span aria-hidden="true">↗</span>
+        </a>
+        <span className="org-sep" aria-hidden="true">
+          ·
+        </span>
+        <a className="org-arch" href="#ecosystem">
+          {t("hero.orgArch")}
+        </a>
+      </nav>
     </section>
   )
 }
