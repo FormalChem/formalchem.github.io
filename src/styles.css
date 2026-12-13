@@ -293,8 +293,28 @@
     color: var(--ink-soft);
     font-variant-numeric: tabular-nums;
   }
-  .papers-release {
+  .papers-bar-actions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .55rem;
+  }
+  .papers-release, .papers-index {
     white-space: normal; text-align: center; line-height: 1.3; max-width: 100%;
+  }
+  .paper-suites {
+    margin-top: clamp(2rem, 3.6vw, 2.8rem);
+  }
+  .paper-suites-head {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    gap: .85rem 1.2rem;
+    margin-bottom: 1.15rem;
+  }
+  .paper-suites-head h3 {
+    margin: 0;
+    font: 500 clamp(1.22rem, 2.1vw, 1.55rem)/1.2 var(--serif);
+    letter-spacing: -.018em; color: var(--ink);
+  }
+  .paper-suites-head p {
+    margin: .45rem 0 0; max-width: 64ch;
+    font-size: .92rem; line-height: 1.6; color: var(--muted);
   }
   .papers-grid {
     display: grid;
@@ -699,7 +719,9 @@
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1px; background: var(--line); border: 1px solid var(--line);
   }
-  .eco { background: var(--sheet); padding: 1.35rem 1.4rem 1.25rem; display: flex; flex-direction: column; gap: .6rem; }
+  .eco { background: var(--sheet); padding: 1.35rem 1.4rem 1.25rem; display: flex; flex-direction: column; gap: .6rem; min-width: 0; }
+  .eco.eco-core { grid-column: 1 / -1; }
+  .eco.eco-core .eco-role { max-width: 78ch; }
   .eco-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
   .eco-name { font: 500 .95rem/1.2 var(--mono); letter-spacing: -.01em; }
   .eco-state {
@@ -764,6 +786,30 @@
   .join-step h4 { font: 500 .92rem/1.3 var(--sans); margin: 0 0 .4rem; }
   .join-step p { margin: 0; font-size: .84rem; color: var(--muted); line-height: 1.55; }
 
+  .join-links {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: .75rem 1.2rem;
+    margin-top: clamp(1.5rem, 3vw, 2.1rem);
+    padding: .9rem 1.15rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+  }
+  .join-links-label {
+    font: 500 .8rem/1.4 var(--sans); color: var(--muted);
+  }
+  .join-links-list {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
+  }
+  .join-links-list .resource-link { background: var(--sheet); }
+  .join-links-list .resource-link:hover { background: var(--accent-wash); }
+  .join-links-list .resource-link.is-primary {
+    background: var(--accent); border-color: var(--accent); color: var(--paper);
+  }
+  .join-links-list .resource-link.is-primary:hover {
+    background: var(--ink); border-color: var(--ink); color: var(--paper);
+  }
+
   /* ---------- rules ---------- */
   .rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--ink); }
   .rule { padding: 1.4rem 1.5rem 1.5rem 0; border-bottom: 1px solid var(--line); }
@@ -780,13 +826,16 @@
   .rule-link:hover { color: var(--ink); border-bottom-color: var(--ink); }
   .rule-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 
-  /* ---------- premise audit ---------- */
+  /* ---------- premise & semantic audit ---------- */
   .premise-audit {
     margin-top: clamp(2rem, 4vw, 2.8rem);
     padding: 1.5rem 1.6rem;
     background: var(--sheet);
     border: 1px solid var(--line);
     border-radius: var(--r);
+  }
+  .premise-audit + .semantic-audit {
+    margin-top: 1.25rem;
   }
   .audit-head { max-width: 68ch; margin-bottom: 1.25rem; }
   .audit-head h3 {
@@ -816,13 +865,26 @@
   .audit-metric dd strong.audit-split-val {
     font-size: clamp(1.06rem, 1.55vw, 1.28rem); line-height: 1.25;
   }
+  .audit-metric dd strong.audit-commit-val {
+    font-family: var(--mono);
+    font-size: clamp(1.06rem, 1.55vw, 1.28rem);
+    line-height: 1.25;
+    letter-spacing: -.01em;
+  }
+  .audit-metric dd strong.audit-commit-val code {
+    background: none; padding: 0; font-size: inherit; color: inherit;
+  }
   .audit-sub { font: 400 .76rem/1.45 var(--mono); color: var(--muted); }
+  .audit-sub.is-warn { color: var(--amber); font-weight: 500; }
   .audit-sub code { font-size: .92em; color: var(--ink-soft); }
   .audit-foot {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     gap: 1rem 1.4rem;
     margin-top: 1.15rem; padding-top: 1rem;
     border-top: 1px solid var(--line-soft);
+  }
+  .audit-links {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .45rem;
   }
   .audit-bases {
     display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .65rem; min-width: 0;
@@ -1110,13 +1172,14 @@
     .figure:nth-child(2) { border-right: 0; }
     .figure:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
     .join-grid, .eco-grid, .use-steps { grid-template-columns: 1fr; }
+    .eco.eco-core { grid-column: auto; }
     .activity li { grid-template-columns: 5.5rem 1fr; }
     .activity .sha { display: none; }
   }
 
   @media (max-width: 620px) {
     .masthead-actions .gh, .masthead-actions .mast-copy { display: none; }
-    .papers-bar { padding: .85rem .95rem; }
+    .papers-bar, .join-links { padding: .85rem .95rem; }
     .paper-card, .ex-card, .use-step { padding: 1.05rem 1rem; }
     .premise-audit { padding: 1.15rem 1rem; }
     .audit-metrics, .growth-kpis { grid-template-columns: 1fr; }

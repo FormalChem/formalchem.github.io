@@ -2,11 +2,17 @@ import { Rich } from "../components/Rich"
 import { CopyButton } from "../components/CopyButton"
 import { useLang } from "../components/LangContext"
 import { AGENT_PROMPT, QUICKSTART } from "../lib/agentPrompt"
+import { DATA, gettingStartedUrl } from "../lib/data"
 
 const STEPS = [1, 2, 3, 4] as const
 
 export function Join() {
-  const { t } = useLang()
+  const { lang, t } = useLang()
+  const gettingStartedHref = gettingStartedUrl(lang)
+  const community = DATA.community_docs
+  const hasGuideLinks = Boolean(
+    gettingStartedHref || community?.roadmap_dir_url || community?.rubrics_url,
+  )
 
   return (
     <section className="band" id="join">
@@ -52,6 +58,44 @@ export function Join() {
             </div>
           ))}
         </div>
+
+        {hasGuideLinks && (
+          <div className="join-links">
+            <span className="join-links-label">{t("join.links.label")}</span>
+            <div className="join-links-list">
+              {gettingStartedHref && (
+                <a
+                  className="resource-link is-primary"
+                  href={gettingStartedHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t("join.links.gettingStarted")} <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {community?.roadmap_dir_url && (
+                <a
+                  className="resource-link"
+                  href={community.roadmap_dir_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t("join.links.roadmapDir")} <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {community?.rubrics_url && (
+                <a
+                  className="resource-link"
+                  href={community.rubrics_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t("join.links.rubrics")} <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   )

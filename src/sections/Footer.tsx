@@ -1,10 +1,12 @@
 import { Rich } from "../components/Rich"
 import { useLang } from "../components/LangContext"
-import { assumptionLedgerUrl, DATA } from "../lib/data"
+import { assumptionLedgerUrl, DATA, semanticAuditUrl, SHOW_COMPANION_PAPERS } from "../lib/data"
 
 export function Footer() {
   const { lang, t } = useLang()
   const ledgerHref = assumptionLedgerUrl(lang)
+  const semAuditHref = semanticAuditUrl(lang)
+  const community = DATA.community_docs
   const baseUrl = import.meta.env.BASE_URL
 
   const repoLinks = [
@@ -13,8 +15,21 @@ export function Footer() {
     { href: `${DATA.repo}/blob/main/CONTRIBUTING.md`, key: "foot.contr" },
     { href: `${DATA.repo}/blob/main/AI-POLICY.md`, key: "foot.ai" },
     { href: `${DATA.repo}/blob/main/ROADMAP.md`, key: "foot.road" },
+    ...(community?.roadmap_dir_url
+      ? [{ href: community.roadmap_dir_url, key: "foot.roadmapDir" }]
+      : []),
     ...(ledgerHref ? [{ href: ledgerHref, key: "foot.ledger" }] : []),
-    ...(DATA.papers_release_url ? [{ href: DATA.papers_release_url, key: "foot.papers" }] : []),
+    ...(semAuditHref ? [{ href: semAuditHref, key: "foot.semAudit" }] : []),
+    ...(community?.rubrics_url ? [{ href: community.rubrics_url, key: "foot.rubrics" }] : []),
+    ...(community?.governance_url
+      ? [{ href: community.governance_url, key: "foot.governance" }]
+      : []),
+    ...(community?.decision_making_url
+      ? [{ href: community.decision_making_url, key: "foot.decisions" }]
+      : []),
+    ...(SHOW_COMPANION_PAPERS && DATA.papers_release_url
+      ? [{ href: DATA.papers_release_url, key: "foot.papers" }]
+      : []),
     { href: `${DATA.repo}/blob/main/CITATION.cff`, key: "foot.cite" },
     { href: "https://github.com/FormalChem/website", key: "foot.portal" },
   ]

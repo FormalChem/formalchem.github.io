@@ -17,7 +17,7 @@ export function Ecosystem() {
       </div>
 
       <div className="eco-grid">
-        <article className="eco">
+        <article className="eco eco-core">
           <div className="eco-top">
             <span className="eco-name">{DATA.repo.replace("https://github.com/", "")}</span>
             <span className="eco-state live">{t("eco.base.state")}</span>
@@ -42,20 +42,21 @@ export function Ecosystem() {
 
         <article className="eco">
           <div className="eco-top">
-            <span className="eco-name">FormalChem/FormalChemGen</span>
-            <span className="eco-state live">{t("eco.gen.state")}</span>
+            <span className="eco-name">FormalChem/FormalChem-PDE</span>
+            <span className="eco-state live">{t("eco.pde.state")}</span>
           </div>
           <p className="eco-role">
-            <Rich text={t("eco.gen.role")} />
+            <Rich text={t("eco.pde.role")} />
           </p>
           <p className="eco-facts">
-            <span>{t("eco.gen.fact")}</span>
-            <span>Python</span>
+            <span>{t("eco.pde.fact1")}</span>
+            <span>{t("eco.pde.fact2")}</span>
+            <span>Lean 4.36</span>
             <span>Apache-2.0</span>
           </p>
           <a
             className="eco-link"
-            href="https://github.com/FormalChem/FormalChemGen"
+            href="https://github.com/FormalChem/FormalChem-PDE"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -66,18 +67,43 @@ export function Ecosystem() {
         <article className="eco">
           <div className="eco-top">
             <span className="eco-name">FormalChem/FormalChemLab</span>
-            <span className="eco-state skeleton">{t("eco.lab.state")}</span>
+            <span className="eco-state live">{t("eco.lab.state")}</span>
           </div>
           <p className="eco-role">
             <Rich text={t("eco.lab.role")} />
           </p>
           <p className="eco-facts">
+            <span>{t("eco.lab.fact1")}</span>
+            <span>{t("eco.lab.fact2")}</span>
+            <span>Python + Lean 4</span>
             <span>Apache-2.0</span>
-            <span>{t("eco.lab.fact")}</span>
           </p>
           <a
             className="eco-link"
             href="https://github.com/FormalChem/FormalChemLab"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t("eco.open")} <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article className="eco">
+          <div className="eco-top">
+            <span className="eco-name">FormalChem/FormalChemGen</span>
+            <span className="eco-state live">{t("eco.gen.state")}</span>
+          </div>
+          <p className="eco-role">
+            <Rich text={t("eco.gen.role")} />
+          </p>
+          <p className="eco-facts">
+            <span>v0.3.0</span>
+            <span>Python</span>
+            <span>Apache-2.0</span>
+          </p>
+          <a
+            className="eco-link"
+            href="https://github.com/FormalChem/FormalChemGen"
             target="_blank"
             rel="noopener noreferrer"
           >

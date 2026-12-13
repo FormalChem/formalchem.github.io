@@ -1,18 +1,21 @@
 # FormalChem portal
 
 The public front door for the [FormalChem](https://github.com/FormalChem) GitHub
-organization (`FormalChem`, `FormalChemGen`, `FormalChemLab`, and `FormalChemBench`):
-progress across the 19 scientific domains plus the `Composition` interface domain
-(20 non-infrastructure catalog domains), the full theorem catalog, companion
-papers, the Assumption Ledger, open conjectures, and a three-minute path for a
-human or an AI agent to make a first contribution. English and Chinese.
+organization (`FormalChem`, `FormalChem-PDE`, `FormalChemLab`, `FormalChemGen`,
+and `FormalChemBench`): progress across the 19 scientific domains plus the
+`Composition` interface domain (20 non-infrastructure catalog domains), the full
+theorem catalog, the Assumption Ledger, the Dual-Blind Semantic Audit snapshot
+panel, open conjectures, and a three-minute path for a human or an AI agent to
+make a first contribution. English and Chinese.
 
 Library counts, declarations, domain states, and proved/audited entries are
 generated directly from `FormalChem`'s `formalization.yaml`, with the open
-conjecture backlog parsed from `Conjectures/README.md`. Companion PDF/DOI
-mappings in `build_catalog.py` and sibling repository summaries in the
-ecosystem section are maintained in this repository and checked against each
-public source.
+conjecture backlog parsed from `Conjectures/README.md`. Companion paper metadata
+extraction remains available in `build_catalog.py` (omitted from published
+payloads by default via `PUBLISH_COMPANION_PAPERS = False` and gated in the UI
+via `SHOW_COMPANION_PAPERS` in `src/lib/data.ts`), while sibling repository
+summaries in the ecosystem section are maintained in this repository and checked
+against each public source.
 
 ## Build
 
@@ -50,6 +53,9 @@ the bundle at build time.
 | Full-chemistry target rows | `catalog/domains/*.yaml` |
 | Open conjecture cards | `Conjectures/README.md` (candidate backlog) + audited entries |
 | Premise audit summary | `docs/ASSUMPTION_LEDGER.md` & `ChemPaperLib/Foundations/Premises.lean` |
+| Dual-blind semantic audit panel | `docs/SEMANTIC_AUDIT.md` (and `docs/zh-CN/SEMANTIC_AUDIT.md`) |
+| Companion papers & `Papers/` metadata (UI gated via `SHOW_COMPANION_PAPERS`) | `Papers/`, `PAPERS.md`, and `build_catalog.py` mappings |
+| Organization ecosystem cards | Public `FormalChem` org repos (`FormalChem`, `FormalChem-PDE` `v0.1.0-m4`, `FormalChemLab` `v1.0`, `FormalChemGen` `v0.3.0`, `FormalChemBench`) |
 | Growth history | `git log --first-parent -- formalization.yaml` |
 | Downloadable open data | `public/data/library-summary.json` & `public/data/growth.json` (published under `data/`) |
 | Recent work | `git log` of the library repository |

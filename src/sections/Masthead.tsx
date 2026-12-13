@@ -3,16 +3,14 @@ import { useLang } from "../components/LangContext"
 import { CopyButton } from "../components/CopyButton"
 import { ButtonLink } from "../components/ui/button"
 import { AGENT_PROMPT } from "../lib/agentPrompt"
-import { DATA } from "../lib/data"
+import { DATA, hasPapersContent } from "../lib/data"
 
 type NavItem = { href: string; key: string }
 type NavGroup = { id: string; key: string; items: readonly NavItem[] }
 
 const HAS_EXAMPLES = (DATA.examples?.length ?? 0) > 0
 const HAS_GROWTH = (DATA.growth?.length ?? 0) >= 2
-const HAS_PAPERS = DATA.entries.some(
-  (e) => e.proved && Boolean(e.paper_pdf_url || e.paper_doi_url || e.derivation_url),
-)
+const HAS_PAPERS = hasPapersContent()
 
 const NAV_GROUPS: readonly NavGroup[] = [
   {

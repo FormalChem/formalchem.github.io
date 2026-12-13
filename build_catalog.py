@@ -25,6 +25,11 @@ from pathlib import Path
 
 import yaml
 
+try:
+    import tomllib  # Python 3.11+
+except ModuleNotFoundError:  # pragma: no cover - Python 3.10 fallback
+    tomllib = None  # type: ignore[assignment]
+
 _YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 BASE = Path(__file__).resolve().parent          # site root = this repository
@@ -32,6 +37,13 @@ SRC = BASE.parent                                # library checkout, overridden 
 REPO_URL = "https://github.com/FormalChem/FormalChem"
 PAPERS_RELEASE_TAG = "papers-v0.3"
 PAPERS_RELEASE_URL = f"{REPO_URL}/releases/tag/{PAPERS_RELEASE_TAG}"
+# Keep companion papers unpublished in portal payloads and public JSON exports
+# until flagship manuscripts are ready; pass --include-companion-papers to enable.
+PUBLISH_COMPANION_PAPERS = False
+_COMPANION_PAPER_ACTIVITY_RE = re.compile(
+    r"companion[-\s]+paper|preprint[-\s]+paper|papers-v\d|papers[-\s]+index|zenodo",
+    re.IGNORECASE,
+)
 
 # Verified companion paper PDFs published on the GitHub release for each suite.
 PAPER_PDF_ASSETS: dict[str, tuple[str, int]] = {
@@ -414,7 +426,13 @@ def board_of(kind: str, status: str) -> str:
     return BOARD_RULES.get((kind, status), "other")
 
 
-def entry_records(src: Path, data: dict, entry_zh: dict | None = None) -> list[dict]:
+def entry_records(
+    src: Path,
+    data: dict,
+    entry_zh: dict | None = None,
+    *,
+    include_companion_papers: bool = PUBLISH_COMPANION_PAPERS,
+) -> list[dict]:
     """One payload row per formalization.yaml entry, carrying its board."""
     entry_zh = entry_zh or {}
     entries = []
@@ -455,40 +473,54 @@ def entry_records(src: Path, data: dict, entry_zh: dict | None = None) -> list[d
         entry_fs = src / path
         norm_path = path.rstrip("/")
         if entry_fs.is_dir():
-            tex_file = entry_fs / "paper" / "main.tex"
-            if tex_file.is_file():
-                rel_tex = tex_file.relative_to(src).as_posix()
-                record["paper_tex_url"] = f"{REPO_URL}/blob/main/{rel_tex}"
-                if proved and norm_path in PAPER_PDF_ASSETS:
-                    filename, pages = PAPER_PDF_ASSETS[norm_path]
-                    record["paper_pdf_url"] = (
-                        f"{REPO_URL}/releases/download/{PAPERS_RELEASE_TAG}/{filename}"
-                    )
-                    record["paper_pages"] = pages
-                    matched_pdfs.add(norm_path)
-            if proved and norm_path in PAPER_ZENODO_DOIS:
-                doi = PAPER_ZENODO_DOIS[norm_path]
-                record["paper_doi"] = doi
-                record["paper_doi_url"] = f"https://doi.org/{doi}"
-                matched_dois.add(norm_path)
+            if include_companion_papers:
+                tex_file = entry_fs / "paper" / "main.tex"
+                if tex_file.is_file():
+                    rel_tex = tex_file.relative_to(src).as_posix()
+                    record["paper_tex_url"] = f"{REPO_URL}/blob/main/{rel_tex}"
+                    if proved and norm_path in PAPER_PDF_ASSETS:
+                        filename, pages = PAPER_PDF_ASSETS[norm_path]
+                        record["paper_pdf_url"] = (
+                            f"{REPO_URL}/releases/download/{PAPERS_RELEASE_TAG}/{filename}"
+                        )
+                        record["paper_pages"] = pages
+                        matched_pdfs.add(norm_path)
+                if proved and norm_path in PAPER_ZENODO_DOIS:
+                    doi = PAPER_ZENODO_DOIS[norm_path]
+                    record["paper_doi"] = doi
+                    record["paper_doi_url"] = f"https://doi.org/{doi}"
+                    matched_dois.add(norm_path)
+                in_tree_pdf = entry_fs / "paper" / "main.pdf"
+                if in_tree_pdf.is_file() and "paper_pdf_url" not in record:
+                    rel_pdf = in_tree_pdf.relative_to(src).as_posix()
+                    record["in_tree_pdf_url"] = f"{REPO_URL}/blob/main/{rel_pdf}"
             deriv_file = entry_fs / "DERIVATION.md"
             if deriv_file.is_file():
                 rel_deriv = deriv_file.relative_to(src).as_posix()
                 record["derivation_url"] = f"{REPO_URL}/blob/main/{rel_deriv}"
+            readme_file = entry_fs / "README.md"
+            if readme_file.is_file():
+                rel_readme = readme_file.relative_to(src).as_posix()
+                record["suite_readme_url"] = f"{REPO_URL}/blob/main/{rel_readme}"
+            readme_zh_file = entry_fs / "README.zh-CN.md"
+            if readme_zh_file.is_file():
+                rel_readme_zh = readme_zh_file.relative_to(src).as_posix()
+                record["suite_readme_zh_url"] = f"{REPO_URL}/blob/main/{rel_readme_zh}"
 
         entries.append(record)
-    missing_pdfs = sorted(set(PAPER_PDF_ASSETS) - matched_pdfs)
-    if missing_pdfs:
-        raise RuntimeError(
-            "PAPER_PDF_ASSETS entries did not match proved suites with paper/main.tex: "
-            + ", ".join(missing_pdfs)
-        )
-    missing_dois = sorted(set(PAPER_ZENODO_DOIS) - matched_dois)
-    if missing_dois:
-        raise RuntimeError(
-            "PAPER_ZENODO_DOIS entries did not match proved suites: "
-            + ", ".join(missing_dois)
-        )
+    if include_companion_papers:
+        missing_pdfs = sorted(set(PAPER_PDF_ASSETS) - matched_pdfs)
+        if missing_pdfs:
+            raise RuntimeError(
+                "PAPER_PDF_ASSETS entries did not match proved suites with paper/main.tex: "
+                + ", ".join(missing_pdfs)
+            )
+        missing_dois = sorted(set(PAPER_ZENODO_DOIS) - matched_dois)
+        if missing_dois:
+            raise RuntimeError(
+                "PAPER_ZENODO_DOIS entries did not match proved suites: "
+                + ", ".join(missing_dois)
+            )
     return entries
 
 
@@ -571,9 +603,15 @@ def board_rows(entries: list[dict]) -> list[dict]:
     return rows
 
 
-def stats_of(src: Path, entries: list[dict], domains: list[dict]) -> dict:
+def stats_of(
+    src: Path,
+    entries: list[dict],
+    domains: list[dict],
+    *,
+    include_companion_papers: bool = PUBLISH_COMPANION_PAPERS,
+) -> dict:
     scientific = [d for d in domains if d["kind"] == "scientific"]
-    return {
+    stats: dict = {
         "theorems": sum(e["theorems"] for e in entries),
         "entries": sum(1 for e in entries if e["proved"]),
         "all_entries": len(entries),
@@ -582,20 +620,28 @@ def stats_of(src: Path, entries: list[dict], domains: list[dict]) -> dict:
         "scientific_live": sum(1 for d in scientific if d["state"] == "live"),
         "planned_scientific": sum(1 for d in scientific if d["state"] == "open"),
         "paper_entries": sum(1 for e in entries if e["kind"] == "paper" and e["proved"]),
-        "companion_pdfs": sum(1 for e in entries if e.get("paper_pdf_url")),
-        "zenodo_dois": sum(1 for e in entries if e.get("paper_doi_url")),
         "extra_axioms": undisclosed_axioms(src),
         "bricks": sum(1 for e in entries if e["board"] == "bricks"),
         "challenges": sum(1 for e in entries if e["board"] == "challenges"),
         "open_conjectures": sum(1 for e in entries if e["board"] == "conjectures"),
     }
+    if include_companion_papers:
+        stats["companion_pdfs"] = sum(1 for e in entries if e.get("paper_pdf_url"))
+        stats["zenodo_dois"] = sum(1 for e in entries if e.get("paper_doi_url"))
+    return stats
 
 
 def load_catalog(
-    src: Path, translations: dict | None = None, entry_zh: dict | None = None
+    src: Path,
+    translations: dict | None = None,
+    entry_zh: dict | None = None,
+    *,
+    include_companion_papers: bool = PUBLISH_COMPANION_PAPERS,
 ) -> tuple[dict, dict, dict]:
     data = yaml.safe_load((src / "formalization.yaml").read_text(encoding="utf-8"))
-    entries = entry_records(src, data, entry_zh)
+    entries = entry_records(
+        src, data, entry_zh, include_companion_papers=include_companion_papers
+    )
     domains = domain_rows(list(data["domains"]), entries)
     domain_catalog, statements_en, statements_zh = load_domain_catalog(src, translations)
     payload: dict = {
@@ -605,12 +651,19 @@ def load_catalog(
         "lean": data.get("lean_version", ""),
         "toolchain": data.get("toolchain", ""),
         "repo": REPO_URL,
-        "papers_release_url": PAPERS_RELEASE_URL,
     }
+    if include_companion_papers:
+        payload["papers_release_url"] = PAPERS_RELEASE_URL
     if (src / "docs" / "ASSUMPTION_LEDGER.md").is_file():
         payload["assumption_ledger_url"] = f"{REPO_URL}/blob/main/docs/ASSUMPTION_LEDGER.md"
     if (src / "docs" / "zh-CN" / "ASSUMPTION_LEDGER.md").is_file():
         payload["assumption_ledger_zh_url"] = f"{REPO_URL}/blob/main/docs/zh-CN/ASSUMPTION_LEDGER.md"
+    payload["library_roots"] = detect_library_roots(src, payload["library"])
+    community_docs = detect_community_docs(
+        src, include_companion_papers=include_companion_papers
+    )
+    if community_docs:
+        payload["community_docs"] = community_docs
     payload.update(
         {
             "entries": entries,
@@ -620,7 +673,9 @@ def load_catalog(
             "roadmap": ROADMAP,
             "catalog": domain_catalog,
             "declarations": declaration_index(entries),
-            "stats": stats_of(src, entries, domains),
+            "stats": stats_of(
+                src, entries, domains, include_companion_papers=include_companion_papers
+            ),
         }
     )
     return payload, statements_en, statements_zh
@@ -691,16 +746,27 @@ def parse_conjectures(src: Path, conj_zh: dict | None = None) -> list[dict]:
     return items
 
 
-def parse_activity(src: Path, limit: int = 8) -> list[dict]:
+def parse_activity(
+    src: Path,
+    limit: int = 8,
+    *,
+    include_companion_papers: bool = PUBLISH_COMPANION_PAPERS,
+) -> list[dict]:
     # Merge commits say nothing a reader can use, and their subjects carry
     # branch names and account handles. Only real changes belong in the feed.
-    raw = git(src, "log", "--no-merges", f"-{limit}", "--date=short",
+    fetch_limit = limit if include_companion_papers else max(limit * 5, 40)
+    raw = git(src, "log", "--no-merges", f"-{fetch_limit}", "--date=short",
               "--pretty=format:%ad|%h|%s")
     out = []
     for line in raw.splitlines():
         parts = line.split("|", 2)
         if len(parts) == 3:
-            out.append({"date": parts[0], "sha": parts[1], "subject": parts[2]})
+            subject = parts[2]
+            if not include_companion_papers and _COMPANION_PAPER_ACTIVITY_RE.search(subject):
+                continue
+            out.append({"date": parts[0], "sha": parts[1], "subject": subject})
+            if len(out) >= limit:
+                break
     return out
 
 
@@ -790,6 +856,218 @@ def parse_premise_audit(src: Path) -> dict | None:
         "shared_bases": shared_bases,
         "domains": domains,
     }
+
+
+def parse_semantic_audit(src: Path) -> dict | None:
+    """Parse Tier-0 semantic audit coverage summary from docs/SEMANTIC_AUDIT.md."""
+    audit_path = src / "docs" / "SEMANTIC_AUDIT.md"
+    if not audit_path.is_file():
+        return None
+    text = audit_path.read_text(encoding="utf-8")
+
+    in_summary = False
+    tier0_total: int | None = None
+    tier0_audited: int | None = None
+    tier0_passing: int | None = None
+    verified_faithful: int | None = None
+    verified_with_caveats: int | None = None
+    needs_revision: int | None = None
+    pending: int | None = None
+    stale: int | None = None
+    declarations_audited: int | None = None
+    records_total: int | None = None
+    commit_audited = ""
+    commit_passing = ""
+
+    commit_re = re.compile(r"non-stale at `([0-9a-f]+)`")
+    faithful_re = re.compile(r"\*{0,2}([\d,]+)\*{0,2}\s+`verified_faithful`")
+    caveats_re = re.compile(r"\*{0,2}([\d,]+)\*{0,2}\s+`verified_with_caveats`")
+
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if line.startswith("## "):
+            if in_summary:
+                break
+            if re.match(r"^##\s+Coverage Summary\b", line):
+                in_summary = True
+            continue
+        if not in_summary or not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if len(cells) < 2:
+            continue
+        if cells[0].lower() == "metric":
+            continue
+        if all(re.fullmatch(r":?-+:?", c) for c in cells if c):
+            continue
+
+        metric = cells[0]
+        count_val = _clean_md_int(cells[1])
+        notes = cells[3] if len(cells) > 3 else ""
+
+        if metric.startswith("Tier-0 deduplicated"):
+            tier0_total = count_val
+        elif metric.startswith("Tier-0 audited"):
+            tier0_audited = count_val
+            m_commit = commit_re.search(metric)
+            if m_commit:
+                commit_audited = m_commit.group(1)
+        elif metric.startswith("`current` passing"):
+            tier0_passing = count_val
+            m_commit = commit_re.search(metric)
+            if m_commit:
+                commit_passing = m_commit.group(1)
+            m_vf = faithful_re.search(notes)
+            if m_vf:
+                verified_faithful = int(m_vf.group(1).replace(",", ""))
+            m_vc = caveats_re.search(notes)
+            if m_vc:
+                verified_with_caveats = int(m_vc.group(1).replace(",", ""))
+        elif metric.startswith("`needs_revision`"):
+            needs_revision = count_val
+        elif metric.startswith("`pending`"):
+            pending = count_val
+        elif metric.startswith("`stale`"):
+            stale = count_val
+        elif metric.startswith("Total registered declarations audited"):
+            declarations_audited = count_val
+        elif metric.startswith("Total appended records"):
+            records_total = count_val
+
+    if commit_audited and commit_passing and commit_audited != commit_passing:
+        return None
+    audited_commit = commit_audited or commit_passing
+
+    required_ints = (
+        tier0_total,
+        tier0_audited,
+        tier0_passing,
+        verified_faithful,
+        verified_with_caveats,
+        needs_revision,
+        stale,
+        pending,
+        declarations_audited,
+        records_total,
+    )
+    if any(v is None for v in required_ints) or not audited_commit:
+        return None
+    assert (
+        tier0_total is not None
+        and tier0_audited is not None
+        and tier0_passing is not None
+        and verified_faithful is not None
+        and verified_with_caveats is not None
+        and needs_revision is not None
+        and stale is not None
+        and pending is not None
+        and declarations_audited is not None
+        and records_total is not None
+    )
+    if (
+        tier0_total <= 0
+        or not (0 <= tier0_passing <= tier0_audited <= tier0_total)
+        or verified_faithful < 0
+        or verified_with_caveats < 0
+        or verified_faithful + verified_with_caveats != tier0_passing
+        or needs_revision < 0
+        or stale < 0
+        or pending < 0
+        or tier0_passing + needs_revision != tier0_audited
+        or tier0_audited + pending + stale != tier0_total
+        or declarations_audited <= 0
+        or records_total < tier0_audited
+    ):
+        return None
+
+    result: dict = {
+        "tier0_total": tier0_total,
+        "tier0_audited": tier0_audited,
+        "tier0_passing": tier0_passing,
+        "verified_faithful": verified_faithful,
+        "verified_with_caveats": verified_with_caveats,
+        "needs_revision": needs_revision,
+        "stale": stale,
+        "pending": pending,
+        "declarations_audited": declarations_audited,
+        "records_total": records_total,
+        "audited_commit": audited_commit,
+        "url": f"{REPO_URL}/blob/main/docs/SEMANTIC_AUDIT.md",
+    }
+    if (src / "docs" / "zh-CN" / "SEMANTIC_AUDIT.md").is_file():
+        result["zh_url"] = f"{REPO_URL}/blob/main/docs/zh-CN/SEMANTIC_AUDIT.md"
+    return result
+
+
+def detect_community_docs(
+    src: Path, *, include_companion_papers: bool = PUBLISH_COMPANION_PAPERS
+) -> dict:
+    """Detect community, papers index, and governance docs present in src."""
+    docs: dict[str, str] = {}
+    file_checks: list[tuple[str, str]] = [
+        ("getting_started_url", "docs/GETTING_STARTED_TASKS.md"),
+        ("getting_started_zh_url", "docs/zh-CN/GETTING_STARTED_TASKS.md"),
+        ("governance_url", "GOVERNANCE.md"),
+        ("decision_making_url", "DECISION_MAKING.md"),
+    ]
+    if include_companion_papers:
+        file_checks.extend(
+            [
+                ("papers_index_url", "PAPERS.md"),
+                ("papers_index_zh_url", "PAPERS.zh-CN.md"),
+            ]
+        )
+    for key, rel in file_checks:
+        if (src / rel).is_file():
+            docs[key] = f"{REPO_URL}/blob/main/{rel}"
+    dir_checks = (
+        ("roadmap_dir_url", "roadmap"),
+        ("rubrics_url", "review/rubrics"),
+    )
+    for key, rel in dir_checks:
+        if (src / rel).is_dir():
+            docs[key] = f"{REPO_URL}/tree/main/{rel}"
+    return docs
+
+
+def detect_library_roots(src: Path, fallback_lib: str) -> list[str]:
+    """Extract [[lean_lib]] names from lakefile.toml in file order (deduplicated)."""
+    lakefile = src / "lakefile.toml"
+    roots: list[str] = []
+    seen: set[str] = set()
+    if lakefile.is_file():
+        text = lakefile.read_text(encoding="utf-8")
+        if tomllib is not None:
+            try:
+                parsed = tomllib.loads(text)
+            except ValueError:
+                parsed = None
+            if isinstance(parsed, dict):
+                libs = parsed.get("lean_lib")
+                if isinstance(libs, list):
+                    for item in libs:
+                        if isinstance(item, dict) and isinstance(item.get("name"), str):
+                            name = item["name"].strip()
+                            if name and name not in seen:
+                                seen.add(name)
+                                roots.append(name)
+        else:
+            in_lean_lib = False
+            for raw_line in text.splitlines():
+                line = raw_line.strip()
+                if not line or line.startswith("#"):
+                    continue
+                if line.startswith("["):
+                    in_lean_lib = bool(re.match(r"^\[\[\s*lean_lib\s*\]\]\s*(?:#.*)?$", line))
+                    continue
+                if in_lean_lib:
+                    m = re.match(r'^name\s*=\s*(?:"([^"]+)"|\'([^\']+)\')', line)
+                    if m:
+                        name = (m.group(1) or m.group(2) or "").strip()
+                        if name and name not in seen:
+                            seen.add(name)
+                            roots.append(name)
+    return roots or [fallback_lib]
 
 
 def _extract_lean_signature(lines: list[str], start_idx: int, max_lines: int = 40) -> str:
@@ -1252,7 +1530,9 @@ def parse_growth(src: Path, expected_head: tuple[int, int, int] | None = None) -
     return deduped
 
 
-def build_public_exports(catalog: dict) -> tuple[dict, dict]:
+def build_public_exports(
+    catalog: dict, *, include_companion_papers: bool = PUBLISH_COMPANION_PAPERS
+) -> tuple[dict, dict]:
     """Build compact human-readable public JSON exports for downloads."""
     summary: dict = {
         "project": catalog["project"],
@@ -1266,6 +1546,12 @@ def build_public_exports(catalog: dict) -> tuple[dict, dict]:
     }
     if "premise_audit" in catalog:
         summary["premise_audit"] = catalog["premise_audit"]
+    if "semantic_audit" in catalog:
+        summary["semantic_audit"] = catalog["semantic_audit"]
+    if "community_docs" in catalog:
+        summary["community_docs"] = catalog["community_docs"]
+    if "library_roots" in catalog:
+        summary["library_roots"] = catalog["library_roots"]
     summary["domains"] = [
         {
             "name": d["name"],
@@ -1276,22 +1562,23 @@ def build_public_exports(catalog: dict) -> tuple[dict, dict]:
         }
         for d in catalog["domains"]
     ]
-    summary["companion_papers"] = [
-        {
-            "id": e["id"],
-            "title": e["title"],
-            "domain": e["domain"],
-            "theorems": e["theorems"],
-            "pdf_url": e.get("paper_pdf_url"),
-            "pdf_pages": e.get("paper_pages"),
-            "doi": e.get("paper_doi"),
-            "doi_url": e.get("paper_doi_url"),
-            "derivation_url": e.get("derivation_url"),
-        }
-        for e in catalog["entries"]
-        if e.get("proved")
-        and (e.get("paper_pdf_url") or e.get("paper_doi_url") or e.get("derivation_url"))
-    ]
+    if include_companion_papers:
+        summary["companion_papers"] = [
+            {
+                "id": e["id"],
+                "title": e["title"],
+                "domain": e["domain"],
+                "theorems": e["theorems"],
+                "pdf_url": e.get("paper_pdf_url"),
+                "pdf_pages": e.get("paper_pages"),
+                "doi": e.get("paper_doi"),
+                "doi_url": e.get("paper_doi_url"),
+                "derivation_url": e.get("derivation_url"),
+            }
+            for e in catalog["entries"]
+            if e.get("proved")
+            and (e.get("paper_pdf_url") or e.get("paper_doi_url") or e.get("derivation_url"))
+        ]
 
     growth_export = {
         "project": catalog["project"],
@@ -1316,12 +1603,17 @@ def main() -> None:
     parser.add_argument("--public-data-dir", type=Path, default=None,
                         help="output directory for public downloadable JSON files "
                              "(default: public/data when --out is default, else <out-dir>/public-data)")
+    parser.add_argument("--include-companion-papers", action="store_true",
+                        default=PUBLISH_COMPANION_PAPERS,
+                        help="emit companion paper PDF/DOI/TeX metadata into portal payloads "
+                             "and public JSON exports (off by default)")
     args = parser.parse_args()
 
     src = args.source.resolve()
     if not (src / "formalization.yaml").is_file():
         parser.error(f"no formalization.yaml in {src}; pass --source <library checkout>")
 
+    include_papers = bool(args.include_companion_papers)
     tr_dir = BASE / "translations"
     translations = load_translations(tr_dir)
     entry_zh = {**_read_json(tr_dir / "entries.json"), **_read_json(tr_dir / "entries-w3.json")}
@@ -1330,16 +1622,21 @@ def main() -> None:
     decl_en = {k: v.get("en", "") for k, v in decl_texts.items() if v.get("en")}
     decl_zh = {k: v.get("zh", "") for k, v in decl_texts.items() if v.get("zh")}
 
-    catalog, statements_en, statements_zh = load_catalog(src, translations, entry_zh)
+    catalog, statements_en, statements_zh = load_catalog(
+        src, translations, entry_zh, include_companion_papers=include_papers
+    )
     source_commit = git(src, "rev-parse", "--short", "HEAD")
     catalog["conjectures"] = parse_conjectures(src, conj_zh)
-    catalog["activity"] = parse_activity(src)
+    catalog["activity"] = parse_activity(src, include_companion_papers=include_papers)
     citation = parse_citation(src)
     if citation is not None:
         catalog["citation"] = citation
     premise_audit = parse_premise_audit(src)
     if premise_audit is not None:
         catalog["premise_audit"] = premise_audit
+    semantic_audit = parse_semantic_audit(src)
+    if semantic_audit is not None:
+        catalog["semantic_audit"] = semantic_audit
     catalog["examples"] = extract_featured_examples(
         src, catalog["entries"], decl_en, decl_zh, commit_ref=source_commit or "main"
     )
@@ -1376,7 +1673,9 @@ def main() -> None:
     d_en = write(data_dir / "declaration-text.en.json", decl_en)
     d_zh = write(data_dir / "declaration-text.zh.json", decl_zh)
 
-    summary_export, growth_export = build_public_exports(catalog)
+    summary_export, growth_export = build_public_exports(
+        catalog, include_companion_papers=include_papers
+    )
     pub_summary_size = write_pretty(public_data_dir / "library-summary.json", summary_export)
     pub_growth_size = write_pretty(public_data_dir / "growth.json", growth_export)
 
@@ -1385,15 +1684,26 @@ def main() -> None:
         if premise_audit is not None
         else "none"
     )
+    sa_label = (
+        f"{semantic_audit['tier0_passing']}/{semantic_audit['tier0_total']}"
+        if semantic_audit is not None
+        else "none"
+    )
+    papers_label = (
+        f"companion_pdfs={s['companion_pdfs']} zenodo_dois={s['zenodo_dois']}"
+        if include_papers
+        else "companion_papers=hidden"
+    )
     print(
         f"wrote {args.out} ({size / 1024:.1f} KB)  "
         f"theorems={s['theorems']} entries={s['entries']} "
-        f"companion_pdfs={s['companion_pdfs']} zenodo_dois={s['zenodo_dois']} "
+        f"{papers_label} "
         f"domains={s['scientific_live']}/{s['scientific_domains']} live, "
         f"conjectures={len(catalog['conjectures'])}, "
         f"examples={len(catalog['examples'])}, "
         f"growth={len(catalog['growth'])} points, "
-        f"premise_audit={pa_label}"
+        f"premise_audit={pa_label}, "
+        f"semantic_audit={sa_label}"
     )
     print(f"wrote statements.en.json ({en_size / 1024:.1f} KB, {len(statements_en)} targets)")
     print(f"wrote statements.zh.json ({zh_size / 1024:.1f} KB, {len(statements_zh)} targets)")

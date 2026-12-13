@@ -1,6 +1,6 @@
 import { Rich } from "../components/Rich"
 import { useLang } from "../components/LangContext"
-import { assumptionLedgerUrl, DATA } from "../lib/data"
+import { assumptionLedgerUrl, DATA, semanticAuditUrl } from "../lib/data"
 import { fmt } from "../lib/utils"
 
 const RULES = [1, 2, 3, 4, 5, 6] as const
@@ -15,6 +15,19 @@ export function Rigor() {
         ? "100%"
         : `${((audit.witnessed / audit.structures) * 100).toFixed(1)}%`
       : null
+
+  const semAudit = DATA.semantic_audit
+  const semAuditHref = semanticAuditUrl(lang)
+  const community = DATA.community_docs
+  const semPassingPct =
+    semAudit && semAudit.tier0_total > 0
+      ? semAudit.tier0_passing === semAudit.tier0_total
+        ? "100%"
+        : `${((semAudit.tier0_passing / semAudit.tier0_total) * 100).toFixed(1)}%`
+      : null
+  const hasSemSecondaryLinks = Boolean(
+    community?.rubrics_url || community?.governance_url || community?.decision_making_url,
+  )
 
   return (
     <section className="wrap section" id="standards">
@@ -130,6 +143,119 @@ export function Rigor() {
               </a>
             )}
           </div>
+        </div>
+      )}
+
+      {semAudit && (
+        <div className="premise-audit semantic-audit">
+          <div className="audit-head">
+            <h3>{t("rigor.sem.h3")}</h3>
+            <p>
+              <Rich text={t("rigor.sem.p", { commit: semAudit.audited_commit })} />
+            </p>
+          </div>
+
+          <dl className="audit-metrics">
+            <div className="audit-metric">
+              <dt>{t("rigor.sem.passing")}</dt>
+              <dd>
+                <strong>
+                  {fmt(semAudit.tier0_passing)} / {fmt(semAudit.tier0_total)}
+                </strong>
+                {semPassingPct && <span className="audit-sub">{semPassingPct}</span>}
+              </dd>
+            </div>
+
+            <div className="audit-metric">
+              <dt>{t("rigor.sem.verdicts")}</dt>
+              <dd>
+                <strong className="audit-split-val">
+                  {t("rigor.sem.verdictsVal", {
+                    faithful: fmt(semAudit.verified_faithful),
+                    caveats: fmt(semAudit.verified_with_caveats),
+                  })}
+                </strong>
+                <span className={semAudit.needs_revision > 0 ? "audit-sub is-warn" : "audit-sub"}>
+                  {t("rigor.sem.verdictsSub", { revision: fmt(semAudit.needs_revision) })}
+                </span>
+              </dd>
+            </div>
+
+            <div className="audit-metric">
+              <dt>{t("rigor.sem.decls")}</dt>
+              <dd>
+                <strong>{fmt(semAudit.declarations_audited)}</strong>
+                <span className="audit-sub">
+                  {t("rigor.sem.declsSub", { records: fmt(semAudit.records_total) })}
+                </span>
+              </dd>
+            </div>
+
+            <div className="audit-metric">
+              <dt>{t("rigor.sem.snapshot")}</dt>
+              <dd>
+                <strong className="audit-commit-val">
+                  <code>{semAudit.audited_commit}</code>
+                </strong>
+                <span className="audit-sub">
+                  {t("rigor.sem.snapshotSub", {
+                    stale: fmt(semAudit.stale),
+                    pending: fmt(semAudit.pending),
+                  })}
+                </span>
+              </dd>
+            </div>
+          </dl>
+
+          {(semAuditHref || hasSemSecondaryLinks) && (
+            <div className="audit-foot">
+              {hasSemSecondaryLinks && (
+                <div className="audit-links">
+                  {community?.rubrics_url && (
+                    <a
+                      className="resource-link"
+                      href={community.rubrics_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {t("rigor.sem.rubrics")} <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                  {community?.governance_url && (
+                    <a
+                      className="resource-link"
+                      href={community.governance_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {t("rigor.sem.governance")} <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                  {community?.decision_making_url && (
+                    <a
+                      className="resource-link"
+                      href={community.decision_making_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {t("rigor.sem.decisions")} <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                </div>
+              )}
+
+              {semAuditHref && (
+                <a
+                  className="resource-link is-primary audit-cta"
+                  href={semAuditHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t("rigor.sem.cta")} <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
+          )}
         </div>
       )}
     </section>

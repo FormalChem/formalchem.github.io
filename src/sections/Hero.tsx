@@ -72,11 +72,14 @@ export function Hero() {
         <a href={DATA.repo} target="_blank" rel="noopener noreferrer">
           FormalChem <span aria-hidden="true">↗</span>
         </a>
-        <a href="https://github.com/FormalChem/FormalChemGen" target="_blank" rel="noopener noreferrer">
-          FormalChemGen <span className="org-tag">v0.3.0</span> <span aria-hidden="true">↗</span>
+        <a href="https://github.com/FormalChem/FormalChem-PDE" target="_blank" rel="noopener noreferrer">
+          FormalChem-PDE <span className="org-tag">v0.1.0-m4</span> <span aria-hidden="true">↗</span>
         </a>
         <a href="https://github.com/FormalChem/FormalChemLab" target="_blank" rel="noopener noreferrer">
-          FormalChemLab <span aria-hidden="true">↗</span>
+          FormalChemLab <span className="org-tag">v1.0</span> <span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://github.com/FormalChem/FormalChemGen" target="_blank" rel="noopener noreferrer">
+          FormalChemGen <span className="org-tag">v0.3.0</span> <span aria-hidden="true">↗</span>
         </a>
         <a href="https://github.com/FormalChem/FormalChemBench" target="_blank" rel="noopener noreferrer">
           FormalChemBench <span aria-hidden="true">↗</span>

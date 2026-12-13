@@ -39,11 +39,14 @@ export type Entry = {
   declarations: Declaration[]
   url: string
   paper_pdf_url?: string
+  in_tree_pdf_url?: string
   paper_pages?: number
   paper_tex_url?: string
   paper_doi?: string
   paper_doi_url?: string
   derivation_url?: string
+  suite_readme_url?: string
+  suite_readme_zh_url?: string
 }
 
 export type Board = {
@@ -151,6 +154,33 @@ export interface PremiseAudit {
   domains: number
 }
 
+export interface SemanticAudit {
+  tier0_total: number
+  tier0_audited: number
+  tier0_passing: number
+  verified_faithful: number
+  verified_with_caveats: number
+  needs_revision: number
+  stale: number
+  pending: number
+  declarations_audited: number
+  records_total: number
+  audited_commit: string
+  url: string
+  zh_url?: string
+}
+
+export interface CommunityDocs {
+  getting_started_url?: string
+  getting_started_zh_url?: string
+  papers_index_url?: string
+  papers_index_zh_url?: string
+  governance_url?: string
+  decision_making_url?: string
+  roadmap_dir_url?: string
+  rubrics_url?: string
+}
+
 export interface CitationMeta {
   title: string
   version: string
@@ -205,6 +235,9 @@ export type Payload = {
   conjectures: Conjecture[]
   activity: ActivityItem[]
   premise_audit?: PremiseAudit
+  semantic_audit?: SemanticAudit
+  community_docs?: CommunityDocs
+  library_roots?: string[]
   examples?: FeaturedExample[]
   growth?: GrowthPoint[]
   source_commit: string

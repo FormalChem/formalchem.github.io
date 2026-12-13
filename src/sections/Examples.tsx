@@ -1,6 +1,6 @@
 import { Rich } from "../components/Rich"
 import { useLang, labelOf } from "../components/LangContext"
-import { DATA } from "../lib/data"
+import { DATA, SHOW_COMPANION_PAPERS } from "../lib/data"
 
 function domainRecord(name: string) {
   return (
@@ -58,7 +58,7 @@ export function Examples() {
                   >
                     {sourceLabel} <span aria-hidden="true">↗</span>
                   </a>
-                  {ex.paper_pdf_url && (
+                  {SHOW_COMPANION_PAPERS && ex.paper_pdf_url && (
                     <a
                       className="resource-link"
                       href={ex.paper_pdf_url}
@@ -80,7 +80,7 @@ export function Examples() {
                       {t("cat.readDerivation")} <span aria-hidden="true">↗</span>
                     </a>
                   )}
-                  {ex.paper_doi_url && (
+                  {SHOW_COMPANION_PAPERS && ex.paper_doi_url && (
                     <a
                       className="resource-link"
                       href={ex.paper_doi_url}

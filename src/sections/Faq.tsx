@@ -1,12 +1,10 @@
 import { Rich } from "../components/Rich"
 import { CopyButton } from "../components/CopyButton"
 import { useLang } from "../components/LangContext"
-import { DATA } from "../lib/data"
+import { DATA, hasPapersContent } from "../lib/data"
 
 const ITEMS = [1, 2, 3, 4, 5, 6] as const
-const HAS_PAPERS = DATA.entries.some((e) =>
-  Boolean(e.paper_pdf_url || e.derivation_url || e.paper_doi_url),
-)
+const HAS_PAPERS = hasPapersContent()
 
 function escapeBibtex(text: string): string {
   return text.replace(/&/g, "\\&")

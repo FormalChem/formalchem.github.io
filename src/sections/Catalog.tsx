@@ -3,7 +3,7 @@ import { Rich } from "../components/Rich"
 import { useLang, labelOf } from "../components/LangContext"
 import { Chip } from "../components/ui/chip"
 import { Button } from "../components/ui/button"
-import { DATA } from "../lib/data"
+import { DATA, SHOW_COMPANION_PAPERS } from "../lib/data"
 import { claimURL } from "../lib/issue"
 import type { Entry, Lang } from "../lib/types"
 import { fmt } from "../lib/utils"
@@ -130,10 +130,10 @@ function EntryRow({ entry, query }: { entry: Entry; query: string }) {
               {statusLabel(entry.status, lang)}
               {entry.axioms ? ` · ${axiomsLabel(entry.axioms, lang)}` : ""}
             </span>
-            {entry.paper_pdf_url && (
+            {SHOW_COMPANION_PAPERS && entry.paper_pdf_url && (
               <span className="entry-tag is-pdf">{t("cat.pdfTag")}</span>
             )}
-            {entry.paper_doi_url && (
+            {SHOW_COMPANION_PAPERS && entry.paper_doi_url && (
               <span className="entry-tag is-doi">{t("cat.doiTag")}</span>
             )}
             {entry.derivation_url && (
@@ -158,9 +158,11 @@ function EntryRow({ entry, query }: { entry: Entry; query: string }) {
               {lang === "zh" && entry.notes_zh ? entry.notes_zh : entry.notes}
             </p>
           )}
-          {(entry.paper_pdf_url || entry.paper_doi_url || entry.paper_tex_url || entry.derivation_url) && (
+          {((SHOW_COMPANION_PAPERS &&
+            (entry.paper_pdf_url || entry.paper_doi_url || entry.paper_tex_url)) ||
+            entry.derivation_url) && (
             <div className="entry-resources">
-              {entry.paper_pdf_url && (
+              {SHOW_COMPANION_PAPERS && entry.paper_pdf_url && (
                 <a
                   className="resource-link is-primary"
                   href={entry.paper_pdf_url}
@@ -173,7 +175,7 @@ function EntryRow({ entry, query }: { entry: Entry; query: string }) {
                   ↗
                 </a>
               )}
-              {entry.paper_doi_url && (
+              {SHOW_COMPANION_PAPERS && entry.paper_doi_url && (
                 <a
                   className={entry.paper_pdf_url ? "resource-link" : "resource-link is-primary"}
                   href={entry.paper_doi_url}
@@ -183,7 +185,7 @@ function EntryRow({ entry, query }: { entry: Entry; query: string }) {
                   {t("cat.doiLink", { doi: entry.paper_doi ?? "" })} ↗
                 </a>
               )}
-              {entry.paper_tex_url && (
+              {SHOW_COMPANION_PAPERS && entry.paper_tex_url && (
                 <a
                   className="resource-link"
                   href={entry.paper_tex_url}
@@ -195,7 +197,11 @@ function EntryRow({ entry, query }: { entry: Entry; query: string }) {
               )}
               {entry.derivation_url && (
                 <a
-                  className="resource-link"
+                  className={
+                    SHOW_COMPANION_PAPERS && (entry.paper_pdf_url || entry.paper_doi_url)
+                      ? "resource-link"
+                      : "resource-link is-primary"
+                  }
                   href={entry.derivation_url}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -258,9 +264,9 @@ function matches(entry: Entry, query: string): boolean {
     entry.path,
     entry.notes,
     entry.notes_zh ?? "",
-    entry.paper_pdf_url ? "pdf 论文" : "",
-    entry.paper_doi ?? "",
-    entry.paper_doi_url ? "doi zenodo" : "",
+    SHOW_COMPANION_PAPERS && entry.paper_pdf_url ? "pdf 论文" : "",
+    SHOW_COMPANION_PAPERS ? (entry.paper_doi ?? "") : "",
+    SHOW_COMPANION_PAPERS && entry.paper_doi_url ? "doi zenodo" : "",
     entry.derivation_url ? "derivation 推导 推导稿" : "",
     ...entry.declarations.flatMap((b) => [b.module, ...b.declarations]),
   ]
