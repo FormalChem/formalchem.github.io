@@ -45,9 +45,13 @@ the bundle at build time.
 | --- | --- |
 | Theorem, entry and domain counts | `formalization.yaml` (`entries`, `verified_declarations`) |
 | Domain tiles and their live/open state | `formalization.yaml` (`domains`) |
+| Representative theorem signatures | `*.lean` verbatim extraction |
 | Theorem catalog and search index | `formalization.yaml` (`verified_declarations`) |
 | Full-chemistry target rows | `catalog/domains/*.yaml` |
 | Open conjecture cards | `Conjectures/README.md` (candidate backlog) + audited entries |
+| Premise audit summary | `docs/ASSUMPTION_LEDGER.md` & `ChemPaperLib/Foundations/Premises.lean` |
+| Growth history | `git log --first-parent -- formalization.yaml` |
+| Downloadable open data | `public/data/library-summary.json` & `public/data/growth.json` (published under `data/`) |
 | Recent work | `git log` of the library repository |
 | Commit stamp in the hero and footer | `git -C <source> rev-parse --short HEAD` |
 

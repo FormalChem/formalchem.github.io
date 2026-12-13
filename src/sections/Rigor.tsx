@@ -1,12 +1,20 @@
 import { Rich } from "../components/Rich"
 import { useLang } from "../components/LangContext"
-import { assumptionLedgerUrl } from "../lib/data"
+import { assumptionLedgerUrl, DATA } from "../lib/data"
+import { fmt } from "../lib/utils"
 
 const RULES = [1, 2, 3, 4, 5, 6] as const
 
 export function Rigor() {
   const { lang, t } = useLang()
   const ledgerHref = assumptionLedgerUrl(lang)
+  const audit = DATA.premise_audit
+  const witnessedPct =
+    audit && audit.structures > 0
+      ? audit.witnessed === audit.structures
+        ? "100%"
+        : `${((audit.witnessed / audit.structures) * 100).toFixed(1)}%`
+      : null
 
   return (
     <section className="wrap section" id="standards">
@@ -38,6 +46,92 @@ export function Rigor() {
           </article>
         ))}
       </div>
+
+      {audit && (
+        <div className="premise-audit">
+          <div className="audit-head">
+            <h3>{t("rigor.audit.h3")}</h3>
+            <p>
+              <Rich text={t("rigor.audit.p")} />
+            </p>
+          </div>
+
+          <dl className="audit-metrics">
+            <div className="audit-metric">
+              <dt>{t("rigor.audit.witnessed")}</dt>
+              <dd>
+                <strong>
+                  {fmt(audit.witnessed)} / {fmt(audit.structures)}
+                </strong>
+                {witnessedPct && <span className="audit-sub">{witnessedPct}</span>}
+              </dd>
+            </div>
+
+            <div className="audit-metric">
+              <dt>{t("rigor.audit.modules")}</dt>
+              <dd>
+                <strong>{fmt(audit.modules)}</strong>
+                <span className="audit-sub">
+                  {t("rigor.audit.modulesSub", { domains: fmt(audit.domains) })}
+                </span>
+              </dd>
+            </div>
+
+            <div className="audit-metric">
+              <dt>{t("rigor.audit.split")}</dt>
+              <dd>
+                <strong className="audit-split-val">
+                  {t("rigor.audit.splitVal", {
+                    data: fmt(audit.data_structures),
+                    prop: fmt(audit.prop_structures),
+                  })}
+                </strong>
+                <span className="audit-sub">{t("rigor.audit.splitSub")}</span>
+              </dd>
+            </div>
+
+            <div className="audit-metric">
+              <dt>{t("rigor.audit.shared")}</dt>
+              <dd>
+                <strong>{fmt(audit.shared_base_migrations)}</strong>
+                <span className="audit-sub">
+                  <Rich
+                    text={t("rigor.audit.sharedSub", {
+                      bases: fmt(audit.shared_bases.length),
+                    })}
+                  />
+                </span>
+              </dd>
+            </div>
+          </dl>
+
+          <div className="audit-foot">
+            {audit.shared_bases.length > 0 && (
+              <div className="audit-bases">
+                <span className="audit-bases-label">{t("rigor.audit.basesLabel")}</span>
+                <div className="audit-base-list">
+                  {audit.shared_bases.map((base) => (
+                    <code className="audit-base" key={base}>
+                      {base}
+                    </code>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {ledgerHref && (
+              <a
+                className="resource-link is-primary audit-cta"
+                href={ledgerHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t("rigor.audit.cta")} <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+        </div>
+      )}
     </section>
   )
 }

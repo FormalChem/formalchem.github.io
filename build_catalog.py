@@ -18,11 +18,14 @@ import argparse
 import json
 import re
 import subprocess
+import textwrap
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
+
+_YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 BASE = Path(__file__).resolve().parent          # site root = this repository
 SRC = BASE.parent                                # library checkout, overridden by --source
@@ -63,6 +66,19 @@ PAPER_ZENODO_DOIS: dict[str, str] = {
 }
 
 INFRASTRUCTURE = {"Megatheorems", "Meta"}
+
+# Curated showcase declarations rendered on the portal with verbatim Lean 4
+# type signatures extracted directly from the library source at build time.
+FEATURED_EXAMPLE_FQNS: list[str] = [
+    "ChemPaperLib.Thermodynamics.GibbsPhaseRule.gibbs_phase_rule_nonreactive",
+    "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.jarzynski",
+    "ChemPaperLib.Electrochemistry.Marcus.marcusBarrier_from_parabolas",
+    "ChemPaperLib.Kinetics.ArrheniusLaw.log_arrhenius",
+    "ChemPaperLib.QuantumChemistry.UniformElectronGas.fock_dirac",
+    "ChemPaperLib.Foundations.Stoichiometry.dotProduct_eq_zero_of_mem_conservationSubspace",
+    "Conjectures.UniversalIonization.MainTheorems.fermion_ionization_s3_m6_Z4",
+    "Conjectures.ElectrocatalysisGlobalLimits.Statement.thm1a_sabatier_global_ceiling",
+]
 
 # Which board an entry lands on, keyed by its (kind, status). A proved entry is
 # ground no matter what kind it is, so that test comes first; anything not
@@ -688,15 +704,618 @@ def parse_activity(src: Path, limit: int = 8) -> list[dict]:
     return out
 
 
+def _clean_md_int(cell: str) -> int | None:
+    cleaned = cell.replace("*", "").replace(",", "").strip()
+    return int(cleaned) if cleaned.isdigit() else None
+
+
+def parse_premise_audit(src: Path) -> dict | None:
+    """Parse repository-wide premise audit stats from docs/ASSUMPTION_LEDGER.md
+    and shared base structures from ChemPaperLib/Foundations/Premises.lean."""
+    ledger = src / "docs" / "ASSUMPTION_LEDGER.md"
+    if not ledger.is_file():
+        return None
+    text = ledger.read_text(encoding="utf-8")
+    begin_marker = "<!-- generated:ledger-summary:begin -->"
+    end_marker = "<!-- generated:ledger-summary:end -->"
+    start = text.find(begin_marker)
+    end = text.find(end_marker)
+    if start == -1 or end == -1 or end <= start:
+        return None
+
+    block = text[start + len(begin_marker):end]
+    header_cols: list[str] = []
+    domains = 0
+    total_cells: list[str] | None = None
+
+    for raw_line in block.splitlines():
+        line = raw_line.strip()
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if not header_cols:
+            header_cols = [c.lower() for c in cells]
+            continue
+        if all(re.fullmatch(r":?-+:?", c) for c in cells if c):
+            continue
+        if line.startswith("| `"):
+            domains += 1
+            continue
+        if cells and cells[0].replace("*", "").strip().lower() == "total":
+            total_cells = cells
+
+    if not total_cells or len(total_cells) < 9:
+        return None
+
+    col_idx = {name: i for i, name in enumerate(header_cols)}
+
+    def cell_at(name: str, fallback: int) -> str:
+        idx = col_idx.get(name, fallback)
+        return total_cells[idx] if idx < len(total_cells) else ""
+
+    structures = _clean_md_int(cell_at("structures", 1))
+    modules = _clean_md_int(cell_at("modules", 2))
+    data_structures = _clean_md_int(cell_at("data", 5))
+    prop_structures = _clean_md_int(cell_at("prop", 6))
+    shared_base_migrations = _clean_md_int(cell_at("shared-base migrations", 7))
+    witness_raw = cell_at("witnessed structures", 8).replace("*", "").strip()
+    witness_match = re.match(r"^([\d,]+)\s*/\s*[\d,]+$", witness_raw)
+    witnessed = int(witness_match.group(1).replace(",", "")) if witness_match else None
+
+    if None in (
+        structures,
+        witnessed,
+        modules,
+        data_structures,
+        prop_structures,
+        shared_base_migrations,
+    ):
+        return None
+
+    shared_bases: list[str] = []
+    premises_file = src / "ChemPaperLib" / "Foundations" / "Premises.lean"
+    if premises_file.is_file():
+        for line in premises_file.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"^structure\s+([A-Za-z_][A-Za-z0-9_']*)\b", line)
+            if m:
+                shared_bases.append(m.group(1))
+
+    return {
+        "structures": structures,
+        "witnessed": witnessed,
+        "modules": modules,
+        "data_structures": data_structures,
+        "prop_structures": prop_structures,
+        "shared_base_migrations": shared_base_migrations,
+        "shared_bases": shared_bases,
+        "domains": domains,
+    }
+
+
+def _extract_lean_signature(lines: list[str], start_idx: int, max_lines: int = 40) -> str:
+    """Extract a verbatim Lean 4 theorem/lemma signature starting at start_idx
+    up to (and excluding) the top-level proof separator `:=`."""
+    out: list[str] = []
+    depth = 0
+    in_block_comment = 0
+    openers = "({[⟨"
+    closers = ")}]⟩"
+    end_idx = min(len(lines), start_idx + max_lines)
+
+    for idx in range(start_idx, end_idx):
+        line = lines[idx]
+        i = 0
+        n = len(line)
+        found_assign: int | None = None
+        in_str = False
+        while i < n:
+            ch = line[i]
+            nxt = line[i + 1] if i + 1 < n else ""
+            if in_block_comment > 0:
+                if ch == "/" and nxt == "-":
+                    in_block_comment += 1
+                    i += 2
+                    continue
+                if ch == "-" and nxt == "/":
+                    in_block_comment -= 1
+                    i += 2
+                    continue
+                i += 1
+                continue
+            if in_str:
+                if ch == "\\":
+                    i += 2
+                    continue
+                if ch == '"':
+                    in_str = False
+                i += 1
+                continue
+            if ch == "-" and nxt == "-":
+                break
+            if ch == "/" and nxt == "-":
+                in_block_comment += 1
+                i += 2
+                continue
+            if ch == '"':
+                in_str = True
+                i += 1
+                continue
+            if ch in openers:
+                depth += 1
+            elif ch in closers and depth > 0:
+                depth -= 1
+            elif depth == 0 and ch == ":" and nxt == "=":
+                found_assign = i
+                break
+            i += 1
+
+        if found_assign is not None:
+            prefix = line[:found_assign].rstrip()
+            if prefix:
+                out.append(prefix)
+            break
+        out.append(line.rstrip())
+
+    return textwrap.dedent("\n".join(out)).strip()
+
+
+def extract_featured_examples(
+    src: Path,
+    entries: list[dict],
+    decl_text_en: dict,
+    decl_text_zh: dict,
+    commit_ref: str = "main",
+) -> list[dict]:
+    """Extract curated showcase theorems with verbatim Lean 4 signatures."""
+    by_fqn: dict[str, tuple[dict, str]] = {}
+    for entry in entries:
+        if not entry.get("proved"):
+            continue
+        for block in entry.get("declarations") or []:
+            mod = block.get("module", "")
+            for fqn in block.get("declarations") or []:
+                by_fqn[fqn] = (entry, mod)
+
+    file_cache: dict[str, list[str]] = {}
+    examples: list[dict] = []
+
+    for fqn in FEATURED_EXAMPLE_FQNS:
+        hit = by_fqn.get(fqn)
+        if not hit:
+            continue
+        entry, module = hit
+        if not module:
+            continue
+        rel_file = module.replace(".", "/") + ".lean"
+        lean_path = src / rel_file
+        if not lean_path.is_file():
+            continue
+
+        lines = file_cache.get(rel_file)
+        if lines is None:
+            lines = lean_path.read_text(encoding="utf-8").splitlines()
+            file_cache[rel_file] = lines
+
+        short = fqn.rsplit(".", 1)[-1]
+        decl_re = re.compile(
+            rf"^\s*(?:@\[[^\]]*\]\s+)*(?:(?:private|protected|noncomputable|unsafe)\s+)*"
+            rf"(?:theorem|lemma)\s+{re.escape(short)}(?:\s|[:({{\[]|$)"
+        )
+        line_idx: int | None = None
+        for idx, line in enumerate(lines):
+            if decl_re.match(line):
+                line_idx = idx
+                break
+        if line_idx is None:
+            continue
+
+        signature = _extract_lean_signature(lines, line_idx)
+        if not signature:
+            continue
+
+        line_no = line_idx + 1
+        blob_ref = commit_ref or "main"
+        item: dict = {
+            "fqn": fqn,
+            "entry_title": entry["title"],
+            "entry_title_zh": entry.get("title_zh", ""),
+            "domain": entry["domain"],
+            "module": module,
+            "file": rel_file,
+            "line": line_no,
+            "url": f"{REPO_URL}/blob/{blob_ref}/{rel_file}#L{line_no}",
+            "signature": signature,
+            "en": decl_text_en.get(fqn, ""),
+            "zh": decl_text_zh.get(fqn, ""),
+        }
+        for key in ("paper_pdf_url", "paper_doi_url", "derivation_url"):
+            if entry.get(key):
+                item[key] = entry[key]
+        examples.append(item)
+
+    return examples
+
+
+def _strip_yaml_scalar(value: str) -> str:
+    val = value.strip()
+    if not val:
+        return ""
+    if val[0] in ("'", '"'):
+        quote = val[0]
+        end = val.find(quote, 1)
+        if end != -1:
+            return val[1:end]
+        return val.strip(quote)
+    if " #" in val:
+        val = val.split(" #", 1)[0].strip()
+    return val
+
+
+def _count_formalization_fast(text: str) -> tuple[int, int, int]:
+    """Fast line-based counter for formalization.yaml commits.
+    Returns (proved_entries, verified_theorems, active_scientific_domains)."""
+    entries = 0
+    theorems = 0
+    domains: set[str] = set()
+
+    in_entries = False
+    entry_indent: int | None = None
+    field_indent: int | None = None
+    cur_status: str | None = None
+    cur_domain: str | None = None
+    cur_decls = 0
+    in_vd = False
+    vd_indent: int | None = None
+    in_decls = False
+    decls_indent: int | None = None
+
+    def flush() -> None:
+        nonlocal entries, theorems
+        if cur_status == "proved":
+            entries += 1
+            theorems += cur_decls
+            if cur_domain and cur_domain not in INFRASTRUCTURE:
+                domains.add(cur_domain)
+
+    for raw_line in text.splitlines():
+        stripped = raw_line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        indent = len(raw_line) - len(raw_line.lstrip(" "))
+        if not in_entries:
+            if indent == 0 and stripped.startswith("entries:"):
+                in_entries = True
+            continue
+        if indent == 0 and not stripped.startswith("-"):
+            break
+
+        if stripped.startswith("- ") or stripped == "-":
+            if entry_indent is None:
+                entry_indent = indent
+            if indent == entry_indent:
+                flush()
+                field_indent = None
+                cur_status = None
+                cur_domain = None
+                cur_decls = 0
+                in_vd = False
+                vd_indent = None
+                in_decls = False
+                decls_indent = None
+                rest = stripped[2:].strip() if len(stripped) > 2 else ""
+                if rest.startswith("status:"):
+                    cur_status = _strip_yaml_scalar(rest.split(":", 1)[1])
+                elif rest.startswith("domain:"):
+                    cur_domain = _strip_yaml_scalar(rest.split(":", 1)[1])
+                continue
+
+        if in_decls and decls_indent is not None:
+            if indent >= decls_indent and stripped.startswith("- "):
+                cur_decls += 1
+                continue
+            if indent < decls_indent or (indent == decls_indent and not stripped.startswith("-")):
+                in_decls = False
+
+        if in_vd and vd_indent is not None:
+            if indent <= vd_indent and not stripped.startswith("-"):
+                in_vd = False
+                in_decls = False
+            elif stripped.startswith("declarations:") or stripped.startswith("- declarations:"):
+                key_indent = indent + (2 if stripped.startswith("- ") else 0)
+                val = stripped.split(":", 1)[1].strip()
+                if val == "[]":
+                    in_decls = False
+                elif val.startswith("[") and val.endswith("]"):
+                    inner = val[1:-1].strip()
+                    if inner:
+                        cur_decls += len([x for x in inner.split(",") if x.strip()])
+                    in_decls = False
+                else:
+                    in_decls = True
+                    decls_indent = key_indent
+                continue
+            else:
+                continue
+
+        if entry_indent is not None and indent > entry_indent:
+            if field_indent is None:
+                field_indent = indent
+            if indent != field_indent:
+                continue
+            if stripped.startswith("status:"):
+                cur_status = _strip_yaml_scalar(stripped.split(":", 1)[1])
+            elif stripped.startswith("domain:"):
+                cur_domain = _strip_yaml_scalar(stripped.split(":", 1)[1])
+            elif stripped.startswith("verified_declarations:"):
+                val = stripped.split(":", 1)[1].strip()
+                if val != "[]":
+                    in_vd = True
+                    vd_indent = indent
+
+    flush()
+    return entries, theorems, len(domains)
+
+
+def _count_formalization_yaml(text: str) -> tuple[int, int, int]:
+    """Fallback YAML counter using CSafeLoader when indentation diverges."""
+    try:
+        data = yaml.load(text, Loader=_YAML_LOADER) or {}
+    except yaml.YAMLError:
+        return 0, 0, 0
+    entries = 0
+    theorems = 0
+    domains: set[str] = set()
+    for raw in data.get("entries") or []:
+        if not isinstance(raw, dict) or raw.get("status") != "proved":
+            continue
+        entries += 1
+        dom = raw.get("domain", "")
+        if dom and dom not in INFRASTRUCTURE:
+            domains.add(dom)
+        for block in raw.get("verified_declarations") or []:
+            if isinstance(block, dict):
+                theorems += len(block.get("declarations") or [])
+    return entries, theorems, len(domains)
+
+
+def _read_git_blobs(src: Path, shas: list[str], rel_path: str) -> list[str | None]:
+    """Fetch a file at multiple commits in a single git cat-file --batch call."""
+    if not shas:
+        return []
+    queries = "".join(f"{sha}:{rel_path}\n" for sha in shas).encode("utf-8")
+    try:
+        proc = subprocess.run(
+            ["git", "cat-file", "--batch"],
+            cwd=src,
+            input=queries,
+            capture_output=True,
+            check=True,
+        )
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return [None] * len(shas)
+
+    buf = proc.stdout
+    pos = 0
+    total = len(buf)
+    out: list[str | None] = []
+    for _ in shas:
+        nl = buf.find(b"\n", pos)
+        if nl == -1:
+            out.append(None)
+            continue
+        header = buf[pos:nl].decode("utf-8", errors="replace")
+        pos = nl + 1
+        if header.endswith(" missing"):
+            out.append(None)
+            continue
+        parts = header.rsplit(" ", 2)
+        if len(parts) != 3 or not parts[2].isdigit():
+            out.append(None)
+            continue
+        size = int(parts[2])
+        if pos + size > total:
+            out.append(None)
+            break
+        blob = buf[pos:pos + size].decode("utf-8", errors="replace")
+        pos += size + 1  # skip trailing newline after blob
+        out.append(blob)
+    return out
+
+
+def parse_citation(src: Path) -> dict | None:
+    """Parse canonical citation metadata from CITATION.cff when present."""
+    cff_path = src / "CITATION.cff"
+    if not cff_path.is_file():
+        return None
+    try:
+        doc = yaml.safe_load(cff_path.read_text(encoding="utf-8"))
+    except (yaml.YAMLError, OSError):
+        return None
+    if not isinstance(doc, dict):
+        return None
+    title = str(doc.get("title") or "").strip()
+    version = str(doc.get("version") or "").strip()
+    date_released = str(doc.get("date-released") or "").strip()
+    url = str(doc.get("repository-code") or REPO_URL).strip()
+    if not title:
+        return None
+    return {
+        "title": title,
+        "version": version,
+        "date_released": date_released,
+        "url": url,
+    }
+
+
+def parse_growth(src: Path, expected_head: tuple[int, int, int] | None = None) -> list[dict]:
+    """Build a commit-by-commit growth timeline of proved entries, theorems,
+    and active scientific domains from formalization.yaml git history."""
+    raw = git(
+        src,
+        "log",
+        "--first-parent",
+        "--reverse",
+        "--format=%H\t%cs",
+        "HEAD",
+        "--",
+        "formalization.yaml",
+    )
+    if not raw:
+        return []
+
+    commits: list[tuple[str, str]] = []
+    for line in raw.splitlines():
+        parts = line.split("\t", 1)
+        if len(parts) == 2:
+            commits.append((parts[0], parts[1]))
+    if not commits:
+        return []
+
+    blobs = _read_git_blobs(src, [sha for sha, _ in commits], "formalization.yaml")
+    points: list[dict] = []
+    for (sha, day), text in zip(commits, blobs):
+        if text is None:
+            continue
+        entries, theorems, domains = _count_formalization_fast(text)
+        if entries == 0 and theorems == 0 and "proved" in text:
+            entries, theorems, domains = _count_formalization_yaml(text)
+        points.append(
+            {
+                "date": day,
+                "commit": sha[:7],
+                "entries": entries,
+                "theorems": theorems,
+                "domains": domains,
+            }
+        )
+
+    if not points:
+        return []
+
+    # Cross-check the fast counter against HEAD's full YAML parse; fall back
+    # to CSafeLoader if an unusual formatting shift ever causes drift.
+    if expected_head is not None and (
+        points[-1]["entries"],
+        points[-1]["theorems"],
+        points[-1]["domains"],
+    ) != expected_head:
+        points = []
+        for (sha, day), text in zip(commits, blobs):
+            if text is None:
+                continue
+            entries, theorems, domains = _count_formalization_yaml(text)
+            points.append(
+                {
+                    "date": day,
+                    "commit": sha[:7],
+                    "entries": entries,
+                    "theorems": theorems,
+                    "domains": domains,
+                }
+            )
+        if not points:
+            return []
+
+    # When calendar span exceeds 35 days, collapse to the final snapshot of each
+    # active day first so daily endpoints are preserved before deduplication.
+    try:
+        span_days = (
+            datetime.strptime(points[-1]["date"], "%Y-%m-%d")
+            - datetime.strptime(points[0]["date"], "%Y-%m-%d")
+        ).days
+    except ValueError:
+        span_days = 0
+
+    if span_days > 35:
+        by_day: dict[str, dict] = {}
+        for pt in points:
+            by_day[pt["date"]] = pt
+        points = list(by_day.values())
+
+    # Deduplicate consecutive identical (entries, theorems, domains), keeping
+    # the first commit of each jump and retaining the latest commit only when
+    # its date or counts differ from the previous retained snapshot.
+    deduped: list[dict] = [points[0]]
+    for pt in points[1:]:
+        prev = deduped[-1]
+        if (pt["entries"], pt["theorems"], pt["domains"]) != (
+            prev["entries"],
+            prev["theorems"],
+            prev["domains"],
+        ):
+            deduped.append(pt)
+
+    latest = points[-1]
+    if deduped[-1]["date"] != latest["date"]:
+        deduped.append(latest)
+
+    return deduped
+
+
+def build_public_exports(catalog: dict) -> tuple[dict, dict]:
+    """Build compact human-readable public JSON exports for downloads."""
+    summary: dict = {
+        "project": catalog["project"],
+        "repo": catalog["repo"],
+        "license": catalog["license"],
+        "lean": catalog["lean"],
+        "toolchain": catalog["toolchain"],
+        "source_commit": catalog["source_commit"],
+        "generated": catalog["generated"],
+        "stats": catalog["stats"],
+    }
+    if "premise_audit" in catalog:
+        summary["premise_audit"] = catalog["premise_audit"]
+    summary["domains"] = [
+        {
+            "name": d["name"],
+            "kind": d["kind"],
+            "live": d["state"] == "live",
+            "entries": d["entries"],
+            "theorems": d["theorems"],
+        }
+        for d in catalog["domains"]
+    ]
+    summary["companion_papers"] = [
+        {
+            "id": e["id"],
+            "title": e["title"],
+            "domain": e["domain"],
+            "theorems": e["theorems"],
+            "pdf_url": e.get("paper_pdf_url"),
+            "pdf_pages": e.get("paper_pages"),
+            "doi": e.get("paper_doi"),
+            "doi_url": e.get("paper_doi_url"),
+            "derivation_url": e.get("derivation_url"),
+        }
+        for e in catalog["entries"]
+        if e.get("proved")
+        and (e.get("paper_pdf_url") or e.get("paper_doi_url") or e.get("derivation_url"))
+    ]
+
+    growth_export = {
+        "project": catalog["project"],
+        "repo": catalog["repo"],
+        "source_commit": catalog["source_commit"],
+        "generated": catalog["generated"],
+        "series": catalog.get("growth") or [],
+    }
+    return summary, growth_export
+
+
 def main() -> None:
+    default_out = BASE / "src" / "data" / "catalog.json"
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=SRC,
                         help="checkout of the FormalChem library repository")
-    parser.add_argument("--out", type=Path, default=BASE / "src" / "data" / "catalog.json",
+    parser.add_argument("--out", type=Path, default=default_out,
                         help="output payload (default: src/data/catalog.json)")
     parser.add_argument("--data-dir", type=Path, default=BASE / "src" / "data",
                         help="output directory for the generated payloads "
                              "(default: src/data)")
+    parser.add_argument("--public-data-dir", type=Path, default=None,
+                        help="output directory for public downloadable JSON files "
+                             "(default: public/data when --out is default, else <out-dir>/public-data)")
     args = parser.parse_args()
 
     src = args.source.resolve()
@@ -707,10 +1326,28 @@ def main() -> None:
     translations = load_translations(tr_dir)
     entry_zh = {**_read_json(tr_dir / "entries.json"), **_read_json(tr_dir / "entries-w3.json")}
     conj_zh = _read_json(tr_dir / "conjectures.json")
+    decl_texts = load_declaration_texts(tr_dir)
+    decl_en = {k: v.get("en", "") for k, v in decl_texts.items() if v.get("en")}
+    decl_zh = {k: v.get("zh", "") for k, v in decl_texts.items() if v.get("zh")}
+
     catalog, statements_en, statements_zh = load_catalog(src, translations, entry_zh)
+    source_commit = git(src, "rev-parse", "--short", "HEAD")
     catalog["conjectures"] = parse_conjectures(src, conj_zh)
     catalog["activity"] = parse_activity(src)
-    catalog["source_commit"] = git(src, "rev-parse", "--short", "HEAD")
+    citation = parse_citation(src)
+    if citation is not None:
+        catalog["citation"] = citation
+    premise_audit = parse_premise_audit(src)
+    if premise_audit is not None:
+        catalog["premise_audit"] = premise_audit
+    catalog["examples"] = extract_featured_examples(
+        src, catalog["entries"], decl_en, decl_zh, commit_ref=source_commit or "main"
+    )
+    s = catalog["stats"]
+    catalog["growth"] = parse_growth(
+        src, expected_head=(s["entries"], s["theorems"], s["scientific_live"])
+    )
+    catalog["source_commit"] = source_commit
     catalog["generated"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     def write(path: Path, data: dict) -> int:
@@ -719,29 +1356,53 @@ def main() -> None:
         path.write_text(text, encoding="utf-8")
         return path.stat().st_size
 
+    def write_pretty(path: Path, data: dict) -> int:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+        path.write_text(text, encoding="utf-8")
+        return path.stat().st_size
+
     data_dir = args.out.parent if args.out else args.data_dir
+    if args.public_data_dir is not None:
+        public_data_dir = args.public_data_dir
+    elif args.out.resolve() == default_out.resolve():
+        public_data_dir = BASE / "public" / "data"
+    else:
+        public_data_dir = data_dir / "public-data"
+
     size = write(args.out, catalog)
     en_size = write(data_dir / "statements.en.json", statements_en)
     zh_size = write(data_dir / "statements.zh.json", statements_zh)
-
-    decl_texts = load_declaration_texts(tr_dir)
-    decl_en = {k: v.get("en", "") for k, v in decl_texts.items() if v.get("en")}
-    decl_zh = {k: v.get("zh", "") for k, v in decl_texts.items() if v.get("zh")}
     d_en = write(data_dir / "declaration-text.en.json", decl_en)
     d_zh = write(data_dir / "declaration-text.zh.json", decl_zh)
 
-    s = catalog["stats"]
+    summary_export, growth_export = build_public_exports(catalog)
+    pub_summary_size = write_pretty(public_data_dir / "library-summary.json", summary_export)
+    pub_growth_size = write_pretty(public_data_dir / "growth.json", growth_export)
+
+    pa_label = (
+        f"{premise_audit['witnessed']}/{premise_audit['structures']}"
+        if premise_audit is not None
+        else "none"
+    )
     print(
         f"wrote {args.out} ({size / 1024:.1f} KB)  "
         f"theorems={s['theorems']} entries={s['entries']} "
         f"companion_pdfs={s['companion_pdfs']} zenodo_dois={s['zenodo_dois']} "
         f"domains={s['scientific_live']}/{s['scientific_domains']} live, "
-        f"conjectures={len(catalog['conjectures'])}"
+        f"conjectures={len(catalog['conjectures'])}, "
+        f"examples={len(catalog['examples'])}, "
+        f"growth={len(catalog['growth'])} points, "
+        f"premise_audit={pa_label}"
     )
     print(f"wrote statements.en.json ({en_size / 1024:.1f} KB, {len(statements_en)} targets)")
     print(f"wrote statements.zh.json ({zh_size / 1024:.1f} KB, {len(statements_zh)} targets)")
     print(f"wrote declaration-text.en.json ({d_en / 1024:.1f} KB, {len(decl_en)} declarations)")
     print(f"wrote declaration-text.zh.json ({d_zh / 1024:.1f} KB, {len(decl_zh)} declarations)")
+    print(
+        f"wrote {public_data_dir / 'library-summary.json'} ({pub_summary_size / 1024:.1f} KB) "
+        f"and {public_data_dir / 'growth.json'} ({pub_growth_size / 1024:.1f} KB)"
+    )
 
 
 if __name__ == "__main__":

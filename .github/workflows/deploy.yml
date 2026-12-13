@@ -29,7 +29,7 @@ jobs:
           repository: FormalChem/FormalChem
           ref: main
           path: _library
-          fetch-depth: 40
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:

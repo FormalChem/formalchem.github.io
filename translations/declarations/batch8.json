@@ -212,8 +212,8 @@
     "zh": "自由度等于独立组分数加 2 再减去相数。"
   },
   "ChemPaperLib.Thermodynamics.GibbsPhaseRule.gibbs_phase_rule_nonreactive": {
-    "en": "When the stoichiometric matrix has rank 0, so that no reaction is independent, the degrees of freedom plus the number of phases equal the number of species plus 2.",
-    "zh": "当化学计量矩阵的秩为 0、即不存在独立反应时，自由度与相数之和等于组分数加 2。"
+    "en": "At a regular point where the joint derivative is surjective and the stoichiometric matrix has rank 0 (no independent reactions), the degrees of freedom plus the number of phases equal the number of species plus 2.",
+    "zh": "在联合导数满射的正则点处，当化学计量矩阵的秩为 0、即不存在独立反应时，自由度与相数之和等于组分数加 2。"
   },
   "ChemPaperLib.Thermodynamics.GibbsPhaseRule.gibbs_phase_rule_triple_point": {
     "en": "For a one-component system in three phases at a regular point, the degrees of freedom are 0.",

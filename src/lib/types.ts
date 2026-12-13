@@ -140,6 +140,49 @@ export type Stats = {
   open_conjectures: number
 }
 
+export interface PremiseAudit {
+  structures: number
+  witnessed: number
+  modules: number
+  data_structures: number
+  prop_structures: number
+  shared_base_migrations: number
+  shared_bases: string[]
+  domains: number
+}
+
+export interface CitationMeta {
+  title: string
+  version: string
+  date_released: string
+  url: string
+}
+
+export interface FeaturedExample {
+  fqn: string
+  entry_title: string
+  entry_title_zh: string
+  domain: string
+  module: string
+  file: string
+  line: number
+  url: string
+  signature: string
+  en: string
+  zh: string
+  paper_pdf_url?: string
+  paper_doi_url?: string
+  derivation_url?: string
+}
+
+export interface GrowthPoint {
+  date: string
+  commit: string
+  entries: number
+  theorems: number
+  domains: number
+}
+
 export type Payload = {
   project: string
   library: string
@@ -150,6 +193,7 @@ export type Payload = {
   papers_release_url?: string
   assumption_ledger_url?: string
   assumption_ledger_zh_url?: string
+  citation?: CitationMeta
   entries: Entry[]
   domains: Domain[]
   groups: Group[]
@@ -160,6 +204,9 @@ export type Payload = {
   stats: Stats
   conjectures: Conjecture[]
   activity: ActivityItem[]
+  premise_audit?: PremiseAudit
+  examples?: FeaturedExample[]
+  growth?: GrowthPoint[]
   source_commit: string
   generated: string
 }

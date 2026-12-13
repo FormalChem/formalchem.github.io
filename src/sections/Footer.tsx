@@ -5,6 +5,7 @@ import { assumptionLedgerUrl, DATA } from "../lib/data"
 export function Footer() {
   const { lang, t } = useLang()
   const ledgerHref = assumptionLedgerUrl(lang)
+  const baseUrl = import.meta.env.BASE_URL
 
   const repoLinks = [
     { href: "https://github.com/orgs/FormalChem/repositories", key: "foot.org" },
@@ -32,6 +33,26 @@ export function Footer() {
             </a>
           ))}
         </nav>
+      </div>
+
+      <div className="wrap footer-data">
+        <span className="footer-data-label">{t("foot.dataLabel")}</span>
+        <div className="footer-data-links">
+          <a
+            href={`${baseUrl}data/library-summary.json`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <code>library-summary.json</code> <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href={`${baseUrl}data/growth.json`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <code>growth.json</code> <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
 
       <div className="wrap footer-fine">
