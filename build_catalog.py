@@ -82,17 +82,15 @@ PAPER_ZENODO_DOIS: dict[str, str] = {
 INFRASTRUCTURE = {"Megatheorems", "Meta"}
 
 # Curated showcase declarations rendered on the portal with verbatim Lean 4
-# type signatures extracted directly from the library source at build time.
-FEATURED_EXAMPLE_FQNS: list[str] = [
+# type signatures extracted directly from dual-blind-audited core chemistry modules.
+FEATURED_EXAMPLE_FQNS: tuple[str, ...] = (
     "ChemPaperLib.Thermodynamics.GibbsPhaseRule.gibbs_phase_rule_nonreactive",
-    "ChemPaperLib.StatisticalMechanics.NonequilibriumWork.jarzynski",
+    "ChemPaperLib.StatisticalMechanics.Equipartition.equipartition_per_degree",
     "ChemPaperLib.Electrochemistry.Marcus.marcusBarrier_from_parabolas",
     "ChemPaperLib.Kinetics.ArrheniusLaw.log_arrhenius",
-    "ChemPaperLib.QuantumChemistry.UniformElectronGas.fock_dirac",
+    "ChemPaperLib.QuantumChemistry.SpinHalf.bloch_orthogonal_iff_antipodal",
     "ChemPaperLib.Foundations.Stoichiometry.dotProduct_eq_zero_of_mem_conservationSubspace",
-    "Conjectures.UniversalIonization.MainTheorems.fermion_ionization_s3_m6_Z4",
-    "Conjectures.ElectrocatalysisGlobalLimits.Statement.thm1a_sabatier_global_ceiling",
-]
+)
 
 # Which board an entry lands on, keyed by its (kind, status). A proved entry is
 # ground no matter what kind it is, so that test comes first; anything not

@@ -260,8 +260,8 @@
     "zh": "胶体悬浮液沉降平衡模型的前提记录 ModelAssumptions 非空，确认其浮力与气压式高度分布假设可满足。"
   },
   "ChemPaperLib.QuantumChemistry.SpinHalf.modelAssumptions_nonempty": {
-    "en": "The premise record ModelAssumptions for the Pauli spin-half algebra, directional spectra, and Bloch sphere bijection is nonempty, confirming that its two-level quantum assumptions are consistent.",
-    "zh": "Pauli 自旋-1/2 代数、方向谱与 Bloch 球双射模型的前提记录 ModelAssumptions 非空，确认其二能级量子假设相容。"
+    "en": "The premise record ModelAssumptions for the Pauli spin-half algebra, coordinate-axis spectra, and Bloch sphere surjection is nonempty, confirming that its two-level quantum assumptions are consistent.",
+    "zh": "Pauli 自旋-1/2 代数、坐标轴方向谱与 Bloch 球满射模型的前提记录 ModelAssumptions 非空，确认其二能级量子假设相容。"
   },
   "ChemPaperLib.QuantumChemistry.DeterminantExpansion.modelAssumptions_nonempty": {
     "en": "The premise record ModelAssumptions for determinant Laplace expansion and cofactor identities is nonempty for 1×1 matrices over the integers ℤ.",

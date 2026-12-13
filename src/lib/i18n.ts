@@ -105,6 +105,7 @@ const en: Copy = {
   "nav.faq": "FAQ",
   "nav.menu": "Menu",
   "mast.github": "GitHub org",
+  "mast.use": "Use in Lean",
   "mast.copy": "Copy agent prompt",
   "mast.lang": "中文",
 
@@ -113,6 +114,8 @@ const en: Copy = {
   "hero.lede": "FormalChem writes the mathematical foundations of chemistry as theorems a computer checks line by line — from stoichiometry and reaction networks to thermodynamics, spectroscopy, reactors and atmospheric chemistry. Every claim on this page is either proved and verified step by step by machine, or an open problem still waiting to be solved.",
   "cta.start": "Start in three minutes",
   "cta.browse": "Browse the theorems",
+  "cta.use": "Use in Lean 4",
+  "cta.contribute": "Contribute",
   "cta.copy": "Copy the agent prompt",
   "hero.orgLabel": "Organization",
   "hero.orgArch": "Ecosystem map",
@@ -134,7 +137,7 @@ const en: Copy = {
   "fig.note": "Counted from <code>formalization.yaml</code> at commit <code>{commit}</code>; every declaration is checked with <code>#print axioms</code> in CI. Generated {generated}.",
 
   "progress.h2": "Where the {n} scientific domains stand",
-  "progress.p": "FormalChem is organised as {n} scientific domains plus {infra} infrastructure namespaces. A domain is <em>live</em> once it holds at least one module whose declarations pass the kernel audit. Selecting a domain filters the catalog below.",
+  "progress.p": "FormalChem is organised into {n} scientific domains. A domain is <em>live</em> once it holds at least one module whose declarations pass the kernel audit. Selecting a domain filters the catalog below.",
   "legend.live": "live — verified module shipped",
   "legend.open": "open — statement space, no verified module yet",
   "legend.infra": "infrastructure namespace",
@@ -144,7 +147,7 @@ const en: Copy = {
   "tile.entries": "entries",
 
   "ex.h2": "Representative kernel-checked theorems",
-  "ex.p": "{n} verbatim Lean 4 signatures extracted directly from the repository—spanning textbook foundations and proved frontier conjectures. Every statement compiles with zero <code>sorry</code> and standard axioms only.",
+  "ex.p": "{n} verbatim Lean 4 signatures extracted directly from dual-blind-audited core chemistry modules. Every statement compiles with zero <code>sorry</code> and standard axioms only.",
   "ex.source": "Lean source (line {line})",
 
   "pipe.h2": "How a claim becomes a theorem",
@@ -193,8 +196,8 @@ const en: Copy = {
   "conj.claim": "Claim this target ↗",
   "conj.foot": "Formalized statements live in <a href=\"https://github.com/FormalChem/FormalChem/tree/main/Conjectures\" target=\"_blank\" rel=\"noopener\">Conjectures/</a>. Read the <a href=\"https://github.com/FormalChem/FormalChem/blob/main/Conjectures/README.md\" target=\"_blank\" rel=\"noopener\">statement standards</a> before drafting one. Statements are quoted in the repository's language, with a Chinese rendering on the Chinese page.",
 
-  "eco.h2": "Five repositories, one pure proof core",
-  "eco.p": "The FormalChem organization keeps its pure Lean 4 proof foundation strictly separated from companion repositories for continuous 3D quantum PDEs, wet-lab certificate workflows, mechanism synthesis, and agent benchmarking. Read-only module imports and immutable versioned contracts ensure no numerical solver or executable heuristic ever enters the kernel library.",
+  "eco.h2": "Four repositories, one pure proof core",
+  "eco.p": "The FormalChem organization keeps its pure Lean 4 proof foundation strictly separated from companion repositories for continuous 3D quantum PDEs, wet-lab certificate workflows, and mechanism synthesis. Read-only module imports and immutable versioned contracts ensure no numerical solver or executable heuristic ever enters the kernel library.",
   "eco.base.state": "Live",
   "eco.base.role": "Pure Lean 4 proof foundation (<code>ChemPaperLib</code>), frontier conjectures, the typed Assumption Ledger, and the Dual-Blind Semantic Audit registry. The Lean dependency graph has zero Python, SMT, or numerical solver dependencies; repository scripts only check the library.",
   "eco.pde.state": "v0.1.0-m4",
@@ -321,8 +324,8 @@ const en: Copy = {
   "faq.2.a": "<code>FormalChem</code> spans 19 scientific domains (from Foundations, Structure, Quantum Chemistry, Thermodynamics, and Kinetics through Environmental &amp; Geochemistry) plus the <code>Composition</code> cross-domain interface domain—20 non-infrastructure catalog domains in total—alongside the <code>Megatheorems</code> and <code>Meta</code> infrastructure namespaces.",
   "faq.3.q": "What license and Lean toolchain does ChemPaperLib use?",
   "faq.3.a": "<code>ChemPaperLib</code> and the <code>FormalChem</code> repository are released under the Apache-2.0 license and built on Lean 4 and Mathlib. Exact toolchain and dependency revisions are pinned in <code>lean-toolchain</code> and <code>lake-manifest.json</code> so the full library rebuilds from scratch.",
-  "faq.4.q": "How do FormalChem-PDE, FormalChemLab, FormalChemGen, and FormalChemBench relate to the core library?",
-  "faq.4.a": "They stay strictly separated from the pure proof base. The <code>FormalChem</code> Lean proof dependency graph has zero Python, SMT, or numerical solver dependencies (repository check scripts use Python/PyYAML). <code>FormalChem-PDE</code> (<code>v0.1.0-m4</code>) develops continuous 3D many-body Coulomb quantum PDEs and density functional theory in Lean 4; <code>FormalChemLab</code> (<code>v1.0</code>) connects formal chemical and control theory with wet-lab experiments via exact rational certificates checked in Lean 4; <code>FormalChemGen</code> (<code>v0.3.0</code>) imports prebuilt <code>ChemPaperLib</code> modules strictly read-only for compositional mechanism discovery; and <code>FormalChemBench</code> (initializing) is a Harbor-compatible Lean 4 benchmark distilled from <code>FormalChem</code>.",
+  "faq.4.q": "How do FormalChem-PDE, FormalChemLab, and FormalChemGen relate to the core library?",
+  "faq.4.a": "They stay strictly separated from the pure proof base. The <code>FormalChem</code> Lean proof dependency graph has zero Python, SMT, or numerical solver dependencies (repository check scripts use Python/PyYAML). <code>FormalChem-PDE</code> (<code>v0.1.0-m4</code>) develops continuous 3D many-body Coulomb quantum PDEs and density functional theory in Lean 4; <code>FormalChemLab</code> (<code>v1.0</code>) connects formal chemical and control theory with wet-lab experiments via exact rational certificates checked in Lean 4; and <code>FormalChemGen</code> (<code>v0.3.0</code>) imports prebuilt <code>ChemPaperLib</code> modules strictly read-only for compositional mechanism discovery.",
   "faq.5.q": "Can humans and AI agents both contribute proofs?",
   "faq.5.a": "Yes. Pick an open conjecture, comparator challenge, or new chemistry topic (the V1 foundation catalog is complete), open a GitHub issue to claim it, write a <code>sorry</code>-free Lean 4 proof with explicit typed premises, update the registry files specified in <code>CONTRIBUTING.md</code>, and run <code>check_repo.py</code> until clean. AI-assisted proofs are welcome under <code>AI-POLICY.md</code> as long as they never loosen statements, introduce extra axioms, or bypass independent semantic review.",
   "faq.6.q": "How should I cite FormalChem?",
@@ -454,6 +457,7 @@ const zh: Copy = {
   "nav.faq": "常见问题",
   "nav.menu": "导航",
   "mast.github": "GitHub 组织",
+  "mast.use": "在 Lean 中使用",
   "mast.copy": "复制 Agent 提示词",
   "mast.lang": "EN",
 
@@ -462,6 +466,8 @@ const zh: Copy = {
   "hero.lede": "FormalChem 把化学的数学基础一条条写成计算机能核验的定理——从化学计量、反应网络，到热力学、光谱学、反应器与大气化学。页面上的每一条结论，要么已被严格证明、由计算机逐步核对通过，要么是一个公开等待求解的难题。",
   "cta.start": "三分钟开始",
   "cta.browse": "浏览定理",
+  "cta.use": "在 Lean 4 中使用",
+  "cta.contribute": "参与贡献",
   "cta.copy": "复制 Agent 提示词",
   "hero.orgLabel": "组织项目",
   "hero.orgArch": "生态分工",
@@ -483,7 +489,7 @@ const zh: Copy = {
   "fig.note": "数据来自 <code>formalization.yaml</code>，提交 <code>{commit}</code>；每条声明都在 CI 中经 <code>#print axioms</code> 检查。生成于 {generated}。",
 
   "progress.h2": "{n} 个科学域进展如何",
-  "progress.p": "FormalChem 由 {n} 个科学域与 {infra} 个基础设施命名空间组成。当一个域拥有至少一个通过内核审计的模块时，该域即为<em>已点亮</em>。点击任意域可筛选下方目录。",
+  "progress.p": "FormalChem 涵盖 {n} 个科学域。当一个域拥有至少一个通过内核审计的模块时，该域即为<em>已点亮</em>。点击任意域可筛选下方目录。",
   "legend.live": "已点亮 — 有验证模块",
   "legend.open": "开放 — 有陈述空间，尚无验证模块",
   "legend.infra": "基础设施命名空间",
@@ -493,7 +499,7 @@ const zh: Copy = {
   "tile.entries": "个条目",
 
   "ex.h2": "内核核验定理示例",
-  "ex.p": "直接从仓库原样提取的 {n} 条 Lean 4 定理签名，涵盖经典理论基座与已证前沿猜想。每条陈述均以零 <code>sorry</code> 与仅标准公理通过编译。",
+  "ex.p": "直接从通过双盲语义审计的核心化学模块原样提取的 {n} 条 Lean 4 定理签名。每条陈述均以零 <code>sorry</code> 与仅标准公理通过编译。",
   "ex.source": "Lean 源码（第 {line} 行）",
 
   "pipe.h2": "一个命题如何成为定理",
@@ -542,8 +548,8 @@ const zh: Copy = {
   "conj.claim": "认领该目标 ↗",
   "conj.foot": "已形式化的陈述位于 <a href=\"https://github.com/FormalChem/FormalChem/tree/main/Conjectures\" target=\"_blank\" rel=\"noopener\">Conjectures/</a>；起草前请先读<a href=\"https://github.com/FormalChem/FormalChem/blob/main/Conjectures/README.md\" target=\"_blank\" rel=\"noopener\">陈述标准</a>。陈述以仓库原文为准，中文页面显示本站译文。",
 
-  "eco.h2": "五个仓库，同一证明核心",
-  "eco.p": "FormalChem 组织将纯 Lean 4 证明基座与三维连续量子偏微分方程、湿实验证书工作流、机理合成及 Agent 基准测试等配套仓严格隔离。通过只读模块导入与不可变版本化契约，确保任何数值求解器或可执行启发式算法都不会进入核心证明库。",
+  "eco.h2": "四个仓库，同一证明核心",
+  "eco.p": "FormalChem 组织将纯 Lean 4 证明基座与三维连续量子偏微分方程、湿实验证书工作流及机理合成等配套仓严格隔离。通过只读模块导入与不可变版本化契约，确保任何数值求解器或可执行启发式算法都不会进入核心证明库。",
   "eco.base.state": "运行中",
   "eco.base.role": "纯 Lean 4 证明基座（<code>ChemPaperLib</code>）、前沿猜想、带类型的《前提账目》与双盲语义审计台账。Lean 证明依赖图不含 Python、SMT 或数值求解器，仓内脚本仅用于自检。",
   "eco.pde.state": "v0.1.0-m4",
@@ -670,8 +676,8 @@ const zh: Copy = {
   "faq.2.a": "<code>FormalChem</code> 覆盖 19 个化学科学域（从数学基础、分子结构、量子化学、热力学与动力学直至环境与地球化学）以及 <code>Composition</code> 跨域接口域——共 20 个非基础设施目录域——并辅以 <code>Megatheorems</code> 与 <code>Meta</code> 两个基础设施命名空间。",
   "faq.3.q": "ChemPaperLib 采用什么许可证与 Lean 工具链？",
   "faq.3.a": "<code>ChemPaperLib</code> 与 <code>FormalChem</code> 仓库采用 Apache-2.0 许可证，构建于 Lean 4 与 Mathlib 之上。具体工具链与依赖版本锁定在 <code>lean-toolchain</code> 与 <code>lake-manifest.json</code> 中，整库可从零复现。",
-  "faq.4.q": "FormalChem-PDE、FormalChemLab、FormalChemGen 与 FormalChemBench 和核心库是什么关系？",
-  "faq.4.a": "各配套仓与纯证明基座保持严格隔离。<code>FormalChem</code> 的 Lean 证明依赖图不含 Python、SMT 或数值求解器（仓内检验脚本使用 Python/PyYAML）。<code>FormalChem-PDE</code>（<code>v0.1.0-m4</code>）以 Lean 4 推进三维多体库仑量子偏微分方程与密度泛函理论形式化；<code>FormalChemLab</code>（<code>v1.0</code>）通过 Lean 4 核验的精确有理数证书衔接形式化化学控制理论与湿实验；<code>FormalChemGen</code>（<code>v0.3.0</code>）以严格只读方式导入预构建 <code>ChemPaperLib</code> 模块用于组合机理发现；<code>FormalChemBench</code>（筹建中）是从 <code>FormalChem</code> 提炼的 Harbor 兼容 Lean 4 基准仓。",
+  "faq.4.q": "FormalChem-PDE、FormalChemLab 与 FormalChemGen 和核心库是什么关系？",
+  "faq.4.a": "各配套仓与纯证明基座保持严格隔离。<code>FormalChem</code> 的 Lean 证明依赖图不含 Python、SMT 或数值求解器（仓内检验脚本使用 Python/PyYAML）。<code>FormalChem-PDE</code>（<code>v0.1.0-m4</code>）以 Lean 4 推进三维多体库仑量子偏微分方程与密度泛函理论形式化；<code>FormalChemLab</code>（<code>v1.0</code>）通过 Lean 4 核验的精确有理数证书衔接形式化化学控制理论与湿实验；<code>FormalChemGen</code>（<code>v0.3.0</code>）以严格只读方式导入预构建 <code>ChemPaperLib</code> 模块用于组合机理发现。",
   "faq.5.q": "人类研究者与 AI Agent 都可以贡献证明吗？",
   "faq.5.a": "可以。选择一条开放猜想、对照验证挑战或新的化学专题（第一版地基目录已全部完成），先开 GitHub Issue 认领，写出零 <code>sorry</code> 且前提显式带类型的 Lean 4 证明，按 <code>CONTRIBUTING.md</code> 更新对应登记文件，运行 <code>check_repo.py</code> 全部通过后再提 PR。仓库在 <code>AI-POLICY.md</code> 框架下欢迎 AI 辅助证明，但严禁放宽陈述、引入额外公理或绕过独立语义评审。",
   "faq.6.q": "如何引用 FormalChem？",

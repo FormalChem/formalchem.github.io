@@ -1,8 +1,6 @@
 import { Rich } from "../components/Rich"
-import { CopyButton } from "../components/CopyButton"
 import { ButtonLink } from "../components/ui/button"
 import { useLang } from "../components/LangContext"
-import { AGENT_PROMPT } from "../lib/agentPrompt"
 import { DATA } from "../lib/data"
 import { fmt } from "../lib/utils"
 
@@ -30,13 +28,15 @@ export function Hero() {
       <p className="lede">{t("hero.lede")}</p>
 
       <div className="cta-row">
-        <ButtonLink variant="solid" href="#join">
-          {t("cta.start")}
-        </ButtonLink>
-        <ButtonLink variant="outline" href="#catalog">
+        <ButtonLink variant="solid" href="#catalog">
           {t("cta.browse")}
         </ButtonLink>
-        <CopyButton variant="quiet" value={AGENT_PROMPT} label={t("cta.copy")} />
+        <ButtonLink variant="outline" href="#use">
+          {t("cta.use")}
+        </ButtonLink>
+        <ButtonLink variant="quiet" href="#join">
+          {t("cta.contribute")}
+        </ButtonLink>
       </div>
 
       <dl className="figures" aria-label={t("aria.projectStatus")}>
@@ -80,9 +80,6 @@ export function Hero() {
         </a>
         <a href="https://github.com/FormalChem/FormalChemGen" target="_blank" rel="noopener noreferrer">
           FormalChemGen <span className="org-tag">v0.3.0</span> <span aria-hidden="true">↗</span>
-        </a>
-        <a href="https://github.com/FormalChem/FormalChemBench" target="_blank" rel="noopener noreferrer">
-          FormalChemBench <span aria-hidden="true">↗</span>
         </a>
         <span className="org-sep" aria-hidden="true">
           ·

@@ -1,15 +1,12 @@
 import * as React from "react"
 import { useLang } from "../components/LangContext"
-import { CopyButton } from "../components/CopyButton"
 import { ButtonLink } from "../components/ui/button"
-import { AGENT_PROMPT } from "../lib/agentPrompt"
 import { DATA, hasOpenConjecturesContent, hasPapersContent } from "../lib/data"
 
 type NavItem = { href: string; key: string }
 type NavGroup = { id: string; key: string; items: readonly NavItem[] }
 
 const HAS_EXAMPLES = (DATA.examples?.length ?? 0) > 0
-const HAS_GROWTH = (DATA.growth?.length ?? 0) >= 2
 const HAS_CONJECTURES = hasOpenConjecturesContent()
 const HAS_PAPERS = hasPapersContent()
 
@@ -30,17 +27,8 @@ const NAV_GROUPS: readonly NavGroup[] = [
     key: "nav.group.use",
     items: [
       { href: "#use", key: "nav.use" },
-      { href: "#join", key: "nav.join" },
       { href: "#standards", key: "nav.rigor" },
-    ],
-  },
-  {
-    id: "project",
-    key: "nav.group.project",
-    items: [
-      ...(HAS_GROWTH ? [{ href: "#growth", key: "nav.growth" }] : []),
-      { href: "#ecosystem", key: "nav.ecosystem" },
-      { href: "#activity", key: "nav.activity" },
+      { href: "#join", key: "nav.join" },
     ],
   },
 ]
@@ -158,6 +146,9 @@ export function Masthead() {
             )
           })}
 
+          <a className="nav-direct" href="#ecosystem" onClick={closeAll}>
+            {t("nav.ecosystem")}
+          </a>
           <a className="nav-direct" href="#faq" onClick={closeAll}>
             {t("nav.faq")}
           </a>
@@ -209,12 +200,9 @@ export function Masthead() {
           >
             {t("mast.github")} <span aria-hidden="true">↗</span>
           </ButtonLink>
-          <CopyButton
-            variant="solid"
-            className="mast-copy"
-            value={AGENT_PROMPT}
-            label={t("mast.copy")}
-          />
+          <ButtonLink variant="solid" className="mast-cta" href="#use" onClick={closeAll}>
+            {t("mast.use")}
+          </ButtonLink>
         </div>
       </div>
 
@@ -234,6 +222,9 @@ export function Masthead() {
               </div>
             ))}
             <div className="mobile-nav-foot">
+              <a className="mobile-nav-faq" href="#ecosystem" onClick={closeAll}>
+                {t("nav.ecosystem")}
+              </a>
               <a className="mobile-nav-faq" href="#faq" onClick={closeAll}>
                 {t("nav.faq")}
               </a>
@@ -246,12 +237,9 @@ export function Masthead() {
               >
                 {t("mast.github")} <span aria-hidden="true">↗</span>
               </a>
-              <CopyButton
-                variant="solid"
-                className="mobile-nav-copy"
-                value={AGENT_PROMPT}
-                label={t("mast.copy")}
-              />
+              <ButtonLink variant="solid" className="mobile-nav-cta" href="#use" onClick={closeAll}>
+                {t("mast.use")}
+              </ButtonLink>
             </div>
           </div>
         </nav>

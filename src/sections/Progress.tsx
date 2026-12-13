@@ -48,7 +48,6 @@ export function Progress({ onPickDomain }: { onPickDomain: (name: string) => voi
   // never drifts from the grid it introduces.
   const counts = {
     n: DATA.stats.scientific_domains,
-    infra: DATA.stats.domains - DATA.stats.scientific_domains,
   }
 
   return (
@@ -63,16 +62,21 @@ export function Progress({ onPickDomain }: { onPickDomain: (name: string) => voi
 
         <div className="domain-grid" aria-label={t("aria.domains")}>
           {DATA.groups.map((group) => {
-            const members = group.members.map((m) => byName.get(m)).filter((d) => d !== undefined)
+            const members = group.members
+              .map((m) => byName.get(m))
+              .filter((d): d is NonNullable<typeof d> => d !== undefined && d.kind === "scientific")
+            if (members.length === 0) return null
+            const live = members.filter((d) => d.state === "live").length
+            const theorems = members.reduce((sum, d) => sum + d.theorems, 0)
             return (
               <section className="domain-group" key={group.id}>
                 <header className="group-head">
                   <h3>{t(`group.${group.id}`)}</h3>
                   <span className="group-meta">
                     {t("group.meta", {
-                      domains: group.domains,
-                      live: group.live,
-                      theorems: fmt(group.theorems),
+                      domains: members.length,
+                      live,
+                      theorems: fmt(theorems),
                     })}
                   </span>
                 </header>
@@ -92,9 +96,6 @@ export function Progress({ onPickDomain }: { onPickDomain: (name: string) => voi
           </span>
           <span className="key">
             <i className="sw open" /> {t("legend.open")}
-          </span>
-          <span className="key">
-            <i className="sw infra" /> {t("legend.infra")}
           </span>
         </p>
       </div>

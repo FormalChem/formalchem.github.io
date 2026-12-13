@@ -1,10 +1,11 @@
 # FormalChem portal
 
 The public front door for the [FormalChem](https://github.com/FormalChem) GitHub
-organization (`FormalChem`, `FormalChem-PDE`, `FormalChemLab`, `FormalChemGen`,
-and `FormalChemBench`): progress across the 19 scientific domains plus the
-`Composition` interface domain (20 non-infrastructure catalog domains), the full
-theorem catalog, the Assumption Ledger, the Dual-Blind Semantic Audit snapshot
+organization (`FormalChem`, `FormalChem-PDE`, `FormalChemLab`, and
+`FormalChemGen`): progress across the 19 scientific domains plus the
+`Composition` interface domain (20 non-infrastructure catalog domains), curated
+kernel-checked core examples, the full theorem catalog, Lean 4 integration
+instructions, the Assumption Ledger, the Dual-Blind Semantic Audit snapshot
 panel, and a three-minute path for a human or an AI agent to make a first
 contribution. English and Chinese.
 
@@ -55,10 +56,9 @@ the bundle at build time.
 | Premise audit summary | `docs/ASSUMPTION_LEDGER.md` & `Chemlib/Foundations/Premises.lean` (or `ChemPaperLib/Foundations/Premises.lean`) |
 | Dual-blind semantic audit panel | `docs/SEMANTIC_AUDIT.md` (and `docs/zh-CN/SEMANTIC_AUDIT.md`) |
 | Companion papers & `Papers/` metadata (UI gated via `SHOW_COMPANION_PAPERS`) | `Papers/`, `docs/PAPERS.md` (or `PAPERS.md`), and `build_catalog.py` mappings |
-| Organization ecosystem cards | Public `FormalChem` org repos (`FormalChem`, `FormalChem-PDE` `v0.1.0-m4`, `FormalChemLab` `v1.0`, `FormalChemGen` `v0.3.0`, `FormalChemBench`) |
-| Growth history | `git log --first-parent -- formalization.yaml` |
+| Organization ecosystem cards | Public `FormalChem` org repos (`FormalChem`, `FormalChem-PDE` `v0.1.0-m4`, `FormalChemLab` `v1.0`, `FormalChemGen` `v0.3.0`) |
+| Growth history data export (section currently hidden on homepage) | `git log --first-parent -- formalization.yaml` → `public/data/growth.json` |
 | Downloadable open data | `public/data/library-summary.json` & `public/data/growth.json` (published under `data/`) |
-| Recent work | `git log` of the library repository |
 | Commit stamp in the hero and footer | `git -C <source> rev-parse --short HEAD` |
 
 The build only reads the library: it never writes to it. A domain added to
