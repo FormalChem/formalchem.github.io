@@ -1,6 +1,6 @@
 import * as React from "react"
 import { useLang, labelOf } from "../components/LangContext"
-import { DATA } from "../lib/data"
+import { DATA, SHOW_OPEN_CONJECTURES } from "../lib/data"
 import { claimURL, conjectureURL } from "../lib/issue"
 import { prose } from "../lib/tex"
 import type { Conjecture, Lang } from "../lib/types"
@@ -74,6 +74,8 @@ function ConjectureCard({ card }: { card: Card }) {
 export function Conjectures() {
   const { t } = useLang()
 
+  if (!SHOW_OPEN_CONJECTURES) return null
+
   // Open problems arrive from two places: the curated backlog in the library's
   // Conjectures/README.md, and statement-audited entries in formalization.yaml.
   // Proved conjectures are ground, not problems, and stay out of this section.
@@ -111,6 +113,8 @@ export function Conjectures() {
     { id: "audited", list: audited, h: "conj.audited.h", note: "conj.audited.note" },
     { id: "candidates", list: candidates, h: "conj.candidates.h", note: "conj.candidates.note" },
   ].filter((b) => b.list.length > 0)
+
+  if (!blocks.length) return null
 
   return (
     <section className="wrap section" id="conjectures">

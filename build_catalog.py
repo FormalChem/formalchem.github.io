@@ -37,9 +37,11 @@ SRC = BASE.parent                                # library checkout, overridden 
 REPO_URL = "https://github.com/FormalChem/FormalChem"
 PAPERS_RELEASE_TAG = "papers-v0.3"
 PAPERS_RELEASE_URL = f"{REPO_URL}/releases/tag/{PAPERS_RELEASE_TAG}"
-# Keep companion papers unpublished in portal payloads and public JSON exports
-# until flagship manuscripts are ready; pass --include-companion-papers to enable.
+# Keep companion papers and unformalized open-conjecture backlog unpublished
+# until flagship manuscripts / audited hard open problems are ready; pass
+# --include-companion-papers or --include-open-conjectures to enable.
 PUBLISH_COMPANION_PAPERS = False
+PUBLISH_OPEN_CONJECTURES = False
 _COMPANION_PAPER_ACTIVITY_RE = re.compile(
     r"companion[-\s]+paper|preprint[-\s]+paper|papers-v\d|papers[-\s]+index|zenodo",
     re.IGNORECASE,
@@ -1841,6 +1843,10 @@ def main() -> None:
                         default=PUBLISH_COMPANION_PAPERS,
                         help="emit companion paper PDF/DOI/TeX metadata into portal payloads "
                              "and public JSON exports (off by default)")
+    parser.add_argument("--include-open-conjectures", action="store_true",
+                        default=PUBLISH_OPEN_CONJECTURES,
+                        help="emit literature candidate open conjectures from Conjectures/README.md "
+                             "(off by default)")
     args = parser.parse_args()
 
     src = args.source.resolve()
@@ -1848,6 +1854,7 @@ def main() -> None:
         parser.error(f"no formalization.yaml in {src}; pass --source <library checkout>")
 
     include_papers = bool(args.include_companion_papers)
+    include_conjectures = bool(args.include_open_conjectures)
     tr_dir = BASE / "translations"
     translations = load_translations(tr_dir)
     entry_zh = {**_read_json(tr_dir / "entries.json"), **_read_json(tr_dir / "entries-w3.json")}
@@ -1879,7 +1886,7 @@ def main() -> None:
                 decl_zh[fqn] = decl_zh[old_key]
 
     source_commit = git(src, "rev-parse", "--short", "HEAD")
-    catalog["conjectures"] = parse_conjectures(src, conj_zh)
+    catalog["conjectures"] = parse_conjectures(src, conj_zh) if include_conjectures else []
     catalog["activity"] = parse_activity(src, include_companion_papers=include_papers)
     citation = parse_citation(src)
     if citation is not None:

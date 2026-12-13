@@ -1,5 +1,5 @@
 import { useLang } from "../components/LangContext"
-import { DATA } from "../lib/data"
+import { DATA, SHOW_OPEN_CONJECTURES } from "../lib/data"
 import type { RoadmapTier } from "../lib/types"
 import { fmt } from "../lib/utils"
 
@@ -11,9 +11,13 @@ function rangeText(pair: [number, number] | null | undefined): string {
 export function Roadmap() {
   const { t } = useLang()
   const s = DATA.stats
-  const openProblems =
-    (DATA.conjectures || []).length +
-    (DATA.entries || []).filter((e) => e.board === "conjectures").length
+  const auditedOpenConjectures = (DATA.entries || []).filter(
+    (e) => e.board === "conjectures",
+  ).length
+  const provedConjectures = (DATA.entries || []).filter(
+    (e) => e.kind === "conjecture" && e.proved,
+  ).length
+  const openProblems = (DATA.conjectures || []).length + auditedOpenConjectures
 
   // Only two of the three tiers can be measured against today's numbers: the
   // open-problem tier is a count, not a floor to climb.
@@ -64,7 +68,12 @@ export function Roadmap() {
 
           const now = measured[tier.id] || {}
           const currentLine = tier.conjectures
-            ? t("road.nowConjectures", { n: fmt(now.conjectures || 0) })
+            ? SHOW_OPEN_CONJECTURES
+              ? t("road.nowConjectures", { n: fmt(now.conjectures || 0) })
+              : t("road.nowConjecturesTracked", {
+                  proved: fmt(provedConjectures),
+                  open: fmt(auditedOpenConjectures),
+                })
             : t("road.nowTheorems", {
                 theorems: fmt(now.theorems || 0),
                 modules: fmt(now.modules || 0),

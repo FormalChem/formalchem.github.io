@@ -10,6 +10,11 @@ export const DATA = raw as unknown as Payload
    true to re-enable #papers, nav/footer links, and inline PDF/DOI badges. */
 export const SHOW_COMPANION_PAPERS = false
 
+/* Open-conjecture showcase stays hidden until a strong set of Lean-stated,
+   audited flagship open problems is ready. Flip to true (alongside
+   --include-open-conjectures if desired) to re-enable #conjectures and nav. */
+export const SHOW_OPEN_CONJECTURES = false
+
 export function assumptionLedgerUrl(lang: Lang): string | undefined {
   return lang === "zh"
     ? (DATA.assumption_ledger_zh_url ?? DATA.assumption_ledger_url)
@@ -64,4 +69,12 @@ export function paperSuiteEntries() {
 export function hasPapersContent(): boolean {
   if (!SHOW_COMPANION_PAPERS) return false
   return featuredPaperEntries().length > 0 || paperSuiteEntries().length > 0
+}
+
+export function hasOpenConjecturesContent(): boolean {
+  if (!SHOW_OPEN_CONJECTURES) return false
+  return (
+    DATA.entries.some((e) => e.board === "conjectures") ||
+    (DATA.conjectures?.length ?? 0) > 0
+  )
 }

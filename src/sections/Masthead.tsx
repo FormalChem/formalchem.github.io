@@ -3,13 +3,14 @@ import { useLang } from "../components/LangContext"
 import { CopyButton } from "../components/CopyButton"
 import { ButtonLink } from "../components/ui/button"
 import { AGENT_PROMPT } from "../lib/agentPrompt"
-import { DATA, hasPapersContent } from "../lib/data"
+import { DATA, hasOpenConjecturesContent, hasPapersContent } from "../lib/data"
 
 type NavItem = { href: string; key: string }
 type NavGroup = { id: string; key: string; items: readonly NavItem[] }
 
 const HAS_EXAMPLES = (DATA.examples?.length ?? 0) > 0
 const HAS_GROWTH = (DATA.growth?.length ?? 0) >= 2
+const HAS_CONJECTURES = hasOpenConjecturesContent()
 const HAS_PAPERS = hasPapersContent()
 
 const NAV_GROUPS: readonly NavGroup[] = [
@@ -20,7 +21,7 @@ const NAV_GROUPS: readonly NavGroup[] = [
       { href: "#progress", key: "nav.progress" },
       ...(HAS_EXAMPLES ? [{ href: "#examples", key: "nav.examples" }] : []),
       { href: "#catalog", key: "nav.catalog" },
-      { href: "#conjectures", key: "nav.conjectures" },
+      ...(HAS_CONJECTURES ? [{ href: "#conjectures", key: "nav.conjectures" }] : []),
       ...(HAS_PAPERS ? [{ href: "#papers", key: "nav.papers" }] : []),
     ],
   },
