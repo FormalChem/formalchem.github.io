@@ -167,15 +167,17 @@ export function Papers() {
                           {t("cat.readTex")} <span aria-hidden="true">↗</span>
                         </a>
                       )}
-                      <a
-                        className="resource-link"
-                        href={entry.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${t("papers.leanSource")} — ${title}`}
-                      >
-                        {t("papers.leanSource")} <span aria-hidden="true">↗</span>
-                      </a>
+                      {entry.url && (
+                        <a
+                          className="resource-link"
+                          href={entry.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${t("papers.leanSource")} — ${title}`}
+                        >
+                          {t("papers.leanSource")} <span aria-hidden="true">↗</span>
+                        </a>
+                      )}
                     </div>
                   </article>
                 )
@@ -271,19 +273,21 @@ export function Papers() {
                           {t("cat.readTex")} <span aria-hidden="true">↗</span>
                         </a>
                       )}
-                      <a
-                        className={
-                          !entry.in_tree_pdf_url && !readmeHref
-                            ? "resource-link is-primary"
-                            : "resource-link"
-                        }
-                        href={entry.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${t("papers.leanSource")} — ${title}`}
-                      >
-                        {t("papers.leanSource")} <span aria-hidden="true">↗</span>
-                      </a>
+                      {entry.url && (
+                        <a
+                          className={
+                            !entry.in_tree_pdf_url && !readmeHref
+                              ? "resource-link is-primary"
+                              : "resource-link"
+                          }
+                          href={entry.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${t("papers.leanSource")} — ${title}`}
+                        >
+                          {t("papers.leanSource")} <span aria-hidden="true">↗</span>
+                        </a>
+                      )}
                     </div>
                   </article>
                 )

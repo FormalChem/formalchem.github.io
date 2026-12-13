@@ -3,11 +3,15 @@ import { CopyButton } from "../components/CopyButton"
 import { useLang } from "../components/LangContext"
 import { DATA } from "../lib/data"
 
-const REPO_CLEAN = DATA.repo.replace(/\/+$/, "")
+const UPSTREAM = DATA.upstream_core
+const REPO_CLEAN = (UPSTREAM?.repo || DATA.repo).replace(/\/+$/, "")
 const REPO_GIT_URL = REPO_CLEAN.endsWith(".git") ? REPO_CLEAN : `${REPO_CLEAN}.git`
-const PINNED_REV = DATA.source_commit || "main"
-const PKG_NAME = DATA.package_name || "FormalChem"
-const CORE_LIB = DATA.library || "ChemPaperLib"
+const PINNED_REV = UPSTREAM
+  ? (UPSTREAM.rev || UPSTREAM.commit_full || UPSTREAM.commit)
+  : (DATA.source_commit_full || DATA.source_commit)
+const PKG_NAME = UPSTREAM?.package_name || DATA.package_name || "FormalChem"
+const CORE_LIB = UPSTREAM?.library || DATA.library || "ChemPaperLib"
+const NOTE_COMMIT = UPSTREAM?.commit || DATA.source_commit
 
 const LAKEFILE_SNIPPET = [
   "[[require]]",
@@ -74,9 +78,9 @@ export function UseFromLean() {
         ))}
       </ol>
 
-      {DATA.source_commit && (
+      {NOTE_COMMIT && (
         <p className="fine use-note">
-          <Rich text={t("use.note", { commit: DATA.source_commit })} />
+          <Rich text={t("use.note", { commit: NOTE_COMMIT })} />
         </p>
       )}
     </section>

@@ -1,6 +1,10 @@
 import { DATA } from "./data"
 
 export const REPO = DATA.repo
+const CORE_LIB = DATA.library || "ChemPaperLib"
+const CORE_IMPORT_SCOPE = DATA.upstream_core
+  ? `Mathlib, ${DATA.upstream_core.library}, and ${CORE_LIB}`
+  : `Mathlib and ${CORE_LIB}`
 
 /** The prompt the site hands to a contributing agent. It asks for the build
  *  baseline first and the kernel audit last, so an agent cannot report success
@@ -25,11 +29,11 @@ Objective: deliver one zero-\`sorry\` contribution that passes the repository's 
    target before you start. One target per pull request.
 
 3. Write the module.
-   Core library: ChemPaperLib/<Domain>/<Module>.lean
+   Core library: ${CORE_LIB}/<Domain>/<Module>.lean
    Conjecture statement: Conjectures/<ProblemSlug>.lean
    Paper formalization: Papers/<PaperSlug>/
    Physical approximations must be explicit typed hypotheses, never baked into
-   definitions. Core-library imports stay inside Mathlib and ChemPaperLib; paper
+   definitions. Core-library imports stay inside ${CORE_IMPORT_SCOPE}; paper
    folders may also import the vendored, audited GACPersistence modules.
    No sorry, admit, axiom, native_decide, @[extern], \`import all\`, or automation
    attributes on axioms.

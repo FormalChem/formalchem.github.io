@@ -15,6 +15,7 @@ Usage:  python3 -B build_catalog.py --source ../FormalChem [--out assets/catalog
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -35,8 +36,17 @@ _YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 BASE = Path(__file__).resolve().parent          # site root = this repository
 SRC = BASE.parent                                # library checkout, overridden by --source
 REPO_URL = "https://github.com/FormalChem/FormalChem"
+CHEMLIB_REPO_URL = "https://github.com/FormalChem/chemlib"
+DEFAULT_CHEMLIB_REPO_URL = CHEMLIB_REPO_URL
 PAPERS_RELEASE_TAG = "papers-v0.3"
 PAPERS_RELEASE_URL = f"{REPO_URL}/releases/tag/{PAPERS_RELEASE_TAG}"
+_FULL_SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+_IMMUTABLE_RELEASE_TAG_RE = re.compile(
+    r"^v[0-9]+\.[0-9]+(?:\.[0-9]+)?(?:[-+][A-Za-z0-9.-]+)?$"
+)
+_GITHUB_REPO_SLUG_RE = re.compile(
+    r"^https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)$"
+)
 # Keep companion papers and unformalized open-conjecture backlog unpublished
 # until flagship manuscripts / audited hard open problems are ready; pass
 # --include-companion-papers or --include-open-conjectures to enable.
@@ -250,6 +260,193 @@ def git(src: Path, *args: str) -> str:
         return ""
 
 
+def _normalize_https_repo_url(raw_url: str, label: str) -> str:
+    """Validate and normalize a public HTTPS repository URL (stripping .git and /)."""
+    url = raw_url.strip().rstrip("/")
+    if url.endswith(".git"):
+        url = url[:-4].rstrip("/")
+    if not url.startswith("https://") or len(url) <= len("https://") or any(ch.isspace() for ch in url):
+        raise RuntimeError(f"Invalid {label} repository URL (must be https://...): {raw_url!r}")
+    return url
+
+
+def _resolve_commit_sha(repo_src: Path, label: str) -> tuple[str, str]:
+    """Resolve exact 40-char hex HEAD SHA and short SHA; fail closed if unavailable."""
+    full_sha = git(repo_src, "rev-parse", "HEAD").strip().lower()
+    if not _FULL_SHA_RE.fullmatch(full_sha):
+        raise RuntimeError(
+            f"Unable to resolve 40-hex git HEAD SHA for {label} checkout {repo_src} "
+            f"(got {full_sha!r})"
+        )
+    short_sha = git(repo_src, "rev-parse", "--short", "HEAD").strip() or full_sha[:7]
+    return full_sha, short_sha
+
+
+def _assert_clean_tracked_worktree(repo_src: Path, label: str) -> None:
+    """Fail closed if tracked files in repo_src have uncommitted edits diverging from HEAD."""
+    try:
+        proc = subprocess.run(
+            ["git", "status", "--porcelain", "--untracked-files=no"],
+            cwd=repo_src,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+    except (subprocess.CalledProcessError, FileNotFoundError) as exc:
+        raise RuntimeError(
+            f"Unable to check git worktree cleanliness for {label} checkout {repo_src}: {exc}"
+        ) from exc
+    dirty_lines = [line for line in proc.stdout.splitlines() if line.strip()]
+    if dirty_lines:
+        sample = "; ".join(dirty_lines[:5])
+        raise RuntimeError(
+            f"{label} checkout {repo_src} has uncommitted tracked modifications "
+            f"({len(dirty_lines)} file(s): {sample}); commit/stash changes or pass --allow-dirty"
+        )
+
+
+def _github_url(
+    repo_url: str,
+    commit_sha: str,
+    kind: str,
+    rel_path: str,
+    *,
+    line: int | None = None,
+) -> str:
+    """Construct an exact commit-SHA-pinned GitHub blob/tree URL (never /main/)."""
+    if kind not in ("blob", "tree"):
+        raise RuntimeError(f"Invalid GitHub URL kind: {kind!r}")
+    if not _FULL_SHA_RE.fullmatch(commit_sha.lower()):
+        raise RuntimeError(f"Commit SHA must be 40 hex chars, got {commit_sha!r}")
+    clean_rel = rel_path.strip().lstrip("/").rstrip("/")
+    url = f"{repo_url}/{kind}/{commit_sha.lower()}/{clean_rel}"
+    if line is not None:
+        url += f"#L{line}"
+    return url
+
+
+def parse_manifest_chemlib(
+    src: Path,
+    expected_repo_url: str = DEFAULT_CHEMLIB_REPO_URL,
+) -> dict | None:
+    """Strictly parse lake-manifest.json and validate the unique `chemlib` entry if present."""
+    manifest_path = src / "lake-manifest.json"
+    if not manifest_path.is_file():
+        return None
+    try:
+        doc = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"Invalid lake-manifest.json in {src}: {exc}") from exc
+    if not isinstance(doc, dict):
+        raise RuntimeError(f"Invalid lake-manifest.json in {src}: expected JSON object")
+    packages = doc.get("packages")
+    if packages is None:
+        return None
+    if not isinstance(packages, list):
+        raise RuntimeError(f"Invalid lake-manifest.json in {src}: 'packages' must be a list")
+    matches = [
+        pkg for pkg in packages
+        if isinstance(pkg, dict) and pkg.get("name") == "chemlib"
+    ]
+    if len(matches) > 1:
+        raise RuntimeError(f"lake-manifest.json in {src} contains multiple 'chemlib' entries")
+    if not matches:
+        return None
+
+    pkg = matches[0]
+    pkg_type = pkg.get("type")
+    if not (isinstance(pkg_type, str) and pkg_type == "git"):
+        raise RuntimeError(
+            f"Invalid chemlib package type in {manifest_path}: expected 'git', got {pkg_type!r}"
+        )
+    if pkg.get("inherited") is not False:
+        raise RuntimeError(
+            f"Invalid chemlib package in {manifest_path}: 'inherited' must be false, got {pkg.get('inherited')!r}"
+        )
+    rev = pkg.get("rev")
+    if not (type(rev) is str and _FULL_SHA_RE.fullmatch(rev)):
+        raise RuntimeError(
+            f"Invalid chemlib rev in {manifest_path}: expected 40-char lowercase hex SHA string, got {rev!r}"
+        )
+    raw_url = pkg.get("url")
+    if not (type(raw_url) is str and raw_url.strip()):
+        raise RuntimeError(
+            f"Missing or invalid chemlib url in {manifest_path}: got {raw_url!r}"
+        )
+    norm_expected = _normalize_https_repo_url(expected_repo_url, "expected chemlib")
+    norm_actual = _normalize_https_repo_url(raw_url, "chemlib manifest")
+    if norm_actual != norm_expected:
+        raise RuntimeError(
+            f"Unexpected chemlib url in {manifest_path}: got {norm_actual!r}, "
+            f"expected {norm_expected!r}"
+        )
+    input_rev = pkg.get("inputRev")
+    if not (
+        type(input_rev) is str
+        and (
+            _IMMUTABLE_RELEASE_TAG_RE.fullmatch(input_rev)
+            or _FULL_SHA_RE.fullmatch(input_rev)
+        )
+    ):
+        raise RuntimeError(
+            f"Invalid chemlib inputRev in {manifest_path}: must be an immutable release tag "
+            f"(vX.Y[.Z]...) or 40-char lowercase hex SHA, got {input_rev!r}"
+        )
+    if _FULL_SHA_RE.fullmatch(input_rev) and input_rev != rev:
+        raise RuntimeError(
+            f"chemlib inputRev SHA ({input_rev}) disagrees with locked rev ({rev}) in {manifest_path}"
+        )
+    return pkg
+
+
+def detect_snapshot_topology(
+    src: Path,
+    platform_data: dict,
+    *,
+    expected_chemlib_repo_url: str = DEFAULT_CHEMLIB_REPO_URL,
+) -> tuple[str, dict | None]:
+    """Strictly distinguish pre-split single-repo vs post-split dual-repo snapshots.
+
+    Fails closed (RuntimeError) on any hybrid, partial, or ambiguous repository layout.
+    """
+    has_chempaperlib = (src / "ChemPaperLib").is_dir()
+    has_formalchem = (src / "FormalChem").is_dir()
+    manifest_chemlib = parse_manifest_chemlib(src, expected_repo_url=expected_chemlib_repo_url)
+    has_upstream = bool(
+        platform_data.get("upstream_core_library") or platform_data.get("upstream_repo")
+    )
+    core_lib = str(platform_data.get("core_library", "ChemPaperLib")).strip()
+
+    if (
+        has_chempaperlib
+        and not has_formalchem
+        and manifest_chemlib is None
+        and not has_upstream
+        and core_lib == "ChemPaperLib"
+    ):
+        return "single_repo", None
+
+    if not has_chempaperlib and has_formalchem and manifest_chemlib is not None:
+        if core_lib != "FormalChem":
+            raise RuntimeError(
+                f"Dual-repo platform formalization.yaml must declare core_library='FormalChem', got {core_lib!r}"
+            )
+        upstream_lib = str(platform_data.get("upstream_core_library") or "").strip()
+        if upstream_lib != "Chemlib":
+            raise RuntimeError(
+                "Dual-repo platform formalization.yaml must declare "
+                f"upstream_core_library='Chemlib', got {upstream_lib!r}"
+            )
+        return "dual_repo", manifest_chemlib
+
+    raise RuntimeError(
+        "Ambiguous or hybrid FormalChem snapshot topology in "
+        f"{src}: has_chempaperlib={has_chempaperlib}, has_formalchem={has_formalchem}, "
+        f"manifest_chemlib={manifest_chemlib is not None}, has_upstream={has_upstream}, "
+        f"core_library={core_lib!r}"
+    )
+
+
 # The target catalog has one translation file per domain; the proved-catalog
 # entries and the conjecture backlog have one each. These two are read by name
 # so the per-domain merge never picks them up.
@@ -303,7 +500,13 @@ def load_declaration_texts(base: Path) -> dict:
     return out
 
 
-def load_domain_catalog(src: Path, translations: dict | None = None) -> tuple[dict, dict, dict]:
+def load_domain_catalog(
+    src: Path,
+    translations: dict | None = None,
+    *,
+    repo_url: str = REPO_URL,
+    commit_sha: str,
+) -> tuple[dict, dict, dict]:
     """Read catalog/domains/<Domain>.yaml when the library ships them.
 
     These files describe the full-chemistry target: modules that are specified
@@ -336,7 +539,9 @@ def load_domain_catalog(src: Path, translations: dict | None = None) -> tuple[di
         if not isinstance(doc, dict):
             continue
         domain = doc.get("domain") or path.stem
-        sources[domain] = f"{REPO_URL}/blob/main/catalog/domains/{path.name}"
+        sources[domain] = _github_url(
+            repo_url, commit_sha, "blob", f"catalog/domains/{path.name}"
+        )
         layer = doc.get("layer")
         layer_names[domain] = doc.get("layer_name", "")
         domain_layer.setdefault(domain, layer)
@@ -431,7 +636,11 @@ def entry_records(
     data: dict,
     entry_zh: dict | None = None,
     *,
+    repo_url: str = REPO_URL,
+    commit_sha: str,
+    source_repo: str | None = None,
     include_companion_papers: bool = PUBLISH_COMPANION_PAPERS,
+    check_companion_assets: bool = True,
 ) -> list[dict]:
     """One payload row per formalization.yaml entry, carrying its board."""
     entry_zh = entry_zh or {}
@@ -447,24 +656,38 @@ def entry_records(
             decls.append({"module": block.get("module", ""), "declarations": names})
         path = raw["path"]
         proved = raw["status"] == "proved"
+        entry_fs = src / path
+        url_kind: str | None = None
+        if proved:
+            if not entry_fs.exists():
+                raise RuntimeError(
+                    f"Proved entry {raw['id']!r} path does not exist in {src}: {path}"
+                )
+            url_kind = "tree" if entry_fs.is_dir() else "blob"
+        elif entry_fs.exists():
+            url_kind = "tree" if entry_fs.is_dir() else "blob"
+
         zh = entry_zh.get(raw["id"]) or {}
         record = {
-                "id": raw["id"],
-                "title": raw["title"],
-                "domain": raw["domain"],
-                "kind": raw["kind"],
-                "path": path,
-                "status": raw["status"],
-                "axioms": raw["axioms"],
-                "notes": raw.get("notes", ""),
-                "proved": proved,
-                "board": board_of(raw["kind"], raw["status"]),
-                # Only status: proved entries carry audited declarations; anything
-                # planned or in progress must never inflate the counters.
-                "theorems": count if proved else 0,
-                "declarations": decls if proved else [],
-                "url": f"{REPO_URL}/{'tree' if '.' not in path.rsplit('/', 1)[-1] else 'blob'}/main/{path}",
+            "id": raw["id"],
+            "title": raw["title"],
+            "domain": raw["domain"],
+            "kind": raw["kind"],
+            "path": path,
+            "status": raw["status"],
+            "axioms": raw["axioms"],
+            "notes": raw.get("notes", ""),
+            "proved": proved,
+            "board": board_of(raw["kind"], raw["status"]),
+            # Only status: proved entries carry audited declarations; anything
+            # planned or in progress must never inflate the counters.
+            "theorems": count if proved else 0,
+            "declarations": decls if proved else [],
         }
+        if url_kind is not None:
+            record["url"] = _github_url(repo_url, commit_sha, url_kind, path)
+        if source_repo is not None:
+            record["source_repo"] = source_repo
         if raw.get("tier"):
             record["tier"] = raw["tier"]
         if zh.get("title"):
@@ -472,18 +695,17 @@ def entry_records(
         if zh.get("notes"):
             record["notes_zh"] = zh["notes"]
 
-        entry_fs = src / path
         norm_path = path.rstrip("/")
         if entry_fs.is_dir():
             if include_companion_papers:
                 tex_file = entry_fs / "paper" / "main.tex"
                 if tex_file.is_file():
                     rel_tex = tex_file.relative_to(src).as_posix()
-                    record["paper_tex_url"] = f"{REPO_URL}/blob/main/{rel_tex}"
+                    record["paper_tex_url"] = _github_url(repo_url, commit_sha, "blob", rel_tex)
                     if proved and norm_path in PAPER_PDF_ASSETS:
                         filename, pages = PAPER_PDF_ASSETS[norm_path]
                         record["paper_pdf_url"] = (
-                            f"{REPO_URL}/releases/download/{PAPERS_RELEASE_TAG}/{filename}"
+                            f"{repo_url}/releases/download/{PAPERS_RELEASE_TAG}/{filename}"
                         )
                         record["paper_pages"] = pages
                         matched_pdfs.add(norm_path)
@@ -495,22 +717,24 @@ def entry_records(
                 in_tree_pdf = entry_fs / "paper" / "main.pdf"
                 if in_tree_pdf.is_file() and "paper_pdf_url" not in record:
                     rel_pdf = in_tree_pdf.relative_to(src).as_posix()
-                    record["in_tree_pdf_url"] = f"{REPO_URL}/blob/main/{rel_pdf}"
+                    record["in_tree_pdf_url"] = _github_url(repo_url, commit_sha, "blob", rel_pdf)
             deriv_file = entry_fs / "DERIVATION.md"
             if deriv_file.is_file():
                 rel_deriv = deriv_file.relative_to(src).as_posix()
-                record["derivation_url"] = f"{REPO_URL}/blob/main/{rel_deriv}"
+                record["derivation_url"] = _github_url(repo_url, commit_sha, "blob", rel_deriv)
             readme_file = entry_fs / "README.md"
             if readme_file.is_file():
                 rel_readme = readme_file.relative_to(src).as_posix()
-                record["suite_readme_url"] = f"{REPO_URL}/blob/main/{rel_readme}"
+                record["suite_readme_url"] = _github_url(repo_url, commit_sha, "blob", rel_readme)
             readme_zh_file = entry_fs / "README.zh-CN.md"
             if readme_zh_file.is_file():
                 rel_readme_zh = readme_zh_file.relative_to(src).as_posix()
-                record["suite_readme_zh_url"] = f"{REPO_URL}/blob/main/{rel_readme_zh}"
+                record["suite_readme_zh_url"] = _github_url(
+                    repo_url, commit_sha, "blob", rel_readme_zh
+                )
 
         entries.append(record)
-    if include_companion_papers:
+    if include_companion_papers and check_companion_assets:
         missing_pdfs = sorted(set(PAPER_PDF_ASSETS) - matched_pdfs)
         if missing_pdfs:
             raise RuntimeError(
@@ -606,7 +830,8 @@ def board_rows(entries: list[dict]) -> list[dict]:
 
 
 def stats_of(
-    src: Path,
+    core_src: Path,
+    core_root: str,
     entries: list[dict],
     domains: list[dict],
     *,
@@ -622,7 +847,7 @@ def stats_of(
         "scientific_live": sum(1 for d in scientific if d["state"] == "live"),
         "planned_scientific": sum(1 for d in scientific if d["state"] == "open"),
         "paper_entries": sum(1 for e in entries if e["kind"] == "paper" and e["proved"]),
-        "extra_axioms": undisclosed_axioms(src),
+        "extra_axioms": undisclosed_axioms(core_src, core_root),
         "bricks": sum(1 for e in entries if e["board"] == "bricks"),
         "challenges": sum(1 for e in entries if e["board"] == "challenges"),
         "open_conjectures": sum(1 for e in entries if e["board"] == "conjectures"),
@@ -633,39 +858,246 @@ def stats_of(
     return stats
 
 
+def _assert_no_dual_repo_collisions(
+    chemlib_src: Path,
+    platform_src: Path,
+    entries: list[dict],
+) -> None:
+    """Fail closed if entry IDs, proved declaration FQNs, or relative Lean module
+    paths collide across chemlib and FormalChem."""
+    seen_ids: set[str] = set()
+    dup_ids: list[str] = []
+    seen_fqns: set[str] = set()
+    dup_fqns: list[str] = []
+    for entry in entries:
+        eid = entry["id"]
+        if eid in seen_ids:
+            dup_ids.append(eid)
+        else:
+            seen_ids.add(eid)
+        if entry.get("proved"):
+            for block in entry.get("declarations") or []:
+                for fqn in block.get("declarations") or []:
+                    if fqn in seen_fqns:
+                        dup_fqns.append(fqn)
+                    else:
+                        seen_fqns.add(fqn)
+    if dup_ids:
+        raise RuntimeError(
+            "Duplicate entry IDs across chemlib and FormalChem: "
+            + ", ".join(sorted(set(dup_ids))[:10])
+        )
+    if dup_fqns:
+        raise RuntimeError(
+            "Duplicate proved declaration FQNs across chemlib and FormalChem: "
+            + ", ".join(sorted(set(dup_fqns))[:10])
+        )
+
+    chemlib_dir = chemlib_src / "Chemlib"
+    formalchem_dir = platform_src / "FormalChem"
+    chemlib_rel = {
+        p.relative_to(chemlib_dir).as_posix() for p in chemlib_dir.rglob("*.lean")
+    }
+    formalchem_rel = {
+        p.relative_to(formalchem_dir).as_posix() for p in formalchem_dir.rglob("*.lean")
+    }
+    overlap = sorted(chemlib_rel & formalchem_rel)
+    if overlap:
+        raise RuntimeError(
+            "Duplicate relative .lean paths across Chemlib/ and FormalChem/: "
+            + ", ".join(overlap[:10])
+        )
+
+
 def load_catalog(
     src: Path,
     translations: dict | None = None,
     entry_zh: dict | None = None,
     *,
+    platform_data: dict,
+    topology: str,
+    repo_url: str,
+    platform_full_sha: str,
+    chemlib_src: Path | None = None,
+    chemlib_data: dict | None = None,
+    chemlib_repo_url: str | None = None,
+    chemlib_full_sha: str | None = None,
+    chemlib_short: str | None = None,
+    manifest_chemlib: dict | None = None,
     include_companion_papers: bool = PUBLISH_COMPANION_PAPERS,
-) -> tuple[dict, dict, dict]:
-    data = yaml.safe_load((src / "formalization.yaml").read_text(encoding="utf-8"))
-    entries = entry_records(
-        src, data, entry_zh, include_companion_papers=include_companion_papers
+) -> tuple[dict, dict, dict, dict[str, set[str]]]:
+    is_dual = topology == "dual_repo"
+    if is_dual:
+        assert (
+            chemlib_src is not None
+            and chemlib_data is not None
+            and chemlib_repo_url is not None
+            and chemlib_full_sha is not None
+            and chemlib_short is not None
+            and manifest_chemlib is not None
+        )
+        chemlib_entries = entry_records(
+            chemlib_src,
+            chemlib_data,
+            entry_zh,
+            repo_url=chemlib_repo_url,
+            commit_sha=chemlib_full_sha,
+            source_repo="chemlib",
+            include_companion_papers=include_companion_papers,
+            check_companion_assets=False,
+        )
+        platform_entries = entry_records(
+            src,
+            platform_data,
+            entry_zh,
+            repo_url=repo_url,
+            commit_sha=platform_full_sha,
+            source_repo="formalchem",
+            include_companion_papers=include_companion_papers,
+            check_companion_assets=include_companion_papers,
+        )
+        entries = chemlib_entries + platform_entries
+        _assert_no_dual_repo_collisions(chemlib_src, src, entries)
+
+        declared_domains = list(platform_data["domains"])
+        seen_domains = set(declared_domains)
+        for dom in chemlib_data.get("domains") or []:
+            if dom not in seen_domains:
+                declared_domains.append(dom)
+                seen_domains.add(dom)
+        core_src = chemlib_src
+        core_root = "Chemlib"
+        proved_ids = {
+            "chemlib": {e["id"] for e in chemlib_entries if e["proved"]},
+            "formalchem": {e["id"] for e in platform_entries if e["proved"]},
+        }
+    else:
+        entries = entry_records(
+            src,
+            platform_data,
+            entry_zh,
+            repo_url=repo_url,
+            commit_sha=platform_full_sha,
+            source_repo=None,
+            include_companion_papers=include_companion_papers,
+            check_companion_assets=include_companion_papers,
+        )
+        declared_domains = list(platform_data["domains"])
+        core_src = src
+        core_root = "ChemPaperLib"
+        proved_ids = {
+            "formalchem": {e["id"] for e in entries if e["proved"]},
+        }
+
+    domains = domain_rows(declared_domains, entries)
+    domain_catalog, statements_en, statements_zh = load_domain_catalog(
+        src, translations, repo_url=repo_url, commit_sha=platform_full_sha
     )
-    domains = domain_rows(list(data["domains"]), entries)
-    domain_catalog, statements_en, statements_zh = load_domain_catalog(src, translations)
     payload: dict = {
-        "project": data.get("project", "FormalChem"),
-        "library": data.get("core_library", "ChemPaperLib"),
-        "package_name": detect_package_name(src, data.get("project", "FormalChem")),
-        "license": data.get("license", "Apache-2.0"),
-        "lean": data.get("lean_version", ""),
-        "toolchain": data.get("toolchain", ""),
-        "repo": REPO_URL,
+        "topology": topology,
+        "project": platform_data.get("project", "FormalChem"),
+        "library": platform_data.get("core_library", "ChemPaperLib"),
+        "package_name": detect_package_name(src, platform_data.get("project", "FormalChem")),
+        "license": platform_data.get("license", "Apache-2.0"),
+        "lean": platform_data.get("lean_version", ""),
+        "toolchain": platform_data.get("toolchain", ""),
+        "repo": repo_url,
     }
-    if data.get("alpha_library"):
-        payload["alpha_library"] = data["alpha_library"]
+    if platform_data.get("alpha_library"):
+        payload["alpha_library"] = platform_data["alpha_library"]
+    if is_dual:
+        assert (
+            chemlib_src is not None
+            and chemlib_data is not None
+            and chemlib_repo_url is not None
+            and chemlib_full_sha is not None
+            and chemlib_short is not None
+            and manifest_chemlib is not None
+        )
+        chemlib_proved_entries = [
+            e for e in entries if e.get("source_repo") == "chemlib" and e["proved"]
+        ]
+        manifest_input_rev = manifest_chemlib["inputRev"]
+        if _FULL_SHA_RE.fullmatch(manifest_input_rev):
+            # Already verified equal to manifest rev == chemlib_full_sha.
+            upstream_rev = chemlib_full_sha
+        else:
+            # Release tag: dereference in local chemlib checkout. If present and
+            # mismatched, fail closed; if tag is not fetched locally, emit the
+            # verified exact commit SHA so install snippets never point to an
+            # unverified ref.
+            tag_target = git(
+                chemlib_src,
+                "rev-parse",
+                "--verify",
+                "--quiet",
+                f"refs/tags/{manifest_input_rev}^{{commit}}",
+            ).lower()
+            if tag_target:
+                if tag_target != chemlib_full_sha:
+                    raise RuntimeError(
+                        f"chemlib release tag {manifest_input_rev!r} resolves to {tag_target}, "
+                        f"expected locked commit {chemlib_full_sha}"
+                    )
+                upstream_rev = manifest_input_rev
+            else:
+                upstream_rev = chemlib_full_sha
+        payload["upstream_core"] = {
+            "repo": chemlib_repo_url,
+            "package_name": detect_package_name(
+                chemlib_src, chemlib_data.get("project", "chemlib")
+            ),
+            "library": chemlib_data.get("core_library", "Chemlib"),
+            "rev": upstream_rev,
+            "commit": chemlib_short,
+            "commit_full": chemlib_full_sha,
+            "entries": len(chemlib_proved_entries),
+            "theorems": sum(e["theorems"] for e in chemlib_proved_entries),
+        }
     if include_companion_papers:
-        payload["papers_release_url"] = PAPERS_RELEASE_URL
+        payload["papers_release_url"] = f"{repo_url}/releases/tag/{PAPERS_RELEASE_TAG}"
     if (src / "docs" / "ASSUMPTION_LEDGER.md").is_file():
-        payload["assumption_ledger_url"] = f"{REPO_URL}/blob/main/docs/ASSUMPTION_LEDGER.md"
+        payload["assumption_ledger_url"] = _github_url(
+            repo_url, platform_full_sha, "blob", "docs/ASSUMPTION_LEDGER.md"
+        )
     if (src / "docs" / "zh-CN" / "ASSUMPTION_LEDGER.md").is_file():
-        payload["assumption_ledger_zh_url"] = f"{REPO_URL}/blob/main/docs/zh-CN/ASSUMPTION_LEDGER.md"
-    payload["library_roots"] = detect_library_roots(src, payload["library"])
+        payload["assumption_ledger_zh_url"] = _github_url(
+            repo_url, platform_full_sha, "blob", "docs/zh-CN/ASSUMPTION_LEDGER.md"
+        )
+    if is_dual:
+        assert chemlib_src is not None and chemlib_repo_url is not None and chemlib_full_sha is not None
+        if (chemlib_src / "docs" / "ASSUMPTION_LEDGER.md").is_file():
+            payload["chemlib_assumption_ledger_url"] = _github_url(
+                chemlib_repo_url, chemlib_full_sha, "blob", "docs/ASSUMPTION_LEDGER.md"
+            )
+        if (chemlib_src / "docs" / "zh-CN" / "ASSUMPTION_LEDGER.md").is_file():
+            payload["chemlib_assumption_ledger_zh_url"] = _github_url(
+                chemlib_repo_url, chemlib_full_sha, "blob", "docs/zh-CN/ASSUMPTION_LEDGER.md"
+            )
+
+    if is_dual:
+        assert chemlib_src is not None and chemlib_data is not None
+        chemlib_roots = detect_library_roots(
+            chemlib_src,
+            chemlib_data.get("core_library", "Chemlib"),
+            exclude_script_libs=True,
+        )
+        platform_roots = detect_library_roots(src, payload["library"])
+        merged_roots: list[str] = []
+        seen_roots: set[str] = set()
+        for root in chemlib_roots + platform_roots:
+            if root not in seen_roots:
+                seen_roots.add(root)
+                merged_roots.append(root)
+        payload["library_roots"] = merged_roots
+    else:
+        payload["library_roots"] = detect_library_roots(src, payload["library"])
+
     community_docs = detect_community_docs(
-        src, include_companion_papers=include_companion_papers
+        src,
+        repo_url=repo_url,
+        commit_sha=platform_full_sha,
+        include_companion_papers=include_companion_papers,
     )
     if community_docs:
         payload["community_docs"] = community_docs
@@ -679,32 +1111,43 @@ def load_catalog(
             "catalog": domain_catalog,
             "declarations": declaration_index(entries),
             "stats": stats_of(
-                src, entries, domains, include_companion_papers=include_companion_papers
+                core_src,
+                core_root,
+                entries,
+                domains,
+                include_companion_papers=include_companion_papers,
             ),
         }
     )
-    return payload, statements_en, statements_zh
+    return payload, statements_en, statements_zh, proved_ids
 
 
-def undisclosed_axioms(src: Path) -> int:
-    """Axioms in the megatheorem registry that are still waiting to be discharged."""
-    registry: Path | None = None
-    for root_name in ("Chemlib", "ChemPaperLib"):
-        cand = src / root_name / "Megatheorems" / "registry.yaml"
-        if cand.is_file():
-            registry = cand
-            break
-    if registry is None:
-        return 0
+def undisclosed_axioms(core_src: Path, core_root: str) -> int:
+    """Axioms in the megatheorem registry that are still waiting to be discharged.
+
+    Fails closed (RuntimeError) if registry.yaml is missing, unreadable, invalid
+    YAML, not a mapping, or lacks a list-typed `megatheorems` field.
+    """
+    registry = core_src / core_root / "Megatheorems" / "registry.yaml"
+    if not registry.is_file():
+        raise RuntimeError(f"Missing required megatheorem registry: {registry}")
     try:
-        data = yaml.safe_load(registry.read_text(encoding="utf-8")) or {}
-    except yaml.YAMLError:
-        return 0
-    items = data.get("megatheorems") or []
+        data = yaml.safe_load(registry.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError) as exc:
+        raise RuntimeError(f"Unable to read/parse megatheorem registry {registry}: {exc}") from exc
+    if not isinstance(data, dict):
+        raise RuntimeError(f"Invalid megatheorem registry (expected mapping): {registry}")
+    items = data.get("megatheorems")
+    if not isinstance(items, list):
+        raise RuntimeError(
+            f"Invalid megatheorem registry (missing or non-list 'megatheorems'): {registry}"
+        )
     pending = 0
     for item in items:
         if not isinstance(item, dict):
-            continue
+            raise RuntimeError(
+                f"Invalid entry in megatheorem registry {registry}: expected mapping, got {type(item).__name__}"
+            )
         state = str(item.get("discharge_status", item.get("status", ""))).lower()
         if state not in {"discharged", "proved", "closed"}:
             pending += 1
@@ -796,103 +1239,1021 @@ def _clean_md_int(cell: str) -> int | None:
         return None
 
 
-def parse_premise_audit(src: Path) -> dict | None:
-    """Parse repository-wide premise audit stats from docs/ASSUMPTION_LEDGER.md
-    and shared base structures from ChemPaperLib/Foundations/Premises.lean."""
-    ledger = src / "docs" / "ASSUMPTION_LEDGER.md"
+_LEDGER_FQN_RE = re.compile(r"`((?:ChemPaperLib|Chemlib|FormalChem)\.[A-Za-z0-9_'.]+)`")
+_COMPACT_LINK_RE = re.compile(r"\(\.\./([^#)]+\.lean)(?:#L(\d+))?\)")
+_FIELD_COLON_RE = re.compile(
+    r"^\s*[\w'?]+(?:\s+(?:\{[^{}]*\}|\([^()]*\)|\[[^\[\]]*\]))*\s*:\s*(.*)$"
+)
+
+
+def _classify_lean_struct_kind(repo_src: Path, rel_file: str, line_no: int | None) -> str:
+    """Classify a Lean structure at rel_file:line_no as 'prop' or 'data'.
+
+    Scans multi-line structure headers (up to 30 lines) stripping line comments
+    and nested `/- ... -/` block comments up to top-level `where` / `:=`, and
+    checks for an explicit `: Prop` return type at delimiter depth 0.
+    """
+    lean_path = repo_src / rel_file
+    if not lean_path.is_file() or line_no is None or line_no <= 0:
+        return "data"
+    try:
+        lines = lean_path.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return "data"
+    idx = line_no - 1
+    if idx >= len(lines):
+        return "data"
+
+    base_indent = len(lines[idx]) - len(lines[idx].lstrip(" "))
+    depth = 0
+    in_block_comment = 0
+    openers = "({[⟨"
+    closers = ")}]⟩"
+    header_top_parts: list[str] = []
+    header_end_idx = idx
+    end_idx = min(len(lines), idx + 30)
+
+    for cur in range(idx, end_idx):
+        line = lines[cur]
+        stripped = line.lstrip(" ")
+        line_indent = len(line) - len(stripped)
+        if (
+            cur > idx
+            and depth == 0
+            and in_block_comment == 0
+            and stripped
+            and line_indent <= base_indent
+            and not re.match(r"^(?:where\b|extends\b|:|--|/-)", stripped)
+        ):
+            break
+
+        i = 0
+        n = len(line)
+        in_str = False
+        top_chars: list[str] = []
+        while i < n:
+            ch = line[i]
+            nxt = line[i + 1] if i + 1 < n else ""
+            if in_block_comment > 0:
+                if ch == "/" and nxt == "-":
+                    in_block_comment += 1
+                    i += 2
+                    top_chars.append(" ")
+                    continue
+                if ch == "-" and nxt == "/":
+                    in_block_comment -= 1
+                    i += 2
+                    top_chars.append(" ")
+                    continue
+                i += 1
+                continue
+            if in_str:
+                if ch == "\\":
+                    i += 2
+                    continue
+                if ch == '"':
+                    in_str = False
+                i += 1
+                continue
+            if ch == "-" and nxt == "-":
+                break
+            if ch == "/" and nxt == "-":
+                in_block_comment += 1
+                i += 2
+                top_chars.append(" ")
+                continue
+            if ch == '"':
+                in_str = True
+                i += 1
+                top_chars.append(" ")
+                continue
+            if ch in openers:
+                depth += 1
+                top_chars.append(" ")
+            elif ch in closers:
+                if depth > 0:
+                    depth -= 1
+                top_chars.append(" ")
+            elif depth == 0:
+                top_chars.append(ch)
+            else:
+                top_chars.append(" ")
+            i += 1
+
+        top_line = "".join(top_chars)
+        header_end_idx = cur
+        m_end = re.search(r"\bwhere\b|:=", top_line)
+        if m_end:
+            header_top_parts.append(top_line[:m_end.start()])
+            break
+        header_top_parts.append(top_line)
+
+    header_top = " ".join(header_top_parts)
+    if re.search(r":\s*Prop\b", header_top):
+        return "prop"
+
+    block: list[str] = []
+    cur = header_end_idx + 1
+    while cur < len(lines):
+        line = lines[cur]
+        if not line.strip():
+            cur += 1
+            continue
+        if len(line) - len(line.lstrip(" ")) <= base_indent:
+            break
+        block.append(line)
+        cur += 1
+    if not block:
+        return "data"
+    least = min(len(line) - len(line.lstrip(" ")) for line in block)
+    field_types: list[str] = []
+    for line in block:
+        if len(line) - len(line.lstrip(" ")) != least:
+            continue
+        m = _FIELD_COLON_RE.match(line)
+        if m:
+            field_types.append(m.group(1).strip())
+    if field_types and all(t == "Prop" or t.endswith(" Prop") for t in field_types):
+        return "prop"
+    return "data"
+
+
+def _parse_assumption_ledger_single(repo_src: Path) -> dict:
+    """Parse a single repository's docs/ASSUMPTION_LEDGER.md (fail-closed).
+
+    Supports both the FormalChem generated-summary ledger format and the compact
+    5-column Chemlib ledger table emitted by chemlib/scripts/docs_build.py.
+    """
+    ledger = repo_src / "docs" / "ASSUMPTION_LEDGER.md"
     if not ledger.is_file():
-        return None
+        raise RuntimeError(f"Missing docs/ASSUMPTION_LEDGER.md in {repo_src}")
     text = ledger.read_text(encoding="utf-8")
+
     begin_marker = "<!-- generated:ledger-summary:begin -->"
     end_marker = "<!-- generated:ledger-summary:end -->"
     start = text.find(begin_marker)
     end = text.find(end_marker)
-    if start == -1 or end == -1 or end <= start:
-        return None
+    if start != -1:
+        if end == -1 or end <= start:
+            raise RuntimeError(
+                f"Malformed ledger-summary markers in {ledger}"
+            )
+        block = text[start + len(begin_marker):end]
+        header_cols: list[str] = []
+        domain_names: set[str] = set()
+        total_cells: list[str] | None = None
 
-    block = text[start + len(begin_marker):end]
-    header_cols: list[str] = []
-    domains = 0
-    total_cells: list[str] | None = None
+        for raw_line in block.splitlines():
+            line = raw_line.strip()
+            if not line.startswith("|"):
+                continue
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            if not header_cols:
+                header_cols = [c.lower() for c in cells]
+                continue
+            if all(re.fullmatch(r":?-+:?", c) for c in cells if c):
+                continue
+            if line.startswith("| `"):
+                m_dom = re.match(r"^`([^`]+)`$", cells[0])
+                domain_names.add(m_dom.group(1) if m_dom else cells[0].strip("`"))
+                continue
+            if cells and cells[0].replace("*", "").strip().lower() == "total":
+                total_cells = cells
 
-    for raw_line in block.splitlines():
+        if not total_cells or len(total_cells) < 9:
+            raise RuntimeError(f"Incomplete summary Total row in {ledger}")
+
+        col_idx = {name: i for i, name in enumerate(header_cols)}
+
+        def cell_at(name: str, fallback: int) -> str:
+            idx = col_idx.get(name, fallback)
+            return total_cells[idx] if idx < len(total_cells) else ""
+
+        structures = _clean_md_int(cell_at("structures", 1))
+        modules = _clean_md_int(cell_at("modules", 2))
+        data_structures = _clean_md_int(cell_at("data", 5))
+        prop_structures = _clean_md_int(cell_at("prop", 6))
+        shared_base_migrations = _clean_md_int(cell_at("shared-base migrations", 7))
+        witness_raw = cell_at("witnessed structures", 8).replace("*", "").strip()
+        witness_match = re.match(r"^([\d,]+)\s*/\s*[\d,]+$", witness_raw)
+        witnessed = int(witness_match.group(1).replace(",", "")) if witness_match else None
+
+        if None in (
+            structures,
+            witnessed,
+            modules,
+            data_structures,
+            prop_structures,
+            shared_base_migrations,
+        ):
+            raise RuntimeError(f"Unparseable numeric summary fields in {ledger}")
+        assert (
+            structures is not None
+            and witnessed is not None
+            and modules is not None
+            and data_structures is not None
+            and prop_structures is not None
+            and shared_base_migrations is not None
+        )
+
+        fqns: set[str] = set()
+        for raw_line in text.splitlines():
+            line = raw_line.strip()
+            if not line.startswith("|"):
+                continue
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            if len(cells) >= 2 and cells[0].isdigit():
+                m_fqn = _LEDGER_FQN_RE.search(cells[1])
+                if m_fqn:
+                    fqns.add(m_fqn.group(1))
+
+        return {
+            "structures": structures,
+            "witnessed": witnessed,
+            "modules": modules,
+            "data_structures": data_structures,
+            "prop_structures": prop_structures,
+            "shared_base_migrations": shared_base_migrations,
+            "domain_names": domain_names,
+            "fqns": fqns,
+        }
+
+    # Compact 5-column table format (chemlib/scripts/docs_build.py).
+    header_cols = []
+    seen_sep = False
+    fqns = set()
+    domain_names = set()
+    modules_set: set[str] = set()
+    structures = 0
+    witnessed = 0
+    data_structures = 0
+    prop_structures = 0
+    shared_base_migrations = 0
+
+    for raw_line in text.splitlines():
         line = raw_line.strip()
-        if not line.startswith("|"):
+        if not line.startswith("|") or not line.endswith("|"):
             continue
-        cells = [c.strip() for c in line.strip("|").split("|")]
+        cells = [c.strip() for c in line[1:-1].split("|")]
         if not header_cols:
-            header_cols = [c.lower() for c in cells]
+            if [c.lower() for c in cells] == [
+                "structure",
+                "local fields",
+                "extends",
+                "inherited from premises",
+                "witness",
+            ]:
+                header_cols = [c.lower() for c in cells]
             continue
-        if all(re.fullmatch(r":?-+:?", c) for c in cells if c):
+        if not seen_sep:
+            if all(re.fullmatch(r":?-+:?", c) for c in cells if c):
+                seen_sep = True
             continue
-        if line.startswith("| `"):
-            domains += 1
+        if len(cells) < 5:
             continue
-        if cells and cells[0].replace("*", "").strip().lower() == "total":
-            total_cells = cells
+        m_fqn = _LEDGER_FQN_RE.search(cells[0])
+        if not m_fqn:
+            continue
+        fqn = m_fqn.group(1)
+        # Shared base structures in Foundations/Premises.lean are tracked in
+        # shared_bases rather than as model premise structures.
+        if ".Foundations.Premises." in fqn:
+            continue
+        fqns.add(fqn)
+        structures += 1
+        parts = fqn.split(".")
+        if len(parts) >= 3:
+            domain_names.add(parts[1])
+        m_link = _COMPACT_LINK_RE.search(cells[0])
+        rel_file = m_link.group(1) if m_link else ""
+        line_no = int(m_link.group(2)) if (m_link and m_link.group(2)) else None
+        modules_set.add(rel_file or fqn.rsplit(".", 1)[0])
+        inherited_val = _clean_md_int(cells[3])
+        if inherited_val is None:
+            raise RuntimeError(f"Invalid inherited field count for {fqn} in {ledger}")
+        if inherited_val > 0:
+            shared_base_migrations += 1
+        witness_cell = cells[4].strip()
+        if witness_cell and witness_cell not in {"—", "-", "none", "None"}:
+            witnessed += 1
+        kind = _classify_lean_struct_kind(repo_src, rel_file, line_no)
+        if kind == "prop":
+            prop_structures += 1
+        else:
+            data_structures += 1
 
-    if not total_cells or len(total_cells) < 9:
-        return None
-
-    col_idx = {name: i for i, name in enumerate(header_cols)}
-
-    def cell_at(name: str, fallback: int) -> str:
-        idx = col_idx.get(name, fallback)
-        return total_cells[idx] if idx < len(total_cells) else ""
-
-    structures = _clean_md_int(cell_at("structures", 1))
-    modules = _clean_md_int(cell_at("modules", 2))
-    data_structures = _clean_md_int(cell_at("data", 5))
-    prop_structures = _clean_md_int(cell_at("prop", 6))
-    shared_base_migrations = _clean_md_int(cell_at("shared-base migrations", 7))
-    witness_raw = cell_at("witnessed structures", 8).replace("*", "").strip()
-    witness_match = re.match(r"^([\d,]+)\s*/\s*[\d,]+$", witness_raw)
-    witnessed = int(witness_match.group(1).replace(",", "")) if witness_match else None
-
-    if None in (
-        structures,
-        witnessed,
-        modules,
-        data_structures,
-        prop_structures,
-        shared_base_migrations,
-    ):
-        return None
-
-    shared_bases: list[str] = []
-    premises_file: Path | None = None
-    for root_name in ("Chemlib", "ChemPaperLib"):
-        cand = src / root_name / "Foundations" / "Premises.lean"
-        if cand.is_file():
-            premises_file = cand
-            break
-    if premises_file is not None:
-        for line in premises_file.read_text(encoding="utf-8").splitlines():
-            m = re.match(r"^structure\s+([A-Za-z_][A-Za-z0-9_']*)\b", line)
-            if m:
-                shared_bases.append(m.group(1))
+    if not (header_cols and seen_sep and structures > 0):
+        raise RuntimeError(f"Unable to parse docs/ASSUMPTION_LEDGER.md in {repo_src}")
 
     return {
         "structures": structures,
         "witnessed": witnessed,
-        "modules": modules,
+        "modules": len(modules_set),
         "data_structures": data_structures,
         "prop_structures": prop_structures,
         "shared_base_migrations": shared_base_migrations,
-        "shared_bases": shared_bases,
-        "domains": domains,
+        "domain_names": domain_names,
+        "fqns": fqns,
     }
 
 
-def parse_semantic_audit(src: Path) -> dict | None:
-    """Parse semantic audit coverage summary from docs/SEMANTIC_AUDIT.md.
+def parse_premise_audit(
+    src: Path,
+    chemlib_src: Path | None = None,
+    *,
+    is_dual_repo: bool = False,
+) -> dict | None:
+    """Parse repository-wide premise audit stats from docs/ASSUMPTION_LEDGER.md
+    and shared base structures from Foundations/Premises.lean (fail-closed)."""
+    if is_dual_repo:
+        if chemlib_src is None:
+            raise RuntimeError("Dual-repo parse_premise_audit requires chemlib_src")
+        premises_file = chemlib_src / "Chemlib" / "Foundations" / "Premises.lean"
+    else:
+        premises_file = src / "ChemPaperLib" / "Foundations" / "Premises.lean"
 
-    Supports both the repository-wide Coverage Summary layout (160/525+ proved
-    entries, introduced in PR #75) and the earlier Tier-0-only layout, failing
-    closed (returning None) if any required metric is missing, malformed,
-    duplicated, or inconsistent.
+    if not premises_file.is_file():
+        raise RuntimeError(f"Missing required shared premise base: {premises_file}")
+
+    shared_bases: list[str] = []
+    for line in premises_file.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^structure\s+([A-Za-z_][A-Za-z0-9_']*)\b", line)
+        if m:
+            shared_bases.append(m.group(1))
+    if not shared_bases:
+        raise RuntimeError(
+            f"Shared premise base {premises_file} yielded 0 structure definitions"
+        )
+
+    if not is_dual_repo:
+        ledger = src / "docs" / "ASSUMPTION_LEDGER.md"
+        if not ledger.is_file():
+            return None
+        parsed = _parse_assumption_ledger_single(src)
+        return {
+            "structures": parsed["structures"],
+            "witnessed": parsed["witnessed"],
+            "modules": parsed["modules"],
+            "data_structures": parsed["data_structures"],
+            "prop_structures": parsed["prop_structures"],
+            "shared_base_migrations": parsed["shared_base_migrations"],
+            "shared_bases": shared_bases,
+            "domains": len(parsed["domain_names"]),
+        }
+
+    assert chemlib_src is not None
+    chemlib_ledger = _parse_assumption_ledger_single(chemlib_src)
+    platform_ledger = _parse_assumption_ledger_single(src)
+
+    chemlib_fqns: set[str] = chemlib_ledger["fqns"]
+    platform_fqns: set[str] = platform_ledger["fqns"]
+
+    legacy_chemlib = sorted(f for f in chemlib_fqns if f.startswith("ChemPaperLib."))
+    if legacy_chemlib:
+        raise RuntimeError(
+            "Dual-repo chemlib ASSUMPTION_LEDGER.md contains legacy ChemPaperLib.* FQNs: "
+            + ", ".join(legacy_chemlib[:10])
+        )
+    legacy_platform = sorted(f for f in platform_fqns if f.startswith("ChemPaperLib."))
+    if legacy_platform:
+        raise RuntimeError(
+            "Dual-repo FormalChem ASSUMPTION_LEDGER.md contains legacy ChemPaperLib.* FQNs: "
+            + ", ".join(legacy_platform[:10])
+        )
+
+    if chemlib_fqns and platform_fqns:
+        overlap = chemlib_fqns & platform_fqns
+        if not overlap:
+            combined = {
+                "structures": chemlib_ledger["structures"] + platform_ledger["structures"],
+                "witnessed": chemlib_ledger["witnessed"] + platform_ledger["witnessed"],
+                "modules": chemlib_ledger["modules"] + platform_ledger["modules"],
+                "data_structures": (
+                    chemlib_ledger["data_structures"] + platform_ledger["data_structures"]
+                ),
+                "prop_structures": (
+                    chemlib_ledger["prop_structures"] + platform_ledger["prop_structures"]
+                ),
+                "shared_base_migrations": (
+                    chemlib_ledger["shared_base_migrations"]
+                    + platform_ledger["shared_base_migrations"]
+                ),
+                "domains": len(chemlib_ledger["domain_names"] | platform_ledger["domain_names"]),
+            }
+        elif chemlib_fqns < platform_fqns:
+            combined = {
+                "structures": platform_ledger["structures"],
+                "witnessed": platform_ledger["witnessed"],
+                "modules": platform_ledger["modules"],
+                "data_structures": platform_ledger["data_structures"],
+                "prop_structures": platform_ledger["prop_structures"],
+                "shared_base_migrations": platform_ledger["shared_base_migrations"],
+                "domains": len(platform_ledger["domain_names"]),
+            }
+        else:
+            raise RuntimeError(
+                "Partial or duplicate FQN overlap between chemlib and FormalChem "
+                f"ASSUMPTION_LEDGER.md ({len(overlap)} overlapping structures, "
+                f"chemlib={len(chemlib_fqns)}, formalchem={len(platform_fqns)})"
+            )
+    else:
+        combined = {
+            "structures": chemlib_ledger["structures"] + platform_ledger["structures"],
+            "witnessed": chemlib_ledger["witnessed"] + platform_ledger["witnessed"],
+            "modules": chemlib_ledger["modules"] + platform_ledger["modules"],
+            "data_structures": (
+                chemlib_ledger["data_structures"] + platform_ledger["data_structures"]
+            ),
+            "prop_structures": (
+                chemlib_ledger["prop_structures"] + platform_ledger["prop_structures"]
+            ),
+            "shared_base_migrations": (
+                chemlib_ledger["shared_base_migrations"]
+                + platform_ledger["shared_base_migrations"]
+            ),
+            "domains": len(chemlib_ledger["domain_names"] | platform_ledger["domain_names"]),
+        }
+
+    combined["shared_bases"] = shared_bases
+    return combined
+
+
+_AUDIT_SHA_RE = re.compile(r"^[0-9a-f]{7,40}$")
+_AUDIT_VERDICT_SEVERITY: dict[str, int] = {
+    "verified_faithful": 0,
+    "verified_with_caveats": 1,
+    "needs_revision": 2,
+}
+_VALID_AUDIT_VERDICTS = frozenset(_AUDIT_VERDICT_SEVERITY)
+
+
+def _proved_decls_at_commit(repo_src: Path, commit_sha: str) -> dict[str, frozenset[str]] | None:
+    """Read proved entry IDs and their verified declaration FQN sets from
+    `<commit_sha>:formalization.yaml` in `repo_src`.
+
+    Returns None if `commit_sha` is not a valid git commit in `repo_src` or has
+    no readable `formalization.yaml`.
     """
-    audit_path = src / "docs" / "SEMANTIC_AUDIT.md"
+    if not _AUDIT_SHA_RE.fullmatch(commit_sha.lower()):
+        return None
+    try:
+        chk = subprocess.run(
+            ["git", "cat-file", "-t", f"{commit_sha}^{{commit}}"],
+            cwd=repo_src,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        if chk.stdout.strip() != "commit":
+            return None
+        blob = subprocess.run(
+            ["git", "cat-file", "-p", f"{commit_sha}:formalization.yaml"],
+            cwd=repo_src,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return None
+    try:
+        doc = yaml.load(blob, Loader=_YAML_LOADER) or {}
+    except yaml.YAMLError:
+        return None
+    if not isinstance(doc, dict):
+        return None
+    out: dict[str, frozenset[str]] = {}
+    for raw in doc.get("entries") or []:
+        if isinstance(raw, dict) and raw.get("status") == "proved":
+            eid = raw.get("id")
+            if isinstance(eid, str) and eid.strip():
+                decls: set[str] = set()
+                for block in raw.get("verified_declarations") or []:
+                    if isinstance(block, dict):
+                        for d in block.get("declarations") or []:
+                            if isinstance(d, str) and d.strip():
+                                decls.add(d.strip())
+                out[eid.strip()] = frozenset(decls)
+    return out
+
+
+_YAML_FENCE_RE = re.compile(r"```(?:yaml|yml)\s*\n(.*?)\n```", flags=re.S | re.I)
+
+
+def _assert_commits_ancestors_of(
+    repo_src: Path, commits: set[str], target_ref: str, label: str
+) -> None:
+    """Verify every commit SHA in `commits` is an ancestor of (or equal to) `target_ref`."""
+    for sha in sorted(commits):
+        proc = subprocess.run(
+            ["git", "merge-base", "--is-ancestor", sha, target_ref],
+            cwd=repo_src,
+            capture_output=True,
+            text=True,
+        )
+        if proc.returncode != 0:
+            raise RuntimeError(
+                f"{label}: commit {sha} is not an ancestor of {target_ref} in {repo_src}"
+            )
+
+
+def _parse_audit_yaml_records(text: str, repo_src: Path) -> dict | None:
+    """Extract and strictly validate all fenced ```yaml audit records in SEMANTIC_AUDIT.md.
+
+    Validates strict same-kind, same-subject acyclic `supersedes` chains (forbidding
+    migration records from superseding audit records), selects active latest records,
+    rejects duplicate active `entry_id`s or `record_id`s, checks `audited_declarations`
+    list length equals `audited_declarations_count`, recomputes each active record's
+    conservative joint verdict from `auditors`, verifies every active record's
+    `audited_commit` resolves to a real git commit in `repo_src` via a single batched
+    `git cat-file --batch-check`, and separates `catalog_entry`, `infrastructure_module`,
+    and `migration` (`SA-MIGRATION-*`) records.
+    """
+    yaml_blocks = _YAML_FENCE_RE.findall(text)
+    if not yaml_blocks:
+        return None
+
+    parsed_records: list[dict] = []
+    by_record_id: dict[str, dict] = {}
+    for raw_block in yaml_blocks:
+        try:
+            rec = yaml.load(raw_block, Loader=_YAML_LOADER)
+        except yaml.YAMLError:
+            return None
+        if not isinstance(rec, dict):
+            return None
+        rec_id = rec.get("record_id")
+        if not isinstance(rec_id, str) or not rec_id.strip():
+            return None
+        rec_id = rec_id.strip()
+        if rec_id in by_record_id:
+            return None
+        by_record_id[rec_id] = rec
+        parsed_records.append(rec)
+
+    _MIGRATION_KINDS = frozenset({"migration", "migration_record"})
+
+    def _classify_record(rec: dict, rid: str) -> str:
+        """Strictly bind record_id prefix, audit_kind, and identity fields across
+        all three legal record kinds ('migration', 'infrastructure_module',
+        'catalog_entry'), returning 'invalid' on any cross-kind disguise or mismatch."""
+        kind = rec.get("audit_kind")
+        has_mig_id = rid.startswith("SA-MIGRATION-")
+        has_mig_kind = kind in _MIGRATION_KINDS
+        has_infra_id = rid.startswith("SA-INFRA-")
+        has_infra_kind = kind == "infrastructure_module"
+
+        if has_mig_id or has_mig_kind:
+            if not has_mig_id:
+                return "invalid"
+            if not (has_mig_kind or (kind is None and isinstance(rec.get("migration_commit"), str) and rec["migration_commit"].strip())):
+                return "invalid"
+            if rec.get("entry_id") is not None:
+                return "invalid"
+            raw_sup = rec.get("supersedes")
+            if raw_sup is not None:
+                return "invalid"
+            return "migration"
+
+        if has_infra_id or has_infra_kind:
+            if not (has_infra_id and has_infra_kind):
+                return "invalid"
+            if rec.get("entry_id") is not None:
+                return "invalid"
+            mod = rec.get("module")
+            if not isinstance(mod, str) or not mod.strip():
+                return "invalid"
+            return "infrastructure_module"
+
+        if kind == "catalog_entry":
+            raw_eid = rec.get("entry_id")
+            if not isinstance(raw_eid, str) or not raw_eid.strip():
+                return "invalid"
+            eid = raw_eid.strip()
+            if not re.fullmatch(rf"SA-{re.escape(eid)}-v\d+", rid):
+                return "invalid"
+            return "catalog_entry"
+
+        return "invalid"
+
+    record_classes: dict[str, str] = {}
+    for rec in parsed_records:
+        rec_id = str(rec["record_id"]).strip()
+        cls = _classify_record(rec, rec_id)
+        if cls == "invalid":
+            return None
+        record_classes[rec_id] = cls
+
+    superseded_ids: set[str] = set()
+    for rec in parsed_records:
+        rec_id = str(rec["record_id"]).strip()
+        cls = record_classes[rec_id]
+        if cls == "migration":
+            continue
+        raw_sup = rec.get("supersedes")
+        if raw_sup is None:
+            continue
+        if not isinstance(raw_sup, str) or not raw_sup.strip():
+            return None
+        sup_id = raw_sup.strip()
+        if sup_id == rec_id:
+            return None
+        target = by_record_id.get(sup_id)
+        if target is None or record_classes.get(sup_id) != cls:
+            return None
+        if cls == "catalog_entry":
+            e1 = str(rec["entry_id"]).strip()
+            e2 = str(target["entry_id"]).strip()
+            if e1 != e2:
+                return None
+        elif cls == "infrastructure_module":
+            m1 = str(rec["module"]).strip()
+            m2 = str(target["module"]).strip()
+            if m1 != m2:
+                return None
+        # Reject cycles in the supersedes chain.
+        cursor: str | None = sup_id
+        visited: set[str] = {rec_id}
+        while cursor is not None:
+            if cursor in visited:
+                return None
+            visited.add(cursor)
+            nxt = by_record_id.get(cursor)
+            if nxt is None:
+                break
+            nxt_sup = nxt.get("supersedes")
+            cursor = nxt_sup.strip() if isinstance(nxt_sup, str) and nxt_sup.strip() else None
+        superseded_ids.add(sup_id)
+
+    seen_active_entries: set[str] = set()
+    active_commits: set[str] = set()
+    catalog_entries: list[dict] = []
+    infrastructure_modules: list[dict] = []
+    migration_records: list[dict] = []
+
+    for rec in parsed_records:
+        rec_id = str(rec["record_id"]).strip()
+        cls = record_classes[rec_id]
+        audit_kind = rec.get("audit_kind")
+        if cls == "migration":
+            for sha_key in ("migration_commit", "audited_commit", "commit", "platform_commit"):
+                val = rec.get(sha_key)
+                if isinstance(val, str) and val.strip():
+                    sha_clean = val.strip().lower()
+                    if not _AUDIT_SHA_RE.fullmatch(sha_clean):
+                        return None
+                    active_commits.add(sha_clean)
+            migration_records.append({"record_id": rec_id, "audit_kind": audit_kind})
+            continue
+
+        # Derive superseded strictly from validated `supersedes` links — never
+        # let an unsuperseded active record drop itself via self-reported status.
+        if rec_id in superseded_ids:
+            continue
+        status = str(rec.get("derived_status") or "").strip().lower()
+        if status == "superseded":
+            return None
+        raw_commit = rec.get("audited_commit")
+        if not isinstance(raw_commit, str):
+            return None
+        rec_commit = raw_commit.strip().lower()
+        if not _AUDIT_SHA_RE.fullmatch(rec_commit):
+            return None
+        active_commits.add(rec_commit)
+
+        dcount = rec.get("audited_declarations_count")
+        if type(dcount) is not int or dcount < 0:
+            return None
+        dlist = rec.get("audited_declarations")
+        if not isinstance(dlist, list) or len(dlist) != dcount:
+            return None
+        if any(not isinstance(item, str) or not item.strip() for item in dlist):
+            return None
+        decl_set = frozenset(item.strip() for item in dlist)
+        if len(decl_set) != dcount:
+            return None
+
+        if audit_kind == "catalog_entry":
+            raw_eid = rec.get("entry_id")
+            if not isinstance(raw_eid, str) or not raw_eid.strip():
+                return None
+            eid = raw_eid.strip()
+            if eid in seen_active_entries:
+                return None
+            seen_active_entries.add(eid)
+            verdict = str(rec.get("verdict") or "").strip()
+            if status != "stale":
+                if verdict not in _VALID_AUDIT_VERDICTS:
+                    return None
+                auditors = rec.get("auditors")
+                if not isinstance(auditors, dict) or len(auditors) < 2:
+                    return None
+                auditor_verdicts: list[str] = []
+                for aud_val in auditors.values():
+                    if not isinstance(aud_val, str):
+                        return None
+                    av = aud_val.strip()
+                    if av not in _AUDIT_VERDICT_SEVERITY:
+                        return None
+                    auditor_verdicts.append(av)
+                expected_joint = max(
+                    auditor_verdicts, key=lambda v: _AUDIT_VERDICT_SEVERITY[v]
+                )
+                if verdict != expected_joint:
+                    return None
+            catalog_entries.append(
+                {
+                    "record_id": rec_id,
+                    "entry_id": eid,
+                    "verdict": verdict,
+                    "derived_status": status,
+                    "audited_declarations_count": dcount,
+                    "audited_declarations": decl_set,
+                    "audited_commit": rec_commit,
+                }
+            )
+        elif audit_kind == "infrastructure_module":
+            infrastructure_modules.append(
+                {
+                    "record_id": rec_id,
+                    "derived_status": status,
+                    "audited_declarations_count": dcount,
+                    "audited_commit": rec_commit,
+                }
+            )
+        else:
+            return None
+
+    if not active_commits:
+        return None
+
+    sorted_commits = sorted(active_commits)
+    queries = "".join(f"{sha}^{{commit}}\n" for sha in sorted_commits)
+    try:
+        proc = subprocess.run(
+            ["git", "cat-file", "--batch-check=%(objecttype)"],
+            cwd=repo_src,
+            input=queries,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return None
+
+    lines = proc.stdout.splitlines()
+    if len(lines) != len(sorted_commits):
+        return None
+    for actual in lines:
+        if actual.strip() != "commit":
+            return None
+
+    infra_decls = sum(
+        rec["audited_declarations_count"]
+        for rec in infrastructure_modules
+        if rec["derived_status"] != "stale"
+    )
+    return {
+        "records_total": len(parsed_records),
+        "audit_records_total": len(parsed_records) - len(migration_records),
+        "superseded_ids": superseded_ids,
+        "active_commits": active_commits,
+        "catalog_entries": catalog_entries,
+        "infrastructure_modules": infrastructure_modules,
+        "migration_records": migration_records,
+        "infra_decls": infra_decls,
+    }
+
+
+def _tally_audit_catalog_records(
+    records: list[dict],
+) -> tuple[int, int, int, int, int, int]:
+    """Tally (verified_faithful, verified_with_caveats, needs_revision, stale,
+    entries_audited, declarations_audited) from active catalog_entry records."""
+    vf = vwc = nr = stale = decls = 0
+    for rec in records:
+        if rec["derived_status"] == "stale":
+            stale += 1
+            continue
+        verdict = rec["verdict"]
+        if verdict == "verified_faithful":
+            vf += 1
+        elif verdict == "verified_with_caveats":
+            vwc += 1
+        elif verdict == "needs_revision":
+            nr += 1
+        else:
+            raise RuntimeError(f"Unsupported semantic audit verdict: {verdict!r}")
+        decls += rec["audited_declarations_count"]
+    audited = vf + vwc + nr
+    return vf, vwc, nr, stale, audited, decls
+
+
+def _parse_semantic_audit_bulleted(
+    text: str,
+    repo_src: Path,
+    repo_url: str,
+    commit_ref: str,
+    *,
+    allowed_proved_ids: set[str] | None = None,
+) -> dict | None:
+    """Parse bulleted `## Coverage Summary` + fenced YAML audit records (fail-closed).
+
+    Used by standalone `FormalChem/chemlib/docs/SEMANTIC_AUDIT.md`, where the
+    summary is rendered as bullets and cross-checked 1-to-1 against all active
+    fenced ```yaml record blocks in the same file.
+    """
+    summary_lines: list[str] = []
+    in_summary = False
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if line.startswith("## ") or line.startswith("### "):
+            if in_summary:
+                break
+            if re.match(r"^##\s+Coverage Summary\b", line):
+                in_summary = True
+            continue
+        if in_summary and line.startswith("- "):
+            summary_lines.append(line)
+
+    if not summary_lines:
+        return None
+
+    anchor_commits: set[str] = set()
+    catalog_audited: int | None = None
+    catalog_total: int | None = None
+    verified_faithful: int | None = None
+    verified_with_caveats: int | None = None
+    needs_revision: int | None = None
+    stale: int | None = None
+    headline_total_decls: int | None = None
+    declarations_audited: int | None = None
+    seen_bullets: set[str] = set()
+
+    anchor_re = re.compile(r"^\-\s+\*\*Anchor commit[^*]*\*\*:\s*`([0-9a-f]{7,40})`", re.IGNORECASE)
+    entries_re = re.compile(
+        r"^\-\s+\*\*Catalog entries audited\*\*:\s*\*{0,2}([0-9,]+)\s*/\s*([0-9,]+)",
+        re.IGNORECASE,
+    )
+    faithful_re = re.compile(r"\*{0,2}([+-]?[0-9,]+)\*{0,2}\s+`verified_faithful`")
+    caveats_re = re.compile(r"\*{0,2}([+-]?[0-9,]+)\*{0,2}\s+`verified_with_caveats`")
+    revision_re = re.compile(r"\*{0,2}([+-]?[0-9,]+)\*{0,2}\s+`needs_revision`")
+    stale_re = re.compile(r"\*{0,2}([+-]?[0-9,]+)\*{0,2}\s+`stale`")
+    decls_bullet_re = re.compile(r"^\-\s+\*\*Total audited declarations\*\*:(.*)$", re.IGNORECASE)
+    cat_decls_re = re.compile(r"\*{0,2}([0-9,]+)\*{0,2}\s+catalog\s+(?:theorems|declarations)", re.IGNORECASE)
+    first_int_re = re.compile(r"\*{0,2}([0-9,]+)\*{0,2}")
+
+    for line in summary_lines:
+        m_anc = anchor_re.match(line)
+        if m_anc:
+            if "anchor" in seen_bullets:
+                return None
+            seen_bullets.add("anchor")
+            anchor_commits.add(m_anc.group(1).lower())
+            continue
+        m_ent = entries_re.match(line)
+        if m_ent:
+            if "entries" in seen_bullets:
+                return None
+            seen_bullets.add("entries")
+            catalog_audited = _clean_md_int(m_ent.group(1))
+            catalog_total = _clean_md_int(m_ent.group(2))
+            m_vf = faithful_re.search(line)
+            m_vc = caveats_re.search(line)
+            m_nr = revision_re.search(line)
+            m_st = stale_re.search(line)
+            if not (m_vf and m_vc and m_nr and m_st):
+                return None
+            verified_faithful = _clean_md_int(m_vf.group(1))
+            verified_with_caveats = _clean_md_int(m_vc.group(1))
+            needs_revision = _clean_md_int(m_nr.group(1))
+            stale = _clean_md_int(m_st.group(1))
+            continue
+        m_dec = decls_bullet_re.match(line)
+        if m_dec:
+            if "decls" in seen_bullets:
+                return None
+            seen_bullets.add("decls")
+            rest = m_dec.group(1)
+            m_head = first_int_re.search(rest)
+            headline_total_decls = _clean_md_int(m_head.group(1)) if m_head else None
+            m_cat = cat_decls_re.search(rest)
+            if m_cat:
+                declarations_audited = _clean_md_int(m_cat.group(1))
+            else:
+                declarations_audited = headline_total_decls
+
+    if len(anchor_commits) != 1:
+        return None
+    anchor_commit = next(iter(anchor_commits))
+    if any(
+        v is None
+        for v in (
+            catalog_audited,
+            catalog_total,
+            verified_faithful,
+            verified_with_caveats,
+            needs_revision,
+            stale,
+            headline_total_decls,
+            declarations_audited,
+        )
+    ):
+        return None
+    assert (
+        catalog_audited is not None
+        and catalog_total is not None
+        and verified_faithful is not None
+        and verified_with_caveats is not None
+        and needs_revision is not None
+        and stale is not None
+        and headline_total_decls is not None
+        and declarations_audited is not None
+    )
+
+    entries_passing = verified_faithful + verified_with_caveats
+    pending = catalog_total - catalog_audited - stale
+    if (
+        catalog_total <= 0
+        or pending < 0
+        or entries_passing + needs_revision != catalog_audited
+        or declarations_audited <= 0
+        or headline_total_decls <= 0
+    ):
+        return None
+
+    yaml_info = _parse_audit_yaml_records(text, repo_src)
+    if yaml_info is None:
+        return None
+
+    saw_anchor_match = any(
+        c == anchor_commit or c.startswith(anchor_commit) or anchor_commit.startswith(c)
+        for c in yaml_info["active_commits"]
+    )
+    if not saw_anchor_match:
+        return None
+
+    cat_records = yaml_info["catalog_entries"]
+    if allowed_proved_ids is not None:
+        for rec in cat_records:
+            if rec["entry_id"] not in allowed_proved_ids:
+                return None
+
+    yaml_vf, yaml_vwc, yaml_nr, yaml_stale, yaml_audited, yaml_cat_decls = (
+        _tally_audit_catalog_records(cat_records)
+    )
+    yaml_infra_decls = yaml_info["infra_decls"]
+
+    if (
+        yaml_vf != verified_faithful
+        or yaml_vwc != verified_with_caveats
+        or yaml_nr != needs_revision
+        or yaml_stale != stale
+        or yaml_audited != catalog_audited
+        or yaml_cat_decls != declarations_audited
+        or headline_total_decls != yaml_cat_decls + yaml_infra_decls
+    ):
+        return None
+
+    records_total = yaml_info["records_total"]
+    if records_total < catalog_audited:
+        return None
+
+    result: dict = {
+        "scope": "repository",
+        "catalog_total": catalog_total,
+        "entries_audited": catalog_audited,
+        "entries_passing": entries_passing,
+        "verified_faithful": verified_faithful,
+        "verified_with_caveats": verified_with_caveats,
+        "needs_revision": needs_revision,
+        "stale": stale,
+        "pending": pending,
+        "declarations_audited": declarations_audited,
+        "records_total": records_total,
+        "audited_commit": anchor_commit[:8],
+        "url": _github_url(repo_url, commit_ref, "blob", "docs/SEMANTIC_AUDIT.md"),
+    }
+    if (repo_src / "docs" / "zh-CN" / "SEMANTIC_AUDIT.md").is_file():
+        result["zh_url"] = _github_url(
+            repo_url, commit_ref, "blob", "docs/zh-CN/SEMANTIC_AUDIT.md"
+        )
+    return result
+
+
+def _parse_semantic_audit_single(
+    repo_src: Path,
+    repo_url: str,
+    commit_ref: str,
+    *,
+    allowed_proved_ids: set[str] | None = None,
+) -> dict | None:
+    """Parse semantic audit coverage summary from a single repo's docs/SEMANTIC_AUDIT.md.
+
+    Supports Repository / Chemlib / Core library `proved` layouts and earlier
+    Tier-0 layouts, failing closed (returning None) if any required metric is
+    missing, malformed, duplicated, or inconsistent.
+    """
+    audit_path = repo_src / "docs" / "SEMANTIC_AUDIT.md"
     if not audit_path.is_file():
         return None
     text = audit_path.read_text(encoding="utf-8")
@@ -926,6 +2287,17 @@ def parse_semantic_audit(src: Path) -> dict | None:
     ratio_re = re.compile(r"^\*{0,2}([+-]?[0-9,]+)\s*/\s*([+-]?[0-9,]+)\*{0,2}$")
     passing_ratio_re = re.compile(
         r"\*{0,2}([+-]?[0-9,]+)\s*/\s*([+-]?[0-9,]+)(?:\s*\([^)]*\))?\*{0,2}\s+passing"
+    )
+
+    repo_denom_prefixes = (
+        "Repository `proved` catalog denominator",
+        "Chemlib `proved` catalog denominator",
+        "Core library `proved` catalog denominator",
+    )
+    repo_audited_prefixes = (
+        "Repository `proved` entries audited",
+        "Chemlib `proved` entries audited",
+        "Core library `proved` entries audited",
     )
 
     def mark_metric(key: str) -> bool:
@@ -971,7 +2343,7 @@ def parse_semantic_audit(src: Path) -> dict | None:
         metric, count_cell, _share_cell, notes = cells
         count_val = _clean_md_int(count_cell)
 
-        if metric.startswith("Repository `proved` catalog denominator"):
+        if metric.startswith(repo_denom_prefixes):
             if not mark_metric("catalog_total"):
                 return None
             denom_scope = "repository"
@@ -981,7 +2353,7 @@ def parse_semantic_audit(src: Path) -> dict | None:
                 return None
             denom_scope = "tier0"
             catalog_total = count_val
-        elif metric.startswith("Repository `proved` entries audited"):
+        elif metric.startswith(repo_audited_prefixes):
             if not mark_metric("entries_audited"):
                 return None
             audited_scope = "repository"
@@ -1057,6 +2429,14 @@ def parse_semantic_audit(src: Path) -> dict | None:
                 return None
             records_total = count_val
 
+    if not seen_table:
+        return _parse_semantic_audit_bulleted(
+            text,
+            repo_src,
+            repo_url,
+            commit_ref,
+            allowed_proved_ids=allowed_proved_ids,
+        )
     if not (seen_header and seen_sep):
         return None
     if (
@@ -1067,6 +2447,16 @@ def parse_semantic_audit(src: Path) -> dict | None:
         return None
     scope = denom_scope
     audited_commit = next(iter(snapshot_commits))
+
+    # Allow `pending` row to be omitted ONLY when 100% audited (audited + stale == total).
+    if (
+        pending is None
+        and catalog_total is not None
+        and entries_audited is not None
+        and stale is not None
+        and entries_audited + stale == catalog_total
+    ):
+        pending = 0
 
     required_ints = (
         catalog_total,
@@ -1109,8 +2499,6 @@ def parse_semantic_audit(src: Path) -> dict | None:
         or records_total < entries_audited
     ):
         return None
-    if scope == "repository" and (baseline_passing is None or baseline_total is None):
-        return None
     if baseline_passing is not None or baseline_total is not None:
         if (
             baseline_audited is None
@@ -1136,18 +2524,377 @@ def parse_semantic_audit(src: Path) -> dict | None:
         "declarations_audited": declarations_audited,
         "records_total": records_total,
         "audited_commit": audited_commit,
-        "url": f"{REPO_URL}/blob/main/docs/SEMANTIC_AUDIT.md",
+        "url": _github_url(repo_url, commit_ref, "blob", "docs/SEMANTIC_AUDIT.md"),
     }
     if baseline_passing is not None and baseline_total is not None:
         result["baseline_passing"] = baseline_passing
         result["baseline_total"] = baseline_total
-    if (src / "docs" / "zh-CN" / "SEMANTIC_AUDIT.md").is_file():
-        result["zh_url"] = f"{REPO_URL}/blob/main/docs/zh-CN/SEMANTIC_AUDIT.md"
+    if (repo_src / "docs" / "zh-CN" / "SEMANTIC_AUDIT.md").is_file():
+        result["zh_url"] = _github_url(
+            repo_url, commit_ref, "blob", "docs/zh-CN/SEMANTIC_AUDIT.md"
+        )
     return result
 
 
+def parse_semantic_audit(
+    src: Path,
+    *,
+    repo_url: str = REPO_URL,
+    commit_sha: str,
+    chemlib_src: Path | None = None,
+    chemlib_repo_url: str | None = None,
+    chemlib_commit_sha: str | None = None,
+    is_dual_repo: bool = False,
+    chemlib_proved_ids: set[str] | None = None,
+    platform_proved_ids: set[str] | None = None,
+    old_to_new: dict[str, str] | None = None,
+) -> dict | None:
+    """Parse single-repo or dual-repo semantic audit coverage summaries."""
+    fqn_map = old_to_new or {}
+
+    def _norm_decls(decls: frozenset[str]) -> frozenset[str]:
+        return frozenset(fqn_map.get(d, d) for d in decls)
+
+    if not is_dual_repo:
+        audit_path = src / "docs" / "SEMANTIC_AUDIT.md"
+        if not audit_path.is_file():
+            return None
+        parsed = _parse_semantic_audit_single(
+            src,
+            repo_url,
+            commit_sha,
+            allowed_proved_ids=platform_proved_ids,
+        )
+        if parsed is None:
+            raise RuntimeError(
+                f"Invalid or inconsistent docs/SEMANTIC_AUDIT.md in {src}"
+            )
+        single_text = audit_path.read_text(encoding="utf-8")
+        require_yaml = parsed["scope"] == "repository" or bool(_YAML_FENCE_RE.search(single_text))
+        if require_yaml:
+            single_yaml = _parse_audit_yaml_records(single_text, src)
+            if single_yaml is None:
+                raise RuntimeError(
+                    f"Invalid or missing YAML audit records in {audit_path}"
+                )
+            s_vf, s_vwc, s_nr, s_stale, s_audited, s_decls = _tally_audit_catalog_records(
+                single_yaml["catalog_entries"]
+            )
+            s_expected = (s_vf, s_vwc, s_nr, s_stale, s_audited, s_decls)
+            s_actual = (
+                parsed["verified_faithful"],
+                parsed["verified_with_caveats"],
+                parsed["needs_revision"],
+                parsed["stale"],
+                parsed["entries_audited"],
+                parsed["declarations_audited"],
+            )
+            if s_expected != s_actual:
+                raise RuntimeError(
+                    f"SEMANTIC_AUDIT Coverage Summary disagrees with YAML records in {src} "
+                    f"(yaml={s_expected}, summary={s_actual})"
+                )
+            if parsed["records_total"] not in {
+                single_yaml["audit_records_total"],
+                single_yaml["records_total"],
+            }:
+                raise RuntimeError(
+                    f"SEMANTIC_AUDIT records_total ({parsed['records_total']}) disagrees with "
+                    f"YAML record count in {src} "
+                    f"(audit={single_yaml['audit_records_total']}, all={single_yaml['records_total']})"
+                )
+            single_anchor_decls = _proved_decls_at_commit(src, parsed["audited_commit"])
+            if single_anchor_decls is None:
+                raise RuntimeError(
+                    f"SEMANTIC_AUDIT anchor commit {parsed['audited_commit']!r} "
+                    f"does not resolve to a valid commit with formalization.yaml in {src}"
+                )
+            _assert_commits_ancestors_of(
+                src,
+                {rec["audited_commit"] for rec in single_yaml["catalog_entries"]},
+                parsed["audited_commit"],
+                "Single-repo SEMANTIC_AUDIT",
+            )
+            _assert_commits_ancestors_of(
+                src, {parsed["audited_commit"]}, "HEAD", "Single-repo SEMANTIC_AUDIT anchor"
+            )
+            if parsed["scope"] == "repository":
+                if parsed["catalog_total"] != len(single_anchor_decls):
+                    raise RuntimeError(
+                        f"SEMANTIC_AUDIT catalog_total ({parsed['catalog_total']}) must equal "
+                        f"proved entries at anchor commit {parsed['audited_commit']} "
+                        f"({len(single_anchor_decls)})"
+                    )
+                for rec in single_yaml["catalog_entries"]:
+                    eid = rec["entry_id"]
+                    if eid not in single_anchor_decls:
+                        raise RuntimeError(
+                            f"SEMANTIC_AUDIT active entry {eid!r} was not a proved "
+                            f"entry at anchor commit {parsed['audited_commit']}"
+                        )
+                    if rec["derived_status"] != "stale" and rec["audited_declarations"] != single_anchor_decls[eid]:
+                        raise RuntimeError(
+                            f"SEMANTIC_AUDIT declarations for {eid!r} disagree with "
+                            f"formalization.yaml at anchor commit {parsed['audited_commit']}"
+                        )
+        return parsed
+
+    if chemlib_src is None or not chemlib_repo_url or not chemlib_commit_sha:
+        raise RuntimeError("Dual-repo parse_semantic_audit requires chemlib coordinates")
+    if chemlib_proved_ids is None or platform_proved_ids is None:
+        raise RuntimeError(
+            "Dual-repo parse_semantic_audit requires chemlib_proved_ids and platform_proved_ids"
+        )
+    if not chemlib_proved_ids.isdisjoint(platform_proved_ids):
+        overlap = sorted(chemlib_proved_ids & platform_proved_ids)
+        raise RuntimeError(
+            "Overlapping proved entry IDs between chemlib and FormalChem: "
+            + ", ".join(overlap[:10])
+        )
+
+    chemlib_audit = _parse_semantic_audit_single(
+        chemlib_src,
+        chemlib_repo_url,
+        chemlib_commit_sha,
+        allowed_proved_ids=chemlib_proved_ids,
+    )
+    if chemlib_audit is None:
+        raise RuntimeError(
+            f"Missing or invalid docs/SEMANTIC_AUDIT.md in chemlib checkout {chemlib_src}"
+        )
+    platform_audit = _parse_semantic_audit_single(src, repo_url, commit_sha)
+    if platform_audit is None:
+        raise RuntimeError(
+            f"Missing or invalid docs/SEMANTIC_AUDIT.md in FormalChem checkout {src}"
+        )
+
+    # Cross-check chemlib YAML records strictly against chemlib_proved_ids.
+    chemlib_text = (chemlib_src / "docs" / "SEMANTIC_AUDIT.md").read_text(encoding="utf-8")
+    chemlib_yaml = _parse_audit_yaml_records(chemlib_text, chemlib_src)
+    if chemlib_yaml is None:
+        raise RuntimeError(
+            f"Invalid or missing YAML audit records in {chemlib_src / 'docs' / 'SEMANTIC_AUDIT.md'}"
+        )
+    for rec in chemlib_yaml["catalog_entries"]:
+        eid = rec["entry_id"]
+        if eid in platform_proved_ids or eid not in chemlib_proved_ids:
+            raise RuntimeError(
+                f"chemlib SEMANTIC_AUDIT active catalog_entry {eid!r} is not in chemlib proved catalog"
+            )
+    c_vf, c_vwc, c_nr, c_stale, c_audited, c_decls = _tally_audit_catalog_records(
+        chemlib_yaml["catalog_entries"]
+    )
+    c_expected = (c_vf, c_vwc, c_nr, c_stale, c_audited, c_decls, chemlib_yaml["records_total"])
+    c_actual = (
+        chemlib_audit["verified_faithful"],
+        chemlib_audit["verified_with_caveats"],
+        chemlib_audit["needs_revision"],
+        chemlib_audit["stale"],
+        chemlib_audit["entries_audited"],
+        chemlib_audit["declarations_audited"],
+        chemlib_audit["records_total"],
+    )
+    if c_expected != c_actual:
+        raise RuntimeError(
+            "chemlib SEMANTIC_AUDIT summary disagrees with YAML records "
+            f"(yaml={c_expected}, summary={c_actual})"
+        )
+
+    # Cross-check FormalChem platform YAML records partitioned by ownership.
+    platform_text = (src / "docs" / "SEMANTIC_AUDIT.md").read_text(encoding="utf-8")
+    platform_yaml = _parse_audit_yaml_records(platform_text, src)
+    if platform_yaml is None:
+        raise RuntimeError(
+            f"Invalid or missing YAML audit records in {src / 'docs' / 'SEMANTIC_AUDIT.md'}"
+        )
+    platform_owned_records: list[dict] = []
+    for rec in platform_yaml["catalog_entries"]:
+        eid = rec["entry_id"]
+        if eid in chemlib_proved_ids:
+            # Preserved historical migrated chemlib record: exclude from platform's local active totals.
+            continue
+        if eid in platform_proved_ids:
+            platform_owned_records.append(rec)
+            continue
+        raise RuntimeError(
+            f"FormalChem SEMANTIC_AUDIT active catalog_entry {eid!r} belongs to neither "
+            "FormalChem nor chemlib proved catalog"
+        )
+    p_vf, p_vwc, p_nr, p_stale, p_audited, p_decls = _tally_audit_catalog_records(
+        platform_owned_records
+    )
+    p_expected = (p_vf, p_vwc, p_nr, p_stale, p_audited, p_decls)
+    p_actual = (
+        platform_audit["verified_faithful"],
+        platform_audit["verified_with_caveats"],
+        platform_audit["needs_revision"],
+        platform_audit["stale"],
+        platform_audit["entries_audited"],
+        platform_audit["declarations_audited"],
+    )
+    if p_expected != p_actual:
+        raise RuntimeError(
+            "FormalChem SEMANTIC_AUDIT Coverage Summary disagrees with platform-owned YAML records "
+            f"(yaml={p_expected}, summary={p_actual}); possible double-counting of migrated chemlib "
+            "entries or verdict mismatch"
+        )
+    if platform_audit["records_total"] not in {
+        platform_yaml["audit_records_total"],
+        platform_yaml["records_total"],
+    }:
+        raise RuntimeError(
+            f"FormalChem SEMANTIC_AUDIT records_total ({platform_audit['records_total']}) "
+            f"disagrees with YAML record count (audit={platform_yaml['audit_records_total']}, "
+            f"all={platform_yaml['records_total']})"
+        )
+
+    if chemlib_audit["scope"] != "repository":
+        raise RuntimeError(
+            f"Dual-repo chemlib SEMANTIC_AUDIT must use repository scope, got {chemlib_audit['scope']!r}"
+        )
+    if platform_audit["scope"] != "repository":
+        raise RuntimeError(
+            f"Dual-repo FormalChem SEMANTIC_AUDIT must use repository scope, got {platform_audit['scope']!r}"
+        )
+
+    # Verify both summary anchor commits exist in their own git repos, are
+    # ancestors of HEAD, cover every active audited record's commit, entry ID,
+    # and verified declaration set, and match each repository's exact proved
+    # denominator at its anchor commit.
+    chemlib_anchor_decls = _proved_decls_at_commit(chemlib_src, chemlib_audit["audited_commit"])
+    if chemlib_anchor_decls is None:
+        raise RuntimeError(
+            f"chemlib SEMANTIC_AUDIT anchor commit {chemlib_audit['audited_commit']!r} "
+            f"does not resolve to a valid commit with formalization.yaml in {chemlib_src}"
+        )
+    _assert_commits_ancestors_of(
+        chemlib_src, {chemlib_audit["audited_commit"]}, "HEAD", "chemlib SEMANTIC_AUDIT anchor"
+    )
+    _assert_commits_ancestors_of(
+        chemlib_src,
+        {rec["audited_commit"] for rec in chemlib_yaml["catalog_entries"]},
+        chemlib_audit["audited_commit"],
+        "chemlib SEMANTIC_AUDIT",
+    )
+    if chemlib_audit["catalog_total"] != len(chemlib_anchor_decls):
+        raise RuntimeError(
+            f"chemlib SEMANTIC_AUDIT catalog_total ({chemlib_audit['catalog_total']}) "
+            f"must equal proved entries at anchor commit {chemlib_audit['audited_commit']} "
+            f"({len(chemlib_anchor_decls)})"
+        )
+    for rec in chemlib_yaml["catalog_entries"]:
+        eid = rec["entry_id"]
+        if eid not in chemlib_anchor_decls:
+            raise RuntimeError(
+                f"chemlib SEMANTIC_AUDIT active entry {eid!r} was not a proved "
+                f"entry at anchor commit {chemlib_audit['audited_commit']}"
+            )
+        if rec["derived_status"] != "stale" and rec["audited_declarations"] != chemlib_anchor_decls[eid]:
+            raise RuntimeError(
+                f"chemlib SEMANTIC_AUDIT declarations for {eid!r} disagree with "
+                f"formalization.yaml at anchor commit {chemlib_audit['audited_commit']}"
+            )
+    if chemlib_audit["catalog_total"] > len(chemlib_proved_ids):
+        raise RuntimeError(
+            f"chemlib SEMANTIC_AUDIT catalog_total ({chemlib_audit['catalog_total']}) "
+            f"exceeds chemlib proved entries ({len(chemlib_proved_ids)})"
+        )
+
+    platform_anchor_decls = _proved_decls_at_commit(src, platform_audit["audited_commit"])
+    if platform_anchor_decls is None:
+        raise RuntimeError(
+            f"FormalChem SEMANTIC_AUDIT anchor commit {platform_audit['audited_commit']!r} "
+            f"does not resolve to a valid commit with formalization.yaml in {src}"
+        )
+    _assert_commits_ancestors_of(
+        src, {platform_audit["audited_commit"]}, "HEAD", "FormalChem SEMANTIC_AUDIT anchor"
+    )
+    _assert_commits_ancestors_of(
+        src,
+        {rec["audited_commit"] for rec in platform_owned_records},
+        platform_audit["audited_commit"],
+        "FormalChem SEMANTIC_AUDIT",
+    )
+    expected_platform_anchor_ids = set(platform_anchor_decls) - chemlib_proved_ids
+    if platform_audit["catalog_total"] != len(expected_platform_anchor_ids):
+        raise RuntimeError(
+            f"FormalChem SEMANTIC_AUDIT catalog_total ({platform_audit['catalog_total']}) "
+            f"must equal platform proved entries at anchor commit "
+            f"{platform_audit['audited_commit']} ({len(expected_platform_anchor_ids)})"
+        )
+    for rec in platform_owned_records:
+        eid = rec["entry_id"]
+        if eid not in expected_platform_anchor_ids:
+            raise RuntimeError(
+                f"FormalChem SEMANTIC_AUDIT active entry {eid!r} was not a "
+                f"platform proved entry at anchor commit {platform_audit['audited_commit']}"
+            )
+        if rec["derived_status"] != "stale" and _norm_decls(rec["audited_declarations"]) != _norm_decls(platform_anchor_decls[eid]):
+            raise RuntimeError(
+                f"FormalChem SEMANTIC_AUDIT declarations for {eid!r} disagree with "
+                f"formalization.yaml at anchor commit {platform_audit['audited_commit']}"
+            )
+    if platform_audit["catalog_total"] > len(platform_proved_ids):
+        raise RuntimeError(
+            f"FormalChem SEMANTIC_AUDIT catalog_total ({platform_audit['catalog_total']}) "
+            f"exceeds platform proved entries ({len(platform_proved_ids)}); "
+            "possible double-counting of migrated chemlib entries"
+        )
+
+    audited_commit = (
+        chemlib_audit["audited_commit"]
+        if chemlib_audit["audited_commit"] == platform_audit["audited_commit"]
+        else f"{chemlib_audit['audited_commit']} + {platform_audit['audited_commit']}"
+    )
+    combined: dict = {
+        "scope": "repository",
+        "catalog_total": chemlib_audit["catalog_total"] + platform_audit["catalog_total"],
+        "entries_audited": chemlib_audit["entries_audited"] + platform_audit["entries_audited"],
+        "entries_passing": chemlib_audit["entries_passing"] + platform_audit["entries_passing"],
+        "verified_faithful": (
+            chemlib_audit["verified_faithful"] + platform_audit["verified_faithful"]
+        ),
+        "verified_with_caveats": (
+            chemlib_audit["verified_with_caveats"] + platform_audit["verified_with_caveats"]
+        ),
+        "needs_revision": chemlib_audit["needs_revision"] + platform_audit["needs_revision"],
+        "stale": chemlib_audit["stale"] + platform_audit["stale"],
+        "pending": chemlib_audit["pending"] + platform_audit["pending"],
+        "declarations_audited": (
+            chemlib_audit["declarations_audited"] + platform_audit["declarations_audited"]
+        ),
+        "records_total": chemlib_audit["records_total"] + platform_audit["records_total"],
+        "audited_commit": audited_commit,
+        "url": platform_audit["url"],
+        "chemlib_url": chemlib_audit["url"],
+        "repos": {
+            "chemlib": chemlib_audit,
+            "formalchem": platform_audit,
+        },
+    }
+    if "zh_url" in platform_audit:
+        combined["zh_url"] = platform_audit["zh_url"]
+    if "zh_url" in chemlib_audit:
+        combined["chemlib_zh_url"] = chemlib_audit["zh_url"]
+    if (
+        "baseline_passing" in chemlib_audit
+        and "baseline_passing" in platform_audit
+    ):
+        combined["baseline_passing"] = (
+            chemlib_audit["baseline_passing"] + platform_audit["baseline_passing"]
+        )
+        combined["baseline_total"] = (
+            chemlib_audit["baseline_total"] + platform_audit["baseline_total"]
+        )
+    return combined
+
+
 def detect_community_docs(
-    src: Path, *, include_companion_papers: bool = PUBLISH_COMPANION_PAPERS
+    src: Path,
+    *,
+    repo_url: str = REPO_URL,
+    commit_sha: str,
+    include_companion_papers: bool = PUBLISH_COMPANION_PAPERS,
 ) -> dict:
     """Detect community, papers index, and governance docs present in src.
 
@@ -1156,6 +2903,9 @@ def detect_community_docs(
     """
     docs: dict[str, str] = {}
     file_candidates: list[tuple[str, tuple[str, ...]]] = [
+        ("start_url", ("start.md",)),
+        ("contributing_url", ("CONTRIBUTING.md",)),
+        ("citation_url", ("CITATION.cff",)),
         ("getting_started_url", ("docs/GETTING_STARTED_TASKS.md",)),
         ("getting_started_zh_url", ("docs/zh-CN/GETTING_STARTED_TASKS.md",)),
         ("ai_policy_url", ("docs/AI-POLICY.md", "AI-POLICY.md")),
@@ -1173,7 +2923,7 @@ def detect_community_docs(
     for key, rels in file_candidates:
         for rel in rels:
             if (src / rel).is_file():
-                docs[key] = f"{REPO_URL}/blob/main/{rel}"
+                docs[key] = _github_url(repo_url, commit_sha, "blob", rel)
                 break
     dir_checks = (
         ("roadmap_dir_url", "roadmap"),
@@ -1181,7 +2931,7 @@ def detect_community_docs(
     )
     for key, rel in dir_checks:
         if (src / rel).is_dir():
-            docs[key] = f"{REPO_URL}/tree/main/{rel}"
+            docs[key] = _github_url(repo_url, commit_sha, "tree", rel)
     return docs
 
 
@@ -1214,34 +2964,153 @@ def detect_package_name(src: Path, fallback_pkg: str) -> str:
     return fallback_pkg
 
 
-def load_v05_fqn_map(src: Path) -> tuple[dict[str, str], dict[str, str]]:
-    """Load catalog/v05_fqn_map.json when present (PR 4+ dual-root transition).
+def _assert_matching_map_bytes(
+    p_platform: Path,
+    p_chemlib: Path | None,
+    label: str,
+    *,
+    require_both: bool = False,
+) -> Path | None:
+    """Return the active map file; fail closed if both repos ship divergent bytes
+    or if either side is missing in dual-repo mode."""
+    has_p = p_platform.is_file()
+    has_c = p_chemlib is not None and p_chemlib.is_file()
+    if require_both and not (has_p and has_c):
+        missing = []
+        if not has_p:
+            missing.append(str(p_platform))
+        if not has_c:
+            missing.append(str(p_chemlib))
+        raise RuntimeError(
+            f"Dual-repo mode requires {label} in both FormalChem and chemlib; "
+            f"missing: {', '.join(missing)}"
+        )
+    if has_p and has_c:
+        assert p_chemlib is not None
+        sha_p = hashlib.sha256(p_platform.read_bytes()).hexdigest()
+        sha_c = hashlib.sha256(p_chemlib.read_bytes()).hexdigest()
+        if sha_p != sha_c:
+            raise RuntimeError(
+                f"{label} SHA-256 mismatch between FormalChem ({sha_p}) and chemlib ({sha_c})"
+            )
+        return p_platform
+    if has_p:
+        return p_platform
+    if has_c:
+        return p_chemlib
+    return None
 
-    Returns (old_to_new, new_to_old) string mappings. Supports both the v2.2
-    object schema {old_fqn: {"new_fqn": ...}} and flat {old_fqn: new_fqn}.
+
+def load_v05_module_map(
+    src: Path,
+    chemlib_src: Path | None = None,
+    *,
+    require_both: bool = False,
+) -> dict | None:
+    """Load and validate catalog/v05_module_map.json (schema_version == 2).
+
+    Fails closed on missing map in dual-repo mode, SHA-256 mismatch across dual
+    repos, invalid JSON, or invalid schema.
     """
-    path = src / "catalog" / "v05_fqn_map.json"
-    if not path.is_file():
-        return {}, {}
+    p_platform = src / "catalog" / "v05_module_map.json"
+    p_chemlib = (chemlib_src / "catalog" / "v05_module_map.json") if chemlib_src else None
+    path = _assert_matching_map_bytes(
+        p_platform,
+        p_chemlib,
+        "catalog/v05_module_map.json",
+        require_both=require_both,
+    )
+    if path is None:
+        return None
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"Invalid catalog/v05_module_map.json at {path}: {exc}") from exc
+    if not isinstance(doc, dict):
+        raise RuntimeError(f"Invalid catalog/v05_module_map.json at {path}: expected JSON object")
+    if doc.get("schema_version") != 2:
+        raise RuntimeError(
+            f"Unsupported schema_version in {path}: expected 2, got {doc.get('schema_version')!r}"
+        )
+    for section in ("modules", "non_lean_files", "directories"):
+        if not isinstance(doc.get(section), dict):
+            raise RuntimeError(
+                f"Invalid catalog/v05_module_map.json at {path}: missing or non-object section {section!r}"
+            )
+    return doc
+
+
+def load_v05_fqn_map(
+    src: Path,
+    chemlib_src: Path | None = None,
+    *,
+    require_both: bool = False,
+) -> tuple[dict[str, str], dict[str, str], dict[str, str]]:
+    """Load catalog/v05_fqn_map.json when present (PR 4+ dual-repo transition).
+
+    Returns (old_to_new, new_to_old, target_repos). Fails closed on missing map
+    in dual-repo mode, SHA-256 mismatch across dual repos, invalid JSON,
+    non-object payload, or missing/invalid target_repo.
+    """
+    p_platform = src / "catalog" / "v05_fqn_map.json"
+    p_chemlib = (chemlib_src / "catalog" / "v05_fqn_map.json") if chemlib_src else None
+    path = _assert_matching_map_bytes(
+        p_platform,
+        p_chemlib,
+        "catalog/v05_fqn_map.json",
+        require_both=require_both,
+    )
+    if path is None:
+        return {}, {}, {}
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return {}, {}
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"Invalid catalog/v05_fqn_map.json at {path}: {exc}") from exc
     if not isinstance(raw, dict):
-        return {}, {}
+        raise RuntimeError(f"Invalid catalog/v05_fqn_map.json at {path}: expected JSON object")
     old_to_new: dict[str, str] = {}
     new_to_old: dict[str, str] = {}
+    target_repos: dict[str, str] = {}
     for old_fqn, val in raw.items():
         if not isinstance(old_fqn, str):
             continue
-        new_fqn = val.get("new_fqn") if isinstance(val, dict) else val
+        if isinstance(val, dict):
+            new_fqn = val.get("new_fqn")
+            target_repo = val.get("target_repo")
+            if require_both:
+                if target_repo not in ("chemlib", "formalchem"):
+                    raise RuntimeError(
+                        f"Dual-repo {path} requires non-null target_repo in ('chemlib', 'formalchem') "
+                        f"for {old_fqn!r}, got {target_repo!r}"
+                    )
+            elif target_repo is not None and target_repo not in ("chemlib", "formalchem"):
+                raise RuntimeError(
+                    f"Invalid target_repo {target_repo!r} for {old_fqn!r} in {path}"
+                )
+        else:
+            if require_both:
+                raise RuntimeError(
+                    f"Dual-repo {path} requires dict entry with target_repo for {old_fqn!r}"
+                )
+            new_fqn = val
+            target_repo = None
         if isinstance(new_fqn, str) and new_fqn:
             old_to_new[old_fqn] = new_fqn
             new_to_old.setdefault(new_fqn, old_fqn)
-    return old_to_new, new_to_old
+            if isinstance(target_repo, str):
+                prev_repo = target_repos.get(new_fqn)
+                if prev_repo is not None and prev_repo != target_repo:
+                    raise RuntimeError(
+                        f"Conflicting target_repo for {new_fqn!r} in {path}: "
+                        f"{prev_repo!r} vs {target_repo!r}"
+                    )
+                target_repos[new_fqn] = target_repo
+    return old_to_new, new_to_old, target_repos
 
 
-def detect_library_roots(src: Path, fallback_lib: str) -> list[str]:
+def detect_library_roots(
+    src: Path, fallback_lib: str, *, exclude_script_libs: bool = False
+) -> list[str]:
     """Extract [[lean_lib]] names from lakefile.toml in file order (deduplicated)."""
     lakefile = src / "lakefile.toml"
     roots: list[str] = []
@@ -1257,27 +3126,50 @@ def detect_library_roots(src: Path, fallback_lib: str) -> list[str]:
                 libs = parsed.get("lean_lib")
                 if isinstance(libs, list):
                     for item in libs:
-                        if isinstance(item, dict) and isinstance(item.get("name"), str):
-                            name = item["name"].strip()
-                            if name and name not in seen:
-                                seen.add(name)
-                                roots.append(name)
+                        if not isinstance(item, dict) or not isinstance(item.get("name"), str):
+                            continue
+                        if exclude_script_libs:
+                            src_dir = str(item.get("srcDir", "")).strip().strip("/")
+                            if src_dir == "scripts":
+                                continue
+                        name = item["name"].strip()
+                        if name and name not in seen:
+                            seen.add(name)
+                            roots.append(name)
         else:
             in_lean_lib = False
+            cur_name = ""
+            cur_src_dir = ""
+
+            def flush_lib() -> None:
+                if not cur_name:
+                    return
+                if exclude_script_libs and cur_src_dir.strip("/") == "scripts":
+                    return
+                if cur_name not in seen:
+                    seen.add(cur_name)
+                    roots.append(cur_name)
+
             for raw_line in text.splitlines():
                 line = raw_line.strip()
                 if not line or line.startswith("#"):
                     continue
                 if line.startswith("["):
+                    if in_lean_lib:
+                        flush_lib()
                     in_lean_lib = bool(re.match(r"^\[\[\s*lean_lib\s*\]\]\s*(?:#.*)?$", line))
+                    cur_name = ""
+                    cur_src_dir = ""
                     continue
                 if in_lean_lib:
-                    m = re.match(r'^name\s*=\s*(?:"([^"]+)"|\'([^\']+)\')', line)
-                    if m:
-                        name = (m.group(1) or m.group(2) or "").strip()
-                        if name and name not in seen:
-                            seen.add(name)
-                            roots.append(name)
+                    m_name = re.match(r'^name\s*=\s*(?:"([^"]+)"|\'([^\']+)\')', line)
+                    if m_name:
+                        cur_name = (m_name.group(1) or m_name.group(2) or "").strip()
+                    m_dir = re.match(r'^srcDir\s*=\s*(?:"([^"]+)"|\'([^\']+)\')', line)
+                    if m_dir:
+                        cur_src_dir = (m_dir.group(1) or m_dir.group(2) or "").strip()
+            if in_lean_lib:
+                flush_lib()
     return roots or [fallback_lib]
 
 
@@ -1353,7 +3245,12 @@ def extract_featured_examples(
     entries: list[dict],
     decl_text_en: dict,
     decl_text_zh: dict,
-    commit_ref: str = "main",
+    *,
+    repo_url: str = REPO_URL,
+    platform_full_sha: str,
+    chemlib_src: Path | None = None,
+    chemlib_repo_url: str | None = None,
+    chemlib_full_sha: str | None = None,
     old_to_new: dict[str, str] | None = None,
 ) -> list[dict]:
     """Extract curated showcase theorems with verbatim Lean 4 signatures."""
@@ -1367,17 +3264,19 @@ def extract_featured_examples(
             for fqn in block.get("declarations") or []:
                 by_fqn[fqn] = (entry, mod)
 
-    file_cache: dict[str, list[str]] = {}
+    file_cache: dict[tuple[Path, str], list[str]] = {}
     examples: list[dict] = []
 
     for canonical_fqn in FEATURED_EXAMPLE_FQNS:
-        candidates = [canonical_fqn]
+        candidates: list[str] = []
         mapped = old_to_new.get(canonical_fqn)
-        if mapped and mapped not in candidates:
+        if mapped:
             candidates.append(mapped)
+        if canonical_fqn not in candidates:
+            candidates.append(canonical_fqn)
         if canonical_fqn.startswith("ChemPaperLib."):
             suffix = canonical_fqn[len("ChemPaperLib."):]
-            for alt_root in ("Chemlib.", "ChemlibAlpha."):
+            for alt_root in ("Chemlib.", "FormalChem.", "ChemlibAlpha."):
                 alt = alt_root + suffix
                 if alt not in candidates:
                     candidates.append(alt)
@@ -1394,15 +3293,29 @@ def extract_featured_examples(
         entry, module = hit
         if not module:
             continue
+        if entry.get("source_repo") == "chemlib":
+            if chemlib_src is None or not chemlib_repo_url or not chemlib_full_sha:
+                raise RuntimeError(
+                    f"Example {fqn} belongs to chemlib but chemlib coordinates are missing"
+                )
+            owner_src = chemlib_src
+            owner_repo_url = chemlib_repo_url
+            owner_sha = chemlib_full_sha
+        else:
+            owner_src = src
+            owner_repo_url = repo_url
+            owner_sha = platform_full_sha
+
         rel_file = module.replace(".", "/") + ".lean"
-        lean_path = src / rel_file
+        lean_path = owner_src / rel_file
         if not lean_path.is_file():
             continue
 
-        lines = file_cache.get(rel_file)
+        cache_key = (owner_src, rel_file)
+        lines = file_cache.get(cache_key)
         if lines is None:
             lines = lean_path.read_text(encoding="utf-8").splitlines()
-            file_cache[rel_file] = lines
+            file_cache[cache_key] = lines
 
         short = fqn.rsplit(".", 1)[-1]
         decl_re = re.compile(
@@ -1422,7 +3335,6 @@ def extract_featured_examples(
             continue
 
         line_no = line_idx + 1
-        blob_ref = commit_ref or "main"
         item: dict = {
             "fqn": fqn,
             "entry_title": entry["title"],
@@ -1431,7 +3343,7 @@ def extract_featured_examples(
             "module": module,
             "file": rel_file,
             "line": line_no,
-            "url": f"{REPO_URL}/blob/{blob_ref}/{rel_file}#L{line_no}",
+            "url": _github_url(owner_repo_url, owner_sha, "blob", rel_file, line=line_no),
             "signature": signature,
             "en": decl_text_en.get(fqn) or decl_text_en.get(canonical_fqn, ""),
             "zh": decl_text_zh.get(fqn) or decl_text_zh.get(canonical_fqn, ""),
@@ -1459,9 +3371,9 @@ def _strip_yaml_scalar(value: str) -> str:
     return val
 
 
-def _count_formalization_fast(text: str) -> tuple[int, int, int]:
+def _count_formalization_fast_sets(text: str) -> tuple[int, int, set[str]]:
     """Fast line-based counter for formalization.yaml commits.
-    Returns (proved_entries, verified_theorems, active_scientific_domains)."""
+    Returns (proved_entries, verified_theorems, active_scientific_domain_names)."""
     entries = 0
     theorems = 0
     domains: set[str] = set()
@@ -1561,15 +3473,15 @@ def _count_formalization_fast(text: str) -> tuple[int, int, int]:
                     vd_indent = indent
 
     flush()
-    return entries, theorems, len(domains)
+    return entries, theorems, domains
 
 
-def _count_formalization_yaml(text: str) -> tuple[int, int, int]:
+def _count_formalization_yaml_sets(text: str) -> tuple[int, int, set[str]]:
     """Fallback YAML counter using CSafeLoader when indentation diverges."""
     try:
         data = yaml.load(text, Loader=_YAML_LOADER) or {}
     except yaml.YAMLError:
-        return 0, 0, 0
+        return 0, 0, set()
     entries = 0
     theorems = 0
     domains: set[str] = set()
@@ -1583,6 +3495,16 @@ def _count_formalization_yaml(text: str) -> tuple[int, int, int]:
         for block in raw.get("verified_declarations") or []:
             if isinstance(block, dict):
                 theorems += len(block.get("declarations") or [])
+    return entries, theorems, domains
+
+
+def _count_formalization_fast(text: str) -> tuple[int, int, int]:
+    entries, theorems, domains = _count_formalization_fast_sets(text)
+    return entries, theorems, len(domains)
+
+
+def _count_formalization_yaml(text: str) -> tuple[int, int, int]:
+    entries, theorems, domains = _count_formalization_yaml_sets(text)
     return entries, theorems, len(domains)
 
 
@@ -1630,7 +3552,7 @@ def _read_git_blobs(src: Path, shas: list[str], rel_path: str) -> list[str | Non
     return out
 
 
-def parse_citation(src: Path) -> dict | None:
+def parse_citation(src: Path, *, repo_url: str = REPO_URL) -> dict | None:
     """Parse canonical citation metadata from CITATION.cff when present."""
     cff_path = src / "CITATION.cff"
     if not cff_path.is_file():
@@ -1644,7 +3566,7 @@ def parse_citation(src: Path) -> dict | None:
     title = str(doc.get("title") or "").strip()
     version = str(doc.get("version") or "").strip()
     date_released = str(doc.get("date-released") or "").strip()
-    url = str(doc.get("repository-code") or REPO_URL).strip()
+    url = str(doc.get("repository-code") or repo_url).strip()
     if not title:
         return None
     return {
@@ -1655,9 +3577,61 @@ def parse_citation(src: Path) -> dict | None:
     }
 
 
-def parse_growth(src: Path, expected_head: tuple[int, int, int] | None = None) -> list[dict]:
+def _extract_manifest_chemlib_rev(
+    manifest_text: str | None,
+    *,
+    commit_label: str = "",
+) -> str | None:
+    """Extract the locked 40-hex chemlib rev from a historical lake-manifest.json blob.
+
+    Returns None when lake-manifest.json is absent or does not declare a `chemlib`
+    package. Fails closed (RuntimeError) if a `chemlib` package is present with
+    an invalid or duplicated entry.
+    """
+    if not manifest_text:
+        return None
+    try:
+        doc = json.loads(manifest_text)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(
+            f"parse_growth: invalid lake-manifest.json at {commit_label}: {exc}"
+        ) from exc
+    if not isinstance(doc, dict):
+        return None
+    packages = doc.get("packages")
+    if not isinstance(packages, list):
+        return None
+    matches = [
+        pkg for pkg in packages
+        if isinstance(pkg, dict) and pkg.get("name") == "chemlib"
+    ]
+    if not matches:
+        return None
+    if len(matches) > 1:
+        raise RuntimeError(
+            f"parse_growth: multiple chemlib entries in lake-manifest.json at {commit_label}"
+        )
+    rev = matches[0].get("rev")
+    if not (type(rev) is str and _FULL_SHA_RE.fullmatch(rev)):
+        raise RuntimeError(
+            f"parse_growth: invalid chemlib rev in lake-manifest.json at {commit_label}: {rev!r}"
+        )
+    return rev
+
+
+def parse_growth(
+    src: Path,
+    expected_head: tuple[int, int, int] | None = None,
+    *,
+    chemlib_src: Path | None = None,
+) -> list[dict]:
     """Build a commit-by-commit growth timeline of proved entries, theorems,
-    and active scientific domains from formalization.yaml git history."""
+    and active scientific domains from formalization.yaml & lake-manifest.json history.
+
+    Uses the unified lake-manifest.json `chemlib` package signal to detect
+    dual-repo commits (including manifest-only upstream chemlib bumps) and fails
+    closed if any locked chemlib blob is missing or if HEAD counts diverge.
+    """
     raw = git(
         src,
         "log",
@@ -1667,8 +3641,13 @@ def parse_growth(src: Path, expected_head: tuple[int, int, int] | None = None) -
         "HEAD",
         "--",
         "formalization.yaml",
+        "lake-manifest.json",
     )
     if not raw:
+        if expected_head is not None:
+            raise RuntimeError(
+                f"parse_growth: empty git history for formalization.yaml/lake-manifest.json in {src}"
+            )
         return []
 
     commits: list[tuple[str, str]] = []
@@ -1677,52 +3656,118 @@ def parse_growth(src: Path, expected_head: tuple[int, int, int] | None = None) -
         if len(parts) == 2:
             commits.append((parts[0], parts[1]))
     if not commits:
+        if expected_head is not None:
+            raise RuntimeError(f"parse_growth: no commits parsed in {src}")
         return []
 
-    blobs = _read_git_blobs(src, [sha for sha, _ in commits], "formalization.yaml")
-    points: list[dict] = []
-    for (sha, day), text in zip(commits, blobs):
+    commit_shas = [sha for sha, _ in commits]
+    blobs = _read_git_blobs(src, commit_shas, "formalization.yaml")
+    manifest_blobs = _read_git_blobs(src, commit_shas, "lake-manifest.json")
+
+    upstream_re = re.compile(r'^upstream_core_library\s*:\s*["\']?Chemlib["\']?\s*(?:#.*)?$', re.M)
+    any_upstream_re = re.compile(r"^upstream_core_library\s*:", re.M)
+    post_split_revs: dict[int, str] = {}
+    unique_revs: list[str] = []
+    seen_revs: set[str] = set()
+
+    for idx, ((sha, _day), text, mtext) in enumerate(zip(commits, blobs, manifest_blobs)):
         if text is None:
             continue
-        entries, theorems, domains = _count_formalization_fast(text)
-        if entries == 0 and theorems == 0 and "proved" in text:
-            entries, theorems, domains = _count_formalization_yaml(text)
-        points.append(
-            {
-                "date": day,
-                "commit": sha[:7],
-                "entries": entries,
-                "theorems": theorems,
-                "domains": domains,
-            }
-        )
+        rev = _extract_manifest_chemlib_rev(mtext, commit_label=sha[:8])
+        has_valid_upstream = bool(upstream_re.search(text))
+        has_any_upstream = bool(any_upstream_re.search(text))
+        if has_any_upstream and rev is None:
+            raise RuntimeError(
+                f"parse_growth: commit {sha[:8]} declares upstream_core_library in "
+                "formalization.yaml but lake-manifest.json lacks a valid chemlib package"
+            )
+        if rev is not None and not has_valid_upstream:
+            raise RuntimeError(
+                f"parse_growth: commit {sha[:8]} locks chemlib rev {rev[:8]} in "
+                "lake-manifest.json but formalization.yaml does not declare "
+                "upstream_core_library: Chemlib"
+            )
+        if rev is not None:
+            if chemlib_src is None:
+                raise RuntimeError(
+                    f"parse_growth: commit {sha[:8]} locks chemlib rev {rev[:8]} in "
+                    "lake-manifest.json but chemlib checkout was not provided"
+                )
+            post_split_revs[idx] = rev
+            if rev not in seen_revs:
+                seen_revs.add(rev)
+                unique_revs.append(rev)
 
-    if not points:
-        return []
+    chemlib_blobs_by_rev: dict[str, str] = {}
+    if unique_revs:
+        assert chemlib_src is not None
+        c_blobs = _read_git_blobs(chemlib_src, unique_revs, "formalization.yaml")
+        missing_revs: list[str] = []
+        for rev, ctext in zip(unique_revs, c_blobs):
+            if ctext is None:
+                missing_revs.append(rev)
+            else:
+                chemlib_blobs_by_rev[rev] = ctext
+        if missing_revs:
+            raise RuntimeError(
+                f"parse_growth: missing chemlib formalization.yaml blob(s) in {chemlib_src} "
+                f"for locked rev(s): {', '.join(missing_revs[:10])}"
+            )
 
-    # Cross-check the fast counter against HEAD's full YAML parse; fall back
-    # to CSafeLoader if an unusual formatting shift ever causes drift.
-    if expected_head is not None and (
-        points[-1]["entries"],
-        points[-1]["theorems"],
-        points[-1]["domains"],
-    ) != expected_head:
-        points = []
-        for (sha, day), text in zip(commits, blobs):
+    def compute_points(use_yaml_loader: bool) -> list[dict]:
+        counter = _count_formalization_yaml_sets if use_yaml_loader else _count_formalization_fast_sets
+        chemlib_cache: dict[str, tuple[int, int, set[str]]] = {}
+        for rev, ctext in chemlib_blobs_by_rev.items():
+            c_e, c_t, c_d = counter(ctext)
+            if not use_yaml_loader and c_e == 0 and c_t == 0 and "proved" in ctext:
+                c_e, c_t, c_d = _count_formalization_yaml_sets(ctext)
+            chemlib_cache[rev] = (c_e, c_t, c_d)
+
+        out_points: list[dict] = []
+        for idx, ((sha, day), text) in enumerate(zip(commits, blobs)):
             if text is None:
                 continue
-            entries, theorems, domains = _count_formalization_yaml(text)
-            points.append(
+            entries, theorems, dom_set = counter(text)
+            if not use_yaml_loader and entries == 0 and theorems == 0 and "proved" in text:
+                entries, theorems, dom_set = _count_formalization_yaml_sets(text)
+            rev = post_split_revs.get(idx)
+            if rev is not None:
+                c_e, c_t, c_d = chemlib_cache[rev]
+                entries += c_e
+                theorems += c_t
+                dom_set = dom_set | c_d
+            out_points.append(
                 {
                     "date": day,
                     "commit": sha[:7],
                     "entries": entries,
                     "theorems": theorems,
-                    "domains": domains,
+                    "domains": len(dom_set),
                 }
             )
-        if not points:
-            return []
+        return out_points
+
+    points = compute_points(use_yaml_loader=False)
+    if expected_head is not None:
+        head_tuple = (
+            (points[-1]["entries"], points[-1]["theorems"], points[-1]["domains"])
+            if points
+            else None
+        )
+        if head_tuple != expected_head:
+            points = compute_points(use_yaml_loader=True)
+            head_tuple = (
+                (points[-1]["entries"], points[-1]["theorems"], points[-1]["domains"])
+                if points
+                else None
+            )
+            if head_tuple != expected_head:
+                raise RuntimeError(
+                    f"parse_growth: HEAD snapshot count mismatch "
+                    f"(computed={head_tuple}, expected={expected_head})"
+                )
+    if not points:
+        return []
 
     # When calendar span exceeds 35 days, collapse to the final snapshot of each
     # active day first so daily endpoints are preserved before deduplication.
@@ -1760,6 +3805,246 @@ def parse_growth(src: Path, expected_head: tuple[int, int, int] | None = None) -
     return deduped
 
 
+def verify_payload(
+    catalog: dict,
+    *,
+    src: Path,
+    repo_url: str,
+    platform_full_sha: str,
+    chemlib_src: Path | None = None,
+    chemlib_repo_url: str | None = None,
+    chemlib_full_sha: str | None = None,
+) -> None:
+    """Fail-closed post-build verification of generated catalog invariants.
+
+    Checks:
+      1. Zero duplicate entry IDs and zero duplicate proved declaration FQNs.
+      2. All curated featured examples resolved with non-empty Lean signatures.
+      3. Zero `/blob/main/` or `/tree/main/` in ANY generated URL.
+      4. Every proved entry carries a commit-pinned URL; every generated URL
+         binds strictly to its exact owning repo, owning 40-hex commit SHA,
+         entry path (for entry URLs), and git object type (`tree` vs `blob`)
+         verified via batched `git cat-file --batch-check`.
+    """
+    entries = catalog.get("entries") or []
+    seen_ids: set[str] = set()
+    dup_ids: list[str] = []
+    seen_fqns: set[str] = set()
+    dup_fqns: list[str] = []
+    fqn_owner: dict[str, str] = {}
+    for entry in entries:
+        eid = entry.get("id", "")
+        if eid in seen_ids:
+            dup_ids.append(eid)
+        else:
+            seen_ids.add(eid)
+        owner = "chemlib" if entry.get("source_repo") == "chemlib" else "formalchem"
+        if entry.get("proved"):
+            for block in entry.get("declarations") or []:
+                for fqn in block.get("declarations") or []:
+                    if fqn in seen_fqns:
+                        dup_fqns.append(fqn)
+                    else:
+                        seen_fqns.add(fqn)
+                        fqn_owner[fqn] = owner
+    if dup_ids:
+        raise RuntimeError(
+            "verify_payload: duplicate entry IDs: " + ", ".join(sorted(set(dup_ids))[:10])
+        )
+    if dup_fqns:
+        raise RuntimeError(
+            "verify_payload: duplicate proved declaration FQNs: "
+            + ", ".join(sorted(set(dup_fqns))[:10])
+        )
+
+    examples = catalog.get("examples") or []
+    if len(examples) != len(FEATURED_EXAMPLE_FQNS):
+        raise RuntimeError(
+            f"verify_payload: expected {len(FEATURED_EXAMPLE_FQNS)} featured examples, "
+            f"resolved {len(examples)}"
+        )
+    for ex in examples:
+        if not str(ex.get("signature") or "").strip():
+            raise RuntimeError(
+                f"verify_payload: featured example {ex.get('fqn')!r} has empty Lean signature"
+            )
+
+    # Collect all generated URLs bound to their exact owning repository.
+    # Each tuple is (label, url, expected_owner, expected_rel_path_or_none).
+    urls: list[tuple[str, str, str, str | None]] = []
+
+    for entry in entries:
+        eid = entry.get("id", "<unknown>")
+        owner = "chemlib" if entry.get("source_repo") == "chemlib" else "formalchem"
+        entry_url = entry.get("url")
+        if entry.get("proved"):
+            if not (isinstance(entry_url, str) and entry_url):
+                raise RuntimeError(
+                    f"verify_payload: proved entry {eid!r} is missing required commit-pinned url"
+                )
+        if isinstance(entry_url, str) and entry_url:
+            expected_rel = str(entry.get("path") or "").strip().lstrip("/").rstrip("/")
+            urls.append((f"entry[{eid}].url", entry_url, owner, expected_rel))
+        for field in (
+            "paper_tex_url",
+            "in_tree_pdf_url",
+            "derivation_url",
+            "suite_readme_url",
+            "suite_readme_zh_url",
+        ):
+            val = entry.get(field)
+            if isinstance(val, str) and val:
+                urls.append((f"entry[{eid}].{field}", val, owner, None))
+
+    for ex in examples:
+        fqn = ex.get("fqn", "<unknown>")
+        ex_owner = fqn_owner.get(fqn, "formalchem")
+        for field in ("url", "derivation_url"):
+            val = ex.get(field)
+            if isinstance(val, str) and val:
+                urls.append((f"example[{fqn}].{field}", val, ex_owner, None))
+
+    for dom in (catalog.get("catalog") or {}).get("domains") or []:
+        val = dom.get("url")
+        if isinstance(val, str) and val:
+            urls.append((f"catalog.domains[{dom.get('name')}].url", val, "formalchem", None))
+
+    for field, owner in (
+        ("assumption_ledger_url", "formalchem"),
+        ("assumption_ledger_zh_url", "formalchem"),
+        ("chemlib_assumption_ledger_url", "chemlib"),
+        ("chemlib_assumption_ledger_zh_url", "chemlib"),
+    ):
+        val = catalog.get(field)
+        if isinstance(val, str) and val:
+            urls.append((field, val, owner, None))
+
+    sa = catalog.get("semantic_audit")
+    if isinstance(sa, dict):
+        for field, owner in (
+            ("url", "formalchem"),
+            ("zh_url", "formalchem"),
+            ("chemlib_url", "chemlib"),
+            ("chemlib_zh_url", "chemlib"),
+        ):
+            val = sa.get(field)
+            if isinstance(val, str) and val:
+                urls.append((f"semantic_audit.{field}", val, owner, None))
+        repos_map = sa.get("repos")
+        if isinstance(repos_map, dict):
+            for rname, rdoc in repos_map.items():
+                if isinstance(rdoc, dict):
+                    rowner = "chemlib" if rname == "chemlib" else "formalchem"
+                    for field in ("url", "zh_url"):
+                        val = rdoc.get(field)
+                        if isinstance(val, str) and val:
+                            urls.append(
+                                (f"semantic_audit.repos.{rname}.{field}", val, rowner, None)
+                            )
+
+    community = catalog.get("community_docs")
+    if isinstance(community, dict):
+        for k, val in community.items():
+            if isinstance(val, str) and val:
+                urls.append((f"community_docs.{k}", val, "formalchem", None))
+
+    main_violations = [
+        f"{label}={url}"
+        for label, url, _owner, _rel in urls
+        if "/blob/main/" in url or "/tree/main/" in url
+    ]
+    if main_violations:
+        raise RuntimeError(
+            "verify_payload: found forbidden /blob/main/ or /tree/main/ URLs: "
+            + "; ".join(main_violations[:10])
+        )
+
+    owner_specs: dict[str, tuple[str, Path, str, re.Pattern[str]]] = {
+        "formalchem": (
+            repo_url,
+            src,
+            platform_full_sha.lower(),
+            re.compile(
+                rf"^{re.escape(repo_url)}/(blob|tree)/([0-9a-f]{{40}})/([^#]+?)(?:#.*)?$"
+            ),
+        )
+    }
+    if chemlib_src is not None and chemlib_repo_url and chemlib_full_sha:
+        owner_specs["chemlib"] = (
+            chemlib_repo_url,
+            chemlib_src,
+            chemlib_full_sha.lower(),
+            re.compile(
+                rf"^{re.escape(chemlib_repo_url)}/(blob|tree)/([0-9a-f]{{40}})/([^#]+?)(?:#.*)?$"
+            ),
+        )
+
+    # Group unique git-object checks per repository checkout.
+    checks_by_repo: dict[Path, list[tuple[str, str, str, str]]] = defaultdict(list)
+    seen_specs: dict[Path, set[tuple[str, str, str]]] = defaultdict(set)
+
+    for label, url, expected_owner, expected_rel in urls:
+        spec = owner_specs.get(expected_owner)
+        if spec is None:
+            raise RuntimeError(
+                f"verify_payload: URL {label} belongs to {expected_owner!r} but that repo checkout is unavailable: {url}"
+            )
+        _rurl, rpath, expected_sha, pat = spec
+        m = pat.match(url)
+        if not m:
+            raise RuntimeError(
+                f"verify_payload: URL {label} does not match owning repo {expected_owner!r} "
+                f"({_rurl}) with a 40-hex commit SHA: {url}"
+            )
+        kind, sha, rel_path = m.group(1), m.group(2).lower(), m.group(3).rstrip("/")
+        if sha != expected_sha:
+            raise RuntimeError(
+                f"verify_payload: URL {label} pinned to SHA {sha}, expected {expected_sha}: {url}"
+            )
+        if expected_rel is not None and rel_path != expected_rel:
+            raise RuntimeError(
+                f"verify_payload: URL {label} path {rel_path!r} does not match entry path "
+                f"{expected_rel!r}: {url}"
+            )
+        key = (sha, rel_path, kind)
+        if key not in seen_specs[rpath]:
+            seen_specs[rpath].add(key)
+            checks_by_repo[rpath].append((sha, rel_path, kind, f"{label}={url}"))
+
+    for rpath, items in checks_by_repo.items():
+        if not items:
+            continue
+        queries = "".join(f"{sha}:{rel}\n" for sha, rel, _kind, _desc in items)
+        try:
+            proc = subprocess.run(
+                ["git", "cat-file", "--batch-check=%(objecttype)"],
+                cwd=rpath,
+                input=queries,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+        except (subprocess.CalledProcessError, FileNotFoundError) as exc:
+            raise RuntimeError(
+                f"verify_payload: git cat-file --batch-check failed in {rpath}: {exc}"
+            ) from exc
+
+        lines = proc.stdout.splitlines()
+        if len(lines) != len(items):
+            raise RuntimeError(
+                f"verify_payload: git cat-file returned {len(lines)} lines for {len(items)} queries in {rpath}"
+            )
+        broken: list[str] = []
+        for (_sha, _rel, expected_kind, desc), actual in zip(items, lines):
+            if actual.strip() != expected_kind:
+                broken.append(f"{desc} (expected {expected_kind}, got {actual.strip()!r})")
+        if broken:
+            raise RuntimeError(
+                f"verify_payload: broken commit-pinned URLs in {rpath}: "
+                + "; ".join(broken[:10])
+            )
+
+
 def build_public_exports(
     catalog: dict, *, include_companion_papers: bool = PUBLISH_COMPANION_PAPERS
 ) -> tuple[dict, dict]:
@@ -1774,6 +4059,12 @@ def build_public_exports(
         "generated": catalog["generated"],
         "stats": catalog["stats"],
     }
+    if "topology" in catalog:
+        summary["topology"] = catalog["topology"]
+    if "source_commit_full" in catalog:
+        summary["source_commit_full"] = catalog["source_commit_full"]
+    if "upstream_core" in catalog:
+        summary["upstream_core"] = catalog["upstream_core"]
     if "premise_audit" in catalog:
         summary["premise_audit"] = catalog["premise_audit"]
     if "semantic_audit" in catalog:
@@ -1814,13 +4105,15 @@ def build_public_exports(
             and (e.get("paper_pdf_url") or e.get("paper_doi_url") or e.get("derivation_url"))
         ]
 
-    growth_export = {
+    growth_export: dict = {
         "project": catalog["project"],
         "repo": catalog["repo"],
         "source_commit": catalog["source_commit"],
         "generated": catalog["generated"],
         "series": catalog.get("growth") or [],
     }
+    if "source_commit_full" in catalog:
+        growth_export["source_commit_full"] = catalog["source_commit_full"]
     return summary, growth_export
 
 
@@ -1829,6 +4122,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=SRC,
                         help="checkout of the FormalChem library repository")
+    parser.add_argument("--chemlib", type=Path, default=None,
+                        help="checkout of the upstream FormalChem/chemlib repository "
+                             "(used only for post-split dual-repo snapshots; ignored for pre-split)")
+    parser.add_argument("--repo-url", type=str, default=REPO_URL,
+                        help=f"public HTTPS URL for FormalChem/FormalChem (default: {REPO_URL})")
+    parser.add_argument("--chemlib-repo-url", type=str, default=None,
+                        help="public HTTPS URL for FormalChem/chemlib (default: derived from "
+                             f"lake-manifest.json chemlib.url or {CHEMLIB_REPO_URL})")
     parser.add_argument("--out", type=Path, default=default_out,
                         help="output payload (default: src/data/catalog.json)")
     parser.add_argument("--data-dir", type=Path, default=BASE / "src" / "data",
@@ -1845,11 +4146,125 @@ def main() -> None:
                         default=PUBLISH_OPEN_CONJECTURES,
                         help="emit literature candidate open conjectures from Conjectures/README.md "
                              "(off by default)")
+    parser.add_argument("--detect-ci", action="store_true", default=False,
+                        help="detect single-repo vs dual-repo topology for CI and print "
+                             "dual_repo / chemlib_repo / chemlib_rev without building payloads")
+    parser.add_argument("--github-output", type=Path, default=None,
+                        help="append --detect-ci outputs to this GitHub Actions output file")
+    parser.add_argument("--allow-dirty", action="store_true", default=False,
+                        help="allow uncommitted tracked modifications in --source/--chemlib "
+                             "(disallowed by default to prevent HEAD-vs-worktree drift)")
     args = parser.parse_args()
 
     src = args.source.resolve()
     if not (src / "formalization.yaml").is_file():
         parser.error(f"no formalization.yaml in {src}; pass --source <library checkout>")
+
+    expected_chemlib_url = (
+        args.chemlib_repo_url
+        if args.chemlib_repo_url is not None
+        else DEFAULT_CHEMLIB_REPO_URL
+    )
+    platform_data = yaml.safe_load((src / "formalization.yaml").read_text(encoding="utf-8"))
+    if not isinstance(platform_data, dict):
+        raise RuntimeError(f"Invalid formalization.yaml in {src}: expected mapping")
+
+    topology, manifest_chemlib = detect_snapshot_topology(
+        src,
+        platform_data,
+        expected_chemlib_repo_url=expected_chemlib_url,
+    )
+    is_dual = topology == "dual_repo"
+
+    if args.detect_ci:
+        if not is_dual:
+            ci_lines = ["dual_repo=false", "chemlib_repo=", "chemlib_rev="]
+        else:
+            assert manifest_chemlib is not None
+            norm_chemlib_url = _normalize_https_repo_url(
+                manifest_chemlib["url"], "chemlib manifest"
+            )
+            m_slug = _GITHUB_REPO_SLUG_RE.fullmatch(norm_chemlib_url)
+            if not m_slug:
+                raise RuntimeError(
+                    f"Unsupported chemlib repository URL for GitHub Actions checkout: "
+                    f"{norm_chemlib_url!r}"
+                )
+            ci_lines = [
+                "dual_repo=true",
+                f"chemlib_repo={m_slug.group(1)}",
+                f"chemlib_rev={manifest_chemlib['rev']}",
+            ]
+        out_text = "\n".join(ci_lines) + "\n"
+        if args.github_output is not None:
+            args.github_output.parent.mkdir(parents=True, exist_ok=True)
+            with args.github_output.open("a", encoding="utf-8") as fh:
+                fh.write(out_text)
+        print("\n".join(ci_lines))
+        return
+
+    if not args.allow_dirty:
+        _assert_clean_tracked_worktree(src, "FormalChem")
+
+    repo_url = _normalize_https_repo_url(args.repo_url, "FormalChem")
+    platform_full_sha, source_commit = _resolve_commit_sha(src, "FormalChem")
+
+    chemlib_src: Path | None = None
+    chemlib_data: dict | None = None
+    chemlib_repo_url: str | None = None
+    chemlib_full_sha: str | None = None
+    chemlib_short: str | None = None
+
+    if not is_dual:
+        if args.chemlib is not None:
+            print(
+                f"note: snapshot {src} is pre-split (single_repo); "
+                f"ignoring --chemlib {args.chemlib} to prevent double-counting"
+            )
+    else:
+        assert manifest_chemlib is not None
+        chemlib_src = (
+            args.chemlib.resolve()
+            if args.chemlib is not None
+            else (src / ".lake" / "packages" / "chemlib").resolve()
+        )
+        if not chemlib_src.is_dir():
+            raise RuntimeError(
+                f"Dual-repo snapshot requires chemlib checkout at {chemlib_src}; "
+                "pass --chemlib <path> or populate .lake/packages/chemlib"
+            )
+        if not (chemlib_src / "formalization.yaml").is_file():
+            raise RuntimeError(f"Missing formalization.yaml in chemlib checkout {chemlib_src}")
+        if not (chemlib_src / "Chemlib").is_dir():
+            raise RuntimeError(f"Missing Chemlib/ directory in chemlib checkout {chemlib_src}")
+        if (chemlib_src / "ChemPaperLib").exists():
+            raise RuntimeError(
+                f"Invalid chemlib checkout {chemlib_src}: unexpected ChemPaperLib/ directory"
+            )
+
+        if not args.allow_dirty:
+            _assert_clean_tracked_worktree(chemlib_src, "chemlib")
+
+        chemlib_full_sha, chemlib_short = _resolve_commit_sha(chemlib_src, "chemlib")
+        locked_rev = manifest_chemlib["rev"]
+        if chemlib_full_sha.lower() != locked_rev:
+            raise RuntimeError(
+                f"chemlib HEAD SHA {chemlib_full_sha} does not match lake-manifest.json "
+                f"locked rev {locked_rev}"
+            )
+
+        chemlib_repo_url = _normalize_https_repo_url(manifest_chemlib["url"], "chemlib")
+
+        chemlib_data = yaml.safe_load(
+            (chemlib_src / "formalization.yaml").read_text(encoding="utf-8")
+        )
+        if not isinstance(chemlib_data, dict):
+            raise RuntimeError(f"Invalid formalization.yaml in {chemlib_src}: expected mapping")
+        if str(chemlib_data.get("core_library") or "").strip() != "Chemlib":
+            raise RuntimeError(
+                f"chemlib formalization.yaml must declare core_library='Chemlib', "
+                f"got {chemlib_data.get('core_library')!r}"
+            )
 
     include_papers = bool(args.include_companion_papers)
     include_conjectures = bool(args.include_open_conjectures)
@@ -1861,10 +4276,46 @@ def main() -> None:
     decl_en = {k: v.get("en", "") for k, v in decl_texts.items() if v.get("en")}
     decl_zh = {k: v.get("zh", "") for k, v in decl_texts.items() if v.get("zh")}
 
-    catalog, statements_en, statements_zh = load_catalog(
-        src, translations, entry_zh, include_companion_papers=include_papers
+    catalog, statements_en, statements_zh, proved_ids = load_catalog(
+        src,
+        translations,
+        entry_zh,
+        platform_data=platform_data,
+        topology=topology,
+        repo_url=repo_url,
+        platform_full_sha=platform_full_sha,
+        chemlib_src=chemlib_src,
+        chemlib_data=chemlib_data,
+        chemlib_repo_url=chemlib_repo_url,
+        chemlib_full_sha=chemlib_full_sha,
+        chemlib_short=chemlib_short,
+        manifest_chemlib=manifest_chemlib,
+        include_companion_papers=include_papers,
     )
-    old_to_new, new_to_old = load_v05_fqn_map(src)
+
+    # Validate v05 migration maps (mandatory & byte-for-byte identical in dual-repo mode).
+    load_v05_module_map(src, chemlib_src, require_both=is_dual)
+    old_to_new, new_to_old, target_repos = load_v05_fqn_map(
+        src, chemlib_src, require_both=is_dual
+    )
+    if is_dual:
+        repo_mismatches: list[str] = []
+        for entry in catalog["entries"]:
+            if not entry.get("proved"):
+                continue
+            owner_repo = entry.get("source_repo")
+            for block in entry.get("declarations") or []:
+                for fqn in block.get("declarations") or []:
+                    mapped_repo = target_repos.get(fqn)
+                    if mapped_repo is not None and mapped_repo != owner_repo:
+                        repo_mismatches.append(
+                            f"{fqn} (entry {entry['id']}: {owner_repo!r} != map {mapped_repo!r})"
+                        )
+        if repo_mismatches:
+            raise RuntimeError(
+                "v05_fqn_map.json target_repo contradicts owning repository for proved declarations: "
+                + "; ".join(repo_mismatches[:10])
+            )
     active_fqns = {decl_item["name"] for decl_item in catalog["declarations"]}
     for fqn in active_fqns:
         if fqn in decl_en and fqn in decl_zh:
@@ -1873,7 +4324,7 @@ def main() -> None:
         mapped_old = new_to_old.get(fqn)
         if mapped_old:
             legacy_candidates.append(mapped_old)
-        for prefix in ("Chemlib.", "ChemlibAlpha."):
+        for prefix in ("Chemlib.", "FormalChem.", "ChemlibAlpha."):
             if fqn.startswith(prefix):
                 legacy_candidates.append("ChemPaperLib." + fqn[len(prefix):])
                 break
@@ -1883,16 +4334,26 @@ def main() -> None:
             if fqn not in decl_zh and old_key in decl_zh:
                 decl_zh[fqn] = decl_zh[old_key]
 
-    source_commit = git(src, "rev-parse", "--short", "HEAD")
     catalog["conjectures"] = parse_conjectures(src, conj_zh) if include_conjectures else []
     catalog["activity"] = parse_activity(src, include_companion_papers=include_papers)
-    citation = parse_citation(src)
+    citation = parse_citation(src, repo_url=repo_url)
     if citation is not None:
         catalog["citation"] = citation
-    premise_audit = parse_premise_audit(src)
+    premise_audit = parse_premise_audit(src, chemlib_src, is_dual_repo=is_dual)
     if premise_audit is not None:
         catalog["premise_audit"] = premise_audit
-    semantic_audit = parse_semantic_audit(src)
+    semantic_audit = parse_semantic_audit(
+        src,
+        repo_url=repo_url,
+        commit_sha=platform_full_sha,
+        chemlib_src=chemlib_src,
+        chemlib_repo_url=chemlib_repo_url,
+        chemlib_commit_sha=chemlib_full_sha,
+        is_dual_repo=is_dual,
+        chemlib_proved_ids=proved_ids.get("chemlib"),
+        platform_proved_ids=proved_ids.get("formalchem"),
+        old_to_new=old_to_new,
+    )
     if semantic_audit is not None:
         catalog["semantic_audit"] = semantic_audit
     catalog["examples"] = extract_featured_examples(
@@ -1900,17 +4361,34 @@ def main() -> None:
         catalog["entries"],
         decl_en,
         decl_zh,
-        commit_ref=source_commit or "main",
+        repo_url=repo_url,
+        platform_full_sha=platform_full_sha,
+        chemlib_src=chemlib_src,
+        chemlib_repo_url=chemlib_repo_url,
+        chemlib_full_sha=chemlib_full_sha,
         old_to_new=old_to_new,
     )
     out_decl_en = {fqn: decl_en[fqn] for fqn in active_fqns if fqn in decl_en}
     out_decl_zh = {fqn: decl_zh[fqn] for fqn in active_fqns if fqn in decl_zh}
     s = catalog["stats"]
     catalog["growth"] = parse_growth(
-        src, expected_head=(s["entries"], s["theorems"], s["scientific_live"])
+        src,
+        expected_head=(s["entries"], s["theorems"], s["scientific_live"]),
+        chemlib_src=chemlib_src,
     )
     catalog["source_commit"] = source_commit
+    catalog["source_commit_full"] = platform_full_sha
     catalog["generated"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    verify_payload(
+        catalog,
+        src=src,
+        repo_url=repo_url,
+        platform_full_sha=platform_full_sha,
+        chemlib_src=chemlib_src,
+        chemlib_repo_url=chemlib_repo_url,
+        chemlib_full_sha=chemlib_full_sha,
+    )
 
     def write(path: Path, data: dict) -> int:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -1962,6 +4440,7 @@ def main() -> None:
     )
     print(
         f"wrote {args.out} ({size / 1024:.1f} KB)  "
+        f"topology={topology} "
         f"theorems={s['theorems']} entries={s['entries']} "
         f"{papers_label} "
         f"domains={s['scientific_live']}/{s['scientific_domains']} live, "

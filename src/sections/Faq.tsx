@@ -59,14 +59,16 @@ export function Faq() {
                   </pre>
                   <div className="faq-cite-actions">
                     <CopyButton variant="quiet" value={BIBTEX} label={t("faq.copyBib")} />
-                    <a
-                      className="resource-link"
-                      href={`${DATA.repo}/blob/main/CITATION.cff`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {t("faq.citeLink")} <span aria-hidden="true">↗</span>
-                    </a>
+                    {DATA.community_docs?.citation_url && (
+                      <a
+                        className="resource-link"
+                        href={DATA.community_docs.citation_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("faq.citeLink")} <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
                     {HAS_PAPERS && (
                       <a className="resource-link" href="#papers">
                         {t("faq.papersLink")} <span aria-hidden="true">↑</span>

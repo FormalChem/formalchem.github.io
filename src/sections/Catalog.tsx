@@ -213,9 +213,13 @@ function EntryRow({ entry, query }: { entry: Entry; query: string }) {
           )}
           <p className="entry-links">
             <span className="entry-src-label">{t("cat.sourceLabel")}</span>{" "}
-            <a href={entry.url} target="_blank" rel="noopener">
-              {entry.path} ↗
-            </a>
+            {entry.url ? (
+              <a href={entry.url} target="_blank" rel="noopener">
+                {entry.path} ↗
+              </a>
+            ) : (
+              <code>{entry.path}</code>
+            )}
           </p>
           {!entry.proved && (
             <p className="entry-links">

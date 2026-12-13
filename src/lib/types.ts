@@ -29,6 +29,7 @@ export type Entry = {
   domain: string
   kind: string
   tier?: string
+  source_repo?: "chemlib" | "formalchem"
   path: string
   status: string
   axioms: string | null
@@ -38,7 +39,7 @@ export type Entry = {
   board: string
   theorems: number
   declarations: Declaration[]
-  url: string
+  url?: string
   paper_pdf_url?: string
   in_tree_pdf_url?: string
   paper_pages?: number
@@ -155,6 +156,17 @@ export interface PremiseAudit {
   domains: number
 }
 
+export interface UpstreamCoreRepo {
+  repo: string
+  package_name: string
+  library: string
+  rev: string
+  commit: string
+  commit_full: string
+  entries: number
+  theorems: number
+}
+
 export interface SemanticAudit {
   scope: "repository" | "tier0"
   catalog_total: number
@@ -172,9 +184,18 @@ export interface SemanticAudit {
   audited_commit: string
   url: string
   zh_url?: string
+  chemlib_url?: string
+  chemlib_zh_url?: string
+  repos?: {
+    chemlib?: SemanticAudit
+    formalchem?: SemanticAudit
+  }
 }
 
 export interface CommunityDocs {
+  start_url?: string
+  contributing_url?: string
+  citation_url?: string
   getting_started_url?: string
   getting_started_zh_url?: string
   ai_policy_url?: string
@@ -220,10 +241,12 @@ export interface GrowthPoint {
 }
 
 export type Payload = {
+  topology?: "single_repo" | "dual_repo"
   project: string
   library: string
   package_name?: string
   alpha_library?: string
+  upstream_core?: UpstreamCoreRepo
   license: string
   lean: string
   toolchain: string
@@ -231,6 +254,8 @@ export type Payload = {
   papers_release_url?: string
   assumption_ledger_url?: string
   assumption_ledger_zh_url?: string
+  chemlib_assumption_ledger_url?: string
+  chemlib_assumption_ledger_zh_url?: string
   citation?: CitationMeta
   entries: Entry[]
   domains: Domain[]
@@ -249,6 +274,7 @@ export type Payload = {
   examples?: FeaturedExample[]
   growth?: GrowthPoint[]
   source_commit: string
+  source_commit_full?: string
   generated: string
 }
 

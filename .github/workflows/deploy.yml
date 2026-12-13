@@ -38,8 +38,26 @@ jobs:
       - name: Install the one Python dependency
         run: python3 -m pip install pyyaml
 
+      - name: Detect single-repo vs dual-repo library topology
+        id: detect
+        run: python3 -B build_catalog.py --detect-ci --source _library --github-output "$GITHUB_OUTPUT"
+
+      - name: Check out locked upstream chemlib core library
+        if: steps.detect.outputs.dual_repo == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.detect.outputs.chemlib_repo }}
+          ref: ${{ steps.detect.outputs.chemlib_rev }}
+          path: _chemlib
+          fetch-depth: 0
+
       - name: Build the catalog from formalization.yaml
-        run: python3 -B build_catalog.py --source _library --out src/data/catalog.json
+        run: |
+          if [ "${{ steps.detect.outputs.dual_repo }}" = "true" ]; then
+            python3 -B build_catalog.py --source _library --chemlib _chemlib --out src/data/catalog.json
+          else
+            python3 -B build_catalog.py --source _library --out src/data/catalog.json
+          fi
 
       - uses: actions/setup-node@v4
         with:
@@ -50,6 +68,8 @@ jobs:
         run: npm ci
 
       - name: Build the site
+        env:
+          VITE_BASE_PATH: ${{ vars.PORTAL_BASE_PATH || (github.repository == 'FormalChem/formalchem.github.io' && '/' || '/website/') }}
         run: npm run build
 
       - uses: actions/configure-pages@v5

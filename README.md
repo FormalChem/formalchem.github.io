@@ -24,14 +24,35 @@ Two steps: generate the payload from the library, then build the page.
 
 ```bash
 python3 -m pip install pyyaml
-python3 -B build_catalog.py --source ../FormalChem   # reads formalization.yaml + Conjectures/ + git log
+python3 -B build_catalog.py --source ../FormalChem   # pre-split single-repo snapshot
+# Post-split v0.5 dual-repo snapshot (auto-detected from lake-manifest.json):
+python3 -B build_catalog.py --source ../FormalChem --chemlib ../chemlib
 npm install
-npm run build                                        # → dist/
+npm run build                                        # → dist/ (default base /website/)
+VITE_BASE_PATH=/ npm run build                       # → dist/ for root-domain Pages (formalchem.github.io)
 ```
 
-`dist/` is a static bundle: publish it to any static host. During development,
-`npm run dev` serves it with hot reload; the catalog step still has to run first,
-because `src/data/catalog.json` is generated and not committed.
+`build_catalog.py` automatically detects whether `--source` is a pre-split
+single-repo snapshot (`ChemPaperLib/`) or a post-split dual-repo snapshot
+(`FormalChem/` + `chemlib` locked in `lake-manifest.json`); CI reuses the exact
+same detector via `--detect-ci --github-output "$GITHUB_OUTPUT"`. On pre-split
+snapshots, `--chemlib` is explicitly ignored to prevent double-counting. On
+post-split snapshots, `--chemlib` (or `.lake/packages/chemlib`) must match the
+exact 40-hex commit SHA locked in `lake-manifest.json`. By default, tracked
+worktrees in `--source` and `--chemlib` must be clean (pass `--allow-dirty` to
+override during local iteration). The builder fails closed on ambiguous layouts,
+unvalidated `lake-manifest.json` `chemlib` entries, missing
+`Megatheorems/registry.yaml` or `Foundations/Premises.lean`, duplicate entry IDs
+/ declaration FQNs / relative `.lean` paths, missing or divergent
+`v05_*_map.json` files, YAML-divergent or double-counted audit summaries, any
+`/main/` source URL, or any commit-pinned URL whose git object does not match
+its owning checkout.
+
+`dist/` is a static bundle: publish it to any static host. Set `VITE_BASE_PATH`
+(default `/website/`; `/` for `FormalChem/formalchem.github.io`) to control the
+Vite asset base path. During development, `npm run dev` serves it with hot
+reload; the catalog step still has to run first, because
+`src/data/catalog.json` is generated and not committed.
 
 When this folder sits inside a checkout of the library, `--source` defaults to
 the parent directory and can be omitted.

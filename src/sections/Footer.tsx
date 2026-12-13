@@ -12,9 +12,15 @@ export function Footer() {
   const repoLinks = [
     { href: "https://github.com/orgs/FormalChem/repositories", key: "foot.org" },
     { href: DATA.repo, key: "foot.repo" },
-    { href: `${DATA.repo}/blob/main/CONTRIBUTING.md`, key: "foot.contr" },
-    { href: community?.ai_policy_url ?? `${DATA.repo}/blob/main/AI-POLICY.md`, key: "foot.ai" },
-    { href: community?.roadmap_url ?? `${DATA.repo}/blob/main/ROADMAP.md`, key: "foot.road" },
+    ...(community?.contributing_url
+      ? [{ href: community.contributing_url, key: "foot.contr" }]
+      : []),
+    ...(community?.ai_policy_url
+      ? [{ href: community.ai_policy_url, key: "foot.ai" }]
+      : []),
+    ...(community?.roadmap_url
+      ? [{ href: community.roadmap_url, key: "foot.road" }]
+      : []),
     ...(community?.roadmap_dir_url
       ? [{ href: community.roadmap_dir_url, key: "foot.roadmapDir" }]
       : []),
@@ -30,7 +36,9 @@ export function Footer() {
     ...(SHOW_COMPANION_PAPERS && DATA.papers_release_url
       ? [{ href: DATA.papers_release_url, key: "foot.papers" }]
       : []),
-    { href: `${DATA.repo}/blob/main/CITATION.cff`, key: "foot.cite" },
+    ...(community?.citation_url
+      ? [{ href: community.citation_url, key: "foot.cite" }]
+      : []),
     { href: "https://github.com/FormalChem/website", key: "foot.portal" },
   ]
 
