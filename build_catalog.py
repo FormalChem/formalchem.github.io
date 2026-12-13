@@ -465,6 +465,8 @@ def entry_records(
                 "declarations": decls if proved else [],
                 "url": f"{REPO_URL}/{'tree' if '.' not in path.rsplit('/', 1)[-1] else 'blob'}/main/{path}",
         }
+        if raw.get("tier"):
+            record["tier"] = raw["tier"]
         if zh.get("title"):
             record["title_zh"] = zh["title"]
         if zh.get("notes"):
@@ -647,11 +649,14 @@ def load_catalog(
     payload: dict = {
         "project": data.get("project", "FormalChem"),
         "library": data.get("core_library", "ChemPaperLib"),
+        "package_name": detect_package_name(src, data.get("project", "FormalChem")),
         "license": data.get("license", "Apache-2.0"),
         "lean": data.get("lean_version", ""),
         "toolchain": data.get("toolchain", ""),
         "repo": REPO_URL,
     }
+    if data.get("alpha_library"):
+        payload["alpha_library"] = data["alpha_library"]
     if include_companion_papers:
         payload["papers_release_url"] = PAPERS_RELEASE_URL
     if (src / "docs" / "ASSUMPTION_LEDGER.md").is_file():
@@ -683,8 +688,13 @@ def load_catalog(
 
 def undisclosed_axioms(src: Path) -> int:
     """Axioms in the megatheorem registry that are still waiting to be discharged."""
-    registry = src / "ChemPaperLib" / "Megatheorems" / "registry.yaml"
-    if not registry.is_file():
+    registry: Path | None = None
+    for root_name in ("Chemlib", "ChemPaperLib"):
+        cand = src / root_name / "Megatheorems" / "registry.yaml"
+        if cand.is_file():
+            registry = cand
+            break
+    if registry is None:
         return 0
     try:
         data = yaml.safe_load(registry.read_text(encoding="utf-8")) or {}
@@ -770,9 +780,20 @@ def parse_activity(
     return out
 
 
+_ASCII_INT_RE = re.compile(r"^(?:0|[1-9][0-9]{0,2}(?:,[0-9]{3})*|[1-9][0-9]*)$")
+
+
 def _clean_md_int(cell: str) -> int | None:
-    cleaned = cell.replace("*", "").replace(",", "").strip()
-    return int(cleaned) if cleaned.isdigit() else None
+    cleaned = cell.replace("*", "").strip()
+    if not _ASCII_INT_RE.fullmatch(cleaned):
+        return None
+    digits = cleaned.replace(",", "")
+    if len(digits) > 18:
+        return None
+    try:
+        return int(digits)
+    except ValueError:
+        return None
 
 
 def parse_premise_audit(src: Path) -> dict | None:
@@ -839,8 +860,13 @@ def parse_premise_audit(src: Path) -> dict | None:
         return None
 
     shared_bases: list[str] = []
-    premises_file = src / "ChemPaperLib" / "Foundations" / "Premises.lean"
-    if premises_file.is_file():
+    premises_file: Path | None = None
+    for root_name in ("Chemlib", "ChemPaperLib"):
+        cand = src / root_name / "Foundations" / "Premises.lean"
+        if cand.is_file():
+            premises_file = cand
+            break
+    if premises_file is not None:
         for line in premises_file.read_text(encoding="utf-8").splitlines():
             m = re.match(r"^structure\s+([A-Za-z_][A-Za-z0-9_']*)\b", line)
             if m:
@@ -859,16 +885,30 @@ def parse_premise_audit(src: Path) -> dict | None:
 
 
 def parse_semantic_audit(src: Path) -> dict | None:
-    """Parse Tier-0 semantic audit coverage summary from docs/SEMANTIC_AUDIT.md."""
+    """Parse semantic audit coverage summary from docs/SEMANTIC_AUDIT.md.
+
+    Supports both the repository-wide Coverage Summary layout (160/525+ proved
+    entries, introduced in PR #75) and the earlier Tier-0-only layout, failing
+    closed (returning None) if any required metric is missing, malformed,
+    duplicated, or inconsistent.
+    """
     audit_path = src / "docs" / "SEMANTIC_AUDIT.md"
     if not audit_path.is_file():
         return None
     text = audit_path.read_text(encoding="utf-8")
 
     in_summary = False
-    tier0_total: int | None = None
-    tier0_audited: int | None = None
-    tier0_passing: int | None = None
+    seen_header = False
+    seen_sep = False
+    seen_table = False
+    denom_scope: str | None = None
+    audited_scope: str | None = None
+    catalog_total: int | None = None
+    entries_audited: int | None = None
+    entries_passing: int | None = None
+    baseline_audited: int | None = None
+    baseline_passing: int | None = None
+    baseline_total: int | None = None
     verified_faithful: int | None = None
     verified_with_caveats: int | None = None
     needs_revision: int | None = None
@@ -876,72 +916,162 @@ def parse_semantic_audit(src: Path) -> dict | None:
     stale: int | None = None
     declarations_audited: int | None = None
     records_total: int | None = None
-    commit_audited = ""
-    commit_passing = ""
+    seen_metrics: set[str] = set()
+    snapshot_commits: set[str] = set()
 
-    commit_re = re.compile(r"non-stale at `([0-9a-f]+)`")
-    faithful_re = re.compile(r"\*{0,2}([\d,]+)\*{0,2}\s+`verified_faithful`")
-    caveats_re = re.compile(r"\*{0,2}([\d,]+)\*{0,2}\s+`verified_with_caveats`")
+    # Unified snapshot commit matcher (accepts bold or unbolded code spans).
+    commit_re = re.compile(r"\bat\s+\*{0,2}`([0-9a-f]{7,40})`\*{0,2}")
+    faithful_re = re.compile(r"\*{0,2}([+-]?[0-9,]+)\*{0,2}\s+`verified_faithful`")
+    caveats_re = re.compile(r"\*{0,2}([+-]?[0-9,]+)\*{0,2}\s+`verified_with_caveats`")
+    ratio_re = re.compile(r"^\*{0,2}([+-]?[0-9,]+)\s*/\s*([+-]?[0-9,]+)\*{0,2}$")
+    passing_ratio_re = re.compile(
+        r"\*{0,2}([+-]?[0-9,]+)\s*/\s*([+-]?[0-9,]+)(?:\s*\([^)]*\))?\*{0,2}\s+passing"
+    )
+
+    def mark_metric(key: str) -> bool:
+        if key in seen_metrics:
+            return False
+        seen_metrics.add(key)
+        return True
 
     for raw_line in text.splitlines():
         line = raw_line.strip()
-        if line.startswith("## "):
+        if line.startswith("## ") or line.startswith("### "):
             if in_summary:
                 break
             if re.match(r"^##\s+Coverage Summary\b", line):
                 in_summary = True
             continue
-        if not in_summary or not line.startswith("|"):
+        if not in_summary:
             continue
-        cells = [c.strip() for c in line.strip("|").split("|")]
-        if len(cells) < 2:
-            continue
-        if cells[0].lower() == "metric":
-            continue
-        if all(re.fullmatch(r":?-+:?", c) for c in cells if c):
+        if not line.startswith("|"):
+            if not seen_table and not line.startswith(">"):
+                for sha in commit_re.findall(line):
+                    snapshot_commits.add(sha)
             continue
 
-        metric = cells[0]
-        count_val = _clean_md_int(cells[1])
-        notes = cells[3] if len(cells) > 3 else ""
+        if not line.endswith("|"):
+            return None
+        cells = [c.strip() for c in line[1:-1].split("|")]
+        if len(cells) != 4:
+            return None
 
-        if metric.startswith("Tier-0 deduplicated"):
-            tier0_total = count_val
+        if not seen_header:
+            if cells[0].lower() != "metric":
+                return None
+            seen_header = True
+            seen_table = True
+            continue
+        if not seen_sep:
+            if not all(re.fullmatch(r":?-+:?", c) for c in cells):
+                return None
+            seen_sep = True
+            continue
+
+        metric, count_cell, _share_cell, notes = cells
+        count_val = _clean_md_int(count_cell)
+
+        if metric.startswith("Repository `proved` catalog denominator"):
+            if not mark_metric("catalog_total"):
+                return None
+            denom_scope = "repository"
+            catalog_total = count_val
+        elif metric.startswith("Tier-0 deduplicated"):
+            if not mark_metric("catalog_total"):
+                return None
+            denom_scope = "tier0"
+            catalog_total = count_val
+        elif metric.startswith("Repository `proved` entries audited"):
+            if not mark_metric("entries_audited"):
+                return None
+            audited_scope = "repository"
+            entries_audited = count_val
+            for sha in commit_re.findall(metric) + commit_re.findall(notes):
+                snapshot_commits.add(sha)
         elif metric.startswith("Tier-0 audited"):
-            tier0_audited = count_val
-            m_commit = commit_re.search(metric)
-            if m_commit:
-                commit_audited = m_commit.group(1)
+            if not mark_metric("entries_audited"):
+                return None
+            audited_scope = "tier0"
+            entries_audited = count_val
+            for sha in commit_re.findall(metric) + commit_re.findall(notes):
+                snapshot_commits.add(sha)
         elif metric.startswith("`current` passing"):
-            tier0_passing = count_val
-            m_commit = commit_re.search(metric)
-            if m_commit:
-                commit_passing = m_commit.group(1)
+            if not mark_metric("entries_passing"):
+                return None
+            entries_passing = count_val
+            for sha in commit_re.findall(metric) + commit_re.findall(notes):
+                snapshot_commits.add(sha)
             m_vf = faithful_re.search(notes)
             if m_vf:
-                verified_faithful = int(m_vf.group(1).replace(",", ""))
+                verified_faithful = _clean_md_int(m_vf.group(1))
             m_vc = caveats_re.search(notes)
             if m_vc:
-                verified_with_caveats = int(m_vc.group(1).replace(",", ""))
+                verified_with_caveats = _clean_md_int(m_vc.group(1))
+        elif metric.startswith("Priority / High-Impact Baseline"):
+            if not mark_metric("baseline"):
+                return None
+            m_cell = ratio_re.fullmatch(count_cell)
+            m_bp = passing_ratio_re.search(notes)
+            if not (m_cell and m_bp):
+                return None
+            cell_num = _clean_md_int(m_cell.group(1))
+            cell_den = _clean_md_int(m_cell.group(2))
+            note_pass = _clean_md_int(m_bp.group(1))
+            note_den = _clean_md_int(m_bp.group(2))
+            if (
+                cell_num is None
+                or cell_den is None
+                or note_pass is None
+                or note_den is None
+                or cell_den != note_den
+                or not (0 <= note_pass <= cell_num <= cell_den)
+            ):
+                return None
+            baseline_audited = cell_num
+            baseline_passing = note_pass
+            baseline_total = note_den
         elif metric.startswith("`needs_revision`"):
+            if not mark_metric("needs_revision"):
+                return None
             needs_revision = count_val
         elif metric.startswith("`pending`"):
+            if not mark_metric("pending"):
+                return None
             pending = count_val
         elif metric.startswith("`stale`"):
+            if not mark_metric("stale"):
+                return None
             stale = count_val
-        elif metric.startswith("Total registered declarations audited"):
+            for sha in commit_re.findall(metric) + commit_re.findall(notes):
+                snapshot_commits.add(sha)
+        elif metric.startswith("Registered declarations audited") or metric.startswith(
+            "Total registered declarations audited"
+        ):
+            if not mark_metric("declarations_audited"):
+                return None
             declarations_audited = count_val
+            for sha in commit_re.findall(metric) + commit_re.findall(notes):
+                snapshot_commits.add(sha)
         elif metric.startswith("Total appended records"):
+            if not mark_metric("records_total"):
+                return None
             records_total = count_val
 
-    if commit_audited and commit_passing and commit_audited != commit_passing:
+    if not (seen_header and seen_sep):
         return None
-    audited_commit = commit_audited or commit_passing
+    if (
+        len(snapshot_commits) != 1
+        or denom_scope not in ("repository", "tier0")
+        or denom_scope != audited_scope
+    ):
+        return None
+    scope = denom_scope
+    audited_commit = next(iter(snapshot_commits))
 
     required_ints = (
-        tier0_total,
-        tier0_audited,
-        tier0_passing,
+        catalog_total,
+        entries_audited,
+        entries_passing,
         verified_faithful,
         verified_with_caveats,
         needs_revision,
@@ -950,12 +1080,12 @@ def parse_semantic_audit(src: Path) -> dict | None:
         declarations_audited,
         records_total,
     )
-    if any(v is None for v in required_ints) or not audited_commit:
+    if any(v is None for v in required_ints):
         return None
     assert (
-        tier0_total is not None
-        and tier0_audited is not None
-        and tier0_passing is not None
+        catalog_total is not None
+        and entries_audited is not None
+        and entries_passing is not None
         and verified_faithful is not None
         and verified_with_caveats is not None
         and needs_revision is not None
@@ -965,25 +1095,39 @@ def parse_semantic_audit(src: Path) -> dict | None:
         and records_total is not None
     )
     if (
-        tier0_total <= 0
-        or not (0 <= tier0_passing <= tier0_audited <= tier0_total)
+        catalog_total <= 0
+        or not (0 <= entries_passing <= entries_audited <= catalog_total)
         or verified_faithful < 0
         or verified_with_caveats < 0
-        or verified_faithful + verified_with_caveats != tier0_passing
+        or verified_faithful + verified_with_caveats != entries_passing
         or needs_revision < 0
         or stale < 0
         or pending < 0
-        or tier0_passing + needs_revision != tier0_audited
-        or tier0_audited + pending + stale != tier0_total
+        or entries_passing + needs_revision != entries_audited
+        or entries_audited + pending + stale != catalog_total
         or declarations_audited <= 0
-        or records_total < tier0_audited
+        or records_total < entries_audited
     ):
         return None
+    if scope == "repository" and (baseline_passing is None or baseline_total is None):
+        return None
+    if baseline_passing is not None or baseline_total is not None:
+        if (
+            baseline_audited is None
+            or baseline_passing is None
+            or baseline_total is None
+            or baseline_total <= 0
+            or not (0 <= baseline_passing <= baseline_audited <= baseline_total <= entries_audited)
+            or baseline_passing > entries_passing
+            or (baseline_audited - baseline_passing) > needs_revision
+        ):
+            return None
 
     result: dict = {
-        "tier0_total": tier0_total,
-        "tier0_audited": tier0_audited,
-        "tier0_passing": tier0_passing,
+        "scope": scope,
+        "catalog_total": catalog_total,
+        "entries_audited": entries_audited,
+        "entries_passing": entries_passing,
         "verified_faithful": verified_faithful,
         "verified_with_caveats": verified_with_caveats,
         "needs_revision": needs_revision,
@@ -994,6 +1138,9 @@ def parse_semantic_audit(src: Path) -> dict | None:
         "audited_commit": audited_commit,
         "url": f"{REPO_URL}/blob/main/docs/SEMANTIC_AUDIT.md",
     }
+    if baseline_passing is not None and baseline_total is not None:
+        result["baseline_passing"] = baseline_passing
+        result["baseline_total"] = baseline_total
     if (src / "docs" / "zh-CN" / "SEMANTIC_AUDIT.md").is_file():
         result["zh_url"] = f"{REPO_URL}/blob/main/docs/zh-CN/SEMANTIC_AUDIT.md"
     return result
@@ -1002,24 +1149,32 @@ def parse_semantic_audit(src: Path) -> dict | None:
 def detect_community_docs(
     src: Path, *, include_companion_papers: bool = PUBLISH_COMPANION_PAPERS
 ) -> dict:
-    """Detect community, papers index, and governance docs present in src."""
+    """Detect community, papers index, and governance docs present in src.
+
+    Checks v0.5 docs/ and roadmap/ destinations first with automatic fallback
+    to v0.4 root paths so PR 4 / PR 5 migrations never break links.
+    """
     docs: dict[str, str] = {}
-    file_checks: list[tuple[str, str]] = [
-        ("getting_started_url", "docs/GETTING_STARTED_TASKS.md"),
-        ("getting_started_zh_url", "docs/zh-CN/GETTING_STARTED_TASKS.md"),
-        ("governance_url", "GOVERNANCE.md"),
-        ("decision_making_url", "DECISION_MAKING.md"),
+    file_candidates: list[tuple[str, tuple[str, ...]]] = [
+        ("getting_started_url", ("docs/GETTING_STARTED_TASKS.md",)),
+        ("getting_started_zh_url", ("docs/zh-CN/GETTING_STARTED_TASKS.md",)),
+        ("ai_policy_url", ("docs/AI-POLICY.md", "AI-POLICY.md")),
+        ("roadmap_url", ("roadmap/README.md", "ROADMAP.md")),
+        ("governance_url", ("GOVERNANCE.md",)),
+        ("decision_making_url", ("DECISION_MAKING.md",)),
     ]
     if include_companion_papers:
-        file_checks.extend(
+        file_candidates.extend(
             [
-                ("papers_index_url", "PAPERS.md"),
-                ("papers_index_zh_url", "PAPERS.zh-CN.md"),
+                ("papers_index_url", ("docs/PAPERS.md", "PAPERS.md")),
+                ("papers_index_zh_url", ("docs/zh-CN/PAPERS.md", "PAPERS.zh-CN.md")),
             ]
         )
-    for key, rel in file_checks:
-        if (src / rel).is_file():
-            docs[key] = f"{REPO_URL}/blob/main/{rel}"
+    for key, rels in file_candidates:
+        for rel in rels:
+            if (src / rel).is_file():
+                docs[key] = f"{REPO_URL}/blob/main/{rel}"
+                break
     dir_checks = (
         ("roadmap_dir_url", "roadmap"),
         ("rubrics_url", "review/rubrics"),
@@ -1028,6 +1183,62 @@ def detect_community_docs(
         if (src / rel).is_dir():
             docs[key] = f"{REPO_URL}/tree/main/{rel}"
     return docs
+
+
+def detect_package_name(src: Path, fallback_pkg: str) -> str:
+    """Extract top-level Lake package name from lakefile.toml (e.g. FormalChem or chemlib)."""
+    lakefile = src / "lakefile.toml"
+    if lakefile.is_file():
+        text = lakefile.read_text(encoding="utf-8")
+        if tomllib is not None:
+            try:
+                parsed = tomllib.loads(text)
+            except ValueError:
+                parsed = None
+            if isinstance(parsed, dict) and isinstance(parsed.get("name"), str):
+                name = parsed["name"].strip()
+                if name:
+                    return name
+        else:
+            for raw_line in text.splitlines():
+                line = raw_line.strip()
+                if not line or line.startswith("#"):
+                    continue
+                if line.startswith("["):
+                    break
+                m = re.match(r'^name\s*=\s*(?:"([^"]+)"|\'([^\']+)\')', line)
+                if m:
+                    name = (m.group(1) or m.group(2) or "").strip()
+                    if name:
+                        return name
+    return fallback_pkg
+
+
+def load_v05_fqn_map(src: Path) -> tuple[dict[str, str], dict[str, str]]:
+    """Load catalog/v05_fqn_map.json when present (PR 4+ dual-root transition).
+
+    Returns (old_to_new, new_to_old) string mappings. Supports both the v2.2
+    object schema {old_fqn: {"new_fqn": ...}} and flat {old_fqn: new_fqn}.
+    """
+    path = src / "catalog" / "v05_fqn_map.json"
+    if not path.is_file():
+        return {}, {}
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}, {}
+    if not isinstance(raw, dict):
+        return {}, {}
+    old_to_new: dict[str, str] = {}
+    new_to_old: dict[str, str] = {}
+    for old_fqn, val in raw.items():
+        if not isinstance(old_fqn, str):
+            continue
+        new_fqn = val.get("new_fqn") if isinstance(val, dict) else val
+        if isinstance(new_fqn, str) and new_fqn:
+            old_to_new[old_fqn] = new_fqn
+            new_to_old.setdefault(new_fqn, old_fqn)
+    return old_to_new, new_to_old
 
 
 def detect_library_roots(src: Path, fallback_lib: str) -> list[str]:
@@ -1143,8 +1354,10 @@ def extract_featured_examples(
     decl_text_en: dict,
     decl_text_zh: dict,
     commit_ref: str = "main",
+    old_to_new: dict[str, str] | None = None,
 ) -> list[dict]:
     """Extract curated showcase theorems with verbatim Lean 4 signatures."""
+    old_to_new = old_to_new or {}
     by_fqn: dict[str, tuple[dict, str]] = {}
     for entry in entries:
         if not entry.get("proved"):
@@ -1157,8 +1370,25 @@ def extract_featured_examples(
     file_cache: dict[str, list[str]] = {}
     examples: list[dict] = []
 
-    for fqn in FEATURED_EXAMPLE_FQNS:
-        hit = by_fqn.get(fqn)
+    for canonical_fqn in FEATURED_EXAMPLE_FQNS:
+        candidates = [canonical_fqn]
+        mapped = old_to_new.get(canonical_fqn)
+        if mapped and mapped not in candidates:
+            candidates.append(mapped)
+        if canonical_fqn.startswith("ChemPaperLib."):
+            suffix = canonical_fqn[len("ChemPaperLib."):]
+            for alt_root in ("Chemlib.", "ChemlibAlpha."):
+                alt = alt_root + suffix
+                if alt not in candidates:
+                    candidates.append(alt)
+
+        fqn = ""
+        hit: tuple[dict, str] | None = None
+        for cand in candidates:
+            hit = by_fqn.get(cand)
+            if hit:
+                fqn = cand
+                break
         if not hit:
             continue
         entry, module = hit
@@ -1203,8 +1433,8 @@ def extract_featured_examples(
             "line": line_no,
             "url": f"{REPO_URL}/blob/{blob_ref}/{rel_file}#L{line_no}",
             "signature": signature,
-            "en": decl_text_en.get(fqn, ""),
-            "zh": decl_text_zh.get(fqn, ""),
+            "en": decl_text_en.get(fqn) or decl_text_en.get(canonical_fqn, ""),
+            "zh": decl_text_zh.get(fqn) or decl_text_zh.get(canonical_fqn, ""),
         }
         for key in ("paper_pdf_url", "paper_doi_url", "derivation_url"):
             if entry.get(key):
@@ -1552,6 +1782,10 @@ def build_public_exports(
         summary["community_docs"] = catalog["community_docs"]
     if "library_roots" in catalog:
         summary["library_roots"] = catalog["library_roots"]
+    if "package_name" in catalog:
+        summary["package_name"] = catalog["package_name"]
+    if "alpha_library" in catalog:
+        summary["alpha_library"] = catalog["alpha_library"]
     summary["domains"] = [
         {
             "name": d["name"],
@@ -1625,6 +1859,25 @@ def main() -> None:
     catalog, statements_en, statements_zh = load_catalog(
         src, translations, entry_zh, include_companion_papers=include_papers
     )
+    old_to_new, new_to_old = load_v05_fqn_map(src)
+    active_fqns = {decl_item["name"] for decl_item in catalog["declarations"]}
+    for fqn in active_fqns:
+        if fqn in decl_en and fqn in decl_zh:
+            continue
+        legacy_candidates: list[str] = []
+        mapped_old = new_to_old.get(fqn)
+        if mapped_old:
+            legacy_candidates.append(mapped_old)
+        for prefix in ("Chemlib.", "ChemlibAlpha."):
+            if fqn.startswith(prefix):
+                legacy_candidates.append("ChemPaperLib." + fqn[len(prefix):])
+                break
+        for old_key in legacy_candidates:
+            if fqn not in decl_en and old_key in decl_en:
+                decl_en[fqn] = decl_en[old_key]
+            if fqn not in decl_zh and old_key in decl_zh:
+                decl_zh[fqn] = decl_zh[old_key]
+
     source_commit = git(src, "rev-parse", "--short", "HEAD")
     catalog["conjectures"] = parse_conjectures(src, conj_zh)
     catalog["activity"] = parse_activity(src, include_companion_papers=include_papers)
@@ -1638,8 +1891,15 @@ def main() -> None:
     if semantic_audit is not None:
         catalog["semantic_audit"] = semantic_audit
     catalog["examples"] = extract_featured_examples(
-        src, catalog["entries"], decl_en, decl_zh, commit_ref=source_commit or "main"
+        src,
+        catalog["entries"],
+        decl_en,
+        decl_zh,
+        commit_ref=source_commit or "main",
+        old_to_new=old_to_new,
     )
+    out_decl_en = {fqn: decl_en[fqn] for fqn in active_fqns if fqn in decl_en}
+    out_decl_zh = {fqn: decl_zh[fqn] for fqn in active_fqns if fqn in decl_zh}
     s = catalog["stats"]
     catalog["growth"] = parse_growth(
         src, expected_head=(s["entries"], s["theorems"], s["scientific_live"])
@@ -1670,8 +1930,8 @@ def main() -> None:
     size = write(args.out, catalog)
     en_size = write(data_dir / "statements.en.json", statements_en)
     zh_size = write(data_dir / "statements.zh.json", statements_zh)
-    d_en = write(data_dir / "declaration-text.en.json", decl_en)
-    d_zh = write(data_dir / "declaration-text.zh.json", decl_zh)
+    d_en = write(data_dir / "declaration-text.en.json", out_decl_en)
+    d_zh = write(data_dir / "declaration-text.zh.json", out_decl_zh)
 
     summary_export, growth_export = build_public_exports(
         catalog, include_companion_papers=include_papers
@@ -1685,7 +1945,8 @@ def main() -> None:
         else "none"
     )
     sa_label = (
-        f"{semantic_audit['tier0_passing']}/{semantic_audit['tier0_total']}"
+        f"{semantic_audit['entries_passing']}/{semantic_audit['entries_audited']}"
+        f" ({semantic_audit['entries_audited']}/{semantic_audit['catalog_total']})"
         if semantic_audit is not None
         else "none"
     )
@@ -1707,8 +1968,8 @@ def main() -> None:
     )
     print(f"wrote statements.en.json ({en_size / 1024:.1f} KB, {len(statements_en)} targets)")
     print(f"wrote statements.zh.json ({zh_size / 1024:.1f} KB, {len(statements_zh)} targets)")
-    print(f"wrote declaration-text.en.json ({d_en / 1024:.1f} KB, {len(decl_en)} declarations)")
-    print(f"wrote declaration-text.zh.json ({d_zh / 1024:.1f} KB, {len(decl_zh)} declarations)")
+    print(f"wrote declaration-text.en.json ({d_en / 1024:.1f} KB, {len(out_decl_en)} declarations)")
+    print(f"wrote declaration-text.zh.json ({d_zh / 1024:.1f} KB, {len(out_decl_zh)} declarations)")
     print(
         f"wrote {public_data_dir / 'library-summary.json'} ({pub_summary_size / 1024:.1f} KB) "
         f"and {public_data_dir / 'growth.json'} ({pub_growth_size / 1024:.1f} KB)"

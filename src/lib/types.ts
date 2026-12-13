@@ -28,6 +28,7 @@ export type Entry = {
   title_zh?: string
   domain: string
   kind: string
+  tier?: string
   path: string
   status: string
   axioms: string | null
@@ -155,9 +156,12 @@ export interface PremiseAudit {
 }
 
 export interface SemanticAudit {
-  tier0_total: number
-  tier0_audited: number
-  tier0_passing: number
+  scope: "repository" | "tier0"
+  catalog_total: number
+  entries_audited: number
+  entries_passing: number
+  baseline_passing?: number
+  baseline_total?: number
   verified_faithful: number
   verified_with_caveats: number
   needs_revision: number
@@ -173,6 +177,8 @@ export interface SemanticAudit {
 export interface CommunityDocs {
   getting_started_url?: string
   getting_started_zh_url?: string
+  ai_policy_url?: string
+  roadmap_url?: string
   papers_index_url?: string
   papers_index_zh_url?: string
   governance_url?: string
@@ -216,6 +222,8 @@ export interface GrowthPoint {
 export type Payload = {
   project: string
   library: string
+  package_name?: string
+  alpha_library?: string
   license: string
   lean: string
   toolchain: string

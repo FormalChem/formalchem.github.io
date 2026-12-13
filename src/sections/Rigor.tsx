@@ -19,11 +19,17 @@ export function Rigor() {
   const semAudit = DATA.semantic_audit
   const semAuditHref = semanticAuditUrl(lang)
   const community = DATA.community_docs
-  const semPassingPct =
-    semAudit && semAudit.tier0_total > 0
-      ? semAudit.tier0_passing === semAudit.tier0_total
+  const semCoveragePct =
+    semAudit && semAudit.catalog_total > 0
+      ? semAudit.entries_audited === semAudit.catalog_total
         ? "100%"
-        : `${((semAudit.tier0_passing / semAudit.tier0_total) * 100).toFixed(1)}%`
+        : `${((semAudit.entries_audited / semAudit.catalog_total) * 100).toFixed(1)}%`
+      : null
+  const semPassingPct =
+    semAudit && semAudit.entries_audited > 0
+      ? semAudit.entries_passing === semAudit.entries_audited
+        ? "100%"
+        : `${((semAudit.entries_passing / semAudit.entries_audited) * 100).toFixed(1)}%`
       : null
   const hasSemSecondaryLinks = Boolean(
     community?.rubrics_url || community?.governance_url || community?.decision_making_url,
@@ -157,26 +163,49 @@ export function Rigor() {
 
           <dl className="audit-metrics">
             <div className="audit-metric">
-              <dt>{t("rigor.sem.passing")}</dt>
+              <dt>
+                {t(semAudit.scope === "repository" ? "rigor.sem.audited" : "rigor.sem.auditedTier0")}
+              </dt>
               <dd>
                 <strong>
-                  {fmt(semAudit.tier0_passing)} / {fmt(semAudit.tier0_total)}
+                  {fmt(semAudit.entries_audited)} / {fmt(semAudit.catalog_total)}
                 </strong>
-                {semPassingPct && <span className="audit-sub">{semPassingPct}</span>}
+                {semCoveragePct && (
+                  <span className="audit-sub">
+                    {semAudit.baseline_passing !== undefined &&
+                    semAudit.baseline_total !== undefined
+                      ? t("rigor.sem.auditedSubBaseline", {
+                          pct: semCoveragePct,
+                          passing: fmt(semAudit.baseline_passing),
+                          total: fmt(semAudit.baseline_total),
+                        })
+                      : semCoveragePct}
+                  </span>
+                )}
               </dd>
             </div>
 
             <div className="audit-metric">
-              <dt>{t("rigor.sem.verdicts")}</dt>
+              <dt>{t("rigor.sem.passing")}</dt>
               <dd>
-                <strong className="audit-split-val">
-                  {t("rigor.sem.verdictsVal", {
-                    faithful: fmt(semAudit.verified_faithful),
-                    caveats: fmt(semAudit.verified_with_caveats),
-                  })}
+                <strong>
+                  {semAudit.entries_audited > 0
+                    ? `${fmt(semAudit.entries_passing)} / ${fmt(semAudit.entries_audited)}`
+                    : "—"}
                 </strong>
                 <span className={semAudit.needs_revision > 0 ? "audit-sub is-warn" : "audit-sub"}>
-                  {t("rigor.sem.verdictsSub", { revision: fmt(semAudit.needs_revision) })}
+                  {semPassingPct
+                    ? t("rigor.sem.passingSub", {
+                        pct: semPassingPct,
+                        faithful: fmt(semAudit.verified_faithful),
+                        caveats: fmt(semAudit.verified_with_caveats),
+                        revision: fmt(semAudit.needs_revision),
+                      })
+                    : t("rigor.sem.passingSubNoPct", {
+                        faithful: fmt(semAudit.verified_faithful),
+                        caveats: fmt(semAudit.verified_with_caveats),
+                        revision: fmt(semAudit.needs_revision),
+                      })}
                 </span>
               </dd>
             </div>

@@ -13,8 +13,8 @@ export function Footer() {
     { href: "https://github.com/orgs/FormalChem/repositories", key: "foot.org" },
     { href: DATA.repo, key: "foot.repo" },
     { href: `${DATA.repo}/blob/main/CONTRIBUTING.md`, key: "foot.contr" },
-    { href: `${DATA.repo}/blob/main/AI-POLICY.md`, key: "foot.ai" },
-    { href: `${DATA.repo}/blob/main/ROADMAP.md`, key: "foot.road" },
+    { href: community?.ai_policy_url ?? `${DATA.repo}/blob/main/AI-POLICY.md`, key: "foot.ai" },
+    { href: community?.roadmap_url ?? `${DATA.repo}/blob/main/ROADMAP.md`, key: "foot.road" },
     ...(community?.roadmap_dir_url
       ? [{ href: community.roadmap_dir_url, key: "foot.roadmapDir" }]
       : []),

@@ -6,10 +6,12 @@ import { DATA } from "../lib/data"
 const REPO_CLEAN = DATA.repo.replace(/\/+$/, "")
 const REPO_GIT_URL = REPO_CLEAN.endsWith(".git") ? REPO_CLEAN : `${REPO_CLEAN}.git`
 const PINNED_REV = DATA.source_commit || "main"
+const PKG_NAME = DATA.package_name || "FormalChem"
+const CORE_LIB = DATA.library || "ChemPaperLib"
 
 const LAKEFILE_SNIPPET = [
   "[[require]]",
-  'name = "FormalChem"',
+  `name = "${PKG_NAME}"`,
   `git = "${REPO_GIT_URL}"`,
   `rev = "${PINNED_REV}"`,
 ].join("\n")
@@ -17,15 +19,15 @@ const LAKEFILE_SNIPPET = [
 const BUILD_SNIPPET = [
   "lake update",
   "lake exe cache get",
-  "lake build ChemPaperLib",
+  `lake build ${CORE_LIB}`,
 ].join("\n")
 
 const IMPORT_SNIPPET = [
-  "import ChemPaperLib.Thermodynamics.GibbsPhaseRule",
-  "import ChemPaperLib.Kinetics.ArrheniusLaw",
+  `import ${CORE_LIB}.Thermodynamics.GibbsPhaseRule`,
+  `import ${CORE_LIB}.Kinetics.ArrheniusLaw`,
   "",
-  "#check @ChemPaperLib.Thermodynamics.GibbsPhaseRule.gibbs_phase_rule_nonreactive",
-  "#check @ChemPaperLib.Kinetics.ArrheniusLaw.log_arrhenius",
+  `#check @${CORE_LIB}.Thermodynamics.GibbsPhaseRule.gibbs_phase_rule_nonreactive`,
+  `#check @${CORE_LIB}.Kinetics.ArrheniusLaw.log_arrhenius`,
 ].join("\n")
 
 const STEPS = [
@@ -43,7 +45,7 @@ export function UseFromLean() {
       <div className="section-head">
         <h2>{t("use.h2")}</h2>
         <p>
-          <Rich text={t("use.p", { lean: DATA.lean })} />
+          <Rich text={t("use.p", { lean: DATA.lean, lib: CORE_LIB })} />
         </p>
       </div>
 
@@ -53,11 +55,11 @@ export function UseFromLean() {
             <div className="use-step-head">
               <span className="step">{String(step.n).padStart(2, "0")}</span>
               <h3>
-                <Rich text={t(`use.${step.n}.h`)} />
+                <Rich text={t(`use.${step.n}.h`, { pkg: PKG_NAME })} />
               </h3>
             </div>
             <p className="use-desc">
-              <Rich text={t(`use.${step.n}.p`)} />
+              <Rich text={t(`use.${step.n}.p`, { lib: CORE_LIB })} />
             </p>
             <pre className="code use-code">
               <code>{step.code}</code>

@@ -52,9 +52,9 @@ the bundle at build time.
 | Theorem catalog and search index | `formalization.yaml` (`verified_declarations`) |
 | Full-chemistry target rows | `catalog/domains/*.yaml` |
 | Open conjecture cards | `Conjectures/README.md` (candidate backlog) + audited entries |
-| Premise audit summary | `docs/ASSUMPTION_LEDGER.md` & `ChemPaperLib/Foundations/Premises.lean` |
+| Premise audit summary | `docs/ASSUMPTION_LEDGER.md` & `Chemlib/Foundations/Premises.lean` (or `ChemPaperLib/Foundations/Premises.lean`) |
 | Dual-blind semantic audit panel | `docs/SEMANTIC_AUDIT.md` (and `docs/zh-CN/SEMANTIC_AUDIT.md`) |
-| Companion papers & `Papers/` metadata (UI gated via `SHOW_COMPANION_PAPERS`) | `Papers/`, `PAPERS.md`, and `build_catalog.py` mappings |
+| Companion papers & `Papers/` metadata (UI gated via `SHOW_COMPANION_PAPERS`) | `Papers/`, `docs/PAPERS.md` (or `PAPERS.md`), and `build_catalog.py` mappings |
 | Organization ecosystem cards | Public `FormalChem` org repos (`FormalChem`, `FormalChem-PDE` `v0.1.0-m4`, `FormalChemLab` `v1.0`, `FormalChemGen` `v0.3.0`, `FormalChemBench`) |
 | Growth history | `git log --first-parent -- formalization.yaml` |
 | Downloadable open data | `public/data/library-summary.json` & `public/data/growth.json` (published under `data/`) |

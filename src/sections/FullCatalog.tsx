@@ -138,7 +138,7 @@ function TargetRow({ row }: { row: CatalogRow }) {
                         name
                       ) : (
                         <code className="prereq-mod">
-                          {name.replace(/^ChemPaperLib\./, "")}
+                          {name.replace(/^(?:ChemPaperLib|Chemlib|ChemlibAlpha)\./, "")}
                         </code>
                       )}
                     </span>
