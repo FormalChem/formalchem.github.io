@@ -2249,9 +2249,9 @@ def _parse_semantic_audit_single(
 ) -> dict | None:
     """Parse semantic audit coverage summary from a single repo's docs/SEMANTIC_AUDIT.md.
 
-    Supports Repository / Chemlib / Core library `proved` layouts and earlier
-    Tier-0 layouts, failing closed (returning None) if any required metric is
-    missing, malformed, duplicated, or inconsistent.
+    Supports Repository / Platform / Chemlib / Core library `proved` layouts
+    and earlier Tier-0 layouts, failing closed (returning None) if any required
+    metric is missing, malformed, duplicated, or inconsistent.
     """
     audit_path = repo_src / "docs" / "SEMANTIC_AUDIT.md"
     if not audit_path.is_file():
@@ -2264,6 +2264,9 @@ def _parse_semantic_audit_single(
     seen_table = False
     denom_scope: str | None = None
     audited_scope: str | None = None
+    denom_label: str | None = None
+    audited_label: str | None = None
+    header_tier0_denom: int | None = None
     catalog_total: int | None = None
     entries_audited: int | None = None
     entries_passing: int | None = None
@@ -2280,8 +2283,20 @@ def _parse_semantic_audit_single(
     seen_metrics: set[str] = set()
     snapshot_commits: set[str] = set()
 
-    # Unified snapshot commit matcher (accepts bold or unbolded code spans).
-    commit_re = re.compile(r"\bat\s+\*{0,2}`([0-9a-f]{7,40})`\*{0,2}")
+    # Unified strict snapshot commit extractor: inspects every `at <code-span>`
+    # candidate (case-insensitive, including multi-backtick spans) and rejects
+    # malformed, uppercase, non-hex, unbackticked/quoted-hex, multi-backtick,
+    # or unpaired-bold commit anchors instead of silently skipping them.
+    anchor_cand_re = re.compile(r"\b(at)\s+(\**)(`+)([^`]*)(`+)(\**)", re.IGNORECASE)
+    bare_at_hex_re = re.compile(r"\bat\s+\**['\"]?[0-9a-fA-F]{7,40}\b", re.IGNORECASE)
+    intro_anchor_re = re.compile(
+        r"\b(?:coverage|evaluated)\s+(at)\s+(\**)(`+)([^`]*)(`+)(\**)",
+        re.IGNORECASE,
+    )
+    intro_bare_hex_re = re.compile(
+        r"\b(?:coverage|evaluated)\s+at\s+\**['\"]?[0-9a-fA-F]{7,40}\b",
+        re.IGNORECASE,
+    )
     faithful_re = re.compile(r"\*{0,2}([+-]?[0-9,]+)\*{0,2}\s+`verified_faithful`")
     caveats_re = re.compile(r"\*{0,2}([+-]?[0-9,]+)\*{0,2}\s+`verified_with_caveats`")
     ratio_re = re.compile(r"^\*{0,2}([+-]?[0-9,]+)\s*/\s*([+-]?[0-9,]+)\*{0,2}$")
@@ -2289,16 +2304,41 @@ def _parse_semantic_audit_single(
         r"\*{0,2}([+-]?[0-9,]+)\s*/\s*([+-]?[0-9,]+)(?:\s*\([^)]*\))?\*{0,2}\s+passing"
     )
 
-    repo_denom_prefixes = (
-        "Repository `proved` catalog denominator",
-        "Chemlib `proved` catalog denominator",
-        "Core library `proved` catalog denominator",
-    )
-    repo_audited_prefixes = (
-        "Repository `proved` entries audited",
-        "Chemlib `proved` entries audited",
-        "Core library `proved` entries audited",
-    )
+    repo_scope_labels = ("Repository", "Platform", "Chemlib", "Core library")
+
+    def _collect_strict_commits(
+        fragment: str,
+        *,
+        pattern: re.Pattern[str] = anchor_cand_re,
+        bare_pattern: re.Pattern[str] = bare_at_hex_re,
+    ) -> set[str] | None:
+        if fragment.count("`") % 2 != 0 or bare_pattern.search(fragment):
+            return None
+        found: set[str] = set()
+        for m in pattern.finditer(fragment):
+            at_word, open_b, open_t, token, close_t, close_b = m.groups()
+            if (
+                at_word != "at"
+                or open_t != "`"
+                or close_t != "`"
+                or open_b != close_b
+                or open_b not in ("", "**")
+                or not _AUDIT_SHA_RE.fullmatch(token)
+            ):
+                return None
+            found.add(token)
+        return found
+
+    def _match_scoped_prefix(metric_text: str, suffix: str) -> str | None:
+        for lbl in repo_scope_labels:
+            pref = f"{lbl} {suffix}"
+            if (
+                metric_text == pref
+                or metric_text.startswith(f"{pref} ")
+                or metric_text.startswith(f"{pref}(")
+            ):
+                return lbl
+        return None
 
     def mark_metric(key: str) -> bool:
         if key in seen_metrics:
@@ -2306,10 +2346,29 @@ def _parse_semantic_audit_single(
         seen_metrics.add(key)
         return True
 
+    intro_para_buf: list[str] = []
+
+    def _flush_intro_para() -> bool:
+        if not intro_para_buf:
+            return True
+        paragraph = " ".join(intro_para_buf)
+        intro_para_buf.clear()
+        intro_commits = _collect_strict_commits(
+            paragraph,
+            pattern=intro_anchor_re,
+            bare_pattern=intro_bare_hex_re,
+        )
+        if intro_commits is None:
+            return False
+        snapshot_commits.update(intro_commits)
+        return True
+
     for raw_line in text.splitlines():
         line = raw_line.strip()
         if line.startswith("## ") or line.startswith("### "):
             if in_summary:
+                if not _flush_intro_para():
+                    return None
                 break
             if re.match(r"^##\s+Coverage Summary\b", line):
                 in_summary = True
@@ -2317,10 +2376,16 @@ def _parse_semantic_audit_single(
         if not in_summary:
             continue
         if not line.startswith("|"):
-            if not seen_table and not line.startswith(">"):
-                for sha in commit_re.findall(line):
-                    snapshot_commits.add(sha)
+            if not seen_table:
+                if not line or line.startswith(">"):
+                    if not _flush_intro_para():
+                        return None
+                else:
+                    intro_para_buf.append(line)
             continue
+
+        if not _flush_intro_para():
+            return None
 
         if not line.endswith("|"):
             return None
@@ -2329,8 +2394,35 @@ def _parse_semantic_audit_single(
             return None
 
         if not seen_header:
-            if cells[0].lower() != "metric":
+            header0 = cells[0]
+            header2 = cells[2].lower()
+            if cells[1].lower() != "count" or cells[3].lower() != "notes":
                 return None
+            if header2 == "share":
+                header_tier0_denom = None
+            else:
+                m_t0 = re.fullmatch(r"share of tier-0 \((\d+)\)", header2)
+                if not m_t0:
+                    return None
+                header_tier0_denom = int(m_t0.group(1))
+            if header0.lower() == "metric":
+                pass
+            else:
+                m_hdr = re.fullmatch(
+                    r"Metric \(([^()]*?)\bat\s+(?:\*\*`([0-9a-f]{7,40})`\*\*|`([0-9a-f]{7,40})`)\)",
+                    header0,
+                )
+                if not m_hdr:
+                    return None
+                hdr_prefix = m_hdr.group(1)
+                hdr_sha = m_hdr.group(2) or m_hdr.group(3)
+                if (
+                    hdr_prefix.count("`") % 2 != 0
+                    or re.search(r"\bat\b", hdr_prefix, re.IGNORECASE)
+                    or re.search(r"\b[0-9a-fA-F]{7,40}\b", hdr_prefix)
+                ):
+                    return None
+                snapshot_commits.add(hdr_sha)
             seen_header = True
             seen_table = True
             continue
@@ -2340,39 +2432,61 @@ def _parse_semantic_audit_single(
             seen_sep = True
             continue
 
-        metric, count_cell, _share_cell, notes = cells
+        metric, count_cell, share_cell, notes = cells
         count_val = _clean_md_int(count_cell)
+        row_text = f"{metric}\n{share_cell}\n{notes}"
 
-        if metric.startswith(repo_denom_prefixes):
+        denom_lbl = _match_scoped_prefix(metric, "`proved` catalog denominator")
+        audited_lbl = _match_scoped_prefix(metric, "`proved` entries audited")
+
+        if denom_lbl is not None:
             if not mark_metric("catalog_total"):
                 return None
             denom_scope = "repository"
+            denom_label = denom_lbl
             catalog_total = count_val
+            row_commits = _collect_strict_commits(row_text)
+            if row_commits is None:
+                return None
+            snapshot_commits.update(row_commits)
         elif metric.startswith("Tier-0 deduplicated"):
             if not mark_metric("catalog_total"):
                 return None
             denom_scope = "tier0"
+            denom_label = "Tier-0"
             catalog_total = count_val
-        elif metric.startswith(repo_audited_prefixes):
+            row_commits = _collect_strict_commits(row_text)
+            if row_commits is None:
+                return None
+            snapshot_commits.update(row_commits)
+        elif audited_lbl is not None:
             if not mark_metric("entries_audited"):
                 return None
             audited_scope = "repository"
+            audited_label = audited_lbl
             entries_audited = count_val
-            for sha in commit_re.findall(metric) + commit_re.findall(notes):
-                snapshot_commits.add(sha)
+            row_commits = _collect_strict_commits(row_text)
+            if not row_commits:
+                return None
+            snapshot_commits.update(row_commits)
         elif metric.startswith("Tier-0 audited"):
             if not mark_metric("entries_audited"):
                 return None
             audited_scope = "tier0"
+            audited_label = "Tier-0"
             entries_audited = count_val
-            for sha in commit_re.findall(metric) + commit_re.findall(notes):
-                snapshot_commits.add(sha)
+            row_commits = _collect_strict_commits(row_text)
+            if not row_commits:
+                return None
+            snapshot_commits.update(row_commits)
         elif metric.startswith("`current` passing"):
             if not mark_metric("entries_passing"):
                 return None
             entries_passing = count_val
-            for sha in commit_re.findall(metric) + commit_re.findall(notes):
-                snapshot_commits.add(sha)
+            row_commits = _collect_strict_commits(row_text)
+            if row_commits is None:
+                return None
+            snapshot_commits.update(row_commits)
             m_vf = faithful_re.search(notes)
             if m_vf:
                 verified_faithful = _clean_md_int(m_vf.group(1))
@@ -2382,6 +2496,10 @@ def _parse_semantic_audit_single(
         elif metric.startswith("Priority / High-Impact Baseline"):
             if not mark_metric("baseline"):
                 return None
+            row_commits = _collect_strict_commits(row_text)
+            if row_commits is None:
+                return None
+            snapshot_commits.update(row_commits)
             m_cell = ratio_re.fullmatch(count_cell)
             m_bp = passing_ratio_re.search(notes)
             if not (m_cell and m_bp):
@@ -2406,28 +2524,48 @@ def _parse_semantic_audit_single(
             if not mark_metric("needs_revision"):
                 return None
             needs_revision = count_val
+            row_commits = _collect_strict_commits(row_text)
+            if row_commits is None:
+                return None
+            snapshot_commits.update(row_commits)
         elif metric.startswith("`pending`"):
             if not mark_metric("pending"):
                 return None
             pending = count_val
+            row_commits = _collect_strict_commits(row_text)
+            if row_commits is None:
+                return None
+            snapshot_commits.update(row_commits)
         elif metric.startswith("`stale`"):
             if not mark_metric("stale"):
                 return None
             stale = count_val
-            for sha in commit_re.findall(metric) + commit_re.findall(notes):
-                snapshot_commits.add(sha)
+            row_commits = _collect_strict_commits(row_text)
+            if row_commits is None:
+                return None
+            snapshot_commits.update(row_commits)
         elif metric.startswith("Registered declarations audited") or metric.startswith(
             "Total registered declarations audited"
         ):
             if not mark_metric("declarations_audited"):
                 return None
             declarations_audited = count_val
-            for sha in commit_re.findall(metric) + commit_re.findall(notes):
-                snapshot_commits.add(sha)
-        elif metric.startswith("Total appended records"):
+            row_commits = _collect_strict_commits(row_text)
+            if row_commits is None:
+                return None
+            snapshot_commits.update(row_commits)
+        elif (
+            metric in ("Total appended records", "Total appended YAML blocks")
+            or metric.startswith("Total appended records ")
+            or metric.startswith("Total appended YAML blocks ")
+        ):
             if not mark_metric("records_total"):
                 return None
             records_total = count_val
+            row_commits = _collect_strict_commits(row_text)
+            if row_commits is None:
+                return None
+            snapshot_commits.update(row_commits)
 
     if not seen_table:
         return _parse_semantic_audit_bulleted(
@@ -2443,6 +2581,11 @@ def _parse_semantic_audit_single(
         len(snapshot_commits) != 1
         or denom_scope not in ("repository", "tier0")
         or denom_scope != audited_scope
+        or denom_label != audited_label
+        or (
+            header_tier0_denom is not None
+            and (denom_scope != "tier0" or catalog_total != header_tier0_denom)
+        )
     ):
         return None
     scope = denom_scope
