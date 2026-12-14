@@ -39,7 +39,7 @@ export function Footer() {
     ...(community?.citation_url
       ? [{ href: community.citation_url, key: "foot.cite" }]
       : []),
-    { href: "https://github.com/FormalChem/website", key: "foot.portal" },
+    { href: "https://github.com/FormalChem/formalchem.github.io", key: "foot.portal" },
   ]
 
   return (

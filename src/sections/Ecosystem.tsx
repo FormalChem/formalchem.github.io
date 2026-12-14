@@ -4,7 +4,7 @@ import { DATA } from "../lib/data"
 import { fmt } from "../lib/utils"
 
 const ORG_REPOS_URL = "https://github.com/orgs/FormalChem/repositories"
-const PORTAL_REPO_URL = "https://github.com/FormalChem/website"
+const PORTAL_REPO_URL = "https://github.com/FormalChem/formalchem.github.io"
 
 export function Ecosystem() {
   const { t } = useLang()

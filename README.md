@@ -28,8 +28,8 @@ python3 -B build_catalog.py --source ../FormalChem   # pre-split single-repo sna
 # Post-split v0.5 dual-repo snapshot (auto-detected from lake-manifest.json):
 python3 -B build_catalog.py --source ../FormalChem --chemlib ../chemlib
 npm install
-npm run build                                        # → dist/ (default base /website/)
-VITE_BASE_PATH=/ npm run build                       # → dist/ for root-domain Pages (formalchem.github.io)
+npm run build                                        # → dist/ (default root base / for formalchem.github.io)
+VITE_BASE_PATH=/website/ npm run build               # → dist/ for legacy subpath hosting (/website/)
 ```
 
 `build_catalog.py` automatically detects whether `--source` is a pre-split
@@ -49,10 +49,14 @@ unvalidated `lake-manifest.json` `chemlib` entries, missing
 its owning checkout.
 
 `dist/` is a static bundle: publish it to any static host. Set `VITE_BASE_PATH`
-(default `/website/`; `/` for `FormalChem/formalchem.github.io`) to control the
-Vite asset base path. During development, `npm run dev` serves it with hot
-reload; the catalog step still has to run first, because
-`src/data/catalog.json` is generated and not committed.
+(default `/` for `FormalChem/formalchem.github.io`; `/website/` for subpath
+hosting) to control the Vite asset base path. Root-domain builds ship
+`public/website/index.html` and `public/404.html`, and the Pages deploy workflow
+additionally mirrors `dist/website/data/{library-summary,growth}.json` so legacy
+`formalchem.github.io/website/*` links and JSON clients keep working cleanly.
+During development, `npm run dev` serves it with hot reload; the catalog step
+still has to run first, because `src/data/catalog.json` is generated and not
+committed.
 
 When this folder sits inside a checkout of the library, `--source` defaults to
 the parent directory and can be omitted.

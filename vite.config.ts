@@ -6,14 +6,13 @@ const env = (globalThis as { process?: { env?: Record<string, string | undefined
 
 function normalizeBasePath(raw?: string): string {
   const trimmed = raw?.trim()
-  if (!trimmed) return "/website/"
-  if (trimmed === "/") return "/"
+  if (!trimmed || trimmed === "/") return "/"
   const stripped = trimmed.replace(/^\/+|\/+$/g, "")
   return stripped ? `/${stripped}/` : "/"
 }
 
-// Configurable base path for GitHub Pages project sites (/website/) and root
-// organization sites (/), defaulting to /website/.
+// Configurable base path for root organization Pages (/) and subpath project
+// sites (/website/), defaulting to / for FormalChem/formalchem.github.io.
 export default defineConfig({
   base: normalizeBasePath(env?.VITE_BASE_PATH),
   plugins: [react(), tailwindcss()],

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FormalChem — Page not found</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12.5' fill='none' stroke='%230e4f45' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%230e4f45'/%3E%3C/svg%3E">
+<script>
+(function () {
+  try {
+    if (!window.location.origin || window.location.origin === "null") return;
+    var path = window.location.pathname || "";
+    var match = /^\/website(?:\/(.*))?$/i.exec(path);
+    if (!match) return;
+    var rest = (match[1] || "").replace(/^[/\\]+/, "");
+    while (/^website(?:\/|$)/i.test(rest)) {
+      rest = rest.replace(/^website\/?/i, "").replace(/^[/\\]+/, "");
+    }
+    if (rest.toLowerCase() === "index.html" || rest.indexOf("\\") !== -1) {
+      rest = "";
+    }
+    var target = new URL("/" + rest + window.location.search + window.location.hash, window.location.origin);
+    if (target.origin !== window.location.origin || /^\/website(?:\/|$)/i.test(target.pathname)) {
+      target = new URL("/" + window.location.search + window.location.hash, window.location.origin);
+    }
+    if (target.origin === window.location.origin && target.pathname !== path) {
+      window.location.replace(target.href);
+    }
+  } catch (_) {}
+})();
+</script>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 4rem auto; max-width: 38rem; padding: 0 1.25rem; color: #1a2421; background: #faf8f5; line-height: 1.65; }
+  h1 { font-size: 1.5rem; margin: 0 0 0.75rem; color: #0e4f45; }
+  p { margin: 0.5rem 0; }
+  a { color: #0e4f45; font-weight: 500; }
+</style>
+</head>
+<body>
+  <h1>FormalChem</h1>
+  <p>This page could not be found. The FormalChem portal is hosted at <a href="https://formalchem.github.io/">https://formalchem.github.io/</a>.</p>
+  <p>未找到该页面。请访问 FormalChem 门户首页：<a href="https://formalchem.github.io/">https://formalchem.github.io/</a>。</p>
+</body>
+</html>

@@ -219,7 +219,7 @@ const en: Copy = {
   "eco.open": "Open the repository",
   "eco.foot.note": "This portal is the shared public front door for the FormalChem GitHub organization.",
   "eco.foot.allRepos": "All FormalChem repositories",
-  "eco.foot.portalSource": "Portal source (FormalChem/website)",
+  "eco.foot.portalSource": "Portal source (FormalChem/formalchem.github.io)",
 
   "use.h2": "Use FormalChem from Lean 4",
   "use.p": "Import <code>{lib}</code> directly as a Lake dependency in Lean {lean}. Pin a source commit so every theorem signature stays reproducible.",
@@ -571,7 +571,7 @@ const zh: Copy = {
   "eco.open": "打开仓库",
   "eco.foot.note": "本门户作为 FormalChem GitHub 组织的统一公共入口维护。",
   "eco.foot.allRepos": "查看 FormalChem 组织全部仓库",
-  "eco.foot.portalSource": "门户源码（FormalChem/website）",
+  "eco.foot.portalSource": "门户源码（FormalChem/formalchem.github.io）",
 
   "use.h2": "在 Lean 4 项目中使用 FormalChem",
   "use.p": "在 Lean {lean} 中将 <code>{lib}</code> 直接作为 Lake 依赖引入。锁定源提交哈希即可保证每条定理签名稳定复现。",
