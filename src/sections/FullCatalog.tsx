@@ -2,9 +2,10 @@ import * as React from "react"
 import { useLang, labelOf } from "../components/LangContext"
 import { Chip } from "../components/ui/chip"
 import { DATA } from "../lib/data"
+import { DEPTH_KEY, DEPTH_ORDER, type DepthCode } from "../lib/depth"
 import { claimURL } from "../lib/issue"
 import { MathText } from "../lib/mathText"
-import type { CatalogRow, TargetStatements } from "../lib/types"
+import type { CatalogRow, DerivationDepth, TargetStatements } from "../lib/types"
 import { fmt } from "../lib/utils"
 
 /* Layer numbers are a property of the library's own catalog files. The portal
@@ -27,6 +28,10 @@ function difficultyLabel(difficulty: string, lang: "en" | "zh"): string {
   return lang === "zh" ? (DIFFICULTY_ZH[difficulty] ?? difficulty) : difficulty
 }
 
+function depthKeyOf(depth: DerivationDepth | undefined): DepthCode | null {
+  return depth && depth in DEPTH_KEY ? DEPTH_KEY[depth] : null
+}
+
 // The statements are a third of a megabyte most readers never open, and they
 // exist per language. Each file is fetched the first time it is needed and kept
 // so a reader downloads one tongue, not both: an English reader never pulls the
@@ -43,7 +48,7 @@ function loadStatements(which: "en" | "zh") {
   return chunks[which]
 }
 
-function TargetRow({ row }: { row: CatalogRow }) {
+function TargetRow({ row, depth }: { row: CatalogRow; depth: DepthCode | null }) {
   const { lang, t } = useLang()
   const [open, setOpen] = React.useState(false)
   const [entry, setEntry] = React.useState<TargetStatements | null>(null)
@@ -89,6 +94,11 @@ function TargetRow({ row }: { row: CatalogRow }) {
           {lang === "zh" && row.title_zh ? row.title_zh : row.title}
         </span>
         <span className="full-meta">
+          {depth && (
+            <span className="entry-tag is-depth" title={t(`depth.${depth}.full`)}>
+              {depth}
+            </span>
+          )}
           <span className={`diff ${row.difficulty.toLowerCase()}`}>{difficultyLabel(row.difficulty, lang)}</span>
           <span>
             {row.statements} {t("full.statements")}
@@ -177,10 +187,26 @@ export function FullCatalog() {
   const { lang, t } = useLang()
   const catalog = DATA.catalog
   const [layer, setLayer] = React.useState("all")
+  const [depthFilter, setDepthFilter] = React.useState<"all" | DepthCode>("all")
 
   if (!catalog.available) return null
 
-  const rows = catalog.entries.filter((e) => layer === "all" || String(e.layer) === layer)
+  const proofDepth = new Map<string, DerivationDepth>()
+  for (const entry of DATA.entries) {
+    if (entry.derivation_depth) proofDepth.set(entry.id, entry.derivation_depth)
+  }
+  const rowDepth = (row: CatalogRow): DepthCode | null =>
+    depthKeyOf(row.derivation_depth ?? proofDepth.get(row.id))
+
+  const layerRows = catalog.entries.filter((e) => layer === "all" || String(e.layer) === layer)
+  const depthCounts: Record<DepthCode, number> = { L0: 0, L1: 0, L2: 0, L3: 0 }
+  for (const row of layerRows) {
+    const key = rowDepth(row)
+    if (key) depthCounts[key] += 1
+  }
+  const hasDepth = DEPTH_ORDER.some((d) => depthCounts[DEPTH_KEY[d]] > 0)
+  const rows =
+    depthFilter === "all" ? layerRows : layerRows.filter((row) => rowDepth(row) === depthFilter)
 
   const byLayer = new Map<number | null, CatalogRow[]>()
   for (const row of rows) {
@@ -215,6 +241,32 @@ export function FullCatalog() {
                 {t(`group.${LAYER_GROUP[l.layer] ?? "foundations"}`)}
               </Chip>
             ))}
+          </div>
+        )}
+
+        {hasDepth && (
+          <div className="tiers" role="group" aria-label={t("aria.filterDepth")}>
+            <Chip
+              active={depthFilter === "all"}
+              count={layerRows.length}
+              onClick={() => setDepthFilter("all")}
+            >
+              {t("full.depthAll")}
+            </Chip>
+            {DEPTH_ORDER.map((depth) => {
+              const key = DEPTH_KEY[depth]
+              return (
+                <Chip
+                  key={depth}
+                  active={depthFilter === key}
+                  count={depthCounts[key]}
+                  title={t(`depth.${key}.full`)}
+                  onClick={() => setDepthFilter(key)}
+                >
+                  {key}
+                </Chip>
+              )
+            })}
           </div>
         )}
 
@@ -270,7 +322,7 @@ export function FullCatalog() {
                         </h3>
                         <ul>
                           {domainRows.map((r) => (
-                            <TargetRow key={r.id} row={r} />
+                            <TargetRow key={r.id} row={r} depth={rowDepth(r)} />
                           ))}
                         </ul>
                       </div>

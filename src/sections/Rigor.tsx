@@ -1,6 +1,7 @@
 import { Rich } from "../components/Rich"
 import { useLang } from "../components/LangContext"
 import { assumptionLedgerUrl, DATA, semanticAuditUrl } from "../lib/data"
+import { DEPTH_KEY, DEPTH_ORDER, resolveDepthCounts } from "../lib/depth"
 import { fmt } from "../lib/utils"
 
 const RULES = [1, 2, 3, 4, 5, 6] as const
@@ -34,6 +35,65 @@ export function Rigor() {
   const hasSemSecondaryLinks = Boolean(
     community?.rubrics_url || community?.governance_url || community?.decision_making_url,
   )
+
+  const depthCounts = resolveDepthCounts(DATA.derivation_depth_counts, DATA.entries)
+  const depthTotal = depthCounts
+    ? DEPTH_ORDER.reduce((sum, key) => sum + (depthCounts[key] ?? 0), 0)
+    : 0
+  const rawFingerprints = DATA.statement_fingerprints
+  const fingerprints =
+    rawFingerprints &&
+    typeof rawFingerprints === "object" &&
+    typeof rawFingerprints.count === "number" &&
+    Number.isFinite(rawFingerprints.count) &&
+    rawFingerprints.count > 0 &&
+    typeof rawFingerprints.format === "string" &&
+    rawFingerprints.format.length > 0
+      ? rawFingerprints
+      : null
+  const rawExpert = DATA.expert_review as
+    | { total_targets?: unknown; reviewed?: unknown; queued?: unknown; assigned?: unknown }
+    | undefined
+  const isNonNegative = (v: unknown): v is number =>
+    typeof v === "number" && Number.isFinite(v) && v >= 0
+  const expertReview =
+    rawExpert &&
+    typeof rawExpert === "object" &&
+    typeof rawExpert.total_targets === "number" &&
+    Number.isFinite(rawExpert.total_targets) &&
+    rawExpert.total_targets > 0 &&
+    isNonNegative(rawExpert.reviewed) &&
+    isNonNegative(rawExpert.queued)
+      ? {
+          total_targets: rawExpert.total_targets,
+          reviewed: rawExpert.reviewed,
+          queued: rawExpert.queued,
+          assigned: isNonNegative(rawExpert.assigned) ? rawExpert.assigned : 0,
+        }
+      : null
+  const schemaV2Count = DATA.entries.filter(
+    (e) => e.semantic_audit?.audit_schema_version === 2,
+  ).length
+  const showDepth = Boolean(depthCounts && depthTotal > 0)
+  const showFingerprints = Boolean(fingerprints)
+  const showSchemaV2 = schemaV2Count > 0
+  const showExpertReview = Boolean(expertReview)
+  const hasEvidence = showDepth || showFingerprints || showSchemaV2 || showExpertReview
+  const evidenceParts: string[] = []
+  if (showDepth) evidenceParts.push(t("rigor.evidence.pDepth"))
+  if (showFingerprints) evidenceParts.push(t("rigor.evidence.pFingerprints"))
+  if (showSchemaV2) evidenceParts.push(t("rigor.evidence.pSchemaV2"))
+  if (showExpertReview) evidenceParts.push(t("rigor.evidence.pExpert"))
+  const evidenceIntro = evidenceParts.length
+    ? t("rigor.evidence.pLead") +
+      (lang === "zh"
+        ? evidenceParts.length === 1
+          ? evidenceParts[0]
+          : `${evidenceParts.slice(0, -1).join("、")}以及${evidenceParts[evidenceParts.length - 1]}`
+        : evidenceParts.length === 1
+          ? evidenceParts[0]
+          : `${evidenceParts.slice(0, -1).join(", ")} and ${evidenceParts[evidenceParts.length - 1]}`)
+    : ""
 
   return (
     <section className="wrap section" id="standards">
@@ -284,6 +344,105 @@ export function Rigor() {
                 </a>
               )}
             </div>
+          )}
+        </div>
+      )}
+
+      {hasEvidence && (
+        <div className="premise-audit evidence-audit">
+          <div className="audit-head">
+            <h3>{t("rigor.evidence.h3")}</h3>
+            {evidenceIntro && (
+              <p>
+                <Rich text={evidenceIntro} />
+              </p>
+            )}
+          </div>
+
+          {showDepth && depthCounts && (
+            <div className="depth-panel">
+              <h4 className="evidence-subhead">{t("rigor.depth.h4")}</h4>
+              <p className="evidence-note">
+                {t("rigor.depth.note", { total: fmt(depthTotal) })}
+              </p>
+              <ul className="depth-list">
+                {DEPTH_ORDER.map((depth) => {
+                  const key = DEPTH_KEY[depth]
+                  const count = depthCounts[depth] ?? 0
+                  const pct = depthTotal > 0 ? (count / depthTotal) * 100 : 0
+                  return (
+                    <li key={depth} title={t(`depth.${key}.full`)}>
+                      <span className="depth-code">{key}</span>
+                      <span className="depth-name">{t(`depth.${key}.name`)}</span>
+                      <span className="depth-bar" aria-hidden="true">
+                        <i style={{ width: `${pct}%` }} />
+                      </span>
+                      <span className="depth-count">{fmt(count)}</span>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          )}
+
+          {(showFingerprints || showSchemaV2 || showExpertReview) && (
+            <dl className="audit-metrics evidence-metrics">
+              {fingerprints && (
+                <div className="audit-metric">
+                  <dt>{t("rigor.evidence.fingerprints")}</dt>
+                  <dd>
+                    <strong>{fmt(fingerprints.count)}</strong>
+                    <span className="audit-sub">
+                      <Rich
+                        text={t("rigor.evidence.fingerprintsSub", {
+                          format: fingerprints.format,
+                        })}
+                      />
+                    </span>
+                  </dd>
+                </div>
+              )}
+
+              {showSchemaV2 && (
+                <div className="audit-metric">
+                  <dt>{t("rigor.evidence.schemaV2")}</dt>
+                  <dd>
+                    <strong>{fmt(schemaV2Count)}</strong>
+                    <span className="audit-sub">
+                      {t("rigor.evidence.schemaV2Sub", { audited: fmt(schemaV2Count) })}
+                    </span>
+                  </dd>
+                </div>
+              )}
+
+              {expertReview && (
+                <div className="audit-metric">
+                  <dt>{t("rigor.evidence.expert")}</dt>
+                  <dd>
+                    <strong>
+                      {fmt(expertReview.reviewed)} / {fmt(expertReview.total_targets)}
+                    </strong>
+                    <span className="audit-sub">
+                      {t("rigor.evidence.expertSub", {
+                        queued: fmt(expertReview.queued),
+                        assigned:
+                          expertReview.assigned > 0
+                            ? t("rigor.evidence.expertAssigned", {
+                                assigned: fmt(expertReview.assigned),
+                              })
+                            : "",
+                      })}
+                    </span>
+                  </dd>
+                </div>
+              )}
+            </dl>
+          )}
+
+          {expertReview && (
+            <p className="evidence-note evidence-expert-note">
+              {t("rigor.evidence.expertNote")}
+            </p>
           )}
         </div>
       )}

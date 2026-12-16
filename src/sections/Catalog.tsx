@@ -4,8 +4,9 @@ import { useLang, labelOf } from "../components/LangContext"
 import { Chip } from "../components/ui/chip"
 import { Button } from "../components/ui/button"
 import { DATA, SHOW_COMPANION_PAPERS } from "../lib/data"
+import { DEPTH_KEY, DEPTH_ORDER, shortSha, type DepthCode } from "../lib/depth"
 import { claimURL } from "../lib/issue"
-import type { Entry, Lang } from "../lib/types"
+import type { DerivationDepth, Entry, Lang } from "../lib/types"
 import { fmt } from "../lib/utils"
 
 const PAGE = 12
@@ -44,11 +45,15 @@ function statusLabel(status: string, lang: Lang): string {
 function axiomsLabel(axioms: string, lang: Lang): string {
   return lang === "zh" ? (AXIOMS_ZH[axioms] ?? axioms) : axioms
 }
+function depthKey(depth: DerivationDepth | undefined): DepthCode | null {
+  return depth && depth in DEPTH_KEY ? DEPTH_KEY[depth] : null
+}
 
 export type Filters = {
   tier: string
   group: string
   domain: string
+  depth: "all" | DepthCode
   query: string
   page: number
 }
@@ -57,6 +62,7 @@ export const INITIAL_FILTERS: Filters = {
   tier: "proved",
   group: "all",
   domain: "all",
+  depth: "all",
   query: "",
   page: 1,
 }
@@ -89,6 +95,13 @@ function EntryRow({ entry, query }: { entry: Entry; query: string }) {
   const [open, setOpen] = React.useState(false)
   const [sentences, setSentences] = React.useState<Record<string, string> | null>(null)
   const domain = domainRecord(entry.domain)
+  const depth = depthKey(entry.derivation_depth)
+  const audit = entry.semantic_audit
+  const isSchemaV2 = audit?.audit_schema_version === 2
+  const reviewSha = shortSha(audit?.provenance?.review_commit)
+  const caveats = [...(entry.caveats ?? []), ...(audit?.caveats ?? [])].filter(
+    (item, index, all) => Boolean(item) && all.indexOf(item) === index,
+  )
 
   // The sentences are a separate chunk, fetched the first time this entry opens
   // and refetched only if the reader switches language.
@@ -139,6 +152,11 @@ function EntryRow({ entry, query }: { entry: Entry; query: string }) {
             {entry.derivation_url && (
               <span className="entry-tag is-derivation">{t("cat.derivationTag")}</span>
             )}
+            {depth && (
+              <span className="entry-tag is-depth" title={t(`depth.${depth}.full`)}>
+                {depth}
+              </span>
+            )}
           </span>
         </span>
         {entry.proved ? (
@@ -157,6 +175,36 @@ function EntryRow({ entry, query }: { entry: Entry; query: string }) {
             <p className="entry-notes">
               {lang === "zh" && entry.notes_zh ? entry.notes_zh : entry.notes}
             </p>
+          )}
+          {(isSchemaV2 || entry.rationale || caveats.length > 0) && (
+            <div className="entry-evidence">
+              {isSchemaV2 && (
+                <p className="entry-audit-line">
+                  <span className="entry-tag is-audit-v2">{t("cat.auditV2")}</span>
+                  {reviewSha && (
+                    <span className="entry-audit-commit">
+                      {t("cat.auditV2Commit", { commit: reviewSha })}
+                    </span>
+                  )}
+                </p>
+              )}
+              {entry.rationale && (
+                <div className="entry-evidence-item">
+                  <p className="entry-evidence-label">{t("cat.rationale")}</p>
+                  <p className="entry-rationale">{entry.rationale}</p>
+                </div>
+              )}
+              {caveats.length > 0 && (
+                <div className="entry-evidence-item">
+                  <p className="entry-evidence-label">{t("cat.caveats")}</p>
+                  <ul className="entry-caveats">
+                    {caveats.map((caveat) => (
+                      <li key={caveat}>{caveat}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
           )}
           {((SHOW_COMPANION_PAPERS &&
             (entry.paper_pdf_url || entry.paper_doi_url || entry.paper_tex_url)) ||
@@ -294,13 +342,27 @@ export function Catalog({
       ? null
       : new Set(DATA.groups.find((g) => g.id === filters.group)?.members ?? [])
 
-  const entries = DATA.entries.filter(
+  const baseEntries = DATA.entries.filter(
     (e) =>
       (e.board || "proved") === filters.tier &&
       (filters.domain === "all" || e.domain === filters.domain) &&
       (!members || members.has(e.domain)) &&
       matches(e, query),
   )
+  const depthFilter = filters.depth ?? "all"
+  const entries =
+    depthFilter === "all"
+      ? baseEntries
+      : baseEntries.filter((e) => depthKey(e.derivation_depth) === depthFilter)
+  const entryDepthCounts: Record<DepthCode, number> = { L0: 0, L1: 0, L2: 0, L3: 0 }
+  for (const e of baseEntries) {
+    const key = depthKey(e.derivation_depth)
+    if (key) entryDepthCounts[key] += 1
+  }
+  const hasEntryDepth =
+    depthFilter !== "all" ||
+    DATA.entries.some((e) => depthKey(e.derivation_depth) !== null) ||
+    DEPTH_ORDER.some((d) => entryDepthCounts[DEPTH_KEY[d]] > 0)
   const shown = entries.slice(0, filters.page * PAGE)
   const scope =
     filters.domain !== "all"
@@ -315,7 +377,9 @@ export function Catalog({
   const tiers = DATA.boards.filter((b) => b.entries > 0 && b.group === "foundation")
 
   const setTier = (tier: string) =>
-    setFilters({ tier, group: "all", domain: "all", query: filters.query, page: 1 })
+    setFilters({ tier, group: "all", domain: "all", depth: "all", query: filters.query, page: 1 })
+  const setDepth = (depth: "all" | DepthCode) =>
+    setFilters((f) => ({ ...f, depth, page: 1 }))
   const setGroup = (group: string) =>
     setFilters((f) => ({ ...f, group, domain: "all", page: 1 }))
   const reset = () => setFilters(INITIAL_FILTERS)
@@ -386,6 +450,32 @@ export function Catalog({
             ))}
           </div>
         </div>
+
+        {hasEntryDepth && (
+          <div className="tiers" role="group" aria-label={t("aria.filterDepth")}>
+            <Chip
+              active={depthFilter === "all"}
+              count={baseEntries.length}
+              onClick={() => setDepth("all")}
+            >
+              {t("full.depthAll")}
+            </Chip>
+            {DEPTH_ORDER.map((depth) => {
+              const key = DEPTH_KEY[depth]
+              return (
+                <Chip
+                  key={depth}
+                  active={depthFilter === key}
+                  count={entryDepthCounts[key]}
+                  title={t(`depth.${key}.full`)}
+                  onClick={() => setDepth(key)}
+                >
+                  {key}
+                </Chip>
+              )
+            })}
+          </div>
+        )}
 
         <p className="result-line" aria-live="polite">
           {entries.length ? (
