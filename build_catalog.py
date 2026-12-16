@@ -1019,7 +1019,7 @@ def load_catalog(
         ]
         manifest_input_rev = manifest_chemlib["inputRev"]
         if _FULL_SHA_RE.fullmatch(manifest_input_rev):
-            # Already verified equal to manifest rev == chemlib_full_sha.
+            # Use the exact selected checkout for both locked and preview builds.
             upstream_rev = chemlib_full_sha
         else:
             # Release tag: dereference in local chemlib checkout. If present and
@@ -1034,10 +1034,10 @@ def load_catalog(
                 f"refs/tags/{manifest_input_rev}^{{commit}}",
             ).lower()
             if tag_target:
-                if tag_target != chemlib_full_sha:
+                if tag_target != manifest_chemlib["rev"]:
                     raise RuntimeError(
                         f"chemlib release tag {manifest_input_rev!r} resolves to {tag_target}, "
-                        f"expected locked commit {chemlib_full_sha}"
+                        f"expected locked commit {manifest_chemlib['rev']}"
                     )
                 upstream_rev = manifest_input_rev
             else:
@@ -1054,6 +1054,10 @@ def load_catalog(
             "entries": len(chemlib_proved_entries),
             "theorems": sum(e["theorems"] for e in chemlib_proved_entries),
         }
+        if chemlib_full_sha != manifest_chemlib["rev"]:
+            payload["upstream_core"].update(
+                rev=chemlib_full_sha, preview=True, locked_rev=manifest_chemlib["rev"]
+            )
     if include_companion_papers:
         payload["papers_release_url"] = f"{repo_url}/releases/tag/{PAPERS_RELEASE_TAG}"
     if (src / "docs" / "ASSUMPTION_LEDGER.md").is_file():
@@ -1679,6 +1683,10 @@ def parse_premise_audit(
 
 
 _AUDIT_SHA_RE = re.compile(r"^[0-9a-f]{7,40}$")
+# The v1 split is frozen at the same source as FormalChem/scripts/audit.py.
+_RESEARCH_MIGRATION = "SA-MIGRATION-RESEARCH-v1"
+_RESEARCH_SOURCE = "0839c4c5d7c4f2a8b8de4ff043fd7e34eef76fc5"
+_RESEARCH_PREFIXES = ("Papers/", "Conjectures/", "ComparatorChallenges/")
 _AUDIT_VERDICT_SEVERITY: dict[str, int] = {
     "verified_faithful": 0,
     "verified_with_caveats": 1,
@@ -1756,6 +1764,64 @@ def _assert_commits_ancestors_of(
             )
 
 
+def _research_transfer_ids(
+    repo_src: Path, migration: dict, blocks: list[str], records: list[dict],
+    catalog_entries: list[dict],
+) -> set[str] | None:
+    """Validate the frozen history before allowing any ownership exclusion."""
+    source = migration["source_commit"]
+    _assert_commits_ancestors_of(repo_src, {source}, "HEAD", _RESEARCH_MIGRATION)
+    try:
+        frozen = yaml.load(git(repo_src, "show", f"{source}:formalization.yaml"), Loader=_YAML_LOADER)
+    except yaml.YAMLError:
+        return None
+    if not isinstance(frozen, dict) or not isinstance(frozen.get("entries"), list):
+        return None
+    seen: set[str] = set()
+    transferred: set[str] = set()
+    for entry in frozen["entries"]:
+        if not isinstance(entry, dict):
+            return None
+        eid, path = entry.get("id"), entry.get("path")
+        if not isinstance(eid, str) or not eid.strip() or eid in seen or not isinstance(path, str):
+            return None
+        seen.add(eid)
+        if path.startswith(_RESEARCH_PREFIXES):
+            transferred.add(eid)
+
+    def matches(field: str, expected: set[str]) -> bool:
+        listed = migration.get(field)
+        return (
+            isinstance(listed, list) and len(listed) == len(expected)
+            and all(isinstance(item, str) for item in listed) and set(listed) == expected
+        )
+
+    if not transferred or not matches("transferred_entries", transferred):
+        return None
+    history = _YAML_FENCE_RE.findall(git(repo_src, "show", f"{source}:docs/SEMANTIC_AUDIT.md"))
+    split = len(history)
+    if (
+        not history or blocks[:split] != history
+        or split >= len(records) or records[split] is not migration
+    ):
+        return None
+    # Check every appended record, even if a subsequent one supersedes it.
+    for rec in records[split + 1:]:
+        if rec.get("audit_kind") == "catalog_entry" and rec["entry_id"].strip() in transferred:
+            return None
+    # With the prefix fixed and no tail edits to these subjects, active records
+    # for transferred entries are exactly the latest ones in the frozen ledger.
+    audited = {
+        rec["entry_id"]: rec["record_id"] for rec in catalog_entries
+        if rec["entry_id"] in transferred
+    }
+    if not matches("transferred_records", set(audited.values())):
+        return None
+    if not matches("unaudited_transferred_entries", transferred - audited.keys()):
+        return None
+    return transferred
+
+
 def _parse_audit_yaml_records(text: str, repo_src: Path) -> dict | None:
     """Extract and strictly validate all fenced ```yaml audit records in SEMANTIC_AUDIT.md.
 
@@ -1797,15 +1863,26 @@ def _parse_audit_yaml_records(text: str, repo_src: Path) -> dict | None:
         all three legal record kinds ('migration', 'infrastructure_module',
         'catalog_entry'), returning 'invalid' on any cross-kind disguise or mismatch."""
         kind = rec.get("audit_kind")
+        if kind is not None and not isinstance(kind, str):
+            return "invalid"
         has_mig_id = rid.startswith("SA-MIGRATION-")
         has_mig_kind = kind in _MIGRATION_KINDS
         has_infra_id = rid.startswith("SA-INFRA-")
         has_infra_kind = kind == "infrastructure_module"
 
         if has_mig_id or has_mig_kind:
-            if not has_mig_id:
+            if not has_mig_id or (kind is not None and not has_mig_kind):
                 return "invalid"
-            if not (has_mig_kind or (kind is None and isinstance(rec.get("migration_commit"), str) and rec["migration_commit"].strip())):
+            if rid == _RESEARCH_MIGRATION:
+                source = rec.get("source_commit")
+                if (
+                    not isinstance(source, str) or not _FULL_SHA_RE.fullmatch(source)
+                    or source != _RESEARCH_SOURCE
+                    or rec.get("migrated_to_repo") != "FormalChem/FormalChem-Research"
+                    or "migration_commit" in rec
+                ):
+                    return "invalid"
+            elif not isinstance(rec.get("migration_commit"), str) or not rec["migration_commit"].strip():
                 return "invalid"
             if rec.get("entry_id") is not None:
                 return "invalid"
@@ -1895,6 +1972,8 @@ def _parse_audit_yaml_records(text: str, repo_src: Path) -> dict | None:
         cls = record_classes[rec_id]
         audit_kind = rec.get("audit_kind")
         if cls == "migration":
+            if rec_id == _RESEARCH_MIGRATION:
+                active_commits.add(rec["source_commit"])
             for sha_key in ("migration_commit", "audited_commit", "commit", "platform_commit"):
                 val = rec.get(sha_key)
                 if isinstance(val, str) and val.strip():
@@ -1902,7 +1981,7 @@ def _parse_audit_yaml_records(text: str, repo_src: Path) -> dict | None:
                     if not _AUDIT_SHA_RE.fullmatch(sha_clean):
                         return None
                     active_commits.add(sha_clean)
-            migration_records.append({"record_id": rec_id, "audit_kind": audit_kind})
+            migration_records.append(rec)
             continue
 
         # Derive superseded strictly from validated `supersedes` links — never
@@ -2007,6 +2086,14 @@ def _parse_audit_yaml_records(text: str, repo_src: Path) -> dict | None:
         if actual.strip() != "commit":
             return None
 
+    research_transferred_ids: set[str] = set()
+    research = by_record_id.get(_RESEARCH_MIGRATION)
+    if research is not None:
+        validated = _research_transfer_ids(repo_src, research, yaml_blocks, parsed_records, catalog_entries)
+        if validated is None:
+            return None
+        research_transferred_ids = validated
+
     infra_decls = sum(
         rec["audited_declarations_count"]
         for rec in infrastructure_modules
@@ -2020,6 +2107,7 @@ def _parse_audit_yaml_records(text: str, repo_src: Path) -> dict | None:
         "catalog_entries": catalog_entries,
         "infrastructure_modules": infrastructure_modules,
         "migration_records": migration_records,
+        "research_transferred_ids": research_transferred_ids,
         "infra_decls": infra_decls,
     }
 
@@ -2679,6 +2767,70 @@ def _parse_semantic_audit_single(
     return result
 
 
+def _owned_audit_records(
+    src: Path, text: str, ledger: dict, summary: dict,
+    platform_ids: set[str] | None, chemlib_ids: set[str] | None,
+) -> list[dict]:
+    """Partition preserved history only after verifying the research split."""
+    research = ledger["research_transferred_ids"]
+    upstream = chemlib_ids or set()
+    if research:
+        if platform_ids is None:
+            current = _proved_decls_at_commit(src, _resolve_commit_sha(src, "FormalChem")[0])
+            if current is None:
+                raise RuntimeError("Cannot verify current proved catalog for research migration")
+            platform_ids = set(current)
+        if chemlib_ids is None:
+            # A standalone ledger has no separate chemlib checkout. The original
+            # upstream transfer list is part of the verified frozen prefix.
+            migrated = {
+                rid for rec in ledger["migration_records"] if rec["record_id"] == "SA-MIGRATION-v05"
+                for rid in rec["migrated_records"]
+            }
+            upstream = {
+                rec["entry_id"] for rec in ledger["catalog_entries"] if rec["record_id"] in migrated
+            }
+        if research & (platform_ids | upstream) or platform_ids & upstream:
+            raise RuntimeError("Research migration or upstream IDs overlap a current proved catalog")
+
+        # The split itself retained the pre-split summary verbatim. Only that
+        # exact snapshot, with no appended audits, can use historical counts.
+        if summary["records_total"] != ledger["records_total"]:
+            frozen = git(src, "show", f"{_RESEARCH_SOURCE}:docs/SEMANTIC_AUDIT.md")
+            section = re.compile(r"^## Coverage Summary\b.*?(?=^## )", re.M | re.S)
+            original = section.findall(frozen)
+            if (
+                len(original) != 1 or section.findall(text) != original
+                or summary["records_total"] != len(_YAML_FENCE_RE.findall(frozen))
+                or ledger["records_total"] != summary["records_total"] + 1
+                or platform_ids != (
+                    {r["entry_id"] for r in ledger["catalog_entries"]} - research - upstream
+                )
+            ):
+                raise RuntimeError("Research migration ledger disagrees with summary record count")
+            removed = [r for r in ledger["catalog_entries"] if r["entry_id"] in research]
+            vf, vwc, nr, stale, audited, decls = _tally_audit_catalog_records(removed)
+            summary["verified_faithful"] -= vf
+            summary["verified_with_caveats"] -= vwc
+            summary["needs_revision"] -= nr
+            summary["stale"] -= stale
+            summary["entries_passing"] -= vf + vwc
+            summary["entries_audited"] -= audited
+            summary["catalog_total"] -= audited + stale
+            summary["declarations_audited"] -= decls
+            summary["records_total"] = ledger["records_total"]
+
+    owned = []
+    for rec in ledger["catalog_entries"]:
+        eid = rec["entry_id"]
+        if eid in upstream or eid in research:
+            continue
+        if platform_ids is not None and eid not in platform_ids:
+            raise RuntimeError(f"SEMANTIC_AUDIT active catalog_entry {eid!r} has no proved owner")
+        owned.append(rec)
+    return owned
+
+
 def parse_semantic_audit(
     src: Path,
     *,
@@ -2720,9 +2872,19 @@ def parse_semantic_audit(
                 raise RuntimeError(
                     f"Invalid or missing YAML audit records in {audit_path}"
                 )
-            s_vf, s_vwc, s_nr, s_stale, s_audited, s_decls = _tally_audit_catalog_records(
-                single_yaml["catalog_entries"]
+            if single_yaml["research_transferred_ids"]:
+                if old_to_new is None:
+                    fqn_map, _, _ = load_v05_fqn_map(src)
+                if chemlib_src is not None and chemlib_proved_ids is None:
+                    head, _ = _resolve_commit_sha(chemlib_src, "chemlib")
+                    upstream = _proved_decls_at_commit(chemlib_src, head)
+                    if upstream is None:
+                        raise RuntimeError("Cannot verify current chemlib proved catalog")
+                    chemlib_proved_ids = set(upstream)
+            single_owned = _owned_audit_records(
+                src, single_text, single_yaml, parsed, platform_proved_ids, chemlib_proved_ids
             )
+            s_vf, s_vwc, s_nr, s_stale, s_audited, s_decls = _tally_audit_catalog_records(single_owned)
             s_expected = (s_vf, s_vwc, s_nr, s_stale, s_audited, s_decls)
             s_actual = (
                 parsed["verified_faithful"],
@@ -2754,7 +2916,7 @@ def parse_semantic_audit(
                 )
             _assert_commits_ancestors_of(
                 src,
-                {rec["audited_commit"] for rec in single_yaml["catalog_entries"]},
+                {rec["audited_commit"] for rec in single_owned},
                 parsed["audited_commit"],
                 "Single-repo SEMANTIC_AUDIT",
             )
@@ -2762,20 +2924,25 @@ def parse_semantic_audit(
                 src, {parsed["audited_commit"]}, "HEAD", "Single-repo SEMANTIC_AUDIT anchor"
             )
             if parsed["scope"] == "repository":
+                for eid in single_yaml["research_transferred_ids"]:
+                    single_anchor_decls.pop(eid, None)
                 if parsed["catalog_total"] != len(single_anchor_decls):
                     raise RuntimeError(
                         f"SEMANTIC_AUDIT catalog_total ({parsed['catalog_total']}) must equal "
                         f"proved entries at anchor commit {parsed['audited_commit']} "
                         f"({len(single_anchor_decls)})"
                     )
-                for rec in single_yaml["catalog_entries"]:
+                for rec in single_owned:
                     eid = rec["entry_id"]
                     if eid not in single_anchor_decls:
                         raise RuntimeError(
                             f"SEMANTIC_AUDIT active entry {eid!r} was not a proved "
                             f"entry at anchor commit {parsed['audited_commit']}"
                         )
-                    if rec["derived_status"] != "stale" and rec["audited_declarations"] != single_anchor_decls[eid]:
+                    if (
+                        rec["derived_status"] != "stale"
+                        and _norm_decls(rec["audited_declarations"]) != _norm_decls(single_anchor_decls[eid])
+                    ):
                         raise RuntimeError(
                             f"SEMANTIC_AUDIT declarations for {eid!r} disagree with "
                             f"formalization.yaml at anchor commit {parsed['audited_commit']}"
@@ -2850,19 +3017,9 @@ def parse_semantic_audit(
         raise RuntimeError(
             f"Invalid or missing YAML audit records in {src / 'docs' / 'SEMANTIC_AUDIT.md'}"
         )
-    platform_owned_records: list[dict] = []
-    for rec in platform_yaml["catalog_entries"]:
-        eid = rec["entry_id"]
-        if eid in chemlib_proved_ids:
-            # Preserved historical migrated chemlib record: exclude from platform's local active totals.
-            continue
-        if eid in platform_proved_ids:
-            platform_owned_records.append(rec)
-            continue
-        raise RuntimeError(
-            f"FormalChem SEMANTIC_AUDIT active catalog_entry {eid!r} belongs to neither "
-            "FormalChem nor chemlib proved catalog"
-        )
+    platform_owned_records = _owned_audit_records(
+        src, platform_text, platform_yaml, platform_audit, platform_proved_ids, chemlib_proved_ids
+    )
     p_vf, p_vwc, p_nr, p_stale, p_audited, p_decls = _tally_audit_catalog_records(
         platform_owned_records
     )
@@ -2958,7 +3115,9 @@ def parse_semantic_audit(
         platform_audit["audited_commit"],
         "FormalChem SEMANTIC_AUDIT",
     )
-    expected_platform_anchor_ids = set(platform_anchor_decls) - chemlib_proved_ids
+    expected_platform_anchor_ids = (
+        set(platform_anchor_decls) - chemlib_proved_ids - platform_yaml["research_transferred_ids"]
+    )
     if platform_audit["catalog_total"] != len(expected_platform_anchor_ids):
         raise RuntimeError(
             f"FormalChem SEMANTIC_AUDIT catalog_total ({platform_audit['catalog_total']}) "
@@ -3767,6 +3926,7 @@ def parse_growth(
     expected_head: tuple[int, int, int] | None = None,
     *,
     chemlib_src: Path | None = None,
+    chemlib_preview_rev: str | None = None,
 ) -> list[dict]:
     """Build a commit-by-commit growth timeline of proved entries, theorems,
     and active scientific domains from formalization.yaml & lake-manifest.json history.
@@ -3841,6 +4001,18 @@ def parse_growth(
                 seen_revs.add(rev)
                 unique_revs.append(rev)
 
+    # Keep historical locks intact. A preview adds a separately labelled
+    # snapshot of the requested pair, counted independently from git blobs.
+    if chemlib_preview_rev is not None:
+        if not post_split_revs or chemlib_src is None:
+            raise RuntimeError("chemlib preview requires dual-repo history")
+        preview_day = max(git(p, "log", "-1", "--format=%cs") for p in (src, chemlib_src))
+        post_split_revs[len(commits)] = chemlib_preview_rev
+        commits.append((git(src, "rev-parse", "HEAD"), preview_day))
+        blobs.append(blobs[-1])
+        if chemlib_preview_rev not in seen_revs:
+            unique_revs.append(chemlib_preview_rev)
+
     chemlib_blobs_by_rev: dict[str, str] = {}
     if unique_revs:
         assert chemlib_src is not None
@@ -3912,6 +4084,9 @@ def parse_growth(
     if not points:
         return []
 
+    # Keep a separately identified preview out of historical day aggregation.
+    preview = points.pop() if chemlib_preview_rev is not None else None
+
     # When calendar span exceeds 35 days, collapse to the final snapshot of each
     # active day first so daily endpoints are preserved before deduplication.
     try:
@@ -3945,6 +4120,8 @@ def parse_growth(
     if deduped[-1]["date"] != latest["date"]:
         deduped.append(latest)
 
+    if preview is not None:
+        deduped.append({**preview, "chemlib_preview_rev": chemlib_preview_rev})
     return deduped
 
 
@@ -4268,6 +4445,8 @@ def main() -> None:
     parser.add_argument("--chemlib", type=Path, default=None,
                         help="checkout of the upstream FormalChem/chemlib repository "
                              "(used only for post-split dual-repo snapshots; ignored for pre-split)")
+    parser.add_argument("--chemlib-preview-rev", help="preview an explicit 40-hex chemlib "
+                        "descendant of the manifest lock with --chemlib and a separate --out")
     parser.add_argument("--repo-url", type=str, default=REPO_URL,
                         help=f"public HTTPS URL for FormalChem/FormalChem (default: {REPO_URL})")
     parser.add_argument("--chemlib-repo-url", type=str, default=None,
@@ -4318,6 +4497,14 @@ def main() -> None:
         expected_chemlib_repo_url=expected_chemlib_url,
     )
     is_dual = topology == "dual_repo"
+
+    if args.chemlib_preview_rev is not None and (
+        not is_dual or args.detect_ci or args.chemlib is None or args.allow_dirty
+        or args.out.resolve().parent == default_out.resolve().parent
+        or args.public_data_dir is not None or not _FULL_SHA_RE.fullmatch(args.chemlib_preview_rev)
+    ):
+        parser.error("--chemlib-preview-rev requires a full SHA, clean dual-repo checkouts, "
+                     "explicit --chemlib and a separate --out directory without --public-data-dir")
 
     if args.detect_ci:
         if not is_dual:
@@ -4390,7 +4577,13 @@ def main() -> None:
 
         chemlib_full_sha, chemlib_short = _resolve_commit_sha(chemlib_src, "chemlib")
         locked_rev = manifest_chemlib["rev"]
-        if chemlib_full_sha.lower() != locked_rev:
+        if args.chemlib_preview_rev is not None:
+            if chemlib_full_sha != args.chemlib_preview_rev:
+                raise RuntimeError("chemlib HEAD does not match --chemlib-preview-rev")
+            _assert_commits_ancestors_of(chemlib_src, {locked_rev}, chemlib_full_sha, "chemlib preview")
+            if chemlib_full_sha == locked_rev:
+                args.chemlib_preview_rev = None
+        elif chemlib_full_sha.lower() != locked_rev:
             raise RuntimeError(
                 f"chemlib HEAD SHA {chemlib_full_sha} does not match lake-manifest.json "
                 f"locked rev {locked_rev}"
@@ -4518,6 +4711,7 @@ def main() -> None:
         src,
         expected_head=(s["entries"], s["theorems"], s["scientific_live"]),
         chemlib_src=chemlib_src,
+        chemlib_preview_rev=args.chemlib_preview_rev,
     )
     catalog["source_commit"] = source_commit
     catalog["source_commit_full"] = platform_full_sha
