@@ -604,6 +604,8 @@ def load_domain_catalog(
             }
             if zh.get("title"):
                 row["title_zh"] = zh["title"]
+            if item.get("derivation_depth") in _DERIVATION_DEPTHS:
+                row["derivation_depth"] = item["derivation_depth"]
             rows.append(row)
 
             # The statements split by language so a reader downloads one tongue,
@@ -4921,6 +4923,9 @@ def main() -> None:
     if semantic_audit is not None:
         catalog["semantic_audit"] = semantic_audit
     evidence_summary = _merge_local_evidence(src, catalog["entries"], proved_ids)
+    for key in ("derivation_depth_counts", "statement_fingerprints", "expert_review"):
+        if key in evidence_summary:
+            catalog[key] = evidence_summary[key]
     if pde_summary is not None:
         evidence_summary["companion_repos"] = {"formalchem_pde": pde_summary}
     catalog["examples"] = extract_featured_examples(

@@ -4,8 +4,9 @@ import { useLang, labelOf } from "../components/LangContext"
 import { Chip } from "../components/ui/chip"
 import { Button } from "../components/ui/button"
 import { DATA, SHOW_COMPANION_PAPERS } from "../lib/data"
+import { DEPTH_KEY, shortSha, type DepthCode } from "../lib/depth"
 import { claimURL } from "../lib/issue"
-import type { Entry, Lang } from "../lib/types"
+import type { DerivationDepth, Entry, Lang } from "../lib/types"
 import { fmt } from "../lib/utils"
 
 const PAGE = 12
@@ -43,6 +44,9 @@ function statusLabel(status: string, lang: Lang): string {
 }
 function axiomsLabel(axioms: string, lang: Lang): string {
   return lang === "zh" ? (AXIOMS_ZH[axioms] ?? axioms) : axioms
+}
+function depthKey(depth: DerivationDepth | undefined): DepthCode | null {
+  return depth && depth in DEPTH_KEY ? DEPTH_KEY[depth] : null
 }
 
 export type Filters = {
@@ -89,6 +93,13 @@ function EntryRow({ entry, query }: { entry: Entry; query: string }) {
   const [open, setOpen] = React.useState(false)
   const [sentences, setSentences] = React.useState<Record<string, string> | null>(null)
   const domain = domainRecord(entry.domain)
+  const depth = depthKey(entry.derivation_depth)
+  const audit = entry.semantic_audit
+  const isSchemaV2 = audit?.audit_schema_version === 2
+  const reviewSha = shortSha(audit?.provenance?.review_commit)
+  const caveats = [...(entry.caveats ?? []), ...(audit?.caveats ?? [])].filter(
+    (item, index, all) => Boolean(item) && all.indexOf(item) === index,
+  )
 
   // The sentences are a separate chunk, fetched the first time this entry opens
   // and refetched only if the reader switches language.
@@ -139,6 +150,11 @@ function EntryRow({ entry, query }: { entry: Entry; query: string }) {
             {entry.derivation_url && (
               <span className="entry-tag is-derivation">{t("cat.derivationTag")}</span>
             )}
+            {depth && (
+              <span className="entry-tag is-depth" title={t(`depth.${depth}.full`)}>
+                {depth}
+              </span>
+            )}
           </span>
         </span>
         {entry.proved ? (
@@ -157,6 +173,36 @@ function EntryRow({ entry, query }: { entry: Entry; query: string }) {
             <p className="entry-notes">
               {lang === "zh" && entry.notes_zh ? entry.notes_zh : entry.notes}
             </p>
+          )}
+          {(isSchemaV2 || entry.rationale || caveats.length > 0) && (
+            <div className="entry-evidence">
+              {isSchemaV2 && (
+                <p className="entry-audit-line">
+                  <span className="entry-tag is-audit-v2">{t("cat.auditV2")}</span>
+                  {reviewSha && (
+                    <span className="entry-audit-commit">
+                      {t("cat.auditV2Commit", { commit: reviewSha })}
+                    </span>
+                  )}
+                </p>
+              )}
+              {entry.rationale && (
+                <div className="entry-evidence-item">
+                  <p className="entry-evidence-label">{t("cat.rationale")}</p>
+                  <p className="entry-rationale">{entry.rationale}</p>
+                </div>
+              )}
+              {caveats.length > 0 && (
+                <div className="entry-evidence-item">
+                  <p className="entry-evidence-label">{t("cat.caveats")}</p>
+                  <ul className="entry-caveats">
+                    {caveats.map((caveat) => (
+                      <li key={caveat}>{caveat}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
           )}
           {((SHOW_COMPANION_PAPERS &&
             (entry.paper_pdf_url || entry.paper_doi_url || entry.paper_tex_url)) ||

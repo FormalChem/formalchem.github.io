@@ -103,6 +103,7 @@ export type CatalogRow = {
   reference: string
   statements: number
   prerequisites: number
+  derivation_depth?: DerivationDepth
 }
 
 /** The statements behind one target, loaded only when a reader opens the row.
@@ -293,6 +294,9 @@ export type Payload = {
   activity: ActivityItem[]
   premise_audit?: PremiseAudit
   semantic_audit?: SemanticAudit
+  derivation_depth_counts?: Record<DerivationDepth, number>
+  statement_fingerprints?: { format: string; count: number }
+  expert_review?: ExpertReview
   community_docs?: CommunityDocs
   library_roots?: string[]
   examples?: FeaturedExample[]
@@ -302,10 +306,17 @@ export type Payload = {
   generated: string
 }
 
+export interface ExpertReview {
+  total_targets: number
+  reviewed: number
+  queued: number
+  assigned: number
+}
+
 export interface LibrarySummary {
   derivation_depth_counts?: Record<DerivationDepth, number>
   statement_fingerprints?: { format: string; count: number }
-  expert_review?: { total_targets: number; reviewed: number; queued: number; assigned: number }
+  expert_review?: ExpertReview
   companion_repos?: {
     formalchem_pde?: {
       schema_version: 1
