@@ -71,7 +71,6 @@ export function Rigor() {
           assigned: isNonNegative(rawExpert.assigned) ? rawExpert.assigned : 0,
         }
       : null
-  const auditedEntries = DATA.entries.filter((e) => Boolean(e.semantic_audit)).length
   const schemaV2Count = DATA.entries.filter(
     (e) => e.semantic_audit?.audit_schema_version === 2,
   ).length
@@ -410,7 +409,7 @@ export function Rigor() {
                   <dd>
                     <strong>{fmt(schemaV2Count)}</strong>
                     <span className="audit-sub">
-                      {t("rigor.evidence.schemaV2Sub", { audited: fmt(auditedEntries) })}
+                      {t("rigor.evidence.schemaV2Sub", { audited: fmt(schemaV2Count) })}
                     </span>
                   </dd>
                 </div>
