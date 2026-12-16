@@ -36,13 +36,23 @@ export function countsFromEntries(entries: Entry[]): Record<DerivationDepth, num
   return seen > 0 ? counts : null
 }
 
+function finiteNonNegative(value: unknown): number {
+  return typeof value === "number" && Number.isFinite(value) && value > 0 ? value : 0
+}
+
 export function resolveDepthCounts(
   summaryCounts: Record<DerivationDepth, number> | undefined,
   entries: Entry[],
 ): Record<DerivationDepth, number> | null {
-  if (summaryCounts) {
-    const total = DEPTH_ORDER.reduce((sum, key) => sum + (summaryCounts[key] ?? 0), 0)
-    if (total > 0) return summaryCounts
+  if (summaryCounts && typeof summaryCounts === "object") {
+    const normalized = {
+      L0_mathematical_foundation: finiteNonNegative(summaryCounts.L0_mathematical_foundation),
+      L1_constitutive: finiteNonNegative(summaryCounts.L1_constitutive),
+      L2_reduced_derivation: finiteNonNegative(summaryCounts.L2_reduced_derivation),
+      L3_first_principles: finiteNonNegative(summaryCounts.L3_first_principles),
+    }
+    const total = DEPTH_ORDER.reduce((sum, key) => sum + normalized[key], 0)
+    if (total > 0) return normalized
   }
   return countsFromEntries(entries)
 }

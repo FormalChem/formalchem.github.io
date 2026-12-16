@@ -4,7 +4,7 @@ import { useLang, labelOf } from "../components/LangContext"
 import { Chip } from "../components/ui/chip"
 import { Button } from "../components/ui/button"
 import { DATA, SHOW_COMPANION_PAPERS } from "../lib/data"
-import { DEPTH_KEY, shortSha, type DepthCode } from "../lib/depth"
+import { DEPTH_KEY, DEPTH_ORDER, shortSha, type DepthCode } from "../lib/depth"
 import { claimURL } from "../lib/issue"
 import type { DerivationDepth, Entry, Lang } from "../lib/types"
 import { fmt } from "../lib/utils"
@@ -53,6 +53,7 @@ export type Filters = {
   tier: string
   group: string
   domain: string
+  depth: "all" | DepthCode
   query: string
   page: number
 }
@@ -61,6 +62,7 @@ export const INITIAL_FILTERS: Filters = {
   tier: "proved",
   group: "all",
   domain: "all",
+  depth: "all",
   query: "",
   page: 1,
 }
@@ -340,13 +342,27 @@ export function Catalog({
       ? null
       : new Set(DATA.groups.find((g) => g.id === filters.group)?.members ?? [])
 
-  const entries = DATA.entries.filter(
+  const baseEntries = DATA.entries.filter(
     (e) =>
       (e.board || "proved") === filters.tier &&
       (filters.domain === "all" || e.domain === filters.domain) &&
       (!members || members.has(e.domain)) &&
       matches(e, query),
   )
+  const depthFilter = filters.depth ?? "all"
+  const entries =
+    depthFilter === "all"
+      ? baseEntries
+      : baseEntries.filter((e) => depthKey(e.derivation_depth) === depthFilter)
+  const entryDepthCounts: Record<DepthCode, number> = { L0: 0, L1: 0, L2: 0, L3: 0 }
+  for (const e of baseEntries) {
+    const key = depthKey(e.derivation_depth)
+    if (key) entryDepthCounts[key] += 1
+  }
+  const hasEntryDepth =
+    depthFilter !== "all" ||
+    DATA.entries.some((e) => depthKey(e.derivation_depth) !== null) ||
+    DEPTH_ORDER.some((d) => entryDepthCounts[DEPTH_KEY[d]] > 0)
   const shown = entries.slice(0, filters.page * PAGE)
   const scope =
     filters.domain !== "all"
@@ -361,7 +377,9 @@ export function Catalog({
   const tiers = DATA.boards.filter((b) => b.entries > 0 && b.group === "foundation")
 
   const setTier = (tier: string) =>
-    setFilters({ tier, group: "all", domain: "all", query: filters.query, page: 1 })
+    setFilters({ tier, group: "all", domain: "all", depth: "all", query: filters.query, page: 1 })
+  const setDepth = (depth: "all" | DepthCode) =>
+    setFilters((f) => ({ ...f, depth, page: 1 }))
   const setGroup = (group: string) =>
     setFilters((f) => ({ ...f, group, domain: "all", page: 1 }))
   const reset = () => setFilters(INITIAL_FILTERS)
@@ -432,6 +450,32 @@ export function Catalog({
             ))}
           </div>
         </div>
+
+        {hasEntryDepth && (
+          <div className="tiers" role="group" aria-label={t("aria.filterDepth")}>
+            <Chip
+              active={depthFilter === "all"}
+              count={baseEntries.length}
+              onClick={() => setDepth("all")}
+            >
+              {t("full.depthAll")}
+            </Chip>
+            {DEPTH_ORDER.map((depth) => {
+              const key = DEPTH_KEY[depth]
+              return (
+                <Chip
+                  key={depth}
+                  active={depthFilter === key}
+                  count={entryDepthCounts[key]}
+                  title={t(`depth.${key}.full`)}
+                  onClick={() => setDepth(key)}
+                >
+                  {key}
+                </Chip>
+              )
+            })}
+          </div>
+        )}
 
         <p className="result-line" aria-live="polite">
           {entries.length ? (

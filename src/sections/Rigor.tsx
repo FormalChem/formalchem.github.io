@@ -40,18 +40,61 @@ export function Rigor() {
   const depthTotal = depthCounts
     ? DEPTH_ORDER.reduce((sum, key) => sum + (depthCounts[key] ?? 0), 0)
     : 0
-  const fingerprints = DATA.statement_fingerprints
-  const expertReview = DATA.expert_review
+  const rawFingerprints = DATA.statement_fingerprints
+  const fingerprints =
+    rawFingerprints &&
+    typeof rawFingerprints === "object" &&
+    typeof rawFingerprints.count === "number" &&
+    Number.isFinite(rawFingerprints.count) &&
+    rawFingerprints.count > 0 &&
+    typeof rawFingerprints.format === "string" &&
+    rawFingerprints.format.length > 0
+      ? rawFingerprints
+      : null
+  const rawExpert = DATA.expert_review as
+    | { total_targets?: unknown; reviewed?: unknown; queued?: unknown; assigned?: unknown }
+    | undefined
+  const isNonNegative = (v: unknown): v is number =>
+    typeof v === "number" && Number.isFinite(v) && v >= 0
+  const expertReview =
+    rawExpert &&
+    typeof rawExpert === "object" &&
+    typeof rawExpert.total_targets === "number" &&
+    Number.isFinite(rawExpert.total_targets) &&
+    rawExpert.total_targets > 0 &&
+    isNonNegative(rawExpert.reviewed) &&
+    isNonNegative(rawExpert.queued)
+      ? {
+          total_targets: rawExpert.total_targets,
+          reviewed: rawExpert.reviewed,
+          queued: rawExpert.queued,
+          assigned: isNonNegative(rawExpert.assigned) ? rawExpert.assigned : 0,
+        }
+      : null
   const auditedEntries = DATA.entries.filter((e) => Boolean(e.semantic_audit)).length
   const schemaV2Count = DATA.entries.filter(
     (e) => e.semantic_audit?.audit_schema_version === 2,
   ).length
-  const hasEvidence = Boolean(
-    (depthCounts && depthTotal > 0) ||
-      fingerprints ||
-      expertReview ||
-      schemaV2Count > 0,
-  )
+  const showDepth = Boolean(depthCounts && depthTotal > 0)
+  const showFingerprints = Boolean(fingerprints)
+  const showSchemaV2 = schemaV2Count > 0
+  const showExpertReview = Boolean(expertReview)
+  const hasEvidence = showDepth || showFingerprints || showSchemaV2 || showExpertReview
+  const evidenceParts: string[] = []
+  if (showDepth) evidenceParts.push(t("rigor.evidence.pDepth"))
+  if (showFingerprints) evidenceParts.push(t("rigor.evidence.pFingerprints"))
+  if (showSchemaV2) evidenceParts.push(t("rigor.evidence.pSchemaV2"))
+  if (showExpertReview) evidenceParts.push(t("rigor.evidence.pExpert"))
+  const evidenceIntro = evidenceParts.length
+    ? t("rigor.evidence.pLead") +
+      (lang === "zh"
+        ? evidenceParts.length === 1
+          ? evidenceParts[0]
+          : `${evidenceParts.slice(0, -1).join("、")}以及${evidenceParts[evidenceParts.length - 1]}`
+        : evidenceParts.length === 1
+          ? evidenceParts[0]
+          : `${evidenceParts.slice(0, -1).join(", ")} and ${evidenceParts[evidenceParts.length - 1]}`)
+    : ""
 
   return (
     <section className="wrap section" id="standards">
@@ -310,12 +353,14 @@ export function Rigor() {
         <div className="premise-audit evidence-audit">
           <div className="audit-head">
             <h3>{t("rigor.evidence.h3")}</h3>
-            <p>
-              <Rich text={t("rigor.evidence.p")} />
-            </p>
+            {evidenceIntro && (
+              <p>
+                <Rich text={evidenceIntro} />
+              </p>
+            )}
           </div>
 
-          {depthCounts && depthTotal > 0 && (
+          {showDepth && depthCounts && (
             <div className="depth-panel">
               <h4 className="evidence-subhead">{t("rigor.depth.h4")}</h4>
               <p className="evidence-note">
@@ -341,7 +386,7 @@ export function Rigor() {
             </div>
           )}
 
-          {(fingerprints || schemaV2Count > 0 || expertReview) && (
+          {(showFingerprints || showSchemaV2 || showExpertReview) && (
             <dl className="audit-metrics evidence-metrics">
               {fingerprints && (
                 <div className="audit-metric">
@@ -359,7 +404,7 @@ export function Rigor() {
                 </div>
               )}
 
-              {schemaV2Count > 0 && (
+              {showSchemaV2 && (
                 <div className="audit-metric">
                   <dt>{t("rigor.evidence.schemaV2")}</dt>
                   <dd>
