@@ -33,6 +33,44 @@ except ModuleNotFoundError:  # pragma: no cover - Python 3.10 fallback
 
 _YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
+
+class _UniqueKeyLoader(_YAML_LOADER):
+    def construct_mapping(self, node, deep=False):
+        mapping = super().construct_mapping(node, deep=deep)
+        if len(mapping) != len(node.value):
+            raise yaml.YAMLError(f"Duplicate mapping key near {node.start_mark}")
+        return mapping
+
+
+def _unique_json_object(pairs: list[tuple]) -> dict:
+    mapping = dict(pairs)
+    if len(mapping) != len(pairs):
+        raise ValueError("Duplicate JSON key")
+    return mapping
+
+
+def _load_evidence(path: Path, *, as_json: bool = False) -> dict:
+    try:
+        text = path.read_text(encoding="utf-8")
+        if as_json:
+            doc = json.loads(text, object_pairs_hook=_unique_json_object)
+        else:
+            doc = yaml.load(text, Loader=_UniqueKeyLoader)
+    except (ValueError, yaml.YAMLError) as exc:
+        raise RuntimeError(f"Invalid evidence file {path}: {exc}") from exc
+    if not isinstance(doc, dict) or type(doc.get("schema_version")) is not int or doc["schema_version"] != 1:
+        raise RuntimeError(f"{path}: expected schema_version 1")
+    return doc
+
+
+def _nonempty(value: object) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _valid_caveats(value: object) -> bool:
+    return isinstance(value, list) and all(_nonempty(item) for item in value)
+
+
 BASE = Path(__file__).resolve().parent          # site root = this repository
 SRC = BASE.parent                                # library checkout, overridden by --source
 REPO_URL = "https://github.com/FormalChem/FormalChem"
@@ -1687,6 +1725,15 @@ _AUDIT_SHA_RE = re.compile(r"^[0-9a-f]{7,40}$")
 _RESEARCH_MIGRATION = "SA-MIGRATION-RESEARCH-v1"
 _RESEARCH_SOURCE = "0839c4c5d7c4f2a8b8de4ff043fd7e34eef76fc5"
 _RESEARCH_PREFIXES = ("Papers/", "Conjectures/", "ComparatorChallenges/")
+_V051_SOURCE = "94e9ea7b45c7aa2481ddd4020a1e8368aaa4a05a"
+_LINEAGE_ANCHORS = {
+    "v05_base_commit": "2bba3ddb9f57c41160c17241b1bb4ba2137c9399",
+    "pre_v05_blocks": 319,
+    "research_base_commit": _RESEARCH_SOURCE,
+    "pre_research_blocks": 793,
+    "transferred_entry_count": 31,
+    "v051_base_commit": _V051_SOURCE,
+}
 _AUDIT_VERDICT_SEVERITY: dict[str, int] = {
     "verified_faithful": 0,
     "verified_with_caveats": 1,
@@ -1745,6 +1792,29 @@ def _proved_decls_at_commit(repo_src: Path, commit_sha: str) -> dict[str, frozen
 
 
 _YAML_FENCE_RE = re.compile(r"```(?:yaml|yml)\s*\n(.*?)\n```", flags=re.S | re.I)
+
+
+def _check_lineage(src: Path) -> None:
+    path = src / "catalog" / "lineage.yaml"
+    if not path.exists():
+        return
+    doc = _load_evidence(path)
+    # Read the count from the immutable ledger. It is never a schema cutoff.
+    frozen = git(src, "show", f"{_V051_SOURCE}:docs/SEMANTIC_AUDIT.md")
+    count = len(_YAML_FENCE_RE.findall(frozen))
+    if not count:
+        raise RuntimeError(f"{path}: cannot read frozen v0.5.1 audit ledger")
+    expected = {**_LINEAGE_ANCHORS, "v051_frozen_blocks": count}
+    anchors = doc.get("anchors")
+    if not isinstance(anchors, dict) or anchors.keys() != expected.keys():
+        raise RuntimeError(f"{path}: invalid lineage anchor keys")
+    for key, value in expected.items():
+        if type(anchors[key]) is not type(value) or anchors[key] != value:
+            raise RuntimeError(f"{path}: inconsistent anchor {key}")
+    repos = doc.get("repositories")
+    research = repos.get("research") if isinstance(repos, dict) else None
+    if not isinstance(research, dict) or research.get("prefixes") != list(_RESEARCH_PREFIXES):
+        raise RuntimeError(f"{path}: inconsistent repositories.research.prefixes")
 
 
 def _assert_commits_ancestors_of(
@@ -1842,7 +1912,7 @@ def _parse_audit_yaml_records(text: str, repo_src: Path) -> dict | None:
     by_record_id: dict[str, dict] = {}
     for raw_block in yaml_blocks:
         try:
-            rec = yaml.load(raw_block, Loader=_YAML_LOADER)
+            rec = yaml.load(raw_block, Loader=_UniqueKeyLoader)
         except yaml.YAMLError:
             return None
         if not isinstance(rec, dict):
@@ -1971,6 +2041,28 @@ def _parse_audit_yaml_records(text: str, repo_src: Path) -> dict | None:
         rec_id = str(rec["record_id"]).strip()
         cls = record_classes[rec_id]
         audit_kind = rec.get("audit_kind")
+        status = str(rec.get("derived_status") or "").strip().lower()
+        verdict = str(rec.get("verdict") or "").strip()
+        raw_commit = rec.get("audited_commit")
+        rec_commit = raw_commit.strip().lower() if isinstance(raw_commit, str) else ""
+        has_provenance = "provenance" in rec
+        if "caveats" in rec:
+            caveats = rec["caveats"]
+            if not _valid_caveats(caveats):
+                return None
+            if status != "stale" and verdict == "verified_faithful" and caveats:
+                return None
+            if verdict == "verified_with_caveats" and not caveats:
+                return None
+        if has_provenance:
+            provenance = rec["provenance"]
+            if (
+                "caveats" not in rec or not isinstance(provenance, dict)
+                or provenance.get("independent_of_author") is not True
+                or not _AUDIT_SHA_RE.fullmatch(rec_commit)
+                or provenance.get("review_commit") != rec_commit
+            ):
+                return None
         if cls == "migration":
             if rec_id == _RESEARCH_MIGRATION:
                 active_commits.add(rec["source_commit"])
@@ -1988,13 +2080,8 @@ def _parse_audit_yaml_records(text: str, repo_src: Path) -> dict | None:
         # let an unsuperseded active record drop itself via self-reported status.
         if rec_id in superseded_ids:
             continue
-        status = str(rec.get("derived_status") or "").strip().lower()
         if status == "superseded":
             return None
-        raw_commit = rec.get("audited_commit")
-        if not isinstance(raw_commit, str):
-            return None
-        rec_commit = raw_commit.strip().lower()
         if not _AUDIT_SHA_RE.fullmatch(rec_commit):
             return None
         active_commits.add(rec_commit)
@@ -2019,7 +2106,6 @@ def _parse_audit_yaml_records(text: str, repo_src: Path) -> dict | None:
             if eid in seen_active_entries:
                 return None
             seen_active_entries.add(eid)
-            verdict = str(rec.get("verdict") or "").strip()
             if status != "stale":
                 if verdict not in _VALID_AUDIT_VERDICTS:
                     return None
@@ -2048,6 +2134,8 @@ def _parse_audit_yaml_records(text: str, repo_src: Path) -> dict | None:
                     "audited_declarations_count": dcount,
                     "audited_declarations": decl_set,
                     "audited_commit": rec_commit,
+                    "audit_schema_version": 2 if has_provenance else 1,
+                    **{key: rec[key] for key in ("caveats", "provenance") if key in rec},
                 }
             )
         elif audit_kind == "infrastructure_module":
@@ -2831,6 +2919,19 @@ def _owned_audit_records(
     return owned
 
 
+def _attach_entry_audits(entries: list[dict], records: list[dict]) -> None:
+    """Only use validated, owner-partitioned records, never the combined history."""
+    by_id = {rec["entry_id"]: rec for rec in records}
+    fields = (
+        "record_id", "verdict", "derived_status", "audited_commit",
+        "audit_schema_version", "caveats", "provenance",
+    )
+    for entry in entries:
+        rec = by_id.get(entry["id"])
+        if entry["proved"] and rec is not None:
+            entry["semantic_audit"] = {key: rec[key] for key in fields if key in rec}
+
+
 def parse_semantic_audit(
     src: Path,
     *,
@@ -2843,8 +2944,9 @@ def parse_semantic_audit(
     chemlib_proved_ids: set[str] | None = None,
     platform_proved_ids: set[str] | None = None,
     old_to_new: dict[str, str] | None = None,
+    entries: list[dict] | None = None,
 ) -> dict | None:
-    """Parse single-repo or dual-repo semantic audit coverage summaries."""
+    """Parse coverage summaries and optionally annotate proved catalog entries."""
     fqn_map = old_to_new or {}
 
     def _norm_decls(decls: frozenset[str]) -> frozenset[str]:
@@ -2947,6 +3049,8 @@ def parse_semantic_audit(
                             f"SEMANTIC_AUDIT declarations for {eid!r} disagree with "
                             f"formalization.yaml at anchor commit {parsed['audited_commit']}"
                         )
+            if entries is not None:
+                _attach_entry_audits(entries, single_owned)
         return parsed
 
     if chemlib_src is None or not chemlib_repo_url or not chemlib_commit_sha:
@@ -3188,6 +3292,8 @@ def parse_semantic_audit(
         combined["baseline_total"] = (
             chemlib_audit["baseline_total"] + platform_audit["baseline_total"]
         )
+    if entries is not None:
+        _attach_entry_audits(entries, chemlib_yaml["catalog_entries"] + platform_owned_records)
     return combined
 
 
@@ -4365,6 +4471,122 @@ def verify_payload(
             )
 
 
+_DERIVATION_DEPTHS = (
+    "L0_mathematical_foundation", "L1_constitutive",
+    "L2_reduced_derivation", "L3_first_principles",
+)
+
+
+def _expert_review_summary(path: Path, proved_ids: dict[str, set[str]]) -> dict:
+    doc = _load_evidence(path)
+    counts = {"queued": 0, "assigned": 0, "reviewed": 0}
+    seen: set[str] = set()
+    for group, owner, repo in (
+        ("formalchem_targets", "formalchem", "FormalChem/FormalChem"),
+        ("upstream_chemlib_targets", "chemlib", "FormalChem/chemlib"),
+    ):
+        targets = doc.get(group)
+        if not isinstance(targets, list) or not targets:
+            raise RuntimeError(f"{path}: expected a nonempty list for {group}")
+        for target in targets:
+            if not isinstance(target, dict):
+                raise RuntimeError(f"{path}: invalid target in {group}")
+            eid = target.get("id")
+            if (
+                not isinstance(eid, str) or eid in seen or target.get("repo") != repo
+                or eid not in proved_ids.get(owner, set())
+            ):
+                raise RuntimeError(f"{path}: duplicate or invalid {group} target {eid!r}")
+            seen.add(eid)
+            status = target.get("status")
+            reviewer = target.get("reviewer")
+            commit = target.get("reviewed_commit")
+            verdict = target.get("verdict")
+            if (
+                not isinstance(status, str) or status not in counts
+                or not {"reviewer", "reviewed_commit", "verdict"} <= target.keys()
+                or (status == "queued" and reviewer is not None)
+                or (status != "queued" and not _nonempty(reviewer))
+                or (status != "reviewed" and (commit is not None or verdict is not None))
+                or (status == "reviewed" and (
+                    not isinstance(commit, str) or not _FULL_SHA_RE.fullmatch(commit)
+                    or not isinstance(verdict, str) or verdict not in _VALID_AUDIT_VERDICTS
+                ))
+            ):
+                raise RuntimeError(f"{path}: invalid review state for {eid}")
+            counts[status] += 1
+    return {"total_targets": len(seen), **counts}
+
+
+def _merge_local_evidence(src: Path, entries: list[dict], proved_ids: dict[str, set[str]]) -> dict:
+    """Attach FormalChem metadata and return optional public summary fields."""
+    summary: dict = {}
+    local = {
+        entry["id"]: entry for entry in entries
+        if entry["proved"] and entry.get("source_repo", "formalchem") == "formalchem"
+    }
+    metadata_path = src / "catalog" / "semantic_metadata.yaml"
+    fingerprint_path = src / "scripts" / "statement_fingerprints.json"
+    declarations = {
+        eid: {name for block in entry["declarations"] for name in block["declarations"]}
+        for eid, entry in local.items()
+    }
+    if metadata_path.exists():
+        metadata = _load_evidence(metadata_path).get("entries")
+        if not isinstance(metadata, dict) or metadata.keys() != local.keys():
+            raise RuntimeError(f"{metadata_path}: entries must match FormalChem proved IDs exactly")
+        counts = dict.fromkeys(_DERIVATION_DEPTHS, 0)
+        for eid, item in metadata.items():
+            if (
+                not isinstance(item, dict) or item.get("derivation_depth") not in _DERIVATION_DEPTHS
+                or not _nonempty(item.get("primary_theorem"))
+                or item["primary_theorem"] not in declarations[eid]
+                or not _nonempty(item.get("rationale")) or not _valid_caveats(item.get("caveats"))
+            ):
+                raise RuntimeError(f"{metadata_path}: invalid semantic metadata for {eid}")
+            counts[item["derivation_depth"]] += 1
+            for key in ("derivation_depth", "primary_theorem", "rationale", "caveats"):
+                local[eid][key] = item[key]
+        summary["derivation_depth_counts"] = counts
+
+    if fingerprint_path.exists():
+        doc = _load_evidence(fingerprint_path, as_json=True)
+        fingerprints = doc.get("fingerprints")
+        if not _nonempty(doc.get("format")) or not isinstance(fingerprints, dict):
+            raise RuntimeError(f"{fingerprint_path}: invalid format or fingerprints")
+        if fingerprints.keys() != {name for names in declarations.values() for name in names}:
+            raise RuntimeError(f"{fingerprint_path}: fingerprints must match FormalChem declarations exactly")
+        summary["statement_fingerprints"] = {"format": doc["format"], "count": len(fingerprints)}
+
+    queue_path = src / "catalog" / "expert_review_queue.yaml"
+    if queue_path.exists():
+        summary["expert_review"] = _expert_review_summary(queue_path, proved_ids)
+    return summary
+
+
+def _load_pde_summary(src: Path, path: Path) -> dict:
+    doc = _load_evidence(path, as_json=True)
+    if doc.get("repo") != "FormalChem/FormalChem-PDE":
+        raise RuntimeError(f"{path}: invalid PDE repo")
+    if type(doc.get("contracts_count")) is not int or doc["contracts_count"] <= 0:
+        raise RuntimeError(f"{path}: contracts_count must be a positive integer")
+    toolchain = (src / "lean-toolchain").read_text(encoding="utf-8").strip()
+    if not toolchain or doc.get("lean_toolchain") != toolchain:
+        raise RuntimeError(f"{path}: lean_toolchain differs from FormalChem")
+    manifest = json.loads((src / "lake-manifest.json").read_text(encoding="utf-8"),
+                          object_pairs_hook=_unique_json_object)
+    packages = manifest.get("packages") if isinstance(manifest, dict) else None
+    if not isinstance(packages, list):
+        raise RuntimeError(f"Invalid lake-manifest.json packages in {src}")
+    revs = [pkg.get("rev") for pkg in packages if isinstance(pkg, dict) and pkg.get("name") == "mathlib"]
+    if (
+        len(revs) != 1 or not isinstance(revs[0], str) or not _FULL_SHA_RE.fullmatch(revs[0])
+        or doc.get("mathlib_rev") != revs[0]
+    ):
+        raise RuntimeError(f"{path}: expected the unique FormalChem manifest mathlib_rev")
+    return doc
+
+
 def build_public_exports(
     catalog: dict, *, include_companion_papers: bool = PUBLISH_COMPANION_PAPERS
 ) -> tuple[dict, dict]:
@@ -4442,6 +4664,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=SRC,
                         help="checkout of the FormalChem library repository")
+    parser.add_argument("--pde-summary", type=Path,
+                        help="include a compatible FormalChem-PDE JSON summary in library-summary.json")
     parser.add_argument("--chemlib", type=Path, default=None,
                         help="checkout of the upstream FormalChem/chemlib repository "
                              "(used only for post-split dual-repo snapshots; ignored for pre-split)")
@@ -4535,6 +4759,9 @@ def main() -> None:
 
     if not args.allow_dirty:
         _assert_clean_tracked_worktree(src, "FormalChem")
+
+    _check_lineage(src)
+    pde_summary = _load_pde_summary(src, args.pde_summary) if args.pde_summary is not None else None
 
     repo_url = _normalize_https_repo_url(args.repo_url, "FormalChem")
     platform_full_sha, source_commit = _resolve_commit_sha(src, "FormalChem")
@@ -4689,9 +4916,13 @@ def main() -> None:
         chemlib_proved_ids=proved_ids.get("chemlib"),
         platform_proved_ids=proved_ids.get("formalchem"),
         old_to_new=old_to_new,
+        entries=catalog["entries"],
     )
     if semantic_audit is not None:
         catalog["semantic_audit"] = semantic_audit
+    evidence_summary = _merge_local_evidence(src, catalog["entries"], proved_ids)
+    if pde_summary is not None:
+        evidence_summary["companion_repos"] = {"formalchem_pde": pde_summary}
     catalog["examples"] = extract_featured_examples(
         src,
         catalog["entries"],
@@ -4756,6 +4987,7 @@ def main() -> None:
     summary_export, growth_export = build_public_exports(
         catalog, include_companion_papers=include_papers
     )
+    summary_export.update(evidence_summary)
     pub_summary_size = write_pretty(public_data_dir / "library-summary.json", summary_export)
     pub_growth_size = write_pretty(public_data_dir / "growth.json", growth_export)
 

@@ -22,6 +22,25 @@ export type Group = {
 
 export type Declaration = { module: string; declarations: string[] }
 
+export type DerivationDepth =
+  | "L0_mathematical_foundation"
+  | "L1_constitutive"
+  | "L2_reduced_derivation"
+  | "L3_first_principles"
+
+export interface EntrySemanticAudit {
+  record_id: string
+  verdict: string
+  derived_status: string
+  audited_commit: string
+  audit_schema_version?: 1 | 2
+  caveats?: string[]
+  provenance?: {
+    independent_of_author: true
+    review_commit: string
+  }
+}
+
 export type Entry = {
   id: string
   title: string
@@ -30,6 +49,11 @@ export type Entry = {
   kind: string
   tier?: string
   source_repo?: "chemlib" | "formalchem"
+  semantic_audit?: EntrySemanticAudit
+  derivation_depth?: DerivationDepth
+  primary_theorem?: string
+  rationale?: string
+  caveats?: string[]
   path: string
   status: string
   axioms: string | null
@@ -276,6 +300,21 @@ export type Payload = {
   source_commit: string
   source_commit_full?: string
   generated: string
+}
+
+export interface LibrarySummary {
+  derivation_depth_counts?: Record<DerivationDepth, number>
+  statement_fingerprints?: { format: string; count: number }
+  expert_review?: { total_targets: number; reviewed: number; queued: number; assigned: number }
+  companion_repos?: {
+    formalchem_pde?: {
+      schema_version: 1
+      repo: "FormalChem/FormalChem-PDE"
+      contracts_count: number
+      lean_toolchain: string
+      mathlib_rev: string
+    }
+  }
 }
 
 export type Lang = "en" | "zh"
