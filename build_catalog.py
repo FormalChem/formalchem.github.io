@@ -2267,7 +2267,10 @@ def _parse_semantic_audit_bulleted(
     declarations_audited: int | None = None
     seen_bullets: set[str] = set()
 
-    anchor_re = re.compile(r"^\-\s+\*\*Anchor commit[^*]*\*\*:\s*`([0-9a-f]{7,40})`", re.IGNORECASE)
+    anchor_re = re.compile(
+        r"^\-\s+\*\*(?:Latest\s+)?Anchor commit[^*]*\*\*:\s*`([0-9a-f]{7,40})`",
+        re.IGNORECASE,
+    )
     entries_re = re.compile(
         r"^\-\s+\*\*Catalog entries audited\*\*:\s*\*{0,2}([0-9,]+)\s*/\s*([0-9,]+)",
         re.IGNORECASE,
