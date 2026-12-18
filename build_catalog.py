@@ -1260,7 +1260,7 @@ def parse_conjectures(
     return items
 
 
-def load_open_tasks(src: Path) -> list[dict]:
+def load_open_tasks(src: Path, repo_url: str = REPO_URL) -> list[dict]:
     """Read FormalChem/roadmap/open_tasks.yaml; return [] when the file is absent."""
     path = src / "roadmap" / "open_tasks.yaml"
     if not path.is_file():
@@ -1299,9 +1299,12 @@ def load_open_tasks(src: Path) -> list[dict]:
         if tid in seen_ids:
             raise RuntimeError(f"{path}: duplicate open task id {tid!r}")
         seen_ids.add(tid)
-        claim_key = raw.get("claim_key")
-        if claim_key is not None and not isinstance(claim_key, str):
-            raise RuntimeError(f"{path}: claim_key must be a string for task {tid!r}")
+        issue_number = raw.get("issue_number")
+        if issue_number is not None:
+            if type(issue_number) is not int or issue_number <= 0:
+                raise RuntimeError(
+                    f"{path}: issue_number must be a positive integer for task {tid!r}"
+                )
         target_files = raw.get("target_files") or []
         labels = raw.get("labels") or []
         if isinstance(target_files, str):
@@ -1315,19 +1318,20 @@ def load_open_tasks(src: Path) -> list[dict]:
         for key in ("difficulty", "acceptance_command", "suggested_body"):
             if key in raw and raw[key] is not None and not isinstance(raw[key], str):
                 raise RuntimeError(f"{path}: {key} must be a string for task {tid!r}")
-        tasks.append(
-            {
-                "id": tid,
-                "claim_key": str(claim_key or "").strip(),
-                "title": title.strip(),
-                "domain": domain.strip(),
-                "difficulty": str(raw.get("difficulty") or "").strip(),
-                "target_files": [x.strip() for x in target_files],
-                "acceptance_command": str(raw.get("acceptance_command") or "").strip(),
-                "labels": [x.strip() for x in labels],
-                "suggested_body": str(raw.get("suggested_body") or "").strip(),
-            }
-        )
+        task = {
+            "id": tid,
+            "title": title.strip(),
+            "domain": domain.strip(),
+            "difficulty": str(raw.get("difficulty") or "").strip(),
+            "target_files": [x.strip() for x in target_files],
+            "acceptance_command": str(raw.get("acceptance_command") or "").strip(),
+            "labels": [x.strip() for x in labels],
+            "suggested_body": str(raw.get("suggested_body") or "").strip(),
+        }
+        if issue_number is not None:
+            task["issue_number"] = issue_number
+            task["issue_url"] = f"{repo_url}/issues/{issue_number}"
+        tasks.append(task)
     return tasks
 
 
@@ -5241,7 +5245,7 @@ def main() -> None:
             catalog["stats"]["zenodo_dois"] = sum(
                 1 for e in all_paper_entries if e.get("paper_doi_url")
             )
-    catalog["open_tasks"] = load_open_tasks(src)
+    catalog["open_tasks"] = load_open_tasks(src, repo_url=repo_url)
     catalog["conjectures"] = (
         parse_conjectures(src, conj_zh, research_src=research_src)
         if include_conjectures

@@ -5,8 +5,6 @@ const RESEARCH_REPO =
   DATA.companion_repos?.formalchem_research?.repo_url ??
   "https://github.com/FormalChem/FormalChem-Research"
 const CHEMLIB_REPO = DATA.upstream_core?.repo ?? "https://github.com/FormalChem/chemlib"
-const WORKER_REPO = "https://github.com/FormalChem/FormalChemWorker"
-const CLAIMS_REPO = "https://github.com/FormalChem/formalchem-claims"
 const PLATFORM_LIB = DATA.library || "FormalChem"
 const CORE_LIB = DATA.upstream_core?.library || "Chemlib"
 const CORE_IMPORT_SCOPE = `Mathlib, ${CORE_LIB}, and ${PLATFORM_LIB}`
@@ -42,10 +40,12 @@ Objective: deliver one zero-\`sorry\` contribution that passes the repository's 
    roadmap/open_tasks.yaml, docs/GETTING_STARTED_TASKS.md, and the domain
    roadmaps under roadmap/. Open-cycle conjecture and paper targets live in
    ${RESEARCH_REPO} (lean/Conjectures/README.md).
-   The standalone worker CLI handles discovery and cooperative claims:
-   uv tool install git+${WORKER_REPO}
+   Open tasks TASK-01 through TASK-25 are tracked as GitHub Issues #102-#126
+   in ${REPO}. The built-in worker CLI (tools/worker in ${REPO}) handles
+   discovery and claims:
+   uv tool install "git+${REPO}.git#subdirectory=tools/worker"
    formalchem doctor
-   formalchem claim acquire author/tasks/task-01   # use the task's claim_key; cooperative lease in ${CLAIMS_REPO}
+   formalchem claim acquire TASK-01   # or comment on the task's GitHub Issue to claim it
    One target per pull request.
 
 3. Write the module in the owning repository.
@@ -81,7 +81,7 @@ bash scripts/build_all.sh   # build the platform library
 python3 -m pip install pyyaml
 python3 -B scripts/check_repo.py   # kernel audit must exit clean`
 
-export const WORKER_QUICKSTART = `uv tool install git+${WORKER_REPO}
+export const WORKER_QUICKSTART = `uv tool install "git+${REPO}.git#subdirectory=tools/worker"
 formalchem doctor
-formalchem claim acquire author/tasks/task-01   # pass the task's claim_key
+formalchem claim acquire TASK-01   # or comment on the task's GitHub Issue
 formalchem work --dry-run`

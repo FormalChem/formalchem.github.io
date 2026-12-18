@@ -77,12 +77,23 @@ export function Join() {
                       {task.difficulty && (
                         <span className="join-task-diff"> · {task.difficulty}</span>
                       )}
-                      {task.claim_key && (
-                        <span className="join-task-claim">
+                      {task.issue_url && (
+                        <a
+                          className="join-task-claim"
+                          href={task.issue_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
                           {" "}
-                          · <code>formalchem claim acquire {task.claim_key}</code>
-                        </span>
+                          · {t("join.tasks.claimOnGithub")}
+                          {task.issue_number ? ` #${task.issue_number}` : ""}{" "}
+                          <span aria-hidden="true">↗</span>
+                        </a>
                       )}
+                      <span className="join-task-claim">
+                        {" "}
+                        · <code>formalchem claim acquire {task.id}</code>
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -172,19 +183,11 @@ export function Join() {
               )}
               <a
                 className="resource-link"
-                href="https://github.com/FormalChem/FormalChemWorker"
+                href="https://github.com/FormalChem/FormalChem/tree/main/tools/worker"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 {t("join.links.worker")} <span aria-hidden="true">↗</span>
-              </a>
-              <a
-                className="resource-link"
-                href="https://github.com/FormalChem/formalchem-claims"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t("join.links.claims")} <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>

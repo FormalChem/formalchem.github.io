@@ -77,7 +77,8 @@ export type Entry = {
 
 export interface OpenTask {
   id: string
-  claim_key: string
+  issue_number?: number
+  issue_url?: string
   title: string
   domain: string
   difficulty: string
