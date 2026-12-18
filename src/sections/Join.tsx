@@ -77,6 +77,12 @@ export function Join() {
                       {task.difficulty && (
                         <span className="join-task-diff"> · {task.difficulty}</span>
                       )}
+                      {task.claim_key && (
+                        <span className="join-task-claim">
+                          {" "}
+                          · <code>formalchem claim acquire {task.claim_key}</code>
+                        </span>
+                      )}
                     </li>
                   ))}
                 </ul>

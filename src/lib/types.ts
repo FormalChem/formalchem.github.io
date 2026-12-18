@@ -77,6 +77,7 @@ export type Entry = {
 
 export interface OpenTask {
   id: string
+  claim_key: string
   title: string
   domain: string
   difficulty: string
@@ -175,6 +176,7 @@ export type Conjecture = {
   body_zh?: string
   claim?: string
   id?: string
+  source_repo?: "formalchem" | "formalchem-research"
 }
 
 export type ActivityItem = { date: string; sha: string; subject: string }
@@ -298,6 +300,7 @@ export type Payload = {
   package_name?: string
   alpha_library?: string
   upstream_core?: UpstreamCoreRepo
+  companion_repos?: LibrarySummary["companion_repos"]
   license: string
   lean: string
   toolchain: string

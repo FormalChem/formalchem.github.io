@@ -1205,13 +1205,16 @@ def parse_conjectures(
     research_src: Path | None = None,
 ) -> list[dict]:
     conj_zh = conj_zh or {}
-    candidates: list[Path] = []
+    candidates: list[tuple[Path, str]] = []
     if research_src is not None:
-        candidates.append(research_src / "lean" / "Conjectures" / "README.md")
-    candidates.append(src / "Conjectures" / "README.md")
-    readme = next((path for path in candidates if path.is_file()), None)
-    if readme is None:
+        candidates.append(
+            (research_src / "lean" / "Conjectures" / "README.md", "formalchem-research")
+        )
+    candidates.append((src / "Conjectures" / "README.md", "formalchem"))
+    selected = next(((path, repo) for path, repo in candidates if path.is_file()), None)
+    if selected is None:
         return []
+    readme, source_repo = selected
     text = readme.read_text(encoding="utf-8")
     items: list[dict] = []
     domain = ""
@@ -1243,6 +1246,7 @@ def parse_conjectures(
                 "domains": domains,
                 "label": (label or "candidate").strip(),
                 "body": re.sub(r"[`*]", "", body).strip(),
+                "source_repo": source_repo,
             }
             if zh.get("title"):
                 item["title_zh"] = zh["title"]
@@ -1295,6 +1299,9 @@ def load_open_tasks(src: Path) -> list[dict]:
         if tid in seen_ids:
             raise RuntimeError(f"{path}: duplicate open task id {tid!r}")
         seen_ids.add(tid)
+        claim_key = raw.get("claim_key")
+        if claim_key is not None and not isinstance(claim_key, str):
+            raise RuntimeError(f"{path}: claim_key must be a string for task {tid!r}")
         target_files = raw.get("target_files") or []
         labels = raw.get("labels") or []
         if isinstance(target_files, str):
@@ -1311,6 +1318,7 @@ def load_open_tasks(src: Path) -> list[dict]:
         tasks.append(
             {
                 "id": tid,
+                "claim_key": str(claim_key or "").strip(),
                 "title": title.strip(),
                 "domain": domain.strip(),
                 "difficulty": str(raw.get("difficulty") or "").strip(),
@@ -4981,14 +4989,17 @@ def main() -> None:
     parser.add_argument("--public-data-dir", type=Path, default=None,
                         help="output directory for public downloadable JSON files "
                              "(default: public/data when --out is default, else <out-dir>/public-data)")
-    parser.add_argument("--include-companion-papers", action="store_true",
+    parser.add_argument("--include-companion-papers",
+                        action=argparse.BooleanOptionalAction,
                         default=PUBLISH_COMPANION_PAPERS,
                         help="emit companion paper PDF/DOI/TeX metadata into portal payloads "
-                             "and public JSON exports (off by default)")
-    parser.add_argument("--include-open-conjectures", action="store_true",
+                             "and public JSON exports (on by default; disable with "
+                             "--no-include-companion-papers)")
+    parser.add_argument("--include-open-conjectures",
+                        action=argparse.BooleanOptionalAction,
                         default=PUBLISH_OPEN_CONJECTURES,
                         help="emit literature candidate open conjectures from Conjectures/README.md "
-                             "(off by default)")
+                             "(on by default; disable with --no-include-open-conjectures)")
     parser.add_argument("--detect-ci", action="store_true", default=False,
                         help="detect single-repo vs dual-repo topology for CI and print "
                              "dual_repo / chemlib_repo / chemlib_rev without building payloads")
