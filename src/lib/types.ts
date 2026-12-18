@@ -48,7 +48,7 @@ export type Entry = {
   domain: string
   kind: string
   tier?: string
-  source_repo?: "chemlib" | "formalchem"
+  source_repo?: "chemlib" | "formalchem" | "formalchem-research"
   semantic_audit?: EntrySemanticAudit
   derivation_depth?: DerivationDepth
   primary_theorem?: string
@@ -73,6 +73,33 @@ export type Entry = {
   derivation_url?: string
   suite_readme_url?: string
   suite_readme_zh_url?: string
+}
+
+export interface OpenTask {
+  id: string
+  claim_key: string
+  title: string
+  domain: string
+  difficulty: string
+  target_files: string[]
+  acceptance_command: string
+  labels: string[]
+  suggested_body: string
+}
+
+export interface ResearchCompanionSummary {
+  schema_version: 1
+  repo: "FormalChem/FormalChem-Research"
+  repo_url?: string
+  commit: string
+  commit_short?: string
+  entries_count: number
+  papers_count: number
+  conjectures_count: number
+  comparators_count: number
+  proved_count: number
+  statement_audited_count: number
+  declarations_count: number
 }
 
 export type Board = {
@@ -149,6 +176,7 @@ export type Conjecture = {
   body_zh?: string
   claim?: string
   id?: string
+  source_repo?: "formalchem" | "formalchem-research"
 }
 
 export type ActivityItem = { date: string; sha: string; subject: string }
@@ -272,6 +300,7 @@ export type Payload = {
   package_name?: string
   alpha_library?: string
   upstream_core?: UpstreamCoreRepo
+  companion_repos?: LibrarySummary["companion_repos"]
   license: string
   lean: string
   toolchain: string
@@ -283,6 +312,8 @@ export type Payload = {
   chemlib_assumption_ledger_zh_url?: string
   citation?: CitationMeta
   entries: Entry[]
+  research_entries?: Entry[]
+  open_tasks?: OpenTask[]
   domains: Domain[]
   groups: Group[]
   boards: Board[]
@@ -325,6 +356,7 @@ export interface LibrarySummary {
       lean_toolchain: string
       mathlib_rev: string
     }
+    formalchem_research?: ResearchCompanionSummary
   }
 }
 

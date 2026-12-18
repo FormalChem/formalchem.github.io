@@ -3,15 +3,23 @@ import type { Conjecture, Entry } from "./types"
 
 const REPO = DATA.repo
 
+export const RESEARCH_REPO =
+  DATA.companion_repos?.formalchem_research?.repo_url ??
+  "https://github.com/FormalChem/FormalChem-Research"
+
 /** A GitHub "new issue" URL that carries the target, its provenance and a plan. */
-function issueURL(title: string, body: string, labels?: string): string {
+function issueURL(title: string, body: string, labels?: string, repo: string = REPO): string {
   const query = new URLSearchParams({ title, body })
-  const base = `${REPO}/issues/new?${query.toString()}`
+  const base = `${repo}/issues/new?${query.toString()}`
   return labels ? `${base}&labels=${encodeURIComponent(labels)}` : base
 }
 
 /** Claim link for a catalog row that is not proved yet. */
-export function claimURL(entry: Pick<Entry, "id" | "title" | "kind" | "status" | "domain" | "path">): string {
+export function claimURL(
+  entry: Pick<Entry, "id" | "title" | "kind" | "status" | "domain" | "path">,
+  repo: string = REPO,
+): string {
+  const research = repo !== REPO
   const body = [
     "## Target",
     entry.title,
@@ -24,15 +32,18 @@ export function claimURL(entry: Pick<Entry, "id" | "title" | "kind" | "status" |
     "- [ ] Read the module or challenge statement in full",
     "- [ ] Write the Lean 4 statement with explicit `ModelAssumptions`",
     "- [ ] Run the kernel audit until clean",
-    "- [ ] Register in `formalization.yaml` and `STATEMENTS.md`",
+    research
+      ? "- [ ] Register in `registry/formalization.yaml`"
+      : "- [ ] Register in `formalization.yaml` and `docs/STATEMENTS.md`",
     "- [ ] Open a pull request",
   ].join("\n")
-  return issueURL(`Claim: ${entry.id}`, body)
+  return issueURL(`Claim: ${entry.id}`, body, undefined, repo)
 }
 
 /** Claim link for a conjecture, which carries its statement into the issue body. */
-export function conjectureURL(c: Conjecture): string {
+export function conjectureURL(c: Conjecture, repo: string = REPO): string {
   const domains = c.domains?.length ? c.domains : [c.domain]
+  const research = repo !== REPO
   const body = [
     "## Target",
     c.title,
@@ -46,8 +57,10 @@ export function conjectureURL(c: Conjecture): string {
     "## Plan",
     "- [ ] Draft the Lean 4 statement with explicit `ModelAssumptions`",
     "- [ ] Verify the open-problem status against the literature",
-    "- [ ] Register in `formalization.yaml` and `STATEMENTS.md`",
+    research
+      ? "- [ ] Register in `registry/formalization.yaml`"
+      : "- [ ] Register in `formalization.yaml` and `docs/STATEMENTS.md`",
     "- [ ] Open a pull request",
   ].join("\n")
-  return issueURL(`Claim: ${c.title}`, body, "conjecture")
+  return issueURL(`Claim: ${c.title}`, body, "conjecture", repo)
 }

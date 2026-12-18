@@ -1,7 +1,7 @@
 import * as React from "react"
 import { useLang, labelOf } from "../components/LangContext"
 import { DATA, SHOW_OPEN_CONJECTURES } from "../lib/data"
-import { claimURL, conjectureURL } from "../lib/issue"
+import { claimURL, conjectureURL, RESEARCH_REPO } from "../lib/issue"
 import { prose } from "../lib/tex"
 import type { Conjecture, Lang } from "../lib/types"
 
@@ -79,7 +79,8 @@ export function Conjectures() {
   // Open problems arrive from two places: the curated backlog in the library's
   // Conjectures/README.md, and statement-audited entries in formalization.yaml.
   // Proved conjectures are ground, not problems, and stay out of this section.
-  const fromCatalog: Card[] = DATA.entries
+  const allEntries = [...DATA.entries, ...(DATA.research_entries ?? [])]
+  const fromCatalog: Card[] = allEntries
     .filter((e) => e.board === "conjectures")
     .map((e) => ({
       title: e.title,
@@ -88,7 +89,7 @@ export function Conjectures() {
       body_zh: e.notes_zh,
       domains: [e.domain],
       label: e.status,
-      claim: claimURL(e),
+      claim: claimURL(e, e.source_repo === "formalchem-research" ? RESEARCH_REPO : undefined),
       id: e.id,
     }))
 
@@ -99,7 +100,10 @@ export function Conjectures() {
     body_zh: c.body_zh,
     domains: c.domains?.length ? c.domains : [c.domain],
     label: c.label,
-    claim: conjectureURL(c),
+    claim: conjectureURL(
+      c,
+      c.source_repo === "formalchem-research" ? RESEARCH_REPO : undefined,
+    ),
   }))
 
   // Two evidence levels, kept apart on purpose: a statement written in Lean and
