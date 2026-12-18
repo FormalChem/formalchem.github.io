@@ -38,6 +38,14 @@ jobs:
       - name: Install the one Python dependency
         run: python3 -m pip install pyyaml
 
+      - name: Check out the companion research archive
+        uses: actions/checkout@v4
+        with:
+          repository: FormalChem/FormalChem-Research
+          ref: main
+          path: formalchem-research-src
+          fetch-depth: 1
+
       - name: Detect single-repo vs dual-repo library topology
         id: detect
         run: python3 -B build_catalog.py --detect-ci --source _library --github-output "$GITHUB_OUTPUT"
@@ -54,9 +62,9 @@ jobs:
       - name: Build the catalog from formalization.yaml
         run: |
           if [ "${{ steps.detect.outputs.dual_repo }}" = "true" ]; then
-            python3 -B build_catalog.py --source _library --chemlib _chemlib --out src/data/catalog.json
+            python3 -B build_catalog.py --source _library --chemlib _chemlib --research formalchem-research-src --out src/data/catalog.json
           else
-            python3 -B build_catalog.py --source _library --out src/data/catalog.json
+            python3 -B build_catalog.py --source _library --research formalchem-research-src --out src/data/catalog.json
           fi
 
       - uses: actions/setup-node@v4
@@ -75,7 +83,9 @@ jobs:
           BASE_NORM="$(python3 -B -c "import os; s = os.environ.get('VITE_BASE_PATH', '').strip().strip('/'); print('/' if not s else f'/{s}/')")"
           if [ "$BASE_NORM" = "/" ]; then
             mkdir -p dist/website/data
-            cp dist/data/library-summary.json dist/data/growth.json dist/website/data/
+            for f in library-summary.json growth.json research-catalog.json open-tasks.json; do
+              if [ -f "dist/data/$f" ]; then cp "dist/data/$f" dist/website/data/; fi
+            done
           else
             rm -rf dist/website
           fi

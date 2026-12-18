@@ -79,7 +79,8 @@ export function Conjectures() {
   // Open problems arrive from two places: the curated backlog in the library's
   // Conjectures/README.md, and statement-audited entries in formalization.yaml.
   // Proved conjectures are ground, not problems, and stay out of this section.
-  const fromCatalog: Card[] = DATA.entries
+  const allEntries = [...DATA.entries, ...(DATA.research_entries ?? [])]
+  const fromCatalog: Card[] = allEntries
     .filter((e) => e.board === "conjectures")
     .map((e) => ({
       title: e.title,

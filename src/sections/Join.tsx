@@ -1,8 +1,8 @@
 import { Rich } from "../components/Rich"
 import { CopyButton } from "../components/CopyButton"
 import { useLang } from "../components/LangContext"
-import { AGENT_PROMPT, QUICKSTART } from "../lib/agentPrompt"
-import { DATA, gettingStartedUrl } from "../lib/data"
+import { AGENT_PROMPT, QUICKSTART, WORKER_QUICKSTART } from "../lib/agentPrompt"
+import { DATA, gettingStartedUrl, repoBlobUrl } from "../lib/data"
 
 const STEPS = [1, 2, 3, 4] as const
 
@@ -10,8 +10,15 @@ export function Join() {
   const { lang, t } = useLang()
   const gettingStartedHref = gettingStartedUrl(lang)
   const community = DATA.community_docs
+  const openTasks = DATA.open_tasks ?? []
+  const openTasksHref = repoBlobUrl("roadmap/open_tasks.yaml")
+  const coordinationHref = repoBlobUrl("COORDINATION.md")
   const hasGuideLinks = Boolean(
-    gettingStartedHref || community?.roadmap_dir_url || community?.rubrics_url,
+    gettingStartedHref ||
+      community?.roadmap_dir_url ||
+      community?.rubrics_url ||
+      coordinationHref ||
+      openTasksHref,
   )
 
   return (
@@ -43,6 +50,50 @@ export function Join() {
               <code>{AGENT_PROMPT}</code>
             </pre>
             <CopyButton variant="solid" value={AGENT_PROMPT} label={t("join.copyPrompt")} />
+          </div>
+        </div>
+
+        <div className="join-grid">
+          <div className="join-col">
+            <h3 className="col-title">{t("join.worker")}</h3>
+            <p className="fine">
+              <Rich text={t("join.workerNote")} />
+            </p>
+            <pre className="code">
+              <code>{WORKER_QUICKSTART}</code>
+            </pre>
+            <CopyButton variant="quiet" value={WORKER_QUICKSTART} label={t("join.copyCommands")} />
+          </div>
+
+          <div className="join-col">
+            <h3 className="col-title">{t("join.tasks.title", { n: openTasks.length })}</h3>
+            {openTasks.length > 0 ? (
+              <>
+                <ul className="join-tasks-list">
+                  {openTasks.slice(0, 6).map((task) => (
+                    <li key={task.id}>
+                      <span className="join-task-id">{task.id}</span>{" "}
+                      <span className="join-task-title">{task.title}</span>
+                      {task.difficulty && (
+                        <span className="join-task-diff"> · {task.difficulty}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+                {openTasksHref && (
+                  <a
+                    className="resource-link"
+                    href={openTasksHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t("join.tasks.more")} <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </>
+            ) : (
+              <p className="fine">{t("join.tasks.empty")}</p>
+            )}
           </div>
         </div>
 
@@ -93,6 +144,42 @@ export function Join() {
                   {t("join.links.rubrics")} <span aria-hidden="true">↗</span>
                 </a>
               )}
+              {coordinationHref && (
+                <a
+                  className="resource-link"
+                  href={coordinationHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t("join.links.coordination")} <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {openTasksHref && (
+                <a
+                  className="resource-link"
+                  href={openTasksHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t("join.links.openTasks")} <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              <a
+                className="resource-link"
+                href="https://github.com/FormalChem/FormalChemWorker"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t("join.links.worker")} <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                className="resource-link"
+                href="https://github.com/FormalChem/formalchem-claims"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t("join.links.claims")} <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         )}

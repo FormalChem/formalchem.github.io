@@ -8,12 +8,18 @@ export const DATA = raw as unknown as Payload
 /* Companion papers and formalized paper showcases stay hidden from the public
    portal until flagship manuscripts are ready for prominent display. Flip to
    true to re-enable #papers, nav/footer links, and inline PDF/DOI badges. */
-export const SHOW_COMPANION_PAPERS = false
+export const SHOW_COMPANION_PAPERS = true
 
 /* Open-conjecture showcase stays hidden until a strong set of Lean-stated,
    audited flagship open problems is ready. Flip to true (alongside
    --include-open-conjectures if desired) to re-enable #conjectures and nav. */
-export const SHOW_OPEN_CONJECTURES = false
+export const SHOW_OPEN_CONJECTURES = true
+
+export function repoBlobUrl(relPath: string): string | undefined {
+  const sha = DATA.source_commit_full
+  if (!sha) return undefined
+  return `${DATA.repo}/blob/${sha}/${relPath.replace(/^\/+/, "")}`
+}
 
 export function assumptionLedgerUrl(lang: Lang): string | undefined {
   return lang === "zh"
@@ -43,8 +49,12 @@ export function papersIndexUrl(lang: Lang): string | undefined {
     : (docs.papers_index_url ?? docs.papers_index_zh_url)
 }
 
+function paperEntries() {
+  return DATA.research_entries ?? DATA.entries
+}
+
 export function featuredPaperEntries() {
-  return DATA.entries
+  return paperEntries()
     .filter((e) => e.proved && Boolean(e.paper_pdf_url || e.paper_doi_url || e.derivation_url))
     .slice()
     .sort((a, b) => {
@@ -57,7 +67,7 @@ export function featuredPaperEntries() {
 }
 
 export function paperSuiteEntries() {
-  return DATA.entries
+  return paperEntries()
     .filter((e) => e.proved && e.kind === "paper")
     .slice()
     .sort((a, b) => {
@@ -75,6 +85,7 @@ export function hasOpenConjecturesContent(): boolean {
   if (!SHOW_OPEN_CONJECTURES) return false
   return (
     DATA.entries.some((e) => e.board === "conjectures") ||
+    (DATA.research_entries ?? []).some((e) => e.board === "conjectures") ||
     (DATA.conjectures?.length ?? 0) > 0
   )
 }
