@@ -1,0 +1,365 @@
+"""Research archives, axioms, conjectures, open tasks and activity."""
+
+from __future__ import annotations
+
+import re
+from collections import Counter
+from pathlib import Path
+
+import yaml
+
+from .config import (
+    PAPERS_RELEASE_TAG,
+    PAPER_PDF_ASSETS,
+    PAPER_ZENODO_DOIS,
+    PUBLISH_COMPANION_PAPERS,
+    REPO_URL,
+    _COMPANION_PAPER_ACTIVITY_RE,
+    board_of,
+)
+from .sources import _github_url, _normalize_https_repo_url, _resolve_commit_sha, git
+from .validation import _UniqueKeyLoader, _nonempty
+
+
+def undisclosed_axioms(core_src: Path, core_root: str) -> int:
+    """Axioms in the megatheorem registry that are still waiting to be discharged.
+
+    Fails closed (RuntimeError) if registry.yaml is missing, unreadable, invalid
+    YAML, not a mapping, or lacks a list-typed `megatheorems` field.
+    """
+    registry = core_src / core_root / "Megatheorems" / "registry.yaml"
+    if not registry.is_file():
+        raise RuntimeError(f"Missing required megatheorem registry: {registry}")
+    try:
+        data = yaml.safe_load(registry.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError) as exc:
+        raise RuntimeError(f"Unable to read/parse megatheorem registry {registry}: {exc}") from exc
+    if not isinstance(data, dict):
+        raise RuntimeError(f"Invalid megatheorem registry (expected mapping): {registry}")
+    items = data.get("megatheorems")
+    if not isinstance(items, list):
+        raise RuntimeError(
+            f"Invalid megatheorem registry (missing or non-list 'megatheorems'): {registry}"
+        )
+    pending = 0
+    for item in items:
+        if not isinstance(item, dict):
+            raise RuntimeError(
+                f"Invalid entry in megatheorem registry {registry}: expected mapping, got {type(item).__name__}"
+            )
+        state = str(item.get("discharge_status", item.get("status", ""))).lower()
+        if state not in {"discharged", "proved", "closed"}:
+            pending += 1
+    return pending
+
+
+def parse_conjectures(
+    src: Path,
+    conj_zh: dict | None = None,
+    research_src: Path | None = None,
+) -> list[dict]:
+    conj_zh = conj_zh or {}
+    candidates: list[tuple[Path, str]] = []
+    if research_src is not None:
+        candidates.append(
+            (research_src / "lean" / "Conjectures" / "README.md", "formalchem-research")
+        )
+    candidates.append((src / "Conjectures" / "README.md", "formalchem"))
+    selected = next(((path, repo) for path, repo in candidates if path.is_file()), None)
+    if selected is None:
+        return []
+    readme, source_repo = selected
+    text = readme.read_text(encoding="utf-8")
+    items: list[dict] = []
+    domain = ""
+    domains: list[str] = []
+    in_backlog = False
+    for line in text.splitlines():
+        if line.startswith("## "):
+            # The candidate backlog has been titled both "Candidate Conjecture
+            # Backlog" and "Backlog (`candidate`)"; match either so a heading
+            # rename in the library never silently empties this section.
+            in_backlog = "Backlog" in line or "Candidate Conjecture" in line
+            continue
+        if not in_backlog:
+            continue
+        heading = re.match(r"^###\s+(.*)$", line)
+        if heading:
+            raw = heading.group(1)
+            labels = re.findall(r"`([A-Za-z]+)`", raw)
+            domains = labels or [re.sub(r"`", "", raw).split("—")[0].strip()]
+            continue
+        bullet = re.match(r"^-\s+\*\*(.+?)\*\*\s*(?:\(`([^`]+)`\))?\s*:?\s*(.*)$", line)
+        if bullet:
+            title, label, body = bullet.groups()
+            clean_title = re.sub(r"[`*]", "", title).strip()
+            zh = conj_zh.get(clean_title) or {}
+            item = {
+                "title": clean_title,
+                "domain": domains[0],
+                "domains": domains,
+                "label": (label or "candidate").strip(),
+                "body": re.sub(r"[`*]", "", body).strip(),
+                "source_repo": source_repo,
+            }
+            if zh.get("title"):
+                item["title_zh"] = zh["title"]
+            if zh.get("body"):
+                item["body_zh"] = zh["body"]
+            items.append(item)
+            continue
+        # continuation lines of the previous bullet
+        if items and line.startswith("  ") and line.strip():
+            items[-1]["body"] = (items[-1]["body"] + " " + line.strip()).strip()
+    return items
+
+
+def load_open_tasks(src: Path, repo_url: str = REPO_URL) -> list[dict]:
+    """Read FormalChem/roadmap/open_tasks.yaml; return [] when the file is absent."""
+    path = src / "roadmap" / "open_tasks.yaml"
+    if not path.is_file():
+        return []
+    try:
+        doc = yaml.load(path.read_text(encoding="utf-8"), Loader=_UniqueKeyLoader)
+    except (OSError, yaml.YAMLError) as exc:
+        raise RuntimeError(f"Unable to read/parse open tasks {path}: {exc}") from exc
+    if doc is None:
+        return []
+    if isinstance(doc, list):
+        raw_tasks = doc
+    elif isinstance(doc, dict):
+        raw_tasks = None
+        for key in ("tasks", "open_tasks", "entries"):
+            if key in doc:
+                raw_tasks = doc[key]
+                break
+        if raw_tasks is None:
+            raise RuntimeError(f"{path}: expected a tasks list or a top-level list")
+    else:
+        raise RuntimeError(f"{path}: expected a mapping or list")
+    if not isinstance(raw_tasks, list):
+        raise RuntimeError(f"{path}: 'tasks' must be a list")
+    tasks: list[dict] = []
+    seen_ids: set[str] = set()
+    for raw in raw_tasks:
+        if not isinstance(raw, dict):
+            raise RuntimeError(f"{path}: task entries must be mappings")
+        tid = raw.get("id")
+        title = raw.get("title")
+        domain = raw.get("domain")
+        if not _nonempty(tid) or not _nonempty(title) or not _nonempty(domain):
+            raise RuntimeError(f"{path}: task requires non-empty id, title, and domain")
+        tid = tid.strip()
+        if tid in seen_ids:
+            raise RuntimeError(f"{path}: duplicate open task id {tid!r}")
+        seen_ids.add(tid)
+        issue_number = raw.get("issue_number")
+        if issue_number is not None:
+            if type(issue_number) is not int or issue_number <= 0:
+                raise RuntimeError(
+                    f"{path}: issue_number must be a positive integer for task {tid!r}"
+                )
+        target_files = raw.get("target_files") or []
+        labels = raw.get("labels") or []
+        if isinstance(target_files, str):
+            target_files = [target_files]
+        if isinstance(labels, str):
+            labels = [labels]
+        if not isinstance(target_files, list) or not all(isinstance(x, str) and x.strip() for x in target_files):
+            raise RuntimeError(f"{path}: invalid target_files for task {tid!r}")
+        if not isinstance(labels, list) or not all(isinstance(x, str) and x.strip() for x in labels):
+            raise RuntimeError(f"{path}: invalid labels for task {tid!r}")
+        for key in ("difficulty", "acceptance_command", "suggested_body"):
+            if key in raw and raw[key] is not None and not isinstance(raw[key], str):
+                raise RuntimeError(f"{path}: {key} must be a string for task {tid!r}")
+        task = {
+            "id": tid,
+            "title": title.strip(),
+            "domain": domain.strip(),
+            "difficulty": str(raw.get("difficulty") or "").strip(),
+            "target_files": [x.strip() for x in target_files],
+            "acceptance_command": str(raw.get("acceptance_command") or "").strip(),
+            "labels": [x.strip() for x in labels],
+            "suggested_body": str(raw.get("suggested_body") or "").strip(),
+        }
+        if issue_number is not None:
+            task["issue_number"] = issue_number
+            task["issue_url"] = f"{repo_url}/issues/{issue_number}"
+        tasks.append(task)
+    return tasks
+
+
+def load_research_archive(
+    research_src: Path,
+    research_repo_url: str,
+    entry_zh: dict | None = None,
+    include_companion_papers: bool = PUBLISH_COMPANION_PAPERS,
+) -> dict:
+    """Read FormalChem-Research/registry/formalization.yaml into a companion archive.
+
+    The audited core+platform catalog stays in catalog["entries"]; research entries
+    are kept separately so entry ownership and 528-entry accounting never collide.
+    """
+    entry_zh = entry_zh or {}
+    registry = research_src / "registry" / "formalization.yaml"
+    if not registry.is_file():
+        raise RuntimeError(f"Missing research registry at {registry}")
+    repo_url = _normalize_https_repo_url(research_repo_url, "FormalChem-Research")
+    full_sha, short_sha = _resolve_commit_sha(research_src, "FormalChem-Research")
+    try:
+        doc = yaml.load(registry.read_text(encoding="utf-8"), Loader=_UniqueKeyLoader)
+    except (OSError, yaml.YAMLError) as exc:
+        raise RuntimeError(f"Unable to read/parse research registry {registry}: {exc}") from exc
+    if not isinstance(doc, dict) or not isinstance(doc.get("entries"), list):
+        raise RuntimeError(f"{registry}: expected mapping with an entries list")
+
+    entries: list[dict] = []
+    seen_ids: set[str] = set()
+    matched_pdfs: set[str] = set()
+    matched_dois: set[str] = set()
+    for raw in doc["entries"]:
+        if not isinstance(raw, dict):
+            raise RuntimeError(f"{registry}: entries must be mappings")
+        for field in ("id", "title", "domain", "kind", "path", "status", "axioms"):
+            if not _nonempty(raw.get(field)):
+                raise RuntimeError(f"{registry}: entry missing non-empty {field!r}")
+        eid = raw["id"].strip()
+        if eid in seen_ids:
+            raise RuntimeError(f"{registry}: duplicate research entry id {eid!r}")
+        seen_ids.add(eid)
+
+        path = raw["path"].strip().rstrip("/")
+        proved = raw["status"] == "proved"
+        entry_fs = research_src / path
+        if proved and not entry_fs.exists():
+            raise RuntimeError(
+                f"Proved research entry {eid!r} path does not exist in {research_src}: {path}"
+            )
+        url_kind: str | None = None
+        if proved or entry_fs.exists():
+            url_kind = "tree" if entry_fs.is_dir() else "blob"
+
+        decls = []
+        count = 0
+        for block in raw.get("verified_declarations") or []:
+            if not isinstance(block, dict):
+                raise RuntimeError(f"{registry}: invalid verified_declarations block in {eid!r}")
+            names = list(block.get("declarations") or [])
+            count += len(names)
+            decls.append({"module": block.get("module", ""), "declarations": names})
+
+        zh = entry_zh.get(eid) or {}
+        record = {
+            "id": eid,
+            "title": raw["title"],
+            "domain": raw["domain"],
+            "kind": raw["kind"],
+            "source_repo": "formalchem-research",
+            "path": path,
+            "status": raw["status"],
+            "axioms": raw["axioms"],
+            "notes": raw.get("notes", ""),
+            "proved": proved,
+            "board": board_of(raw["kind"], raw["status"]),
+            "theorems": count if proved else 0,
+            "declarations": decls if proved else [],
+        }
+        if url_kind is not None:
+            record["url"] = _github_url(repo_url, full_sha, url_kind, path)
+        if zh.get("title"):
+            record["title_zh"] = zh["title"]
+        if zh.get("notes"):
+            record["notes_zh"] = zh["notes"]
+
+        if entry_fs.is_dir():
+            for field, filename in (
+                ("suite_readme_url", "README.md"),
+                ("suite_readme_zh_url", "README.zh-CN.md"),
+                ("derivation_url", "DERIVATION.md"),
+            ):
+                candidate = entry_fs / filename
+                if candidate.is_file():
+                    record[field] = _github_url(
+                        repo_url, full_sha, "blob", candidate.relative_to(research_src).as_posix()
+                    )
+
+        if include_companion_papers:
+            # PAPER_PDF_ASSETS / PAPER_ZENODO_DOIS are keyed on repository-relative
+            # suite paths (e.g. "Conjectures/Mohar"); research entries live under lean/.
+            norm_path = path[len("lean/"):] if path.startswith("lean/") else path
+            if proved and norm_path in PAPER_PDF_ASSETS and entry_fs.is_dir():
+                filename, pages = PAPER_PDF_ASSETS[norm_path]
+                record["paper_pdf_url"] = (
+                    f"{REPO_URL}/releases/download/{PAPERS_RELEASE_TAG}/{filename}"
+                )
+                record["paper_pages"] = pages
+                matched_pdfs.add(norm_path)
+            if proved and norm_path in PAPER_ZENODO_DOIS:
+                doi = PAPER_ZENODO_DOIS[norm_path]
+                record["paper_doi"] = doi
+                record["paper_doi_url"] = f"https://doi.org/{doi}"
+                matched_dois.add(norm_path)
+
+        entries.append(record)
+
+    if include_companion_papers:
+        missing_pdfs = sorted(set(PAPER_PDF_ASSETS) - matched_pdfs)
+        if missing_pdfs:
+            raise RuntimeError(
+                "PAPER_PDF_ASSETS entries did not match proved research suites: "
+                + ", ".join(missing_pdfs)
+            )
+        missing_dois = sorted(set(PAPER_ZENODO_DOIS) - matched_dois)
+        if missing_dois:
+            raise RuntimeError(
+                "PAPER_ZENODO_DOIS entries did not match proved research suites: "
+                + ", ".join(missing_dois)
+            )
+
+    kinds = Counter(e["kind"] for e in entries)
+    statuses = Counter(e["status"] for e in entries)
+    summary = {
+        "schema_version": 1,
+        "repo": "FormalChem/FormalChem-Research",
+        "repo_url": repo_url,
+        "commit": full_sha,
+        "commit_short": short_sha,
+        "entries_count": len(entries),
+        "papers_count": kinds.get("paper", 0),
+        "conjectures_count": kinds.get("conjecture", 0),
+        "comparators_count": kinds.get("comparator", 0),
+        "proved_count": statuses.get("proved", 0),
+        "statement_audited_count": statuses.get("statement_audited", 0),
+        "declarations_count": sum(e["theorems"] for e in entries),
+    }
+    return {
+        "entries": entries,
+        "summary": summary,
+        "commit": full_sha,
+        "commit_short": short_sha,
+        "repo_url": repo_url,
+    }
+
+
+def parse_activity(
+    src: Path,
+    limit: int = 8,
+    *,
+    include_companion_papers: bool = PUBLISH_COMPANION_PAPERS,
+) -> list[dict]:
+    # Merge commits say nothing a reader can use, and their subjects carry
+    # branch names and account handles. Only real changes belong in the feed.
+    fetch_limit = limit if include_companion_papers else max(limit * 5, 40)
+    raw = git(src, "log", "--no-merges", f"-{fetch_limit}", "--date=short",
+              "--pretty=format:%ad|%h|%s")
+    out = []
+    for line in raw.splitlines():
+        parts = line.split("|", 2)
+        if len(parts) == 3:
+            subject = parts[2]
+            if not include_companion_papers and _COMPANION_PAPER_ACTIVITY_RE.search(subject):
+                continue
+            out.append({"date": parts[0], "sha": parts[1], "subject": subject})
+            if len(out) >= limit:
+                break
+    return out
