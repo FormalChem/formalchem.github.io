@@ -1204,7 +1204,7 @@ export default function AtlasApp({ lang, base }: { lang: Lang; base: string }) {
       if (gi !== undefined) {
         const g = model.data.galaxies[gi]
         if (lang === "zh") {
-          return `${galaxyName(lang, g)} · ${g.entries} 条目 · ${formatInt(g.theorems)} 定理 · ${g.faithful} 忠实 / ${g.caveats} 附注意事项`
+          return `${galaxyName(lang, g)} · ${g.entries} 条目 · ${formatInt(g.theorems)} 定理 · 无附加限定 ${g.faithful} / 附适用边界 ${g.caveats}`
         }
         return `${galaxyName(lang, g)} · ${g.entries} entries · ${formatInt(g.theorems)} theorems · ${g.faithful} faithful / ${g.caveats} caveats`
       }
@@ -1703,7 +1703,7 @@ export default function AtlasApp({ lang, base }: { lang: Lang; base: string }) {
             ? `「${galaxyName(lang, g)}」是预留的基础设施星系，目前尚未登记正式条目。`
             : `${galaxyName(lang, g)} is a reserved infrastructure galaxy with no registered entries yet.`
           : lang === "zh"
-            ? `「${galaxyName(lang, g)}」星系包含 ${g.entries} 个化学主题与 ${formatInt(g.theorems)} 条已登记定理，其中 chemlib 上游稳定核 ${g.chemlib_entries} 个、FormalChem 领域平台 ${g.formalchem_entries} 个；双盲语义审计忠实通过 ${g.faithful} 个、附注意事项 ${g.caveats} 个；内部依赖 ${stats.internal} 条、跨学科依赖 ${stats.cross} 条。`
+            ? `「${galaxyName(lang, g)}」星系包含 ${g.entries} 个化学主题与 ${formatInt(g.theorems)} 条已登记定理，其中 chemlib 上游稳定核 ${g.chemlib_entries} 个、FormalChem 领域平台 ${g.formalchem_entries} 个；双盲语义审计全部通过（无附加限定 ${g.faithful} 个、附适用边界 ${g.caveats} 个）；内部依赖 ${stats.internal} 条、跨学科依赖 ${stats.cross} 条。`
             : `${galaxyName(lang, g)} holds ${g.entries} topics and ${formatInt(g.theorems)} registered theorems: ${g.chemlib_entries} chemlib core modules and ${g.formalchem_entries} FormalChem modules; ${g.faithful} faithful and ${g.caveats} with caveats under double-blind semantic audit; ${stats.internal} internal and ${stats.cross} cross-domain dependency edges.`
       return (
         <>

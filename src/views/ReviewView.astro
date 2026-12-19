@@ -44,8 +44,8 @@ const aiPolicyUrl = SITE.community_docs.ai_policy_url
 
 const expertSteps = zh
   ? [
-      "在下方浏览器中选择「人类专家待审队列」，展开条目查看已记录的 caveats、审计 schema 与审计 commit。",
-      "对照 Lean 源码与 SEMANTIC_AUDIT.md，核对形式化陈述、ModelAssumptions 边界与物理适用区间是否忠实。",
+      "在下方浏览器中选择「人类专家待审队列」，展开条目查看已记录的适用边界说明、审计 schema 与审计 commit。",
+      "对照 Lean 源码与 SEMANTIC_AUDIT.md，核对形式化陈述、ModelAssumptions 边界与物理适用区间是否准确对应原意。",
       "点击「提交专家复核意见（GitHub Issue 预填模板）」记录结论；维护者会在 catalog/expert_review_queue.yaml 中签署并更新状态。",
     ]
   : [
@@ -61,7 +61,7 @@ const expertSteps = zh
   title={zh ? "语义审计与专家复核 — FormalChem" : "Semantic review — FormalChem"}
   description={
     zh
-      ? `浏览 ${audit.catalog_total} 条已证条目的双盲语义审计结论：${audit.entries_passing}/${audit.catalog_total} 通过（${audit.verified_faithful} 忠实 / ${audit.verified_with_caveats} 附注意事项），以及 ${expert.total_targets} 条人类化学专家待审队列。`
+      ? `浏览 ${audit.catalog_total} 条已证条目的双盲语义审计结论：${audit.entries_passing}/${audit.catalog_total} 通过（${audit.verified_faithful} 无附加限定 / ${audit.verified_with_caveats} 附适用边界），以及 ${expert.total_targets} 条人类化学专家待审队列。`
       : `Browse the dual-blind semantic audit of all ${audit.catalog_total} proved entries: ${audit.entries_passing}/${audit.catalog_total} passing (${audit.verified_faithful} faithful / ${audit.verified_with_caveats} with caveats) and the ${expert.total_targets}-entry human expert review queue.`
   }
   activeNav="library"
@@ -72,7 +72,7 @@ const expertSteps = zh
       <h1>{zh ? "每条陈述都经过独立双盲语义审计，并开放人类专家复核。" : "Every statement passes an independent dual-blind semantic audit — and the human expert review queue is open."}</h1>
       <p class="lede">
         {zh
-          ? "Lean 内核只检查证明是否正确，语义审计再检查形式化陈述是否忠实于目标化学与物理。下方可检索全部已证条目的审计结论、注意事项与元信息。"
+          ? "Lean 内核只检查证明推导是否正确，语义审计进一步核对形式化陈述是否与目标化学和物理原意一致。下方可检索全部已证条目的审计结论、适用边界说明与元信息。"
           : "The Lean kernel checks that a proof is correct; semantic review checks that the formal statement is faithful to the intended chemistry and physics. Search every proved entry's verdict, caveats, and audit metadata below."}
       </p>
     </div>
@@ -86,7 +86,7 @@ const expertSteps = zh
         <div class="metric-value">{formatNumber(audit.entries_passing)}/{formatNumber(audit.catalog_total)}</div>
         <div class="metric-sub">
           {zh
-            ? `${formatNumber(audit.verified_faithful)} 忠实 · ${formatNumber(audit.verified_with_caveats)} 附注意事项 · ${formatNumber(audit.needs_revision)} 需修订 · ${formatNumber(audit.stale)} 过期`
+            ? `${formatNumber(audit.verified_faithful)} 无附加限定 · ${formatNumber(audit.verified_with_caveats)} 附适用边界 · ${formatNumber(audit.needs_revision)} 需修订 · ${formatNumber(audit.stale)} 过期`
             : `${formatNumber(audit.verified_faithful)} faithful · ${formatNumber(audit.verified_with_caveats)} with caveats · ${formatNumber(audit.needs_revision)} needs revision · ${formatNumber(audit.stale)} stale`}
         </div>
       </div>
@@ -137,8 +137,8 @@ const expertSteps = zh
           <tr>
             <th scope="col">{zh ? "来源仓库" : "Repository"}</th>
             <th scope="col" class="num">{zh ? "审计通过" : "Passing"}</th>
-            <th scope="col" class="num">{zh ? "忠实" : "Faithful"}</th>
-            <th scope="col" class="num">{zh ? "附注意事项" : "With caveats"}</th>
+            <th scope="col" class="num">{zh ? "无附加限定" : "Faithful"}</th>
+            <th scope="col" class="num">{zh ? "附适用边界" : "With caveats"}</th>
             <th scope="col" class="num">{zh ? "需修订 / 过期" : "Needs revision / stale"}</th>
             <th scope="col" class="num">{zh ? "已审计声明" : "Declarations"}</th>
             <th scope="col" class="num">{zh ? "审计记录" : "Records"}</th>

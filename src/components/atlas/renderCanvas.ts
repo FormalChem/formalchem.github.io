@@ -1142,7 +1142,7 @@ function drawTooltip(
     title = lang === "zh" ? g.label_zh || g.label : g.label
     subtitle =
       lang === "zh"
-        ? `${g.entries} 条目 · ${g.theorems} 定理 · ${g.faithful} 忠实 / ${g.caveats} 附注意事项`
+        ? `${g.entries} 条目 · ${g.theorems} 定理 · 无附加限定 ${g.faithful} / 附适用边界 ${g.caveats}`
         : `${g.entries} entries · ${g.theorems} theorems · ${g.faithful} faithful / ${g.caveats} caveats`
   } else if (hover.type === "node") {
     const n = data.nodes[hover.index]
@@ -1154,7 +1154,9 @@ function drawTooltip(
       `${n.theorems} ${at(lang, "hud.theorems")}`,
       verdictText(lang, n.verdict),
     ]
-    if (n.caveats_count > 0) parts.push(`${n.caveats_count} caveats`)
+    if (n.caveats_count > 0) {
+      parts.push(lang === "zh" ? `${n.caveats_count} 条适用边界` : `${n.caveats_count} caveats`)
+    }
     subtitle = parts.join(" · ")
   } else if (hover.type === "planet") {
     const host = data.nodes[hover.nodeIndex]

@@ -1832,6 +1832,7 @@ html[lang="zh-CN"] body {
   .paper-grid { grid-template-columns: 1fr; }
 }
 .paper-card {
+  scroll-margin-top: 76px;
   border: 1px solid var(--rule);
   border-radius: 8px;
   background: var(--sheet);
@@ -1840,6 +1841,9 @@ html[lang="zh-CN"] body {
   flex-direction: column;
   gap: .55rem;
   transition: border-color .16s ease, box-shadow .16s ease;
+}
+[data-archive-row] {
+  scroll-margin-top: 76px;
 }
 .paper-card:hover {
   border-color: var(--accent);

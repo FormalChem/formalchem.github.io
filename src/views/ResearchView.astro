@@ -463,6 +463,8 @@ const archiveCountTemplate = t(lang, "research.archive.count", {
         });
       });
 
+      var resetArchiveFilters = null;
+
       function fromHash() {
         var raw = (window.location.hash || "").slice(1);
         var hash = raw;
@@ -476,13 +478,16 @@ const archiveCountTemplate = t(lang, "research.archive.count", {
         if (hash.indexOf("paper-") === 0) {
           activateTab("papers", false);
           var paperEl = document.getElementById(hash);
-          if (paperEl && paperEl.scrollIntoView) paperEl.scrollIntoView({ block: "nearest" });
+          if (paperEl && paperEl.scrollIntoView) paperEl.scrollIntoView({ block: "start" });
           return;
         }
         if (hash.indexOf("archive-") === 0) {
           activateTab("archive", false);
           var archiveEl = document.getElementById(hash);
-          if (archiveEl && archiveEl.scrollIntoView) archiveEl.scrollIntoView({ block: "nearest" });
+          if (archiveEl && archiveEl.hidden && resetArchiveFilters) {
+            resetArchiveFilters();
+          }
+          if (archiveEl && archiveEl.scrollIntoView) archiveEl.scrollIntoView({ block: "start" });
         }
       }
       window.addEventListener("hashchange", fromHash);
@@ -550,6 +555,13 @@ const archiveCountTemplate = t(lang, "research.archive.count", {
             });
           });
         }
+        resetArchiveFilters = function () {
+          state.kind = "all";
+          state.status = "all";
+          setPills("data-archive-kind", "all");
+          setPills("data-archive-status", "all");
+          apply();
+        };
         bind("data-archive-kind", "kind");
         bind("data-archive-status", "status");
         apply();
