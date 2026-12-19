@@ -31,15 +31,35 @@
 })();
 </script>
 <style>
-  body { font-family: system-ui, -apple-system, sans-serif; margin: 4rem auto; max-width: 38rem; padding: 0 1.25rem; color: #1a2421; background: #faf8f5; line-height: 1.65; }
-  h1 { font-size: 1.5rem; margin: 0 0 0.75rem; color: #0e4f45; }
-  p { margin: 0.5rem 0; }
-  a { color: #0e4f45; font-weight: 500; }
+  :root { color-scheme: light dark; }
+  body { font-family: "Inter", system-ui, -apple-system, sans-serif; margin: 4rem auto; max-width: 40rem; padding: 0 1.25rem; color: #2f332e; background: #faf9f5; line-height: 1.65; }
+  h1 { font-family: "Newsreader", Georgia, "Songti SC", serif; font-weight: 500; font-size: 1.7rem; margin: 0 0 .5rem; color: #121417; }
+  p { margin: .5rem 0; }
+  a { color: #0e4f45; }
+  ul { list-style: none; padding: 0; margin: 1.25rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+  .rule { height: 1px; background: #ddd8cc; margin: 1.25rem 0; border: 0; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #d2d2c8; background: #101210; }
+    h1 { color: #ecebe3; }
+    a { color: #74c2ab; }
+    .rule { background: #2d322c; }
+  }
 </style>
 </head>
 <body>
-  <h1>FormalChem</h1>
+  <h1>Page not found · 未找到该页面</h1>
   <p>This page could not be found. The FormalChem portal is hosted at <a href="https://formalchem.github.io/">https://formalchem.github.io/</a>.</p>
   <p>未找到该页面。请访问 FormalChem 门户首页：<a href="https://formalchem.github.io/">https://formalchem.github.io/</a>。</p>
+  <hr class="rule">
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/zh/">首页</a></li>
+    <li><a href="/library/">Proof Library</a></li>
+    <li><a href="/zh/library/">证明库</a></li>
+    <li><a href="/research/">Research</a></li>
+    <li><a href="/tasks/">Tasks</a></li>
+    <li><a href="/verification/">Verification</a></li>
+    <li><a href="/about/">About</a></li>
+  </ul>
 </body>
 </html>

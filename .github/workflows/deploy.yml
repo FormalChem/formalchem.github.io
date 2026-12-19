@@ -9,8 +9,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -59,12 +57,12 @@ jobs:
           path: _chemlib
           fetch-depth: 0
 
-      - name: Build the catalog from formalization.yaml
+      - name: Build the catalog
         run: |
           if [ "${{ steps.detect.outputs.dual_repo }}" = "true" ]; then
-            python3 -B build_catalog.py --source _library --chemlib _chemlib --research formalchem-research-src --out src/data/catalog.json
+            python3 -B build_catalog.py --source _library --chemlib _chemlib --research formalchem-research-src --out src/data/site.json
           else
-            python3 -B build_catalog.py --source _library --research formalchem-research-src --out src/data/catalog.json
+            python3 -B build_catalog.py --source _library --research formalchem-research-src --out src/data/site.json
           fi
 
       - uses: actions/setup-node@v4
@@ -77,10 +75,13 @@ jobs:
 
       - name: Build the site
         env:
+          PORTAL_BASE_PATH: ${{ vars.PORTAL_BASE_PATH || (github.repository == 'FormalChem/website' && '/website/' || '/') }}
           VITE_BASE_PATH: ${{ vars.PORTAL_BASE_PATH || (github.repository == 'FormalChem/website' && '/website/' || '/') }}
         run: |
           npm run build
-          BASE_NORM="$(python3 -B -c "import os; s = os.environ.get('VITE_BASE_PATH', '').strip().strip('/'); print('/' if not s else f'/{s}/')")"
+          test ! -e dist/chemlib
+          test -f dist/data/library-summary.json -a -f dist/data/open-tasks.json -a -f dist/data/research-catalog.json -a -f dist/data/growth.json -a -f dist/data/entries-index.json
+          BASE_NORM="$(python3 -B -c "import os; s = os.environ.get('PORTAL_BASE_PATH', '').strip().strip('/'); print('/' if not s else f'/{s}/')")"
           if [ "$BASE_NORM" = "/" ]; then
             mkdir -p dist/website/data
             for f in library-summary.json growth.json research-catalog.json open-tasks.json; do
@@ -98,6 +99,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

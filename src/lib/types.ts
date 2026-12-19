@@ -1,3 +1,7 @@
+export type Lang = "en" | "zh"
+
+export type DomainKind = "scientific" | "infrastructure"
+
 export type Domain = {
   name: string
   label: string
@@ -5,7 +9,7 @@ export type Domain = {
   scope: string
   scope_zh: string
   monogram: string
-  kind: "scientific" | "infrastructure"
+  kind: DomainKind
   entries: number
   theorems: number
   state: "live" | "open"
@@ -20,7 +24,10 @@ export type Group = {
   live: number
 }
 
-export type Declaration = { module: string; declarations: string[] }
+export type DeclarationBlock = {
+  module: string
+  declarations: string[]
+}
 
 export type DerivationDepth =
   | "L0_mathematical_foundation"
@@ -28,17 +35,23 @@ export type DerivationDepth =
   | "L2_reduced_derivation"
   | "L3_first_principles"
 
-export interface EntrySemanticAudit {
+export type AuditVerdict = "verified_faithful" | "verified_with_caveats"
+
+export type AuditProvenance = {
+  independent_of_author?: boolean
+  review_commit?: string
+  backfilled_from_upstream_prose?: boolean
+  backfill_origin_commit?: string
+}
+
+export type EntrySemanticAudit = {
   record_id: string
-  verdict: string
+  verdict: AuditVerdict | string
   derived_status: string
   audited_commit: string
-  audit_schema_version?: 1 | 2
+  audit_schema_version?: number
   caveats?: string[]
-  provenance?: {
-    independent_of_author: true
-    review_commit: string
-  }
+  provenance?: AuditProvenance
 }
 
 export type Entry = {
@@ -47,13 +60,6 @@ export type Entry = {
   title_zh?: string
   domain: string
   kind: string
-  tier?: string
-  source_repo?: "chemlib" | "formalchem" | "formalchem-research"
-  semantic_audit?: EntrySemanticAudit
-  derivation_depth?: DerivationDepth
-  primary_theorem?: string
-  rationale?: string
-  caveats?: string[]
   path: string
   status: string
   axioms: string | null
@@ -62,12 +68,17 @@ export type Entry = {
   proved: boolean
   board: string
   theorems: number
-  declarations: Declaration[]
+  declarations: DeclarationBlock[]
   url?: string
+  source_repo: "chemlib" | "formalchem" | "formalchem-research" | string
+  semantic_audit?: EntrySemanticAudit
+  derivation_depth?: DerivationDepth | null
+  primary_theorem?: string
+  rationale?: string
+  caveats?: string[]
   paper_pdf_url?: string
   in_tree_pdf_url?: string
   paper_pages?: number
-  paper_tex_url?: string
   paper_doi?: string
   paper_doi_url?: string
   derivation_url?: string
@@ -75,10 +86,34 @@ export type Entry = {
   suite_readme_zh_url?: string
 }
 
-export interface OpenTask {
+export type ResearchEntry = {
   id: string
-  issue_number?: number
-  issue_url?: string
+  title: string
+  title_zh?: string
+  domain: string
+  kind: "paper" | "conjecture" | "comparator" | string
+  source_repo: string
+  path: string
+  status: string
+  axioms: string | null
+  notes: string
+  notes_zh?: string
+  proved: boolean
+  board: string
+  theorems: number
+  declarations: DeclarationBlock[]
+  url?: string
+  suite_readme_url?: string
+  suite_readme_zh_url?: string
+  paper_pdf_url?: string
+  paper_pages?: number
+  paper_doi?: string
+  paper_doi_url?: string
+  derivation_url?: string
+}
+
+export type OpenTask = {
+  id: string
   title: string
   domain: string
   difficulty: string
@@ -86,85 +121,8 @@ export interface OpenTask {
   acceptance_command: string
   labels: string[]
   suggested_body: string
-}
-
-export interface ResearchCompanionSummary {
-  schema_version: 1
-  repo: "FormalChem/FormalChem-Research"
-  repo_url?: string
-  commit: string
-  commit_short?: string
-  entries_count: number
-  papers_count: number
-  conjectures_count: number
-  comparators_count: number
-  proved_count: number
-  statement_audited_count: number
-  declarations_count: number
-}
-
-export type Board = {
-  id: string
-  group: "foundation" | "problems"
-  entries: number
-  theorems: number
-  domains: number
-}
-
-export type RoadmapTier = {
-  id: "tier1" | "tier2" | "tier3"
-  modules: [number, number] | null
-  theorems: [number, number] | null
-  per_domain: [number, number] | null
-  conjectures?: [number, number] | null
-  sources: string
-}
-
-export type CatalogRow = {
-  id: string
-  title: string
-  title_zh?: string
-  domain: string
-  layer: number | null
-  difficulty: string
-  target_path: string
-  reference: string
-  statements: number
-  prerequisites: number
-  derivation_depth?: DerivationDepth
-}
-
-/** The statements behind one target, loaded only when a reader opens the row.
- *  Shipped per language: statements.en.json and statements.zh.json carry the
- *  same shape, with the prose in English and Chinese respectively. */
-export type TargetStatements = {
-  key_theorems: string[]
-  scope_notes: string
-  prerequisites: string[]
-}
-
-export type CatalogDomain = {
-  name: string
-  label: string
-  label_zh: string
-  layer: number | null
-  layer_name: string
-  entries: number
-  url: string
-}
-
-export type CatalogLayer = {
-  layer: number
-  name: string
-  entries: number
-  domains: number
-}
-
-export type DomainCatalog = {
-  available: boolean
-  entries: CatalogRow[]
-  domains: CatalogDomain[]
-  layers: CatalogLayer[]
+  issue_number?: number
+  issue_url?: string
 }
 
 export type Conjecture = {
@@ -175,59 +133,70 @@ export type Conjecture = {
   label: string
   body: string
   body_zh?: string
-  claim?: string
-  id?: string
-  source_repo?: "formalchem" | "formalchem-research"
+  source_repo?: string
 }
 
-export type ActivityItem = { date: string; sha: string; subject: string }
+export type FeaturedExample = {
+  fqn: string
+  entry_title: string
+  entry_title_zh?: string
+  domain: string
+  module: string
+  file: string
+  line: number
+  url: string
+  signature: string
+  en: string
+  zh: string
+}
 
-export type Stats = {
-  theorems: number
+export type ActivityItem = {
+  date: string
+  sha: string
+  subject: string
+}
+
+export type GrowthPoint = {
+  date: string
+  commit: string
   entries: number
-  all_entries: number
+  theorems: number
   domains: number
-  scientific_domains: number
-  scientific_live: number
-  planned_scientific: number
-  paper_entries: number
-  companion_pdfs?: number
-  zenodo_dois?: number
-  extra_axioms: number
-  bricks: number
-  challenges: number
-  open_conjectures: number
 }
 
-export interface PremiseAudit {
+export type PremiseAudit = {
   structures: number
   witnessed: number
   modules: number
   data_structures: number
   prop_structures: number
   shared_base_migrations: number
-  shared_bases: string[]
   domains: number
+  shared_bases: string[]
 }
 
-export interface UpstreamCoreRepo {
-  repo: string
-  package_name: string
-  library: string
-  rev: string
-  commit: string
-  commit_full: string
-  entries: number
-  theorems: number
-}
-
-export interface SemanticAudit {
-  scope: "repository" | "tier0"
+export type SemanticAuditRepo = {
+  scope: string
   catalog_total: number
   entries_audited: number
   entries_passing: number
-  baseline_passing?: number
-  baseline_total?: number
+  verified_faithful: number
+  verified_with_caveats: number
+  needs_revision: number
+  stale: number
+  pending: number
+  declarations_audited: number
+  records_total: number
+  audited_commit: string
+  url: string
+  zh_url?: string
+}
+
+export type SemanticAudit = {
+  scope: string
+  catalog_total: number
+  entries_audited: number
+  entries_passing: number
   verified_faithful: number
   verified_with_caveats: number
   needs_revision: number
@@ -240,13 +209,21 @@ export interface SemanticAudit {
   zh_url?: string
   chemlib_url?: string
   chemlib_zh_url?: string
-  repos?: {
-    chemlib?: SemanticAudit
-    formalchem?: SemanticAudit
-  }
+  repos: Record<"chemlib" | "formalchem" | string, SemanticAuditRepo>
 }
 
-export interface CommunityDocs {
+export type UpstreamCore = {
+  repo: string
+  package_name: string
+  library: string
+  rev: string
+  commit: string
+  commit_full: string
+  entries: number
+  theorems: number
+}
+
+export type CommunityDocs = {
   start_url?: string
   contributing_url?: string
   citation_url?: string
@@ -254,111 +231,107 @@ export interface CommunityDocs {
   getting_started_zh_url?: string
   ai_policy_url?: string
   roadmap_url?: string
-  papers_index_url?: string
-  papers_index_zh_url?: string
   governance_url?: string
   decision_making_url?: string
+  papers_index_url?: string
+  papers_index_zh_url?: string
   roadmap_dir_url?: string
   rubrics_url?: string
 }
 
-export interface CitationMeta {
+export type CompanionResearch = {
+  schema_version: number
+  repo: string
+  repo_url: string
+  commit: string
+  commit_short: string
+  entries_count: number
+  papers_count: number
+  conjectures_count: number
+  comparators_count: number
+  proved_count: number
+  statement_audited_count: number
+  declarations_count: number
+}
+
+export type Citation = {
   title: string
   version: string
   date_released: string
   url: string
 }
 
-export interface FeaturedExample {
-  fqn: string
-  entry_title: string
-  entry_title_zh: string
-  domain: string
-  module: string
-  file: string
-  line: number
-  url: string
-  signature: string
-  en: string
-  zh: string
-  paper_pdf_url?: string
-  paper_doi_url?: string
-  derivation_url?: string
+export type Stats = {
+  theorems: number
+  entries: number
+  all_entries: number
+  domains: number
+  scientific_domains: number
+  scientific_live: number
+  planned_scientific: number
+  paper_entries: number
+  extra_axioms: number
+  bricks: number
+  challenges: number
+  open_conjectures: number
+  companion_pdfs?: number
+  zenodo_dois?: number
 }
 
-export interface GrowthPoint {
-  date: string
-  commit: string
+export type Board = {
+  id: string
+  group: string
   entries: number
   theorems: number
   domains: number
 }
 
-export type Payload = {
-  topology?: "single_repo" | "dual_repo"
+export type RoadmapTier = {
+  id: string
+  modules: number[] | null
+  theorems: number[] | null
+  per_domain: number[] | null
+  conjectures?: number[] | null
+  sources: string
+}
+
+export type SiteData = {
+  topology: string
   project: string
   library: string
-  package_name?: string
-  alpha_library?: string
-  upstream_core?: UpstreamCoreRepo
-  companion_repos?: LibrarySummary["companion_repos"]
+  package_name: string
   license: string
   lean: string
   toolchain: string
   repo: string
+  upstream_core: UpstreamCore
   papers_release_url?: string
   assumption_ledger_url?: string
   assumption_ledger_zh_url?: string
   chemlib_assumption_ledger_url?: string
-  chemlib_assumption_ledger_zh_url?: string
-  citation?: CitationMeta
+  library_roots: string[]
+  community_docs: CommunityDocs
   entries: Entry[]
-  research_entries?: Entry[]
-  open_tasks?: OpenTask[]
   domains: Domain[]
   groups: Group[]
   boards: Board[]
   roadmap: RoadmapTier[]
-  catalog: DomainCatalog
-  declarations: { name: string; short: string; module: string; entry: string; domain: string; kind: string }[]
+  catalog: { available: boolean; entries: unknown[]; domains: unknown[]; layers: unknown[] }
   stats: Stats
+  research_entries: ResearchEntry[]
+  open_tasks: OpenTask[]
   conjectures: Conjecture[]
   activity: ActivityItem[]
-  premise_audit?: PremiseAudit
-  semantic_audit?: SemanticAudit
-  derivation_depth_counts?: Record<DerivationDepth, number>
-  statement_fingerprints?: { format: string; count: number }
-  expert_review?: ExpertReview
-  community_docs?: CommunityDocs
-  library_roots?: string[]
-  examples?: FeaturedExample[]
-  growth?: GrowthPoint[]
+  citation: Citation
+  premise_audit: PremiseAudit
+  semantic_audit: SemanticAudit
+  derivation_depth_counts: Record<string, number>
+  statement_fingerprints: { format: string; count: number }
+  expert_review: { total_targets: number; queued: number; assigned: number; reviewed: number }
+  examples: FeaturedExample[]
+  growth: GrowthPoint[]
   source_commit: string
-  source_commit_full?: string
+  source_commit_full: string
   generated: string
+  companion_repos: { formalchem_research: CompanionResearch }
 }
-
-export interface ExpertReview {
-  total_targets: number
-  reviewed: number
-  queued: number
-  assigned: number
-}
-
-export interface LibrarySummary {
-  derivation_depth_counts?: Record<DerivationDepth, number>
-  statement_fingerprints?: { format: string; count: number }
-  expert_review?: ExpertReview
-  companion_repos?: {
-    formalchem_pde?: {
-      schema_version: 1
-      repo: "FormalChem/FormalChem-PDE"
-      contracts_count: number
-      lean_toolchain: string
-      mathlib_rev: string
-    }
-    formalchem_research?: ResearchCompanionSummary
-  }
-}
-
-export type Lang = "en" | "zh"

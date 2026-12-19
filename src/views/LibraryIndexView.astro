@@ -1,0 +1,68 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import LibraryExplorer from "../components/LibraryExplorer"
+import { DOMAINS, GROUPS } from "../lib/site"
+import { currentBase, domainPath, withBase } from "../lib/paths"
+import { t } from "../lib/glossary"
+import { formatNumber } from "../lib/format"
+import type { Lang } from "../lib/types"
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const base = currentBase()
+const path = lang === "zh" ? "zh/library/" : "library/"
+
+const explorerDomains = DOMAINS.map((d) => ({
+  name: d.name,
+  label: d.label,
+  label_zh: d.label_zh,
+  kind: d.kind,
+}))
+const explorerGroups = GROUPS.map((g) => ({ id: g.id, members: g.members }))
+---
+
+<BaseLayout
+  lang={lang}
+  path={path}
+  title={t(lang, "library.meta.title")}
+  description={t(lang, "library.meta.description")}
+  activeNav="library"
+>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="section-label">{t(lang, "library.kicker")}</p>
+      <h1>{t(lang, "library.h1")}</h1>
+      <p class="lede">{t(lang, "library.lede")}</p>
+    </div>
+  </div>
+
+  <section class="wrap section">
+    <p class="section-label">{t(lang, "library.domainsLabel")}</p>
+    <p class="muted small mb-2">{t(lang, "library.staticNote")}</p>
+    <ul class="link-list">
+      {
+        DOMAINS.map((d) => (
+          <li>
+            <a href={withBase(domainPath(lang, d.name), base)}>
+              {lang === "zh" ? d.label_zh : d.label}
+            </a>
+            <span class="muted small"> ({formatNumber(d.entries)})</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="wrap section">
+    <LibraryExplorer
+      client:load
+      lang={lang}
+      base={base}
+      domains={explorerDomains}
+      groups={explorerGroups}
+    />
+  </section>
+</BaseLayout>

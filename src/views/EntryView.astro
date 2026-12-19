@@ -1,0 +1,477 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import {
+  auditCaveats,
+  declarationCount,
+  domainLabel,
+  entryById,
+  semanticAuditUrl,
+} from "../lib/site"
+import { entryBibtex } from "../lib/bibtex"
+import { currentBase, domainPath, localePath, withBase } from "../lib/paths"
+import {
+  depthLabel,
+  repoLabel,
+  statusLabel,
+  t,
+  verdictLabel,
+} from "../lib/glossary"
+import { formatNumber, shortCommit } from "../lib/format"
+import type { Lang } from "../lib/types"
+
+interface Props {
+  lang: Lang
+  entryId: string
+}
+
+const { lang, entryId } = Astro.props
+const entry = entryById(entryId)
+if (!entry) throw new Error(`Unknown entry: ${entryId}`)
+
+const base = currentBase()
+const path = localePath(lang, `library/entry/${encodeURIComponent(entry.id)}/`)
+const homeHref = withBase(localePath(lang, ""), base)
+const libraryHref = withBase(localePath(lang, "library/"), base)
+const domainHref = withBase(domainPath(lang, entry.domain), base)
+const aboutHref = withBase(localePath(lang, "about/"), base)
+
+const title = lang === "zh" ? (entry.title_zh || entry.title) : entry.title
+const altTitle =
+  lang === "zh"
+    ? (entry.title_zh ? entry.title : undefined)
+    : entry.title_zh && entry.title_zh !== entry.title
+      ? entry.title_zh
+      : undefined
+const altLang = lang === "zh" ? "en" : "zh-CN"
+
+const audit = entry.semantic_audit
+const verdict = audit?.verdict
+const faithful = verdict === "verified_faithful"
+const caveats = auditCaveats(entry)
+const declCount = declarationCount(entry)
+const modules = entry.declarations.map((block) => block.module)
+const auditRegistry = semanticAuditUrl(
+  lang,
+  entry.source_repo === "chemlib" ? "chemlib" : "formalchem",
+)
+
+const canonicalUrl = new URL(
+  withBase(path, base),
+  Astro.site?.href ?? "https://formalchem.github.io/",
+).href
+const bibtex = entryBibtex(entry, canonicalUrl)
+
+const pdfUrl = entry.paper_pdf_url || entry.in_tree_pdf_url
+const hasCompanion = Boolean(
+  pdfUrl || entry.paper_doi_url || entry.derivation_url || entry.suite_readme_url || entry.suite_readme_zh_url,
+)
+const readmeUrl =
+  lang === "zh"
+    ? (entry.suite_readme_zh_url ?? entry.suite_readme_url)
+    : (entry.suite_readme_url ?? entry.suite_readme_zh_url)
+---
+
+<BaseLayout
+  lang={lang}
+  path={path}
+  title={t(lang, "entry.meta.title", { title })}
+  description={
+    lang === "zh"
+      ? `${entry.id}：${entry.title_zh || entry.title}。${entry.rationale || entry.title}`
+      : `${entry.id}: ${entry.title}. ${entry.rationale || entry.title}`
+  }
+  activeNav="library"
+>
+  <div class="entry-head" id={`entry-${entry.id}`}>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label={lang === "zh" ? "面包屑导航" : "Breadcrumb"}>
+        <a href={homeHref}>{t(lang, "entry.breadcrumbHome")}</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href={libraryHref}>{t(lang, "entry.breadcrumbLibrary")}</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href={domainHref}>{domainLabel(lang, entry.domain)}</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span aria-current="page">{entry.id}</span>
+      </nav>
+      <p class="section-label">{t(lang, "entry.kicker", { id: entry.id })}</p>
+      <h1>{title}</h1>
+      {altTitle && (
+        <p class="alt-title" lang={altLang} dir="auto">{altTitle}</p>
+      )}
+      <div class="badge-row">
+        <span class={entry.source_repo === "chemlib" ? "badge badge-accent" : "badge"}>
+          {repoLabel(entry.source_repo)}
+        </span>
+        <a class="badge" href={domainHref}>{domainLabel(lang, entry.domain)}</a>
+        {entry.derivation_depth && (
+          <span class="badge">{depthLabel(lang, entry.derivation_depth)}</span>
+        )}
+        {verdict && (
+          <span class={faithful ? "badge badge-accent" : "badge badge-amber"}>
+            {verdictLabel(lang, verdict)}
+          </span>
+        )}
+        <span class="badge">{statusLabel(lang, entry.status)}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap entry-layout">
+    <div class="entry-main">
+      {
+        entry.rationale && (
+          <section class="block">
+            <h2>{t(lang, "entry.rationale")}</h2>
+            <p>{entry.rationale}</p>
+          </section>
+        )
+      }
+
+      {
+        audit && (
+          <section
+            class={faithful ? "audit-card mb-2" : "audit-card is-caveats mb-2"}
+            aria-labelledby="audit-heading"
+          >
+            <h3 id="audit-heading">{t(lang, "entry.audit.title")}</h3>
+            <div class="badge-row">
+              <span class={faithful ? "badge badge-accent" : "badge badge-amber"}>
+                {verdictLabel(lang, audit.verdict)}
+              </span>
+              <span class="badge">{t(lang, "entry.audit.schemaVersion")} {audit.audit_schema_version ?? "—"}</span>
+            </div>
+            <dl class="meta-list mt-2">
+              <dt>{t(lang, "entry.audit.recordId")}</dt>
+              <dd><code>{audit.record_id}</code></dd>
+              <dt>{t(lang, "entry.audit.auditedCommit")}</dt>
+              <dd><code title={audit.audited_commit}>{audit.audited_commit}</code></dd>
+              <dt>{t(lang, "entry.audit.derivedStatus")}</dt>
+              <dd><code>{audit.derived_status}</code></dd>
+              {audit.provenance && (
+                <>
+                  <dt>{t(lang, "entry.audit.provenance")}</dt>
+                  <dd>
+                    <ul class="plain-list">
+                      {audit.provenance.independent_of_author !== undefined && (
+                        <li>
+                          {t(lang, "entry.audit.independent")}:{" "}
+                          {audit.provenance.independent_of_author
+                            ? t(lang, "entry.audit.yes")
+                            : t(lang, "entry.audit.no")}
+                        </li>
+                      )}
+                      {audit.provenance.review_commit && (
+                        <li>
+                          {t(lang, "entry.audit.reviewCommit")}:{" "}
+                          <code title={audit.provenance.review_commit}>
+                            {shortCommit(audit.provenance.review_commit)}
+                          </code>
+                        </li>
+                      )}
+                      {audit.provenance.backfilled_from_upstream_prose !== undefined && (
+                        <li>
+                          {t(lang, "entry.audit.backfilled")}:{" "}
+                          {audit.provenance.backfilled_from_upstream_prose
+                            ? t(lang, "entry.audit.yes")
+                            : t(lang, "entry.audit.no")}
+                        </li>
+                      )}
+                      {audit.provenance.backfill_origin_commit && (
+                        <li>
+                          <code title={audit.provenance.backfill_origin_commit}>
+                            {shortCommit(audit.provenance.backfill_origin_commit)}
+                          </code>
+                        </li>
+                      )}
+                    </ul>
+                  </dd>
+                </>
+              )}
+            </dl>
+            <div class="mt-2">
+              <div class="mono-label">{t(lang, "entry.audit.caveats")}</div>
+              {
+                caveats.length > 0 ? (
+                  <ul class="caveat-list">
+                    {caveats.map((caveat) => (
+                      <li>{caveat}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p class="small muted">{t(lang, "entry.audit.noCaveats")}</p>
+                )
+              }
+            </div>
+            {auditRegistry && (
+              <p class="small mt-2">
+                <a href={auditRegistry} target="_blank" rel="noopener noreferrer">
+                  {t(lang, "entry.audit.registry")} ↗
+                </a>
+              </p>
+            )}
+          </section>
+        )
+      }
+
+      {
+        hasCompanion && (
+          <section class="block">
+            <h2>{t(lang, "entry.companion.title")}</h2>
+            <ul class="link-list">
+              {pdfUrl && (
+                <li>
+                  <a href={pdfUrl} target="_blank" rel="noopener noreferrer">
+                    {entry.paper_pages
+                      ? t(lang, "entry.companion.pdf", { pages: entry.paper_pages })
+                      : t(lang, "entry.companion.pdfNoPages")} ↗
+                  </a>
+                </li>
+              )}
+              {entry.paper_doi_url && (
+                <li>
+                  <a href={entry.paper_doi_url} target="_blank" rel="noopener noreferrer">
+                    {t(lang, "entry.companion.doi", { doi: entry.paper_doi ?? entry.paper_doi_url })} ↗
+                  </a>
+                </li>
+              )}
+              {entry.derivation_url && (
+                <li>
+                  <a href={entry.derivation_url} target="_blank" rel="noopener noreferrer">
+                    {t(lang, "entry.companion.derivation")} ↗
+                  </a>
+                </li>
+              )}
+              {readmeUrl && (
+                <li>
+                  <a href={readmeUrl} target="_blank" rel="noopener noreferrer">
+                    {t(lang, "entry.companion.readme")} ↗
+                  </a>
+                </li>
+              )}
+            </ul>
+          </section>
+        )
+      }
+
+      <section
+        class="block"
+        data-decl-section
+        data-lang={lang}
+        data-domain={entry.domain}
+        data-total={declCount}
+        data-msg-load={t(lang, "entry.decl.load", { domain: domainLabel(lang, entry.domain) })}
+        data-msg-loading={t(lang, "entry.decl.loading")}
+        data-msg-loaded={t(lang, "entry.decl.loaded", { n: "__N__", total: "__TOTAL__" })}
+        data-msg-hide={t(lang, "entry.decl.hide")}
+        data-msg-missing={t(lang, "entry.decl.missing")}
+        data-msg-error={t(lang, "entry.decl.error")}
+      >
+        <h2>{t(lang, "entry.decl.h2", { n: formatNumber(declCount) })}</h2>
+        <p class="small muted">{t(lang, "entry.decl.p")}</p>
+        <div class="flex-wrap mt-1 mb-2">
+          <button type="button" class="btn" data-decl-load>
+            {t(lang, "entry.decl.load", { domain: domainLabel(lang, entry.domain) })}
+          </button>
+          <span class="decl-status" data-decl-status role="status" aria-live="polite"></span>
+        </div>
+        {
+          entry.declarations.map((block) => (
+            <div class="decl-module">
+              <h4>{block.module}</h4>
+              <ul class="decl-list">
+                {block.declarations.map((name) => (
+                  <li data-decl={name}>
+                    <code class="decl-name">{name}</code>
+                    <p class="decl-text" hidden></p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </section>
+    </div>
+
+    <aside class="entry-side">
+      <section class="block">
+        <h2>{t(lang, "entry.metadata")}</h2>
+        <dl class="meta-list">
+          <dt>{t(lang, "entry.id")}</dt>
+          <dd><code>{entry.id}</code></dd>
+          <dt>{t(lang, "entry.domain")}</dt>
+          <dd><a href={domainHref}>{domainLabel(lang, entry.domain)}</a></dd>
+          <dt>{t(lang, "entry.repo")}</dt>
+          <dd>{repoLabel(entry.source_repo)}</dd>
+          <dt>{t(lang, "entry.path")}</dt>
+          <dd>
+            <code>{entry.path}</code>
+            {entry.url && (
+              <>
+                <br />
+                <a href={entry.url} target="_blank" rel="noopener noreferrer">
+                  {t(lang, "entry.sourceLink")} ↗
+                </a>
+              </>
+            )}
+          </dd>
+          <dt>{t(lang, "entry.modules")}</dt>
+          <dd>
+            <ul class="plain-list">
+              {modules.map((mod) => (
+                <li><code>{mod}</code></li>
+              ))}
+            </ul>
+          </dd>
+          <dt>{t(lang, "entry.theorems")}</dt>
+          <dd>{formatNumber(entry.theorems)}</dd>
+          <dt>{t(lang, "entry.status")}</dt>
+          <dd>{statusLabel(lang, entry.status)}</dd>
+          <dt>{t(lang, "entry.axioms")}</dt>
+          <dd><code>{entry.axioms ?? "—"}</code></dd>
+          <dt>{t(lang, "entry.depth")}</dt>
+          <dd>{entry.derivation_depth ? depthLabel(lang, entry.derivation_depth) : "—"}</dd>
+          {entry.primary_theorem && (
+            <>
+              <dt>{t(lang, "entry.primaryTheorem")}</dt>
+              <dd><code>{entry.primary_theorem}</code></dd>
+            </>
+          )}
+          {entry.notes && (
+            <>
+              <dt>{t(lang, "entry.notes")}</dt>
+              <dd>{entry.notes}</dd>
+            </>
+          )}
+        </dl>
+      </section>
+
+      <section class="block" id="citation">
+        <h2>{t(lang, "entry.cite.title")}</h2>
+        <p class="small muted">{t(lang, "entry.cite.p")}</p>
+        <div class="mono-label mt-2">{t(lang, "entry.cite.anchor")}</div>
+        <p class="cite-permalink">
+          <a href={canonicalUrl}>{canonicalUrl}</a>
+        </p>
+        <p class="small muted">
+          <code>#entry-{entry.id}</code>
+        </p>
+        <div class="code-header mt-2">
+          <span class="mono-label">{t(lang, "entry.cite.bibtex")}</span>
+          <button
+            type="button"
+            class="btn btn-copy"
+            data-copy-target="entry-bibtex"
+            data-copied-label={t(lang, "entry.cite.copied")}
+          >
+            {t(lang, "entry.cite.copy")}
+          </button>
+        </div>
+        <pre class="code-block"><code id="entry-bibtex">{bibtex}</code></pre>
+        <p class="small mt-2">
+          <a href={`${aboutHref}#citation`}>{t(lang, "about.cite.h2")} →</a>
+        </p>
+      </section>
+
+      <p class="small">
+        <a href={domainHref}>← {t(lang, "entry.backToDomain", { domain: domainLabel(lang, entry.domain) })}</a>
+      </p>
+    </aside>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var section = document.querySelector("[data-decl-section]");
+      if (!section) return;
+      var button = section.querySelector("[data-decl-load]");
+      var status = section.querySelector("[data-decl-status]");
+      if (!button || !status) return;
+
+      var lang = section.getAttribute("data-lang") || "en";
+      var domain = section.getAttribute("data-domain") || "";
+      var total = Number(section.getAttribute("data-total") || "0");
+      var msgLoad = section.getAttribute("data-msg-load") || "Load statements";
+      var msgLoading = section.getAttribute("data-msg-loading") || "Loading…";
+      var msgLoaded = section.getAttribute("data-msg-loaded") || "Loaded";
+      var msgHide = section.getAttribute("data-msg-hide") || "Hide statements";
+      var msgMissing = section.getAttribute("data-msg-missing") || "";
+      var msgError = section.getAttribute("data-msg-error") || "Could not load statements.";
+
+      var root = document.documentElement;
+      var base = root.getAttribute("data-base") || "/";
+      if (base.slice(-1) !== "/") base += "/";
+
+      var items = Array.prototype.slice.call(section.querySelectorAll("[data-decl]"));
+      var loaded = false;
+      var visible = true;
+
+      function setTexts(texts) {
+        items.forEach(function (li, index) {
+          var p = li.querySelector(".decl-text");
+          if (!p) return;
+          p.textContent = texts[index];
+          p.hidden = false;
+        });
+      }
+
+      function toggle() {
+        visible = !visible;
+        items.forEach(function (li) {
+          var p = li.querySelector(".decl-text");
+          if (p) p.hidden = !visible;
+        });
+        button.textContent = visible ? msgHide : msgLoad;
+      }
+
+      button.addEventListener("click", function () {
+        if (loaded) {
+          toggle();
+          return;
+        }
+        button.disabled = true;
+        status.classList.remove("is-error");
+        status.textContent = msgLoading;
+        var url =
+          base + "data/declarations/" + encodeURIComponent(lang) + "/" + encodeURIComponent(domain) + ".json";
+        fetch(url)
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then(function (map) {
+            var found = 0;
+            var texts = items.map(function (li) {
+              var name = li.getAttribute("data-decl") || "";
+              var text = Object.prototype.hasOwnProperty.call(map, name) ? map[name] : null;
+              if (typeof text === "string" && text.length > 0) {
+                found += 1;
+                return text;
+              }
+              return msgMissing;
+            });
+            setTexts(texts);
+            items.forEach(function (li, index) {
+              var p = li.querySelector(".decl-text");
+              if (!p) return;
+              var name = li.getAttribute("data-decl") || "";
+              var has = Object.prototype.hasOwnProperty.call(map, name) && map[name];
+              p.classList.toggle("is-missing", !has);
+            });
+            loaded = true;
+            visible = true;
+            button.disabled = false;
+            button.textContent = msgHide;
+            status.textContent = msgLoaded
+              .split("__N__")
+              .join(String(found))
+              .split("__TOTAL__")
+              .join(String(total));
+          })
+          .catch(function () {
+            button.disabled = false;
+            status.classList.add("is-error");
+            status.textContent = msgError;
+          });
+      });
+    })();
+  </script>
+</BaseLayout>

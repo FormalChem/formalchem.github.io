@@ -1,0 +1,372 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import {
+  DOMAINS,
+  SITE,
+  assumptionLedgerUrl,
+  derivedStatusCounts,
+  domainStats,
+  schemaV2Count,
+  semanticAuditUrl,
+} from "../lib/site"
+import { currentBase, domainPath, localePath, withBase } from "../lib/paths"
+import { depthLabel, t } from "../lib/glossary"
+import { formatNumber, formatPercent, shortCommit } from "../lib/format"
+import type { Lang } from "../lib/types"
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const base = currentBase()
+const path = localePath(lang, "verification/")
+
+const audit = SITE.semantic_audit
+const repos = audit.repos
+const chemlibAudit = repos.chemlib
+const formalchemAudit = repos.formalchem
+const premise = SITE.premise_audit
+const expert = SITE.expert_review
+const fingerprints = SITE.statement_fingerprints
+
+const coveragePct = formatPercent(audit.entries_audited, audit.catalog_total)
+const witnessedPct = formatPercent(premise.witnessed, premise.structures)
+
+const depthKeys: Record<string, string> = {
+  L0: "L0_mathematical_foundation",
+  L1: "L1_constitutive",
+  L2: "L2_reduced_derivation",
+  L3: "L3_first_principles",
+}
+const depthRows = ["L0", "L1", "L2", "L3"].map((code) => {
+  const key = depthKeys[code]
+  const count = SITE.derivation_depth_counts[key] ?? 0
+  return { code, key, count }
+})
+const depthTotal = depthRows.reduce((sum, row) => sum + row.count, 0)
+
+const schemaV2 = schemaV2Count()
+const derived = derivedStatusCounts()
+const currentCount = derived.current ?? 0
+const freshCount = derived.fresh ?? 0
+
+const domainRows = DOMAINS.map((d) => ({ domain: d, stats: domainStats(d.name) }))
+
+const auditLinks = [
+  { label: "FormalChem — EN", href: semanticAuditUrl("en", "formalchem") },
+  { label: "FormalChem — 中文", href: semanticAuditUrl("zh", "formalchem") },
+  { label: `chemlib — EN`, href: semanticAuditUrl("en", "chemlib") },
+  { label: `chemlib — 中文`, href: semanticAuditUrl("zh", "chemlib") },
+].filter((item): item is { label: string; href: string } => Boolean(item.href))
+
+const ledgerLinks = [
+  { label: t("en", "verification.ledger.cta"), href: assumptionLedgerUrl("en", "formalchem") },
+  { label: t("zh", "verification.ledger.ctaZh"), href: assumptionLedgerUrl("zh", "formalchem") },
+  { label: t(lang, "verification.ledger.chemlibCta"), href: SITE.chemlib_assumption_ledger_url },
+].filter((item): item is { label: string; href: string } => Boolean(item.href))
+---
+
+<BaseLayout
+  lang={lang}
+  path={path}
+  title={t(lang, "verification.meta.title")}
+  description={t(lang, "verification.meta.description")}
+  activeNav="verification"
+>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="section-label">{t(lang, "verification.kicker")}</p>
+      <h1>{t(lang, "verification.h1")}</h1>
+      <p class="lede">{t(lang, "verification.lede")}</p>
+    </div>
+  </div>
+
+  <section class="wrap section" id="rules">
+    <p class="section-label">{t(lang, "verification.rules.kicker")}</p>
+    <div class="section-head">
+      <h2>{t(lang, "verification.rules.h2")}</h2>
+      <p>{t(lang, "verification.rules.p")}</p>
+    </div>
+    <div class="rule-grid">
+      {
+        [1, 2, 3, 4, 5, 6].map((n) => (
+          <article class="rule">
+            <h3>{t(lang, `rule.${n}.h`)}</h3>
+            <p>{t(lang, `rule.${n}.p`)}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap section" id="semantic-audit">
+    <p class="section-label">{t(lang, "verification.sem.kicker")}</p>
+    <div class="section-head">
+      <h2>{t(lang, "verification.sem.h2")}</h2>
+      <p>{t(lang, "verification.sem.p")}</p>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric">
+        <div class="metric-label">{t(lang, "verification.sem.coverage")}</div>
+        <div class="metric-value">{formatNumber(audit.entries_audited)}/{formatNumber(audit.catalog_total)}</div>
+        <div class="metric-sub">
+          {t(lang, "verification.sem.coverageSub", {
+            audited: formatNumber(audit.entries_audited),
+            total: formatNumber(audit.catalog_total),
+            pct: coveragePct,
+          })}
+        </div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">{t(lang, "verification.sem.passing")}</div>
+        <div class="metric-value">{formatNumber(audit.entries_passing)}/{formatNumber(audit.entries_audited)}</div>
+        <div class="metric-sub">
+          {t(lang, "verification.sem.passingSub", {
+            faithful: formatNumber(audit.verified_faithful),
+            caveats: formatNumber(audit.verified_with_caveats),
+            needs: formatNumber(audit.needs_revision),
+            stale: formatNumber(audit.stale),
+          })}
+        </div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">{t(lang, "verification.sem.decls")}</div>
+        <div class="metric-value">{formatNumber(audit.declarations_audited)}</div>
+        <div class="metric-sub">
+          {t(lang, "verification.sem.declsSub", { records: formatNumber(audit.records_total) })}
+        </div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">{t(lang, "verification.sem.snapshot")}</div>
+        <div class="metric-value">{formatNumber(audit.stale)}</div>
+        <div class="metric-sub">
+          {t(lang, "verification.sem.snapshotSub", {
+            stale: formatNumber(audit.stale),
+            pending: formatNumber(audit.pending),
+          })}
+        </div>
+      </div>
+    </div>
+
+    <div class="table-scroll mb-2">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">{t(lang, "verification.sem.col.repo")}</th>
+            <th scope="col" class="num">{t(lang, "verification.sem.col.audited")}</th>
+            <th scope="col" class="num">{t(lang, "verification.sem.col.faithful")}</th>
+            <th scope="col" class="num">{t(lang, "verification.sem.col.caveats")}</th>
+            <th scope="col" class="num">{t(lang, "verification.sem.col.needs")}</th>
+            <th scope="col" class="num">{t(lang, "verification.sem.col.stale")}</th>
+            <th scope="col" class="num">{t(lang, "verification.sem.col.declarations")}</th>
+            <th scope="col" class="num">{t(lang, "verification.sem.col.records")}</th>
+            <th scope="col">{t(lang, "verification.sem.col.commit")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>{t(lang, "verification.sem.chemlib", { rev: SITE.upstream_core.rev })}</code></td>
+            <td class="num">{formatNumber(chemlibAudit.entries_audited)}/{formatNumber(chemlibAudit.catalog_total)}</td>
+            <td class="num">{formatNumber(chemlibAudit.verified_faithful)}</td>
+            <td class="num">{formatNumber(chemlibAudit.verified_with_caveats)}</td>
+            <td class="num">{formatNumber(chemlibAudit.needs_revision)}</td>
+            <td class="num">{formatNumber(chemlibAudit.stale)}</td>
+            <td class="num">{formatNumber(chemlibAudit.declarations_audited)}</td>
+            <td class="num">{formatNumber(chemlibAudit.records_total)}</td>
+            <td><code title={chemlibAudit.audited_commit}>{shortCommit(chemlibAudit.audited_commit)}</code></td>
+          </tr>
+          <tr>
+            <td><code>{t(lang, "verification.sem.formalchem")}</code></td>
+            <td class="num">{formatNumber(formalchemAudit.entries_audited)}/{formatNumber(formalchemAudit.catalog_total)}</td>
+            <td class="num">{formatNumber(formalchemAudit.verified_faithful)}</td>
+            <td class="num">{formatNumber(formalchemAudit.verified_with_caveats)}</td>
+            <td class="num">{formatNumber(formalchemAudit.needs_revision)}</td>
+            <td class="num">{formatNumber(formalchemAudit.stale)}</td>
+            <td class="num">{formatNumber(formalchemAudit.declarations_audited)}</td>
+            <td class="num">{formatNumber(formalchemAudit.records_total)}</td>
+            <td><code title={formalchemAudit.audited_commit}>{shortCommit(formalchemAudit.audited_commit)}</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="small muted">
+      <span class="mono-label">{t(lang, "verification.sem.commit")}</span>{" "}
+      <code>{audit.audited_commit}</code>
+    </p>
+    <ul class="link-list mt-2">
+      {
+        auditLinks.map((link) => (
+          <li>
+            <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="wrap section" id="assumption-ledger">
+    <p class="section-label">{t(lang, "verification.ledger.kicker")}</p>
+    <div class="section-head">
+      <h2>{t(lang, "verification.ledger.h2")}</h2>
+      <p>{t(lang, "verification.ledger.p")}</p>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric">
+        <div class="metric-label">{t(lang, "verification.ledger.witnessed")}</div>
+        <div class="metric-value">{formatNumber(premise.witnessed)}/{formatNumber(premise.structures)}</div>
+        <div class="metric-sub">{witnessedPct}</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">{t(lang, "verification.ledger.modules")}</div>
+        <div class="metric-value">{formatNumber(premise.modules)}</div>
+        <div class="metric-sub">{t(lang, "verification.ledger.modulesSub", { domains: formatNumber(premise.domains) })}</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">{t(lang, "verification.ledger.split")}</div>
+        <div class="metric-value">
+          {t(lang, "verification.ledger.splitVal", {
+            data: formatNumber(premise.data_structures),
+            prop: formatNumber(premise.prop_structures),
+          })}
+        </div>
+        <div class="metric-sub">{t(lang, "verification.ledger.splitSub")}</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">{t(lang, "verification.ledger.shared")}</div>
+        <div class="metric-value">{formatNumber(premise.shared_base_migrations)}</div>
+        <div class="metric-sub">
+          {t(lang, "verification.ledger.sharedSub", { n: premise.shared_bases.length })}
+        </div>
+      </div>
+    </div>
+
+    <div class="flex-wrap mb-2">
+      <span class="mono-label">{t(lang, "verification.ledger.bases")}</span>
+      {premise.shared_bases.map((name) => <span class="badge">{name}</span>)}
+    </div>
+
+    <ul class="link-list mb-3">
+      {
+        ledgerLinks.map((link) => (
+          <li>
+            <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="table-scroll">
+      <table class="data-table">
+        <caption>{t(lang, "verification.ledger.domainTable")} — {t(lang, "verification.ledger.domainTableNote")}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{t(lang, "verification.ledger.col.domain")}</th>
+            <th scope="col" class="num">{t(lang, "verification.ledger.col.entries")}</th>
+            <th scope="col" class="num">{t(lang, "verification.ledger.col.theorems")}</th>
+            <th scope="col" class="num">{t(lang, "verification.ledger.col.repos")}</th>
+            <th scope="col" class="num">{t(lang, "verification.ledger.col.audit")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            domainRows.map(({ domain, stats }) => (
+              <tr>
+                <td class="title-cell">
+                  <a href={withBase(domainPath(lang, domain.name), base)}>
+                    {lang === "zh" ? domain.label_zh : domain.label}
+                  </a>
+                  <span class="cell-sub">{domain.name}</span>
+                </td>
+                <td class="num">{formatNumber(stats.entries)}</td>
+                <td class="num">{formatNumber(stats.theorems)}</td>
+                <td class="num">{formatNumber(stats.chemlib)} / {formatNumber(stats.formalchem)}</td>
+                <td class="num">{formatNumber(stats.faithful)} / {formatNumber(stats.caveats)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap section" id="evidence">
+    <p class="section-label">{t(lang, "verification.depth.kicker")}</p>
+    <div class="section-head">
+      <h2>{t(lang, "verification.depth.h2")}</h2>
+    </div>
+
+    <div class="card mb-2">
+      <h3 class="card-title">{t(lang, "verification.depth.barLabel")}</h3>
+      <div class="depth-bar" role="img" aria-label={t(lang, "verification.depth.barLabel")}>
+        {
+          depthRows.map((row) => (
+            <div
+              class={`depth-seg ${row.code.toLowerCase()}`}
+              style={`width: ${formatPercent(row.count, depthTotal)}`}
+              title={`${depthLabel(lang, row.key)}: ${row.count}`}
+            />
+          ))
+        }
+      </div>
+      <div class="depth-legend">
+        {
+          depthRows.map((row) => (
+            <div>
+              <span class={`swatch ${row.code.toLowerCase()}`} aria-hidden="true" />
+              {depthLabel(lang, row.key)}
+              <span class="count"> · {formatNumber(row.count)} ({formatPercent(row.count, depthTotal)})</span>
+            </div>
+          ))
+        }
+      </div>
+      <p class="small muted mt-2">
+        {t(lang, "verification.depth.note", {
+          total: formatNumber(depthTotal),
+          chemlib: formatNumber(chemlibAudit.entries_audited),
+        })}
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 class="card-title">{t(lang, "verification.fingerprints")}</h3>
+        <p class="small muted">
+          {t(lang, "verification.fingerprintsSub", {
+            format: fingerprints.format,
+            count: formatNumber(fingerprints.count),
+          })}
+        </p>
+      </div>
+      <details class="disclosure">
+        <summary>{t(lang, "verification.evidence.summary")}</summary>
+        <div class="details-body">
+          <h3 class="card-title">{t(lang, "verification.evidence.schemaV2")}</h3>
+          <p class="small muted">
+            {t(lang, "verification.evidence.schemaV2Sub", { n: formatNumber(schemaV2) })}
+          </p>
+          <h3 class="card-title mt-2">{t(lang, "verification.evidence.derived")}</h3>
+          <p class="small muted">
+            {t(lang, "verification.evidence.derivedSub", {
+              current: formatNumber(currentCount),
+              fresh: formatNumber(freshCount),
+            })}
+          </p>
+          <h3 class="card-title mt-2">{t(lang, "verification.evidence.expert")}</h3>
+          <p class="small muted">
+            {t(lang, "verification.evidence.expertSub", {
+              queued: formatNumber(expert.queued),
+              assigned: formatNumber(expert.assigned),
+              reviewed: formatNumber(expert.reviewed),
+              total: formatNumber(expert.total_targets),
+            })}
+          </p>
+          <p class="small muted">{t(lang, "verification.evidence.expertNote")}</p>
+        </div>
+      </details>
+    </div>
+  </section>
+</BaseLayout>
