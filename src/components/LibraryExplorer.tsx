@@ -175,9 +175,16 @@ export default function LibraryExplorer({ lang, base, domains, groups }: Props) 
     const nextDepth = params.get("depth")
     const nextAudit = params.get("audit")
     const nextQ = params.get("q") ?? ""
+    const validGroup = nextGroup && groupMap[nextGroup] ? nextGroup : "all"
+    const validDomain =
+      nextDomain &&
+      domainMap[nextDomain] &&
+      (validGroup === "all" || groupMap[validGroup].members.includes(nextDomain))
+        ? nextDomain
+        : "all"
     if (nextRepo === "chemlib" || nextRepo === "formalchem") setRepo(nextRepo)
-    if (nextGroup && groupMap[nextGroup]) setGroup(nextGroup)
-    if (nextDomain && domainMap[nextDomain]) setDomain(nextDomain)
+    if (validGroup !== "all") setGroup(validGroup)
+    if (validDomain !== "all") setDomain(validDomain)
     if (nextDepth && (DEPTH_VALUES as readonly string[]).includes(nextDepth)) setDepth(nextDepth)
     if (nextAudit && (AUDIT_VALUES as readonly string[]).includes(nextAudit)) setAudit(nextAudit)
     if (nextQ) setQ(nextQ)
@@ -194,9 +201,16 @@ export default function LibraryExplorer({ lang, base, domains, groups }: Props) 
       const nextDomain = params.get("domain")
       const nextDepth = params.get("depth")
       const nextAudit = params.get("audit")
+      const validGroup = nextGroup && groupMap[nextGroup] ? nextGroup : "all"
+      const validDomain =
+        nextDomain &&
+        domainMap[nextDomain] &&
+        (validGroup === "all" || groupMap[validGroup].members.includes(nextDomain))
+          ? nextDomain
+          : "all"
       setRepo(nextRepo === "chemlib" || nextRepo === "formalchem" ? nextRepo : "all")
-      setGroup(nextGroup && groupMap[nextGroup] ? nextGroup : "all")
-      setDomain(nextDomain && domainMap[nextDomain] ? nextDomain : "all")
+      setGroup(validGroup)
+      setDomain(validDomain)
       setDepth(nextDepth && (DEPTH_VALUES as readonly string[]).includes(nextDepth) ? nextDepth : "all")
       setAudit(nextAudit && (AUDIT_VALUES as readonly string[]).includes(nextAudit) ? nextAudit : "all")
       setQ(params.get("q") ?? "")
@@ -428,6 +442,8 @@ export default function LibraryExplorer({ lang, base, domains, groups }: Props) 
             <span>{t(lang, "library.explorer.error")}</span>
           ) : !entries ? (
             <span>{t(lang, "library.explorer.loading")}</span>
+          ) : total === 0 && declStatus === "loading" ? (
+            <span>{t(lang, "library.explorer.declsLoading")}</span>
           ) : total === 0 ? (
             <span>{t(lang, "library.explorer.resultZero")}</span>
           ) : (
@@ -455,7 +471,7 @@ export default function LibraryExplorer({ lang, base, domains, groups }: Props) 
         </div>
       </div>
 
-      {entries && total === 0 && !loadError && (
+      {entries && total === 0 && !loadError && declStatus !== "loading" && (
         <div className="card">
           <p className="muted">{t(lang, "library.explorer.empty")}</p>
           <button type="button" className="btn" onClick={resetFilters}>

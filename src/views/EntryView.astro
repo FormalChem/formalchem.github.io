@@ -5,7 +5,6 @@ import {
   declarationCount,
   domainLabel,
   entryById,
-  entryPermalink,
   semanticAuditUrl,
 } from "../lib/site"
 import { entryBibtex } from "../lib/bibtex"
@@ -61,7 +60,6 @@ const canonicalUrl = new URL(
   Astro.site?.href ?? "https://formalchem.github.io/",
 ).href
 const bibtex = entryBibtex(entry, canonicalUrl)
-const permalinkHint = entryPermalink(lang, entry.id)
 
 const pdfUrl = entry.paper_pdf_url || entry.in_tree_pdf_url
 const hasCompanion = Boolean(
@@ -352,7 +350,7 @@ const readmeUrl =
         <p class="small muted">{t(lang, "entry.cite.p")}</p>
         <div class="mono-label mt-2">{t(lang, "entry.cite.anchor")}</div>
         <p class="cite-permalink">
-          <a href={canonicalUrl}>{permalinkHint}</a>
+          <a href={canonicalUrl}>{canonicalUrl}</a>
         </p>
         <p class="small muted">
           <code>#entry-{entry.id}</code>
