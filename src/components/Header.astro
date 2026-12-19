@@ -359,18 +359,21 @@ const activeGroup =
       var openGroups = groups.filter(function (group) {
         return group.open;
       });
+      var wasMobileOpen = nav.classList.contains("is-open");
       if (openGroups.length) {
         openGroups.forEach(function (group) {
           group.open = false;
         });
-        var summary = openGroups[0].querySelector("summary");
-        if (summary) summary.focus();
+        if (!wasMobileOpen) {
+          var summary = openGroups[0].querySelector("summary");
+          if (summary) summary.focus();
+        }
       }
-      if (nav.classList.contains("is-open")) {
+      if (wasMobileOpen) {
         nav.classList.remove("is-open");
         if (toggle) {
           toggle.setAttribute("aria-expanded", "false");
-          if (!openGroups.length) toggle.focus();
+          toggle.focus();
         }
       }
     });
