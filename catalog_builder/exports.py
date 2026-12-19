@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from .atlas import build_indexes
 from .config import PUBLISH_COMPANION_PAPERS
 
 
@@ -110,10 +111,15 @@ def write_indexes(directory: Path, catalog: dict, texts: dict[str, dict]) -> Non
     for entry in catalog["entries"]:
         blocks = entry["declarations"]
         audit = entry.get("semantic_audit") or {}
+        caveats = list(dict.fromkeys(
+            c.strip()
+            for c in [*(entry.get("caveats") or []), *(audit.get("caveats") or [])]
+            if isinstance(c, str) and c.strip()
+        ))
         row = {key: entry.get(key) for key in _INDEX_FIELDS}
         row.update(
             audit_verdict=audit.get("verdict"),
-            audit_caveats_count=len(audit.get("caveats") or []),
+            audit_caveats_count=len(caveats),
             audit_schema_version=audit.get("audit_schema_version"),
             audit_commit=audit.get("audited_commit"),
             paper_pdf=entry.get("paper_pdf_url") or entry.get("in_tree_pdf_url"),
@@ -140,7 +146,7 @@ def write_indexes(directory: Path, catalog: dict, texts: dict[str, dict]) -> Non
 
 
 def write_exports(
-    catalog: dict, *, out: Path, site: Path, public_data_dir: Path,
+    catalog: dict, *, source: Path, chemlib: Path | None, out: Path, site: Path, public_data_dir: Path,
     include_papers: bool, research: dict | None, evidence_summary: dict,
     texts: dict[str, dict], statements: dict[str, dict], legacy: bool,
 ) -> int:
@@ -193,6 +199,9 @@ def write_exports(
         f"{len(catalog['open_tasks'])} tasks)"
     )
 
+    atlas, review = build_indexes(catalog, summary_export, source, chemlib, research)
+    write(public_data_dir / "atlas.json", atlas)
+    write(public_data_dir / "review-index.json", review)
     write_indexes(public_data_dir, catalog, texts)
     payload = dict(catalog, companion_repos=summary_export.get("companion_repos", {}))
     if legacy:

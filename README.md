@@ -2,17 +2,52 @@
 
 Static, bilingual research-community portal for the
 [FormalChem](https://github.com/FormalChem) proof library. Built with Astro
-(static output) and a single React island for the library explorer.
+(static output), build-time KaTeX math rendering, and small React islands for
+global search, the law showcase, the domain wall, the library explorer, the
+semantic review browser, the growth chart, and the Chemistry Atlas.
 
 ## Architecture
 
 - **Static pages** — home, 22 domain pages, 528 permanent entry pages, research,
-  tasks, verification, and about pages, in English (`/…`) and Chinese (`/zh/…`).
-  These pages ship no React runtime.
-- **Single React island** — `/library/` and `/zh/library/` mount
-  `LibraryExplorer`, which lazy-loads `/data/entries-index.json` on mount and
-  `/data/search-decls.json` on the first search input. Filters sync with the URL
-  query (`?repo=&domain=&group=&depth=&audit=&q=`).
+  tasks, verification, examples, review, growth, worker CLI, propose, news,
+  atlas, and about pages, in English (`/…`) and Chinese (`/zh/…`).
+  Interactive filtering on the research, task, and examples pages uses small
+  inline scripts rather than page-specific React islands (the shared layout
+  mounts only the lazy `GlobalSearch` `client:idle` island).
+- **Four-group navigation** — `Header.astro` provides Library, Research,
+  Contribute, and Project dropdown groups (click, hover, `Esc`, keyboard Tab;
+  collapsible mobile drawer), keeping the `⌘K` search trigger, EN/中 locale
+  switch, and theme toggle. `Footer.astro` mirrors the new routes and public
+  data links.
+- **Global search** — `GlobalSearch` (`client:idle`) is mounted once in the
+  layout. It loads `/data/entries-index.json`, `/data/research-catalog.json`,
+  and `/data/open-tasks.json` only when opened, and lazily loads
+  `/data/search-decls.json` once the query reaches two characters. Shortcuts:
+  `⌘K` / `Ctrl+K`, `/`, or start typing; `↑`/`↓` navigate and `Enter` opens.
+- **Interactive islands** — `LawShowcase` (`client:load`) on the home page
+  compares five classical laws against their real Lean 4 statements;
+  `DomainWall` (`client:idle`) filters the 20 scientific domains; `/library/`
+  mounts `LibraryExplorer`, which lazy-loads `/data/entries-index.json` on
+  mount and `/data/search-decls.json` on the first search input (filters sync
+  with the URL query `?repo=&domain=&group=&depth=&audit=&q=`); `/review/`
+  mounts `ReviewBrowser`, which lazy-loads `/data/review-index.json` (528
+  dual-blind audit records + 30-entry human expert queue) and supports verdict
+  tabs, repository/domain filters, keyword search over titles, paths, and
+  caveat text, inline caveat/metadata expansion, and prefilled expert-review
+  issues; `/growth/` mounts `GrowthChart`, a dependency-free responsive SVG
+  chart that receives only the lightweight 53-point `SITE.growth` series and
+  plots theorems, entries, or domains with hover/keyboard tooltips.
+- **Server-only data** — `src/data/site.json` is read only in `.astro`
+  frontmatter and server modules (`src/lib/site.ts`). It is never imported by a
+  React island; the review and growth islands load their data from
+  `public/data/` or lightweight props.
+- **Build-time math** — `src/lib/math.ts` renders `$…$` and `$$…$$` with KaTeX
+  in Astro frontmatter (`renderDisplayMath`, `renderInlineMath`,
+  `renderRichMathText`); the KaTeX stylesheet and fonts are bundled locally in
+  `dist/_astro/`.
+- **Chinese task titles** — `src/lib/taskTranslations.ts` provides natural
+  Chinese titles and one-line summaries for all 25 open tasks, used by the
+  Chinese home page, `/zh/tasks/`, and global search.
 - **On-demand declarations** — entry pages render declaration names statically
   and fetch `/data/declarations/<lang>/<domain>.json` only when the reader asks
   for plain-language statements.
@@ -26,13 +61,19 @@ Static, bilingual research-community portal for the
 
 | Route | Contents |
 | --- | --- |
-| `/`, `/zh/` | Overview, metrics, repository stack, open conjectures and tasks, domain table, featured Lean 4 examples |
+| `/`, `/zh/` | Hero search, four plain-language metrics, interactive law ↔ Lean 4 showcase, filterable domain wall, featured conjectures and tasks, visitor paths |
 | `/library/`, `/zh/library/` | React island explorer with search, filters, pagination, URL sync |
 | `/library/<domain>/` | Static domain page with full entry table (22 domains × 2 languages) |
-| `/library/entry/<id>/` | Permanent static entry page: metadata, semantic audit, declarations, citation (528 entries × 2 languages) |
-| `/research/`, `/zh/research/` | Companion papers, FormalChem-Research archive, open candidate conjectures |
-| `/tasks/`, `/zh/tasks/` | 25-task board with filters, `tools/worker` quick start, AI agent prompt |
+| `/library/entry/<id>/` | Permanent static entry page: plain-language overview and caveats, on-demand declaration renderings, collapsible technical audit record, metadata and citation (528 entries × 2 languages) |
+| `/research/`, `/zh/research/` | Three hash-linked tabs: companion paper cards, KaTeX-rendered open conjectures with claim links, and a filterable 31-entry research archive |
+| `/tasks/`, `/zh/tasks/` | Searchable card board with category/difficulty/domain pills, expandable claim and acceptance steps, `tools/worker` quick start, AI agent prompt |
 | `/verification/`, `/zh/verification/` | Six rules, dual-blind semantic audit, assumption ledger, derivation depth, fingerprints |
+| `/examples/`, `/zh/examples/` | Six full Lean 4 + plain-language featured examples, plus one representative proved entry per each of the 20 scientific domains with group pills |
+| `/review/`, `/zh/review/` | 528/528 dual-blind audit summary, 30-entry human expert review queue, and the interactive `ReviewBrowser` island (lazy-loads `review-index.json`) |
+| `/growth/`, `/zh/growth/` | Interactive SVG growth chart over 53 real git snapshots (theorems / entries / domains), snapshot and version milestone tables |
+| `/contribute/worker/`, `/zh/contribute/worker/` | `tools/worker` install, six-subcommand quick reference, Issue claim marker format, trusted-baseline security boundary, end-to-end walkthrough, task ↔ Issue map |
+| `/contribute/propose/`, `/zh/contribute/propose/` | Three active roadmap topics (`roadmap/*/Suggested.lean`), templates and steps for new roadmap topics, and how to propose an open conjecture to FormalChem-Research |
+| `/news/`, `/zh/news/` | Release and architecture milestones anchored to real versions, PRs, and data snapshots |
 | `/about/`, `/zh/about/` | Repository stack, BibTeX citation, FAQ, JSON data contracts |
 
 Legacy links are preserved: `/` redirects `?lang=zh` to `/zh/` and maps old
@@ -82,15 +123,19 @@ The build publishes stable machine-readable JSON under `dist/data/`:
 - `library-summary.json` — library stats, domains, semantic and premise audits
 - `research-catalog.json` — FormalChem-Research archive (31 entries)
 - `open-tasks.json` — 25 open tasks with GitHub Issues and acceptance commands
-- `growth.json` — historical snapshots replayed from git history
+- `growth.json` — historical snapshots replayed from git history (53 points)
+- `review-index.json` — 528 semantic-audit records with verdicts, caveats,
+  audit metadata, and the 30-entry human expert review queue
+- `atlas.json` — Chemistry Atlas graph: 528 entry nodes, 594 Lean dependency
+  edges, 22 domain galaxies, papers, conjectures, and tasks
 - `entries-index.json`, `search-decls.json` — lazy-loaded explorer indexes
 - `declarations/{en,zh}/<domain>.json` — per-domain declaration renderings
 
 ## Deployment
 
 `.github/workflows/deploy.yml` builds the catalog, runs `npm run build`, checks
-that `dist/chemlib` does not exist and that the public JSON exports are present,
-mirrors the four public JSON files to `dist/website/data/` for legacy clients,
-and deploys to GitHub Pages. Top-level workflow permissions are limited to
-`contents: read`; `pages: write` and `id-token: write` are granted only to the
-deploy job.
+that `dist/chemlib` does not exist and that the public JSON exports (including
+`atlas.json` and `review-index.json`) are present, mirrors the four legacy JSON
+files to `dist/website/data/` for legacy clients, and deploys to GitHub Pages.
+Top-level workflow permissions are limited to `contents: read`; `pages: write`
+and `id-token: write` are granted only to the deploy job.

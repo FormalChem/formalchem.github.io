@@ -404,7 +404,7 @@ def main() -> None:
             public_data_dir = args.out.parent / "public-data"
 
     size = write_exports(
-        catalog, out=args.out, site=site, public_data_dir=public_data_dir,
+        catalog, source=src, chemlib=chemlib_src, out=args.out, site=site, public_data_dir=public_data_dir,
         include_papers=include_papers, research=research, evidence_summary=evidence_summary,
         texts={"en": decl_en, "zh": decl_zh},
         statements={"en": statements_en, "zh": statements_zh},

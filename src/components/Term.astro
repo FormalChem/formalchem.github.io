@@ -1,0 +1,14 @@
+---
+interface Props {
+  label: string
+  tip: string
+  class?: string
+}
+
+const { label, tip, class: className = "" } = Astro.props
+---
+
+<span class={`term${className ? ` ${className}` : ""}`} tabindex="0" data-term title={tip}>
+  <span class="term-label">{label}</span>
+  <span class="term-tip" role="tooltip">{tip}</span>
+</span>

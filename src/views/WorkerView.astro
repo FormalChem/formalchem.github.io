@@ -1,0 +1,509 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import { SITE, domainLabel } from "../lib/site"
+import { currentBase, localePath, withBase } from "../lib/paths"
+import { t } from "../lib/glossary"
+import { formatNumber } from "../lib/format"
+import { taskSummary, taskTitle } from "../lib/taskTranslations"
+import type { Lang } from "../lib/types"
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const base = currentBase()
+const zh = lang === "zh"
+const path = localePath(lang, "contribute/worker/")
+
+const workerDirUrl = "https://github.com/FormalChem/FormalChem/tree/main/tools/worker"
+const workerReadmeUrl = "https://github.com/FormalChem/FormalChem/blob/main/tools/worker/README.md"
+const coordinationUrl = `${SITE.repo}/blob/${SITE.source_commit_full}/COORDINATION.md`
+const tasksHref = withBase(localePath(lang, "tasks/"), base)
+const tasks = SITE.open_tasks
+  .slice()
+  .sort((a, b) => (a.issue_number ?? 0) - (b.issue_number ?? 0))
+const firstIssue = Math.min(...tasks.map((task) => task.issue_number ?? 0))
+const lastIssue = Math.max(...tasks.map((task) => task.issue_number ?? 0))
+
+const copyLabel = t(lang, "tasks.task.copy")
+const copiedLabel = t(lang, "tasks.task.copied")
+
+const installCmd = `uv tool install "git+https://github.com/FormalChem/FormalChem.git#subdirectory=tools/worker"
+# or, from a clone of FormalChem/FormalChem:
+pip install -e tools/worker`
+
+const inspectCmd = `formalchem doctor
+formalchem status`
+
+const claimCmd = `formalchem claim acquire TASK-01
+# or claim by GitHub Issue number (quote '#${firstIssue}' or pass ${firstIssue}):
+formalchem claim acquire '#${firstIssue}' --note "finite-basis ensemble domain"`
+
+const proofCmd = `# after editing the Lean module and registering it in formalization.yaml
+bash scripts/build_all.sh
+python3 -m pip install pyyaml
+python3 -B scripts/check_repo.py`
+
+const reviewCmd = `# local HEAD must equal the PR head SHA; scripts/ and formalchem.toml must be clean
+gh pr checkout 123
+formalchem review 123
+
+# feed each rubric prompt to a reviewer command and post the signed scoreboard:
+formalchem review 123 --reviewer-command "my-reviewer --json" --post`
+
+const releaseCmd = `formalchem claim release TASK-01
+# or: formalchem claim release '#${firstIssue}'`
+
+const workCmd = `formalchem work --target TASK-01 --worker-command "my-agent"
+# plan the claim and acceptance command without posting or executing:
+formalchem work --target TASK-01 --dry-run`
+
+const claimMarker = `<!--formalchem-claim:v1 {"action":"claim","target":"TASK-01","owner":"<worker-id>","note":"","timestamp":"2026-12-19T00:00:00+00:00"}-->`
+
+const subcommands = [
+  {
+    cmd: "formalchem doctor [--repo PATH] [--auto-clone] [--json]",
+    desc: zh
+      ? "解析并检查本地 checkout，报告路径以及 git、gh、python3、lake、lean 是否可用；任一工具缺失时以非零状态退出。--auto-clone 在 checkout 缺失时将 FormalChem/FormalChem 克隆到缓存目录。"
+      : "Resolves the checkout and reports the path plus the availability of git, gh, python3, lake, and lean. Exits non-zero if any tool is missing. --auto-clone clones FormalChem/FormalChem into the cache directory when the checkout is missing.",
+  },
+  {
+    cmd: "formalchem status [--repo PATH] [--repo-slug FormalChem/FormalChem] [--owner OWNER] [--json]",
+    desc: zh
+      ? "列出 FormalChem/FormalChem 中带 claimable 标签的开放 Issue，显示当前认领状态（claimed 或 unclaimed）与 owner；指定 --owner 时只显示该 worker ID 名下的行。"
+      : "Lists open Issues labeled claimable in FormalChem/FormalChem with their current claim state (claimed or unclaimed) and owner. With --owner, only rows owned by that worker ID are shown.",
+  },
+  {
+    cmd: "formalchem claim acquire TARGET [--repo PATH] [--repo-slug FormalChem/FormalChem] [--owner OWNER] [--note TEXT] [--force] [--json]",
+    desc: zh
+      ? "在任务对应的 GitHub Issue 上发布结构化认领评论。TARGET 是 TASK-01 这类任务 ID 或 #102 / 102 这类 Issue 目标；任务 ID 通过本地 roadmap/open_tasks.yaml 的 issue_number 解析，或搜索标题含 [TASK-01] 的开放 claimable Issue。Issue 必须处于 open 状态；若已被其他 owner 认领，除非传入 --force 否则失败。--note TEXT 附加人类可读说明。"
+      : "Posts a structured claim comment on the task's GitHub Issue. TARGET is a task ID such as TASK-01 or an Issue target such as #102 / 102. A task ID is resolved through issue_number in the local roadmap/open_tasks.yaml or by searching open claimable Issues whose title contains [TASK-01]. The Issue must be open. If it is already claimed by another owner, the command fails unless --force is passed. --note TEXT adds a human-readable note to the comment.",
+  },
+  {
+    cmd: "formalchem claim release TARGET [--repo PATH] [--repo-slug FormalChem/FormalChem] [--owner OWNER] [--note TEXT] [--json]",
+    desc: zh
+      ? "在任务对应的 GitHub Issue 上发布释放评论。TARGET 接受与 claim acquire 相同的形式。工作合入或放弃后使用。"
+      : "Posts a release comment on the task's GitHub Issue. TARGET accepts the same forms as claim acquire. Use it after work is merged or abandoned.",
+  },
+  {
+    cmd: "formalchem review PR [--repo PATH] [--repo-slug FormalChem/FormalChem] [--post] [--reviewer-command CMD] [--signing-key KEY]",
+    desc: zh
+      ? "评审本地 checkout 的 PR（正整数）。本地 HEAD 必须等于 PR head SHA；在生成 prompt 前与签署 scoreboard 前，scripts/ 与 formalchem.toml 都必须干净（无脏文件或未跟踪文件）且相对 PR 的受信任基线分支未被修改（修改了 scripts/ 或 formalchem.toml 的 PR 会被拒绝，避免不受信任代码在持有 REVIEW_SIGNING_KEY 时被执行）。不带 --reviewer-command 时打印 scripts/run_review.py 渲染的干净房间评审 prompt；带 --reviewer-command CMD 时把每条 rubric prompt 从 stdin 喂给 CMD，解析单个 JSON 结论对象，遇到阻塞性 Stage 1 结论即停止，并渲染 scoreboard。--post 将绑定 provenance 的 scoreboard 发布到 PR，且必须同时提供 --reviewer-command。--signing-key KEY 用于签署 scoreboard 元数据（默认取环境变量 REVIEW_SIGNING_KEY）。"
+      : "Reviews pull request PR (a positive integer) checked out locally. The local HEAD must equal the PR head SHA, and scripts/ and formalchem.toml must be clean (no dirty or untracked files) and unmodified relative to the PR's trusted base branch both before prompt generation and before scoreboard signing (PRs modifying scripts/ or formalchem.toml are refused so untrusted code is never executed with REVIEW_SIGNING_KEY). Without --reviewer-command, the command prints the clean-room review prompts rendered by scripts/run_review.py. With --reviewer-command CMD, each rubric prompt is fed to CMD on stdin; the CLI parses the single JSON verdict object, stops on a blocking Stage 1 verdict, and renders a scoreboard. --post publishes the provenance-bound scoreboard to the PR; it requires --reviewer-command. --signing-key KEY signs the scoreboard metadata (defaults to the REVIEW_SIGNING_KEY environment variable).",
+  },
+  {
+    cmd: "formalchem work [--repo PATH] [--repo-slug FormalChem/FormalChem] [--target TASK-OR-ISSUE] [--worker-command CMD] [--owner OWNER] [--dry-run] [--json]",
+    desc: zh
+      ? "认领一个任务，并可选地在释放前执行 worker 与验收检查。不带 --target 时选择第一个未认领的 claimable Issue（没有时返回 idle）；TARGET 接受 TASK-01 或 #102 / 102。发布认领评论并返回任务详情及记录的 acceptance_command。不带 --worker-command 时认领保持激活供手工工作，不执行任何本地命令。带 --worker-command CMD 时运行 CMD（认领详情 JSON 从 stdin 传入，并导出 FORMALCHEM_TARGET、FORMALCHEM_ISSUE 与 GH_REPO），按 && 拆分执行本地 roadmap/open_tasks.yaml 中的每条 acceptance_command；两者都成功时发布释放评论（任一失败则保留认领）。命令只来自本地任务板，绝不来自 Issue 文本。--dry-run 只报告计划中的认领与验收命令，不发布评论也不执行命令。"
+      : "Claims one task, and optionally executes a worker plus acceptance checks before releasing. With no --target, selects the first unclaimed claimable Issue (or reports idle when none is open). TARGET accepts TASK-01 or #102 / 102. Posts a claim comment and returns the task details together with its recorded acceptance_command. Without --worker-command, the claim remains active for manual work and no local commands are executed. When --worker-command CMD is given, runs CMD (claim details as JSON on stdin; FORMALCHEM_TARGET, FORMALCHEM_ISSUE, and GH_REPO exported), executes each acceptance_command from the local roadmap/open_tasks.yaml (split on &&), and posts a release comment when both succeed (retaining the claim if either fails). Commands come only from the local task board, never from Issue text. --dry-run reports the planned claim and acceptance command without posting comments or executing commands.",
+  },
+]
+
+const commonOptions = [
+  {
+    flag: "--repo PATH / FORMALCHEM_REPO",
+    desc: zh
+      ? "要操作的 checkout。未指定时，若当前 Git 顶层目录包含 scripts/run_review.py 与 formalization.yaml 则使用它，否则使用缓存 checkout ~/.cache/formalchem-worker/FormalChem。"
+      : "Checkout to operate on. Without it, the CLI uses the current Git top level if it contains scripts/run_review.py and formalization.yaml, otherwise the cached checkout ~/.cache/formalchem-worker/FormalChem.",
+  },
+  {
+    flag: "--repo-slug SLUG",
+    desc: zh
+      ? "GitHub 仓库 slug，默认 FormalChem/FormalChem。"
+      : "GitHub repository slug, defaulting to FormalChem/FormalChem.",
+  },
+  {
+    flag: "--owner OWNER / FORMALCHEM_WORKER_ID",
+    desc: zh
+      ? "记录在认领评论中的 worker ID。未设置时使用 gh api user 返回的 GitHub 登录名。"
+      : "Worker ID recorded in claim comments. When unset, the CLI uses the GitHub login reported by gh api user.",
+  },
+  {
+    flag: "--json",
+    desc: zh ? "输出机器可读的 JSON。" : "Print machine-readable JSON output.",
+  },
+]
+
+const markerFields = [
+  { field: "action", desc: zh ? '"claim" 或 "release"' : '"claim" or "release"' },
+  {
+    field: "target",
+    desc: zh
+      ? "传给 CLI 的任务 ID 或 Issue 目标（例如 \"TASK-01\" 或 \"#102\"）"
+      : 'Task ID or Issue target as given to the CLI (for example "TASK-01" or "#102")',
+  },
+  {
+    field: "owner",
+    desc: zh ? "认领者的非空 worker ID" : "Non-empty worker ID of the claimant",
+  },
+  {
+    field: "note",
+    desc: zh ? "可选的人类可读说明（省略时为空字符串）" : "Optional human-readable note (empty string when omitted)",
+  },
+  {
+    field: "timestamp",
+    desc: zh ? "CLI 生成的 UTC ISO-8601 时间戳" : "UTC ISO-8601 timestamp generated by the CLI",
+  },
+]
+---
+
+<BaseLayout
+  lang={lang}
+  path={path}
+  title={zh ? "运行 Worker CLI — FormalChem" : "Worker CLI — FormalChem"}
+  description={
+    zh
+      ? "FormalChem 内置贡献者 CLI（tools/worker）：安装、六个子命令速查、GitHub Issue 认领格式、scripts/ 受信任基线安全边界，以及从认领 #102 到合入释放的完整流程。"
+      : "The in-repo contributor CLI (tools/worker): installation, a quick reference for all six subcommands, the GitHub Issue claim format, the scripts/ trusted-baseline security boundary, and an end-to-end walkthrough from claiming #102 to release."
+  }
+  activeNav="tasks"
+>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="section-label">{zh ? "参与 · Worker CLI" : "CONTRIBUTE · WORKER CLI"}</p>
+      <h1>{zh ? "用内置 Worker CLI 认领、验证并释放任务。" : "Claim, verify, and release tasks with the built-in Worker CLI."}</h1>
+      <p class="lede">
+        {zh
+          ? "tools/worker 是 FormalChem/FormalChem 贡献者的仓库内参考 CLI：查看开放任务板、把任务认领记录为 GitHub Issue 评论、组装本地评审 prompt，并运行任务验收命令。Python 包为 formalchem_worker（Python ≥ 3.10，无第三方依赖），控制台命令为 formalchem。"
+          : "tools/worker is the in-repo reference CLI for contributors to FormalChem/FormalChem. It inspects the open task board, records task claims as comments on GitHub Issues, assembles the local review prompt, and runs task acceptance commands. The Python package is formalchem_worker (Python ≥ 3.10, no third-party dependencies) and the console command is formalchem."}
+      </p>
+      <div class="head-links">
+        <a href={workerDirUrl} target="_blank" rel="noopener noreferrer">tools/worker ↗</a>
+        <a href={workerReadmeUrl} target="_blank" rel="noopener noreferrer">tools/worker/README.md ↗</a>
+        <a href={tasksHref}>{zh ? "开放任务板" : "Open task board"} →</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap section" id="install">
+    <p class="section-label">{zh ? "安装与前置条件" : "INSTALL AND REQUIREMENTS"}</p>
+    <div class="section-head">
+      <h2>{zh ? "一行安装" : "Install in one command"}</h2>
+      <p>
+        {zh
+          ? "CLI 需要 PATH 上可用的 git 与已认证的 gh（同时会在 ~/.elan/bin 中查找 Lean 工具链）；评审与验收命令使用 checkout 的 python3（需 PyYAML）。"
+          : "The CLI expects git and an authenticated gh on PATH (it also looks in ~/.elan/bin for the Lean toolchain). Review and acceptance commands use the checkout's python3 with PyYAML."}
+      </p>
+    </div>
+    <div class="card">
+      <div class="code-header">
+        <span class="mono-label">formalchem-worker</span>
+        <button
+          type="button"
+          class="btn btn-copy"
+          data-copy-target="worker-install"
+          data-copied-label={copiedLabel}
+        >
+          {copyLabel}
+        </button>
+      </div>
+      <pre class="code-block"><code id="worker-install">{installCmd}</code></pre>
+      <p class="small muted mt-1">
+        {zh
+          ? "本地开发与测试：pytest tools/worker/tests/test_worker.py。注意 tools/** 是受保护路径，修改该目录需要人类维护者评审。"
+          : "Local development and tests: pytest tools/worker/tests/test_worker.py. Note that tools/** is a protected path: changes to this directory require human maintainer review."}
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="commands">
+    <p class="section-label">{zh ? "子命令速查" : "SUBCOMMAND REFERENCE"}</p>
+    <div class="section-head">
+      <h2>{zh ? "六个子命令完整速查" : "All six subcommands at a glance"}</h2>
+      <p>
+        {zh
+          ? "参数与行为与 FormalChem/tools/worker/README.md 保持一致。"
+          : "Flags and behavior match FormalChem/tools/worker/README.md."}
+      </p>
+    </div>
+
+    <div class="table-scroll mb-2">
+      <table class="data-table cmd-table">
+        <thead>
+          <tr>
+            <th scope="col">{zh ? "子命令与参数" : "Subcommand and flags"}</th>
+            <th scope="col">{zh ? "行为" : "Behavior"}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            subcommands.map((item) => (
+              <tr>
+                <td><code>{item.cmd}</code></td>
+                <td>{item.desc}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="worker-grid">
+      <div class="card">
+        <h3 class="card-title">{zh ? "通用选项" : "Common options"}</h3>
+        <dl class="roadmap-meta">
+          {
+            commonOptions.map((item) => (
+              <>
+                <dt><code>{item.flag}</code></dt>
+                <dd>{item.desc}</dd>
+              </>
+            ))
+          }
+        </dl>
+      </div>
+      <div class="callout is-amber">
+        <strong>{zh ? "受信任基线安全边界" : "Trusted-baseline security boundary"}</strong>
+        <p class="small mt-1">
+          {zh
+            ? "formalchem review 在生成 prompt 前与签署 scoreboard 前都会检查：本地 HEAD 必须等于 PR head SHA，scripts/ 与 formalchem.toml 必须干净且相对 PR 的受信任基线分支未被修改；修改这两个路径的 PR 会被直接拒绝，避免不受信任代码在持有 REVIEW_SIGNING_KEY 时被执行。"
+            : "Before prompt generation and again before scoreboard signing, formalchem review checks that local HEAD equals the PR head SHA and that scripts/ and formalchem.toml are clean and unmodified relative to the PR's trusted base branch. PRs modifying those paths are refused so untrusted code is never executed with REVIEW_SIGNING_KEY."}
+        </p>
+        <p class="small mt-1">
+          {zh
+            ? "formalchem work 只执行本地 roadmap/open_tasks.yaml 中的 acceptance_command，绝不执行 Issue 文本中的命令。"
+            : "formalchem work executes only acceptance_command entries from the local roadmap/open_tasks.yaml, never commands from Issue text."}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="walkthrough">
+    <p class="section-label">{zh ? "端到端流程" : "END-TO-END WALKTHROUGH"}</p>
+    <div class="section-head">
+      <h2>
+        {zh
+          ? `从认领 #${firstIssue}–#${lastIssue} 到合入释放`
+          : `From claiming #${firstIssue}–#${lastIssue} to release after merge`}
+      </h2>
+      <p>
+        {zh
+          ? "开放任务 TASK-01 至 TASK-25 对应 GitHub Issues #102–#126；下面以 TASK-01（#102）为例。"
+          : "Open tasks TASK-01 through TASK-25 are tracked as GitHub Issues #102–#126; the walkthrough uses TASK-01 (#102)."}
+      </p>
+    </div>
+
+    <div class="steps">
+      <div class="card">
+        <div class="flex-wrap mb-1">
+          <span class="step-num">1</span>
+          <h3 class="card-title">{zh ? "检查环境并查看任务板" : "Check the environment and inspect the board"}</h3>
+        </div>
+        <p class="small muted">
+          {zh
+            ? "doctor 报告 checkout 路径与工具可用性；status 列出所有带 claimable 标签的开放 Issue 及其认领状态。"
+            : "doctor reports the checkout path and tool availability; status lists every open claimable Issue with its claim state."}
+        </p>
+        <div class="code-header mt-1">
+          <span class="mono-label">formalchem</span>
+          <button type="button" class="btn btn-copy" data-copy-target="worker-inspect" data-copied-label={copiedLabel}>
+            {copyLabel}
+          </button>
+        </div>
+        <pre class="code-block"><code id="worker-inspect">{inspectCmd}</code></pre>
+      </div>
+
+      <div class="card">
+        <div class="flex-wrap mb-1">
+          <span class="step-num">2</span>
+          <h3 class="card-title">{zh ? "认领一个任务" : "Claim a task"}</h3>
+        </div>
+        <p class="small muted">
+          {zh
+            ? "认领以结构化评论记录在对应 GitHub Issue 上；也可直接在 Issue 中评论认领。"
+            : "Claims are recorded as structured comments on the corresponding GitHub Issue; commenting directly on the Issue also works."}
+        </p>
+        <div class="code-header mt-1">
+          <span class="mono-label">formalchem</span>
+          <button type="button" class="btn btn-copy" data-copy-target="worker-claim" data-copied-label={copiedLabel}>
+            {copyLabel}
+          </button>
+        </div>
+        <pre class="code-block"><code id="worker-claim">{claimCmd}</code></pre>
+      </div>
+
+      <div class="card">
+        <div class="flex-wrap mb-1">
+          <span class="step-num">3</span>
+          <h3 class="card-title">{zh ? "编写 Lean 证明并本地验收" : "Write the Lean proof and verify locally"}</h3>
+        </div>
+        <p class="small muted">
+          {zh
+            ? "在任务 target_files 指定的模块中完成证明（零 sorry、standard_only 公理），按 CONTRIBUTING.md 注册到 formalization.yaml，然后运行基线构建与仓库检查。"
+            : "Complete the proof in the module named by target_files (zero sorry, standard_only axioms), register it in formalization.yaml per CONTRIBUTING.md, then run the baseline build and repository checks."}
+        </p>
+        <div class="code-header mt-1">
+          <span class="mono-label">FormalChem</span>
+          <button type="button" class="btn btn-copy" data-copy-target="worker-proof" data-copied-label={copiedLabel}>
+            {copyLabel}
+          </button>
+        </div>
+        <pre class="code-block"><code id="worker-proof">{proofCmd}</code></pre>
+      </div>
+
+      <div class="card">
+        <div class="flex-wrap mb-1">
+          <span class="step-num">4</span>
+          <h3 class="card-title">{zh ? "本地对抗评审" : "Local adversarial review"}</h3>
+        </div>
+        <p class="small muted">
+          {zh
+            ? "在 PR 的本地 checkout 上运行评审：不带 --reviewer-command 时只打印干净房间评审 prompt；带 --reviewer-command 时可解析结论、渲染 scoreboard 并通过 --post 发布。"
+            : "Run review on the PR's local checkout: without --reviewer-command it prints the clean-room prompts; with --reviewer-command it parses verdicts, renders a scoreboard, and can publish it with --post."}
+        </p>
+        <div class="code-header mt-1">
+          <span class="mono-label">formalchem</span>
+          <button type="button" class="btn btn-copy" data-copy-target="worker-review" data-copied-label={copiedLabel}>
+            {copyLabel}
+          </button>
+        </div>
+        <pre class="code-block"><code id="worker-review">{reviewCmd}</code></pre>
+      </div>
+
+      <div class="card">
+        <div class="flex-wrap mb-1">
+          <span class="step-num">5</span>
+          <h3 class="card-title">{zh ? "合入后释放认领" : "Release the claim after merge"}</h3>
+        </div>
+        <p class="small muted">
+          {zh
+            ? "工作合入或放弃后，在对应 Issue 上发布释放评论。"
+            : "After the work is merged or abandoned, post a release comment on the Issue."}
+        </p>
+        <div class="code-header mt-1">
+          <span class="mono-label">formalchem</span>
+          <button type="button" class="btn btn-copy" data-copy-target="worker-release" data-copied-label={copiedLabel}>
+            {copyLabel}
+          </button>
+        </div>
+        <pre class="code-block"><code id="worker-release">{releaseCmd}</code></pre>
+      </div>
+
+      <div class="card">
+        <div class="flex-wrap mb-1">
+          <span class="step-num">6</span>
+          <h3 class="card-title">{zh ? "可选：用 work 串联认领与验收" : "Optional: automate claim and acceptance with work"}</h3>
+        </div>
+        <p class="small muted">
+          {zh
+            ? "formalchem work 可认领任务、运行 worker 命令并执行本地验收命令，两者都成功后自动释放。"
+            : "formalchem work can claim a task, run a worker command, execute the local acceptance command, and release automatically when both succeed."}
+        </p>
+        <div class="code-header mt-1">
+          <span class="mono-label">formalchem</span>
+          <button type="button" class="btn btn-copy" data-copy-target="worker-work" data-copied-label={copiedLabel}>
+            {copyLabel}
+          </button>
+        </div>
+        <pre class="code-block"><code id="worker-work">{workCmd}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="claim-format">
+    <p class="section-label">{zh ? "认领评论格式" : "CLAIM COMMENT FORMAT"}</p>
+    <div class="section-head">
+      <h2>{zh ? "GitHub Issue 认领评论格式" : "GitHub Issue claim comment format"}</h2>
+      <p>
+        {zh
+          ? "认领或释放记录为包含一行 HTML 标记的评论；CLI 会在标记行后附上人类可读状态行与可选说明。"
+          : "A claim or release is recorded as a comment containing an HTML marker line; the CLI posts the marker line followed by a human-readable status line and any note."}
+      </p>
+    </div>
+    <div class="card mb-2">
+      <div class="code-header">
+        <span class="mono-label">formalchem-claim:v1</span>
+        <button type="button" class="btn btn-copy" data-copy-target="worker-marker" data-copied-label={copiedLabel}>
+          {copyLabel}
+        </button>
+      </div>
+      <pre class="code-block"><code id="worker-marker">{claimMarker}</code></pre>
+    </div>
+    <div class="table-scroll mb-2">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">{zh ? "字段" : "Field"}</th>
+            <th scope="col">{zh ? "含义" : "Meaning"}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            markerFields.map((item) => (
+              <tr>
+                <td><code>{item.field}</code></td>
+                <td>{item.desc}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">
+      {zh
+        ? "开放 claimable Issue 上任何包含有效标记行的评论都会被采纳；GitHub 评论顺序中最近一条有效标记评论决定该 Issue 的认领状态。认领是协作性的意图记录，不是安全边界；冲突在 Issue 讨论中人工解决。"
+        : "Any comment containing a valid marker line on an open claimable Issue is honored; the most recent valid marker comment in GitHub comment order determines the Issue's claim state. Claims are cooperative records of intent — they are not a security boundary — and conflicts are resolved manually in the Issue thread."}
+    </p>
+  </section>
+
+  <section class="wrap section" id="board">
+    <p class="section-label">{zh ? "任务与 Issue 对照" : "TASK TO ISSUE MAP"}</p>
+    <div class="section-head">
+      <h2>
+        {zh
+          ? `${tasks.length} 个开放任务对应 GitHub Issues #${firstIssue}–#${lastIssue}`
+          : `${tasks.length} open tasks map to GitHub Issues #${firstIssue}–#${lastIssue}`}
+      </h2>
+      <p>
+        {zh
+          ? "可用 TASK-XX 或 Issue 编号认领；完整步骤与验收命令见开放任务板。"
+          : "Claim by TASK-XX or by Issue number; full steps and acceptance commands are on the open task board."}
+      </p>
+    </div>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">{zh ? "任务" : "Task"}</th>
+            <th scope="col">Issue</th>
+            <th scope="col">{zh ? "标题" : "Title"}</th>
+            <th scope="col">{zh ? "领域" : "Domain"}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            tasks.map((task) => (
+              <tr>
+                <td class="id-cell"><a href={`${tasksHref}#${task.id}`}>{task.id}</a></td>
+                <td class="id-cell">
+                  {task.issue_url ? (
+                    <a href={task.issue_url} target="_blank" rel="noopener noreferrer">
+                      #{task.issue_number} ↗
+                    </a>
+                  ) : (
+                    `#${task.issue_number}`
+                  )}
+                </td>
+                <td class="title-cell">
+                  <a href={`${tasksHref}#${task.id}`}>{taskTitle(lang, task)}</a>
+                  <span class="cell-sub">{taskSummary(lang, task)}</span>
+                </td>
+                <td>{domainLabel(lang, task.domain)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted mt-2">
+      {zh
+        ? `共 ${formatNumber(tasks.length)} 个可认领任务。协作约定见 `
+        : `There are ${formatNumber(tasks.length)} claimable tasks. See the `}
+      <a href={coordinationUrl} target="_blank" rel="noopener noreferrer">COORDINATION.md ↗</a>
+      {zh ? "，贡献流程见 " : " and the contribution workflow in "}
+      <a href={SITE.community_docs.contributing_url} target="_blank" rel="noopener noreferrer">CONTRIBUTING.md ↗</a>
+      {zh ? "。" : "."}
+    </p>
+  </section>
+</BaseLayout>

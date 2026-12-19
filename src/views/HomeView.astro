@@ -1,15 +1,22 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
+import LawShowcase from "../components/LawShowcase"
+import DomainWall from "../components/DomainWall"
 import {
   DOMAINS,
   GROUPS,
   SITE,
-  repoEntryCount,
-  repoTheoremCount,
+  companionPaperTotals,
+  domainLabel,
+  entryById,
 } from "../lib/site"
-import { currentBase, domainPath, withBase } from "../lib/paths"
-import { t, groupLabel, difficultyLabel } from "../lib/glossary"
-import { formatNumber } from "../lib/format"
+import { currentBase, entryPath, localePath, withBase } from "../lib/paths"
+import { difficultyLabel, t } from "../lib/glossary"
+import { formatNumber, formatPercent } from "../lib/format"
+import { renderDisplayMath, renderRichMathText } from "../lib/math"
+import { SHOWCASE_LAWS } from "../lib/laws"
+import { SEARCH_SUGGESTIONS } from "../lib/searchConfig"
+import { taskSummary, taskTitle } from "../lib/taskTranslations"
 import type { Lang } from "../lib/types"
 
 interface Props {
@@ -18,36 +25,155 @@ interface Props {
 
 const { lang } = Astro.props
 const base = currentBase()
-const path = lang === "zh" ? "zh/" : ""
-const libraryHref = withBase(lang === "zh" ? "zh/library/" : "library/", base)
-const researchHref = withBase(lang === "zh" ? "zh/research/" : "research/", base)
-const tasksHref = withBase(lang === "zh" ? "zh/tasks/" : "tasks/", base)
-const verificationHref = withBase(lang === "zh" ? "zh/verification/" : "verification/", base)
+const path = localePath(lang, "")
+const libraryHref = withBase(localePath(lang, "library/"), base)
+const researchHref = withBase(localePath(lang, "research/"), base)
+const tasksHref = withBase(localePath(lang, "tasks/"), base)
+const verificationHref = withBase(localePath(lang, "verification/"), base)
+const aboutHref = withBase(localePath(lang, "about/"), base)
 
-const entriesTotal = SITE.stats.entries
-const chemlibEntries = SITE.upstream_core.entries
-const formalchemEntries = repoEntryCount("formalchem")
-const theoremsTotal = SITE.stats.theorems
 const audit = SITE.semantic_audit
-const research = SITE.companion_repos.formalchem_research
-
+const scientificDomains = DOMAINS.filter((d) => d.kind === "scientific")
 const infraDomains = DOMAINS.filter((d) => d.kind !== "scientific")
+const entriesTotal = SITE.stats.entries
+const theoremsTotal = SITE.stats.theorems
+const domainCount = SITE.stats.scientific_domains
+const openTotal = SITE.conjectures.length + SITE.open_tasks.length
+const paperTotals = companionPaperTotals()
+const auditPercent = formatPercent(audit.entries_audited, audit.catalog_total, 0)
 
-const featuredExamples = SITE.examples.slice(0, 3)
+const stats = [
+  {
+    key: "domains",
+    href: libraryHref,
+    value: formatNumber(domainCount),
+    label: t(lang, "home.stat.domains.label"),
+    sub: t(lang, "home.stat.domains.sub"),
+  },
+  {
+    key: "theorems",
+    href: libraryHref,
+    value: formatNumber(theoremsTotal),
+    label: t(lang, "home.stat.theorems.label"),
+    sub: t(lang, "home.stat.theorems.sub", { entries: formatNumber(entriesTotal) }),
+  },
+  {
+    key: "audit",
+    href: verificationHref,
+    value: auditPercent,
+    label: t(lang, "home.stat.audit.label"),
+    sub: t(lang, "home.stat.audit.sub", {
+      audited: formatNumber(audit.entries_audited),
+      total: formatNumber(audit.catalog_total),
+    }),
+  },
+  {
+    key: "open",
+    href: tasksHref,
+    value: formatNumber(openTotal),
+    label: t(lang, "home.stat.open.label"),
+    sub: t(lang, "home.stat.open.sub", {
+      conjectures: SITE.conjectures.length,
+      tasks: SITE.open_tasks.length,
+    }),
+  },
+]
 
-const scientificGroups = GROUPS.map((g) => ({
-  id: g.id,
-  domains: g.members
-    .map((name) => DOMAINS.find((d) => d.name === name))
-    .filter((d): d is NonNullable<typeof d> => Boolean(d && d.kind === "scientific")),
-})).filter((g) => g.domains.length > 0)
+const lawItems = SHOWCASE_LAWS.map((law) => {
+  const entry = entryById(law.entryId)
+  if (!entry) throw new Error(`Showcase law entry not found: ${law.entryId}`)
+  const known = new Set(entry.declarations.flatMap((block) => block.declarations))
+  for (const name of law.declarations) {
+    if (!known.has(name)) throw new Error(`Showcase declaration not found: ${name}`)
+  }
+  const copy = law.copy[lang]
+  return {
+    id: law.id,
+    tabLabel: copy.tabLabel,
+    entryId: entry.id,
+    entryHref: withBase(entryPath(lang, entry.id), base),
+    entryTitle: lang === "zh" ? (entry.title_zh || entry.title) : entry.title,
+    sourceHref: entry.url ?? SITE.repo,
+    theoremCount: entry.theorems,
+    formulaHtml: renderDisplayMath(copy.formula),
+    whatProvedHtml: copy.whatProved.map((text) => renderRichMathText(text)),
+    premisesHtml: copy.premises.map((text) => renderRichMathText(text)),
+    boundaryHtml: renderRichMathText(copy.boundary),
+    naturalSummaryHtml: renderRichMathText(copy.naturalSummary),
+    naturalPoints: copy.naturalPoints.map((point) => ({
+      name: point.name,
+      statementHtml: renderRichMathText(point.statement),
+    })),
+    declarations: law.declarations,
+    leanCode: law.leanCode,
+  }
+})
+
+const groupByDomain = new Map<string, string>()
+for (const group of GROUPS) {
+  for (const member of group.members) {
+    if (!groupByDomain.has(member)) groupByDomain.set(member, group.id)
+  }
+}
+const wallDomains = scientificDomains.map((d) => ({
+  name: d.name,
+  monogram: d.monogram,
+  label: d.label,
+  label_zh: d.label_zh,
+  scope: d.scope,
+  scope_zh: d.scope_zh,
+  entries: d.entries,
+  theorems: d.theorems,
+  group: groupByDomain.get(d.name) ?? "foundations",
+}))
+const wallCategories = ["physical", "subdisciplines", "applied", "foundations"].map((id) => ({
+  id,
+  label: t(lang, `home.domains.cat.${id}`),
+}))
+
+const featuredConjectureTitles = [
+  "Gutman molecular graph energy extremals",
+  "Lieb–Oxford optimal exchange–correlation bounds",
+  "Generalized Pauli constraints for pure-state $N$-representability",
+]
+const pickedConjectures = featuredConjectureTitles
+  .map((title) => SITE.conjectures.find((c) => c.title === title))
+  .filter((c): c is NonNullable<typeof c> => Boolean(c))
+const featuredConjectures = pickedConjectures.length === 3 ? pickedConjectures : SITE.conjectures.slice(0, 3)
+
+const featuredTaskIds = ["TASK-04", "TASK-10", "TASK-01"]
+const featuredTasks = featuredTaskIds
+  .map((id) => SITE.open_tasks.find((task) => task.id === id))
+  .filter((task): task is NonNullable<typeof task> => Boolean(task))
+
+const visitorPaths = [
+  {
+    key: "researcher",
+    title: t(lang, "home.paths.researcher.title"),
+    desc: t(lang, "home.paths.researcher.desc"),
+    cta1: { label: t(lang, "home.paths.researcher.cta1"), href: researchHref },
+    cta2: { label: t(lang, "home.paths.researcher.cta2"), href: libraryHref },
+  },
+  {
+    key: "developer",
+    title: t(lang, "home.paths.developer.title"),
+    desc: t(lang, "home.paths.developer.desc"),
+    cta1: { label: t(lang, "home.paths.developer.cta1"), href: tasksHref },
+    cta2: { label: t(lang, "home.paths.developer.cta2"), href: aboutHref },
+  },
+  {
+    key: "reviewer",
+    title: t(lang, "home.paths.reviewer.title"),
+    desc: t(lang, "home.paths.reviewer.desc"),
+    cta1: { label: t(lang, "home.paths.reviewer.cta1"), href: verificationHref },
+    cta2: { label: t(lang, "home.paths.reviewer.cta2"), href: `${aboutHref}#data` },
+  },
+]
 
 const firstIssue = Math.min(
   ...SITE.open_tasks.map((task) => task.issue_number ?? Number.POSITIVE_INFINITY),
 )
-const lastIssue = Math.max(
-  ...SITE.open_tasks.map((task) => task.issue_number ?? 0),
-)
+const lastIssue = Math.max(...SITE.open_tasks.map((task) => task.issue_number ?? 0))
 ---
 
 <BaseLayout
@@ -56,109 +182,93 @@ const lastIssue = Math.max(
   title={t(lang, "home.meta.title")}
   description={t(lang, "home.meta.description")}
 >
-  <section class="wrap hero">
+  <section class="wrap hero hero-home">
     <p class="section-label">{t(lang, "home.kicker")}</p>
     <h1>{t(lang, "home.h1")}</h1>
     <p class="lede">{t(lang, "home.lede")}</p>
 
-    <div class="snapshot-row" aria-label={lang === "zh" ? "快照元信息" : "Snapshot metadata"}>
-      <span>
-        <span class="snap-key">{t(lang, "home.snapshot.lean")}</span>{" "}
-        <span class="snap-val">{SITE.lean}</span>
-      </span>
-      <span>
-        <span class="snap-key">{t(lang, "home.snapshot.upstream")}</span>{" "}
-        <span class="snap-val">{SITE.upstream_core.package_name}@{SITE.upstream_core.rev} ({SITE.upstream_core.commit})</span>
-      </span>
-      <span>
-        <span class="snap-key">{t(lang, "home.snapshot.commit")}</span>{" "}
-        <span class="snap-val">{SITE.source_commit}</span>
-      </span>
-      <span>
-        <span class="snap-key">{t(lang, "home.snapshot.generated")}</span>{" "}
-        <span class="snap-val">{SITE.generated}</span>
-      </span>
+    <div class="hero-search-row">
+      <button
+        type="button"
+        class="hero-search"
+        data-global-search-open
+        aria-label={t(lang, "home.search.label")}
+      >
+        <svg
+          class="hero-search-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <span class="hero-search-placeholder">{t(lang, "home.search.placeholder")}</span>
+        <kbd class="hero-search-kbd">⌘K</kbd>
+      </button>
     </div>
 
-    <div class="hero-links">
-      <a href={libraryHref}>{t(lang, "home.browseLibrary")} →</a>
-      <a href={tasksHref}>{t(lang, "home.openTasks")} →</a>
-      <a href={verificationHref}>{t(lang, "nav.verification")} →</a>
+    <div class="hero-suggest" aria-label={t(lang, "home.search.popular")}>
+      <span class="hero-suggest-label">{t(lang, "home.search.popular")}</span>
+      {
+        SEARCH_SUGGESTIONS[lang].map((term) => (
+          <button type="button" class="pill pill-suggest" data-search-suggest={term}>
+            {term}
+          </button>
+        ))
+      }
     </div>
 
-    <div class="kpi-grid">
-      <div class="kpi">
-        <div class="kpi-label">{t(lang, "home.metric.entries")}</div>
-        <div class="kpi-value">{formatNumber(entriesTotal)}</div>
-        <div class="kpi-sub">
-          {t(lang, "home.metric.entriesSub", {
-            chemlib: formatNumber(chemlibEntries),
-            formalchem: formatNumber(formalchemEntries),
-          })}
-        </div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">{t(lang, "home.metric.theorems")}</div>
-        <div class="kpi-value">{formatNumber(theoremsTotal)}</div>
-        <div class="kpi-sub">{t(lang, "home.metric.theoremsSub")}</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">{t(lang, "home.metric.audit")}</div>
-        <div class="kpi-value">
-          {formatNumber(audit.entries_audited)}/{formatNumber(audit.catalog_total)}
-        </div>
-        <div class="kpi-sub">
-          {t(lang, "home.metric.auditSub", {
-            faithful: formatNumber(audit.verified_faithful),
-            caveats: formatNumber(audit.verified_with_caveats),
-            stale: formatNumber(audit.stale),
-          })}
-        </div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">{t(lang, "home.metric.axioms")}</div>
-        <div class="kpi-value">{formatNumber(SITE.stats.extra_axioms)}</div>
-        <div class="kpi-sub">{t(lang, "home.metric.axiomsSub")}</div>
-      </div>
+    <div class="kpi-grid kpi-grid-links">
+      {
+        stats.map((stat) => (
+          <a class="kpi kpi-link" href={stat.href} data-stat={stat.key}>
+            <span class="kpi-label">{stat.label}</span>
+            <span class="kpi-value">{stat.value}</span>
+            <span class="kpi-sub">{stat.sub}</span>
+            <span class="kpi-cta">{t(lang, "home.stat.cta")}</span>
+          </a>
+        ))
+      }
     </div>
   </section>
 
-  <section class="wrap section" id="stack">
-    <p class="section-label">{t(lang, "home.stack.kicker")}</p>
+  <section class="wrap section" id="laws">
+    <p class="section-label">{t(lang, "home.laws.kicker")}</p>
     <div class="section-head">
-      <h2>{t(lang, "home.stack.h2")}</h2>
+      <h2>{t(lang, "home.laws.h2")}</h2>
+      <p>{t(lang, "home.laws.p")}</p>
     </div>
-    <div class="stack-list">
-      <div class="stack-item">
-        <a class="stack-name" href={SITE.upstream_core.repo} target="_blank" rel="noopener noreferrer">
-          {SITE.upstream_core.package_name}@{SITE.upstream_core.rev} ↗
-        </a>
-        <span class="stack-meta">commit {SITE.upstream_core.commit}</span>
-        <p class="stack-role">{t(lang, "home.stack.chemlib.role")}</p>
-        <span class="stack-stats">
-          {formatNumber(SITE.upstream_core.entries)} {t(lang, "home.stack.entries")} · {formatNumber(SITE.upstream_core.theorems)} {t(lang, "home.stack.theorems")}
-        </span>
-      </div>
-      <div class="stack-item">
-        <a class="stack-name" href={SITE.repo} target="_blank" rel="noopener noreferrer">FormalChem ↗</a>
-        <span class="stack-meta">commit {SITE.source_commit}</span>
-        <p class="stack-role">{t(lang, "home.stack.formalchem.role")}</p>
-        <span class="stack-stats">
-          {formatNumber(formalchemEntries)} {t(lang, "home.stack.entries")} · {formatNumber(repoTheoremCount("formalchem"))} {t(lang, "home.stack.theorems")}
-        </span>
-      </div>
-      <div class="stack-item">
-        <a class="stack-name" href={research.repo_url} target="_blank" rel="noopener noreferrer">
-          FormalChem-Research ↗
-        </a>
-        <span class="stack-meta">commit {research.commit_short}</span>
-        <p class="stack-role">{t(lang, "home.stack.research.role")}</p>
-        <span class="stack-stats">
-          {formatNumber(research.entries_count)} {t(lang, "home.stack.entries")} · {formatNumber(research.proved_count)} {t(lang, "status.proved")} + {formatNumber(research.statement_audited_count)} {t(lang, "status.statement_audited")}
-        </span>
-      </div>
+    <LawShowcase client:load lang={lang} items={lawItems} />
+  </section>
+
+  <section class="wrap section" id="domains">
+    <p class="section-label">{t(lang, "home.domains.kicker")}</p>
+    <div class="section-head">
+      <h2>{t(lang, "home.domains.h2")}</h2>
+      <p>{t(lang, "home.domains.p")}</p>
     </div>
-    <p class="stack-note">{t(lang, "home.stack.pde.note")}</p>
+    <DomainWall
+      client:idle
+      lang={lang}
+      base={base}
+      domains={wallDomains}
+      categories={wallCategories}
+    />
+    <div class="infra-strip">
+      <span class="mono-label">{t(lang, "home.domains.infra")}</span>
+      {
+        infraDomains.map((d) => (
+          <a href={withBase(localePath(lang, `library/${encodeURIComponent(d.name)}/`), base)}>
+            {lang === "zh" ? d.label_zh : d.label} ({formatNumber(d.entries)} {t(lang, "home.domains.entries")}, {formatNumber(d.theorems)} {t(lang, "home.domains.theorems")})
+          </a>
+        ))
+      }
+    </div>
   </section>
 
   <section class="wrap section" id="activity">
@@ -169,142 +279,95 @@ const lastIssue = Math.max(
           <h2>{t(lang, "home.conjectures.h2", { n: SITE.conjectures.length })}</h2>
           <p>{t(lang, "home.conjectures.p")}</p>
         </div>
-        <ul class="compact-list">
+        <div class="stack-sm">
           {
-            SITE.conjectures.map((c) => (
-              <li>
-                <a href={`${researchHref}#conjectures`}>
-                  {lang === "zh" ? (c.title_zh ?? c.title) : c.title}
-                </a>
-                <span class="compact-meta"> · {(c.domains?.length ? c.domains : [c.domain]).join(" / ")}</span>
-              </li>
-            ))
+            featuredConjectures.map((conjecture) => {
+              const domains = conjecture.domains?.length ? conjecture.domains : [conjecture.domain]
+              const body = lang === "zh" ? (conjecture.body_zh ?? conjecture.body) : conjecture.body
+              return (
+                <article class="mini-card">
+                  <div class="badge-row">
+                    {domains.map((d) => (
+                      <span class="badge badge-accent">{domainLabel(lang, d)}</span>
+                    ))}
+                  </div>
+                  <h3>
+                    {lang === "zh" ? (conjecture.title_zh ?? conjecture.title) : conjecture.title}
+                  </h3>
+                  <p class="mini-card-text" set:html={renderRichMathText(body)} />
+                  <a href={`${researchHref}#conjectures`}>{t(lang, "home.conjectures.read")}</a>
+                </article>
+              )
+            })
           }
-        </ul>
-        <p class="mt-1">
-          <a href={`${researchHref}#conjectures`}>{t(lang, "home.conjectures.more")} →</a>
+        </div>
+        <p class="mt-2">
+          <a class="btn" href={researchHref}>{t(lang, "home.conjectures.more")}</a>
         </p>
       </div>
+
       <div>
         <div class="section-head">
           <h2>{t(lang, "home.tasks.h2", { n: SITE.open_tasks.length })}</h2>
           <p>{t(lang, "home.tasks.p", { first: firstIssue, last: lastIssue })}</p>
         </div>
-        <ul class="compact-list">
+        <div class="stack-sm">
           {
-            SITE.open_tasks.map((task) => (
-              <li>
-                <a href={`${tasksHref}#${task.id}`}>
-                  <span class="mono">{task.id}</span> · {task.title}
-                </a>
-                <span class="compact-meta">
-                  {" "}· {difficultyLabel(lang, task.difficulty)}
-                  {task.issue_number ? (
-                    <>
-                      {" "}· <a href={task.issue_url} target="_blank" rel="noopener noreferrer">#{task.issue_number}</a>
-                    </>
-                  ) : null}
-                </span>
-              </li>
+            featuredTasks.map((task) => (
+              <article class="mini-card">
+                <div class="badge-row">
+                  <span class="task-id">{task.id}</span>
+                  <span class={task.difficulty === "advanced" ? "badge badge-amber" : "badge badge-accent"}>
+                    {difficultyLabel(lang, task.difficulty)}
+                  </span>
+                  <span class="badge">{domainLabel(lang, task.domain)}</span>
+                </div>
+                <h3>{taskTitle(lang, task)}</h3>
+                <p class="mini-card-text">{taskSummary(lang, task)}</p>
+                <div class="mini-card-links">
+                  {task.issue_number && task.issue_url && (
+                    <a href={task.issue_url} target="_blank" rel="noopener noreferrer">
+                      GitHub Issue #{task.issue_number} ↗
+                    </a>
+                  )}
+                  <a href={`${tasksHref}#${task.id}`}>
+                    {lang === "zh" ? "查看步骤 →" : "View steps →"}
+                  </a>
+                </div>
+              </article>
             ))
           }
-        </ul>
-        <p class="mt-1">
-          <a href={tasksHref}>{t(lang, "home.tasks.more")} →</a>
+        </div>
+        <p class="mt-2">
+          <a class="btn" href={tasksHref}>{t(lang, "home.tasks.more")}</a>
         </p>
       </div>
     </div>
+    <p class="small muted mt-2">
+      {lang === "zh"
+        ? `论文与推导档案共 ${paperTotals.items} 篇，均可在研究与猜想页查看。`
+        : `All ${paperTotals.items} companion papers and derivations are listed on the research page.`}
+    </p>
   </section>
 
-  <section class="wrap section" id="domains">
-    <p class="section-label">{t(lang, "home.domains.kicker")}</p>
+  <section class="wrap section" id="paths">
+    <p class="section-label">{t(lang, "home.paths.kicker")}</p>
     <div class="section-head">
-      <h2>{t(lang, "home.domains.h2")}</h2>
-      <p>{t(lang, "home.domains.p")}</p>
-    </div>
-    <div class="domain-groups">
-      {
-        scientificGroups.map((g) => (
-          <div class="domain-group">
-            <h3>{groupLabel(lang, g.id)}</h3>
-            <ul class="domain-rows">
-              {g.domains.map((d) => (
-                <li>
-                  <a class="domain-row" href={withBase(domainPath(lang, d.name), base)}>
-                    <span class="domain-mono">{d.monogram}</span>
-                    <span>
-                      <span class="domain-name">{lang === "zh" ? d.label_zh : d.label}</span>
-                      <span class="domain-scope">{lang === "zh" ? d.scope_zh : d.scope}</span>
-                    </span>
-                    <span class="domain-counts">
-                      {formatNumber(d.entries)} {t(lang, "home.domains.entries")}
-                      <br />
-                      {formatNumber(d.theorems)} {t(lang, "home.domains.theorems")}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
-    </div>
-    <div class="infra-strip">
-      <span class="mono-label">{t(lang, "home.domains.infra")}</span>
-      {
-        infraDomains.map((d) => (
-          <a href={withBase(domainPath(lang, d.name), base)}>
-            {lang === "zh" ? d.label_zh : d.label}
-            {" "}({formatNumber(d.entries)} {t(lang, "home.domains.entries")}, {formatNumber(d.theorems)} {t(lang, "home.domains.theorems")})
-          </a>
-        ))
-      }
-    </div>
-  </section>
-
-  <section class="wrap section" id="examples">
-    <p class="section-label">{t(lang, "home.examples.kicker")}</p>
-    <div class="section-head">
-      <h2>{t(lang, "home.examples.h2")}</h2>
-      <p>{t(lang, "home.examples.p")}</p>
+      <h2>{t(lang, "home.paths.h2")}</h2>
+      <p>{t(lang, "home.paths.p")}</p>
     </div>
     <div class="grid-3">
       {
-        featuredExamples.map((ex, idx) => {
-          const codeId = `example-code-${idx}`
-          const title = lang === "zh" ? (ex.entry_title_zh ?? ex.entry_title) : ex.entry_title
-          const explain = lang === "zh" ? ex.zh : ex.en
-          return (
-            <article class="card example-card">
-              <div class="flex-wrap">
-                <span class="badge badge-accent">{ex.domain}</span>
-                <span class="mono-label">{t(lang, "home.examples.signatureLabel")}</span>
-              </div>
-              <div class="example-fqn">{ex.fqn}</div>
-              <div class="code-header">
-                <span class="mono-label">{ex.module}</span>
-                <button
-                  type="button"
-                  class="btn btn-copy"
-                  data-copy-target={codeId}
-                  data-copied-label={t(lang, "tasks.task.copied")}
-                >
-                  {t(lang, "tasks.task.copy")}
-                </button>
-              </div>
-              <pre class="code-block"><code id={codeId}>{ex.signature}</code></pre>
-              <p class="example-explain">{explain}</p>
-              <p class="small">
-                <span class="muted">{t(lang, "home.examples.entryLabel")}:</span> {title}
-              </p>
-              <p class="small">
-                <a href={ex.url} target="_blank" rel="noopener noreferrer">
-                  {t(lang, "home.examples.source", { line: ex.line })} ↗
-                </a>
-              </p>
-            </article>
-          )
-        })
+        visitorPaths.map((item) => (
+          <article class="card path-card">
+            <h3 class="card-title">{item.title}</h3>
+            <p class="small">{item.desc}</p>
+            <div class="path-links">
+              <a class="btn btn-primary" href={item.cta1.href}>{item.cta1.label} →</a>
+              <a class="btn" href={item.cta2.href}>{item.cta2.label} →</a>
+            </div>
+          </article>
+        ))
       }
     </div>
   </section>

@@ -1,0 +1,416 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import { SITE, domainLabel, researchRepo } from "../lib/site"
+import { currentBase, localePath, withBase } from "../lib/paths"
+import { t } from "../lib/glossary"
+import { formatNumber } from "../lib/format"
+import type { Lang } from "../lib/types"
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const base = currentBase()
+const zh = lang === "zh"
+const path = localePath(lang, "contribute/propose/")
+
+const docs = SITE.community_docs
+const research = researchRepo()
+const tasksHref = withBase(localePath(lang, "tasks/"), base)
+const researchConjecturesHref = `${withBase(localePath(lang, "research/"), base)}#conjectures`
+const copyLabel = t(lang, "tasks.task.copy")
+const copiedLabel = t(lang, "tasks.task.copied")
+
+const treeBase = `${SITE.repo}/tree/${SITE.source_commit_full}`
+const blobBase = `${SITE.repo}/blob/${SITE.source_commit_full}`
+
+const roadmaps = [
+  {
+    slug: "KohnShamSelfConsistency",
+    domainDir: "QuantumChemistry",
+    domain: "QuantumChemistry",
+    domainBadge: zh ? "量子化学" : "Quantum Chemistry",
+    layer: "Layer 2–3",
+    issue: 102,
+    taskId: "TASK-01",
+    id: "kohn-sham-self-consistency",
+    title: zh
+      ? "有限基 Kohn–Sham 自洽性与可表示性边界"
+      : "Finite-Basis Kohn–Sham Self-Consistency and Representability Boundaries",
+    summary: zh
+      ? "在有限基集合密度矩阵域上形式化 Kohn–Sham 能量泛函的极小元与 Euler–Lagrange 条件，证明最优阻尼迭代的能量下降与收缩区间，并构造朴素 SCF 迭代的两格点反例。"
+      : "Formalize the finite-basis ensemble density-matrix domain, Kohn–Sham energy minimizers and Euler–Lagrange conditions, monotonic descent under optimal damping, and a two-site counterexample to naive SCF iteration.",
+    targetModule: "FormalChem/QuantumChemistry/KohnShamSelfConsistency.lean",
+    prerequisites: [
+      "Mathlib.LinearAlgebra.Matrix.PosDef",
+      "Mathlib.LinearAlgebra.Matrix.Trace",
+      "Mathlib.Analysis.Calculus.Deriv.Basic",
+    ],
+    references: [
+      "Lieb (1983)",
+      "Cancès and Le Bris (2000)",
+      "Cancès, Chakir and Maday (2010)",
+    ],
+  },
+  {
+    slug: "PersistenceAndGlobalAttractor",
+    domainDir: "ChemicalReactionNetworks",
+    domain: "ChemicalReactionNetworks",
+    domainBadge: zh ? "化学反应网络 · 动力学" : "Chemical Reaction Networks · Kinetics",
+    layer: "Layer 4",
+    issue: 103,
+    taskId: "TASK-02",
+    id: "persistence-and-global-attractor",
+    title: zh
+      ? "化学反应网络的持久性与全局吸引子扩展"
+      : "Persistence and Global Attractor Extensions for Chemical Reaction Networks",
+    summary: zh
+      ? "形式化已知的持久性判据（临界虹吸排除、低维弱可逆持久性等），并把一般维数的弱可逆持久性猜想与全局吸引子问题严格分离为 statement_audited 的开放猜想。"
+      : "Formalize known persistence criteria (critical-siphon exclusion, low-dimensional weakly reversible persistence) while keeping open general-dimension persistence and global-attractor conjectures strictly separated and unaxiomatized.",
+    targetModule: "FormalChem/Kinetics/PersistenceAndGlobalAttractor.lean",
+    prerequisites: [
+      "Chemlib.Kinetics.Network",
+      "Chemlib.Kinetics.MassAction",
+      "Chemlib.Kinetics.RelaxationStability",
+      "Chemlib.Dynamics.Flow",
+    ],
+    references: [
+      "Anderson (2011), A proof of the Global Attractor Conjecture in the single linkage class case",
+      "Craciun, Nazarov and Pantea (2013), Persistence and permanence of mass-action and power-law dynamical systems",
+    ],
+  },
+  {
+    slug: "OnsagerMicroscopicDerivation",
+    domainDir: "Thermodynamics",
+    domain: "Thermodynamics",
+    domainBadge: zh ? "热力学" : "Thermodynamics",
+    layer: "Layer 1–2",
+    issue: 104,
+    taskId: "TASK-03",
+    id: "onsager-microscopic-derivation",
+    title: zh
+      ? "Onsager–Casimir 互易关系的微观推导"
+      : "Microscopic Derivation of Onsager–Casimir Reciprocal Relations",
+    summary: zh
+      ? "从有限状态可逆 Markov 生成元与扩展细致平衡出发，证明平衡时间关联反转、涨落–耗散桥接与 Onsager–Casimir 对称性，并回到可逆质量作用反应网络的线性化 Onsager 矩阵。"
+      : "Starting from a finite-state reversible Markov generator with extended detailed balance, prove equilibrium time-correlation reversal, the fluctuation–dissipation bridge, and Onsager–Casimir symmetry, recovering the linearized mass-action Onsager matrix.",
+    targetModule: "FormalChem/Thermodynamics/OnsagerMicroscopicDerivation.lean",
+    prerequisites: [
+      "Mathlib.LinearAlgebra.Matrix.Notation",
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic.FinCases",
+      "Mathlib.Tactic.NormNum",
+    ],
+    references: [
+      "Onsager (1931), Reciprocal Relations in Irreversible Processes I and II",
+      "Casimir (1945), On Onsager’s Principle of Microscopic Reversibility",
+    ],
+  },
+].map((topic) => {
+  const dir = `roadmap/${topic.domainDir}/${topic.slug}`
+  return {
+    ...topic,
+    dir,
+    dirUrl: `${treeBase}/${dir}`,
+    readmeUrl: `${blobBase}/${dir}/README.md`,
+    suggestedUrl: `${blobBase}/${dir}/Suggested.lean`,
+    metadataUrl: `${blobBase}/${dir}/metadata.toml`,
+    issueUrl: `${SITE.repo}/issues/${topic.issue}`,
+  }
+})
+
+const metadataTemplate = `id = "topic-slug"
+title = "Topic Title"
+domain = "DomainName"
+status = "open"
+difficulty = "Hard"
+target_module = "FormalChem/<Domain>/<Module>.lean"
+suggested_file = "Suggested.lean"
+issue_number = 0  # replace with the tracking issue number
+prerequisites = [
+  "Chemlib.<Domain>.<Module>",
+]
+references = [
+  "Author (Year), Title",
+]
+acceptance_checks = ["lake build", "python3 -B scripts/check_repo.py"]`
+
+const suggestedTemplate = `-- ROADMAP SPECIFICATION ONLY (not compiled by default lake build)
+
+-- Sketch the target definitions and theorem signatures here.
+-- This file is excluded from lakefile.toml and formalization.yaml.`
+
+const roadmapIssueBody = zh
+  ? "## 目标\n\n- 领域：`<Domain>`\n- 目标路径：`roadmap/<Domain>/<Topic>/`\n- 目标模块：`FormalChem/<Domain>/<Module>.lean`\n\n## 科学动机与目标陈述\n\n...\n\n## 预期 ModelAssumptions\n\n- 前提结构名称与字段：\n- 物理理想化：\n- 有效区间：\n- 失效模式：\n\n## 主要参考文献\n\n- ...\n\n## 前置模块\n\n- `Chemlib.<Domain>.<Module>`"
+  : "## Target\n\n- Domain: `<Domain>`\n- Proposed path: `roadmap/<Domain>/<Topic>/`\n- Target module: `FormalChem/<Domain>/<Module>.lean`\n\n## Scientific motivation and target statements\n\n...\n\n## Expected ModelAssumptions\n\n- Premise structure name and fields:\n- Physical idealizations:\n- Validity regime:\n- Failure modes:\n\n## Primary references\n\n- ...\n\n## Prerequisites\n\n- `Chemlib.<Domain>.<Module>`"
+
+const conjectureIssueBody = zh
+  ? "## 猜想陈述\n\n...\n\n## 领域\n\n`<Domain>`\n\n## 文献现状（为何仍是开放问题）\n\n- ...\n\n## 已知特例与反例边界\n\n- ...\n\n## 验证与形式化计划\n\n- [ ] 草拟 `Statement.lean` 并列出显式 `ModelAssumptions`\n- [ ] 对照文献核实开放状态\n- [ ] 注册为 `statement_audited` 并哈希锁定陈述"
+  : "## Conjecture statement\n\n...\n\n## Domain\n\n`<Domain>`\n\n## Literature status (why it remains open)\n\n- ...\n\n## Known special cases and counterexample boundaries\n\n- ...\n\n## Verification and formalization plan\n\n- [ ] Draft `Statement.lean` with explicit `ModelAssumptions`\n- [ ] Verify the open status against the literature\n- [ ] Register as `statement_audited` and hash-lock the statement"
+
+function issueUrl(repoUrl: string, title: string, body: string): string {
+  const params = new URLSearchParams({ title, body })
+  return `${repoUrl}/issues/new?${params.toString()}`
+}
+
+const roadmapIssueUrl = issueUrl(
+  SITE.repo,
+  zh ? "[提案] 新路线图专题：<Domain>/<Topic>" : "[Proposal] New roadmap topic: <Domain>/<Topic>",
+  roadmapIssueBody,
+)
+const conjectureIssueUrl = issueUrl(
+  research.url,
+  zh ? "[猜想] <猜想标题>" : "[Conjecture] <Conjecture title>",
+  conjectureIssueBody,
+)
+
+const roadmapSteps = zh
+  ? [
+      "先在 GitHub 提交提案 Issue，说明科学动机、目标陈述与预期 ModelAssumptions，并按 DECISION_MAKING.md 的 Tier 2 流程公开讨论（72 小时 lazy consensus）。",
+      "创建 roadmap/<Domain>/<Topic>/README.md，写清科学范围、预期 ModelAssumptions、前置模块、参考文献与验收标准。",
+      "在同一目录添加 metadata.toml（见右侧模板），登记 id、title、domain、status、difficulty、target_module、suggested_file、issue_number、prerequisites、references 与 acceptance_checks。",
+      "添加 Suggested.lean，首行必须是强制头注释 -- ROADMAP SPECIFICATION ONLY (not compiled by default lake build)；该文件永不加入 lakefile.toml 的 [[lean_lib]] 目标，也不注册进 formalization.yaml。",
+      "更新 roadmap/README.md 的活跃专题表并提交 PR，通过 Tier 2 评审后合入。",
+    ]
+  : [
+      "Open a proposal issue on GitHub describing the scientific motivation, target statements, and expected ModelAssumptions, and discuss it publicly under the Tier 2 process in DECISION_MAKING.md (72-hour lazy consensus).",
+      "Create roadmap/<Domain>/<Topic>/README.md covering the scientific scope, expected ModelAssumptions, prerequisites, references, and acceptance criteria.",
+      "Add metadata.toml in the same directory (template at right) recording id, title, domain, status, difficulty, target_module, suggested_file, issue_number, prerequisites, references, and acceptance_checks.",
+      "Add Suggested.lean beginning with the mandatory header comment -- ROADMAP SPECIFICATION ONLY (not compiled by default lake build). It is never added to a [[lean_lib]] target in lakefile.toml and never registered in formalization.yaml.",
+      "Update the active-topics table in roadmap/README.md and open a pull request; the topic enters the roadmap after Tier 2 review.",
+    ]
+
+const conjectureSteps = zh
+  ? [
+      `先检查现有 ${SITE.conjectures.length} 条开放猜想，避免重复；可在研究与猜想页逐条查看。`,
+      "在 FormalChem-Research 提交 Issue，写清猜想陈述、领域、文献现状（为何仍是开放问题）、已知特例与反例边界。",
+      "草拟哈希锁定的 Statement.lean 与显式 ModelAssumptions，以 status: statement_audited 注册；在证明或反驳前不宣称 proved。",
+      "完成证明、反例或论文推导后，将套件合入 FormalChem-Research，并会出现在门户的研究档案中。",
+    ]
+  : [
+      `First check the existing ${SITE.conjectures.length} open conjectures to avoid duplicates; each is listed on the research page.`,
+      "Open an issue in FormalChem-Research stating the conjecture, domain, literature status (why it remains open), known special cases, and counterexample boundaries.",
+      "Draft a hash-locked Statement.lean with explicit ModelAssumptions and register it with status: statement_audited; never claim proved before a proof or refutation.",
+      "When a proof, counterexample, or paper derivation is complete, merge the suite into FormalChem-Research and it will appear in the portal's research archive.",
+    ]
+---
+
+<BaseLayout
+  lang={lang}
+  path={path}
+  title={zh ? "提交新专题与猜想 — FormalChem" : "Propose a topic or conjecture — FormalChem"}
+  description={
+    zh
+      ? "查看 FormalChem 当前 3 个活跃的 roadmap 专题，并了解如何新增路线图专题（README.md、metadata.toml、Suggested.lean）或向 FormalChem-Research 提交一条开放化学猜想。"
+      : "See the 3 active FormalChem roadmap topics and learn how to add a roadmap topic (README.md, metadata.toml, Suggested.lean) or propose an open chemistry conjecture to FormalChem-Research."
+  }
+  activeNav="tasks"
+>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="section-label">{zh ? "参与 · 提交专题与猜想" : "CONTRIBUTE · PROPOSE"}</p>
+      <h1>{zh ? "提出一个新的路线图专题，或一条开放化学猜想。" : "Propose a new roadmap topic or an open chemistry conjecture."}</h1>
+      <p class="lede">
+        {zh
+          ? "FormalChem 把「已证明的事实」「入门任务」与「尚未证明的研究规格」严格分开。roadmap/ 存放维护者策展的深度研究规格；开放猜想与论文套件归档在 FormalChem-Research。"
+          : "FormalChem separates verified facts, onboarding tasks, and unproved research specifications. roadmap/ holds maintainer-curated deep research specifications; open conjectures and paper suites live in FormalChem-Research."}
+      </p>
+      <div class="head-links">
+        <a href={roadmapIssueUrl} target="_blank" rel="noopener noreferrer">{zh ? "新建路线图专题提案" : "New roadmap topic proposal"} ↗</a>
+        <a href={conjectureIssueUrl} target="_blank" rel="noopener noreferrer">{zh ? "提交开放猜想" : "Propose a conjecture"} ↗</a>
+        <a href={researchConjecturesHref}>{zh ? "现有开放猜想" : "Existing conjectures"} →</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap section" id="roadmaps">
+    <p class="section-label">{zh ? "活跃路线图专题" : "ACTIVE ROADMAP TOPICS"}</p>
+    <div class="section-head">
+      <h2>
+        {zh
+          ? `${roadmaps.length} 个活跃的 roadmap/*/Suggested.lean 专题`
+          : `${roadmaps.length} active roadmap/*/Suggested.lean topics`}
+      </h2>
+      <p>
+        {zh
+          ? "每个专题位于 roadmap/<Domain>/<Topic>/，包含 README.md、metadata.toml 与非编译的 Suggested.lean，并对应一个开放任务与 GitHub Issue。"
+          : "Each topic lives under roadmap/<Domain>/<Topic>/ with README.md, metadata.toml, and a non-compiled Suggested.lean, and maps to one open task and GitHub Issue."}
+      </p>
+    </div>
+
+    <div class="roadmap-grid">
+      {
+        roadmaps.map((topic) => (
+          <article class="roadmap-card">
+            <div class="badge-row">
+              <span class="badge badge-accent">{topic.layer}</span>
+              <span class="badge">{topic.domainBadge}</span>
+              <span class="badge badge-amber">Issue #{topic.issue}</span>
+            </div>
+            <h3>{topic.title}</h3>
+            <p>{topic.summary}</p>
+            <dl class="roadmap-meta">
+              <dt>{zh ? "目录" : "Path"}</dt>
+              <dd><code>{topic.dir}</code></dd>
+              <dt>{zh ? "目标模块" : "Target"}</dt>
+              <dd><code>{topic.targetModule}</code></dd>
+              <dt>{zh ? "前置" : "Prereqs"}</dt>
+              <dd>
+                <ul class="plain-list">
+                  {topic.prerequisites.map((item) => (
+                    <li><code>{item}</code></li>
+                  ))}
+                </ul>
+              </dd>
+              <dt>{zh ? "文献" : "Refs"}</dt>
+              <dd>
+                <ul class="plain-list">
+                  {topic.references.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </dd>
+            </dl>
+            <div class="domain-example-links">
+              <a href={topic.dirUrl} target="_blank" rel="noopener noreferrer">{zh ? "目录" : "Directory"} ↗</a>
+              <a href={topic.readmeUrl} target="_blank" rel="noopener noreferrer">README.md ↗</a>
+              <a href={topic.suggestedUrl} target="_blank" rel="noopener noreferrer">Suggested.lean ↗</a>
+              <a href={topic.metadataUrl} target="_blank" rel="noopener noreferrer">metadata.toml ↗</a>
+              <a href={topic.issueUrl} target="_blank" rel="noopener noreferrer">Issue #{topic.issue} ↗</a>
+              <a href={`${tasksHref}#${topic.taskId}`}>{topic.taskId} →</a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap section" id="new-roadmap">
+    <p class="section-label">{zh ? "如何新增路线图专题" : "HOW TO ADD A ROADMAP TOPIC"}</p>
+    <div class="section-head">
+      <h2>{zh ? "五步新增一个 roadmap 专题" : "Add a roadmap topic in five steps"}</h2>
+      <p>
+        {zh
+          ? "接受新的维护者策展研究专题属于 DECISION_MAKING.md 中的 Tier 2 决策；Suggested.lean 只是规格草图，永不参与 lake build。"
+          : "Accepting a new maintainer-curated research topic is a Tier 2 decision under DECISION_MAKING.md; Suggested.lean is a specification sketch and is never compiled by lake build."}
+      </p>
+    </div>
+
+    <div class="worker-grid">
+      <div>
+        <div class="steps">
+          {
+            roadmapSteps.map((step, index) => (
+              <div class="card">
+                <div class="flex-wrap">
+                  <span class="step-num">{index + 1}</span>
+                  <span class="small">{step}</span>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <div class="guide-side">
+        <div class="card">
+          <h3 class="card-title">metadata.toml</h3>
+          <div class="code-header">
+            <span class="mono-label">roadmap/&lt;Domain&gt;/&lt;Topic&gt;</span>
+            <button type="button" class="btn btn-copy" data-copy-target="roadmap-metadata" data-copied-label={copiedLabel}>
+              {copyLabel}
+            </button>
+          </div>
+          <pre class="code-block"><code id="roadmap-metadata">{metadataTemplate}</code></pre>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Suggested.lean</h3>
+          <div class="code-header">
+            <span class="mono-label">mandatory header</span>
+            <button type="button" class="btn btn-copy" data-copy-target="roadmap-suggested" data-copied-label={copiedLabel}>
+              {copyLabel}
+            </button>
+          </div>
+          <pre class="code-block"><code id="roadmap-suggested">{suggestedTemplate}</code></pre>
+          <p class="small muted mt-1">
+            {zh
+              ? "Suggested.lean 永不写入 lakefile.toml 的 [[lean_lib]]，也永不注册到 formalization.yaml。"
+              : "Suggested.lean is never listed in lakefile.toml [[lean_lib]] targets and never registered in formalization.yaml."}
+          </p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">{zh ? "规范与流程文档" : "Specifications and process"}</h3>
+          <ul class="link-list link-list-stack">
+            {docs.roadmap_url && (
+              <li><a href={docs.roadmap_url} target="_blank" rel="noopener noreferrer">roadmap/README.md ↗</a></li>
+            )}
+            {docs.roadmap_dir_url && (
+              <li><a href={docs.roadmap_dir_url} target="_blank" rel="noopener noreferrer">roadmap/ {zh ? "目录" : "directory"} ↗</a></li>
+            )}
+            {docs.decision_making_url && (
+              <li><a href={docs.decision_making_url} target="_blank" rel="noopener noreferrer">DECISION_MAKING.md ↗</a></li>
+            )}
+            {docs.governance_url && (
+              <li><a href={docs.governance_url} target="_blank" rel="noopener noreferrer">GOVERNANCE.md ↗</a></li>
+            )}
+            {docs.contributing_url && (
+              <li><a href={docs.contributing_url} target="_blank" rel="noopener noreferrer">CONTRIBUTING.md ↗</a></li>
+            )}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="conjectures">
+    <p class="section-label">{zh ? "提交开放化学猜想" : "PROPOSE AN OPEN CONJECTURE"}</p>
+    <div class="section-head">
+      <h2>{zh ? "向 FormalChem-Research 提交一条开放猜想" : "Submit an open conjecture to FormalChem-Research"}</h2>
+      <p>
+        {zh
+          ? `FormalChem-Research 当前收录 ${formatNumber(SITE.research_entries.length)} 条研究条目（${research.commitShort}），门户另列出 ${SITE.conjectures.length} 条开放猜想。猜想套件以哈希锁定的 Statement.lean 与显式 ModelAssumptions 归档。`
+          : `FormalChem-Research currently holds ${formatNumber(SITE.research_entries.length)} research entries (${research.commitShort}), while the portal lists ${SITE.conjectures.length} open conjectures. Conjecture suites are archived with a hash-locked Statement.lean and explicit ModelAssumptions.`}
+      </p>
+    </div>
+
+    <div class="proposal-grid">
+      <div class="card">
+        <h3 class="card-title">{zh ? "提交步骤" : "Submission steps"}</h3>
+        <div class="steps">
+          {
+            conjectureSteps.map((step, index) => (
+              <div class="card">
+                <div class="flex-wrap">
+                  <span class="step-num">{index + 1}</span>
+                  <span class="small">{step}</span>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="card-title">{zh ? "快速入口" : "Quick links"}</h3>
+        <ul class="link-list link-list-stack">
+          <li><a href={conjectureIssueUrl} target="_blank" rel="noopener noreferrer">{zh ? "新建开放猜想 Issue（预填模板）" : "New conjecture issue (prefilled template)"} ↗</a></li>
+          <li><a href={`${research.url}/blob/main/lean/Conjectures/README.md`} target="_blank" rel="noopener noreferrer">lean/Conjectures/README.md ↗</a></li>
+          <li><a href={research.url} target="_blank" rel="noopener noreferrer">{zh ? "FormalChem-Research 仓库" : "FormalChem-Research repository"} ↗</a></li>
+          <li><a href={researchConjecturesHref}>{zh ? `查看现有 ${SITE.conjectures.length} 条开放猜想` : `Browse the ${SITE.conjectures.length} open conjectures`} →</a></li>
+          <li><a href={withBase(localePath(lang, "research/"), base)}>{zh ? "研究与猜想页" : "Research page"} →</a></li>
+        </ul>
+        <div class="callout mt-2">
+          <strong>{zh ? "状态约定" : "Status convention"}</strong>
+          <p class="small mt-1">
+            {zh
+              ? "开放猜想以 status: statement_audited 注册，表示陈述已形式化并独立审阅为忠实的开放目标；在证明或反驳完成前绝不标记为 proved，也不作为公理引入。"
+              : "Open conjectures are registered with status: statement_audited, meaning the statement is formalized and independently reviewed as a faithful open target. They are never marked proved and never introduced as axioms before a proof or refutation."}
+          </p>
+        </div>
+        <p class="small muted mt-2">
+          {zh ? "路线图专题相关领域：" : "Related roadmap domains: "}
+          {roadmaps.map((topic) => domainLabel(lang, topic.domain)).join(" · ")}
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
