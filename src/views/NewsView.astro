@@ -1,0 +1,204 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import { SITE, researchRepo } from "../lib/site"
+import { currentBase, localePath, withBase } from "../lib/paths"
+import { formatNumber } from "../lib/format"
+import type { Lang } from "../lib/types"
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const base = currentBase()
+const zh = lang === "zh"
+const path = localePath(lang, "news/")
+
+const research = researchRepo()
+const atlasHref = withBase(localePath(lang, "atlas/"), base)
+const examplesHref = withBase(localePath(lang, "examples/"), base)
+const reviewHref = withBase(localePath(lang, "review/"), base)
+const growthHref = withBase(localePath(lang, "growth/"), base)
+const verificationHref = withBase(localePath(lang, "verification/"), base)
+const workerHref = withBase(localePath(lang, "contribute/worker/"), base)
+const tasksHref = withBase(localePath(lang, "tasks/"), base)
+const proposeHref = withBase(localePath(lang, "contribute/propose/"), base)
+const researchHref = withBase(localePath(lang, "research/"), base)
+
+const audit = SITE.semantic_audit
+const expert = SITE.expert_review
+const chemlibRev = SITE.upstream_core.rev
+const chemlibUrl = SITE.upstream_core.repo
+const workerDirUrl = "https://github.com/FormalChem/FormalChem/tree/main/tools/worker"
+
+const items = [
+  {
+    date: "2026-12",
+    title: zh
+      ? "门户全面重构与化学知识星图 /atlas/ 上线"
+      : "Portal rebuild and the Chemistry Atlas goes live",
+    body: zh
+      ? `门户完成全站重构：1,100+ 双语静态页、构建期 KaTeX 公式渲染、全局搜索与交互式组件。化学知识星图 Atlas 以 ${formatNumber(SITE.stats.entries)} 个已证条目节点与 594 条 Lean 依赖边呈现双仓知识结构，覆盖 ${SITE.stats.scientific_domains} 个科学领域、${formatNumber(SITE.stats.theorems)} 条定理。`
+      : `The portal was rebuilt end to end with 1,100+ bilingual static pages, build-time KaTeX rendering, global search, and interactive components. The Chemistry Atlas maps ${formatNumber(SITE.stats.entries)} proved-entry nodes and 594 Lean dependency edges across ${SITE.stats.scientific_domains} scientific domains and ${formatNumber(SITE.stats.theorems)} theorems.`,
+    links: [
+      { label: zh ? "打开 Atlas" : "Open the Atlas", href: atlasHref },
+      { label: zh ? "精选示例" : "Curated examples", href: examplesHref },
+      { label: zh ? "语义审计浏览" : "Semantic review", href: reviewHref },
+    ],
+  },
+  {
+    date: "2026-12",
+    title: zh
+      ? "精简仓库架构：Worker CLI 收回 tools/worker/，任务认领统一至 GitHub Issues #102–#126"
+      : "Streamlined repository: Worker CLI consolidated into tools/worker/ and claims unified on GitHub Issues #102–#126",
+    body: zh
+      ? `内置贡献者 CLI 整合至 tools/worker/（控制台命令 formalchem），提供 doctor、status、claim acquire/release、review 与 work 六个子命令。${SITE.open_tasks.length} 个开放任务统一通过 GitHub Issues #102–#126 认领，认领记录为结构化 Issue 评论；评审脚本受 scripts/ 与 formalchem.toml 受信任基线保护。`
+      : `The built-in contributor CLI was consolidated into tools/worker/ (console command formalchem) with six subcommands: doctor, status, claim acquire/release, review, and work. All ${SITE.open_tasks.length} open tasks are claimed through GitHub Issues #102–#126 with structured Issue comments, and review scripts are protected by the scripts/ and formalchem.toml trusted baseline.`,
+    links: [
+      { label: zh ? "运行 Worker CLI" : "Worker CLI guide", href: workerHref },
+      { label: zh ? "开放任务板" : "Open task board", href: tasksHref },
+      { label: "tools/worker ↗", href: workerDirUrl },
+    ],
+  },
+  {
+    date: "2026-12",
+    title: zh
+      ? `chemlib ${chemlibRev} 发布与首个整模块晋升（GaussianChainSpring，18 条定理）`
+      : `chemlib ${chemlibRev} released with the first full-module promotion (GaussianChainSpring, 18 theorems)`,
+    body: zh
+      ? `chemlib ${chemlibRev} 共 152 个模块、${formatNumber(SITE.upstream_core.entries)} 个已证条目、${formatNumber(SITE.upstream_core.theorems)} 条定理；GaussianChainSpring（18 条定理）成为首个整模块晋升。双仓合计 ${formatNumber(SITE.stats.entries)} 个条目、${formatNumber(SITE.stats.theorems)} 条定理，${audit.entries_passing}/${audit.catalog_total} 双盲语义审计通过（${audit.verified_faithful} 忠实 / ${audit.verified_with_caveats} 附注意事项）。`
+      : `chemlib ${chemlibRev} ships 152 modules, ${formatNumber(SITE.upstream_core.entries)} proved entries, and ${formatNumber(SITE.upstream_core.theorems)} theorems; GaussianChainSpring (18 theorems) became the first full-module promotion. Across both repositories there are ${formatNumber(SITE.stats.entries)} entries and ${formatNumber(SITE.stats.theorems)} theorems, with ${audit.entries_passing}/${audit.catalog_total} passing dual-blind semantic audit (${audit.verified_faithful} faithful / ${audit.verified_with_caveats} with caveats).`,
+    links: [
+      { label: `chemlib ${chemlibRev} ↗`, href: `${chemlibUrl}/tree/${chemlibRev}` },
+      { label: zh ? "语义审计浏览" : "Semantic review", href: reviewHref },
+      { label: zh ? "核验与假设台账" : "Verification", href: verificationHref },
+      { label: zh ? "增长曲线" : "Growth", href: growthHref },
+    ],
+  },
+  {
+    date: "2026-12",
+    title: zh
+      ? "FormalChem-Research 档案与 12 篇伴随 PDF / Zenodo DOI 及 16 条开放猜想接入"
+      : "FormalChem-Research archive connected: 12 companion PDFs / Zenodo DOIs and 16 open conjectures",
+    body: zh
+      ? `FormalChem-Research 以 ${SITE.research_entries.length} 条研究条目、${formatNumber(SITE.companion_repos.formalchem_research.declarations_count)} 条注册声明归档论文、猜想与经典比较器挑战。门户接入 ${SITE.stats.companion_pdfs ?? 12} 篇伴随 PDF 与 ${SITE.stats.zenodo_dois ?? 12} 个 Zenodo DOI，并列出 ${SITE.conjectures.length} 条开放化学猜想。`
+      : `FormalChem-Research archives paper suites, conjectures, and classical comparator challenges across ${SITE.research_entries.length} research entries and ${formatNumber(SITE.companion_repos.formalchem_research.declarations_count)} registered declarations. The portal now surfaces ${SITE.stats.companion_pdfs ?? 12} companion PDFs with ${SITE.stats.zenodo_dois ?? 12} Zenodo DOIs and lists ${SITE.conjectures.length} open chemistry conjectures.`,
+    links: [
+      { label: zh ? "伴随论文与推导" : "Companion papers", href: `${researchHref}#papers` },
+      { label: zh ? "开放猜想" : "Open conjectures", href: `${researchHref}#conjectures` },
+      { label: zh ? "提交新猜想" : "Propose a conjecture", href: proposeHref },
+      { label: "FormalChem-Research ↗", href: research.url },
+    ],
+  },
+  {
+    date: zh ? "核心架构里程碑" : "Architecture milestone",
+    title: zh
+      ? "chemlib v0.5.0 上游稳定核拆分与零物理公理审计体系确立"
+      : "chemlib v0.5.0 upstream stable-core split and the zero-physical-axiom audit system",
+    body: zh
+      ? "chemlib 独立为严格审计的上游稳定核，FormalChem 平台仓与 FormalChem-Research 档案分仓协作；FormalChem-Research 锁定 chemlib@v0.5.0 作为历史研究快照。假设台账、双盲语义审计与零额外物理公理成为固定发布要求。"
+      : "chemlib became the strictly audited upstream stable core, with the FormalChem platform and the FormalChem-Research archive split into companion repositories; FormalChem-Research remains pinned to chemlib@v0.5.0 as a historical research snapshot. The Assumption Ledger, dual-blind semantic audit, and zero extra physical axioms became standing release requirements.",
+    links: [
+      { label: "chemlib v0.5.0 ↗", href: `${chemlibUrl}/tree/v0.5.0` },
+      { label: zh ? "核验与假设台账" : "Verification", href: verificationHref },
+      { label: zh ? "关于与引用" : "About", href: withBase(localePath(lang, "about/"), base) },
+    ],
+  },
+]
+---
+
+<BaseLayout
+  lang={lang}
+  path={path}
+  title={zh ? "动态与版本 — FormalChem" : "News and releases — FormalChem"}
+  description={
+    zh
+      ? "FormalChem 的项目动态与版本里程碑：门户重构与化学知识星图 Atlas、Worker CLI 与 GitHub Issues 认领、chemlib v0.9.0 与首个整模块晋升、FormalChem-Research 档案与开放猜想、chemlib v0.5.0 上游稳定核拆分。"
+      : "FormalChem project news and release milestones: the portal rebuild and Chemistry Atlas, Worker CLI and GitHub Issues claiming, chemlib v0.9.0 and the first full-module promotion, the FormalChem-Research archive and open conjectures, and the chemlib v0.5.0 upstream stable-core split."
+  }
+  activeNav="about"
+>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="section-label">{zh ? "动态与版本" : "NEWS AND RELEASES"}</p>
+      <h1>{zh ? "项目动态与版本里程碑。" : "Project news and release milestones."}</h1>
+      <p class="lede">
+        {zh
+          ? "以下条目全部对应已发布的版本、PR、Release 与公开数据快照，未加入任何尚未发生的事件。"
+          : "Every entry below corresponds to a published version, pull request, release, or public data snapshot; no future events are listed."}
+      </p>
+      <div class="head-links">
+        <a href={growthHref}>{zh ? "增长曲线" : "Growth"} →</a>
+        <a href={atlasHref}>{zh ? "化学知识星图 Atlas" : "Chemistry Atlas"} →</a>
+        <a href={reviewHref}>{zh ? "语义审计浏览" : "Semantic review"} →</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap section">
+    <div class="worker-grid">
+      <div class="news-timeline">
+        {
+          items.map((item) => (
+            <article class="news-item">
+              <div class="news-date">{item.date}</div>
+              <div class="news-card">
+                <h2>{item.title}</h2>
+                <p>{item.body}</p>
+                <div class="news-links">
+                  {item.links.map((link) => (
+                    <a class="btn btn-sm" href={link.href}>
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <aside class="guide-side">
+        <div class="card">
+          <h3 class="card-title">{zh ? "当前快照" : "Current snapshot"}</h3>
+          <dl class="roadmap-meta">
+            <dt>{zh ? "生成日期" : "Generated"}</dt>
+            <dd><code>{SITE.generated}</code></dd>
+            <dt>{zh ? "源码 commit" : "Source commit"}</dt>
+            <dd><code>{SITE.source_commit}</code></dd>
+            <dt>{zh ? "上游核心" : "Upstream core"}</dt>
+            <dd><code>chemlib {chemlibRev}</code></dd>
+            <dt>{zh ? "条目 / 定理" : "Entries / theorems"}</dt>
+            <dd>{formatNumber(SITE.stats.entries)} / {formatNumber(SITE.stats.theorems)}</dd>
+            <dt>{zh ? "双盲审计" : "Dual-blind audit"}</dt>
+            <dd>{audit.entries_passing}/{audit.catalog_total}</dd>
+            <dt>{zh ? "专家待审" : "Expert queue"}</dt>
+            <dd>{expert.reviewed}/{expert.total_targets}</dd>
+          </dl>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">{zh ? "开放数据" : "Open data"}</h3>
+          <ul class="link-list link-list-stack">
+            <li><a href={withBase("data/growth.json", base)}>growth.json ↗</a></li>
+            <li><a href={withBase("data/review-index.json", base)}>review-index.json ↗</a></li>
+            <li><a href={withBase("data/atlas.json", base)}>atlas.json ↗</a></li>
+            <li><a href={withBase("data/library-summary.json", base)}>library-summary.json ↗</a></li>
+            <li><a href={withBase("data/research-catalog.json", base)}>research-catalog.json ↗</a></li>
+            <li><a href={withBase("data/open-tasks.json", base)}>open-tasks.json ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">{zh ? "参与贡献" : "Get involved"}</h3>
+          <ul class="link-list link-list-stack">
+            <li><a href={tasksHref}>{zh ? `开放任务板（${SITE.open_tasks.length} 条）` : `Open task board (${SITE.open_tasks.length})`} →</a></li>
+            <li><a href={workerHref}>{zh ? "运行 Worker CLI" : "Worker CLI"} →</a></li>
+            <li><a href={proposeHref}>{zh ? "提交新专题 / 猜想" : "Propose a topic"} →</a></li>
+            <li><a href={reviewHref}>{zh ? "参与专家复核" : "Join expert review"} →</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

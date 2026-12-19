@@ -1,6 +1,6 @@
 ---
 import { SITE } from "../lib/site"
-import { currentBase, withBase } from "../lib/paths"
+import { currentBase, localePath, withBase } from "../lib/paths"
 import { t } from "../lib/glossary"
 import type { Lang } from "../lib/types"
 
@@ -12,15 +12,32 @@ const { lang } = Astro.props
 const base = currentBase()
 const research = SITE.companion_repos.formalchem_research
 const docs = SITE.community_docs
+const zh = lang === "zh"
+
+const exploreLinks = [
+  { label: zh ? "证明库检索" : "Proof library", href: withBase(localePath(lang, "library/"), base) },
+  { label: zh ? "化学知识星图 Atlas" : "Chemistry Atlas", href: withBase(localePath(lang, "atlas/"), base) },
+  { label: zh ? "20 学科精选示例" : "Curated examples", href: withBase(localePath(lang, "examples/"), base) },
+  { label: zh ? "语义审计浏览" : "Semantic review", href: withBase(localePath(lang, "review/"), base) },
+  { label: zh ? "伴随论文与推导" : "Companion papers", href: `${withBase(localePath(lang, "research/"), base)}#papers` },
+  { label: zh ? "开放猜想" : "Open conjectures", href: `${withBase(localePath(lang, "research/"), base)}#conjectures` },
+  { label: zh ? "开放任务板" : "Open task board", href: withBase(localePath(lang, "tasks/"), base) },
+  { label: zh ? "运行 Worker CLI" : "Worker CLI", href: withBase(localePath(lang, "contribute/worker/"), base) },
+  { label: zh ? "提交新专题 / 猜想" : "Propose a topic", href: withBase(localePath(lang, "contribute/propose/"), base) },
+  { label: zh ? "增长曲线（Growth）" : "Growth", href: withBase(localePath(lang, "growth/"), base) },
+  { label: zh ? "动态与版本（News）" : "News and releases", href: withBase(localePath(lang, "news/"), base) },
+  { label: t(lang, "nav.verification"), href: withBase(localePath(lang, "verification/"), base) },
+  { label: t(lang, "nav.about"), href: withBase(localePath(lang, "about/"), base) },
+]
 ---
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-grid">
+    <div class="footer-grid footer-grid-wide">
       <div class="footer-col">
         <h2>FormalChem</h2>
         <p class="small">
-          {lang === "zh"
+          {zh
             ? "以 Lean 4 形式化化学数学基础的开放证明库。Apache-2.0，可从零复现。"
             : "An open proof library formalizing the mathematical foundations of chemistry in Lean 4. Apache-2.0, reproducible from scratch."}
         </p>
@@ -31,7 +48,17 @@ const docs = SITE.community_docs
         </ul>
       </div>
       <div class="footer-col">
-        <h2>{lang === "zh" ? "仓库" : "Repositories"}</h2>
+        <h2>{zh ? "探索" : "Explore"}</h2>
+        <ul>
+          {
+            exploreLinks.map((link) => (
+              <li><a href={link.href}>{link.label}</a></li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>{zh ? "仓库" : "Repositories"}</h2>
         <ul>
           <li><a href={SITE.upstream_core.repo} target="_blank" rel="noopener noreferrer">{t(lang, "footer.chemlib")} ({SITE.upstream_core.rev}) ↗</a></li>
           <li><a href={research.repo_url} target="_blank" rel="noopener noreferrer">{t(lang, "footer.research")} ↗</a></li>
@@ -40,9 +67,9 @@ const docs = SITE.community_docs
         </ul>
       </div>
       <div class="footer-col">
-        <h2>{lang === "zh" ? "文档" : "Documents"}</h2>
+        <h2>{zh ? "文档" : "Documents"}</h2>
         <ul>
-          <li><a href={lang === "zh" ? (docs.getting_started_zh_url ?? docs.getting_started_url) : docs.getting_started_url} target="_blank" rel="noopener noreferrer">{t(lang, "tasks.links.gettingStarted")} ↗</a></li>
+          <li><a href={zh ? (docs.getting_started_zh_url ?? docs.getting_started_url) : docs.getting_started_url} target="_blank" rel="noopener noreferrer">{t(lang, "tasks.links.gettingStarted")} ↗</a></li>
           <li><a href={docs.contributing_url} target="_blank" rel="noopener noreferrer">{t(lang, "tasks.links.contributing")} ↗</a></li>
           <li><a href={docs.ai_policy_url} target="_blank" rel="noopener noreferrer">{t(lang, "tasks.links.aiPolicy")} ↗</a></li>
           <li><a href={docs.citation_url} target="_blank" rel="noopener noreferrer">{t(lang, "footer.citation")} ({t(lang, "about.cite.cff")}) ↗</a></li>
@@ -52,6 +79,8 @@ const docs = SITE.community_docs
         <h2>{t(lang, "footer.dataLabel")}</h2>
         <ul>
           <li><a href={withBase("data/library-summary.json", base)}>library-summary.json</a></li>
+          <li><a href={withBase("data/atlas.json", base)}>atlas.json</a></li>
+          <li><a href={withBase("data/review-index.json", base)}>review-index.json</a></li>
           <li><a href={withBase("data/research-catalog.json", base)}>research-catalog.json</a></li>
           <li><a href={withBase("data/open-tasks.json", base)}>open-tasks.json</a></li>
           <li><a href={withBase("data/growth.json", base)}>growth.json</a></li>

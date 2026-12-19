@@ -1,0 +1,253 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import Term from "../components/Term.astro"
+import ReviewBrowser from "../components/ReviewBrowser"
+import { DOMAINS, SITE, schemaV2Count, semanticAuditUrl } from "../lib/site"
+import { currentBase, localePath, withBase } from "../lib/paths"
+import { t } from "../lib/glossary"
+import { formatNumber, formatPercent, shortCommit } from "../lib/format"
+import type { Lang } from "../lib/types"
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const base = currentBase()
+const zh = lang === "zh"
+const path = localePath(lang, "review/")
+
+const audit = SITE.semantic_audit
+const expert = SITE.expert_review
+const chemlibAudit = audit.repos.chemlib
+const formalchemAudit = audit.repos.formalchem
+const schemaV2 = schemaV2Count()
+const expertReviewedPct = formatPercent(expert.reviewed, expert.total_targets, 0)
+
+const reviewDomains = DOMAINS.map((d) => ({
+  name: d.name,
+  label: d.label,
+  label_zh: d.label_zh,
+}))
+
+const auditLinks = [
+  { label: "FormalChem — EN", href: semanticAuditUrl("en", "formalchem") },
+  { label: "FormalChem — 中文", href: semanticAuditUrl("zh", "formalchem") },
+  { label: "chemlib — EN", href: semanticAuditUrl("en", "chemlib") },
+  { label: "chemlib — 中文", href: semanticAuditUrl("zh", "chemlib") },
+].filter((item): item is { label: string; href: string } => Boolean(item.href))
+
+const queueFileUrl = `${SITE.repo}/blob/${SITE.source_commit_full}/catalog/expert_review_queue.yaml`
+const newIssueUrl = `${SITE.repo}/issues/new`
+const contributingUrl = SITE.community_docs.contributing_url
+const aiPolicyUrl = SITE.community_docs.ai_policy_url
+
+const expertSteps = zh
+  ? [
+      "在下方浏览器中选择「人类专家待审队列」，展开条目查看已记录的 caveats、审计 schema 与审计 commit。",
+      "对照 Lean 源码与 SEMANTIC_AUDIT.md，核对形式化陈述、ModelAssumptions 边界与物理适用区间是否忠实。",
+      "点击「提交专家复核意见（GitHub Issue 预填模板）」记录结论；维护者会在 catalog/expert_review_queue.yaml 中签署并更新状态。",
+    ]
+  : [
+      "Select “Human expert queue” in the browser below and expand an entry to read its recorded caveats, audit schema, and audited commit.",
+      "Check the Lean source and SEMANTIC_AUDIT.md: whether the formal statement, ModelAssumptions boundary, and physical validity regime are faithful.",
+      "Use “Submit expert review (GitHub Issue template)” to record your verdict; maintainers sign off and update catalog/expert_review_queue.yaml.",
+    ]
+---
+
+<BaseLayout
+  lang={lang}
+  path={path}
+  title={zh ? "语义审计与专家复核 — FormalChem" : "Semantic review — FormalChem"}
+  description={
+    zh
+      ? `浏览 ${audit.catalog_total} 条已证条目的双盲语义审计结论：${audit.entries_passing}/${audit.catalog_total} 通过（${audit.verified_faithful} 忠实 / ${audit.verified_with_caveats} 附注意事项），以及 ${expert.total_targets} 条人类化学专家待审队列。`
+      : `Browse the dual-blind semantic audit of all ${audit.catalog_total} proved entries: ${audit.entries_passing}/${audit.catalog_total} passing (${audit.verified_faithful} faithful / ${audit.verified_with_caveats} with caveats) and the ${expert.total_targets}-entry human expert review queue.`
+  }
+  activeNav="library"
+>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="section-label">{zh ? "语义审计浏览" : "SEMANTIC REVIEW"}</p>
+      <h1>{zh ? "每条陈述都经过独立双盲语义审计，并开放人类专家复核。" : "Every statement passes an independent dual-blind semantic audit — and the human expert review queue is open."}</h1>
+      <p class="lede">
+        {zh
+          ? "Lean 内核只检查证明是否正确，语义审计再检查形式化陈述是否忠实于目标化学与物理。下方可检索全部已证条目的审计结论、注意事项与元信息。"
+          : "The Lean kernel checks that a proof is correct; semantic review checks that the formal statement is faithful to the intended chemistry and physics. Search every proved entry's verdict, caveats, and audit metadata below."}
+      </p>
+    </div>
+  </div>
+
+  <section class="wrap section" id="summary">
+    <p class="section-label">{zh ? "审计总览" : "AUDIT OVERVIEW"}</p>
+    <div class="metric-row">
+      <div class="metric">
+        <div class="metric-label">{zh ? "双盲语义审计通过" : "Dual-blind audit passing"}</div>
+        <div class="metric-value">{formatNumber(audit.entries_passing)}/{formatNumber(audit.catalog_total)}</div>
+        <div class="metric-sub">
+          {zh
+            ? `${formatNumber(audit.verified_faithful)} 忠实 · ${formatNumber(audit.verified_with_caveats)} 附注意事项 · ${formatNumber(audit.needs_revision)} 需修订 · ${formatNumber(audit.stale)} 过期`
+            : `${formatNumber(audit.verified_faithful)} faithful · ${formatNumber(audit.verified_with_caveats)} with caveats · ${formatNumber(audit.needs_revision)} needs revision · ${formatNumber(audit.stale)} stale`}
+        </div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">{zh ? "人类化学专家待审队列" : "Human expert review queue"}</div>
+        <div class="metric-value">{formatNumber(expert.reviewed)}/{formatNumber(expert.total_targets)}</div>
+        <div class="metric-sub">
+          {zh
+            ? `已复核 ${formatNumber(expert.reviewed)} · 已分配 ${formatNumber(expert.assigned)} · 待审 ${formatNumber(expert.queued)}（${expertReviewedPct} 已完成）`
+            : `${formatNumber(expert.reviewed)} reviewed · ${formatNumber(expert.assigned)} assigned · ${formatNumber(expert.queued)} queued (${expertReviewedPct} complete)`}
+        </div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">{zh ? "已审计声明" : "Declarations audited"}</div>
+        <div class="metric-value">{formatNumber(audit.declarations_audited)}</div>
+        <div class="metric-sub">
+          {zh
+            ? `${formatNumber(audit.records_total)} 条审计记录`
+            : `${formatNumber(audit.records_total)} audit records`}
+        </div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">{zh ? "Schema v2 条目" : "Schema v2 entries"}</div>
+        <div class="metric-value">{formatNumber(schemaV2)}</div>
+        <div class="metric-sub">
+          {zh ? "结构化 caveats 与审计 provenance" : "Structured caveats and audit provenance"}
+        </div>
+      </div>
+    </div>
+
+    <div class="flex-wrap mb-2 mt-2">
+      <Term
+        class="badge badge-accent"
+        label={t(lang, "verdict.verified_faithful")}
+        tip={t(lang, "term.verdict.verified_faithful")}
+      />
+      <Term
+        class="badge badge-amber"
+        label={t(lang, "verdict.verified_with_caveats")}
+        tip={t(lang, "term.verdict.verified_with_caveats")}
+      />
+      <span class="badge">{zh ? "人类专家待审" : "Human expert queue"}</span>
+    </div>
+
+    <div class="table-scroll mb-2">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">{zh ? "来源仓库" : "Repository"}</th>
+            <th scope="col" class="num">{zh ? "审计通过" : "Passing"}</th>
+            <th scope="col" class="num">{zh ? "忠实" : "Faithful"}</th>
+            <th scope="col" class="num">{zh ? "附注意事项" : "With caveats"}</th>
+            <th scope="col" class="num">{zh ? "需修订 / 过期" : "Needs revision / stale"}</th>
+            <th scope="col" class="num">{zh ? "已审计声明" : "Declarations"}</th>
+            <th scope="col" class="num">{zh ? "审计记录" : "Records"}</th>
+            <th scope="col">{zh ? "审计 commit" : "Audited commit"}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>{t(lang, "verification.sem.chemlib", { rev: SITE.upstream_core.rev })}</code></td>
+            <td class="num">{formatNumber(chemlibAudit.entries_passing)}/{formatNumber(chemlibAudit.catalog_total)}</td>
+            <td class="num">{formatNumber(chemlibAudit.verified_faithful)}</td>
+            <td class="num">{formatNumber(chemlibAudit.verified_with_caveats)}</td>
+            <td class="num">{formatNumber(chemlibAudit.needs_revision)} / {formatNumber(chemlibAudit.stale)}</td>
+            <td class="num">{formatNumber(chemlibAudit.declarations_audited)}</td>
+            <td class="num">{formatNumber(chemlibAudit.records_total)}</td>
+            <td><code title={chemlibAudit.audited_commit}>{shortCommit(chemlibAudit.audited_commit)}</code></td>
+          </tr>
+          <tr>
+            <td><code>{t(lang, "verification.sem.formalchem")}</code></td>
+            <td class="num">{formatNumber(formalchemAudit.entries_passing)}/{formatNumber(formalchemAudit.catalog_total)}</td>
+            <td class="num">{formatNumber(formalchemAudit.verified_faithful)}</td>
+            <td class="num">{formatNumber(formalchemAudit.verified_with_caveats)}</td>
+            <td class="num">{formatNumber(formalchemAudit.needs_revision)} / {formatNumber(formalchemAudit.stale)}</td>
+            <td class="num">{formatNumber(formalchemAudit.declarations_audited)}</td>
+            <td class="num">{formatNumber(formalchemAudit.records_total)}</td>
+            <td><code title={formalchemAudit.audited_commit}>{shortCommit(formalchemAudit.audited_commit)}</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="small muted">
+      <span class="mono-label">{zh ? "审计 commit" : "Audited commit"}</span>{" "}
+      <code>{audit.audited_commit}</code>
+    </p>
+    <ul class="link-list mt-1">
+      {
+        auditLinks.map((link) => (
+          <li>
+            <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="wrap section" id="browser">
+    <p class="section-label">{zh ? "交互式浏览器" : "INTERACTIVE BROWSER"}</p>
+    <div class="section-head">
+      <h2>{zh ? "检索 528 条审计记录" : "Search all 528 audit records"}</h2>
+      <p>
+        {zh
+          ? "按审计结论、来源仓库、22 个学科或关键词筛选；点击条目可展开全部 caveats、审计元信息，并提交专家复核意见。"
+          : "Filter by verdict, source repository, any of the 22 domains, or keywords; expand a row for every caveat, audit metadata, and a prefilled expert-review issue."}
+      </p>
+    </div>
+    <ReviewBrowser client:load lang={lang} base={base} domains={reviewDomains} />
+  </section>
+
+  <section class="wrap section" id="expert">
+    <p class="section-label">{zh ? "人类专家复核" : "HUMAN EXPERT REVIEW"}</p>
+    <div class="section-head">
+      <h2>
+        {zh
+          ? `${expert.total_targets} 条高影响力条目等待人类领域专家签署`
+          : `${expert.total_targets} high-impact entries await human domain-expert sign-off`}
+      </h2>
+      <p>
+        {zh
+          ? `当前已复核 ${expert.reviewed}/${expert.total_targets}（已分配 ${expert.assigned}，待审 ${expert.queued}）。双盲语义审计与人类专家复核分开记录；条目在人类专家签署前保持 queued 状态。`
+          : `Currently ${expert.reviewed}/${expert.total_targets} reviewed (${expert.assigned} assigned, ${expert.queued} queued). Dual-blind semantic audits and human expert review are tracked separately; entries remain queued until a human domain expert signs off.`}
+      </p>
+    </div>
+
+    <div class="worker-grid">
+      <div class="card">
+        <h3 class="card-title">{zh ? "如何参与专家复核" : "How to take part"}</h3>
+        <div class="steps">
+          {
+            expertSteps.map((step, index) => (
+              <div class="card">
+                <div class="flex-wrap">
+                  <span class="step-num">{index + 1}</span>
+                  <span class="small">{step}</span>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="card-title">{zh ? "相关文档与链接" : "References and links"}</h3>
+        <ul class="link-list link-list-stack">
+          <li><a href={queueFileUrl} target="_blank" rel="noopener noreferrer">catalog/expert_review_queue.yaml ↗</a></li>
+          <li><a href={newIssueUrl} target="_blank" rel="noopener noreferrer">{zh ? "新建 GitHub Issue" : "Open a GitHub issue"} ↗</a></li>
+          {contributingUrl && (
+            <li><a href={contributingUrl} target="_blank" rel="noopener noreferrer">{t(lang, "tasks.links.contributing")} ↗</a></li>
+          )}
+          {aiPolicyUrl && (
+            <li><a href={aiPolicyUrl} target="_blank" rel="noopener noreferrer">{t(lang, "tasks.links.aiPolicy")} ↗</a></li>
+          )}
+          <li><a href={withBase(localePath(lang, "verification/"), base)}>{t(lang, "nav.verification")} →</a></li>
+        </ul>
+        <p class="small muted mt-2">
+          {zh
+            ? "专家复核的独立性与诚信要求见 docs/AI-POLICY.md 与 docs/SEMANTIC_AUDIT.md。"
+            : "Independence and integrity requirements are in docs/AI-POLICY.md and docs/SEMANTIC_AUDIT.md."}
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

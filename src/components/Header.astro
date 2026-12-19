@@ -1,5 +1,6 @@
 ---
-import { currentBase, normalizePath, withBase } from "../lib/paths"
+import { currentBase, localePath, normalizePath, withBase } from "../lib/paths"
+import { SITE } from "../lib/site"
 import { t } from "../lib/glossary"
 import type { Lang } from "../lib/types"
 
@@ -20,14 +21,153 @@ const homeHref = withBase(lang === "zh" ? "zh/" : "", base)
 const altHref = withBase(lang === "en" ? zhPath : enPath, base)
 const altLang = lang === "en" ? "zh-CN" : "en"
 const altLabel = lang === "en" ? "中文" : "English"
+const zh = lang === "zh"
 
-const navItems = [
-  { key: "library", label: t(lang, "nav.library"), href: withBase(lang === "zh" ? "zh/library/" : "library/", base) },
-  { key: "research", label: t(lang, "nav.research"), href: withBase(lang === "zh" ? "zh/research/" : "research/", base) },
-  { key: "tasks", label: t(lang, "nav.tasks"), href: withBase(lang === "zh" ? "zh/tasks/" : "tasks/", base) },
-  { key: "verification", label: t(lang, "nav.verification"), href: withBase(lang === "zh" ? "zh/verification/" : "verification/", base) },
-  { key: "about", label: t(lang, "nav.about"), href: withBase(lang === "zh" ? "zh/about/" : "about/", base) },
+const currentHref = withBase(normalized, base)
+
+const navGroups = [
+  {
+    key: "library",
+    label: t(lang, "nav.library"),
+    items: [
+      {
+        label: zh ? "证明库检索" : "Proof library",
+        desc: zh
+          ? `${SITE.stats.entries} 个已证条目 · ${SITE.stats.domains} 个领域`
+          : `${SITE.stats.entries} proved entries · ${SITE.stats.domains} domains`,
+        path: "library/",
+        href: withBase(localePath(lang, "library/"), base),
+      },
+      {
+        label: zh ? "化学知识星图 Atlas" : "Chemistry Atlas",
+        desc: zh
+          ? "交互式星图：领域、依赖与证据"
+          : "Interactive star map of domains, dependencies and evidence",
+        path: "atlas/",
+        href: withBase(localePath(lang, "atlas/"), base),
+        badge: "New",
+        featured: true,
+      },
+      {
+        label: zh ? "20 学科精选示例" : "Curated examples",
+        desc: zh
+          ? "每个科学领域一个代表性已证条目"
+          : "One representative proved result per scientific domain",
+        path: "examples/",
+        href: withBase(localePath(lang, "examples/"), base),
+      },
+      {
+        label: zh ? "语义审计浏览" : "Semantic review",
+        desc: zh
+          ? `${SITE.semantic_audit.entries_passing}/${SITE.semantic_audit.catalog_total} 双盲审计 · ${SITE.expert_review.queued} 条专家待审`
+          : `${SITE.semantic_audit.entries_passing}/${SITE.semantic_audit.catalog_total} dual-blind audits · ${SITE.expert_review.queued} expert targets`,
+        path: "review/",
+        href: withBase(localePath(lang, "review/"), base),
+      },
+      {
+        label: zh ? "Lean API 文档" : "Lean API docs",
+        desc: zh ? "chemlib doc-gen4 API 参考" : "chemlib doc-gen4 API reference",
+        href: "/chemlib/",
+        external: true,
+      },
+    ],
+  },
+  {
+    key: "research",
+    label: t(lang, "nav.research"),
+    items: [
+      {
+        label: zh ? "伴随论文与推导" : "Companion papers",
+        desc: zh
+          ? `${SITE.stats.companion_pdfs ?? 12} 篇伴随 PDF、推导与 Zenodo DOI`
+          : `${SITE.stats.companion_pdfs ?? 12} companion PDFs, derivations and Zenodo DOIs`,
+        path: "research/",
+        href: `${withBase(localePath(lang, "research/"), base)}#papers`,
+      },
+      {
+        label: zh ? `开放猜想（${SITE.conjectures.length} 条）` : `Open conjectures (${SITE.conjectures.length})`,
+        desc: zh ? "待证或待反驳的公开化学猜想" : "Public chemistry conjectures awaiting proof or refutation",
+        path: "research/#conjectures",
+        href: `${withBase(localePath(lang, "research/"), base)}#conjectures`,
+      },
+      {
+        label: zh ? "路线图专题" : "Roadmap topics",
+        desc: zh ? "3 个活跃的 roadmap 研究专题" : "3 active roadmap research topics",
+        path: "contribute/propose/",
+        href: `${withBase(localePath(lang, "contribute/propose/"), base)}#roadmaps`,
+      },
+    ],
+  },
+  {
+    key: "contribute",
+    label: zh ? "参与" : "Contribute",
+    items: [
+      {
+        label: zh ? `开放任务板（${SITE.open_tasks.length} 条）` : `Open task board (${SITE.open_tasks.length})`,
+        desc: zh
+          ? `认领 GitHub Issues #${Math.min(...SITE.open_tasks.map((task) => task.issue_number ?? 102))}–#${Math.max(...SITE.open_tasks.map((task) => task.issue_number ?? 126))}`
+          : `Claim GitHub Issues #${Math.min(...SITE.open_tasks.map((task) => task.issue_number ?? 102))}–#${Math.max(...SITE.open_tasks.map((task) => task.issue_number ?? 126))}`,
+        path: "tasks/",
+        href: withBase(localePath(lang, "tasks/"), base),
+      },
+      {
+        label: zh ? "运行 Worker CLI" : "Worker CLI",
+        desc: zh ? "tools/worker 安装、子命令与工作流" : "Install tools/worker, subcommands and workflow",
+        path: "contribute/worker/",
+        href: withBase(localePath(lang, "contribute/worker/"), base),
+      },
+      {
+        label: zh ? "提交新专题 / 猜想" : "Propose a topic or conjecture",
+        desc: zh ? "新增路线图专题或开放化学猜想" : "Add a roadmap topic or an open chemistry conjecture",
+        path: "contribute/propose/",
+        href: withBase(localePath(lang, "contribute/propose/"), base),
+      },
+    ],
+  },
+  {
+    key: "project",
+    label: zh ? "项目" : "Project",
+    items: [
+      {
+        label: zh ? "增长曲线（Growth）" : "Growth",
+        desc: zh
+          ? `${SITE.growth.length} 个历史快照的定理与条目演进`
+          : `${SITE.growth.length} historical snapshots of theorem and entry growth`,
+        path: "growth/",
+        href: withBase(localePath(lang, "growth/"), base),
+      },
+      {
+        label: t(lang, "nav.verification"),
+        desc: zh ? "双盲审计、假设台账与推导深度" : "Dual-blind audit, assumption ledger and derivation depth",
+        path: "verification/",
+        href: withBase(localePath(lang, "verification/"), base),
+      },
+      {
+        label: zh ? "动态与版本（News）" : "News and releases",
+        desc: zh ? "发布里程碑与项目动态" : "Release milestones and project news",
+        path: "news/",
+        href: withBase(localePath(lang, "news/"), base),
+      },
+      {
+        label: t(lang, "nav.about"),
+        desc: zh ? "仓库栈、引用与开放数据" : "Repository stack, citation and open data",
+        path: "about/",
+        href: withBase(localePath(lang, "about/"), base),
+      },
+    ],
+  },
 ] as const
+
+const activeGroup =
+  activeNav === "library"
+    ? "library"
+    : activeNav === "research"
+      ? "research"
+      : activeNav === "tasks"
+        ? "contribute"
+        : activeNav
+          ? "project"
+          : ""
 ---
 
 <header class="site-header">
@@ -36,15 +176,70 @@ const navItems = [
       <span class="brand-name">FormalChem</span>
       <span class="brand-tag">{t(lang, "brand.tagline")}</span>
     </a>
-    <nav class="main-nav" aria-label={t(lang, "nav.main")}>
+    <button
+      class="nav-toggle"
+      type="button"
+      data-nav-toggle
+      aria-expanded="false"
+      aria-controls="main-nav"
+      aria-label={zh ? "展开或收起导航菜单" : "Toggle navigation menu"}
+    >
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label={t(lang, "nav.main")}>
       {
-        navItems.map((item) => (
-          <a
-            href={item.href}
-            aria-current={activeNav === item.key ? "page" : undefined}
+        navGroups.map((group) => (
+          <details
+            class={`nav-group${activeGroup === group.key ? " is-active" : ""}`}
+            data-nav-group
           >
-            {item.label}
-          </a>
+            <summary class="nav-trigger">
+              <span>{group.label}</span>
+              <svg
+                class="nav-caret"
+                viewBox="0 0 12 12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M2.5 4.5 6 8l3.5-3.5"></path>
+              </svg>
+            </summary>
+            <div class="nav-panel">
+              {
+                group.items.map((item) => {
+                  const isCurrent =
+                    !("external" in item && item.external) &&
+                    "href" in item &&
+                    item.href === currentHref
+                  const external = "external" in item && item.external
+                  const badge = "badge" in item ? item.badge : undefined
+                  const featured = "featured" in item && item.featured
+                  return (
+                    <a
+                      class={`nav-link${featured ? " nav-link-featured" : ""}`}
+                      href={item.href}
+                      aria-current={isCurrent ? "page" : undefined}
+                      target={external ? "_blank" : undefined}
+                      rel={external ? "noopener noreferrer" : undefined}
+                    >
+                      <span class="nav-link-title">
+                        {item.label}
+                        {badge && <span class="nav-badge">{badge}</span>}
+                        {external && <span class="nav-link-ext" aria-hidden="true">↗</span>}
+                      </span>
+                      <span class="nav-link-desc">{item.desc}</span>
+                    </a>
+                  )
+                })
+              }
+            </div>
+          </details>
         ))
       }
     </nav>
@@ -71,10 +266,6 @@ const navItems = [
         <span class="search-trigger-text">{t(lang, "search.trigger")}</span>
         <kbd class="search-trigger-kbd">⌘K</kbd>
       </button>
-      <a href="/chemlib/" title={t(lang, "footer.api")}>{t(lang, "nav.api")} ↗</a>
-      <a href="https://github.com/FormalChem" target="_blank" rel="noopener noreferrer">
-        {t(lang, "nav.github")} ↗
-      </a>
       <span class="lang-switch" aria-label={t(lang, "lang.switchLabel")}>
         {
           lang === "en" ? (
@@ -111,3 +302,88 @@ const navItems = [
     </div>
   </div>
 </header>
+
+<script is:inline>
+  (function () {
+    var nav = document.getElementById("main-nav");
+    if (!nav) return;
+    var toggle = document.querySelector("[data-nav-toggle]");
+    var groups = Array.prototype.slice.call(nav.querySelectorAll("[data-nav-group]"));
+    var hoverCapable = !!(window.matchMedia && window.matchMedia("(hover: hover)").matches);
+
+    function closeAll(except) {
+      groups.forEach(function (group) {
+        if (group !== except && group.open) group.open = false;
+      });
+    }
+
+    groups.forEach(function (group) {
+      var summary = group.querySelector("summary");
+      group.addEventListener("toggle", function () {
+        if (group.open) closeAll(group);
+      });
+      if (hoverCapable) {
+        var timer = null;
+        group.addEventListener("pointerenter", function (event) {
+          if (event.pointerType === "touch") return;
+          if (timer) window.clearTimeout(timer);
+          group.open = true;
+        });
+        group.addEventListener("pointerleave", function (event) {
+          if (event.pointerType === "touch") return;
+          if (timer) window.clearTimeout(timer);
+          timer = window.setTimeout(function () {
+            if (!group.contains(document.activeElement)) group.open = false;
+          }, 140);
+        });
+      }
+      group.addEventListener("focusout", function () {
+        window.setTimeout(function () {
+          if (!group.contains(document.activeElement)) group.open = false;
+        }, 0);
+      });
+      if (summary) {
+        summary.addEventListener("keydown", function (event) {
+          if (event.key === "ArrowDown") {
+            event.preventDefault();
+            group.open = true;
+            var first = group.querySelector(".nav-panel a");
+            if (first) first.focus();
+          }
+        });
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      var openGroups = groups.filter(function (group) {
+        return group.open;
+      });
+      if (openGroups.length) {
+        openGroups.forEach(function (group) {
+          group.open = false;
+        });
+        var summary = openGroups[0].querySelector("summary");
+        if (summary) summary.focus();
+      }
+      if (nav.classList.contains("is-open")) {
+        nav.classList.remove("is-open");
+        if (toggle) toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("click", function (event) {
+      var target = event.target;
+      if (!target || !target.closest) return;
+      if (!nav.contains(target) && !(toggle && toggle.contains(target))) closeAll(null);
+    });
+
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        var open = nav.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        if (!open) closeAll(null);
+      });
+    }
+  })();
+</script>

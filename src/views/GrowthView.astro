@@ -1,0 +1,260 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import GrowthChart from "../components/GrowthChart"
+import { SITE } from "../lib/site"
+import { currentBase, localePath, withBase } from "../lib/paths"
+import { formatNumber } from "../lib/format"
+import type { GrowthPoint, Lang } from "../lib/types"
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const base = currentBase()
+const zh = lang === "zh"
+const path = localePath(lang, "growth/")
+
+const series: GrowthPoint[] = SITE.growth
+if (!series.length) throw new Error("growth.json has no snapshots")
+const first = series[0]
+const latest = series[series.length - 1]
+const peak = series.reduce((best, point) => (point.theorems > best.theorems ? point : best), series[0])
+
+function pointAt(commit: string): { point: GrowthPoint; index: number } | undefined {
+  const index = series.findIndex((point) => point.commit === commit)
+  if (index < 0) return undefined
+  return { point: series[index], index }
+}
+
+const milestoneCommits = [
+  "160e86c",
+  "af02972",
+  "f49bb8e",
+  "7fa9bab",
+  "84cfe13",
+  "b11a7d9",
+  "8a58cac",
+  "28eee32",
+  "e8d26cb",
+]
+
+const snapshotMilestones = milestoneCommits
+  .map((commit) => pointAt(commit))
+  .filter((item): item is { point: GrowthPoint; index: number } => Boolean(item))
+  .map(({ point, index }) => {
+    const prev = index > 0 ? series[index - 1] : undefined
+    return {
+      ...point,
+      index,
+      deltaTheorems: prev ? point.theorems - prev.theorems : null,
+      deltaEntries: prev ? point.entries - prev.entries : null,
+      deltaDomains: prev ? point.domains - prev.domains : null,
+    }
+  })
+
+const versionMilestones = [
+  {
+    version: "chemlib v0.5.0",
+    href: `${SITE.upstream_core.repo}/tree/v0.5.0`,
+    title: zh ? "上游稳定核拆分与零物理公理审计体系" : "Upstream stable-core split and zero-physical-axiom audit system",
+    body: zh
+      ? "chemlib 独立为严格审计的稳定核心，FormalChem 平台与 FormalChem-Research 档案分仓协作；假设台账（Assumption Ledger）、双盲语义审计与零额外物理公理成为固定发布要求。"
+      : "chemlib became the strictly audited stable core, with the FormalChem platform and FormalChem-Research archive split into companion repositories; the Assumption Ledger, dual-blind semantic audit, and zero extra physical axioms became standing release requirements.",
+  },
+  {
+    version: "chemlib v0.8.0",
+    href: `${SITE.upstream_core.repo}/tree/v0.8.0`,
+    title: zh ? "单位系统与手性核" : "Unit systems and chirality core",
+    body: zh
+      ? "新增 UnitSystems、ChemicalGraph、TetrahedralChirality、EnsembleCore 等核心模块，并记录 51 条双盲语义审计；单位换算、分子图与四面体手性进入上游稳定核。"
+      : "Added core modules including UnitSystems, ChemicalGraph, TetrahedralChirality, and EnsembleCore, together with 51 recorded dual-blind semantic audits; unit conversion, molecular graphs, and tetrahedral chirality entered the upstream core.",
+  },
+  {
+    version: `chemlib ${SITE.upstream_core.rev}`,
+    href: `${SITE.upstream_core.repo}/tree/${SITE.upstream_core.rev}`,
+    title: zh ? "首个整模块晋升：GaussianChainSpring" : "First full-module promotion: GaussianChainSpring",
+    body: zh
+      ? `GaussianChainSpring（18 条定理）整模块晋升至 chemlib。当前 chemlib 共 152 个模块、142 个已证条目、${formatNumber(SITE.upstream_core.theorems)} 条定理；双仓合计 ${formatNumber(SITE.stats.entries)} 个条目、${formatNumber(SITE.stats.theorems)} 条定理，100% 双盲语义审计。`
+      : `GaussianChainSpring (18 theorems) was promoted as a whole module into chemlib. chemlib now holds 152 modules, 142 proved entries, and ${formatNumber(SITE.upstream_core.theorems)} theorems; across both repositories there are ${formatNumber(SITE.stats.entries)} entries and ${formatNumber(SITE.stats.theorems)} theorems, all under dual-blind semantic audit.`,
+  },
+]
+
+function signed(value: number | null): string {
+  if (value === null) return "—"
+  if (value === 0) return "0"
+  return `${value > 0 ? "+" : ""}${formatNumber(value)}`
+}
+---
+
+<BaseLayout
+  lang={lang}
+  path={path}
+  title={zh ? "增长曲线 — FormalChem" : "Growth — FormalChem"}
+  description={
+    zh
+      ? `FormalChem 的历史演进：${series.length} 个 git 快照从早期原型增长到 ${formatNumber(latest.theorems)} 条已验算定理、${latest.entries} 个已证条目与 ${latest.domains} 个科学域。`
+      : `FormalChem growth across ${series.length} historical git snapshots, from the early prototype to ${formatNumber(latest.theorems)} kernel-verified theorems, ${latest.entries} proved entries, and ${latest.domains} scientific domains.`
+  }
+  activeNav="about"
+>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="section-label">{zh ? "增长曲线" : "GROWTH"}</p>
+      <h1>{zh ? "从首个快照到 10,657 条已验算定理。" : "From the first snapshot to 10,657 kernel-verified theorems."}</h1>
+      <p class="lede">
+        {zh
+          ? `本页展示公开数据 growth.json 中的 ${series.length} 个历史快照（${first.date} → ${latest.date}），所有数值均由 git 历史回放得到，未做平滑或估计。`
+          : `This page plots all ${series.length} snapshots in growth.json (${first.date} → ${latest.date}). Every value is replayed from git history, with no smoothing or estimation.`}
+      </p>
+      <div class="head-links">
+        <a href={withBase("data/growth.json", base)}>growth.json ↗</a>
+        <a href={withBase(localePath(lang, "library/"), base)}>{zh ? "证明库" : "Proof library"} →</a>
+        <a href={withBase(localePath(lang, "news/"), base)}>{zh ? "动态与版本" : "News and releases"} →</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap section" id="chart">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">{zh ? "已验算定理" : "Kernel-verified theorems"}</div>
+        <div class="kpi-value">{formatNumber(latest.theorems)}</div>
+        <div class="kpi-sub">
+          {zh ? `最新快照 ${latest.commit} · ${latest.date}` : `Latest snapshot ${latest.commit} · ${latest.date}`}
+        </div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">{zh ? "已证化学主题条目" : "Proved chemistry entries"}</div>
+        <div class="kpi-value">{formatNumber(latest.entries)}</div>
+        <div class="kpi-sub">
+          {zh ? `chemlib ${formatNumber(SITE.upstream_core.entries)} · FormalChem ${formatNumber(latest.entries - SITE.upstream_core.entries)}` : `chemlib ${formatNumber(SITE.upstream_core.entries)} · FormalChem ${formatNumber(latest.entries - SITE.upstream_core.entries)}`}
+        </div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">{zh ? "覆盖科学域" : "Scientific domains"}</div>
+        <div class="kpi-value">{formatNumber(latest.domains)}</div>
+        <div class="kpi-sub">{zh ? "全部 20 个科学领域均为 live" : "All 20 scientific domains are live"}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">{zh ? "历史快照" : "Historical snapshots"}</div>
+        <div class="kpi-value">{formatNumber(series.length)}</div>
+        <div class="kpi-sub">
+          {zh ? `峰值 ${formatNumber(peak.theorems)} 条定理（${peak.commit}）` : `Peak ${formatNumber(peak.theorems)} theorems (${peak.commit})`}
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <GrowthChart client:load lang={lang} series={series} />
+    </div>
+  </section>
+
+  <section class="wrap section" id="milestones">
+    <p class="section-label">{zh ? "历史演进里程碑" : "HISTORICAL MILESTONES"}</p>
+    <div class="section-head">
+      <h2>{zh ? "数据快照里程碑" : "Snapshot milestones"}</h2>
+      <p>
+        {zh
+          ? "从真实 git 快照中选取的关键节点，增量相对上一快照计算。"
+          : "Key nodes selected from the real git snapshots; deltas are computed against the preceding snapshot."}
+      </p>
+    </div>
+
+    <div class="table-scroll mb-3">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">{zh ? "日期" : "Date"}</th>
+            <th scope="col">{zh ? "Commit" : "Commit"}</th>
+            <th scope="col" class="num">{zh ? "条目" : "Entries"}</th>
+            <th scope="col" class="num">{zh ? "定理" : "Theorems"}</th>
+            <th scope="col" class="num">{zh ? "科学域" : "Domains"}</th>
+            <th scope="col" class="num">Δ {zh ? "定理" : "theorems"}</th>
+            <th scope="col" class="num">Δ {zh ? "条目" : "entries"}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            snapshotMilestones.map((point) => (
+              <tr>
+                <td><code>{point.date}</code></td>
+                <td><code>{point.commit}</code></td>
+                <td class="num">{formatNumber(point.entries)}</td>
+                <td class="num">{formatNumber(point.theorems)}</td>
+                <td class="num">{formatNumber(point.domains)}</td>
+                <td class="num">{signed(point.deltaTheorems)}</td>
+                <td class="num">{signed(point.deltaEntries)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-head">
+      <h2>{zh ? "版本与架构里程碑" : "Version and architecture milestones"}</h2>
+      <p>
+        {zh
+          ? "与数据快照互补的 chemlib 版本锚点。"
+          : "chemlib version anchors that complement the data snapshots."}
+      </p>
+    </div>
+    <div class="roadmap-grid mb-3">
+      {
+        versionMilestones.map((item) => (
+          <article class="roadmap-card">
+            <div class="badge-row">
+              <span class="badge badge-accent">{item.version}</span>
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+            <div class="domain-example-links">
+              <a href={item.href} target="_blank" rel="noopener noreferrer">
+                {zh ? "查看 chemlib 标签" : "View chemlib tag"} ↗
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <details class="disclosure">
+      <summary>
+        {zh
+          ? `查看全部 ${series.length} 个历史快照`
+          : `View all ${series.length} historical snapshots`}
+      </summary>
+      <div class="details-body">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">{zh ? "日期" : "Date"}</th>
+                <th scope="col">{zh ? "Commit" : "Commit"}</th>
+                <th scope="col" class="num">{zh ? "条目" : "Entries"}</th>
+                <th scope="col" class="num">{zh ? "定理" : "Theorems"}</th>
+                <th scope="col" class="num">{zh ? "科学域" : "Domains"}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                series.map((point, index) => (
+                  <tr>
+                    <td class="num">{index + 1}</td>
+                    <td><code>{point.date}</code></td>
+                    <td><code>{point.commit}</code></td>
+                    <td class="num">{formatNumber(point.entries)}</td>
+                    <td class="num">{formatNumber(point.theorems)}</td>
+                    <td class="num">{formatNumber(point.domains)}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </section>
+</BaseLayout>

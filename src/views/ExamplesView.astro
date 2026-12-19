@@ -1,0 +1,301 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import { DOMAINS, GROUPS, SITE, groupForDomain } from "../lib/site"
+import { currentBase, domainPath, entryPath, localePath, withBase } from "../lib/paths"
+import { repoLabel, t } from "../lib/glossary"
+import { formatNumber } from "../lib/format"
+import { renderRichMathText } from "../lib/math"
+import type { Entry, Lang } from "../lib/types"
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const base = currentBase()
+const zh = lang === "zh"
+const path = localePath(lang, "examples/")
+
+const libraryHref = withBase(localePath(lang, "library/"), base)
+const atlasHref = withBase(localePath(lang, "atlas/"), base)
+const reviewHref = withBase(localePath(lang, "review/"), base)
+const copyLabel = t(lang, "tasks.task.copy")
+const copiedLabel = t(lang, "tasks.task.copied")
+
+function findEntry(file: string, module: string): Entry | undefined {
+  return SITE.entries.find(
+    (entry) =>
+      entry.path === file || entry.declarations.some((block) => block.module === module),
+  )
+}
+
+const exampleCards = SITE.examples.map((example, index) => {
+  const entry = findEntry(example.file, example.module)
+  const entryId = entry ? entry.id : undefined
+  const domain = DOMAINS.find((d) => d.name === example.domain)
+  return {
+    index,
+    domainName: example.domain,
+    domainLabel: domain ? (zh ? domain.label_zh : domain.label) : example.domain,
+    domainHref: withBase(domainPath(lang, example.domain), base),
+    title: zh ? (example.entry_title_zh ?? example.entry_title) : example.entry_title,
+    fqn: example.fqn,
+    signature: example.signature,
+    explainHtml: renderRichMathText(zh ? example.zh : example.en),
+    entryId,
+    entryHref: entryId ? withBase(entryPath(lang, entryId), base) : undefined,
+    repo: entry?.source_repo ?? "chemlib",
+    theorems: entry?.theorems,
+    sourceUrl: example.url,
+  }
+})
+
+const scientificDomains = DOMAINS.filter((d) => d.kind === "scientific")
+const groupIds = ["foundations", "physical", "subdisciplines", "applied"]
+const groupLabels = Object.fromEntries(
+  groupIds.map((id) => [id, t(lang, `home.domains.cat.${id}`)]),
+)
+
+function representativeEntry(domainName: string): Entry | undefined {
+  return SITE.entries
+    .filter((entry) => entry.domain === domainName && entry.proved)
+    .slice()
+    .sort((a, b) => b.theorems - a.theorems || a.id.localeCompare(b.id))[0]
+}
+
+const domainCards = scientificDomains.map((domain) => {
+  const entry = representativeEntry(domain.name)
+  if (!entry) throw new Error(`No representative entry for domain: ${domain.name}`)
+  const group = groupForDomain(domain.name)
+  const declaration =
+    entry.primary_theorem ?? entry.declarations[0]?.declarations[0] ?? entry.path
+  return {
+    domainName: domain.name,
+    monogram: domain.monogram,
+    label: zh ? domain.label_zh : domain.label,
+    scope: zh ? domain.scope_zh : domain.scope,
+    group: group?.id ?? "foundations",
+    entryId: entry.id,
+    title: zh ? (entry.title_zh || entry.title) : entry.title,
+    declaration,
+    repo: entry.source_repo,
+    theorems: entry.theorems,
+    entryHref: withBase(entryPath(lang, entry.id), base),
+    domainHref: withBase(domainPath(lang, domain.name), base),
+    sourceUrl: entry.url,
+  }
+})
+
+const groupsPresent = GROUPS.map((g) => g.id).filter((id) => groupIds.includes(id))
+const countTemplate = zh
+  ? `显示 {shown} / {total} 个科学领域`
+  : `Showing {shown} of {total} scientific domains`
+---
+
+<BaseLayout
+  lang={lang}
+  path={path}
+  title={zh ? "20 学科精选示例 — FormalChem" : "Curated examples — FormalChem"}
+  description={
+    zh
+      ? "每个科学领域一个代表性已证条目：覆盖 FormalChem 与 chemlib 全部 20 个化学与数学基础学科，含真实 Lean 4 陈述与自然语言解释。"
+      : "One representative proved result from each of the 20 scientific domains in FormalChem and chemlib, with real Lean 4 statements and plain-language explanations."
+  }
+  activeNav="library"
+>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="section-label">{zh ? "精选示例" : "CURATED EXAMPLES"}</p>
+      <h1>{zh ? "每个科学领域，至少有一个已由机器核验的结果。" : "A result from every scientific domain."}</h1>
+      <p class="lede">
+        {zh
+          ? `从 ${formatNumber(SITE.stats.entries)} 个已证条目中，先展示 6 个完整的 Lean 4 陈述与化学解释，再为 ${scientificDomains.length} 个科学领域各选出一个代表性已证条目。`
+          : `Out of ${formatNumber(SITE.stats.entries)} proved entries, start with six complete Lean 4 statements and chemical explanations, then one representative proved entry for each of the ${scientificDomains.length} scientific domains.`}
+      </p>
+      <div class="head-links">
+        <a href={libraryHref}>{zh ? "进入完整证明库" : "Browse the full library"} →</a>
+        <a href={atlasHref}>{zh ? "打开化学知识星图 Atlas" : "Open the Chemistry Atlas"} →</a>
+        <a href={reviewHref}>{zh ? "查看语义审计浏览" : "Semantic review browser"} →</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap section" id="featured">
+    <p class="section-label">{zh ? "六个完整示例" : "SIX COMPLETE EXAMPLES"}</p>
+    <div class="section-head">
+      <h2>{zh ? "从自然语言到 Lean 4 陈述" : "From natural language to Lean 4 statements"}</h2>
+      <p>
+        {zh
+          ? "每条都给出真实 Lean 签名、化学含义与直接入口；公式与文本均来自公开数据。"
+          : "Each card shows the real Lean signature, its chemical meaning, and direct links; every statement is drawn from the published catalog."}
+      </p>
+    </div>
+
+    <div class="example-grid">
+      {
+        exampleCards.map((card) => (
+          <article class="example-card">
+            <div class="badge-row">
+              <a class="badge badge-accent" href={card.domainHref}>{card.domainLabel}</a>
+              {card.entryId && <span class="badge">{card.entryId}</span>}
+              <span class={card.repo === "chemlib" ? "badge badge-accent" : "badge"}>
+                {repoLabel(card.repo)}
+              </span>
+              {card.theorems !== undefined && (
+                <span class="badge">
+                  {formatNumber(card.theorems)} {zh ? "条定理" : "theorems"}
+                </span>
+              )}
+            </div>
+            <h3>{card.title}</h3>
+            <div class="example-fqn">{card.fqn}</div>
+            <div>
+              <div class="code-header">
+                <span class="mono-label">Lean 4</span>
+                <button
+                  type="button"
+                  class="btn btn-copy"
+                  data-copy-target={`example-sig-${card.index}`}
+                  data-copied-label={copiedLabel}
+                >
+                  {copyLabel}
+                </button>
+              </div>
+              <pre class="example-signature"><code id={`example-sig-${card.index}`}>{card.signature}</code></pre>
+            </div>
+            <p class="example-explain" set:html={card.explainHtml} />
+            <div class="example-links">
+              {card.entryHref && (
+                <a class="btn btn-primary btn-sm" href={card.entryHref}>
+                  {zh ? "打开条目页" : "Open entry page"} →
+                </a>
+              )}
+              <a class="btn btn-sm" href={card.domainHref}>
+                {zh ? "查看该领域" : "View domain"} →
+              </a>
+              <a
+                class="btn btn-sm"
+                href={card.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {zh ? "Lean 源码" : "Lean source"} ↗
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap section" id="domains" data-example-domains>
+    <p class="section-label">{zh ? "二十个科学领域" : "TWENTY SCIENTIFIC DOMAINS"}</p>
+    <div class="section-head">
+      <h2>
+        {zh
+          ? `${scientificDomains.length} 个科学领域，每域一个代表性已证条目`
+          : `One representative proved entry in each of the ${scientificDomains.length} scientific domains`}
+      </h2>
+      <p>
+        {zh
+          ? "每域选取定理数最高的已证条目；可按四大学科大类筛选。"
+          : "For each domain we select the proved entry with the most registered theorems; filter by the four broad groups below."}
+      </p>
+    </div>
+
+    <div class="examples-toolbar">
+      <div class="filter-group" role="group" aria-label={zh ? "按学科大类筛选" : "Filter by group"}>
+        <span class="filter-group-label">{zh ? "学科大类" : "Group"}</span>
+        <button type="button" class="pill is-active" data-example-group="all" aria-pressed="true">
+          {zh ? "全部" : "All"} ({domainCards.length})
+        </button>
+        {groupsPresent.map((id) => (
+          <button type="button" class="pill" data-example-group={id} aria-pressed="false">
+            {groupLabels[id]}
+          </button>
+        ))}
+      </div>
+      <p
+        class="small muted"
+        data-example-count
+        data-template={countTemplate}
+        aria-live="polite"
+      >
+        {countTemplate.replace("{shown}", String(domainCards.length)).replace("{total}", String(domainCards.length))}
+      </p>
+    </div>
+
+    <div class="domain-example-grid">
+      {
+        domainCards.map((card) => (
+          <article class="domain-example-card" data-domain-card data-group={card.group}>
+            <div class="badge-row">
+              <span class="badge badge-accent">{card.monogram}</span>
+              <span class="badge">{card.label}</span>
+              <span class={card.repo === "chemlib" ? "badge badge-accent" : "badge"}>
+                {repoLabel(card.repo)}
+              </span>
+              <span class="badge">
+                {formatNumber(card.theorems)} {zh ? "条定理" : "theorems"}
+              </span>
+            </div>
+            <h3>
+              <a href={card.entryHref}>{card.title}</a>
+            </h3>
+            <p class="domain-example-scope">{card.scope}</p>
+            <div class="mono-label">{zh ? "代表性 Lean 声明" : "Representative Lean declaration"}</div>
+            <code class="domain-example-decl">{card.declaration}</code>
+            <div class="domain-example-links">
+              <a href={card.entryHref}>{zh ? "条目页" : "Entry page"} →</a>
+              <a href={card.domainHref}>{zh ? "领域页" : "Domain page"} →</a>
+              {card.sourceUrl && (
+                <a href={card.sourceUrl} target="_blank" rel="noopener noreferrer">
+                  {zh ? "源码" : "Source"} ↗
+                </a>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var root = document.querySelector("[data-example-domains]");
+      if (!root) return;
+      var cards = Array.prototype.slice.call(root.querySelectorAll("[data-domain-card]"));
+      var pills = Array.prototype.slice.call(root.querySelectorAll("[data-example-group]"));
+      var count = root.querySelector("[data-example-count]");
+      var template = count ? count.getAttribute("data-template") || "" : "";
+      var total = cards.length;
+
+      function apply(group) {
+        var shown = 0;
+        cards.forEach(function (card) {
+          var visible = group === "all" || card.getAttribute("data-group") === group;
+          card.hidden = !visible;
+          if (visible) shown += 1;
+        });
+        pills.forEach(function (pill) {
+          var active = pill.getAttribute("data-example-group") === group;
+          pill.classList.toggle("is-active", active);
+          pill.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        if (count && template) {
+          count.textContent = template
+            .split("{shown}")
+            .join(String(shown))
+            .split("{total}")
+            .join(String(total));
+        }
+      }
+
+      pills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          apply(pill.getAttribute("data-example-group") || "all");
+        });
+      });
+    })();
+  </script>
+</BaseLayout>
