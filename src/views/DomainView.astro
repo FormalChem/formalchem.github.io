@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
+import Term from "../components/Term.astro"
 import {
   SITE,
   domainByName,
@@ -9,7 +10,7 @@ import {
   groupForDomain,
 } from "../lib/site"
 import { currentBase, domainPath, localePath, withBase } from "../lib/paths"
-import { t, groupLabel, verdictLabel, verdictShort, depthLabel, depthShort, repoLabel, statusLabel, kindLabel } from "../lib/glossary"
+import { t, groupLabel, verdictShort, depthLabel, depthShort, repoLabel, statusLabel, kindLabel } from "../lib/glossary"
 import { formatNumber, formatPercent } from "../lib/format"
 import type { Lang } from "../lib/types"
 
@@ -182,16 +183,23 @@ const depthTotal = depthEntries.reduce((sum, [, count]) => sum + count, 0)
                         </span>
                       </td>
                       <td class="num">{formatNumber(entry.theorems)}</td>
-                      <td title={entry.derivation_depth ? depthLabel(lang, entry.derivation_depth) : undefined}>
-                        {entry.derivation_depth ? depthShort(entry.derivation_depth) : "—"}
+                      <td>
+                        {entry.derivation_depth ? (
+                          <Term
+                            class="badge"
+                            label={depthShort(entry.derivation_depth)}
+                            tip={t(lang, `term.depth.${entry.derivation_depth.slice(0, 2)}`)}
+                          />
+                        ) : (
+                          "—"
+                        )}
                       </td>
                       <td>
-                        <span
+                        <Term
                           class={faithful ? "badge badge-accent" : "badge badge-amber"}
-                          title={verdictLabel(lang, verdict)}
-                        >
-                          {verdictShort(lang, verdict)}
-                        </span>
+                          label={verdictShort(lang, verdict)}
+                          tip={t(lang, `term.verdict.${verdict ?? "verified_with_caveats"}`)}
+                        />
                       </td>
                     </tr>
                   )

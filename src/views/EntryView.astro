@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
+import Term from "../components/Term.astro"
 import {
   auditCaveats,
   declarationCount,
@@ -17,6 +18,7 @@ import {
   verdictLabel,
 } from "../lib/glossary"
 import { formatNumber, shortCommit } from "../lib/format"
+import { renderRichMathText } from "../lib/math"
 import type { Lang } from "../lib/types"
 
 interface Props {
@@ -69,6 +71,13 @@ const readmeUrl =
   lang === "zh"
     ? (entry.suite_readme_zh_url ?? entry.suite_readme_url)
     : (entry.suite_readme_url ?? entry.suite_readme_zh_url)
+
+const fallbackOverview = t(lang, "entry.overview.fallback", {
+  title,
+  n: formatNumber(entry.theorems),
+  domain: domainLabel(lang, entry.domain),
+})
+const hasOverviewProse = Boolean(entry.rationale || entry.notes)
 ---
 
 <BaseLayout
@@ -104,12 +113,25 @@ const readmeUrl =
         </span>
         <a class="badge" href={domainHref}>{domainLabel(lang, entry.domain)}</a>
         {entry.derivation_depth && (
-          <span class="badge">{depthLabel(lang, entry.derivation_depth)}</span>
+          <Term
+            class="badge"
+            label={depthLabel(lang, entry.derivation_depth)}
+            tip={t(lang, `term.depth.${entry.derivation_depth.slice(0, 2)}`)}
+          />
         )}
         {verdict && (
-          <span class={faithful ? "badge badge-accent" : "badge badge-amber"}>
-            {verdictLabel(lang, verdict)}
-          </span>
+          <Term
+            class={faithful ? "badge badge-accent" : "badge badge-amber"}
+            label={verdictLabel(lang, verdict)}
+            tip={t(lang, `term.verdict.${verdict}`)}
+          />
+        )}
+        {entry.axioms === "standard_only" && (
+          <Term
+            class="badge badge-accent"
+            label={t(lang, "entry.term.zeroAxioms")}
+            tip={t(lang, "term.axioms.standard_only")}
+          />
         )}
         <span class="badge">{statusLabel(lang, entry.status)}</span>
       </div>
@@ -118,100 +140,40 @@ const readmeUrl =
 
   <div class="wrap entry-layout">
     <div class="entry-main">
-      {
-        entry.rationale && (
-          <section class="block">
-            <h2>{t(lang, "entry.rationale")}</h2>
-            <p>{entry.rationale}</p>
-          </section>
-        )
-      }
-
-      {
-        audit && (
-          <section
-            class={faithful ? "audit-card mb-2" : "audit-card is-caveats mb-2"}
-            aria-labelledby="audit-heading"
-          >
-            <h3 id="audit-heading">{t(lang, "entry.audit.title")}</h3>
-            <div class="badge-row">
-              <span class={faithful ? "badge badge-accent" : "badge badge-amber"}>
-                {verdictLabel(lang, audit.verdict)}
-              </span>
-              <span class="badge">{t(lang, "entry.audit.schemaVersion")} {audit.audit_schema_version ?? "—"}</span>
-            </div>
-            <dl class="meta-list mt-2">
-              <dt>{t(lang, "entry.audit.recordId")}</dt>
-              <dd><code>{audit.record_id}</code></dd>
-              <dt>{t(lang, "entry.audit.auditedCommit")}</dt>
-              <dd><code title={audit.audited_commit}>{audit.audited_commit}</code></dd>
-              <dt>{t(lang, "entry.audit.derivedStatus")}</dt>
-              <dd><code>{audit.derived_status}</code></dd>
-              {audit.provenance && (
-                <>
-                  <dt>{t(lang, "entry.audit.provenance")}</dt>
-                  <dd>
-                    <ul class="plain-list">
-                      {audit.provenance.independent_of_author !== undefined && (
-                        <li>
-                          {t(lang, "entry.audit.independent")}:{" "}
-                          {audit.provenance.independent_of_author
-                            ? t(lang, "entry.audit.yes")
-                            : t(lang, "entry.audit.no")}
-                        </li>
-                      )}
-                      {audit.provenance.review_commit && (
-                        <li>
-                          {t(lang, "entry.audit.reviewCommit")}:{" "}
-                          <code title={audit.provenance.review_commit}>
-                            {shortCommit(audit.provenance.review_commit)}
-                          </code>
-                        </li>
-                      )}
-                      {audit.provenance.backfilled_from_upstream_prose !== undefined && (
-                        <li>
-                          {t(lang, "entry.audit.backfilled")}:{" "}
-                          {audit.provenance.backfilled_from_upstream_prose
-                            ? t(lang, "entry.audit.yes")
-                            : t(lang, "entry.audit.no")}
-                        </li>
-                      )}
-                      {audit.provenance.backfill_origin_commit && (
-                        <li>
-                          <code title={audit.provenance.backfill_origin_commit}>
-                            {shortCommit(audit.provenance.backfill_origin_commit)}
-                          </code>
-                        </li>
-                      )}
-                    </ul>
-                  </dd>
-                </>
+      <section class="overview-card">
+        <h2>{t(lang, "entry.overview.title")}</h2>
+        {
+          hasOverviewProse ? (
+            <>
+              {entry.rationale && (
+                <p class="overview-lead" set:html={renderRichMathText(entry.rationale)} />
               )}
-            </dl>
-            <div class="mt-2">
-              <div class="mono-label">{t(lang, "entry.audit.caveats")}</div>
-              {
-                caveats.length > 0 ? (
-                  <ul class="caveat-list">
-                    {caveats.map((caveat) => (
-                      <li>{caveat}</li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p class="small muted">{t(lang, "entry.audit.noCaveats")}</p>
-                )
-              }
-            </div>
-            {auditRegistry && (
-              <p class="small mt-2">
-                <a href={auditRegistry} target="_blank" rel="noopener noreferrer">
-                  {t(lang, "entry.audit.registry")} ↗
-                </a>
-              </p>
-            )}
-          </section>
-        )
-      }
+              {entry.notes && (
+                <div class="overview-notes">
+                  <div class="mono-label">{t(lang, "entry.overview.modelNotes")}</div>
+                  <p set:html={renderRichMathText(entry.notes)} />
+                </div>
+              )}
+            </>
+          ) : (
+            <p class="overview-lead">{fallbackOverview}</p>
+          )
+        }
+        <div class="overview-caveats">
+          <div class="mono-label">{t(lang, "entry.overview.premises")}</div>
+          {
+            caveats.length > 0 ? (
+              <ul class="caveat-list">
+                {caveats.map((caveat) => (
+                  <li set:html={renderRichMathText(caveat)} />
+                ))}
+              </ul>
+            ) : (
+              <p class="small muted">{t(lang, "entry.overview.noCaveats")}</p>
+            )
+          }
+        </div>
+      </section>
 
       {
         hasCompanion && (
@@ -259,18 +221,18 @@ const readmeUrl =
         data-lang={lang}
         data-domain={entry.domain}
         data-total={declCount}
-        data-msg-load={t(lang, "entry.decl.load", { domain: domainLabel(lang, entry.domain) })}
+        data-msg-load={t(lang, "entry.decl.expand")}
         data-msg-loading={t(lang, "entry.decl.loading")}
         data-msg-loaded={t(lang, "entry.decl.loaded", { n: "__N__", total: "__TOTAL__" })}
-        data-msg-hide={t(lang, "entry.decl.hide")}
+        data-msg-hide={t(lang, "entry.decl.collapse")}
         data-msg-missing={t(lang, "entry.decl.missing")}
         data-msg-error={t(lang, "entry.decl.error")}
       >
         <h2>{t(lang, "entry.decl.h2", { n: formatNumber(declCount) })}</h2>
         <p class="small muted">{t(lang, "entry.decl.p")}</p>
         <div class="flex-wrap mt-1 mb-2">
-          <button type="button" class="btn" data-decl-load>
-            {t(lang, "entry.decl.load", { domain: domainLabel(lang, entry.domain) })}
+          <button type="button" class="btn btn-primary btn-sm" data-decl-load>
+            {t(lang, "entry.decl.expand")}
           </button>
           <span class="decl-status" data-decl-status role="status" aria-live="polite"></span>
         </div>
@@ -290,6 +252,77 @@ const readmeUrl =
           ))
         }
       </section>
+
+      {
+        audit && (
+          <details class="disclosure audit-details">
+            <summary>{t(lang, "entry.audit.details")}</summary>
+            <div class="details-body">
+              <div class="badge-row">
+                <span class={faithful ? "badge badge-accent" : "badge badge-amber"}>
+                  {verdictLabel(lang, audit.verdict)}
+                </span>
+                <span class="badge">{t(lang, "entry.audit.schemaVersion")} {audit.audit_schema_version ?? "—"}</span>
+              </div>
+              <dl class="meta-list mt-2">
+                <dt>{t(lang, "entry.audit.recordId")}</dt>
+                <dd><code>{audit.record_id}</code></dd>
+                <dt>{t(lang, "entry.audit.auditedCommit")}</dt>
+                <dd><code title={audit.audited_commit}>{audit.audited_commit}</code></dd>
+                <dt>{t(lang, "entry.audit.derivedStatus")}</dt>
+                <dd><code>{audit.derived_status}</code></dd>
+                {audit.provenance && (
+                  <>
+                    <dt>{t(lang, "entry.audit.provenance")}</dt>
+                    <dd>
+                      <ul class="plain-list">
+                        {audit.provenance.independent_of_author !== undefined && (
+                          <li>
+                            {t(lang, "entry.audit.independent")}:{" "}
+                            {audit.provenance.independent_of_author
+                              ? t(lang, "entry.audit.yes")
+                              : t(lang, "entry.audit.no")}
+                          </li>
+                        )}
+                        {audit.provenance.review_commit && (
+                          <li>
+                            {t(lang, "entry.audit.reviewCommit")}:{" "}
+                            <code title={audit.provenance.review_commit}>
+                              {shortCommit(audit.provenance.review_commit)}
+                            </code>
+                          </li>
+                        )}
+                        {audit.provenance.backfilled_from_upstream_prose !== undefined && (
+                          <li>
+                            {t(lang, "entry.audit.backfilled")}:{" "}
+                            {audit.provenance.backfilled_from_upstream_prose
+                              ? t(lang, "entry.audit.yes")
+                              : t(lang, "entry.audit.no")}
+                          </li>
+                        )}
+                        {audit.provenance.backfill_origin_commit && (
+                          <li>
+                            <code title={audit.provenance.backfill_origin_commit}>
+                              {shortCommit(audit.provenance.backfill_origin_commit)}
+                            </code>
+                          </li>
+                        )}
+                      </ul>
+                    </dd>
+                  </>
+                )}
+              </dl>
+              {auditRegistry && (
+                <p class="small mt-2">
+                  <a href={auditRegistry} target="_blank" rel="noopener noreferrer">
+                    {t(lang, "entry.audit.registry")} ↗
+                  </a>
+                </p>
+              )}
+            </div>
+          </details>
+        )
+      }
     </div>
 
     <aside class="entry-side">
@@ -302,47 +335,52 @@ const readmeUrl =
           <dd><a href={domainHref}>{domainLabel(lang, entry.domain)}</a></dd>
           <dt>{t(lang, "entry.repo")}</dt>
           <dd>{repoLabel(entry.source_repo)}</dd>
-          <dt>{t(lang, "entry.path")}</dt>
-          <dd>
-            <code>{entry.path}</code>
-            {entry.url && (
-              <>
-                <br />
-                <a href={entry.url} target="_blank" rel="noopener noreferrer">
-                  {t(lang, "entry.sourceLink")} ↗
-                </a>
-              </>
-            )}
-          </dd>
-          <dt>{t(lang, "entry.modules")}</dt>
-          <dd>
-            <ul class="plain-list">
-              {modules.map((mod) => (
-                <li><code>{mod}</code></li>
-              ))}
-            </ul>
-          </dd>
           <dt>{t(lang, "entry.theorems")}</dt>
           <dd>{formatNumber(entry.theorems)}</dd>
           <dt>{t(lang, "entry.status")}</dt>
           <dd>{statusLabel(lang, entry.status)}</dd>
-          <dt>{t(lang, "entry.axioms")}</dt>
-          <dd><code>{entry.axioms ?? "—"}</code></dd>
           <dt>{t(lang, "entry.depth")}</dt>
           <dd>{entry.derivation_depth ? depthLabel(lang, entry.derivation_depth) : "—"}</dd>
+          <dt>{t(lang, "entry.axioms")}</dt>
+          <dd><code>{entry.axioms ?? "—"}</code></dd>
           {entry.primary_theorem && (
             <>
               <dt>{t(lang, "entry.primaryTheorem")}</dt>
               <dd><code>{entry.primary_theorem}</code></dd>
             </>
           )}
-          {entry.notes && (
-            <>
-              <dt>{t(lang, "entry.notes")}</dt>
-              <dd>{entry.notes}</dd>
-            </>
-          )}
         </dl>
+        <details class="disclosure mt-2 sidebar-details">
+          <summary>{t(lang, "entry.metadataDetails")}</summary>
+          <dl class="meta-list">
+            <dt>{t(lang, "entry.path")}</dt>
+            <dd>
+              <code>{entry.path}</code>
+              {entry.url && (
+                <>
+                  <br />
+                  <a href={entry.url} target="_blank" rel="noopener noreferrer">
+                    {t(lang, "entry.sourceLink")} ↗
+                  </a>
+                </>
+              )}
+            </dd>
+            <dt>{t(lang, "entry.modules")}</dt>
+            <dd>
+              <ul class="plain-list">
+                {modules.map((mod) => (
+                  <li><code>{mod}</code></li>
+                ))}
+              </ul>
+            </dd>
+            {entry.notes && (
+              <>
+                <dt>{t(lang, "entry.notes")}</dt>
+                <dd>{entry.notes}</dd>
+              </>
+            )}
+          </dl>
+        </details>
       </section>
 
       <section class="block" id="citation">

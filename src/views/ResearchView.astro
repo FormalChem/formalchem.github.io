@@ -13,6 +13,7 @@ import {
 import { localePath } from "../lib/paths"
 import { t, kindLabel, statusLabel } from "../lib/glossary"
 import { formatNumber } from "../lib/format"
+import { renderRichMathText } from "../lib/math"
 import type { Lang } from "../lib/types"
 
 interface Props {
@@ -39,6 +40,10 @@ const archiveEntries = SITE.research_entries
 
 const toggleToZh = t("en", "research.conj.toggle")
 const toggleToEn = t("zh", "research.conj.toggle")
+const archiveCountTemplate = t(lang, "research.archive.count", {
+  shown: "__SHOWN__",
+  total: "__TOTAL__",
+})
 ---
 
 <BaseLayout
@@ -53,263 +58,420 @@ const toggleToEn = t("zh", "research.conj.toggle")
       <p class="section-label">{t(lang, "research.kicker")}</p>
       <h1>{t(lang, "research.h1")}</h1>
       <p class="lede">{t(lang, "research.lede")}</p>
-      <div class="head-links">
-        <a href="#papers">{t(lang, "research.toc.papers")} ↓</a>
-        <a href="#conjectures">{t(lang, "research.toc.conjectures")} ↓</a>
-      </div>
     </div>
   </div>
 
-  <section class="wrap section" id="papers">
-    <p class="section-label">{t(lang, "research.papers.kicker")}</p>
-    <div class="section-head">
-      <h2>{t(lang, "research.papers.h2")}</h2>
-      <p>
-        {t(lang, "research.papers.p", {
+  <div class="wrap section research-wrap">
+    <div class="research-tabs" role="tablist" aria-label={t(lang, "research.h1")}>
+      <button
+        type="button"
+        role="tab"
+        class="research-tab is-active"
+        data-research-tab="papers"
+        aria-selected="true"
+        aria-controls="papers"
+      >
+        {t(lang, "research.tab.papers", { n: totals.pdfs })}
+      </button>
+      <button
+        type="button"
+        role="tab"
+        class="research-tab"
+        data-research-tab="conjectures"
+        aria-selected="false"
+        aria-controls="conjectures"
+      >
+        {t(lang, "research.tab.conjectures", { n: SITE.conjectures.length })}
+      </button>
+      <button
+        type="button"
+        role="tab"
+        class="research-tab"
+        data-research-tab="archive"
+        aria-selected="false"
+        aria-controls="archive"
+      >
+        {t(lang, "research.tab.archive", { n: archive.total })}
+      </button>
+    </div>
+
+    <section class="research-panel" id="papers" data-research-panel="papers" role="tabpanel">
+      <div class="section-head">
+        <h2>{t(lang, "research.papers.h2")}</h2>
+        <p>
+          {t(lang, "research.papers.p", {
+            pdfs: totals.pdfs,
+            pages: totals.pages,
+            derivs: totals.derivations,
+          })}
+        </p>
+      </div>
+      <p class="mono-label mb-2">
+        {t(lang, "research.papers.summary", {
           pdfs: totals.pdfs,
           pages: totals.pages,
+          dois: totals.dois,
           derivs: totals.derivations,
         })}
       </p>
-    </div>
-    <p class="mono-label mb-2">
-      {t(lang, "research.papers.summary", {
-        pdfs: totals.pdfs,
-        pages: totals.pages,
-        dois: totals.dois,
-        derivs: totals.derivations,
-      })}
-    </p>
-    <div class="link-list mb-2">
-      {
-        SITE.papers_release_url && (
-          <a href={SITE.papers_release_url} target="_blank" rel="noopener noreferrer">
-            {t(lang, "research.papers.release")} ↗
-          </a>
-        )
-      }
-      {
-        papersIndex && (
-          <a href={papersIndex} target="_blank" rel="noopener noreferrer">
-            {t(lang, "research.papers.index")} ↗
-          </a>
-        )
-      }
-    </div>
+      <div class="link-list mb-2">
+        {
+          SITE.papers_release_url && (
+            <a href={SITE.papers_release_url} target="_blank" rel="noopener noreferrer">
+              {t(lang, "research.papers.release")} ↗
+            </a>
+          )
+        }
+        {
+          papersIndex && (
+            <a href={papersIndex} target="_blank" rel="noopener noreferrer">
+              {t(lang, "research.papers.index")} ↗
+            </a>
+          )
+        }
+      </div>
 
-    <div class="table-scroll">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th scope="col">{t(lang, "research.papers.col.title")}</th>
-            <th scope="col">{t(lang, "research.papers.col.domain")}</th>
-            <th scope="col" class="num">{t(lang, "research.papers.col.theorems")}</th>
-            <th scope="col">{t(lang, "research.papers.col.links")}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            papers.map((paper) => {
-              const title = lang === "zh" ? (paper.title_zh || paper.title) : paper.title
-              const readme =
-                lang === "zh"
-                  ? (paper.suite_readme_zh_url ?? paper.suite_readme_url)
-                  : (paper.suite_readme_url ?? paper.suite_readme_zh_url)
-              const titleHref = readme ?? paper.url
-              const doiHref =
-                paper.paper_doi_url ?? (paper.paper_doi ? `https://doi.org/${paper.paper_doi}` : undefined)
-              return (
-                <tr>
-                  <td class="title-cell">
-                    {titleHref ? (
-                      <a href={titleHref} target="_blank" rel="noopener noreferrer">{title}</a>
-                    ) : (
-                      title
-                    )}
-                    <span class="cell-sub">{paper.id}</span>
-                  </td>
-                  <td>{domainLabel(lang, paper.domain)}</td>
-                  <td class="num">{formatNumber(paper.theorems)}</td>
-                  <td>
-                    <div class="link-list">
-                      {paper.paper_pdf_url && (
-                        <a href={paper.paper_pdf_url} target="_blank" rel="noopener noreferrer">
-                          {paper.paper_pages
-                            ? t(lang, "research.papers.pdf", { pages: paper.paper_pages })
-                            : t(lang, "research.papers.pdfNoPages")} ↗
-                        </a>
-                      )}
-                      {doiHref && (
-                        <a href={doiHref} target="_blank" rel="noopener noreferrer">
-                          {t(lang, "research.papers.doi")} ↗
-                        </a>
-                      )}
-                      {paper.derivation_url && (
-                        <a href={paper.derivation_url} target="_blank" rel="noopener noreferrer">
-                          {t(lang, "research.papers.derivation")} ↗
-                        </a>
-                      )}
+      <div class="paper-grid">
+        {
+          papers.map((paper) => {
+            const title = lang === "zh" ? (paper.title_zh || paper.title) : paper.title
+            const readme =
+              lang === "zh"
+                ? (paper.suite_readme_zh_url ?? paper.suite_readme_url)
+                : (paper.suite_readme_url ?? paper.suite_readme_zh_url)
+            const titleHref = readme ?? paper.url
+            const doiHref =
+              paper.paper_doi_url ?? (paper.paper_doi ? `https://doi.org/${paper.paper_doi}` : undefined)
+            return (
+              <article class="paper-card">
+                <div class="badge-row">
+                  <span class="badge badge-accent">{domainLabel(lang, paper.domain)}</span>
+                  <span class="badge">{paper.id}</span>
+                  {paper.paper_pages ? (
+                    <span class="badge">
+                      {t(lang, "research.papers.pages", { n: paper.paper_pages })}
+                    </span>
+                  ) : null}
+                  <span class="badge">
+                    {formatNumber(paper.theorems)} {lang === "zh" ? "条定理" : "theorems"}
+                  </span>
+                </div>
+                <h3>
+                  {titleHref ? (
+                    <a href={titleHref} target="_blank" rel="noopener noreferrer">{title}</a>
+                  ) : (
+                    title
+                  )}
+                </h3>
+                <div class="paper-links">
+                  {paper.paper_pdf_url && (
+                    <a
+                      class="btn btn-primary btn-sm"
+                      href={paper.paper_pdf_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {t(lang, "research.papers.readPdf")}
+                      {paper.paper_pages ? ` (${paper.paper_pages} pp.)` : ""} ↗
+                    </a>
+                  )}
+                  {doiHref && (
+                    <a class="btn btn-sm" href={doiHref} target="_blank" rel="noopener noreferrer">
+                      {t(lang, "research.papers.readDoi")} ↗
+                    </a>
+                  )}
+                  {paper.derivation_url && (
+                    <a
+                      class="btn btn-sm"
+                      href={paper.derivation_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {t(lang, "research.papers.readDerivation")} ↗
+                    </a>
+                  )}
+                  {readme && readme !== titleHref && (
+                    <a class="btn btn-sm" href={readme} target="_blank" rel="noopener noreferrer">
+                      {t(lang, "research.papers.readReadme")} ↗
+                    </a>
+                  )}
+                </div>
+              </article>
+            )
+          })
+        }
+      </div>
+    </section>
+
+    <section
+      class="research-panel"
+      id="conjectures"
+      data-research-panel="conjectures"
+      role="tabpanel"
+      hidden
+    >
+      <div class="section-head">
+        <h2>{t(lang, "research.conj.h2", { n: SITE.conjectures.length })}</h2>
+        <p>{t(lang, "research.conj.p")}</p>
+      </div>
+      <div class="conj-list">
+        {
+          SITE.conjectures.map((c) => {
+            const domains = c.domains?.length ? c.domains : [c.domain]
+            const claimUrl = conjectureClaimUrl(c)
+            return (
+              <article class="conj-card" data-conj-card data-active-lang={lang}>
+                <div class="badge-row">
+                  {domains.map((d) => (
+                    <span class="badge badge-accent">{domainLabel(lang, d)}</span>
+                  ))}
+                  <span class="badge badge-amber">{t(lang, "research.conj.label")}</span>
+                </div>
+                <h3>
+                  <span data-conj-title-lang="en" hidden={lang !== "en"}>{c.title}</span>
+                  <span data-conj-title-lang="zh" hidden={lang !== "zh"}>{c.title_zh ?? c.title}</span>
+                </h3>
+                <p
+                  class="conj-body"
+                  data-conj-body-lang="en"
+                  hidden={lang !== "en"}
+                  set:html={renderRichMathText(c.body)}
+                />
+                <p
+                  class="conj-body"
+                  data-conj-body-lang="zh"
+                  hidden={lang !== "zh"}
+                  set:html={renderRichMathText(c.body_zh ?? c.body)}
+                />
+                <details class="conj-details">
+                  <summary>{t(lang, "research.conj.expand")}</summary>
+                  <div class="conj-full">
+                    <div class="conj-lang-block">
+                      <span class="mono-label">EN</span>
+                      <p set:html={renderRichMathText(c.body)} />
                     </div>
-                  </td>
-                </tr>
-              )
-            })
-          }
-        </tbody>
-      </table>
-    </div>
-  </section>
+                    <div class="conj-lang-block">
+                      <span class="mono-label">中文</span>
+                      <p set:html={renderRichMathText(c.body_zh ?? c.body)} />
+                    </div>
+                    <div class="conj-tools">
+                      <button
+                        type="button"
+                        class="btn btn-copy"
+                        data-conj-toggle
+                        data-toggle-en={toggleToEn}
+                        data-toggle-zh={toggleToZh}
+                      >
+                        {t(lang, "research.conj.toggle")}
+                      </button>
+                      <a
+                        class="btn btn-primary btn-sm"
+                        href={claimUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t(lang, "research.conj.claim")} ↗
+                      </a>
+                    </div>
+                  </div>
+                </details>
+              </article>
+            )
+          })
+        }
+      </div>
+      <p class="small muted mt-2">
+        {t(lang, "research.conj.standards")}
+        {" "}
+        <a
+          href={`${research.url}/blob/main/lean/Conjectures/README.md`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t(lang, "research.conj.standardsLink")} ↗
+        </a>
+      </p>
+    </section>
 
-  <section class="wrap section" id="archive">
-    <p class="section-label">{t(lang, "research.archive.kicker")}</p>
-    <div class="section-head">
-      <h2>{t(lang, "research.archive.h2", { n: archive.total })}</h2>
-      <p>
-        {t(lang, "research.archive.p", {
-          commit: research.commitShort,
-          n: archive.total,
-          papers: archive.papers,
-          conjectures: archive.conjectures,
-          comparators: archive.comparators,
-          proved: archive.proved,
-          audited: archive.statementAudited,
-          decls: formatNumber(archive.declarations),
+    <section
+      class="research-panel"
+      id="archive"
+      data-research-panel="archive"
+      role="tabpanel"
+      hidden
+    >
+      <div class="section-head">
+        <h2>{t(lang, "research.archive.h2", { n: archive.total })}</h2>
+        <p>
+          {t(lang, "research.archive.p", {
+            commit: research.commitShort,
+            n: archive.total,
+            papers: archive.papers,
+            conjectures: archive.conjectures,
+            comparators: archive.comparators,
+            proved: archive.proved,
+            audited: archive.statementAudited,
+            decls: formatNumber(archive.declarations),
+          })}
+        </p>
+      </div>
+      <p class="link-list mb-2">
+        <a href={research.url} target="_blank" rel="noopener noreferrer">
+          {t(lang, "research.archive.repo")} ↗
+        </a>
+      </p>
+
+      <div class="filter-row mb-1" data-archive-filters>
+        <div class="filter-group" role="group" aria-label={t(lang, "research.archive.filterKind")}>
+          <span class="filter-group-label">{t(lang, "research.archive.filterKind")}</span>
+          <button type="button" class="pill is-active" data-archive-kind="all">
+            {t(lang, "research.archive.all")}
+          </button>
+          <button type="button" class="pill" data-archive-kind="paper">
+            {kindLabel(lang, "paper")}
+          </button>
+          <button type="button" class="pill" data-archive-kind="conjecture">
+            {kindLabel(lang, "conjecture")}
+          </button>
+          <button type="button" class="pill" data-archive-kind="comparator">
+            {kindLabel(lang, "comparator")}
+          </button>
+        </div>
+        <div class="filter-group" role="group" aria-label={t(lang, "research.archive.filterStatus")}>
+          <span class="filter-group-label">{t(lang, "research.archive.filterStatus")}</span>
+          <button type="button" class="pill is-active" data-archive-status="all">
+            {t(lang, "research.archive.all")}
+          </button>
+          <button type="button" class="pill" data-archive-status="proved">
+            {statusLabel(lang, "proved")}
+          </button>
+          <button type="button" class="pill" data-archive-status="statement_audited">
+            {statusLabel(lang, "statement_audited")}
+          </button>
+        </div>
+      </div>
+      <p
+        class="task-count"
+        data-archive-count
+        data-template={archiveCountTemplate}
+        data-total={archiveEntries.length}
+        aria-live="polite"
+      >
+        {t(lang, "research.archive.count", {
+          shown: archiveEntries.length,
+          total: archiveEntries.length,
         })}
       </p>
-    </div>
-    <p class="link-list mb-2">
-      <a href={research.url} target="_blank" rel="noopener noreferrer">
-        {t(lang, "research.archive.repo")} ↗
-      </a>
-    </p>
-    <div class="table-scroll">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th scope="col">{t(lang, "research.archive.col.id")}</th>
-            <th scope="col">{t(lang, "research.archive.col.title")}</th>
-            <th scope="col">{t(lang, "research.archive.col.kind")}</th>
-            <th scope="col">{t(lang, "research.archive.col.status")}</th>
-            <th scope="col">{t(lang, "research.archive.col.domain")}</th>
-            <th scope="col" class="num">{t(lang, "research.archive.col.theorems")}</th>
-            <th scope="col">{t(lang, "research.archive.col.source")}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            archiveEntries.map((entry) => {
-              const title = lang === "zh" ? (entry.title_zh || entry.title) : entry.title
-              const proved = entry.status === "proved"
-              const readme =
-                lang === "zh"
-                  ? (entry.suite_readme_zh_url ?? entry.suite_readme_url)
-                  : (entry.suite_readme_url ?? entry.suite_readme_zh_url)
-              return (
-                <tr>
-                  <td class="id-cell">{entry.id}</td>
-                  <td class="title-cell">
-                    {entry.url ? (
-                      <a href={entry.url} target="_blank" rel="noopener noreferrer">{title}</a>
-                    ) : (
-                      title
-                    )}
-                  </td>
-                  <td>
-                    <span class="badge">{kindLabel(lang, entry.kind)}</span>
-                  </td>
-                  <td>
-                    <span class={proved ? "badge badge-accent" : "badge badge-amber"}>
-                      {statusLabel(lang, entry.status)}
-                    </span>
-                  </td>
-                  <td>{domainLabel(lang, entry.domain)}</td>
-                  <td class="num">{formatNumber(entry.theorems)}</td>
-                  <td>
-                    <div class="link-list">
-                      {entry.url && (
-                        <a href={entry.url} target="_blank" rel="noopener noreferrer">
-                          {t(lang, "research.archive.sourceLink")} ↗
-                        </a>
-                      )}
-                      {readme && readme !== entry.url && (
-                        <a href={readme} target="_blank" rel="noopener noreferrer">
-                          {t(lang, "entry.companion.readme")} ↗
-                        </a>
-                      )}
-                    </div>
-                  </td>
-                </tr>
-              )
-            })
-          }
-        </tbody>
-      </table>
-    </div>
-  </section>
 
-  <section class="wrap section" id="conjectures">
-    <p class="section-label">{t(lang, "research.conj.kicker")}</p>
-    <div class="section-head">
-      <h2>{t(lang, "research.conj.h2", { n: SITE.conjectures.length })}</h2>
-      <p>{t(lang, "research.conj.p")}</p>
-    </div>
-    <div class="conj-list">
-      {
-        SITE.conjectures.map((c) => {
-          const domains = c.domains?.length ? c.domains : [c.domain]
-          return (
-            <article class="conj-card" data-conj-card data-active-lang={lang}>
-              <div class="badge-row">
-                {domains.map((d) => (
-                  <span class="badge badge-accent">{domainLabel(lang, d)}</span>
-                ))}
-                <span class="badge badge-amber">{t(lang, "label.candidate")}</span>
-              </div>
-              <h3>
-                <span data-conj-title-lang="en" hidden={lang !== "en"}>{c.title}</span>
-                <span data-conj-title-lang="zh" hidden={lang !== "zh"}>{c.title_zh ?? c.title}</span>
-              </h3>
-              <details>
-                <summary>{t(lang, "research.conj.read")}</summary>
-                <p class="conj-body" data-conj-body-lang="en" hidden={lang !== "en"}>{c.body}</p>
-                <p class="conj-body" data-conj-body-lang="zh" hidden={lang !== "zh"}>{c.body_zh ?? c.body}</p>
-                <div class="conj-tools">
-                  <button
-                    type="button"
-                    class="btn btn-copy"
-                    data-conj-toggle
-                    data-toggle-en={toggleToEn}
-                    data-toggle-zh={toggleToZh}
-                  >
-                    {t(lang, "research.conj.toggle")}
-                  </button>
-                </div>
-              </details>
-              <p class="conj-tools">
-                <a href={conjectureClaimUrl(c)} target="_blank" rel="noopener noreferrer">
-                  {t(lang, "research.conj.claim")} ↗
-                </a>
-              </p>
-            </article>
-          )
-        })
-      }
-    </div>
-    <p class="small muted mt-2">
-      {t(lang, "research.conj.standards")}
-      {" "}
-      <a
-        href={`${research.url}/blob/main/lean/Conjectures/README.md`}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {t(lang, "research.conj.standardsLink")} ↗
-      </a>
-    </p>
-  </section>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">{t(lang, "research.archive.col.id")}</th>
+              <th scope="col">{t(lang, "research.archive.col.title")}</th>
+              <th scope="col">{t(lang, "research.archive.col.kind")}</th>
+              <th scope="col">{t(lang, "research.archive.col.status")}</th>
+              <th scope="col">{t(lang, "research.archive.col.domain")}</th>
+              <th scope="col" class="num">{t(lang, "research.archive.col.theorems")}</th>
+              <th scope="col">{t(lang, "research.archive.col.source")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              archiveEntries.map((entry) => {
+                const title = lang === "zh" ? (entry.title_zh || entry.title) : entry.title
+                const proved = entry.status === "proved"
+                const readme =
+                  lang === "zh"
+                    ? (entry.suite_readme_zh_url ?? entry.suite_readme_url)
+                    : (entry.suite_readme_url ?? entry.suite_readme_zh_url)
+                return (
+                  <tr data-archive-row data-kind={entry.kind} data-status={entry.status}>
+                    <td class="id-cell">{entry.id}</td>
+                    <td class="title-cell">
+                      {entry.url ? (
+                        <a href={entry.url} target="_blank" rel="noopener noreferrer">{title}</a>
+                      ) : (
+                        title
+                      )}
+                    </td>
+                    <td>
+                      <span class="badge">{kindLabel(lang, entry.kind)}</span>
+                    </td>
+                    <td>
+                      <span class={proved ? "badge badge-accent" : "badge badge-amber"}>
+                        {statusLabel(lang, entry.status)}
+                      </span>
+                    </td>
+                    <td>{domainLabel(lang, entry.domain)}</td>
+                    <td class="num">{formatNumber(entry.theorems)}</td>
+                    <td>
+                      <div class="link-list">
+                        {entry.url && (
+                          <a href={entry.url} target="_blank" rel="noopener noreferrer">
+                            {t(lang, "research.archive.sourceLink")} ↗
+                          </a>
+                        )}
+                        {readme && readme !== entry.url && (
+                          <a href={readme} target="_blank" rel="noopener noreferrer">
+                            {t(lang, "entry.companion.readme")} ↗
+                          </a>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                )
+              })
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="muted mt-1" data-archive-empty hidden>
+        {t(lang, "research.archive.empty")}
+      </p>
+    </section>
+  </div>
 
   <script is:inline>
     (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-research-tab]"));
+      var panels = Array.prototype.slice.call(document.querySelectorAll("[data-research-panel]"));
+
+      function activateTab(name, updateHash) {
+        var exists = panels.some(function (panel) {
+          return panel.getAttribute("data-research-panel") === name;
+        });
+        if (!exists) name = "papers";
+        tabs.forEach(function (tab) {
+          var active = tab.getAttribute("data-research-tab") === name;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        panels.forEach(function (panel) {
+          panel.hidden = panel.getAttribute("data-research-panel") !== name;
+        });
+        if (updateHash) {
+          try {
+            window.history.replaceState(null, "", "#" + name);
+          } catch (e) {}
+        }
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          activateTab(tab.getAttribute("data-research-tab") || "papers", true);
+        });
+      });
+
+      function fromHash() {
+        var hash = (window.location.hash || "").slice(1);
+        if (hash === "papers" || hash === "conjectures" || hash === "archive") {
+          activateTab(hash, false);
+        }
+      }
+      window.addEventListener("hashchange", fromHash);
+      fromHash();
+
       document.addEventListener("click", function (event) {
         var target = event.target;
         if (!target || !target.closest) return;
@@ -330,6 +492,52 @@ const toggleToEn = t("zh", "research.conj.toggle")
             ? button.getAttribute("data-toggle-zh") || "中文"
             : button.getAttribute("data-toggle-en") || "EN";
       });
+
+      var filters = document.querySelector("[data-archive-filters]");
+      var rows = Array.prototype.slice.call(document.querySelectorAll("[data-archive-row]"));
+      var count = document.querySelector("[data-archive-count]");
+      var empty = document.querySelector("[data-archive-empty]");
+      if (filters && count) {
+        var state = { kind: "all", status: "all" };
+        var template = count.getAttribute("data-template") || "Showing {shown} of {total} entries";
+        function setPills(attr, value) {
+          var pills = filters.querySelectorAll("[" + attr + "]");
+          Array.prototype.forEach.call(pills, function (pill) {
+            var active = pill.getAttribute(attr) === value;
+            pill.classList.toggle("is-active", active);
+            pill.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+        }
+        function apply() {
+          var shown = 0;
+          rows.forEach(function (row) {
+            var visible =
+              (state.kind === "all" || row.getAttribute("data-kind") === state.kind) &&
+              (state.status === "all" || row.getAttribute("data-status") === state.status);
+            row.hidden = !visible;
+            if (visible) shown += 1;
+          });
+          count.textContent = template
+            .split("__SHOWN__")
+            .join(String(shown))
+            .split("__TOTAL__")
+            .join(String(rows.length));
+          if (empty) empty.hidden = shown !== 0;
+        }
+        function bind(attr, key) {
+          var pills = filters.querySelectorAll("[" + attr + "]");
+          Array.prototype.forEach.call(pills, function (pill) {
+            pill.addEventListener("click", function () {
+              state[key] = pill.getAttribute(attr) || "all";
+              setPills(attr, state[key]);
+              apply();
+            });
+          });
+        }
+        bind("data-archive-kind", "kind");
+        bind("data-archive-status", "status");
+        apply();
+      }
     })();
   </script>
 </BaseLayout>

@@ -2,17 +2,34 @@
 
 Static, bilingual research-community portal for the
 [FormalChem](https://github.com/FormalChem) proof library. Built with Astro
-(static output) and a single React island for the library explorer.
+(static output), build-time KaTeX math rendering, and small React islands for
+global search, the law showcase, the domain wall, and the library explorer.
 
 ## Architecture
 
 - **Static pages** — home, 22 domain pages, 528 permanent entry pages, research,
   tasks, verification, and about pages, in English (`/…`) and Chinese (`/zh/…`).
-  These pages ship no React runtime.
-- **Single React island** — `/library/` and `/zh/library/` mount
-  `LibraryExplorer`, which lazy-loads `/data/entries-index.json` on mount and
-  `/data/search-decls.json` on the first search input. Filters sync with the URL
-  query (`?repo=&domain=&group=&depth=&audit=&q=`).
+  Interactive filtering on the research and task pages uses small inline
+  scripts, so those pages ship no React runtime.
+- **Global search** — `GlobalSearch` (`client:idle`) is mounted once in the
+  layout. It loads `/data/entries-index.json`, `/data/research-catalog.json`,
+  and `/data/open-tasks.json` only when opened, and lazily loads
+  `/data/search-decls.json` once the query reaches two characters. Shortcuts:
+  `⌘K` / `Ctrl+K`, `/`, or start typing; `↑`/`↓` navigate and `Enter` opens.
+- **Interactive islands** — `LawShowcase` (`client:load`) on the home page
+  compares five classical laws against their real Lean 4 statements;
+  `DomainWall` (`client:idle`) filters the 20 scientific domains; and
+  `/library/` mounts `LibraryExplorer`, which lazy-loads
+  `/data/entries-index.json` on mount and `/data/search-decls.json` on the
+  first search input. Filters sync with the URL query
+  (`?repo=&domain=&group=&depth=&audit=&q=`).
+- **Build-time math** — `src/lib/math.ts` renders `$…$` and `$$…$$` with KaTeX
+  in Astro frontmatter (`renderDisplayMath`, `renderInlineMath`,
+  `renderRichMathText`); the KaTeX stylesheet and fonts are bundled locally in
+  `dist/_astro/`.
+- **Chinese task titles** — `src/lib/taskTranslations.ts` provides natural
+  Chinese titles and one-line summaries for all 25 open tasks, used by the
+  Chinese home page, `/zh/tasks/`, and global search.
 - **On-demand declarations** — entry pages render declaration names statically
   and fetch `/data/declarations/<lang>/<domain>.json` only when the reader asks
   for plain-language statements.
@@ -26,12 +43,12 @@ Static, bilingual research-community portal for the
 
 | Route | Contents |
 | --- | --- |
-| `/`, `/zh/` | Overview, metrics, repository stack, open conjectures and tasks, domain table, featured Lean 4 examples |
+| `/`, `/zh/` | Hero search, four plain-language metrics, interactive law ↔ Lean 4 showcase, filterable domain wall, featured conjectures and tasks, visitor paths |
 | `/library/`, `/zh/library/` | React island explorer with search, filters, pagination, URL sync |
 | `/library/<domain>/` | Static domain page with full entry table (22 domains × 2 languages) |
-| `/library/entry/<id>/` | Permanent static entry page: metadata, semantic audit, declarations, citation (528 entries × 2 languages) |
-| `/research/`, `/zh/research/` | Companion papers, FormalChem-Research archive, open candidate conjectures |
-| `/tasks/`, `/zh/tasks/` | 25-task board with filters, `tools/worker` quick start, AI agent prompt |
+| `/library/entry/<id>/` | Permanent static entry page: plain-language overview and caveats, on-demand declaration renderings, collapsible technical audit record, metadata and citation (528 entries × 2 languages) |
+| `/research/`, `/zh/research/` | Three hash-linked tabs: companion paper cards, KaTeX-rendered open conjectures with claim links, and a filterable 31-entry research archive |
+| `/tasks/`, `/zh/tasks/` | Searchable card board with category/difficulty/domain pills, expandable claim and acceptance steps, `tools/worker` quick start, AI agent prompt |
 | `/verification/`, `/zh/verification/` | Six rules, dual-blind semantic audit, assumption ledger, derivation depth, fingerprints |
 | `/about/`, `/zh/about/` | Repository stack, BibTeX citation, FAQ, JSON data contracts |
 

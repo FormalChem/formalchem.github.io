@@ -1,8 +1,11 @@
 ---
+import "katex/dist/katex.min.css"
 import "../styles/global.css"
 import Header from "../components/Header.astro"
 import Footer from "../components/Footer.astro"
+import GlobalSearch from "../components/GlobalSearch"
 import { currentBase, normalizePath, withBase } from "../lib/paths"
+import { SITE } from "../lib/site"
 import { t } from "../lib/glossary"
 import type { Lang } from "../lib/types"
 
@@ -29,6 +32,20 @@ const canonical = new URL(withBase(normalized, base), site).href
 const enUrl = new URL(withBase(enPath, base), site).href
 const zhUrl = new URL(withBase(zhPath, base), site).href
 const htmlLang = lang === "zh" ? "zh-CN" : "en"
+
+const searchDomains = SITE.domains.map((d) => ({
+  name: d.name,
+  label: d.label,
+  label_zh: d.label_zh,
+}))
+const searchConjectures = SITE.conjectures.map((c) => ({
+  title: c.title,
+  title_zh: c.title_zh,
+  domain: c.domain,
+  domains: c.domains,
+  body: c.body,
+  body_zh: c.body_zh,
+}))
 ---
 
 <!doctype html>
@@ -73,6 +90,13 @@ const htmlLang = lang === "zh" ? "zh-CN" : "en"
       <slot />
     </main>
     <Footer lang={lang} />
+    <GlobalSearch
+      client:idle
+      lang={lang}
+      base={base}
+      domains={searchDomains}
+      conjectures={searchConjectures}
+    />
     <script is:inline>
       (function () {
         var root = document.documentElement;
@@ -149,6 +173,28 @@ const htmlLang = lang === "zh" ? "zh-CN" : "en"
               trigger.textContent = original;
             }
           );
+        });
+
+        // Terminology bubbles: click / tap toggles on touch devices; hover and
+        // keyboard focus are handled purely by CSS.
+        document.addEventListener("click", function (event) {
+          var target = event.target;
+          if (!target || !target.closest) return;
+          var term = target.closest("[data-term]");
+          var open = document.querySelectorAll("[data-term][data-term-open]");
+          Array.prototype.forEach.call(open, function (node) {
+            if (node !== term) node.removeAttribute("data-term-open");
+          });
+          if (!term) return;
+          if (term.hasAttribute("data-term-open")) term.removeAttribute("data-term-open");
+          else term.setAttribute("data-term-open", "true");
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key !== "Escape") return;
+          var open = document.querySelectorAll("[data-term][data-term-open]");
+          Array.prototype.forEach.call(open, function (node) {
+            node.removeAttribute("data-term-open");
+          });
         });
       })();
     </script>

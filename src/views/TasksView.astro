@@ -11,6 +11,7 @@ import {
 } from "../lib/agent"
 import { localePath } from "../lib/paths"
 import { difficultyLabel, t, taskLabel } from "../lib/glossary"
+import { taskSummary, taskTitle } from "../lib/taskTranslations"
 import type { Lang } from "../lib/types"
 
 interface Props {
@@ -34,7 +35,6 @@ const gettingStarted = docsUrl("getting_started", lang)
 const contributing = SITE.community_docs.contributing_url
 const aiPolicy = SITE.community_docs.ai_policy_url
 
-const taskCountTemplate = t(lang, "tasks.filter.count", { shown: "__SHOWN__", total: "__TOTAL__" })
 const copiedLabel = t(lang, "tasks.task.copied")
 const copyLabel = t(lang, "tasks.task.copy")
 ---
@@ -61,34 +61,73 @@ const copyLabel = t(lang, "tasks.task.copy")
       <p>{t(lang, "tasks.board.p")}</p>
     </div>
 
-    <div class="task-filters">
-      <div class="field">
-        <label for="task-domain">{t(lang, "tasks.filter.domain")}</label>
-        <select id="task-domain" data-task-filter="domain">
-          <option value="all">{t(lang, "tasks.filter.all")}</option>
-          {domains.map((d) => <option value={d}>{domainLabel(lang, d)}</option>)}
-        </select>
+    <div class="task-toolbar">
+      <div class="task-search-wrap">
+        <svg
+          class="task-search-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input
+          id="task-search"
+          class="task-search"
+          type="search"
+          placeholder={t(lang, "tasks.searchPlaceholder")}
+          aria-label={t(lang, "tasks.searchLabel")}
+          autocomplete="off"
+          spellcheck="false"
+          data-task-search
+        />
       </div>
-      <div class="field">
-        <label for="task-difficulty">{t(lang, "tasks.filter.difficulty")}</label>
-        <select id="task-difficulty" data-task-filter="difficulty">
-          <option value="all">{t(lang, "tasks.filter.all")}</option>
-          {difficulties.map((d) => <option value={d}>{difficultyLabel(lang, d)}</option>)}
-        </select>
-      </div>
-      <div class="field">
-        <label for="task-category">{t(lang, "tasks.filter.category")}</label>
-        <select id="task-category" data-task-filter="category">
-          <option value="all">{t(lang, "tasks.filter.all")}</option>
-          {categories.map((c) => <option value={c}>{taskLabel(lang, c)}</option>)}
-        </select>
+
+      <div class="filter-row">
+        <div class="filter-group" role="group" aria-label={t(lang, "tasks.filter.category")}>
+          <span class="filter-group-label">{t(lang, "tasks.filter.category")}</span>
+          <button type="button" class="pill is-active" data-filter-category="all">
+            {t(lang, "tasks.filter.all")}
+          </button>
+          {categories.map((category) => (
+            <button type="button" class="pill" data-filter-category={category}>
+              {taskLabel(lang, category)}
+            </button>
+          ))}
+        </div>
+        <div class="filter-group" role="group" aria-label={t(lang, "tasks.filter.difficulty")}>
+          <span class="filter-group-label">{t(lang, "tasks.filter.difficulty")}</span>
+          <button type="button" class="pill is-active" data-filter-difficulty="all">
+            {t(lang, "tasks.filter.all")}
+          </button>
+          {difficulties.map((difficulty) => (
+            <button type="button" class="pill" data-filter-difficulty={difficulty}>
+              {difficultyLabel(lang, difficulty)}
+            </button>
+          ))}
+        </div>
+        <div class="filter-group" role="group" aria-label={t(lang, "tasks.filter.domain")}>
+          <span class="filter-group-label">{t(lang, "tasks.filter.domain")}</span>
+          <button type="button" class="pill is-active" data-filter-domain="all">
+            {t(lang, "tasks.filter.all")}
+          </button>
+          {domains.map((domain) => (
+            <button type="button" class="pill" data-filter-domain={domain}>
+              {domainLabel(lang, domain)}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
 
     <p
       class="task-count"
       data-task-count
-      data-template={taskCountTemplate}
       data-total={tasks.length}
       aria-live="polite"
     >
@@ -101,6 +140,22 @@ const copyLabel = t(lang, "tasks.task.copy")
           const cats = task.labels.filter((label) => categorySet.has(label))
           const acceptId = `task-accept-${task.id}`
           const claimId = `task-claim-${task.id}`
+          const title = taskTitle(lang, task)
+          const summary = taskSummary(lang, task)
+          const searchHay = [
+            task.id,
+            task.title,
+            taskTitle("zh", task),
+            taskTitle("en", task),
+            taskSummary("zh", task),
+            taskSummary("en", task),
+            task.domain,
+            domainLabel(lang, task.domain),
+            ...task.labels,
+            ...task.target_files,
+          ]
+            .join(" ")
+            .toLowerCase()
           return (
             <article
               class="task-card"
@@ -109,79 +164,80 @@ const copyLabel = t(lang, "tasks.task.copy")
               data-domain={task.domain}
               data-difficulty={task.difficulty}
               data-categories={cats.join(",")}
+              data-search={searchHay}
             >
               <div class="task-head">
                 <span class="task-id">{task.id}</span>
-                <h3>{task.title}</h3>
+                <h3>{title}</h3>
+              </div>
+              <p class="task-summary">{summary}</p>
+              <div class="task-meta">
                 <span class="badge">{domainLabel(lang, task.domain)}</span>
                 <span class={task.difficulty === "advanced" ? "badge badge-amber" : "badge badge-accent"}>
                   {difficultyLabel(lang, task.difficulty)}
                 </span>
-                {task.issue_number && (
-                  <a class="badge" href={task.issue_url} target="_blank" rel="noopener noreferrer">
-                    #{task.issue_number} ↗
-                  </a>
-                )}
-              </div>
-
-              <div class="badge-row">
                 {task.labels
                   .filter((label) => label !== "claimable")
                   .map((label) => (
                     <span class="badge">{taskLabel(lang, label)}</span>
                   ))}
-              </div>
-
-              <div class="task-body">
-                <div>
-                  <div class="task-field-label">{t(lang, "tasks.task.targets")}</div>
-                  <ul class="file-list">
-                    {task.target_files.map((file) => (
-                      <li>{file}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
-                  <div class="task-field-label">{t(lang, "tasks.task.claim")}</div>
-                  <div class="code-header">
-                    <span class="mono-label">{task.id}</span>
-                    <button
-                      type="button"
-                      class="btn btn-copy"
-                      data-copy-target={claimId}
-                      data-copied-label={copiedLabel}
-                    >
-                      {copyLabel}
-                    </button>
-                  </div>
-                  <pre class="code-block"><code id={claimId}>formalchem claim acquire {task.id}</code></pre>
-                  <div class="task-field-label mt-2">{t(lang, "tasks.task.acceptance")}</div>
-                  <div class="code-header">
-                    <span class="mono-label">{task.id}</span>
-                    <button
-                      type="button"
-                      class="btn btn-copy"
-                      data-copy-target={acceptId}
-                      data-copied-label={copiedLabel}
-                    >
-                      {copyLabel}
-                    </button>
-                  </div>
-                  <pre class="code-block"><code id={acceptId}>{task.acceptance_command}</code></pre>
-                </div>
-              </div>
-
-              <div class="task-links">
-                {task.issue_url && task.issue_number && (
-                  <a href={task.issue_url} target="_blank" rel="noopener noreferrer">
-                    {t(lang, "tasks.task.issue", { n: task.issue_number })} ↗
+                <span class="task-meta-spacer" />
+                {task.issue_number && task.issue_url && (
+                  <a
+                    class="btn btn-primary btn-sm"
+                    href={task.issue_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t(lang, "tasks.task.issueButton", { n: task.issue_number })} ↗
                   </a>
                 )}
               </div>
 
-              <details class="disclosure mt-2">
-                <summary>{t(lang, "tasks.task.scope")}</summary>
-                <p class="details-body small">{task.suggested_body}</p>
+              <details class="task-details">
+                <summary>{t(lang, "tasks.task.steps")}</summary>
+                <div class="task-body">
+                  <div>
+                    <div class="task-field-label">{t(lang, "tasks.task.targets")}</div>
+                    <ul class="file-list">
+                      {task.target_files.map((file) => (
+                        <li>{file}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <div class="task-field-label">{t(lang, "tasks.task.claim")}</div>
+                    <div class="code-header">
+                      <span class="mono-label">{task.id}</span>
+                      <button
+                        type="button"
+                        class="btn btn-copy"
+                        data-copy-target={claimId}
+                        data-copied-label={copiedLabel}
+                      >
+                        {copyLabel}
+                      </button>
+                    </div>
+                    <pre class="code-block"><code id={claimId}>formalchem claim acquire {task.id}</code></pre>
+                    <div class="task-field-label mt-2">{t(lang, "tasks.task.acceptance")}</div>
+                    <div class="code-header">
+                      <span class="mono-label">{task.id}</span>
+                      <button
+                        type="button"
+                        class="btn btn-copy"
+                        data-copy-target={acceptId}
+                        data-copied-label={copiedLabel}
+                      >
+                        {copyLabel}
+                      </button>
+                    </div>
+                    <pre class="code-block"><code id={acceptId}>{task.acceptance_command}</code></pre>
+                  </div>
+                </div>
+                <details class="disclosure mt-2">
+                  <summary>{t(lang, "tasks.task.scope")}</summary>
+                  <p class="details-body small">{task.suggested_body}</p>
+                </details>
               </details>
             </article>
           )
@@ -198,146 +254,193 @@ const copyLabel = t(lang, "tasks.task.copy")
       <p>{t(lang, "tasks.quick.p")}</p>
     </div>
 
-    <div class="steps">
-      <div class="card">
-        <h3 class="card-title">{t(lang, "tasks.step1.h")}</h3>
-        <p class="small muted">{t(lang, "tasks.step1.p")}</p>
-        <div class="code-header mt-1">
-          <span class="mono-label">tools/worker</span>
-          <button type="button" class="btn btn-copy" data-copy-target="cmd-worker-install" data-copied-label={copiedLabel}>
-            {copyLabel}
-          </button>
+    <div class="tasks-guide-grid">
+      <div>
+        <div class="steps">
+          <div class="card">
+            <h3 class="card-title">{t(lang, "tasks.step1.h")}</h3>
+            <p class="small muted">{t(lang, "tasks.step1.p")}</p>
+            <div class="code-header mt-1">
+              <span class="mono-label">tools/worker</span>
+              <button type="button" class="btn btn-copy" data-copy-target="cmd-worker-install" data-copied-label={copiedLabel}>
+                {copyLabel}
+              </button>
+            </div>
+            <pre class="code-block"><code id="cmd-worker-install">{WORKER_INSTALL}</code></pre>
+          </div>
+          <div class="card">
+            <h3 class="card-title">{t(lang, "tasks.step2.h")}</h3>
+            <p class="small muted">{t(lang, "tasks.step2.p")}</p>
+            <div class="code-header mt-1">
+              <span class="mono-label">formalchem</span>
+              <button type="button" class="btn btn-copy" data-copy-target="cmd-worker-inspect" data-copied-label={copiedLabel}>
+                {copyLabel}
+              </button>
+            </div>
+            <pre class="code-block"><code id="cmd-worker-inspect">{WORKER_INSPECT}</code></pre>
+          </div>
+          <div class="card">
+            <h3 class="card-title">{t(lang, "tasks.step3.h")}</h3>
+            <p class="small muted">{t(lang, "tasks.step3.p")}</p>
+            <div class="code-header mt-1">
+              <span class="mono-label">formalchem</span>
+              <button type="button" class="btn btn-copy" data-copy-target="cmd-worker-claim" data-copied-label={copiedLabel}>
+                {copyLabel}
+              </button>
+            </div>
+            <pre class="code-block"><code id="cmd-worker-claim">{WORKER_CLAIM}</code></pre>
+          </div>
+          <div class="card">
+            <h3 class="card-title">{t(lang, "tasks.step4.h")}</h3>
+            <p class="small muted">{t(lang, "tasks.step4.p")}</p>
+            <div class="code-header mt-1">
+              <span class="mono-label">formalchem</span>
+              <button type="button" class="btn btn-copy" data-copy-target="cmd-worker-lifecycle" data-copied-label={copiedLabel}>
+                {copyLabel}
+              </button>
+            </div>
+            <pre class="code-block"><code id="cmd-worker-lifecycle">{WORKER_LIFECYCLE}</code></pre>
+          </div>
         </div>
-        <pre class="code-block"><code id="cmd-worker-install">{WORKER_INSTALL}</code></pre>
+
+        <div class="card mt-2">
+          <h3 class="card-title">{t(lang, "tasks.baseline.h")}</h3>
+          <p class="small muted">{t(lang, "tasks.baseline.p")}</p>
+          <div class="code-header mt-1">
+            <span class="mono-label">FormalChem</span>
+            <button type="button" class="btn btn-copy" data-copy-target="cmd-baseline" data-copied-label={copiedLabel}>
+              {copyLabel}
+            </button>
+          </div>
+          <pre class="code-block"><code id="cmd-baseline">{BASELINE_COMMANDS}</code></pre>
+        </div>
       </div>
-      <div class="card">
-        <h3 class="card-title">{t(lang, "tasks.step2.h")}</h3>
-        <p class="small muted">{t(lang, "tasks.step2.p")}</p>
-        <div class="code-header mt-1">
-          <span class="mono-label">formalchem</span>
-          <button type="button" class="btn btn-copy" data-copy-target="cmd-worker-inspect" data-copied-label={copiedLabel}>
-            {copyLabel}
-          </button>
+
+      <div class="guide-side">
+        <div class="card" id="agent">
+          <h3 class="card-title">{t(lang, "tasks.agent.title")}</h3>
+          <p class="small muted">
+            {lang === "zh" ? t(lang, "tasks.agent.zhNote") : t(lang, "tasks.agent.enNote")}
+          </p>
+          <details class="disclosure mt-1">
+            <summary>{t(lang, "tasks.agent.summary")}</summary>
+            <div class="code-header mt-2">
+              <span class="mono-label">{t(lang, "tasks.agent.promptLabel")}</span>
+              <button
+                type="button"
+                class="btn btn-copy"
+                data-copy-target="agent-prompt"
+                data-copied-label={t(lang, "tasks.agent.copied")}
+              >
+                {t(lang, "tasks.agent.copy")}
+              </button>
+            </div>
+            <pre class="code-block"><code id="agent-prompt">{AGENT_PROMPT}</code></pre>
+          </details>
         </div>
-        <pre class="code-block"><code id="cmd-worker-inspect">{WORKER_INSPECT}</code></pre>
-      </div>
-      <div class="card">
-        <h3 class="card-title">{t(lang, "tasks.step3.h")}</h3>
-        <p class="small muted">{t(lang, "tasks.step3.p")}</p>
-        <div class="code-header mt-1">
-          <span class="mono-label">formalchem</span>
-          <button type="button" class="btn btn-copy" data-copy-target="cmd-worker-claim" data-copied-label={copiedLabel}>
-            {copyLabel}
-          </button>
+
+        <div class="card">
+          <h3 class="card-title">{t(lang, "tasks.links.label")}</h3>
+          <ul class="link-list link-list-stack">
+            <li><a href={coordinationUrl} target="_blank" rel="noopener noreferrer">{t(lang, "tasks.links.coordination")} ↗</a></li>
+            <li><a href={workerUrl} target="_blank" rel="noopener noreferrer">{t(lang, "tasks.links.worker")} ↗</a></li>
+            {gettingStarted && (
+              <li><a href={gettingStarted} target="_blank" rel="noopener noreferrer">{t(lang, "tasks.links.gettingStarted")} ↗</a></li>
+            )}
+            {contributing && (
+              <li><a href={contributing} target="_blank" rel="noopener noreferrer">{t(lang, "tasks.links.contributing")} ↗</a></li>
+            )}
+            {aiPolicy && (
+              <li><a href={aiPolicy} target="_blank" rel="noopener noreferrer">{t(lang, "tasks.links.aiPolicy")} ↗</a></li>
+            )}
+          </ul>
         </div>
-        <pre class="code-block"><code id="cmd-worker-claim">{WORKER_CLAIM}</code></pre>
-      </div>
-      <div class="card">
-        <h3 class="card-title">{t(lang, "tasks.step4.h")}</h3>
-        <p class="small muted">{t(lang, "tasks.step4.p")}</p>
-        <div class="code-header mt-1">
-          <span class="mono-label">formalchem</span>
-          <button type="button" class="btn btn-copy" data-copy-target="cmd-worker-lifecycle" data-copied-label={copiedLabel}>
-            {copyLabel}
-          </button>
-        </div>
-        <pre class="code-block"><code id="cmd-worker-lifecycle">{WORKER_LIFECYCLE}</code></pre>
       </div>
     </div>
-
-    <div class="card mt-3">
-      <h3 class="card-title">{t(lang, "tasks.baseline.h")}</h3>
-      <p class="small muted">{t(lang, "tasks.baseline.p")}</p>
-      <div class="code-header mt-1">
-        <span class="mono-label">FormalChem</span>
-        <button type="button" class="btn btn-copy" data-copy-target="cmd-baseline" data-copied-label={copiedLabel}>
-          {copyLabel}
-        </button>
-      </div>
-      <pre class="code-block"><code id="cmd-baseline">{BASELINE_COMMANDS}</code></pre>
-    </div>
-
-    <div class="mt-2">
-      <span class="mono-label">{t(lang, "tasks.links.label")}</span>
-      <ul class="link-list mt-1">
-        <li><a href={coordinationUrl} target="_blank" rel="noopener noreferrer">{t(lang, "tasks.links.coordination")} ↗</a></li>
-        <li><a href={workerUrl} target="_blank" rel="noopener noreferrer">{t(lang, "tasks.links.worker")} ↗</a></li>
-        {gettingStarted && (
-          <li><a href={gettingStarted} target="_blank" rel="noopener noreferrer">{t(lang, "tasks.links.gettingStarted")} ↗</a></li>
-        )}
-        {contributing && (
-          <li><a href={contributing} target="_blank" rel="noopener noreferrer">{t(lang, "tasks.links.contributing")} ↗</a></li>
-        )}
-        {aiPolicy && (
-          <li><a href={aiPolicy} target="_blank" rel="noopener noreferrer">{t(lang, "tasks.links.aiPolicy")} ↗</a></li>
-        )}
-      </ul>
-    </div>
-  </section>
-
-  <section class="wrap section" id="agent">
-    <p class="section-label">{t(lang, "tasks.agent.summary")}</p>
-    <details class="disclosure">
-      <summary>{t(lang, "tasks.agent.summary")}</summary>
-      <p class="details-body small">
-        {lang === "zh" ? t(lang, "tasks.agent.zhNote") : t(lang, "tasks.agent.enNote")}
-      </p>
-      <div class="code-header mt-2">
-        <span class="mono-label">{t(lang, "tasks.agent.promptLabel")}</span>
-        <button
-          type="button"
-          class="btn btn-copy"
-          data-copy-target="agent-prompt"
-          data-copied-label={t(lang, "tasks.agent.copied")}
-        >
-          {t(lang, "tasks.agent.copy")}
-        </button>
-      </div>
-      <pre class="code-block"><code id="agent-prompt">{AGENT_PROMPT}</code></pre>
-    </details>
   </section>
 
   <script is:inline>
     (function () {
       var board = document.querySelector("[data-task-board]");
       if (!board) return;
-      var domainSel = board.querySelector("#task-domain");
-      var difficultySel = board.querySelector("#task-difficulty");
-      var categorySel = board.querySelector("#task-category");
       var cards = Array.prototype.slice.call(board.querySelectorAll("[data-task-card]"));
+      var search = board.querySelector("[data-task-search]");
       var count = board.querySelector("[data-task-count]");
       var empty = board.querySelector("[data-task-empty]");
-      if (!domainSel || !difficultySel || !categorySel || !count) return;
-      var template = count.getAttribute("data-template") || "Showing __SHOWN__ of __TOTAL__ tasks";
+      if (!count) return;
+
+      var state = { q: "", category: "all", difficulty: "all", domain: "all" };
+      var total = cards.length;
+      var isZh = document.documentElement.lang.indexOf("zh") === 0;
+      var template = isZh ? "显示 {shown} / {total} 条任务" : "Showing {shown} of {total} tasks";
+
+      function setPills(attr, value) {
+        var pills = board.querySelectorAll("[" + attr + "]");
+        Array.prototype.forEach.call(pills, function (pill) {
+          var active = pill.getAttribute(attr) === value;
+          pill.classList.toggle("is-active", active);
+          pill.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      }
 
       function apply() {
-        var domain = domainSel.value;
-        var difficulty = difficultySel.value;
-        var category = categorySel.value;
         var shown = 0;
+        var q = state.q.trim().toLowerCase();
         cards.forEach(function (card) {
-          var matchDomain = domain === "all" || card.getAttribute("data-domain") === domain;
+          var matchCategory =
+            state.category === "all" ||
+            (card.getAttribute("data-categories") || "").split(",").indexOf(state.category) !== -1;
           var matchDifficulty =
-            difficulty === "all" || card.getAttribute("data-difficulty") === difficulty;
-          var rawCats = card.getAttribute("data-categories") || "";
-          var cats = rawCats ? rawCats.split(",") : [];
-          var matchCategory = category === "all" || cats.indexOf(category) !== -1;
-          var visible = matchDomain && matchDifficulty && matchCategory;
+            state.difficulty === "all" || card.getAttribute("data-difficulty") === state.difficulty;
+          var matchDomain =
+            state.domain === "all" || card.getAttribute("data-domain") === state.domain;
+          var matchQuery = !q || (card.getAttribute("data-search") || "").indexOf(q) !== -1;
+          var visible = matchCategory && matchDifficulty && matchDomain && matchQuery;
           card.hidden = !visible;
           if (visible) shown += 1;
         });
         count.textContent = template
-          .split("__SHOWN__")
+          .split("{shown}")
           .join(String(shown))
-          .split("__TOTAL__")
-          .join(String(cards.length));
+          .split("{total}")
+          .join(String(total));
         if (empty) empty.hidden = shown !== 0;
       }
 
-      [domainSel, difficultySel, categorySel].forEach(function (sel) {
-        sel.addEventListener("change", apply);
-      });
+      if (search) {
+        search.addEventListener("input", function () {
+          state.q = search.value || "";
+          apply();
+        });
+      }
+
+      function bind(attr, key) {
+        var pills = board.querySelectorAll("[" + attr + "]");
+        Array.prototype.forEach.call(pills, function (pill) {
+          pill.addEventListener("click", function () {
+            state[key] = pill.getAttribute(attr) || "all";
+            setPills(attr, state[key]);
+            apply();
+          });
+        });
+      }
+      bind("data-filter-category", "category");
+      bind("data-filter-difficulty", "difficulty");
+      bind("data-filter-domain", "domain");
+
+      function openFromHash() {
+        var hash = (window.location.hash || "").slice(1);
+        if (!hash) return;
+        var target = document.getElementById(hash);
+        if (!target || !target.hasAttribute("data-task-card")) return;
+        target.hidden = false;
+        var details = target.querySelector("details.task-details");
+        if (details) details.open = true;
+        target.scrollIntoView({ block: "start" });
+      }
+      window.addEventListener("hashchange", openFromHash);
       apply();
+      openFromHash();
     })();
   </script>
 </BaseLayout>
