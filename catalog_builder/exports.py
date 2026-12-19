@@ -111,10 +111,15 @@ def write_indexes(directory: Path, catalog: dict, texts: dict[str, dict]) -> Non
     for entry in catalog["entries"]:
         blocks = entry["declarations"]
         audit = entry.get("semantic_audit") or {}
+        caveats = list(dict.fromkeys(
+            c.strip()
+            for c in [*(entry.get("caveats") or []), *(audit.get("caveats") or [])]
+            if isinstance(c, str) and c.strip()
+        ))
         row = {key: entry.get(key) for key in _INDEX_FIELDS}
         row.update(
             audit_verdict=audit.get("verdict"),
-            audit_caveats_count=len(audit.get("caveats") or []),
+            audit_caveats_count=len(caveats),
             audit_schema_version=audit.get("audit_schema_version"),
             audit_commit=audit.get("audited_commit"),
             paper_pdf=entry.get("paper_pdf_url") or entry.get("in_tree_pdf_url"),

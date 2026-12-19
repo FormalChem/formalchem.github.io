@@ -168,8 +168,16 @@ const hasOverviewProse = Boolean(entry.rationale || entry.notes)
                   <li set:html={renderRichMathText(caveat)} />
                 ))}
               </ul>
-            ) : (
+            ) : faithful ? (
               <p class="small muted">{t(lang, "entry.overview.noCaveats")}</p>
+            ) : (
+              <p class="small muted">
+                {t(lang, "entry.overview.caveatsInRegistry")}
+                {" "}
+                <a href={auditRegistry} target="_blank" rel="noopener noreferrer">
+                  {t(lang, "entry.overview.auditLedgerLink")} ↗
+                </a>
+              </p>
             )
           }
         </div>

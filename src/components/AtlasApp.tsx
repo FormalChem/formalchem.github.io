@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { entryPath, withBase } from "../lib/paths"
+import { entryPath, localePath, withBase } from "../lib/paths"
 import { taskSummary } from "../lib/taskTranslations"
 import type { Lang } from "../lib/types"
 import { hitTestAt } from "./atlas/hitTest"
@@ -47,6 +47,7 @@ type ListItem =
   | { key: string; kind: "paper"; paper: AtlasPaper }
   | { key: string; kind: "conjecture"; conjecture: AtlasConjecture }
   | { key: string; kind: "task"; task: AtlasTask }
+  | { key: string; kind: "planet"; node: AtlasNode; fqn: string }
 
 type CollectionFilter = "all" | "chemlib" | "formalchem" | "papers" | "conjectures" | "tasks"
 type ShowFilter = "all" | "faithful" | "caveats" | "pdf" | "l3" | "pinned"
@@ -187,6 +188,7 @@ export default function AtlasApp({ lang, base }: { lang: Lang; base: string }) {
   const [selected, setSelected] = useState<Selection | null>(null)
   const [lastSelected, setLastSelected] = useState<Selection | null>(null)
   const [sidebarOpen, setSidebarOpen] = useState(true)
+  const [isMobile, setIsMobile] = useState(false)
   const [query, setQuery] = useState("")
   const [viewMode, setViewMode] = useState<ViewMode>("subjects")
   const [collection, setCollection] = useState<CollectionFilter>("all")
@@ -367,9 +369,14 @@ export default function AtlasApp({ lang, base }: { lang: Lang; base: string }) {
     return () => mq.removeEventListener?.("change", update)
   }, [])
 
-  // Mobile default: sidebar collapsed.
+  // Mobile viewport tracking (sidebar defaults collapsed, mutually exclusive with drawer).
   useEffect(() => {
-    if (window.matchMedia(MOBILE_QUERY).matches) setSidebarOpen(false)
+    const mq = window.matchMedia(MOBILE_QUERY)
+    const update = () => setIsMobile(mq.matches)
+    update()
+    if (mq.matches) setSidebarOpen(false)
+    mq.addEventListener?.("change", update)
+    return () => mq.removeEventListener?.("change", update)
   }, [])
 
   // Header height so the atlas fills the viewport below the shared site header.
@@ -481,7 +488,12 @@ export default function AtlasApp({ lang, base }: { lang: Lang; base: string }) {
       hoverRef.current = null
       selectedRef.current = sel
       setSelected(sel)
-      if (sel) setLastSelected(sel)
+      if (sel) {
+        setLastSelected(sel)
+        if (typeof window !== "undefined" && window.matchMedia(MOBILE_QUERY).matches) {
+          setSidebarOpen(false)
+        }
+      }
       writeHash(sel, push)
       const m = modelRef.current
       if (!m || !fly) return
@@ -1104,6 +1116,15 @@ export default function AtlasApp({ lang, base }: { lang: Lang; base: string }) {
         } else if (key.startsWith("task:")) {
           const ti = model.taskById.get(key.slice(5))
           if (ti !== undefined) out.push({ key, kind: "task", task: model.data.tasks[ti] })
+        } else if (key.startsWith("planet:")) {
+          const rest = key.slice(7)
+          const colon = rest.indexOf(":")
+          if (colon > 0) {
+            const nodeId = rest.slice(0, colon)
+            const fqn = rest.slice(colon + 1)
+            const n = nodes[model.nodeById.get(nodeId) ?? -1]
+            if (n && fqn) out.push({ key, kind: "planet", node: n, fqn })
+          }
         }
       }
       return out
@@ -1585,6 +1606,16 @@ export default function AtlasApp({ lang, base }: { lang: Lang; base: string }) {
         pinKey: `conjecture:${c.id}`,
       }
     }
+    if (item.kind === "planet") {
+      const n = item.node
+      const shortName = item.fqn.split(".").pop() ?? item.fqn
+      return {
+        title: shortName,
+        sub: `${at(lang, "kind.planet")} · ${nodeTitle(lang, n)} · ${domainName(model, lang, n.domain)}`,
+        selection: { type: "planet", id: n.id, fqn: item.fqn } as Selection,
+        pinKey: `planet:${n.id}:${item.fqn}`,
+      }
+    }
     const t = item.task
     return {
       title: taskTitleFor(lang, t),
@@ -1624,7 +1655,7 @@ export default function AtlasApp({ lang, base }: { lang: Lang; base: string }) {
   // Drawer content
   // ------------------------------------------------------------------
   const drawerSel = selected ?? lastSelected
-  const drawerOpen = selected !== null
+  const drawerOpen = selected !== null && !(isMobile && sidebarOpen)
 
   const renderNeighborChips = (indices: number[], dir: "up" | "down") => {
     if (indices.length === 0) {
@@ -1855,9 +1886,20 @@ export default function AtlasApp({ lang, base }: { lang: Lang; base: string }) {
                   {at(lang, "drawer.paperDerivation")} ↗
                 </a>
               )}
-              <a href={withBase(entryPath(lang, p.entry_id), base)}>
-                {at(lang, "drawer.entryPage")} ↗
-              </a>
+              {model.nodeById.has(p.entry_id) ? (
+                <a href={withBase(entryPath(lang, p.entry_id), base)}>
+                  {at(lang, "drawer.entryPage")} ↗
+                </a>
+              ) : (
+                <a
+                  href={withBase(
+                    `${localePath(lang, "research/")}#paper-${encodeURIComponent(p.entry_id)}`,
+                    base,
+                  )}
+                >
+                  {at(lang, "drawer.researchArchive")} ↗
+                </a>
+              )}
             </div>
           </div>
           <div className="atlas-drawer-section">
@@ -1982,11 +2024,20 @@ export default function AtlasApp({ lang, base }: { lang: Lang; base: string }) {
           <div className="atlas-link-row">
             {task.issue_url && (
               <a href={task.issue_url} target="_blank" rel="noopener noreferrer">
-                {at(lang, "drawer.openIssue", { n: task.issue_number ?? "" })} ↗
+                {at(lang, "drawer.claimTask", { n: task.issue_number ?? "" })} ↗
               </a>
             )}
-            <a href="https://github.com/FormalChem/FormalChem-Research" target="_blank" rel="noopener noreferrer">
-              {at(lang, "drawer.claim")} ↗
+            <button
+              type="button"
+              className="atlas-action-btn"
+              onClick={() => copyWithFeedback(`formalchem claim acquire ${task.id}`, `claim:${task.id}`)}
+            >
+              {copiedField === `claim:${task.id}`
+                ? at(lang, "dialog.reader.copied")
+                : `${at(lang, "drawer.copyClaimCmd")}: formalchem claim acquire ${task.id}`}
+            </button>
+            <a href={withBase(localePath(lang, "tasks/"), base)}>
+              {at(lang, "drawer.taskBoard")} ↗
             </a>
           </div>
         </>
@@ -2959,13 +3010,21 @@ export default function AtlasApp({ lang, base }: { lang: Lang; base: string }) {
                   <section className="atlas-dialog-section">
                     <h3>{at(lang, "dialog.reader.caveats", { n: node.caveats_count })}</h3>
                     {node.caveats_count === 0 ? (
-                      <p className="atlas-muted small">{at(lang, "dialog.reader.noCaveats")}</p>
+                      <p className="atlas-muted small">
+                        {node.verdict === "verified_faithful"
+                          ? at(lang, "dialog.reader.noCaveats")
+                          : at(lang, "dialog.reader.caveatsInRegistry")}
+                      </p>
                     ) : caveatStatus === "loading" || caveatStatus === "idle" ? (
                       <p className="atlas-muted small">{at(lang, "dialog.reader.caveatsLoading")}</p>
                     ) : caveatStatus === "error" ? (
                       <p className="atlas-muted small">{at(lang, "dialog.reader.caveatsError")}</p>
                     ) : caveats.length === 0 ? (
-                      <p className="atlas-muted small">{at(lang, "dialog.reader.noCaveats")}</p>
+                      <p className="atlas-muted small">
+                        {node.verdict === "verified_faithful"
+                          ? at(lang, "dialog.reader.noCaveats")
+                          : at(lang, "dialog.reader.caveatsInRegistry")}
+                      </p>
                     ) : (
                       <ul className="atlas-caveat-list">
                         {caveats.map((c, idx) => (

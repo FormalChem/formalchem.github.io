@@ -12,7 +12,8 @@ semantic review browser, the growth chart, and the Chemistry Atlas.
   tasks, verification, examples, review, growth, worker CLI, propose, news,
   atlas, and about pages, in English (`/…`) and Chinese (`/zh/…`).
   Interactive filtering on the research, task, and examples pages uses small
-  inline scripts, so those pages ship no React runtime.
+  inline scripts rather than page-specific React islands (the shared layout
+  mounts only the lazy `GlobalSearch` `client:idle` island).
 - **Four-group navigation** — `Header.astro` provides Library, Research,
   Contribute, and Project dropdown groups (click, hover, `Esc`, keyboard Tab;
   collapsible mobile drawer), keeping the `⌘K` search trigger, EN/中 locale

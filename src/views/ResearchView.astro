@@ -143,7 +143,7 @@ const archiveCountTemplate = t(lang, "research.archive.count", {
             const doiHref =
               paper.paper_doi_url ?? (paper.paper_doi ? `https://doi.org/${paper.paper_doi}` : undefined)
             return (
-              <article class="paper-card">
+              <article class="paper-card" id={`paper-${paper.id}`}>
                 <div class="badge-row">
                   <span class="badge badge-accent">{domainLabel(lang, paper.domain)}</span>
                   <span class="badge">{paper.id}</span>
@@ -386,7 +386,7 @@ const archiveCountTemplate = t(lang, "research.archive.count", {
                     ? (entry.suite_readme_zh_url ?? entry.suite_readme_url)
                     : (entry.suite_readme_url ?? entry.suite_readme_zh_url)
                 return (
-                  <tr data-archive-row data-kind={entry.kind} data-status={entry.status}>
+                  <tr id={`archive-${entry.id}`} data-archive-row data-kind={entry.kind} data-status={entry.status}>
                     <td class="id-cell">{entry.id}</td>
                     <td class="title-cell">
                       {entry.url ? (
@@ -464,9 +464,25 @@ const archiveCountTemplate = t(lang, "research.archive.count", {
       });
 
       function fromHash() {
-        var hash = (window.location.hash || "").slice(1);
+        var raw = (window.location.hash || "").slice(1);
+        var hash = raw;
+        try {
+          hash = decodeURIComponent(raw);
+        } catch (e) {}
         if (hash === "papers" || hash === "conjectures" || hash === "archive") {
           activateTab(hash, false);
+          return;
+        }
+        if (hash.indexOf("paper-") === 0) {
+          activateTab("papers", false);
+          var paperEl = document.getElementById(hash);
+          if (paperEl && paperEl.scrollIntoView) paperEl.scrollIntoView({ block: "nearest" });
+          return;
+        }
+        if (hash.indexOf("archive-") === 0) {
+          activateTab("archive", false);
+          var archiveEl = document.getElementById(hash);
+          if (archiveEl && archiveEl.scrollIntoView) archiveEl.scrollIntoView({ block: "nearest" });
         }
       }
       window.addEventListener("hashchange", fromHash);

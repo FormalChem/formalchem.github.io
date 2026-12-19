@@ -37,8 +37,8 @@ const inspectCmd = `formalchem doctor
 formalchem status`
 
 const claimCmd = `formalchem claim acquire TASK-01
-# or claim by GitHub Issue number:
-formalchem claim acquire #${firstIssue} --note "finite-basis ensemble domain"`
+# or claim by GitHub Issue number (quote '#${firstIssue}' or pass ${firstIssue}):
+formalchem claim acquire '#${firstIssue}' --note "finite-basis ensemble domain"`
 
 const proofCmd = `# after editing the Lean module and registering it in formalization.yaml
 bash scripts/build_all.sh
@@ -53,7 +53,7 @@ formalchem review 123
 formalchem review 123 --reviewer-command "my-reviewer --json" --post`
 
 const releaseCmd = `formalchem claim release TASK-01
-# or: formalchem claim release #${firstIssue}`
+# or: formalchem claim release '#${firstIssue}'`
 
 const workCmd = `formalchem work --target TASK-01 --worker-command "my-agent"
 # plan the claim and acceptance command without posting or executing:

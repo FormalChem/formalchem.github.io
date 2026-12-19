@@ -79,6 +79,11 @@ def _decls(entry: dict) -> list[dict]:
     return [{"m": prefix, "n": names} for prefix, names in groups.items()]
 
 
+def _entry_caveats(entry: dict, audit: dict) -> list[str]:
+    merged = [*(entry.get("caveats") or []), *(audit.get("caveats") or [])]
+    return list(dict.fromkeys(c.strip() for c in merged if isinstance(c, str) and c.strip()))
+
+
 def review_index(entries: list[dict], summary: dict, source: Path) -> dict:
     queue = {}
     if "expert_review" in summary:
@@ -100,7 +105,7 @@ def review_index(entries: list[dict], summary: dict, source: Path) -> dict:
             "verdict": audit.get("verdict"), "schema_version": audit.get("audit_schema_version"),
             "audited_commit": audit.get("audited_commit"),
             "audit_url": report.get("url"), "audit_zh_url": report.get("zh_url"),
-            "caveats": audit.get("caveats") or [],
+            "caveats": _entry_caveats(entry, audit),
             "expert_queued": status == "queued", "expert_status": status,
         })
     return {"summary": {k: summary[k] for k in ("semantic_audit", "expert_review") if k in summary},

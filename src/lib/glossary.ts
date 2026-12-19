@@ -338,6 +338,9 @@ const en: Copy = {
   "entry.overview.title": "Plain-language overview",
   "entry.overview.premises": "Physical assumptions & caveats",
   "entry.overview.noCaveats": "No additional caveats recorded.",
+  "entry.overview.caveatsInRegistry":
+    "Verdict is verified with caveats; see the upstream semantic audit ledger for the recorded applicability notes.",
+  "entry.overview.auditLedgerLink": "Open audit ledger",
   "entry.overview.modelNotes": "Model notes",
   "entry.overview.fallback": "{title} — {n} kernel-verified theorems in {domain}.",
   "entry.audit.details": "Semantic audit record (technical details)",
@@ -935,6 +938,9 @@ const zh: Copy = {
   "entry.overview.title": "人话导读",
   "entry.overview.premises": "物理前提与注意事项",
   "entry.overview.noCaveats": "未记录额外注意事项。",
+  "entry.overview.caveatsInRegistry":
+    "审计结论为「附注意事项」；具体适用边界请查阅上游语义审计台账。",
+  "entry.overview.auditLedgerLink": "查看审计台账",
   "entry.overview.modelNotes": "模型说明",
   "entry.overview.fallback": "「{title}」——归属{domain}的 {n} 条已核验定理。",
   "entry.audit.details": "语义审计记录（技术细节）",

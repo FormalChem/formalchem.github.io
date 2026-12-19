@@ -66,6 +66,9 @@ const COPY = {
     expand: "Show caveats and audit metadata",
     collapse: "Hide details",
     caveatsNone: "No caveats recorded — verified faithful.",
+    caveatsInRegistry:
+      "Verdict is verified with caveats; detailed applicability notes are recorded in the upstream semantic audit ledger.",
+    caveatsRegistryLink: "Open semantic audit ledger",
     caveatsTitle: "Recorded caveats and applicability boundaries (original wording)",
     expertBadge: "Expert queue",
     expertTip: "One of the 30 high-impact entries queued for independent human domain-expert sign-off.",
@@ -115,6 +118,9 @@ const COPY = {
     expand: "展开注意事项与审计元信息",
     collapse: "收起详情",
     caveatsNone: "未记录注意事项——忠实通过。",
+    caveatsInRegistry:
+      "审计结论为「附注意事项」；具体适用边界请查阅上游语义审计台账。",
+    caveatsRegistryLink: "查看语义审计台账",
     caveatsTitle: "已记录的注意事项与适用边界（原文）",
     expertBadge: "专家待审",
     expertTip: "30 条高影响力条目之一，等待独立的人类领域专家复核并签署结论。",
@@ -447,8 +453,20 @@ export default function ReviewBrowser({ lang, base, domains }: Props) {
                             <li key={index}>{caveat}</li>
                           ))}
                         </ul>
-                      ) : (
+                      ) : faithful ? (
                         <p className="small muted">{c.caveatsNone}</p>
+                      ) : (
+                        <p className="small muted">
+                          {c.caveatsInRegistry}
+                          {auditHref ? (
+                            <>
+                              {" "}
+                              <a href={auditHref} target="_blank" rel="noopener noreferrer">
+                                {c.caveatsRegistryLink} ↗
+                              </a>
+                            </>
+                          ) : null}
+                        </p>
                       )}
                     </div>
 

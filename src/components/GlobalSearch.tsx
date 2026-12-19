@@ -409,7 +409,10 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
           .join(" ")
           .toLowerCase()
         if (!needles.some((needle) => hay.includes(needle))) continue
-        const anchor = entry.kind === "paper" ? "#papers" : entry.kind === "conjecture" ? "#conjectures" : "#archive"
+        const anchor =
+          entry.kind === "paper"
+            ? `#paper-${encodeURIComponent(entry.id)}`
+            : `#archive-${encodeURIComponent(entry.id)}`
         out.push({
           key: `research-${entry.id}`,
           title: lang === "zh" ? (entry.title_zh || entry.title) : entry.title,

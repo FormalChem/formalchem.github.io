@@ -368,14 +368,23 @@ const activeGroup =
       }
       if (nav.classList.contains("is-open")) {
         nav.classList.remove("is-open");
-        if (toggle) toggle.setAttribute("aria-expanded", "false");
+        if (toggle) {
+          toggle.setAttribute("aria-expanded", "false");
+          if (!openGroups.length) toggle.focus();
+        }
       }
     });
 
     document.addEventListener("click", function (event) {
       var target = event.target;
       if (!target || !target.closest) return;
-      if (!nav.contains(target) && !(toggle && toggle.contains(target))) closeAll(null);
+      if (!nav.contains(target) && !(toggle && toggle.contains(target))) {
+        closeAll(null);
+        if (nav.classList.contains("is-open")) {
+          nav.classList.remove("is-open");
+          if (toggle) toggle.setAttribute("aria-expanded", "false");
+        }
+      }
     });
 
     if (toggle) {
