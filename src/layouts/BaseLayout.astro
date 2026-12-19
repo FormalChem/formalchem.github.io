@@ -1,0 +1,156 @@
+---
+import "../styles/global.css"
+import Header from "../components/Header.astro"
+import Footer from "../components/Footer.astro"
+import { currentBase, normalizePath, withBase } from "../lib/paths"
+import { t } from "../lib/glossary"
+import type { Lang } from "../lib/types"
+
+interface Props {
+  lang: Lang
+  /** Base-free path with trailing slash, e.g. "", "library/", "zh/library/". */
+  path: string
+  title: string
+  description: string
+  activeNav?: "library" | "research" | "tasks" | "verification" | "about"
+  noindex?: boolean
+}
+
+const { lang, path, title, description, activeNav, noindex = false } = Astro.props
+const base = currentBase()
+const site = Astro.site?.href ?? "https://formalchem.github.io/"
+
+const normalized = normalizePath(path)
+const bare = normalized.replace(/^zh\/?/, "")
+const enPath = bare
+const zhPath = bare ? `zh/${bare}` : "zh/"
+
+const canonical = new URL(withBase(normalized, base), site).href
+const enUrl = new URL(withBase(enPath, base), site).href
+const zhUrl = new URL(withBase(zhPath, base), site).href
+const htmlLang = lang === "zh" ? "zh-CN" : "en"
+---
+
+<!doctype html>
+<html lang={htmlLang} data-base={base}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="fc-base" content={base} />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12.5' fill='none' stroke='%230e4f45' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%230e4f45'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem("fc-theme");
+          if (t === "dark" || t === "light") {
+            document.documentElement.setAttribute("data-theme", t);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t(lang, "skip")}</a>
+    <Header lang={lang} path={normalized} activeNav={activeNav} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var btn = document.querySelector("[data-theme-toggle]");
+        function currentTheme() {
+          var explicit = root.getAttribute("data-theme");
+          if (explicit === "dark" || explicit === "light") return explicit;
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        }
+        if (btn) {
+          var sync = function () {
+            btn.setAttribute("aria-pressed", String(currentTheme() === "dark"));
+          };
+          btn.addEventListener("click", function () {
+            var next = currentTheme() === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try {
+              localStorage.setItem("fc-theme", next);
+            } catch (e) {}
+            sync();
+          });
+          sync();
+        }
+
+        function copyText(text) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(text);
+          }
+          return new Promise(function (resolve, reject) {
+            try {
+              var area = document.createElement("textarea");
+              area.value = text;
+              area.setAttribute("readonly", "");
+              area.style.position = "fixed";
+              area.style.opacity = "0";
+              document.body.appendChild(area);
+              area.select();
+              var ok = document.execCommand("copy");
+              document.body.removeChild(area);
+              if (ok) resolve();
+              else reject(new Error("copy failed"));
+            } catch (err) {
+              reject(err);
+            }
+          });
+        }
+
+        document.addEventListener("click", function (event) {
+          var target = event.target;
+          if (!target || !target.closest) return;
+          var trigger = target.closest("[data-copy], [data-copy-target]");
+          if (!trigger) return;
+          var text = trigger.getAttribute("data-copy") || "";
+          var ref = trigger.getAttribute("data-copy-target");
+          if (ref) {
+            var el = document.getElementById(ref);
+            if (el) text = el.textContent || "";
+          }
+          if (!text) return;
+          var original = trigger.getAttribute("data-label") || trigger.textContent || "";
+          var done = trigger.getAttribute("data-copied-label") || "Copied";
+          copyText(text).then(
+            function () {
+              trigger.textContent = done;
+              trigger.setAttribute("data-copied", "true");
+              window.setTimeout(function () {
+                trigger.textContent = original;
+                trigger.removeAttribute("data-copied");
+              }, 1600);
+            },
+            function () {
+              trigger.textContent = original;
+            }
+          );
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+---
+import EntryView from "../../../../../views/EntryView.astro"
+import { ENTRIES } from "../../../../../lib/site"
+
+interface Props {
+  entryId: string
+}
+
+export function getStaticPaths() {
+  return ENTRIES.map((e) => ({ params: { id: e.id }, props: { entryId: e.id } }))
+}
+
+const { entryId } = Astro.props
+---
+
+<EntryView lang="zh" entryId={entryId} />

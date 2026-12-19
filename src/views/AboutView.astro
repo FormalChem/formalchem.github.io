@@ -1,0 +1,198 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import { SITE, researchRepo } from "../lib/site"
+import { citationBibtex } from "../lib/bibtex"
+import { currentBase, localePath, withBase } from "../lib/paths"
+import { t } from "../lib/glossary"
+import type { Lang } from "../lib/types"
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const base = currentBase()
+const path = localePath(lang, "about/")
+const research = researchRepo()
+const citation = citationBibtex()
+const citationCff = SITE.community_docs.citation_url
+
+const repoRows = [
+  {
+    name: SITE.upstream_core.package_name,
+    role: t(lang, "about.repo.chemlib.role"),
+    state: t(lang, "about.repo.locked", {
+      rev: SITE.upstream_core.rev,
+      commit: SITE.upstream_core.commit,
+    }),
+    url: SITE.upstream_core.repo,
+  },
+  {
+    name: "FormalChem",
+    role: t(lang, "about.repo.formalchem.role"),
+    state: t(lang, "about.repo.platformCommit", { commit: SITE.source_commit }),
+    url: SITE.repo,
+  },
+  {
+    name: "FormalChem-Research",
+    role: t(lang, "about.repo.research.role"),
+    state: t(lang, "about.repo.researchCommit", { commit: research.commitShort }),
+    url: research.url,
+  },
+  {
+    name: "FormalChem-PDE",
+    role: t(lang, "about.repo.pde.role"),
+    state: t(lang, "about.repo.independent"),
+    url: "https://github.com/FormalChem/FormalChem-PDE",
+  },
+  {
+    name: "formalchem.github.io",
+    role: t(lang, "about.repo.portal.role"),
+    state: t(lang, "about.repo.static"),
+    url: "https://github.com/FormalChem/formalchem.github.io",
+  },
+]
+
+const dataFiles = [
+  { file: "library-summary.json", desc: t(lang, "about.data.library") },
+  { file: "research-catalog.json", desc: t(lang, "about.data.research") },
+  { file: "open-tasks.json", desc: t(lang, "about.data.tasks") },
+  { file: "growth.json", desc: t(lang, "about.data.growth") },
+]
+---
+
+<BaseLayout
+  lang={lang}
+  path={path}
+  title={t(lang, "about.meta.title")}
+  description={t(lang, "about.meta.description")}
+  activeNav="about"
+>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="section-label">{t(lang, "about.kicker")}</p>
+      <h1>{t(lang, "about.h1")}</h1>
+      <p class="lede">{t(lang, "about.lede")}</p>
+    </div>
+  </div>
+
+  <section class="wrap section" id="repositories">
+    <p class="section-label">{t(lang, "about.repos.kicker")}</p>
+    <div class="section-head">
+      <h2>{t(lang, "about.repos.h2")}</h2>
+      <p>{t(lang, "about.repos.p")}</p>
+    </div>
+    <div class="table-scroll">
+      <table class="data-table repo-table">
+        <thead>
+          <tr>
+            <th scope="col">{t(lang, "about.repos.col.repo")}</th>
+            <th scope="col">{t(lang, "about.repos.col.role")}</th>
+            <th scope="col">{t(lang, "about.repos.col.state")}</th>
+            <th scope="col">{t(lang, "about.repos.col.link")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            repoRows.map((row) => (
+              <tr>
+                <td class="repo-name">{row.name}</td>
+                <td>{row.role}</td>
+                <td><span class="badge">{row.state}</span></td>
+                <td>
+                  <a href={row.url} target="_blank" rel="noopener noreferrer">
+                    {t(lang, "about.repo.open")} ↗
+                  </a>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap section" id="citation">
+    <p class="section-label">{t(lang, "about.cite.kicker")}</p>
+    <div class="section-head">
+      <h2>{t(lang, "about.cite.h2")}</h2>
+      <p>{t(lang, "about.cite.p")}</p>
+    </div>
+    <div class="cite-card">
+      <div class="code-header">
+        <span class="mono-label">{t(lang, "entry.cite.bibtex")}</span>
+        <button
+          type="button"
+          class="btn btn-copy"
+          data-copy-target="citation-bibtex"
+          data-copied-label={t(lang, "about.cite.copied")}
+        >
+          {t(lang, "about.cite.copy")}
+        </button>
+      </div>
+      <pre class="code-block"><code id="citation-bibtex">{citation}</code></pre>
+      <div class="flex-wrap mt-2">
+        <span class="mono-label">{t(lang, "about.cite.anchor")}</span>
+        <code>#citation</code>
+        {citationCff && (
+          <a href={citationCff} target="_blank" rel="noopener noreferrer">
+            {t(lang, "about.cite.cff")} ↗
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="faq">
+    <p class="section-label">{t(lang, "about.faq.kicker")}</p>
+    <div class="section-head">
+      <h2>{t(lang, "about.faq.h2")}</h2>
+      <p>{t(lang, "about.faq.p")}</p>
+    </div>
+    <div class="faq-list">
+      {
+        [1, 2, 3, 4, 5].map((n) => (
+          <details open={n === 1}>
+            <summary>{t(lang, `faq.${n}.q`)}</summary>
+            <p class="faq-a">{t(lang, `faq.${n}.a`)}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap section" id="data">
+    <p class="section-label">{t(lang, "about.data.kicker")}</p>
+    <div class="section-head">
+      <h2>{t(lang, "about.data.h2")}</h2>
+      <p>{t(lang, "about.data.p")}</p>
+    </div>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">{t(lang, "about.data.col.file")}</th>
+            <th scope="col">{t(lang, "about.data.col.contents")}</th>
+            <th scope="col">{t(lang, "about.data.col.link")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            dataFiles.map((item) => (
+              <tr>
+                <td><code>data/{item.file}</code></td>
+                <td>{item.desc}</td>
+                <td>
+                  <a href={withBase(`data/${item.file}`, base)}>
+                    {t(lang, "about.data.download")} ↗
+                  </a>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted mt-2">{t(lang, "about.data.note")}</p>
+  </section>
+</BaseLayout>

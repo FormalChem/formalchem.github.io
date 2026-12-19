@@ -1,0 +1,16 @@
+---
+import DomainView from "../../../../views/DomainView.astro"
+import { DOMAINS } from "../../../../lib/site"
+
+interface Props {
+  domainName: string
+}
+
+export function getStaticPaths() {
+  return DOMAINS.map((d) => ({ params: { domain: d.name }, props: { domainName: d.name } }))
+}
+
+const { domainName } = Astro.props
+---
+
+<DomainView lang="zh" domainName={domainName} />

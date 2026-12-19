@@ -11,3 +11,4 @@ src/data/declaration-text.en.json
 src/data/declaration-text.zh.json
 public/data/
 src/data/site.json
+.astro/

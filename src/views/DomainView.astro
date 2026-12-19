@@ -1,0 +1,224 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import {
+  SITE,
+  domainByName,
+  domainScope,
+  domainStats,
+  entriesForDomain,
+  groupForDomain,
+} from "../lib/site"
+import { currentBase, domainPath, localePath, withBase } from "../lib/paths"
+import { t, groupLabel, verdictLabel, verdictShort, depthLabel, depthShort, repoLabel, statusLabel, kindLabel } from "../lib/glossary"
+import { formatNumber, formatPercent } from "../lib/format"
+import type { Lang } from "../lib/types"
+
+interface Props {
+  lang: Lang
+  domainName: string
+}
+
+const { lang, domainName } = Astro.props
+const domain = domainByName(domainName)
+if (!domain) throw new Error(`Unknown domain: ${domainName}`)
+const base = currentBase()
+const path = localePath(lang, `library/${domain.name}/`)
+const libraryHref = withBase(localePath(lang, "library/"), base)
+const homeHref = withBase(localePath(lang, ""), base)
+
+const label = lang === "zh" ? domain.label_zh : domain.label
+const scope = domainScope(lang, domain.name)
+const stats = domainStats(domain.name)
+const entries = entriesForDomain(domain.name).slice().sort((a, b) => a.id.localeCompare(b.id))
+const group = groupForDomain(domain.name)
+const siblings = group
+  ? group.members
+      .filter((name) => name !== domain.name)
+      .map((name) => domainByName(name))
+      .filter((d): d is NonNullable<typeof d> => Boolean(d))
+  : []
+
+const depthEntries = Object.entries(stats.depthCounts).filter(([, count]) => count > 0)
+const depthTotal = depthEntries.reduce((sum, [, count]) => sum + count, 0)
+---
+
+<BaseLayout
+  lang={lang}
+  path={path}
+  title={`${label} — ${t(lang, "library.h1")} — FormalChem`}
+  description={scope}
+  activeNav="library"
+>
+  <div class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label={lang === "zh" ? "面包屑导航" : "Breadcrumb"}>
+        <a href={homeHref}>{t(lang, "domain.breadcrumbHome")}</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href={libraryHref}>{t(lang, "domain.breadcrumbLibrary")}</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span aria-current="page">{label}</span>
+      </nav>
+      <p class="section-label">{t(lang, "domain.kicker", { name: domain.name })}</p>
+      <h1>{label}</h1>
+      <p class="lede">{scope}</p>
+      <div class="badge-row mt-2">
+        <span class="badge badge-accent">{domain.monogram}</span>
+        <span class="badge">{kindLabel(lang, domain.kind === "scientific" ? "core_library" : "core_library")}</span>
+        <span class={domain.state === "live" ? "badge badge-accent" : "badge badge-amber"}>
+          {statusLabel(lang, domain.state)}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap section">
+    <p class="section-label">{t(lang, "domain.overview")}</p>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">{t(lang, "domain.entriesCount")}</div>
+        <div class="kpi-value">{formatNumber(stats.entries)}</div>
+        <div class="kpi-sub">{formatNumber(stats.theorems)} {t(lang, "domain.theoremsCount").toLowerCase()}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">{t(lang, "domain.theoremsCount")}</div>
+        <div class="kpi-value">{formatNumber(stats.theorems)}</div>
+        <div class="kpi-sub">{formatNumber(stats.chemlib)} chemlib · {formatNumber(stats.formalchem)} FormalChem</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">{t(lang, "domain.chemlibCount")}</div>
+        <div class="kpi-value">{formatNumber(stats.chemlib)}</div>
+        <div class="kpi-sub">{SITE.upstream_core.package_name}@{SITE.upstream_core.rev}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">{t(lang, "domain.formalchemCount")}</div>
+        <div class="kpi-value">{formatNumber(stats.formalchem)}</div>
+        <div class="kpi-sub">{t(lang, "domain.depth")}: {formatNumber(depthTotal)}</div>
+      </div>
+    </div>
+
+    <div class="grid-2 mt-3">
+      <div class="card">
+        <h2 class="card-title">{t(lang, "domain.audit")}</h2>
+        <div class="badge-row">
+          <span class="badge badge-accent">
+            {verdictShort(lang, "verified_faithful")}: {formatNumber(stats.faithful)}
+          </span>
+          <span class="badge badge-amber">
+            {verdictShort(lang, "verified_with_caveats")}: {formatNumber(stats.caveats)}
+          </span>
+        </div>
+        <p class="small muted mt-1">
+          {formatPercent(stats.faithful, stats.entries)} {t(lang, "verdict.short.faithful")} · {formatPercent(stats.caveats, stats.entries)} {t(lang, "verdict.short.caveats")}
+        </p>
+      </div>
+      <div class="card">
+        <h2 class="card-title">{t(lang, "domain.depth")}</h2>
+        {
+          depthEntries.length > 0 ? (
+            <ul class="plain-list">
+              {depthEntries.map(([code, count]) => (
+                <li>
+                  <span class="mono">{code}</span> — {depthLabel(lang, {
+                    L0: "L0_mathematical_foundation",
+                    L1: "L1_constitutive",
+                    L2: "L2_reduced_derivation",
+                    L3: "L3_first_principles",
+                  }[code] ?? code)}
+                  <span class="muted small"> · {formatNumber(count)}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="muted small">
+              {lang === "zh"
+                ? "该域条目来自 chemlib 上游核心，不设本地推导深度分级。"
+                : "Entries in this domain come from the upstream chemlib core and carry no local derivation-depth level."}
+            </p>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="entries">
+    <p class="section-label">{t(lang, "domain.entriesTable", { n: entries.length })}</p>
+    {
+      entries.length === 0 ? (
+        <p class="muted">{t(lang, "domain.noEntries")}</p>
+      ) : (
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">{t(lang, "domain.col.id")}</th>
+                <th scope="col">{t(lang, "domain.col.title")}</th>
+                <th scope="col">{t(lang, "domain.col.repo")}</th>
+                <th scope="col" class="num">{t(lang, "domain.col.theorems")}</th>
+                <th scope="col">{t(lang, "domain.col.depth")}</th>
+                <th scope="col">{t(lang, "domain.col.audit")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                entries.map((entry) => {
+                  const entryHref = withBase(localePath(lang, `library/entry/${encodeURIComponent(entry.id)}/`), base)
+                  const title = lang === "zh" ? (entry.title_zh || entry.title) : entry.title
+                  const verdict = entry.semantic_audit?.verdict
+                  const faithful = verdict === "verified_faithful"
+                  return (
+                    <tr>
+                      <td class="id-cell">
+                        <a href={entryHref}>{entry.id}</a>
+                      </td>
+                      <td class="title-cell">
+                        <a href={entryHref}>{title}</a>
+                        {entry.primary_theorem ? (
+                          <span class="cell-sub">{entry.primary_theorem}</span>
+                        ) : null}
+                      </td>
+                      <td>
+                        <span class={entry.source_repo === "chemlib" ? "badge badge-accent" : "badge"}>
+                          {repoLabel(entry.source_repo)}
+                        </span>
+                      </td>
+                      <td class="num">{formatNumber(entry.theorems)}</td>
+                      <td title={entry.derivation_depth ? depthLabel(lang, entry.derivation_depth) : undefined}>
+                        {entry.derivation_depth ? depthShort(entry.derivation_depth) : "—"}
+                      </td>
+                      <td>
+                        <span
+                          class={faithful ? "badge badge-accent" : "badge badge-amber"}
+                          title={verdictLabel(lang, verdict)}
+                        >
+                          {verdictShort(lang, verdict)}
+                        </span>
+                      </td>
+                    </tr>
+                  )
+                })
+              }
+            </tbody>
+          </table>
+        </div>
+      )
+    }
+  </section>
+
+  <section class="wrap section">
+    <div class="flex-wrap">
+      <a href={libraryHref}>← {t(lang, "domain.backToLibrary")}</a>
+      {
+        group && siblings.length > 0 && (
+          <>
+            <span class="muted small">· {t(lang, "domain.groupMembers")} ({groupLabel(lang, group.id)}):</span>
+            {siblings.map((d) => (
+              <a href={withBase(domainPath(lang, d.name), base)}>
+                {lang === "zh" ? d.label_zh : d.label}
+              </a>
+            ))}
+          </>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

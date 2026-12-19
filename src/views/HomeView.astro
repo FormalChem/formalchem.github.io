@@ -1,0 +1,311 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import {
+  DOMAINS,
+  GROUPS,
+  SITE,
+  repoEntryCount,
+  repoTheoremCount,
+} from "../lib/site"
+import { currentBase, domainPath, withBase } from "../lib/paths"
+import { t, groupLabel, difficultyLabel } from "../lib/glossary"
+import { formatNumber } from "../lib/format"
+import type { Lang } from "../lib/types"
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const base = currentBase()
+const path = lang === "zh" ? "zh/" : ""
+const libraryHref = withBase(lang === "zh" ? "zh/library/" : "library/", base)
+const researchHref = withBase(lang === "zh" ? "zh/research/" : "research/", base)
+const tasksHref = withBase(lang === "zh" ? "zh/tasks/" : "tasks/", base)
+const verificationHref = withBase(lang === "zh" ? "zh/verification/" : "verification/", base)
+
+const entriesTotal = SITE.stats.entries
+const chemlibEntries = SITE.upstream_core.entries
+const formalchemEntries = repoEntryCount("formalchem")
+const theoremsTotal = SITE.stats.theorems
+const audit = SITE.semantic_audit
+const research = SITE.companion_repos.formalchem_research
+
+const infraDomains = DOMAINS.filter((d) => d.kind !== "scientific")
+
+const featuredExamples = SITE.examples.slice(0, 3)
+
+const scientificGroups = GROUPS.map((g) => ({
+  id: g.id,
+  domains: g.members
+    .map((name) => DOMAINS.find((d) => d.name === name))
+    .filter((d): d is NonNullable<typeof d> => Boolean(d && d.kind === "scientific")),
+})).filter((g) => g.domains.length > 0)
+
+const firstIssue = Math.min(
+  ...SITE.open_tasks.map((task) => task.issue_number ?? Number.POSITIVE_INFINITY),
+)
+const lastIssue = Math.max(
+  ...SITE.open_tasks.map((task) => task.issue_number ?? 0),
+)
+---
+
+<BaseLayout
+  lang={lang}
+  path={path}
+  title={t(lang, "home.meta.title")}
+  description={t(lang, "home.meta.description")}
+>
+  <section class="wrap hero">
+    <p class="section-label">{t(lang, "home.kicker")}</p>
+    <h1>{t(lang, "home.h1")}</h1>
+    <p class="lede">{t(lang, "home.lede")}</p>
+
+    <div class="snapshot-row" aria-label={lang === "zh" ? "快照元信息" : "Snapshot metadata"}>
+      <span>
+        <span class="snap-key">{t(lang, "home.snapshot.lean")}</span>{" "}
+        <span class="snap-val">{SITE.lean}</span>
+      </span>
+      <span>
+        <span class="snap-key">{t(lang, "home.snapshot.upstream")}</span>{" "}
+        <span class="snap-val">{SITE.upstream_core.package_name}@{SITE.upstream_core.rev} ({SITE.upstream_core.commit})</span>
+      </span>
+      <span>
+        <span class="snap-key">{t(lang, "home.snapshot.commit")}</span>{" "}
+        <span class="snap-val">{SITE.source_commit}</span>
+      </span>
+      <span>
+        <span class="snap-key">{t(lang, "home.snapshot.generated")}</span>{" "}
+        <span class="snap-val">{SITE.generated}</span>
+      </span>
+    </div>
+
+    <div class="hero-links">
+      <a href={libraryHref}>{t(lang, "home.browseLibrary")} →</a>
+      <a href={tasksHref}>{t(lang, "home.openTasks")} →</a>
+      <a href={verificationHref}>{t(lang, "nav.verification")} →</a>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">{t(lang, "home.metric.entries")}</div>
+        <div class="kpi-value">{formatNumber(entriesTotal)}</div>
+        <div class="kpi-sub">
+          {t(lang, "home.metric.entriesSub", {
+            chemlib: formatNumber(chemlibEntries),
+            formalchem: formatNumber(formalchemEntries),
+          })}
+        </div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">{t(lang, "home.metric.theorems")}</div>
+        <div class="kpi-value">{formatNumber(theoremsTotal)}</div>
+        <div class="kpi-sub">{t(lang, "home.metric.theoremsSub")}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">{t(lang, "home.metric.audit")}</div>
+        <div class="kpi-value">
+          {formatNumber(audit.entries_audited)}/{formatNumber(audit.catalog_total)}
+        </div>
+        <div class="kpi-sub">
+          {t(lang, "home.metric.auditSub", {
+            faithful: formatNumber(audit.verified_faithful),
+            caveats: formatNumber(audit.verified_with_caveats),
+            stale: formatNumber(audit.stale),
+          })}
+        </div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">{t(lang, "home.metric.axioms")}</div>
+        <div class="kpi-value">{formatNumber(SITE.stats.extra_axioms)}</div>
+        <div class="kpi-sub">{t(lang, "home.metric.axiomsSub")}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="stack">
+    <p class="section-label">{t(lang, "home.stack.kicker")}</p>
+    <div class="section-head">
+      <h2>{t(lang, "home.stack.h2")}</h2>
+    </div>
+    <div class="stack-list">
+      <div class="stack-item">
+        <a class="stack-name" href={SITE.upstream_core.repo} target="_blank" rel="noopener noreferrer">
+          {SITE.upstream_core.package_name}@{SITE.upstream_core.rev} ↗
+        </a>
+        <span class="stack-meta">commit {SITE.upstream_core.commit}</span>
+        <p class="stack-role">{t(lang, "home.stack.chemlib.role")}</p>
+        <span class="stack-stats">
+          {formatNumber(SITE.upstream_core.entries)} {t(lang, "home.stack.entries")} · {formatNumber(SITE.upstream_core.theorems)} {t(lang, "home.stack.theorems")}
+        </span>
+      </div>
+      <div class="stack-item">
+        <a class="stack-name" href={SITE.repo} target="_blank" rel="noopener noreferrer">FormalChem ↗</a>
+        <span class="stack-meta">commit {SITE.source_commit}</span>
+        <p class="stack-role">{t(lang, "home.stack.formalchem.role")}</p>
+        <span class="stack-stats">
+          {formatNumber(formalchemEntries)} {t(lang, "home.stack.entries")} · {formatNumber(repoTheoremCount("formalchem"))} {t(lang, "home.stack.theorems")}
+        </span>
+      </div>
+      <div class="stack-item">
+        <a class="stack-name" href={research.repo_url} target="_blank" rel="noopener noreferrer">
+          FormalChem-Research ↗
+        </a>
+        <span class="stack-meta">commit {research.commit_short}</span>
+        <p class="stack-role">{t(lang, "home.stack.research.role")}</p>
+        <span class="stack-stats">
+          {formatNumber(research.entries_count)} {t(lang, "home.stack.entries")} · {formatNumber(research.proved_count)} {t(lang, "status.proved")} + {formatNumber(research.statement_audited_count)} {t(lang, "status.statement_audited")}
+        </span>
+      </div>
+    </div>
+    <p class="stack-note">{t(lang, "home.stack.pde.note")}</p>
+  </section>
+
+  <section class="wrap section" id="activity">
+    <p class="section-label">{t(lang, "home.activity.kicker")}</p>
+    <div class="activity-grid">
+      <div>
+        <div class="section-head">
+          <h2>{t(lang, "home.conjectures.h2", { n: SITE.conjectures.length })}</h2>
+          <p>{t(lang, "home.conjectures.p")}</p>
+        </div>
+        <ul class="compact-list">
+          {
+            SITE.conjectures.map((c) => (
+              <li>
+                <a href={`${researchHref}#conjectures`}>
+                  {lang === "zh" ? (c.title_zh ?? c.title) : c.title}
+                </a>
+                <span class="compact-meta"> · {(c.domains?.length ? c.domains : [c.domain]).join(" / ")}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-1">
+          <a href={`${researchHref}#conjectures`}>{t(lang, "home.conjectures.more")} →</a>
+        </p>
+      </div>
+      <div>
+        <div class="section-head">
+          <h2>{t(lang, "home.tasks.h2", { n: SITE.open_tasks.length })}</h2>
+          <p>{t(lang, "home.tasks.p", { first: firstIssue, last: lastIssue })}</p>
+        </div>
+        <ul class="compact-list">
+          {
+            SITE.open_tasks.map((task) => (
+              <li>
+                <a href={`${tasksHref}#${task.id}`}>
+                  <span class="mono">{task.id}</span> · {task.title}
+                </a>
+                <span class="compact-meta">
+                  {" "}· {difficultyLabel(lang, task.difficulty)}
+                  {task.issue_number ? (
+                    <>
+                      {" "}· <a href={task.issue_url} target="_blank" rel="noopener noreferrer">#{task.issue_number}</a>
+                    </>
+                  ) : null}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-1">
+          <a href={tasksHref}>{t(lang, "home.tasks.more")} →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="domains">
+    <p class="section-label">{t(lang, "home.domains.kicker")}</p>
+    <div class="section-head">
+      <h2>{t(lang, "home.domains.h2")}</h2>
+      <p>{t(lang, "home.domains.p")}</p>
+    </div>
+    <div class="domain-groups">
+      {
+        scientificGroups.map((g) => (
+          <div class="domain-group">
+            <h3>{groupLabel(lang, g.id)}</h3>
+            <ul class="domain-rows">
+              {g.domains.map((d) => (
+                <li>
+                  <a class="domain-row" href={withBase(domainPath(lang, d.name), base)}>
+                    <span class="domain-mono">{d.monogram}</span>
+                    <span>
+                      <span class="domain-name">{lang === "zh" ? d.label_zh : d.label}</span>
+                      <span class="domain-scope">{lang === "zh" ? d.scope_zh : d.scope}</span>
+                    </span>
+                    <span class="domain-counts">
+                      {formatNumber(d.entries)} {t(lang, "home.domains.entries")}
+                      <br />
+                      {formatNumber(d.theorems)} {t(lang, "home.domains.theorems")}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+    <div class="infra-strip">
+      <span class="mono-label">{t(lang, "home.domains.infra")}</span>
+      {
+        infraDomains.map((d) => (
+          <a href={withBase(domainPath(lang, d.name), base)}>
+            {lang === "zh" ? d.label_zh : d.label}
+            {" "}({formatNumber(d.entries)} {t(lang, "home.domains.entries")}, {formatNumber(d.theorems)} {t(lang, "home.domains.theorems")})
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap section" id="examples">
+    <p class="section-label">{t(lang, "home.examples.kicker")}</p>
+    <div class="section-head">
+      <h2>{t(lang, "home.examples.h2")}</h2>
+      <p>{t(lang, "home.examples.p")}</p>
+    </div>
+    <div class="grid-3">
+      {
+        featuredExamples.map((ex, idx) => {
+          const codeId = `example-code-${idx}`
+          const title = lang === "zh" ? (ex.entry_title_zh ?? ex.entry_title) : ex.entry_title
+          const explain = lang === "zh" ? ex.zh : ex.en
+          return (
+            <article class="card example-card">
+              <div class="flex-wrap">
+                <span class="badge badge-accent">{ex.domain}</span>
+                <span class="mono-label">{t(lang, "home.examples.signatureLabel")}</span>
+              </div>
+              <div class="example-fqn">{ex.fqn}</div>
+              <div class="code-header">
+                <span class="mono-label">{ex.module}</span>
+                <button
+                  type="button"
+                  class="btn btn-copy"
+                  data-copy-target={codeId}
+                  data-copied-label={t(lang, "tasks.task.copied")}
+                >
+                  {t(lang, "tasks.task.copy")}
+                </button>
+              </div>
+              <pre class="code-block"><code id={codeId}>{ex.signature}</code></pre>
+              <p class="example-explain">{explain}</p>
+              <p class="small">
+                <span class="muted">{t(lang, "home.examples.entryLabel")}:</span> {title}
+              </p>
+              <p class="small">
+                <a href={ex.url} target="_blank" rel="noopener noreferrer">
+                  {t(lang, "home.examples.source", { line: ex.line })} ↗
+                </a>
+              </p>
+            </article>
+          )
+        })
+      }
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,39 @@
+---
+import HomeView from "../views/HomeView.astro"
+---
+
+<HomeView lang="en" />
+
+<script is:inline>
+  (function () {
+    try {
+      var root = document.documentElement;
+      var base = root.getAttribute("data-base") || "/";
+      if (!base.endsWith("/")) base += "/";
+      var params = new URLSearchParams(window.location.search);
+      var hash = (window.location.hash || "").toLowerCase();
+      var lang = (params.get("lang") || "").toLowerCase();
+      var isZh = lang === "zh" || lang === "zh-cn" || lang === "cn";
+      var anchors = {
+        "#catalog": "library/",
+        "#conjectures": "research/",
+        "#papers": "research/",
+        "#join": "tasks/",
+        "#rigor": "verification/",
+        "#ecosystem": "about/",
+        "#faq": "about/",
+        "#standards": "verification/",
+        "#growth": "verification/",
+        "#progress": "library/",
+        "#examples": "library/",
+      };
+      var target = anchors[hash];
+      if (isZh || target) {
+        var prefix = isZh ? "zh/" : "";
+        var destination = base + prefix + (target || "");
+        if (!isZh && !target) return;
+        window.location.replace(destination);
+      }
+    } catch (e) {}
+  })();
+</script>

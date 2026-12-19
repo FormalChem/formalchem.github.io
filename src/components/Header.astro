@@ -1,0 +1,91 @@
+---
+import { currentBase, normalizePath, withBase } from "../lib/paths"
+import { t } from "../lib/glossary"
+import type { Lang } from "../lib/types"
+
+interface Props {
+  lang: Lang
+  path: string
+  activeNav?: "library" | "research" | "tasks" | "verification" | "about"
+}
+
+const { lang, path, activeNav } = Astro.props
+const base = currentBase()
+const normalized = normalizePath(path)
+const bare = normalized.replace(/^zh\/?/, "")
+const enPath = bare
+const zhPath = bare ? `zh/${bare}` : "zh/"
+
+const homeHref = withBase(lang === "zh" ? "zh/" : "", base)
+const altHref = withBase(lang === "en" ? zhPath : enPath, base)
+const altLang = lang === "en" ? "zh-CN" : "en"
+const altLabel = lang === "en" ? "中文" : "English"
+
+const navItems = [
+  { key: "library", label: t(lang, "nav.library"), href: withBase(lang === "zh" ? "zh/library/" : "library/", base) },
+  { key: "research", label: t(lang, "nav.research"), href: withBase(lang === "zh" ? "zh/research/" : "research/", base) },
+  { key: "tasks", label: t(lang, "nav.tasks"), href: withBase(lang === "zh" ? "zh/tasks/" : "tasks/", base) },
+  { key: "verification", label: t(lang, "nav.verification"), href: withBase(lang === "zh" ? "zh/verification/" : "verification/", base) },
+  { key: "about", label: t(lang, "nav.about"), href: withBase(lang === "zh" ? "zh/about/" : "about/", base) },
+] as const
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href={homeHref}>
+      <span class="brand-name">FormalChem</span>
+      <span class="brand-tag">{t(lang, "brand.tagline")}</span>
+    </a>
+    <nav class="main-nav" aria-label={t(lang, "nav.main")}>
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            aria-current={activeNav === item.key ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="header-tools">
+      <a href="/chemlib/" title={t(lang, "footer.api")}>{t(lang, "nav.api")} ↗</a>
+      <a href="https://github.com/FormalChem" target="_blank" rel="noopener noreferrer">
+        {t(lang, "nav.github")} ↗
+      </a>
+      <span class="lang-switch" aria-label={t(lang, "lang.switchLabel")}>
+        {
+          lang === "en" ? (
+            <>
+              <span aria-current="true">EN</span>
+              <span aria-hidden="true">/</span>
+              <a href={altHref} hreflang={altLang} lang={altLang} title={altLabel}>中</a>
+            </>
+          ) : (
+            <>
+              <a href={altHref} hreflang={altLang} lang={altLang} title={altLabel}>EN</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="true">中</span>
+            </>
+          )
+        }
+      </span>
+      <button
+        class="theme-toggle"
+        type="button"
+        data-theme-toggle
+        aria-label={t(lang, "theme.toggle")}
+        title={t(lang, "theme.toggle")}
+        aria-pressed="false"
+      >
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
