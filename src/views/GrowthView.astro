@@ -106,12 +106,20 @@ const versionMilestones = [
       : "chemlib v0.12.0 adds FinsetEnsemble (28 theorems) and promotes LaSalle, HeatCapacityRelations, and VanDerWaals (57 theorems) 1:1, enabling FormalChem to deduplicate five modules in place and retire three promoted modules for a net reduction of 1,287 Lean lines with zero theorem loss; chemlib holds 3,007 theorems, and across both repositories there are 537 proved entries and 10,859 kernel-verified theorems.",
   },
   {
-    version: `chemlib ${SITE.upstream_core.rev}`,
-    href: `${SITE.upstream_core.repo}/tree/${SITE.upstream_core.rev}`,
+    version: "chemlib v0.13.0",
+    href: `${SITE.upstream_core.repo}/tree/v0.13.0`,
     title: zh ? "下游去重第二轮落地：五项高扇入基础模块晋升与零新增谐振子系综复用" : "Deduplication Wave 2: five high-fan-in promotions and zero-addition harmonic oscillator reuse",
     body: zh
-      ? `chemlib ${SITE.upstream_core.rev} 1:1 晋升 BrownianLangevin、NernstPlanck、ClausiusInequality、BendixsonDulac 与 LindemannFalloff（101 条定理），驱动 FormalChem 退役 5 个已晋升模块并切换 11 个下游消费方；同时在不新增 chemlib 代码的前提下，重构 EinsteinSolid、PlanckRadiation 与 MossbauerRecoilFreeFraction 直接复用既有 HarmonicOscillatorEnsemble，FormalChem 净删 1,564 行 Lean 代码（两轮累计净删 2,851 行，零定理丢失）。chemlib 共 ${formatNumber(SITE.upstream_core.theorems)} 条定理，双仓维持 ${formatNumber(SITE.stats.entries)} 个已证条目、${formatNumber(SITE.stats.theorems)} 条已验算定理，L0–L3 推导深度 ${formatNumber(SITE.stats.entries)}/${formatNumber(SITE.stats.entries)} 全覆盖。`
-      : `chemlib ${SITE.upstream_core.rev} promotes BrownianLangevin, NernstPlanck, ClausiusInequality, BendixsonDulac, and LindemannFalloff (101 theorems) 1:1, enabling FormalChem to retire all five modules and migrate 11 downstream consumers; with zero new chemlib lines, EinsteinSolid, PlanckRadiation, and MossbauerRecoilFreeFraction are refactored in place to reuse HarmonicOscillatorEnsemble, removing a net 1,564 Lean lines from FormalChem (2,851 cumulative across two rounds, zero theorem loss). chemlib holds ${formatNumber(SITE.upstream_core.theorems)} theorems, and across both repositories there are ${formatNumber(SITE.stats.entries)} proved entries and ${formatNumber(SITE.stats.theorems)} kernel-verified theorems, with L0–L3 derivation depth covering all ${formatNumber(SITE.stats.entries)} entries.`,
+      ? "chemlib v0.13.0 1:1 晋升 BrownianLangevin、NernstPlanck、ClausiusInequality、BendixsonDulac 与 LindemannFalloff（101 条定理），驱动 FormalChem 退役 5 个已晋升模块并切换 11 个下游消费方；同时在不新增 chemlib 代码的前提下，重构 EinsteinSolid、PlanckRadiation 与 MossbauerRecoilFreeFraction 直接复用既有 HarmonicOscillatorEnsemble，FormalChem 净删 1,564 行 Lean 代码（两轮累计净删 2,851 行，零定理丢失）。chemlib 共 3,108 条定理，双仓维持 537 个已证条目、10,859 条已验算定理。"
+      : "chemlib v0.13.0 promotes BrownianLangevin, NernstPlanck, ClausiusInequality, BendixsonDulac, and LindemannFalloff (101 theorems) 1:1, enabling FormalChem to retire all five modules and migrate 11 downstream consumers; with zero new chemlib lines, EinsteinSolid, PlanckRadiation, and MossbauerRecoilFreeFraction are refactored in place to reuse HarmonicOscillatorEnsemble, removing a net 1,564 Lean lines from FormalChem (2,851 cumulative across two rounds, zero theorem loss). chemlib holds 3,108 theorems, and across both repositories there are 537 proved entries and 10,859 kernel-verified theorems.",
+  },
+  {
+    version: `chemlib ${SITE.upstream_core.rev}`,
+    href: `${SITE.upstream_core.repo}/tree/${SITE.upstream_core.rev}`,
+    title: zh ? "下游去重第三轮落地：六项高扇入基础模块晋升与原地去重" : "Deduplication Wave 3: six high-fan-in promotions and in-place deduplication",
+    body: zh
+      ? `chemlib ${SITE.upstream_core.rev} 1:1 晋升 Equivariance、HagenPoiseuille、PolyaEnumeration、LimitingCurrent、GouyChapman 与 EntropyProduction（118 条定理），驱动 FormalChem 退役 6 个已晋升模块并切换 13 个下游文件；同时在不新增 chemlib 代码的前提下，原地精简 GibbsAdsorption（复用 LangmuirIsotherm）与 ChemicalEquilibriumStatMech，FormalChem 再净删 1,944 行 Lean 代码（三轮累计净删 4,795 行，零定理丢失）。chemlib 共 ${formatNumber(SITE.upstream_core.theorems)} 条定理，双仓维持 ${formatNumber(SITE.stats.entries)} 个已证条目、${formatNumber(SITE.stats.theorems)} 条已验算定理，L0–L3 推导深度 ${formatNumber(SITE.stats.entries)}/${formatNumber(SITE.stats.entries)} 全覆盖。`
+      : `chemlib ${SITE.upstream_core.rev} promotes Equivariance, HagenPoiseuille, PolyaEnumeration, LimitingCurrent, GouyChapman, and EntropyProduction (118 theorems) 1:1, enabling FormalChem to retire all six modules and migrate 13 downstream files; with zero new chemlib lines, GibbsAdsorption (reusing LangmuirIsotherm) and ChemicalEquilibriumStatMech are deduplicated in place, removing a net 1,944 Lean lines from FormalChem (4,795 cumulative across three rounds, zero theorem loss). chemlib holds ${formatNumber(SITE.upstream_core.theorems)} theorems, and across both repositories there are ${formatNumber(SITE.stats.entries)} proved entries and ${formatNumber(SITE.stats.theorems)} kernel-verified theorems, with L0–L3 derivation depth covering all ${formatNumber(SITE.stats.entries)} entries.`,
   },
 ]
 

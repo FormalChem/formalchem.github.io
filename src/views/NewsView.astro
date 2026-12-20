@@ -35,6 +35,21 @@ const items = [
   {
     date: "2026-12",
     title: zh
+      ? "chemlib v0.14.0 与下游去重第三轮落地：FormalChem 再净删 1,944 行代码（三轮累计 −4,795 行）"
+      : "chemlib v0.14.0 and Deduplication Wave 3: 1,944 more Lean lines removed from FormalChem (−4,795 cumulative)",
+    body: zh
+      ? "chemlib v0.14.0（184 个模块 / 168 个条目 / 3,226 条定理 / 11,701 条全库声明）将 6 个零下游依赖的高扇入基础模块（Equivariance、HagenPoiseuille、PolyaEnumeration、LimitingCurrent、GouyChapman、EntropyProduction，118 条登记定理）自 FormalChem 1:1 整模块晋升。FormalChem 同步退役这 6 个模块（−1,929 行）并迁移 13 个直接与传递下游文件；同时在不向 chemlib 新增任何代码行的前提下，原地精简 GibbsAdsorption（直接复用 Chemlib.SurfaceAndCatalysis.LangmuirIsotherm）与 ChemicalEquilibriumStatMech（移除重复私有指数辅助并改用 Mathlib 引理），原地去重净删 20 行（零定理丢失）。全部 18 个受影响条目完成独立异构双盲语义复审，FormalChem 导入 chemlib 的模块占比由 61.1% 升至 63.4%（234/369）。双仓现共 537 个条目、10,859 条已验算定理、630 条真实 Lean 依赖边（268 条跨域边），264 条「无附加限定」/ 273 条「附适用边界」（0 过期，L0–L3 推导深度 537/537 全覆盖）。"
+      : "chemlib v0.14.0 (184 modules / 168 entries / 3,226 theorems / 11,701 library declarations) promotes six zero-downstream-dependency high-fan-in foundational modules (Equivariance, HagenPoiseuille, PolyaEnumeration, LimitingCurrent, GouyChapman, and EntropyProduction, 118 registered theorems) 1:1 from FormalChem. FormalChem retires all six modules (−1,929 lines) and migrates 13 direct and transitive downstream files; with zero new chemlib lines, GibbsAdsorption (reusing Chemlib.SurfaceAndCatalysis.LangmuirIsotherm) and ChemicalEquilibriumStatMech (dropping its local exponential helper in favor of Mathlib lemmas) are deduplicated in place for −20 net lines with zero theorem loss. All 18 affected entries completed independent dual-blind semantic re-audit, lifting FormalChem's chemlib adoption from 61.1% to 63.4% (234/369). Across both repositories there are 537 proved entries, 10,859 kernel-verified theorems, 630 real Lean dependency edges (268 cross-domain), and 264 verified faithful / 273 verified with caveats (0 stale, 537/537 L0–L3 derivation depth).",
+    links: [
+      { label: "chemlib v0.14.0 ↗", href: `${chemlibUrl}/releases/tag/v0.14.0` },
+      { label: zh ? "语义审计浏览" : "Semantic review", href: reviewHref },
+      { label: zh ? "化学知识星图 Atlas" : "Chemistry Atlas", href: atlasHref },
+      { label: zh ? "增长曲线" : "Growth", href: growthHref },
+    ],
+  },
+  {
+    date: "2026-12",
+    title: zh
       ? "chemlib v0.13.0 与下游去重第二轮落地：FormalChem 再净删 1,564 行代码（两轮累计 −2,851 行）"
       : "chemlib v0.13.0 and Deduplication Wave 2: 1,564 more Lean lines removed from FormalChem (−2,851 cumulative)",
     body: zh
@@ -173,8 +188,8 @@ const items = [
   title={zh ? "动态与版本 — FormalChem" : "News and releases — FormalChem"}
   description={
     zh
-      ? "FormalChem 的项目动态与版本里程碑：chemlib v0.13.0 与下游去重第二轮落地、chemlib v0.12.0 与下游去重首轮落地、chemlib v0.11.0 可组合核心与双仓 L0–L3 推导深度全覆盖、chemlib v0.10.0 与 35 条开放任务、门户重构与化学知识星图 Atlas、Worker CLI 与 GitHub Issues 认领、chemlib v0.9.0 与首个整模块晋升、FormalChem-Research 档案与开放猜想、chemlib v0.5.0 上游稳定核拆分。"
-      : "FormalChem project news and release milestones: chemlib v0.13.0 and Deduplication Wave 2, chemlib v0.12.0 and Deduplication Wave 1, the chemlib v0.11.0 composable core and L0–L3 derivation depth across both repositories, chemlib v0.10.0 and the 35-task board, the portal rebuild and Chemistry Atlas, Worker CLI and GitHub Issues claiming, chemlib v0.9.0 and the first full-module promotion, the FormalChem-Research archive and open conjectures, and the chemlib v0.5.0 upstream stable-core split."
+      ? "FormalChem 的项目动态与版本里程碑：chemlib v0.14.0 与下游去重第三轮落地、chemlib v0.13.0 与下游去重第二轮落地、chemlib v0.12.0 与下游去重首轮落地、chemlib v0.11.0 可组合核心与双仓 L0–L3 推导深度全覆盖、chemlib v0.10.0 与 35 条开放任务、门户重构与化学知识星图 Atlas、Worker CLI 与 GitHub Issues 认领、chemlib v0.9.0 与首个整模块晋升、FormalChem-Research 档案与开放猜想、chemlib v0.5.0 上游稳定核拆分。"
+      : "FormalChem project news and release milestones: chemlib v0.14.0 and Deduplication Wave 3, chemlib v0.13.0 and Deduplication Wave 2, chemlib v0.12.0 and Deduplication Wave 1, the chemlib v0.11.0 composable core and L0–L3 derivation depth across both repositories, chemlib v0.10.0 and the 35-task board, the portal rebuild and Chemistry Atlas, Worker CLI and GitHub Issues claiming, chemlib v0.9.0 and the first full-module promotion, the FormalChem-Research archive and open conjectures, and the chemlib v0.5.0 upstream stable-core split."
   }
   activeNav="about"
 >
