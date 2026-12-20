@@ -37,6 +37,7 @@ const milestoneCommits = [
   "8a58cac",
   "28eee32",
   "e8d26cb",
+  "7f823f1",
 ]
 
 const snapshotMilestones = milestoneCommits
@@ -71,12 +72,20 @@ const versionMilestones = [
       : "Added core modules including UnitSystems, ChemicalGraph, TetrahedralChirality, and EnsembleCore, together with 51 recorded dual-blind semantic audits; unit conversion, molecular graphs, and tetrahedral chirality entered the upstream core.",
   },
   {
-    version: `chemlib ${SITE.upstream_core.rev}`,
-    href: `${SITE.upstream_core.repo}/tree/${SITE.upstream_core.rev}`,
+    version: "chemlib v0.9.0",
+    href: `${SITE.upstream_core.repo}/tree/v0.9.0`,
     title: zh ? "首个整模块晋升：GaussianChainSpring" : "First full-module promotion: GaussianChainSpring",
     body: zh
-      ? `GaussianChainSpring（18 条定理）整模块晋升至 chemlib。当前 chemlib 共 152 个模块、142 个已证条目、${formatNumber(SITE.upstream_core.theorems)} 条定理；双仓合计 ${formatNumber(SITE.stats.entries)} 个条目、${formatNumber(SITE.stats.theorems)} 条定理，100% 双盲语义审计。`
-      : `GaussianChainSpring (18 theorems) was promoted as a whole module into chemlib. chemlib now holds 152 modules, 142 proved entries, and ${formatNumber(SITE.upstream_core.theorems)} theorems; across both repositories there are ${formatNumber(SITE.stats.entries)} entries and ${formatNumber(SITE.stats.theorems)} theorems, all under dual-blind semantic audit.`,
+      ? "GaussianChainSpring（18 条定理）整模块晋升至 chemlib。该版本 chemlib 共 152 个模块、142 个已证条目、2,723 条定理；双仓合计 528 个条目、10,657 条定理，100% 双盲语义审计。"
+      : "GaussianChainSpring (18 theorems) was promoted as a whole module into chemlib. At v0.9.0, chemlib held 152 modules, 142 proved entries, and 2,723 theorems; across both repositories there were 528 entries and 10,657 theorems, all under dual-blind semantic audit.",
+  },
+  {
+    version: "chemlib v0.10.0",
+    href: `${SITE.upstream_core.repo}/tree/v0.10.0`,
+    title: zh ? "31 个核心模块适用边界消减与定理推广任务" : "Caveat reductions across 31 core modules and generalization tasks",
+    body: zh
+      ? "chemlib v0.10.0 升级 31 个核心模块，消减 30 条上游适用边界并净增 76 条登记定理；FormalChem 同步消减 1 条平台适用边界。双仓达 528 个已证条目、10,733 条已验算定理与 268 条「无附加限定」。"
+      : "chemlib v0.10.0 upgrades 31 core modules, reducing 30 upstream caveats and adding a net 76 registered theorems; FormalChem reduces 1 platform caveat in step. Across both repositories there are now 528 proved entries, 10,733 kernel-verified theorems, and 268 verified faithful entries.",
   },
 ]
 
@@ -101,7 +110,7 @@ function signed(value: number | null): string {
   <div class="page-head">
     <div class="wrap">
       <p class="section-label">{zh ? "增长曲线" : "GROWTH"}</p>
-      <h1>{zh ? "从首个快照到 10,657 条已验算定理。" : "From the first snapshot to 10,657 kernel-verified theorems."}</h1>
+      <h1>{zh ? `从首个快照到 ${formatNumber(latest.theorems)} 条已验算定理。` : `From the first snapshot to ${formatNumber(latest.theorems)} kernel-verified theorems.`}</h1>
       <p class="lede">
         {zh
           ? `本页展示公开数据 growth.json 中的 ${series.length} 个历史快照（${first.date} → ${latest.date}），所有数值均由 git 历史回放得到，未做平滑或估计。`

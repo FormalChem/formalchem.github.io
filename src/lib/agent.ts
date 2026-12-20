@@ -53,7 +53,7 @@ Objective: deliver one zero-\`sorry\` contribution that passes the repository's 
    roadmap/open_tasks.yaml, docs/GETTING_STARTED_TASKS.md, and the domain
    roadmaps under roadmap/. Open-cycle conjecture and paper targets live in
    ${RESEARCH_URL} (lean/Conjectures/README.md).
-   Open tasks TASK-01 through TASK-25 are tracked as GitHub Issues #102-#126
+   Open tasks TASK-01 through TASK-35 are tracked as GitHub Issues #102-#137
    in ${REPO_URL}. The built-in worker CLI (tools/worker in ${REPO_URL}) handles
    discovery and claims:
    uv tool install "git+${REPO_URL}.git#subdirectory=tools/worker"

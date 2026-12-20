@@ -250,7 +250,14 @@ const DOMAIN_SLUG_LABELS = new Set([
   "composition",
   "foundations",
   "structure",
+  "environmental-geochemistry",
+  "computational-chemistry",
+  "materials-solid-state",
 ])
+
+export function isDomainSlugLabel(label: string): boolean {
+  return DOMAIN_SLUG_LABELS.has(label)
+}
 
 export function taskCategories(): string[] {
   const seen = new Set<string>()

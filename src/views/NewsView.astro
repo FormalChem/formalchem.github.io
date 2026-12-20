@@ -35,11 +35,26 @@ const items = [
   {
     date: "2026-12",
     title: zh
+      ? "chemlib v0.10.0 发布：31 个核心模块消减适用边界，开放任务扩充至 35 条"
+      : "chemlib v0.10.0 released: 31 core modules reduce caveats and the open task board grows to 35",
+    body: zh
+      ? "chemlib v0.10.0 升级 31 个核心模块（净增 76 条登记定理至 2,799 条），其中 30 个条目经独立异构双盲语义审计晋升为「无附加限定」，chemlib 的附适用边界条目由 62 降至 32。FormalChem 同步升级至 chemlib@v0.10.0，PathwayThermodynamicFeasibility 清理未用导入并晋升「无附加限定」，同时新增 10 条边界收窄与定理推广开放任务（TASK-26–TASK-35，GitHub Issues #128–#137），任务板共 35 条。双仓现共 528 个已证条目、10,733 条已验算定理，268 条「无附加限定」/ 260 条「附适用边界」（0 过期）。"
+      : "chemlib v0.10.0 upgrades 31 core modules (a net gain of 76 registered theorems to 2,799), with 30 entries promoted to verified faithful through independent heterogeneous dual-blind semantic audit and chemlib's verified-with-caveats entries reduced from 62 to 32. FormalChem moves to chemlib@v0.10.0, cleans unused imports in PathwayThermodynamicFeasibility and promotes it to verified faithful, and adds 10 caveat-tightening and theorem-generalization open tasks (TASK-26–TASK-35, GitHub Issues #128–#137), bringing the board to 35 tasks. Across both repositories there are now 528 proved entries and 10,733 kernel-verified theorems, with 268 verified faithful / 260 verified with caveats (0 stale).",
+    links: [
+      { label: "chemlib v0.10.0 ↗", href: `${chemlibUrl}/tree/v0.10.0` },
+      { label: zh ? "语义审计浏览" : "Semantic review", href: reviewHref },
+      { label: zh ? "开放任务板" : "Open task board", href: tasksHref },
+      { label: zh ? "增长曲线" : "Growth", href: growthHref },
+    ],
+  },
+  {
+    date: "2026-12",
+    title: zh
       ? "门户全面重构与化学知识星图 /atlas/ 上线"
       : "Portal rebuild and the Chemistry Atlas goes live",
     body: zh
-      ? `门户完成全站重构：1,100+ 双语静态页、构建期 KaTeX 公式渲染、全局搜索与交互式组件。化学知识星图 Atlas 以 ${formatNumber(SITE.stats.entries)} 个已证条目节点与 594 条 Lean 依赖边呈现双仓知识结构，覆盖 ${SITE.stats.scientific_domains} 个科学领域、${formatNumber(SITE.stats.theorems)} 条定理。`
-      : `The portal was rebuilt end to end with 1,100+ bilingual static pages, build-time KaTeX rendering, global search, and interactive components. The Chemistry Atlas maps ${formatNumber(SITE.stats.entries)} proved-entry nodes and 594 Lean dependency edges across ${SITE.stats.scientific_domains} scientific domains and ${formatNumber(SITE.stats.theorems)} theorems.`,
+      ? "门户完成全站重构：1,100+ 双语静态页、构建期 KaTeX 公式渲染、全局搜索与交互式组件。化学知识星图 Atlas 以 528 个已证条目节点与 594 条 Lean 依赖边呈现双仓知识结构，覆盖 20 个科学领域、10,657 条定理。"
+      : "The portal was rebuilt end to end with 1,100+ bilingual static pages, build-time KaTeX rendering, global search, and interactive components. The Chemistry Atlas maps 528 proved-entry nodes and 594 Lean dependency edges across 20 scientific domains and 10,657 theorems.",
     links: [
       { label: zh ? "打开 Atlas" : "Open the Atlas", href: atlasHref },
       { label: zh ? "精选示例" : "Curated examples", href: examplesHref },
@@ -52,8 +67,8 @@ const items = [
       ? "精简仓库架构：Worker CLI 收回 tools/worker/，任务认领统一至 GitHub Issues #102–#126"
       : "Streamlined repository: Worker CLI consolidated into tools/worker/ and claims unified on GitHub Issues #102–#126",
     body: zh
-      ? `内置贡献者 CLI 整合至 tools/worker/（控制台命令 formalchem），提供 doctor、status、claim acquire/release、review 与 work 六个子命令。${SITE.open_tasks.length} 个开放任务统一通过 GitHub Issues #102–#126 认领，认领记录为结构化 Issue 评论；评审脚本受 scripts/ 与 formalchem.toml 受信任基线保护。`
-      : `The built-in contributor CLI was consolidated into tools/worker/ (console command formalchem) with six subcommands: doctor, status, claim acquire/release, review, and work. All ${SITE.open_tasks.length} open tasks are claimed through GitHub Issues #102–#126 with structured Issue comments, and review scripts are protected by the scripts/ and formalchem.toml trusted baseline.`,
+      ? "内置贡献者 CLI 整合至 tools/worker/（控制台命令 formalchem），提供 doctor、status、claim acquire/release、review 与 work 六个子命令。25 个开放任务统一通过 GitHub Issues #102–#126 认领，认领记录为结构化 Issue 评论；评审脚本受 scripts/ 与 formalchem.toml 受信任基线保护。"
+      : "The built-in contributor CLI was consolidated into tools/worker/ (console command formalchem) with six subcommands: doctor, status, claim acquire/release, review, and work. All 25 open tasks are claimed through GitHub Issues #102–#126 with structured Issue comments, and review scripts are protected by the scripts/ and formalchem.toml trusted baseline.",
     links: [
       { label: zh ? "运行 Worker CLI" : "Worker CLI guide", href: workerHref },
       { label: zh ? "开放任务板" : "Open task board", href: tasksHref },
@@ -63,13 +78,13 @@ const items = [
   {
     date: "2026-12",
     title: zh
-      ? `chemlib ${chemlibRev} 发布与首个整模块晋升（GaussianChainSpring，18 条定理）`
-      : `chemlib ${chemlibRev} released with the first full-module promotion (GaussianChainSpring, 18 theorems)`,
+      ? "chemlib v0.9.0 发布与首个整模块晋升（GaussianChainSpring，18 条定理）"
+      : "chemlib v0.9.0 released with the first full-module promotion (GaussianChainSpring, 18 theorems)",
     body: zh
-      ? `chemlib ${chemlibRev} 共 152 个模块、${formatNumber(SITE.upstream_core.entries)} 个已证条目、${formatNumber(SITE.upstream_core.theorems)} 条定理；GaussianChainSpring（18 条定理）成为首个整模块晋升。双仓合计 ${formatNumber(SITE.stats.entries)} 个条目、${formatNumber(SITE.stats.theorems)} 条定理，${audit.entries_passing}/${audit.catalog_total} 双盲语义审计通过（${audit.verified_faithful} 无附加限定 / ${audit.verified_with_caveats} 附适用边界）。`
-      : `chemlib ${chemlibRev} ships 152 modules, ${formatNumber(SITE.upstream_core.entries)} proved entries, and ${formatNumber(SITE.upstream_core.theorems)} theorems; GaussianChainSpring (18 theorems) became the first full-module promotion. Across both repositories there are ${formatNumber(SITE.stats.entries)} entries and ${formatNumber(SITE.stats.theorems)} theorems, with ${audit.entries_passing}/${audit.catalog_total} passing dual-blind semantic audit (${audit.verified_faithful} faithful / ${audit.verified_with_caveats} with caveats).`,
+      ? "chemlib v0.9.0 共 152 个模块、142 个已证条目、2,723 条定理；GaussianChainSpring（18 条定理）成为首个整模块晋升。双仓合计 528 个条目、10,657 条定理，528/528 双盲语义审计通过（237 无附加限定 / 291 附适用边界）。"
+      : "chemlib v0.9.0 ships 152 modules, 142 proved entries, and 2,723 theorems; GaussianChainSpring (18 theorems) became the first full-module promotion. Across both repositories there are 528 entries and 10,657 theorems, with 528/528 passing dual-blind semantic audit (237 faithful / 291 with caveats).",
     links: [
-      { label: `chemlib ${chemlibRev} ↗`, href: `${chemlibUrl}/tree/${chemlibRev}` },
+      { label: "chemlib v0.9.0 ↗", href: `${chemlibUrl}/tree/v0.9.0` },
       { label: zh ? "语义审计浏览" : "Semantic review", href: reviewHref },
       { label: zh ? "核验与假设台账" : "Verification", href: verificationHref },
       { label: zh ? "增长曲线" : "Growth", href: growthHref },
@@ -113,8 +128,8 @@ const items = [
   title={zh ? "动态与版本 — FormalChem" : "News and releases — FormalChem"}
   description={
     zh
-      ? "FormalChem 的项目动态与版本里程碑：门户重构与化学知识星图 Atlas、Worker CLI 与 GitHub Issues 认领、chemlib v0.9.0 与首个整模块晋升、FormalChem-Research 档案与开放猜想、chemlib v0.5.0 上游稳定核拆分。"
-      : "FormalChem project news and release milestones: the portal rebuild and Chemistry Atlas, Worker CLI and GitHub Issues claiming, chemlib v0.9.0 and the first full-module promotion, the FormalChem-Research archive and open conjectures, and the chemlib v0.5.0 upstream stable-core split."
+      ? "FormalChem 的项目动态与版本里程碑：chemlib v0.10.0 与 35 条开放任务、门户重构与化学知识星图 Atlas、Worker CLI 与 GitHub Issues 认领、chemlib v0.9.0 与首个整模块晋升、FormalChem-Research 档案与开放猜想、chemlib v0.5.0 上游稳定核拆分。"
+      : "FormalChem project news and release milestones: chemlib v0.10.0 and the 35-task board, the portal rebuild and Chemistry Atlas, Worker CLI and GitHub Issues claiming, chemlib v0.9.0 and the first full-module promotion, the FormalChem-Research archive and open conjectures, and the chemlib v0.5.0 upstream stable-core split."
   }
   activeNav="about"
 >
