@@ -114,12 +114,28 @@ const versionMilestones = [
       : "chemlib v0.13.0 promotes BrownianLangevin, NernstPlanck, ClausiusInequality, BendixsonDulac, and LindemannFalloff (101 theorems) 1:1, enabling FormalChem to retire all five modules and migrate 11 downstream consumers; with zero new chemlib lines, EinsteinSolid, PlanckRadiation, and MossbauerRecoilFreeFraction are refactored in place to reuse HarmonicOscillatorEnsemble, removing a net 1,564 Lean lines from FormalChem (2,851 cumulative across two rounds, zero theorem loss). chemlib holds 3,108 theorems, and across both repositories there are 537 proved entries and 10,859 kernel-verified theorems.",
   },
   {
-    version: `chemlib ${SITE.upstream_core.rev}`,
-    href: `${SITE.upstream_core.repo}/tree/${SITE.upstream_core.rev}`,
+    version: "chemlib v0.14.0",
+    href: `${SITE.upstream_core.repo}/tree/v0.14.0`,
     title: zh ? "下游去重第三轮落地：六项高扇入基础模块晋升与原地去重" : "Deduplication Wave 3: six high-fan-in promotions and in-place deduplication",
     body: zh
-      ? `chemlib ${SITE.upstream_core.rev} 1:1 晋升 Equivariance、HagenPoiseuille、PolyaEnumeration、LimitingCurrent、GouyChapman 与 EntropyProduction（118 条定理），驱动 FormalChem 退役 6 个已晋升模块并切换 13 个下游文件；同时在不新增 chemlib 代码的前提下，原地精简 GibbsAdsorption（复用 LangmuirIsotherm）与 ChemicalEquilibriumStatMech，FormalChem 再净删 1,944 行 Lean 代码（三轮累计净删 4,795 行，零定理丢失）。chemlib 共 ${formatNumber(SITE.upstream_core.theorems)} 条定理，双仓维持 ${formatNumber(SITE.stats.entries)} 个已证条目、${formatNumber(SITE.stats.theorems)} 条已验算定理，L0–L3 推导深度 ${formatNumber(SITE.stats.entries)}/${formatNumber(SITE.stats.entries)} 全覆盖。`
-      : `chemlib ${SITE.upstream_core.rev} promotes Equivariance, HagenPoiseuille, PolyaEnumeration, LimitingCurrent, GouyChapman, and EntropyProduction (118 theorems) 1:1, enabling FormalChem to retire all six modules and migrate 13 downstream files; with zero new chemlib lines, GibbsAdsorption (reusing LangmuirIsotherm) and ChemicalEquilibriumStatMech are deduplicated in place, removing a net 1,944 Lean lines from FormalChem (4,795 cumulative across three rounds, zero theorem loss). chemlib holds ${formatNumber(SITE.upstream_core.theorems)} theorems, and across both repositories there are ${formatNumber(SITE.stats.entries)} proved entries and ${formatNumber(SITE.stats.theorems)} kernel-verified theorems, with L0–L3 derivation depth covering all ${formatNumber(SITE.stats.entries)} entries.`,
+      ? "chemlib v0.14.0 1:1 晋升 Equivariance、HagenPoiseuille、PolyaEnumeration、LimitingCurrent、GouyChapman 与 EntropyProduction（118 条定理），驱动 FormalChem 退役 6 个已晋升模块并切换 13 个下游文件；同时在不新增 chemlib 代码的前提下，原地精简 GibbsAdsorption（复用 LangmuirIsotherm）与 ChemicalEquilibriumStatMech，FormalChem 再净删 1,944 行 Lean 代码（三轮累计净删 4,795 行，零定理丢失）。chemlib 共 3,226 条定理，双仓维持 537 个已证条目、10,859 条已验算定理。"
+      : "chemlib v0.14.0 promotes Equivariance, HagenPoiseuille, PolyaEnumeration, LimitingCurrent, GouyChapman, and EntropyProduction (118 theorems) 1:1, enabling FormalChem to retire all six modules and migrate 13 downstream files; with zero new chemlib lines, GibbsAdsorption (reusing LangmuirIsotherm) and ChemicalEquilibriumStatMech are deduplicated in place, removing a net 1,944 Lean lines from FormalChem (4,795 cumulative across three rounds, zero theorem loss). chemlib holds 3,226 theorems, and across both repositories there are 537 proved entries and 10,859 kernel-verified theorems.",
+  },
+  {
+    version: "chemlib v0.15.0",
+    href: `${SITE.upstream_core.repo}/tree/v0.15.0`,
+    title: zh ? "下游去重第四轮落地：五项高扇入基础模块晋升与气粒分配原地去重" : "Deduplication Wave 4: five high-fan-in promotions and GasParticlePartitioning reuse",
+    body: zh
+      ? "chemlib v0.15.0 1:1 晋升 SignalFlowGraphs、MeanFieldMagnetization、RouseDynamics 及环境输运链 DarcyFlow / ContaminantTransport（142 条定理），驱动 FormalChem 退役 5 个已晋升模块并切换 10 个下游文件；同时在不新增 chemlib 代码的前提下，原地精简 GasParticlePartitioning（复用 LangmuirIsotherm），FormalChem 再净删 3,029 行 Lean 代码（四轮累计净删 7,824 行，零定理丢失）。chemlib 共 3,368 条定理，双仓维持 537 个已证条目、10,859 条已验算定理。"
+      : "chemlib v0.15.0 promotes SignalFlowGraphs, MeanFieldMagnetization, RouseDynamics, and the environmental transport chain DarcyFlow / ContaminantTransport (142 theorems) 1:1, enabling FormalChem to retire all five modules and migrate 10 downstream files; with zero new chemlib lines, GasParticlePartitioning is deduplicated in place to reuse LangmuirIsotherm, removing a net 3,029 Lean lines from FormalChem (7,824 cumulative across four rounds, zero theorem loss). chemlib holds 3,368 theorems, and across both repositories there are 537 proved entries and 10,859 kernel-verified theorems.",
+  },
+  {
+    version: `chemlib ${SITE.upstream_core.rev}`,
+    href: `${SITE.upstream_core.repo}/tree/${SITE.upstream_core.rev}`,
+    title: zh ? "下游去重第五轮收官：分子对称性链晋升，非包装高扇入基础模块清零" : "Deduplication Wave 5: molecular symmetry chain promotion completing high-fan-in consolidation",
+    body: zh
+      ? `chemlib ${SITE.upstream_core.rev} 1:1 晋升结构对称性双模块链 AutomorphismActions 与 PointGroupOperations（42 条定理），驱动 FormalChem 退役最后 2 个非包装高扇入基础模块（−682 行）并切换 3 个直接下游文件；五轮累计净删 8,506 行 Lean 代码（零定理丢失），FormalChem 中 fanin ≥ 2 的非包装基础模块已清零，导入 chemlib 占比达 64.4%（233/362）。chemlib 共 ${formatNumber(SITE.upstream_core.theorems)} 条定理，双仓维持 ${formatNumber(SITE.stats.entries)} 个已证条目、${formatNumber(SITE.stats.theorems)} 条已验算定理，L0–L3 推导深度 ${formatNumber(SITE.stats.entries)}/${formatNumber(SITE.stats.entries)} 全覆盖。`
+      : `chemlib ${SITE.upstream_core.rev} promotes the two-module molecular symmetry chain AutomorphismActions and PointGroupOperations (42 theorems) 1:1, enabling FormalChem to retire the last two non-wrapper high-fan-in foundational modules (−682 lines) and migrate three direct downstream files; across all five waves, a cumulative net 8,506 Lean lines are removed with zero theorem loss, zero non-wrapper fan-in ≥ 2 foundational modules remain in FormalChem, and chemlib adoption reaches 64.4% (233/362). chemlib holds ${formatNumber(SITE.upstream_core.theorems)} theorems, and across both repositories there are ${formatNumber(SITE.stats.entries)} proved entries and ${formatNumber(SITE.stats.theorems)} kernel-verified theorems, with L0–L3 derivation depth covering all ${formatNumber(SITE.stats.entries)} entries.`,
   },
 ]
 
