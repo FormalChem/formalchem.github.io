@@ -35,6 +35,21 @@ const items = [
   {
     date: "2026-12",
     title: zh
+      ? "chemlib v0.11.0 可组合核心发布：三项整模块晋升、系综与分子/电子结构统一、双仓 L0–L3 推导深度全覆盖"
+      : "chemlib v0.11.0 composable core released: three full-module promotions, unified ensemble and molecular/electronic-structure modules, and L0–L3 derivation depth across both repositories",
+    body: zh
+      ? "chemlib v0.11.0（169 个模块 / 153 个条目 / 2,922 条定理）完成 Kinetics/Thermodynamics.StoichiometryBridge 与 Foundations.UnitsBridge 三项整模块晋升，FormalChem 同步去重；新增一般开放化学计量桥、纯基础层量纲适配器、统计力学系综桥、分子与有限基组电子结构核心、偶极选择定则与 Nernst 守卫、无域依赖纯策略 Meta.Tactics、6 个领域入口 All.lean、4 个 CI 验证端到端示例及 ai_index.json。chemlib 全部 153 个条目补齐 L0–L3 推导深度与文献出处，双仓 536/536 全覆盖，7 条历史占位适用边界全部升级为精确 Schema v2 说明。双仓现共 536 个条目、10,831 条已验算定理、623 条真实 Lean 依赖边，272 条「无附加限定」/ 264 条「附适用边界」（0 过期）。"
+      : "chemlib v0.11.0 (169 modules / 153 entries / 2,922 theorems) completes three full-module promotions—Kinetics/Thermodynamics.StoichiometryBridge and Foundations.UnitsBridge—with matching deduplication in FormalChem. It adds a general open stoichiometry bridge, a pure-foundation dimension adapter, a statistical-mechanics ensemble bridge, molecular and finite-basis electronic-structure cores, dipole selection rules and Nernst guards, domain-independent pure tactics in Meta.Tactics, six domain entry points All.lean, four CI end-to-end verified examples, and ai_index.json. All 153 chemlib entries now carry L0–L3 derivation depth and literature provenance (536/536 across both repositories), and seven historical placeholder caveats were upgraded to precise Schema v2 statements. Across both repositories there are now 536 entries, 10,831 kernel-verified theorems, 623 real Lean dependency edges, and 272 verified faithful / 264 verified with caveats (0 stale).",
+    links: [
+      { label: "chemlib v0.11.0 ↗", href: `${chemlibUrl}/tree/v0.11.0` },
+      { label: zh ? "语义审计浏览" : "Semantic review", href: reviewHref },
+      { label: zh ? "化学知识星图 Atlas" : "Chemistry Atlas", href: atlasHref },
+      { label: zh ? "增长曲线" : "Growth", href: growthHref },
+    ],
+  },
+  {
+    date: "2026-12",
+    title: zh
       ? "chemlib v0.10.0 发布：31 个核心模块消减适用边界，开放任务扩充至 35 条"
       : "chemlib v0.10.0 released: 31 core modules reduce caveats and the open task board grows to 35",
     body: zh
@@ -128,8 +143,8 @@ const items = [
   title={zh ? "动态与版本 — FormalChem" : "News and releases — FormalChem"}
   description={
     zh
-      ? "FormalChem 的项目动态与版本里程碑：chemlib v0.10.0 与 35 条开放任务、门户重构与化学知识星图 Atlas、Worker CLI 与 GitHub Issues 认领、chemlib v0.9.0 与首个整模块晋升、FormalChem-Research 档案与开放猜想、chemlib v0.5.0 上游稳定核拆分。"
-      : "FormalChem project news and release milestones: chemlib v0.10.0 and the 35-task board, the portal rebuild and Chemistry Atlas, Worker CLI and GitHub Issues claiming, chemlib v0.9.0 and the first full-module promotion, the FormalChem-Research archive and open conjectures, and the chemlib v0.5.0 upstream stable-core split."
+      ? "FormalChem 的项目动态与版本里程碑：chemlib v0.11.0 可组合核心与双仓 L0–L3 推导深度全覆盖、chemlib v0.10.0 与 35 条开放任务、门户重构与化学知识星图 Atlas、Worker CLI 与 GitHub Issues 认领、chemlib v0.9.0 与首个整模块晋升、FormalChem-Research 档案与开放猜想、chemlib v0.5.0 上游稳定核拆分。"
+      : "FormalChem project news and release milestones: the chemlib v0.11.0 composable core and L0–L3 derivation depth across both repositories, chemlib v0.10.0 and the 35-task board, the portal rebuild and Chemistry Atlas, Worker CLI and GitHub Issues claiming, chemlib v0.9.0 and the first full-module promotion, the FormalChem-Research archive and open conjectures, and the chemlib v0.5.0 upstream stable-core split."
   }
   activeNav="about"
 >
