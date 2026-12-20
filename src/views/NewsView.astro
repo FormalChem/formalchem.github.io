@@ -35,6 +35,36 @@ const items = [
   {
     date: "2026-12",
     title: zh
+      ? "chemlib v0.17.0：Butler–Volmer 方程升级为 Eyring 过渡态理论第一性原理推导，退场 36 个样板前提壳"
+      : "chemlib v0.17.0: Butler–Volmer equations derived from Eyring transition-state theory, with 36 boilerplate premise shells retired",
+    body: zh
+      ? "chemlib v0.17.0（191 个模块 / 175 个条目 / 3,378 条定理 / 3,390 条已审声明，含 12 条 Foundations.Premises 共享声明）将 Chemlib.Electrochemistry.ButlerVolmer 由 L1_constitutive 升级为 L3_first_principles，新增 9 条公开定理，直接从 Chemlib.Kinetics.TransitionStateTheory.eyringRate 推导一般与对称 Butler–Volmer 方程、平衡零电流判据、电荷转移极化电阻 R_ct = RT/(nFj₀) 与阳极/阴极 Tafel 对数斜率。同时退场 36 个未被定理消费的样板 ModelAssumptions 壳（41 条包装声明，前提结构由 160 降至 124），实现提交净减 1,391 行，零科学定理丢失。全部 61 个受影响条目完成独立双盲语义复审；FormalChem 同步升级至 chemlib@v0.17.0，零本地 Lean 改动、零陈述指纹变化。双仓现共 537 条已证条目、10,809 条已验算定理，独立双盲语义审计 100% 覆盖（243 条「无附加限定」/ 294 条「附适用边界」，0 条 stale，L0–L3 推导深度 537/537 全覆盖）。"
+      : "chemlib v0.17.0 (191 modules / 175 entries / 3,378 theorems / 3,390 audited declarations including 12 shared Chemlib.Foundations.Premises declarations) upgrades Chemlib.Electrochemistry.ButlerVolmer from L1_constitutive to L3_first_principles with 9 new public theorems deriving the general and symmetric Butler–Volmer equations, the equilibrium zero-current criterion, the charge-transfer polarization resistance R_ct = RT/(n F j₀), and the anodic/cathodic Tafel log-slopes directly from Chemlib.Kinetics.TransitionStateTheory.eyringRate. It also retires 36 boilerplate ModelAssumptions shells that no theorem consumed (41 wrapper declarations; premise structures 160 → 124), a net reduction of 1,391 lines in the implementation commit, with zero loss of scientific theorems. All 61 affected entries completed independent dual-blind semantic re-audit; FormalChem moves to chemlib@v0.17.0 with zero local Lean changes and zero statement-fingerprint drift. Across both repositories there are 537 proved entries and 10,809 kernel-verified theorems, all under independent dual-blind semantic audit (243 verified faithful / 294 verified with caveats, 0 stale, 537/537 L0–L3 derivation depth).",
+    links: [
+      { label: "chemlib v0.17.0 ↗", href: `${chemlibUrl}/releases/tag/v0.17.0` },
+      { label: zh ? "语义审计浏览" : "Semantic review", href: reviewHref },
+      { label: zh ? "化学知识星图 Atlas" : "Chemistry Atlas", href: atlasHref },
+      { label: zh ? "增长曲线" : "Growth", href: growthHref },
+    ],
+  },
+  {
+    date: "2026-12",
+    title: zh
+      ? "FormalChem 前提账目治理与推导深度深化：双仓退场 82 个样板前提壳，五个模块由 L1 升至 L2"
+      : "FormalChem premise-ledger governance and derivation depth: 82 boilerplate premise shells retired across both repositories, five modules move from L1 to L2",
+    body: zh
+      ? "FormalChem 收紧新建 ModelAssumptions 结构的准入规则：仅当模块内实质定理或核心定义直接消费该结构、下游模块导入或组合该结构，或该结构封装耦合的物理方程与可行域正则条件时才可声明；仅需若干独立标量正性条件时直接写入定理签名或复用 Chemlib.Foundations.Premises。同步退场 46 个样板 ModelAssumptions 壳并移除 58 条样板声明，与 chemlib v0.17.0 退场的 36 个样板壳合计，双仓共退场 82 个样板前提壳；前提台账现记录 306 个前提结构（FormalChem 188 个、chemlib 118 个，另有 6 个共享基础结构），全部 306/306 带同文件零参数非空见证。推导深度方面，BetheWeizsackerMassFormula（+11 条：核球体积与面积、径向积分库仑自能 3Q²/(20πε₀R)、三维自由费米气体不对称能）、DetectionLimitsFiguresOfMerit（+7 条：高斯假阳性、Currie 检出限 L_D = 2L_C、切比雪夫上界、1/√n 收敛）、StandardAdditionAndInternalStandard（+7 条：OLS 回收、无偏性与方差传播、内标随机增益不变性）、NuclearShellModel（+7 条：su(2) Casimir 自旋-轨道本征值、三维谐振子三元组计数）与 CoordinationChemistry（+8 条：无迹晶体场能级唯一性、双态玻尔兹曼自旋转变热力学）五个模块由 L1_constitutive 升级为 L2_reduced_derivation，新增 40 条公开定理，全部 6 个受影响条目完成独立双盲语义复审。FormalChem 推导深度分布收敛为 L0 78 / L1 5 / L2 106 / L3 173，L1 仅余 5 个本质经验或记账模块；双仓核心栈共 537 条已证条目、10,809 条内核验证定理（FormalChem 7,431 / chemlib 3,378）。"
+      : "FormalChem tightens admission criteria for new ModelAssumptions structures: a structure may be declared only when substantive theorems or core definitions in the module consume it directly, a downstream module imports or composes it, or it packages coupled physical equations and regularity conditions defining a nontrivial feasible domain; independent scalar positivity conditions belong directly in theorem signatures or reuse Chemlib.Foundations.Premises. FormalChem retires 46 boilerplate ModelAssumptions shells and removes 58 boilerplate declarations; together with the 36 shells retired in chemlib v0.17.0, 82 boilerplate premise shells are retired across both repositories. The premise ledger now records 306 premise structures (188 in FormalChem and 118 in chemlib, plus 6 shared base structures), all 306/306 with same-file zero-argument non-vacuity witnesses. On derivation depth, five modules move from L1_constitutive to L2_reduced_derivation with 40 new public theorems — BetheWeizsackerMassFormula (+11: nuclear sphere volume and area, radially integrated Coulomb self-energy 3Q²/(20πε₀R), three-dimensional free-Fermi-gas asymmetry energy), DetectionLimitsFiguresOfMerit (+7: Gaussian false positives, Currie detection limit L_D = 2L_C, Chebyshev upper bound, 1/√n convergence), StandardAdditionAndInternalStandard (+7: OLS recovery, unbiasedness and variance propagation, internal-standard random-gain invariance), NuclearShellModel (+7: su(2) Casimir spin-orbit eigenvalues, three-dimensional harmonic-oscillator triplet counting), and CoordinationChemistry (+8: uniqueness of traceless crystal-field levels, two-state Boltzmann spin-crossover thermodynamics) — with all 6 affected entries completing independent dual-blind semantic re-audit. FormalChem's derivation-depth distribution converges to L0 78 / L1 5 / L2 106 / L3 173, leaving L1 with five essentially empirical or bookkeeping modules; across both repositories the core stack holds 537 proved entries and 10,809 kernel-verified theorems (FormalChem 7,431 / chemlib 3,378).",
+    links: [
+      { label: zh ? "语义审计浏览" : "Semantic review", href: reviewHref },
+      { label: zh ? "核验与假设台账" : "Verification", href: verificationHref },
+      { label: zh ? "化学知识星图 Atlas" : "Chemistry Atlas", href: atlasHref },
+      { label: zh ? "增长曲线" : "Growth", href: growthHref },
+    ],
+  },
+  {
+    date: "2026-12",
+    title: zh
       ? "chemlib v0.16.0 与下游去重第五轮收官：累计净删 8,506 行，高扇入非包装模块清零"
       : "chemlib v0.16.0 and Deduplication Wave 5 complete: −8,506 cumulative Lean lines and zero remaining high-fan-in core candidates",
     body: zh
@@ -218,8 +248,8 @@ const items = [
   title={zh ? "动态与版本 — FormalChem" : "News and releases — FormalChem"}
   description={
     zh
-      ? "FormalChem 的项目动态与版本里程碑：chemlib v0.16.0 与下游去重第五轮收官、chemlib v0.15.0 与下游去重第四轮落地、chemlib v0.14.0 与下游去重第三轮落地、chemlib v0.13.0 与下游去重第二轮落地、chemlib v0.12.0 与下游去重首轮落地、chemlib v0.11.0 可组合核心与双仓 L0–L3 推导深度全覆盖、chemlib v0.10.0 与 35 条开放任务、门户重构与化学知识星图 Atlas、Worker CLI 与 GitHub Issues 认领、chemlib v0.9.0 与首个整模块晋升、FormalChem-Research 档案与开放猜想、chemlib v0.5.0 上游稳定核拆分。"
-      : "FormalChem project news and release milestones: chemlib v0.16.0 and Deduplication Wave 5 completion, chemlib v0.15.0 and Deduplication Wave 4, chemlib v0.14.0 and Deduplication Wave 3, chemlib v0.13.0 and Deduplication Wave 2, chemlib v0.12.0 and Deduplication Wave 1, the chemlib v0.11.0 composable core and L0–L3 derivation depth across both repositories, chemlib v0.10.0 and the 35-task board, the portal rebuild and Chemistry Atlas, Worker CLI and GitHub Issues claiming, chemlib v0.9.0 and the first full-module promotion, the FormalChem-Research archive and open conjectures, and the chemlib v0.5.0 upstream stable-core split."
+      ? "FormalChem 的项目动态与版本里程碑：chemlib v0.17.0（Butler–Volmer 第一性原理推导与 36 个样板前提壳退场）、FormalChem 前提账目治理与五个模块由 L1 升至 L2、chemlib v0.16.0 与下游去重第五轮收官、chemlib v0.15.0 与下游去重第四轮落地、chemlib v0.14.0 与下游去重第三轮落地、chemlib v0.13.0 与下游去重第二轮落地、chemlib v0.12.0 与下游去重首轮落地、chemlib v0.11.0 可组合核心与双仓 L0–L3 推导深度全覆盖、chemlib v0.10.0 与 35 条开放任务、门户重构与化学知识星图 Atlas、Worker CLI 与 GitHub Issues 认领、chemlib v0.9.0 与首个整模块晋升、FormalChem-Research 档案与开放猜想、chemlib v0.5.0 上游稳定核拆分。"
+      : "FormalChem project news and release milestones: chemlib v0.17.0 (first-principles Butler–Volmer derivation and 36 boilerplate premise shells retired), FormalChem premise-ledger governance and five modules upgraded from L1 to L2, chemlib v0.16.0 and Deduplication Wave 5 completion, chemlib v0.15.0 and Deduplication Wave 4, chemlib v0.14.0 and Deduplication Wave 3, chemlib v0.13.0 and Deduplication Wave 2, chemlib v0.12.0 and Deduplication Wave 1, the chemlib v0.11.0 composable core and L0–L3 derivation depth across both repositories, chemlib v0.10.0 and the 35-task board, the portal rebuild and Chemistry Atlas, Worker CLI and GitHub Issues claiming, chemlib v0.9.0 and the first full-module promotion, the FormalChem-Research archive and open conjectures, and the chemlib v0.5.0 upstream stable-core split."
   }
   activeNav="about"
 >

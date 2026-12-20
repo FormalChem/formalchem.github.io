@@ -198,7 +198,7 @@ def load_research_archive(
     """Read FormalChem-Research/registry/formalization.yaml into a companion archive.
 
     The audited core+platform catalog stays in catalog["entries"]; research entries
-    are kept separately so entry ownership and 528-entry accounting never collide.
+    are kept separately so entry ownership and main-library accounting never collide.
     """
     entry_zh = entry_zh or {}
     registry = research_src / "registry" / "formalization.yaml"

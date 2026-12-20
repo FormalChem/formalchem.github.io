@@ -277,7 +277,7 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
     }
   }, [open])
 
-  // Lazily fetch the 10,831-declaration index once the query reaches 2 chars.
+  // Lazily fetch the declaration index once the query reaches 2 chars.
   useEffect(() => {
     if (!open) return
     if (query.trim().length < 2) return

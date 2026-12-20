@@ -1221,6 +1221,87 @@ def _attach_entry_audits(entries: list[dict], records: list[dict]) -> None:
             entry["semantic_audit"] = {key: rec[key] for key in fields if key in rec}
 
 
+def _derive_audit_summary(
+    repo_src: Path,
+    records: list[dict],
+    proved_decls: dict[str, frozenset[str]] | None,
+    repo_url: str,
+    commit_ref: str,
+    records_total: int,
+    *,
+    label: str,
+    normalize=None,
+) -> dict:
+    """Derive current audit coverage from the active YAML records at HEAD.
+
+    The ledger is append-only: upstream appends re-audit records without
+    rewriting the prose Coverage Summary, which is anchored at an earlier
+    release. The active records are authoritative, so every proved entry at
+    HEAD must have exactly one active record whose declarations match
+    `formalization.yaml`, and every record commit must be an ancestor of HEAD.
+    """
+    if proved_decls is None:
+        raise RuntimeError(
+            f"{label} SEMANTIC_AUDIT snapshot commit {commit_ref!r} does not resolve to a "
+            f"valid commit with formalization.yaml in {repo_src}"
+        )
+    norm = normalize or (lambda decls: decls)
+    proved_ids = set(proved_decls)
+    unknown = sorted({rec["entry_id"] for rec in records} - proved_ids)
+    if unknown:
+        raise RuntimeError(
+            f"{label} SEMANTIC_AUDIT active records are not in the proved catalog: "
+            + ", ".join(unknown[:10])
+        )
+    active = {rec["entry_id"]: rec for rec in records if rec["derived_status"] != "stale"}
+    missing = sorted(proved_ids - set(active))
+    if missing:
+        raise RuntimeError(
+            f"{label} SEMANTIC_AUDIT is missing active records for proved entries: "
+            + ", ".join(missing[:10])
+        )
+    for eid, rec in active.items():
+        if norm(rec["audited_declarations"]) != norm(proved_decls[eid]):
+            raise RuntimeError(
+                f"{label} SEMANTIC_AUDIT declarations for {eid!r} disagree with "
+                f"formalization.yaml at {commit_ref}"
+            )
+    _assert_commits_ancestors_of(
+        repo_src,
+        {rec["audited_commit"] for rec in records},
+        commit_ref,
+        f"{label} SEMANTIC_AUDIT",
+    )
+    vf, vwc, nr, stale, audited, decls = _tally_audit_catalog_records(records)
+    catalog_total = len(proved_decls)
+    pending = catalog_total - audited - stale
+    if pending < 0:
+        raise RuntimeError(
+            f"{label} SEMANTIC_AUDIT active record count ({audited} audited + {stale} stale) "
+            f"exceeds proved catalog ({catalog_total})"
+        )
+    summary: dict = {
+        "scope": "repository",
+        "catalog_total": catalog_total,
+        "entries_audited": audited,
+        "entries_passing": vf + vwc,
+        "verified_faithful": vf,
+        "verified_with_caveats": vwc,
+        "needs_revision": nr,
+        "stale": stale,
+        "pending": pending,
+        "declarations_audited": decls,
+        "records_total": records_total,
+        "audited_commit": commit_ref,
+        "url": _github_url(repo_url, commit_ref, "blob", "docs/SEMANTIC_AUDIT.md"),
+    }
+    if (repo_src / "docs" / "zh-CN" / "SEMANTIC_AUDIT.md").is_file():
+        summary["zh_url"] = _github_url(
+            repo_url, commit_ref, "blob", "docs/zh-CN/SEMANTIC_AUDIT.md"
+        )
+    return summary
+
+
 def parse_semantic_audit(
     src: Path,
     *,
@@ -1355,23 +1436,6 @@ def parse_semantic_audit(
             + ", ".join(overlap[:10])
         )
 
-    chemlib_audit = _parse_semantic_audit_single(
-        chemlib_src,
-        chemlib_repo_url,
-        chemlib_commit_sha,
-        allowed_proved_ids=chemlib_proved_ids,
-    )
-    if chemlib_audit is None:
-        raise RuntimeError(
-            f"Missing or invalid docs/SEMANTIC_AUDIT.md in chemlib checkout {chemlib_src}"
-        )
-    platform_audit = _parse_semantic_audit_single(src, repo_url, commit_sha)
-    if platform_audit is None:
-        raise RuntimeError(
-            f"Missing or invalid docs/SEMANTIC_AUDIT.md in FormalChem checkout {src}"
-        )
-
-    # Cross-check chemlib YAML records strictly against chemlib_proved_ids.
     chemlib_text = (chemlib_src / "docs" / "SEMANTIC_AUDIT.md").read_text(encoding="utf-8")
     chemlib_yaml = _parse_audit_yaml_records(chemlib_text, chemlib_src)
     if chemlib_yaml is None:
@@ -1384,26 +1448,7 @@ def parse_semantic_audit(
             raise RuntimeError(
                 f"chemlib SEMANTIC_AUDIT active catalog_entry {eid!r} is not in chemlib proved catalog"
             )
-    c_vf, c_vwc, c_nr, c_stale, c_audited, c_decls = _tally_audit_catalog_records(
-        chemlib_yaml["catalog_entries"]
-    )
-    c_expected = (c_vf, c_vwc, c_nr, c_stale, c_audited, c_decls, chemlib_yaml["records_total"])
-    c_actual = (
-        chemlib_audit["verified_faithful"],
-        chemlib_audit["verified_with_caveats"],
-        chemlib_audit["needs_revision"],
-        chemlib_audit["stale"],
-        chemlib_audit["entries_audited"],
-        chemlib_audit["declarations_audited"],
-        chemlib_audit["records_total"],
-    )
-    if c_expected != c_actual:
-        raise RuntimeError(
-            "chemlib SEMANTIC_AUDIT summary disagrees with YAML records "
-            f"(yaml={c_expected}, summary={c_actual})"
-        )
 
-    # Cross-check FormalChem platform YAML records partitioned by ownership.
     platform_text = (src / "docs" / "SEMANTIC_AUDIT.md").read_text(encoding="utf-8")
     platform_yaml = _parse_audit_yaml_records(platform_text, src)
     if platform_yaml is None:
@@ -1411,130 +1456,33 @@ def parse_semantic_audit(
             f"Invalid or missing YAML audit records in {src / 'docs' / 'SEMANTIC_AUDIT.md'}"
         )
     platform_owned_records = _owned_audit_records(
-        src, platform_text, platform_yaml, platform_audit, platform_proved_ids, chemlib_proved_ids
-    )
-    p_vf, p_vwc, p_nr, p_stale, p_audited, p_decls = _tally_audit_catalog_records(
-        platform_owned_records
-    )
-    p_expected = (p_vf, p_vwc, p_nr, p_stale, p_audited, p_decls)
-    p_actual = (
-        platform_audit["verified_faithful"],
-        platform_audit["verified_with_caveats"],
-        platform_audit["needs_revision"],
-        platform_audit["stale"],
-        platform_audit["entries_audited"],
-        platform_audit["declarations_audited"],
-    )
-    if p_expected != p_actual:
-        raise RuntimeError(
-            "FormalChem SEMANTIC_AUDIT Coverage Summary disagrees with platform-owned YAML records "
-            f"(yaml={p_expected}, summary={p_actual}); possible double-counting of migrated chemlib "
-            "entries or verdict mismatch"
-        )
-    if platform_audit["records_total"] not in {
-        platform_yaml["audit_records_total"],
-        platform_yaml["records_total"],
-    }:
-        raise RuntimeError(
-            f"FormalChem SEMANTIC_AUDIT records_total ({platform_audit['records_total']}) "
-            f"disagrees with YAML record count (audit={platform_yaml['audit_records_total']}, "
-            f"all={platform_yaml['records_total']})"
-        )
-
-    if chemlib_audit["scope"] != "repository":
-        raise RuntimeError(
-            f"Dual-repo chemlib SEMANTIC_AUDIT must use repository scope, got {chemlib_audit['scope']!r}"
-        )
-    if platform_audit["scope"] != "repository":
-        raise RuntimeError(
-            f"Dual-repo FormalChem SEMANTIC_AUDIT must use repository scope, got {platform_audit['scope']!r}"
-        )
-
-    # Verify both summary anchor commits exist in their own git repos, are
-    # ancestors of HEAD, cover every active audited record's commit, entry ID,
-    # and verified declaration set, and match each repository's exact proved
-    # denominator at its anchor commit.
-    chemlib_anchor_decls = _proved_decls_at_commit(chemlib_src, chemlib_audit["audited_commit"])
-    if chemlib_anchor_decls is None:
-        raise RuntimeError(
-            f"chemlib SEMANTIC_AUDIT anchor commit {chemlib_audit['audited_commit']!r} "
-            f"does not resolve to a valid commit with formalization.yaml in {chemlib_src}"
-        )
-    _assert_commits_ancestors_of(
-        chemlib_src, {chemlib_audit["audited_commit"]}, "HEAD", "chemlib SEMANTIC_AUDIT anchor"
-    )
-    _assert_commits_ancestors_of(
-        chemlib_src,
-        {rec["audited_commit"] for rec in chemlib_yaml["catalog_entries"]},
-        chemlib_audit["audited_commit"],
-        "chemlib SEMANTIC_AUDIT",
-    )
-    if chemlib_audit["catalog_total"] != len(chemlib_anchor_decls):
-        raise RuntimeError(
-            f"chemlib SEMANTIC_AUDIT catalog_total ({chemlib_audit['catalog_total']}) "
-            f"must equal proved entries at anchor commit {chemlib_audit['audited_commit']} "
-            f"({len(chemlib_anchor_decls)})"
-        )
-    for rec in chemlib_yaml["catalog_entries"]:
-        eid = rec["entry_id"]
-        if eid not in chemlib_anchor_decls:
-            raise RuntimeError(
-                f"chemlib SEMANTIC_AUDIT active entry {eid!r} was not a proved "
-                f"entry at anchor commit {chemlib_audit['audited_commit']}"
-            )
-        if rec["derived_status"] != "stale" and rec["audited_declarations"] != chemlib_anchor_decls[eid]:
-            raise RuntimeError(
-                f"chemlib SEMANTIC_AUDIT declarations for {eid!r} disagree with "
-                f"formalization.yaml at anchor commit {chemlib_audit['audited_commit']}"
-            )
-    if chemlib_audit["catalog_total"] > len(chemlib_proved_ids):
-        raise RuntimeError(
-            f"chemlib SEMANTIC_AUDIT catalog_total ({chemlib_audit['catalog_total']}) "
-            f"exceeds chemlib proved entries ({len(chemlib_proved_ids)})"
-        )
-
-    platform_anchor_decls = _proved_decls_at_commit(src, platform_audit["audited_commit"])
-    if platform_anchor_decls is None:
-        raise RuntimeError(
-            f"FormalChem SEMANTIC_AUDIT anchor commit {platform_audit['audited_commit']!r} "
-            f"does not resolve to a valid commit with formalization.yaml in {src}"
-        )
-    _assert_commits_ancestors_of(
-        src, {platform_audit["audited_commit"]}, "HEAD", "FormalChem SEMANTIC_AUDIT anchor"
-    )
-    _assert_commits_ancestors_of(
         src,
-        {rec["audited_commit"] for rec in platform_owned_records},
-        platform_audit["audited_commit"],
-        "FormalChem SEMANTIC_AUDIT",
+        platform_text,
+        platform_yaml,
+        {"records_total": platform_yaml["records_total"]},
+        platform_proved_ids,
+        chemlib_proved_ids,
     )
-    expected_platform_anchor_ids = (
-        set(platform_anchor_decls) - chemlib_proved_ids - platform_yaml["research_transferred_ids"]
+
+    chemlib_audit = _derive_audit_summary(
+        chemlib_src,
+        chemlib_yaml["catalog_entries"],
+        _proved_decls_at_commit(chemlib_src, chemlib_commit_sha),
+        chemlib_repo_url,
+        chemlib_commit_sha,
+        chemlib_yaml["records_total"],
+        label="chemlib",
     )
-    if platform_audit["catalog_total"] != len(expected_platform_anchor_ids):
-        raise RuntimeError(
-            f"FormalChem SEMANTIC_AUDIT catalog_total ({platform_audit['catalog_total']}) "
-            f"must equal platform proved entries at anchor commit "
-            f"{platform_audit['audited_commit']} ({len(expected_platform_anchor_ids)})"
-        )
-    for rec in platform_owned_records:
-        eid = rec["entry_id"]
-        if eid not in expected_platform_anchor_ids:
-            raise RuntimeError(
-                f"FormalChem SEMANTIC_AUDIT active entry {eid!r} was not a "
-                f"platform proved entry at anchor commit {platform_audit['audited_commit']}"
-            )
-        if rec["derived_status"] != "stale" and _norm_decls(rec["audited_declarations"]) != _norm_decls(platform_anchor_decls[eid]):
-            raise RuntimeError(
-                f"FormalChem SEMANTIC_AUDIT declarations for {eid!r} disagree with "
-                f"formalization.yaml at anchor commit {platform_audit['audited_commit']}"
-            )
-    if platform_audit["catalog_total"] > len(platform_proved_ids):
-        raise RuntimeError(
-            f"FormalChem SEMANTIC_AUDIT catalog_total ({platform_audit['catalog_total']}) "
-            f"exceeds platform proved entries ({len(platform_proved_ids)}); "
-            "possible double-counting of migrated chemlib entries"
-        )
+    platform_audit = _derive_audit_summary(
+        src,
+        platform_owned_records,
+        _proved_decls_at_commit(src, commit_sha),
+        repo_url,
+        commit_sha,
+        platform_yaml["records_total"],
+        label="FormalChem",
+        normalize=_norm_decls,
+    )
 
     audited_commit = (
         chemlib_audit["audited_commit"]

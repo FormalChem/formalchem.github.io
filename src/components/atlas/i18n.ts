@@ -19,7 +19,7 @@ export const STRINGS = {
   "search.hint": { en: "⌘K / / to focus · Enter jumps to the first match", zh: "⌘K / / 聚焦 · 回车飞跃到首个匹配项" },
   "view.label": { en: "View", zh: "视图" },
   "view.subjects": { en: "Subjects (22)", zh: "22 学科" },
-  "view.all": { en: "All entries (536)", zh: "全部条目 (536)" },
+  "view.all": { en: "All entries ({n})", zh: "全部条目 ({n})" },
   "collection.label": { en: "Collection", zh: "来源" },
   "collection.all": { en: "All", zh: "全部" },
   "collection.chemlib": { en: "chemlib core", zh: "chemlib 上游稳定核" },
@@ -139,8 +139,8 @@ export const STRINGS = {
   "dialog.close": { en: "Close dialog", zh: "关闭弹窗" },
   "dialog.overview.title": { en: "Atlas overview", zh: "全图总览" },
   "dialog.overview.lede": {
-    en: "536 topics, 10,831 kernel-checked theorems and 623 real Lean import edges across 22 subject galaxies.",
-    zh: "4 大板块、22 个学科星系，共 536 个化学主题、10,831 条内核核验定理与 623 条真实 Lean import 依赖边。",
+    en: "{nodes} topics, {theorems} kernel-checked theorems and {edges} real Lean import edges across {galaxies} subject galaxies.",
+    zh: "4 大板块、{galaxies} 个学科星系，共 {nodes} 个化学主题、{theorems} 条内核核验定理与 {edges} 条真实 Lean import 依赖边。",
   },
   "dialog.overview.nodes": { en: "Topics", zh: "化学主题" },
   "dialog.overview.theorems": { en: "Theorems", zh: "定理" },
@@ -195,8 +195,8 @@ export const STRINGS = {
     zh: "Level 1 · 宇宙全景（zoom < 0.55）：4 大化学板块星云、22 个带标签的学科星系，以及星系间的宏观依赖流。",
   },
   "dialog.help.l2": {
-    en: "Level 2 · Subject galaxies (0.55–1.8): 536 topic stars sized by theorem count and out-degree, real Lean import filaments, paper diamonds and conjecture/task halos.",
-    zh: "Level 2 · 学科星系（0.55–1.8）：536 个按定理数与被依赖度缩放的化学主题星体、真实 Lean import 依赖连线、论文菱形与猜想/任务光环。",
+    en: "Level 2 · Subject galaxies (0.55–1.8): {nodes} topic stars sized by theorem count and out-degree, real Lean import filaments, paper diamonds and conjecture/task halos.",
+    zh: "Level 2 · 学科星系（0.55–1.8）：{nodes} 个按定理数与被依赖度缩放的化学主题星体、真实 Lean import 依赖连线、论文菱形与猜想/任务光环。",
   },
   "dialog.help.l3": {
     en: "Level 3 · Topic focus (1.8–4.5): the selected star's direct upstream and downstream neighbours light up with directed arrows; unrelated stars fade.",

@@ -180,7 +180,10 @@ const lastIssue = Math.max(...SITE.open_tasks.map((task) => task.issue_number ??
   lang={lang}
   path={path}
   title={t(lang, "home.meta.title")}
-  description={t(lang, "home.meta.description")}
+  description={t(lang, "home.meta.description", {
+    theorems: formatNumber(theoremsTotal),
+    domains: domainCount,
+  })}
 >
   <section class="wrap hero hero-home">
     <p class="section-label">{t(lang, "home.kicker")}</p>
