@@ -35,6 +35,21 @@ const items = [
   {
     date: "2026-12",
     title: zh
+      ? "chemlib v0.12.0 与下游去重首轮落地：FormalChem 净删 1,287 行重复与晋升代码"
+      : "chemlib v0.12.0 and Deduplication Wave 1: 1,287 Lean lines removed across FormalChem",
+    body: zh
+      ? "chemlib v0.12.0（173 个模块 / 157 个条目 / 3,007 条定理）新增有限集合正则系综与构象平均核心 FinsetEnsemble（28 条定理），并将 3 个高扇入基础模块（LaSalle、HeatCapacityRelations、VanDerWaals，57 条定理）自 FormalChem 1:1 整模块晋升。FormalChem 同步退役 3 个已晋升模块（−1,063 行，切换 9 个下游导入方），并对 Stereochemistry、GaussianIntegrals、FreeEnergyPerturbation、ConformationalAveraging、EnsembleEquivalence 五个模块实施原地去重（净减 224 行，删除 11 个私有辅助、17 个定义统一为 abbrev、31 个重复证明折叠为单行委托，零定理丢失）。全部 20 个受影响条目均完成独立异构双盲语义复审，FormalChem 导入 chemlib 比例由 56.9% 升至 59.5%。双仓现共 537 个条目、10,859 条已验算定理、626 条真实 Lean 依赖边，271 条「无附加限定」/ 266 条「附适用边界」（0 过期，L0–L3 推导深度 537/537 全覆盖）。"
+      : "chemlib v0.12.0 (173 modules / 157 entries / 3,007 theorems) adds the finite-set canonical Boltzmann and conformer averaging core FinsetEnsemble (28 theorems) and promotes three high-fan-in foundational modules (LaSalle, HeatCapacityRelations, and VanDerWaals, 57 theorems) 1:1 from FormalChem. FormalChem retires those three promoted modules (−1,063 lines, switching 9 downstream importers) and deduplicates Stereochemistry, GaussianIntegrals, FreeEnergyPerturbation, ConformationalAveraging, and EnsembleEquivalence in place (−224 net lines, 11 private helpers deleted, 17 definitions unified via abbrev, and 31 duplicated proof bodies collapsed to one-line delegations with zero theorem loss). All 20 affected entries completed independent dual-blind semantic re-audit, lifting FormalChem's chemlib adoption from 56.9% to 59.5%. Across both repositories there are now 537 proved entries, 10,859 kernel-verified theorems, 626 real Lean dependency edges, and 271 verified faithful / 266 verified with caveats (0 stale, 537/537 L0–L3 derivation depth).",
+    links: [
+      { label: "chemlib v0.12.0 ↗", href: `${chemlibUrl}/releases/tag/v0.12.0` },
+      { label: zh ? "语义审计浏览" : "Semantic review", href: reviewHref },
+      { label: zh ? "化学知识星图 Atlas" : "Chemistry Atlas", href: atlasHref },
+      { label: zh ? "增长曲线" : "Growth", href: growthHref },
+    ],
+  },
+  {
+    date: "2026-12",
+    title: zh
       ? "chemlib v0.11.0 可组合核心发布：三项整模块晋升、系综与分子/电子结构统一、双仓 L0–L3 推导深度全覆盖"
       : "chemlib v0.11.0 composable core released: three full-module promotions, unified ensemble and molecular/electronic-structure modules, and L0–L3 derivation depth across both repositories",
     body: zh
@@ -143,8 +158,8 @@ const items = [
   title={zh ? "动态与版本 — FormalChem" : "News and releases — FormalChem"}
   description={
     zh
-      ? "FormalChem 的项目动态与版本里程碑：chemlib v0.11.0 可组合核心与双仓 L0–L3 推导深度全覆盖、chemlib v0.10.0 与 35 条开放任务、门户重构与化学知识星图 Atlas、Worker CLI 与 GitHub Issues 认领、chemlib v0.9.0 与首个整模块晋升、FormalChem-Research 档案与开放猜想、chemlib v0.5.0 上游稳定核拆分。"
-      : "FormalChem project news and release milestones: the chemlib v0.11.0 composable core and L0–L3 derivation depth across both repositories, chemlib v0.10.0 and the 35-task board, the portal rebuild and Chemistry Atlas, Worker CLI and GitHub Issues claiming, chemlib v0.9.0 and the first full-module promotion, the FormalChem-Research archive and open conjectures, and the chemlib v0.5.0 upstream stable-core split."
+      ? "FormalChem 的项目动态与版本里程碑：chemlib v0.12.0 与下游去重首轮落地、chemlib v0.11.0 可组合核心与双仓 L0–L3 推导深度全覆盖、chemlib v0.10.0 与 35 条开放任务、门户重构与化学知识星图 Atlas、Worker CLI 与 GitHub Issues 认领、chemlib v0.9.0 与首个整模块晋升、FormalChem-Research 档案与开放猜想、chemlib v0.5.0 上游稳定核拆分。"
+      : "FormalChem project news and release milestones: chemlib v0.12.0 and Deduplication Wave 1, the chemlib v0.11.0 composable core and L0–L3 derivation depth across both repositories, chemlib v0.10.0 and the 35-task board, the portal rebuild and Chemistry Atlas, Worker CLI and GitHub Issues claiming, chemlib v0.9.0 and the first full-module promotion, the FormalChem-Research archive and open conjectures, and the chemlib v0.5.0 upstream stable-core split."
   }
   activeNav="about"
 >
