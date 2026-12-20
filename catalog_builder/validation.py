@@ -389,8 +389,13 @@ def _expert_review_summary(path: Path, proved_ids: dict[str, set[str]]) -> dict:
     return {"total_targets": len(seen), **counts}
 
 
-def _merge_local_evidence(src: Path, entries: list[dict], proved_ids: dict[str, set[str]]) -> dict:
-    """Attach FormalChem metadata and return optional public summary fields."""
+def _merge_local_evidence(
+    src: Path,
+    entries: list[dict],
+    proved_ids: dict[str, set[str]],
+    chemlib_src: Path | None = None,
+) -> dict:
+    """Attach FormalChem (and optional chemlib) semantic metadata and return public summary fields."""
     summary: dict = {}
     local = {
         entry["id"]: entry for entry in entries
@@ -402,11 +407,12 @@ def _merge_local_evidence(src: Path, entries: list[dict], proved_ids: dict[str, 
         eid: {name for block in entry["declarations"] for name in block["declarations"]}
         for eid, entry in local.items()
     }
+    counts = dict.fromkeys(_DERIVATION_DEPTHS, 0)
+    have_depth = False
     if metadata_path.exists():
         metadata = _load_evidence(metadata_path).get("entries")
         if not isinstance(metadata, dict) or metadata.keys() != local.keys():
             raise RuntimeError(f"{metadata_path}: entries must match FormalChem proved IDs exactly")
-        counts = dict.fromkeys(_DERIVATION_DEPTHS, 0)
         for eid, item in metadata.items():
             if (
                 not isinstance(item, dict) or item.get("derivation_depth") not in _DERIVATION_DEPTHS
@@ -418,6 +424,41 @@ def _merge_local_evidence(src: Path, entries: list[dict], proved_ids: dict[str, 
             counts[item["derivation_depth"]] += 1
             for key in ("derivation_depth", "primary_theorem", "rationale", "caveats"):
                 local[eid][key] = item[key]
+        have_depth = True
+
+    if chemlib_src is not None:
+        chemlib_meta_path = chemlib_src / "catalog" / "semantic_metadata.yaml"
+        if chemlib_meta_path.exists():
+            upstream = {
+                entry["id"]: entry for entry in entries
+                if entry["proved"] and entry.get("source_repo") == "chemlib"
+            }
+            upstream_decls = {
+                eid: {name for block in entry["declarations"] for name in block["declarations"]}
+                for eid, entry in upstream.items()
+            }
+            cmeta = _load_evidence(chemlib_meta_path).get("entries")
+            if not isinstance(cmeta, dict) or cmeta.keys() != upstream.keys():
+                raise RuntimeError(f"{chemlib_meta_path}: entries must match chemlib proved IDs exactly")
+            for eid, item in cmeta.items():
+                cavs = item.get("caveats") if "caveats" in item else item.get("caveats_en")
+                if (
+                    not isinstance(item, dict) or item.get("derivation_depth") not in _DERIVATION_DEPTHS
+                    or not _nonempty(item.get("primary_theorem"))
+                    or item["primary_theorem"] not in upstream_decls[eid]
+                    or not _nonempty(item.get("rationale")) or not _valid_caveats(cavs)
+                ):
+                    raise RuntimeError(f"{chemlib_meta_path}: invalid semantic metadata for {eid}")
+                counts[item["derivation_depth"]] += 1
+                upstream[eid]["derivation_depth"] = item["derivation_depth"]
+                upstream[eid]["primary_theorem"] = item["primary_theorem"]
+                upstream[eid]["rationale"] = item["rationale"]
+                upstream[eid]["caveats"] = cavs
+                if _nonempty(item.get("reference")):
+                    upstream[eid]["reference"] = item["reference"]
+            have_depth = True
+
+    if have_depth:
         summary["derivation_depth_counts"] = counts
 
     if fingerprint_path.exists():

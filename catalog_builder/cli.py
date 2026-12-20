@@ -349,7 +349,9 @@ def main() -> None:
     )
     if semantic_audit is not None:
         catalog["semantic_audit"] = semantic_audit
-    evidence_summary = _merge_local_evidence(src, catalog["entries"], proved_ids)
+    evidence_summary = _merge_local_evidence(
+        src, catalog["entries"], proved_ids, chemlib_src=chemlib_src if is_dual else None
+    )
     for key in ("derivation_depth_counts", "statement_fingerprints", "expert_review"):
         if key in evidence_summary:
             catalog[key] = evidence_summary[key]

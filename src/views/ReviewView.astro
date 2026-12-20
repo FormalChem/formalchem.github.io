@@ -188,7 +188,7 @@ const expertSteps = zh
   <section class="wrap section" id="browser">
     <p class="section-label">{zh ? "交互式浏览器" : "INTERACTIVE BROWSER"}</p>
     <div class="section-head">
-      <h2>{zh ? "检索 528 条审计记录" : "Search all 528 audit records"}</h2>
+      <h2>{zh ? `检索 ${formatNumber(SITE.stats.entries)} 条审计记录` : `Search all ${formatNumber(SITE.stats.entries)} audit records`}</h2>
       <p>
         {zh
           ? "按审计结论、来源仓库、22 个学科或关键词筛选；点击条目可展开全部 caveats、审计元信息，并提交专家复核意见。"
