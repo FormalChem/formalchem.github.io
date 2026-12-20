@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
-import { SITE, domainLabel, docsUrl, taskCategories, taskDomains } from "../lib/site"
+import { SITE, domainLabel, docsUrl, isDomainSlugLabel, taskCategories, taskDomains } from "../lib/site"
 import {
   AGENT_PROMPT,
   BASELINE_COMMANDS,
@@ -177,7 +177,7 @@ const copyLabel = t(lang, "tasks.task.copy")
                   {difficultyLabel(lang, task.difficulty)}
                 </span>
                 {task.labels
-                  .filter((label) => label !== "claimable")
+                  .filter((label) => label !== "claimable" && !isDomainSlugLabel(label))
                   .map((label) => (
                     <span class="badge">{taskLabel(lang, label)}</span>
                   ))}

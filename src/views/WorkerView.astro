@@ -279,8 +279,8 @@ const markerFields = [
       </h2>
       <p>
         {zh
-          ? "开放任务 TASK-01 至 TASK-25 对应 GitHub Issues #102–#126；下面以 TASK-01（#102）为例。"
-          : "Open tasks TASK-01 through TASK-25 are tracked as GitHub Issues #102–#126; the walkthrough uses TASK-01 (#102)."}
+          ? `开放任务 TASK-01 至 TASK-${String(tasks.length).padStart(2, "0")} 对应 GitHub Issues #${firstIssue}–#${lastIssue}；下面以 TASK-01（#102）为例。`
+          : `Open tasks TASK-01 through TASK-${String(tasks.length).padStart(2, "0")} are tracked as GitHub Issues #${firstIssue}–#${lastIssue}; the walkthrough uses TASK-01 (#102).`}
       </p>
     </div>
 
