@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
 import LibraryExplorer from "../components/LibraryExplorer"
-import { DOMAINS, GROUPS } from "../lib/site"
+import { DOMAINS, GROUPS, SITE } from "../lib/site"
 import { currentBase, domainPath, withBase } from "../lib/paths"
 import { t } from "../lib/glossary"
 import { formatNumber } from "../lib/format"
@@ -14,6 +14,11 @@ interface Props {
 const { lang } = Astro.props
 const base = currentBase()
 const path = lang === "zh" ? "zh/library/" : "library/"
+const libraryCounts = {
+  entries: formatNumber(SITE.stats.entries),
+  theorems: formatNumber(SITE.stats.theorems),
+  domains: formatNumber(SITE.stats.domains),
+}
 
 const explorerDomains = DOMAINS.map((d) => ({
   name: d.name,
@@ -28,14 +33,14 @@ const explorerGroups = GROUPS.map((g) => ({ id: g.id, members: g.members }))
   lang={lang}
   path={path}
   title={t(lang, "library.meta.title")}
-  description={t(lang, "library.meta.description")}
+  description={t(lang, "library.meta.description", libraryCounts)}
   activeNav="library"
 >
   <div class="page-head">
     <div class="wrap">
       <p class="section-label">{t(lang, "library.kicker")}</p>
       <h1>{t(lang, "library.h1")}</h1>
-      <p class="lede">{t(lang, "library.lede")}</p>
+      <p class="lede">{t(lang, "library.lede", libraryCounts)}</p>
     </div>
   </div>
 

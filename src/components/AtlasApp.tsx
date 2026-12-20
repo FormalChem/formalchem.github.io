@@ -2504,7 +2504,7 @@ export default function AtlasApp({ lang, base }: { lang: Lang; base: string }) {
                     aria-pressed={viewMode === "all"}
                     onClick={() => setViewMode("all")}
                   >
-                    {at(lang, "view.all")}
+                    {at(lang, "view.all", { n: formatInt(model.data.stats.nodes) })}
                   </button>
                 </div>
                 <div className="atlas-filters">
@@ -2710,7 +2710,12 @@ export default function AtlasApp({ lang, base }: { lang: Lang; base: string }) {
               ×
             </button>
           </div>
-          <p className="atlas-dialog-lede">{at(lang, "dialog.overview.lede")}</p>
+          <p className="atlas-dialog-lede">{at(lang, "dialog.overview.lede", {
+            nodes: formatInt(model.data.stats.nodes),
+            theorems: formatInt(model.data.stats.theorems),
+            edges: formatInt(model.data.stats.edges),
+            galaxies: model.data.galaxies.length,
+          })}</p>
           <div className="atlas-stat-grid atlas-stat-grid-wide">
             <div className="atlas-stat-card">
               <span className="atlas-stat-value">{formatInt(totals.nodes)}</span>
@@ -3072,7 +3077,7 @@ export default function AtlasApp({ lang, base }: { lang: Lang; base: string }) {
             <h3>{at(lang, "dialog.help.levels")}</h3>
             <ol className="atlas-help-levels">
               <li>{at(lang, "dialog.help.l1")}</li>
-              <li>{at(lang, "dialog.help.l2")}</li>
+              <li>{at(lang, "dialog.help.l2", { nodes: formatInt(model.data.stats.nodes) })}</li>
               <li>{at(lang, "dialog.help.l3")}</li>
               <li>{at(lang, "dialog.help.l4")}</li>
             </ol>

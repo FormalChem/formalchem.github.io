@@ -71,7 +71,12 @@ const ledgerLinks = [
   lang={lang}
   path={path}
   title={t(lang, "verification.meta.title")}
-  description={t(lang, "verification.meta.description")}
+  description={t(lang, "verification.meta.description", {
+    audited: formatNumber(audit.entries_audited),
+    total: formatNumber(audit.catalog_total),
+    witnessed: formatNumber(premise.witnessed),
+    structures: formatNumber(premise.structures),
+  })}
   activeNav="verification"
 >
   <div class="page-head">

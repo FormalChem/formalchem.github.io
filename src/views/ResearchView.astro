@@ -312,6 +312,8 @@ const archiveCountTemplate = t(lang, "research.archive.count", {
             proved: archive.proved,
             audited: archive.statementAudited,
             decls: formatNumber(archive.declarations),
+            entries: formatNumber(SITE.stats.entries),
+            audited_main: formatNumber(SITE.semantic_audit.entries_audited),
           })}
         </p>
       </div>

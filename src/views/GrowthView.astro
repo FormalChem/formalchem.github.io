@@ -21,6 +21,12 @@ const first = series[0]
 const latest = series[series.length - 1]
 const peak = series.reduce((best, point) => (point.theorems > best.theorems ? point : best), series[0])
 
+function formalchemDepth(code: string): number {
+  return SITE.entries.filter(
+    (entry) => entry.source_repo === "formalchem" && entry.derivation_depth?.startsWith(code),
+  ).length
+}
+
 function pointAt(commit: string): { point: GrowthPoint; index: number } | undefined {
   const index = series.findIndex((point) => point.commit === commit)
   if (index < 0) return undefined
@@ -130,12 +136,20 @@ const versionMilestones = [
       : "chemlib v0.15.0 promotes SignalFlowGraphs, MeanFieldMagnetization, RouseDynamics, and the environmental transport chain DarcyFlow / ContaminantTransport (142 theorems) 1:1, enabling FormalChem to retire all five modules and migrate 10 downstream files; with zero new chemlib lines, GasParticlePartitioning is deduplicated in place to reuse LangmuirIsotherm, removing a net 3,029 Lean lines from FormalChem (7,824 cumulative across four rounds, zero theorem loss). chemlib holds 3,368 theorems, and across both repositories there are 537 proved entries and 10,859 kernel-verified theorems.",
   },
   {
-    version: `chemlib ${SITE.upstream_core.rev}`,
-    href: `${SITE.upstream_core.repo}/tree/${SITE.upstream_core.rev}`,
+    version: "chemlib v0.16.0",
+    href: `${SITE.upstream_core.repo}/tree/v0.16.0`,
     title: zh ? "下游去重第五轮收官：分子对称性链晋升，非包装高扇入基础模块清零" : "Deduplication Wave 5: molecular symmetry chain promotion completing high-fan-in consolidation",
     body: zh
-      ? `chemlib ${SITE.upstream_core.rev} 1:1 晋升结构对称性双模块链 AutomorphismActions 与 PointGroupOperations（42 条定理），驱动 FormalChem 退役最后 2 个非包装高扇入基础模块（−682 行）并切换 3 个直接下游文件；五轮累计净删 8,506 行 Lean 代码（零定理丢失），FormalChem 中 fanin ≥ 2 的非包装基础模块已清零，导入 chemlib 占比达 64.4%（233/362）。chemlib 共 ${formatNumber(SITE.upstream_core.theorems)} 条定理，双仓维持 ${formatNumber(SITE.stats.entries)} 个已证条目、${formatNumber(SITE.stats.theorems)} 条已验算定理，L0–L3 推导深度 ${formatNumber(SITE.stats.entries)}/${formatNumber(SITE.stats.entries)} 全覆盖。`
-      : `chemlib ${SITE.upstream_core.rev} promotes the two-module molecular symmetry chain AutomorphismActions and PointGroupOperations (42 theorems) 1:1, enabling FormalChem to retire the last two non-wrapper high-fan-in foundational modules (−682 lines) and migrate three direct downstream files; across all five waves, a cumulative net 8,506 Lean lines are removed with zero theorem loss, zero non-wrapper fan-in ≥ 2 foundational modules remain in FormalChem, and chemlib adoption reaches 64.4% (233/362). chemlib holds ${formatNumber(SITE.upstream_core.theorems)} theorems, and across both repositories there are ${formatNumber(SITE.stats.entries)} proved entries and ${formatNumber(SITE.stats.theorems)} kernel-verified theorems, with L0–L3 derivation depth covering all ${formatNumber(SITE.stats.entries)} entries.`,
+      ? "chemlib v0.16.0 1:1 晋升结构对称性双模块链 AutomorphismActions 与 PointGroupOperations（42 条定理），驱动 FormalChem 退役最后 2 个非包装高扇入基础模块（−682 行）并切换 3 个直接下游文件；五轮累计净删 8,506 行 Lean 代码（零定理丢失），FormalChem 中 fanin ≥ 2 的非包装基础模块已清零，导入 chemlib 占比达 64.4%（233/362）。chemlib 共 3,410 条定理，双仓维持 537 个已证条目、10,859 条已验算定理，L0–L3 推导深度 537/537 全覆盖。"
+      : "chemlib v0.16.0 promotes the two-module molecular symmetry chain AutomorphismActions and PointGroupOperations (42 theorems) 1:1, enabling FormalChem to retire the last two non-wrapper high-fan-in foundational modules (−682 lines) and migrate three direct downstream files; across all five waves, a cumulative net 8,506 Lean lines are removed with zero theorem loss, zero non-wrapper fan-in ≥ 2 foundational modules remain in FormalChem, and chemlib adoption reaches 64.4% (233/362). chemlib holds 3,410 theorems, and across both repositories there are 537 proved entries and 10,859 kernel-verified theorems, with L0–L3 derivation depth covering all 537 entries.",
+  },
+  {
+    version: `chemlib ${SITE.upstream_core.rev}`,
+    href: `${SITE.upstream_core.repo}/tree/${SITE.upstream_core.rev}`,
+    title: zh ? "Butler–Volmer 第一性原理推导、双仓前提账目治理与五个模块推导深化" : "First-principles Butler–Volmer derivation, premise-ledger governance across both repositories, and five modules upgraded to reduced derivations",
+    body: zh
+      ? `chemlib ${SITE.upstream_core.rev} 将 Chemlib.Electrochemistry.ButlerVolmer 由 L1_constitutive 升级为 L3_first_principles，新增 9 条公开定理，直接从 TransitionStateTheory.eyringRate 推导一般与对称 Butler–Volmer 方程、平衡零电流判据、电荷转移极化电阻 R_ct = RT/(nFj₀) 与阳极/阴极 Tafel 对数斜率；同时退场 36 个未被定理消费的样板 ModelAssumptions 壳（41 条包装声明，前提结构由 160 降至 124），实现提交净减 1,391 行，零科学定理丢失。FormalChem 同步收紧新建 ModelAssumptions 准入规则并退场 46 个样板前提壳（移除 58 条样板声明），双仓合计退场 82 个样板前提壳；BetheWeizsackerMassFormula、DetectionLimitsFiguresOfMerit、StandardAdditionAndInternalStandard、NuclearShellModel 与 CoordinationChemistry 五个模块由 L1_constitutive 升级为 L2_reduced_derivation（新增 40 条公开定理），FormalChem 推导深度分布收敛为 L0 ${formatNumber(formalchemDepth("L0"))} / L1 ${formatNumber(formalchemDepth("L1"))} / L2 ${formatNumber(formalchemDepth("L2"))} / L3 ${formatNumber(formalchemDepth("L3"))}，L1 仅余 5 个本质经验或记账模块。chemlib 共 ${formatNumber(SITE.upstream_core.theorems)} 条定理，双仓共 ${formatNumber(SITE.stats.entries)} 个已证条目、${formatNumber(SITE.stats.theorems)} 条已验算定理，L0–L3 推导深度 ${formatNumber(SITE.stats.entries)}/${formatNumber(SITE.stats.entries)} 全覆盖。`
+      : `chemlib ${SITE.upstream_core.rev} upgrades Chemlib.Electrochemistry.ButlerVolmer from L1_constitutive to L3_first_principles with 9 new public theorems deriving the general and symmetric Butler–Volmer equations, the equilibrium zero-current criterion, the charge-transfer polarization resistance R_ct = RT/(nFj₀), and the anodic/cathodic Tafel log-slopes directly from TransitionStateTheory.eyringRate; it also retires 36 boilerplate ModelAssumptions shells that no theorem consumed (41 wrapper declarations, premise structures 160 → 124), a net reduction of 1,391 lines in the implementation commit, with zero loss of scientific theorems. FormalChem tightens its admission criteria for new ModelAssumptions structures and retires 46 boilerplate premise shells (58 boilerplate declarations removed), 82 boilerplate premise shells retired across both repositories; five modules — BetheWeizsackerMassFormula, DetectionLimitsFiguresOfMerit, StandardAdditionAndInternalStandard, NuclearShellModel, and CoordinationChemistry — move from L1_constitutive to L2_reduced_derivation (+40 public theorems), converging FormalChem's derivation-depth distribution to L0 ${formatNumber(formalchemDepth("L0"))} / L1 ${formatNumber(formalchemDepth("L1"))} / L2 ${formatNumber(formalchemDepth("L2"))} / L3 ${formatNumber(formalchemDepth("L3"))}, with L1 reduced to five essentially empirical or bookkeeping modules. chemlib holds ${formatNumber(SITE.upstream_core.theorems)} theorems; across both repositories there are ${formatNumber(SITE.stats.entries)} proved entries and ${formatNumber(SITE.stats.theorems)} kernel-verified theorems, with L0–L3 derivation depth covering all ${formatNumber(SITE.stats.entries)} entries.`,
   },
 ]
 
