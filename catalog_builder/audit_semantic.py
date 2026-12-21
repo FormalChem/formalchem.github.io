@@ -35,7 +35,7 @@ _CHEMLIB_RELEASE_PREFIX = (
     "dddb44e6c57377c2f8910e1b1497d9304cc5fd630a0461a427a16178422af9d5",
     "d869da4fbe39d9d59880407ddf0d1ccda3448b669eb2e9e6a330a70672279f5a",
 )
-_CHEMLIB_RELEASES_HEAD = "3573a8a5a6ef1da5b59fb9996ccfe9cf5786f4629a7ebf9363bdd2211f79ebee"
+_CHEMLIB_RELEASES_HEAD = "2d4309f762a9da55e28fb100772c2d3342f4ca803a9a44e74be019e2107352f6"
 _CHEMLIB_RELEASE_KEYS = {
     "tag", "tag_sha", "commit", "record_id", "base_commit", "lock_commit",
     "frozen_blocks", "promoted_entries", "chain_sha256",
