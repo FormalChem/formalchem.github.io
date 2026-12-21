@@ -2,7 +2,7 @@ import type { Lang } from "./types"
 
 /* Content for the home-page "law ↔ proof" showcase. Every entry id and
    declaration name below exists in src/data/site.json and in the pinned
-   upstream sources (chemlib@v0.19.0 / FormalChem 6166a282). */
+   upstream sources (chemlib@v0.19.0 / FormalChem 9858c729). */
 
 export type ShowcaseLawCopy = {
   tabLabel: string
