@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 import subprocess
 from pathlib import Path
@@ -28,6 +30,81 @@ _LINEAGE_ANCHORS = {
     "transferred_entry_count": 31,
     "v051_base_commit": _V051_SOURCE,
 }
+# Mirrors FormalChem/scripts/audit.py:validate_releases and its hash-chain head.
+_CHEMLIB_RELEASE_PREFIX = (
+    "dddb44e6c57377c2f8910e1b1497d9304cc5fd630a0461a427a16178422af9d5",
+    "d869da4fbe39d9d59880407ddf0d1ccda3448b669eb2e9e6a330a70672279f5a",
+)
+_CHEMLIB_RELEASES_HEAD = "3573a8a5a6ef1da5b59fb9996ccfe9cf5786f4629a7ebf9363bdd2211f79ebee"
+_CHEMLIB_RELEASE_KEYS = {
+    "tag", "tag_sha", "commit", "record_id", "base_commit", "lock_commit",
+    "frozen_blocks", "promoted_entries", "chain_sha256",
+}
+_CHEMLIB_TAG_RE = re.compile(r"^v(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}$")
+_CHEMLIB_V0150_FROZEN_BLOCKS = 1009
+_CHEMLIB_INITIAL_VERSION = (0, 15, 0)
+
+
+def _chemlib_release_digest(entry: dict, previous: str | None) -> str:
+    """Reproduce FormalChem/scripts/audit.py:release_digest byte for byte."""
+    fields = {k: v for k, v in entry.items() if k != "chain_sha256"}
+    canonical = json.dumps(fields, sort_keys=True, separators=(",", ":"), ensure_ascii=False) + "\n"
+    return hashlib.sha256(((previous or "GENESIS") + "\n" + canonical).encode("utf-8")).hexdigest()
+
+
+def _check_chemlib_releases(path: Path, repos: dict) -> None:
+    doc = _load_evidence(path)
+    releases = doc.get("chemlib_releases")
+    prefix = _CHEMLIB_RELEASE_PREFIX
+    if not isinstance(releases, list) or len(releases) < len(prefix):
+        raise RuntimeError(f"{path}: missing chemlib release prefix")
+    previous: str | None = None
+    version = _CHEMLIB_INITIAL_VERSION
+    frozen = _CHEMLIB_V0150_FROZEN_BLOCKS
+    records: set[str] = set()
+    for i, entry in enumerate(releases):
+        if not isinstance(entry, dict) or entry.keys() != _CHEMLIB_RELEASE_KEYS:
+            raise RuntimeError(f"{path}: invalid chemlib release fields")
+        tag = entry["tag"]
+        if not isinstance(tag, str) or not _CHEMLIB_TAG_RE.fullmatch(tag):
+            raise RuntimeError(f"{path}: invalid chemlib tag")
+        current = tuple(int(part) for part in tag[1:].split("."))
+        if current <= version:
+            raise RuntimeError(f"{path}: duplicate or unordered chemlib tag: {tag}")
+        version = current
+        rid = entry["record_id"]
+        if rid != "SA-MIGRATION-CHEMLIB-" + tag.replace(".", "") or rid in records:
+            raise RuntimeError(f"{path}: invalid chemlib record: {tag}")
+        records.add(rid)
+        for field in ("tag_sha", "commit", "base_commit", "lock_commit"):
+            value = entry[field]
+            if not isinstance(value, str) or not _FULL_SHA_RE.fullmatch(value):
+                raise RuntimeError(f"{path}: invalid {tag} {field}")
+        if type(entry["frozen_blocks"]) is not int or entry["frozen_blocks"] <= frozen:
+            raise RuntimeError(f"{path}: invalid {tag} frozen_blocks")
+        frozen = entry["frozen_blocks"]
+        promoted = entry["promoted_entries"]
+        if (
+            not isinstance(promoted, list)
+            or not all(isinstance(key, str) and key.strip() for key in promoted)
+            or promoted != sorted(set(promoted))
+        ):
+            raise RuntimeError(f"{path}: invalid {tag} promoted_entries")
+        previous = _chemlib_release_digest(entry, previous)
+        if entry["chain_sha256"] != previous:
+            raise RuntimeError(f"{path}: invalid {tag} chain_sha256")
+        if i < len(prefix) and previous != prefix[i]:
+            raise RuntimeError(f"{path}: changed chemlib release prefix: {tag}")
+    if previous != _CHEMLIB_RELEASES_HEAD:
+        raise RuntimeError(f"{path}: invalid chemlib releases head")
+    chemlib = repos.get("chemlib")
+    if not isinstance(chemlib, dict):
+        raise RuntimeError(f"{path}: missing repositories.chemlib")
+    last = releases[-1]
+    if (last["tag"], last["commit"]) != (chemlib.get("pinned_tag"), chemlib.get("pinned_commit")):
+        raise RuntimeError(f"{path}: chemlib release head does not match pinned tag/commit")
+
+
 def _proved_decls_at_commit(repo_src: Path, commit_sha: str) -> dict[str, frozenset[str]] | None:
     """Read proved entry IDs and their verified declaration FQN sets from
     `<commit_sha>:formalization.yaml` in `repo_src`.
@@ -101,6 +178,7 @@ def _check_lineage(src: Path) -> None:
     research = repos.get("research") if isinstance(repos, dict) else None
     if not isinstance(research, dict) or research.get("prefixes") != list(_RESEARCH_PREFIXES):
         raise RuntimeError(f"{path}: inconsistent repositories.research.prefixes")
+    _check_chemlib_releases(path, repos)
 
 
 def _assert_commits_ancestors_of(
