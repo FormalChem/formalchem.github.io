@@ -33,6 +33,21 @@ const workerDirUrl = "https://github.com/FormalChem/FormalChem/tree/main/tools/w
 
 const items = [
   {
+    date: "2026-12-21",
+    title: zh
+      ? "chemlib v0.18.0：独立 Phase I 固定快照验证、保守接口指纹与 Meta.Attributes 拆分"
+      : "chemlib v0.18.0: independent Phase I snapshot verification, conservative interface fingerprints, and the Meta.Attributes split",
+    body: zh
+      ? "chemlib v0.18.0（193 个 Lean 模块 / 175 个条目 / 3,378 条定理 / 3,390 条已审声明，含 12 条 Foundations.Premises 共享声明）引入独立 Phase I 固定快照验证：常规本地与 PR 校验运行 `scripts/check_repo.py` 无需克隆 FormalChem 仓库，仅依赖本仓完整 Git 历史并校验固定快照 `catalog/v05_origin_snapshot.json`；在 `v*` 标签推送时于发布前以阻断式 `--with-origin` 模式完整重放跨仓历史。新增保守接口指纹新鲜度检查，以及由 Lean 内核直接提取的 124 个前提结构体与非空见证。`Chemlib.Meta.Attributes` 拆分为零 Mathlib 依赖的 `SimpSets`，以及 `DimEq` 与兼容门面，直接导入者由 21 降至 3，传递依赖由 95 降至 11，需重算审计的监视条目由 82 降至 11。同时正式区分 Audited Scientific Catalog 与 Full Lean Public API 两个稳定面并确立语义化版本治理策略。FormalChem 通过受哈希链保护的数据驱动版本升级引擎同步至 chemlib@v0.18.0，零本地 Lean 改动、零陈述指纹变化；双仓共 537 条已证明条目、10,809 条内核验证定理，独立双盲语义审计 100% 覆盖。"
+      : "chemlib v0.18.0 (193 Lean modules / 175 entries / 3,378 theorems / 3,390 audited declarations including 12 shared Chemlib.Foundations.Premises declarations) adds independent Phase I fixed-snapshot verification: routine local and pull-request validation via `scripts/check_repo.py` runs without a FormalChem checkout, relying only on this repository's complete Git history and validating the fixed snapshot `catalog/v05_origin_snapshot.json`; on `v*` tag pushes, release publication is gated on a blocking full cross-repository replay with `--with-origin`. It adds conservative interface-fingerprint freshness checks and 124 premise structures with non-vacuity witnesses extracted directly from the Lean kernel. `Chemlib.Meta.Attributes` is split into Mathlib-free `SimpSets` plus `DimEq` and a compatible facade, reducing direct importers from 21 to 3, transitive dependencies from 95 to 11, and re-audit watched entries from 82 to 11. SemVer governance now formally distinguishes the Audited Scientific Catalog from the Full Lean Public API. FormalChem moves to chemlib@v0.18.0 through a hash-chain-protected, data-driven release upgrade engine with zero local Lean changes and zero statement-fingerprint drift; across both repositories there are 537 proved entries and 10,809 kernel-verified theorems, all under independent dual-blind semantic audit.",
+    links: [
+      { label: "chemlib v0.18.0 ↗", href: `${chemlibUrl}/releases/tag/v0.18.0` },
+      { label: zh ? "语义审计浏览" : "Semantic review", href: reviewHref },
+      { label: zh ? "化学知识星图 Atlas" : "Chemistry Atlas", href: atlasHref },
+      { label: zh ? "增长曲线" : "Growth", href: growthHref },
+    ],
+  },
+  {
     date: "2026-12",
     title: zh
       ? "chemlib v0.17.0：Butler–Volmer 方程升级为 Eyring 过渡态理论第一性原理推导，退场 36 个样板前提壳"
@@ -248,8 +263,8 @@ const items = [
   title={zh ? "动态与版本 — FormalChem" : "News and releases — FormalChem"}
   description={
     zh
-      ? "FormalChem 的项目动态与版本里程碑：chemlib v0.17.0（Butler–Volmer 第一性原理推导与 36 个样板前提壳退场）、FormalChem 前提账目治理与五个模块由 L1 升至 L2、chemlib v0.16.0 与下游去重第五轮收官、chemlib v0.15.0 与下游去重第四轮落地、chemlib v0.14.0 与下游去重第三轮落地、chemlib v0.13.0 与下游去重第二轮落地、chemlib v0.12.0 与下游去重首轮落地、chemlib v0.11.0 可组合核心与双仓 L0–L3 推导深度全覆盖、chemlib v0.10.0 与 35 条开放任务、门户重构与化学知识星图 Atlas、Worker CLI 与 GitHub Issues 认领、chemlib v0.9.0 与首个整模块晋升、FormalChem-Research 档案与开放猜想、chemlib v0.5.0 上游稳定核拆分。"
-      : "FormalChem project news and release milestones: chemlib v0.17.0 (first-principles Butler–Volmer derivation and 36 boilerplate premise shells retired), FormalChem premise-ledger governance and five modules upgraded from L1 to L2, chemlib v0.16.0 and Deduplication Wave 5 completion, chemlib v0.15.0 and Deduplication Wave 4, chemlib v0.14.0 and Deduplication Wave 3, chemlib v0.13.0 and Deduplication Wave 2, chemlib v0.12.0 and Deduplication Wave 1, the chemlib v0.11.0 composable core and L0–L3 derivation depth across both repositories, chemlib v0.10.0 and the 35-task board, the portal rebuild and Chemistry Atlas, Worker CLI and GitHub Issues claiming, chemlib v0.9.0 and the first full-module promotion, the FormalChem-Research archive and open conjectures, and the chemlib v0.5.0 upstream stable-core split."
+      ? "FormalChem 的项目动态与版本里程碑：chemlib v0.18.0（独立 Phase I 固定快照验证、保守接口指纹、Meta.Attributes 拆分与双稳定面 SemVer 治理）、chemlib v0.17.0（Butler–Volmer 第一性原理推导与 36 个样板前提壳退场）、FormalChem 前提账目治理与五个模块由 L1 升至 L2、chemlib v0.16.0 与下游去重第五轮收官、chemlib v0.15.0 与下游去重第四轮落地、chemlib v0.14.0 与下游去重第三轮落地、chemlib v0.13.0 与下游去重第二轮落地、chemlib v0.12.0 与下游去重首轮落地、chemlib v0.11.0 可组合核心与双仓 L0–L3 推导深度全覆盖、chemlib v0.10.0 与 35 条开放任务、门户重构与化学知识星图 Atlas、Worker CLI 与 GitHub Issues 认领、chemlib v0.9.0 与首个整模块晋升、FormalChem-Research 档案与开放猜想、chemlib v0.5.0 上游稳定核拆分。"
+      : "FormalChem project news and release milestones: chemlib v0.18.0 (independent Phase I snapshot verification, conservative interface fingerprints, the Meta.Attributes split, and two-surface SemVer governance), chemlib v0.17.0 (first-principles Butler–Volmer derivation and 36 boilerplate premise shells retired), FormalChem premise-ledger governance and five modules upgraded from L1 to L2, chemlib v0.16.0 and Deduplication Wave 5 completion, chemlib v0.15.0 and Deduplication Wave 4, chemlib v0.14.0 and Deduplication Wave 3, chemlib v0.13.0 and Deduplication Wave 2, chemlib v0.12.0 and Deduplication Wave 1, the chemlib v0.11.0 composable core and L0–L3 derivation depth across both repositories, chemlib v0.10.0 and the 35-task board, the portal rebuild and Chemistry Atlas, Worker CLI and GitHub Issues claiming, chemlib v0.9.0 and the first full-module promotion, the FormalChem-Research archive and open conjectures, and the chemlib v0.5.0 upstream stable-core split."
   }
   activeNav="about"
 >
