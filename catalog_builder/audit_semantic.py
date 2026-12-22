@@ -17,6 +17,12 @@ from .validation import _UniqueKeyLoader, _YAML_LOADER, _load_evidence, _valid_c
 
 
 _AUDIT_SHA_RE = re.compile(r"^[0-9a-f]{7,40}$")
+_COMPACT_BASELINE = "SA-BASELINE-COMPACT-v1"
+# Match the family aliases in FormalChem/scripts/audit.py.
+_AUDITOR_PREFIX = re.compile(
+    r"(?:(?P<openai>gpt|openai|codex)|(?P<google>gemini|google)|"
+    r"claude|deepseek|kimi|qwen|llama|grok)(?=$|[._ -]|\d)"
+)
 # The v1 split is frozen at the same source as FormalChem/scripts/audit.py.
 _RESEARCH_MIGRATION = "SA-MIGRATION-RESEARCH-v1"
 _RESEARCH_SOURCE = "0839c4c5d7c4f2a8b8de4ff043fd7e34eef76fc5"
@@ -266,7 +272,7 @@ def _parse_audit_yaml_records(text: str, repo_src: Path) -> dict | None:
     conservative joint verdict from `auditors`, verifies every active record's
     `audited_commit` resolves to a real git commit in `repo_src` via a single batched
     `git cat-file --batch-check`, and separates `catalog_entry`, `infrastructure_module`,
-    and `migration` (`SA-MIGRATION-*`) records.
+    `baseline`, and `migration` (`SA-MIGRATION-*`) records.
     """
     yaml_blocks = _YAML_FENCE_RE.findall(text)
     if not yaml_blocks:
@@ -293,12 +299,23 @@ def _parse_audit_yaml_records(text: str, repo_src: Path) -> dict | None:
     _MIGRATION_KINDS = frozenset({"migration", "migration_record"})
 
     def _classify_record(rec: dict, rid: str) -> str:
-        """Strictly bind record_id prefix, audit_kind, and identity fields across
-        all three legal record kinds ('migration', 'infrastructure_module',
-        'catalog_entry'), returning 'invalid' on any cross-kind disguise or mismatch."""
+        """Bind each record ID to its kind and subject."""
         kind = rec.get("audit_kind")
         if kind is not None and not isinstance(kind, str):
             return "invalid"
+        if kind == "baseline" or rid.startswith("SA-BASELINE-COMPACT-v"):
+            bcommit = rec.get("baseline_commit")
+            asha = rec.get("archived_ledger_sha256")
+            ccount = rec.get("carried_records_count")
+            if (
+                kind != "baseline" or rid != _COMPACT_BASELINE
+                or rec.get("entry_id") is not None or rec.get("supersedes") is not None
+                or not isinstance(bcommit, str) or not _FULL_SHA_RE.fullmatch(bcommit)
+                or not isinstance(asha, str) or not re.fullmatch(r"[0-9a-f]{64}", asha)
+                or type(ccount) is not int or ccount < 0
+            ):
+                return "invalid"
+            return "baseline"
         has_mig_id = rid.startswith("SA-MIGRATION-")
         has_mig_kind = kind in _MIGRATION_KINDS
         has_infra_id = rid.startswith("SA-INFRA-")
@@ -354,11 +371,14 @@ def _parse_audit_yaml_records(text: str, repo_src: Path) -> dict | None:
             return None
         record_classes[rec_id] = cls
 
+    baseline = by_record_id.get(_COMPACT_BASELINE)
+    compact = baseline is not None
+    records_total = len(parsed_records) - sum(cls == "baseline" for cls in record_classes.values())
     superseded_ids: set[str] = set()
     for rec in parsed_records:
         rec_id = str(rec["record_id"]).strip()
         cls = record_classes[rec_id]
-        if cls == "migration":
+        if cls in ("migration", "baseline"):
             continue
         raw_sup = rec.get("supersedes")
         if raw_sup is None:
@@ -404,14 +424,24 @@ def _parse_audit_yaml_records(text: str, repo_src: Path) -> dict | None:
     for rec in parsed_records:
         rec_id = str(rec["record_id"]).strip()
         cls = record_classes[rec_id]
+        if cls == "baseline":
+            continue
         audit_kind = rec.get("audit_kind")
         status = str(rec.get("derived_status") or "").strip().lower()
         verdict = str(rec.get("verdict") or "").strip()
         raw_commit = rec.get("audited_commit")
         rec_commit = raw_commit.strip().lower() if isinstance(raw_commit, str) else ""
         has_provenance = "provenance" in rec
-        if "caveats" in rec:
-            caveats = rec["caveats"]
+        # Only records carried from this baseline may omit pre-v2 caveats.
+        carried = baseline is not None and "baseline_commit" in rec
+        if carried and (
+            not isinstance(rec["baseline_commit"], str)
+            or not _FULL_SHA_RE.fullmatch(rec["baseline_commit"])
+            or rec["baseline_commit"] != baseline.get("baseline_commit")
+        ):
+            return None
+        if "caveats" in rec or (compact and not carried and cls != "migration"):
+            caveats = rec.get("caveats")
             if not _valid_caveats(caveats):
                 return None
             if status != "stale" and verdict == "verified_faithful" and caveats:
@@ -421,7 +451,7 @@ def _parse_audit_yaml_records(text: str, repo_src: Path) -> dict | None:
         if has_provenance:
             provenance = rec["provenance"]
             if (
-                "caveats" not in rec or not isinstance(provenance, dict)
+                (not carried and "caveats" not in rec) or not isinstance(provenance, dict)
                 or provenance.get("independent_of_author") is not True
                 or not _AUDIT_SHA_RE.fullmatch(rec_commit)
                 or provenance.get("review_commit") != rec_commit
@@ -475,6 +505,14 @@ def _parse_audit_yaml_records(text: str, repo_src: Path) -> dict | None:
                     return None
                 auditors = rec.get("auditors")
                 if not isinstance(auditors, dict) or len(auditors) < 2:
+                    return None
+                families = set()
+                for name in auditors:
+                    match = _AUDITOR_PREFIX.match(name.lower()) if isinstance(name, str) else None
+                    if not match:
+                        return None
+                    families.add(match.lastgroup or match[0])
+                if len(families) < 2:
                     return None
                 auditor_verdicts: list[str] = []
                 for aud_val in auditors.values():
@@ -540,7 +578,7 @@ def _parse_audit_yaml_records(text: str, repo_src: Path) -> dict | None:
 
     research_transferred_ids: set[str] = set()
     research = by_record_id.get(_RESEARCH_MIGRATION)
-    if research is not None:
+    if research is not None and not compact:
         validated = _research_transfer_ids(repo_src, research, yaml_blocks, parsed_records, catalog_entries)
         if validated is None:
             return None
@@ -552,8 +590,9 @@ def _parse_audit_yaml_records(text: str, repo_src: Path) -> dict | None:
         if rec["derived_status"] != "stale"
     )
     return {
-        "records_total": len(parsed_records),
-        "audit_records_total": len(parsed_records) - len(migration_records),
+        "compact": compact,
+        "records_total": records_total,
+        "audit_records_total": records_total - len(migration_records),
         "superseded_ids": superseded_ids,
         "active_commits": active_commits,
         "catalog_entries": catalog_entries,
@@ -789,6 +828,7 @@ def _parse_semantic_audit_single(
     commit_ref: str,
     *,
     allowed_proved_ids: set[str] | None = None,
+    ledger: dict | None = None,
 ) -> dict | None:
     """Parse semantic audit coverage summary from a single repo's docs/SEMANTIC_AUDIT.md.
 
@@ -800,6 +840,16 @@ def _parse_semantic_audit_single(
     if not audit_path.is_file():
         return None
     text = audit_path.read_text(encoding="utf-8")
+
+    if ledger is None and _COMPACT_BASELINE in text:
+        ledger = _parse_audit_yaml_records(text, repo_src)
+        if ledger is None:
+            return None
+    if ledger and ledger["compact"]:
+        return _derive_audit_summary(
+            repo_src, ledger["catalog_entries"], _proved_decls_at_commit(repo_src, commit_ref),
+            repo_url, commit_ref, ledger["records_total"], label="Single-repo",
+        )
 
     in_summary = False
     seen_header = False
@@ -1227,6 +1277,8 @@ def _owned_audit_records(
     platform_ids: set[str] | None, chemlib_ids: set[str] | None,
 ) -> list[dict]:
     """Partition preserved history only after verifying the research split."""
+    if ledger["compact"]:
+        return ledger["catalog_entries"]
     research = ledger["research_transferred_ids"]
     upstream = chemlib_ids or set()
     if research:
@@ -1402,6 +1454,10 @@ def parse_semantic_audit(
 
     if not is_dual_repo:
         audit_path = src / "docs" / "SEMANTIC_AUDIT.md"
+        single_text = audit_path.read_text(encoding="utf-8") if audit_path.is_file() else ""
+        single_yaml = _parse_audit_yaml_records(single_text, src)
+        if (src / "catalog/lineage.yaml").exists() and not (single_yaml and single_yaml["compact"]):
+            _check_lineage(src)
         if not audit_path.is_file():
             return None
         parsed = _parse_semantic_audit_single(
@@ -1409,19 +1465,22 @@ def parse_semantic_audit(
             repo_url,
             commit_sha,
             allowed_proved_ids=platform_proved_ids,
+            ledger=single_yaml,
         )
         if parsed is None:
             raise RuntimeError(
                 f"Invalid or inconsistent docs/SEMANTIC_AUDIT.md in {src}"
             )
-        single_text = audit_path.read_text(encoding="utf-8")
         require_yaml = parsed["scope"] == "repository" or bool(_YAML_FENCE_RE.search(single_text))
         if require_yaml:
-            single_yaml = _parse_audit_yaml_records(single_text, src)
             if single_yaml is None:
                 raise RuntimeError(
                     f"Invalid or missing YAML audit records in {audit_path}"
                 )
+            if single_yaml["compact"]:
+                if entries is not None:
+                    _attach_entry_audits(entries, single_yaml["catalog_entries"])
+                return parsed
             if single_yaml["research_transferred_ids"]:
                 if old_to_new is None:
                     fqn_map, _, _ = load_v05_fqn_map(src)
@@ -1533,6 +1592,8 @@ def parse_semantic_audit(
         raise RuntimeError(
             f"Invalid or missing YAML audit records in {src / 'docs' / 'SEMANTIC_AUDIT.md'}"
         )
+    if not platform_yaml["compact"] and (src / "catalog/lineage.yaml").exists():
+        _check_lineage(src)
     platform_owned_records = _owned_audit_records(
         src,
         platform_text,
