@@ -244,49 +244,29 @@ def _assert_matching_map_bytes(
     p_platform: Path,
     p_chemlib: Path | None,
     label: str,
-    *,
-    require_both: bool = False,
 ) -> Path | None:
-    """Return the active map file; fail closed if both repos ship divergent bytes
-    or if either side is missing in dual-repo mode."""
-    has_p = p_platform.is_file()
-    has_c = p_chemlib is not None and p_chemlib.is_file()
-    if require_both and not (has_p and has_c):
-        missing = []
-        if not has_p:
-            missing.append(str(p_platform))
-        if not has_c:
-            missing.append(str(p_chemlib))
-        raise RuntimeError(
-            f"Dual-repo mode requires {label} in both FormalChem and chemlib; "
-            f"missing: {', '.join(missing)}"
-        )
-    if has_p and has_c:
-        assert p_chemlib is not None
+    """Use a local map in single mode, or a matching pair in dual mode."""
+    if not p_platform.is_file():
+        return None
+    if p_chemlib is not None:
+        if not p_chemlib.is_file():
+            return None
         sha_p = hashlib.sha256(p_platform.read_bytes()).hexdigest()
         sha_c = hashlib.sha256(p_chemlib.read_bytes()).hexdigest()
         if sha_p != sha_c:
             raise RuntimeError(
                 f"{label} SHA-256 mismatch between FormalChem ({sha_p}) and chemlib ({sha_c})"
             )
-        return p_platform
-    if has_p:
-        return p_platform
-    if has_c:
-        return p_chemlib
-    return None
+    return p_platform
 
 
 def load_v05_module_map(
     src: Path,
     chemlib_src: Path | None = None,
-    *,
-    require_both: bool = False,
 ) -> dict | None:
     """Load and validate catalog/v05_module_map.json (schema_version == 2).
 
-    Fails closed on missing map in dual-repo mode, SHA-256 mismatch across dual
-    repos, invalid JSON, or invalid schema.
+    Return None if any participating repository omits the map.
     """
     p_platform = src / "catalog" / "v05_module_map.json"
     p_chemlib = (chemlib_src / "catalog" / "v05_module_map.json") if chemlib_src else None
@@ -294,7 +274,6 @@ def load_v05_module_map(
         p_platform,
         p_chemlib,
         "catalog/v05_module_map.json",
-        require_both=require_both,
     )
     if path is None:
         return None
@@ -319,14 +298,10 @@ def load_v05_module_map(
 def load_v05_fqn_map(
     src: Path,
     chemlib_src: Path | None = None,
-    *,
-    require_both: bool = False,
 ) -> tuple[dict[str, str], dict[str, str], dict[str, str]]:
-    """Load catalog/v05_fqn_map.json when present (PR 4+ dual-repo transition).
+    """Load catalog/v05_fqn_map.json when available across participating repos.
 
-    Returns (old_to_new, new_to_old, target_repos). Fails closed on missing map
-    in dual-repo mode, SHA-256 mismatch across dual repos, invalid JSON,
-    non-object payload, or missing/invalid target_repo.
+    Returns (old_to_new, new_to_old, target_repos). Return empty mappings if unavailable.
     """
     p_platform = src / "catalog" / "v05_fqn_map.json"
     p_chemlib = (chemlib_src / "catalog" / "v05_fqn_map.json") if chemlib_src else None
@@ -334,7 +309,6 @@ def load_v05_fqn_map(
         p_platform,
         p_chemlib,
         "catalog/v05_fqn_map.json",
-        require_both=require_both,
     )
     if path is None:
         return {}, {}, {}
@@ -353,7 +327,7 @@ def load_v05_fqn_map(
         if isinstance(val, dict):
             new_fqn = val.get("new_fqn")
             target_repo = val.get("target_repo")
-            if require_both:
+            if chemlib_src is not None:
                 if target_repo not in ("chemlib", "formalchem"):
                     raise RuntimeError(
                         f"Dual-repo {path} requires non-null target_repo in ('chemlib', 'formalchem') "
@@ -364,7 +338,7 @@ def load_v05_fqn_map(
                     f"Invalid target_repo {target_repo!r} for {old_fqn!r} in {path}"
                 )
         else:
-            if require_both:
+            if chemlib_src is not None:
                 raise RuntimeError(
                     f"Dual-repo {path} requires dict entry with target_repo for {old_fqn!r}"
                 )

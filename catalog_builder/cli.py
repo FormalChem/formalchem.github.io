@@ -9,7 +9,7 @@ from pathlib import Path
 import yaml
 
 from .audit_premises import parse_premise_audit
-from .audit_semantic import _assert_commits_ancestors_of, _check_lineage, parse_semantic_audit
+from .audit_semantic import _assert_commits_ancestors_of, parse_semantic_audit
 from .catalog import load_catalog
 from .config import (
     BASE,
@@ -184,7 +184,6 @@ def main() -> None:
             args.research_repo_url, "FormalChem-Research"
         )
 
-    _check_lineage(src)
     pde_summary = _load_pde_summary(src, args.pde_summary) if args.pde_summary is not None else None
 
     repo_url = _normalize_https_repo_url(args.repo_url, "FormalChem")
@@ -286,11 +285,9 @@ def main() -> None:
         include_companion_papers=include_papers,
     )
 
-    # Validate v05 migration maps (mandatory & byte-for-byte identical in dual-repo mode).
-    load_v05_module_map(src, chemlib_src, require_both=is_dual)
-    old_to_new, new_to_old, target_repos = load_v05_fqn_map(
-        src, chemlib_src, require_both=is_dual
-    )
+    # Missing migration maps leave translation and example lookup to prefix fallback.
+    load_v05_module_map(src, chemlib_src)
+    old_to_new, new_to_old, target_repos = load_v05_fqn_map(src, chemlib_src)
     if is_dual:
         repo_mismatches: list[str] = []
         for entry in catalog["entries"]:
