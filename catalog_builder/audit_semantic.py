@@ -352,14 +352,14 @@ def _parse_audit_yaml_records(text: str, repo_src: Path) -> dict | None:
                 return "invalid"
             return "infrastructure_module"
 
-        if kind == "catalog_entry":
+        if kind in ("catalog_entry", "retired_entry", "promoted_entry"):
             raw_eid = rec.get("entry_id")
             if not isinstance(raw_eid, str) or not raw_eid.strip():
                 return "invalid"
             eid = raw_eid.strip()
             if not re.fullmatch(rf"SA-{re.escape(eid)}-v\d+", rid):
                 return "invalid"
-            return "catalog_entry"
+            return kind
 
         return "invalid"
 
@@ -382,6 +382,8 @@ def _parse_audit_yaml_records(text: str, repo_src: Path) -> dict | None:
             continue
         raw_sup = rec.get("supersedes")
         if raw_sup is None:
+            if cls in ("retired_entry", "promoted_entry"):
+                return None
             continue
         if not isinstance(raw_sup, str) or not raw_sup.strip():
             return None
@@ -389,9 +391,10 @@ def _parse_audit_yaml_records(text: str, repo_src: Path) -> dict | None:
         if sup_id == rec_id:
             return None
         target = by_record_id.get(sup_id)
-        if target is None or record_classes.get(sup_id) != cls:
+        expected_target_cls = "catalog_entry" if cls in ("retired_entry", "promoted_entry") else cls
+        if target is None or record_classes.get(sup_id) != expected_target_cls:
             return None
-        if cls == "catalog_entry":
+        if cls in ("catalog_entry", "retired_entry", "promoted_entry"):
             e1 = str(rec["entry_id"]).strip()
             e2 = str(target["entry_id"]).strip()
             if e1 != e2:
@@ -549,6 +552,32 @@ def _parse_audit_yaml_records(text: str, repo_src: Path) -> dict | None:
                     "audited_commit": rec_commit,
                 }
             )
+        elif audit_kind in ("retired_entry", "promoted_entry"):
+            expected_verdict = "retired" if audit_kind == "retired_entry" else "promoted"
+            target_field = "retired_into" if audit_kind == "retired_entry" else "promoted_to_upstream"
+            target_val = rec.get(target_field)
+            if (
+                verdict != expected_verdict
+                or dcount != 0
+                or rec.get("caveats") != []
+                or rec.get("watched_files") != []
+                or not isinstance(target_val, str)
+                or not target_val.strip()
+            ):
+                return None
+            auditors = rec.get("auditors")
+            if not isinstance(auditors, dict) or len(auditors) < 2:
+                return None
+            families = set()
+            for name in auditors:
+                match = _AUDITOR_PREFIX.match(name.lower()) if isinstance(name, str) else None
+                if not match:
+                    return None
+                families.add(match.lastgroup or match[0])
+            if len(families) < 2 or any(
+                not isinstance(v, str) or v.strip() != expected_verdict for v in auditors.values()
+            ):
+                return None
         else:
             return None
 
