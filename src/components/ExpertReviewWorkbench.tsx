@@ -448,7 +448,7 @@ function shortCommit(sha: string | null | undefined): string {
 
 function isOlderCommit(record: ReviewRecord | undefined, unit: Unit): boolean {
   return Boolean(
-    record?.reviewed_commit && unit.audited_commit && record.reviewed_commit !== unit.audited_commit,
+    record?.reviewed_commit && record.reviewed_commit !== unit.audited_commit,
   )
 }
 
