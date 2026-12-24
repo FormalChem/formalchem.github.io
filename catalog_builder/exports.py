@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .atlas import build_indexes
 from .config import PUBLISH_COMPANION_PAPERS
+from .expert_workbench import write_expert_review_pack
 
 
 def build_public_exports(
@@ -203,6 +204,9 @@ def write_exports(
     write(public_data_dir / "atlas.json", atlas)
     write(public_data_dir / "review-index.json", review)
     write_indexes(public_data_dir, catalog, texts)
+    write_expert_review_pack(
+        catalog, source=source, chemlib=chemlib, public_data_dir=public_data_dir
+    )
     payload = dict(catalog, companion_repos=summary_export.get("companion_repos", {}))
     if legacy:
         for lang, mapping in statements.items():

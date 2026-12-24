@@ -368,8 +368,8 @@ const conjectureSteps = zh
       <h2>{zh ? "向 FormalChem-Research 提交一条开放猜想" : "Submit an open conjecture to FormalChem-Research"}</h2>
       <p>
         {zh
-          ? `FormalChem-Research 当前收录 ${formatNumber(SITE.research_entries.length)} 条研究条目（${research.commitShort}），门户另列出 ${SITE.conjectures.length} 条开放猜想。猜想套件以哈希锁定的 Statement.lean 与显式 ModelAssumptions 归档。`
-          : `FormalChem-Research currently holds ${formatNumber(SITE.research_entries.length)} research entries (${research.commitShort}), while the portal lists ${SITE.conjectures.length} open conjectures. Conjecture suites are archived with a hash-locked Statement.lean and explicit ModelAssumptions.`}
+          ? `FormalChem-Research 当前收录 ${formatNumber((SITE.research_entries ?? []).length)} 条研究条目（${research.commitShort}），门户另列出 ${SITE.conjectures.length} 条开放猜想。猜想套件以哈希锁定的 Statement.lean 与显式 ModelAssumptions 归档。`
+          : `FormalChem-Research currently holds ${formatNumber((SITE.research_entries ?? []).length)} research entries (${research.commitShort}), while the portal lists ${SITE.conjectures.length} open conjectures. Conjecture suites are archived with a hash-locked Statement.lean and explicit ModelAssumptions.`}
       </p>
     </div>
 

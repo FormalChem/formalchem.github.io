@@ -80,7 +80,7 @@ jobs:
         run: |
           npm run build
           test ! -e dist/chemlib
-          test -f dist/data/library-summary.json -a -f dist/data/open-tasks.json -a -f dist/data/research-catalog.json -a -f dist/data/growth.json -a -f dist/data/entries-index.json -a -f dist/data/atlas.json -a -f dist/data/review-index.json
+          test -f dist/data/library-summary.json -a -f dist/data/open-tasks.json -a -f dist/data/research-catalog.json -a -f dist/data/growth.json -a -f dist/data/entries-index.json -a -f dist/data/atlas.json -a -f dist/data/review-index.json -a -f dist/data/expert-review-pack.json
           BASE_NORM="$(python3 -B -c "import os; s = os.environ.get('PORTAL_BASE_PATH', '').strip().strip('/'); print('/' if not s else f'/{s}/')")"
           if [ "$BASE_NORM" = "/" ]; then
             mkdir -p dist/website/data

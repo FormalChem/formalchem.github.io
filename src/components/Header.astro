@@ -65,6 +65,16 @@ const navGroups = [
         href: withBase(localePath(lang, "review/"), base),
       },
       {
+        label: zh ? "人类专家审稿工作台" : "Human expert review workbench",
+        desc: zh
+          ? `全部 ${SITE.stats.entries + 3} 个单元 · 四层地基优先`
+          : `All ${SITE.stats.entries + 3} units · 4-tier foundation first`,
+        path: "expert-review/",
+        href: withBase(localePath(lang, "expert-review/"), base),
+        badge: "New",
+        featured: true,
+      },
+      {
         label: zh ? "Lean API 文档" : "Lean API docs",
         desc: zh ? "chemlib doc-gen4 API 参考" : "chemlib doc-gen4 API reference",
         href: "/chemlib/",

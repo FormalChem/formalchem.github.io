@@ -318,7 +318,7 @@ export type SiteData = {
   roadmap: RoadmapTier[]
   catalog: { available: boolean; entries: unknown[]; domains: unknown[]; layers: unknown[] }
   stats: Stats
-  research_entries: ResearchEntry[]
+  research_entries?: ResearchEntry[]
   open_tasks: OpenTask[]
   conjectures: Conjecture[]
   activity: ActivityItem[]
@@ -333,5 +333,5 @@ export type SiteData = {
   source_commit: string
   source_commit_full: string
   generated: string
-  companion_repos: { formalchem_research: CompanionResearch }
+  companion_repos: { formalchem_research?: CompanionResearch }
 }
