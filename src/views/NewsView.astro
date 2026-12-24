@@ -276,8 +276,8 @@ const items = [
       ? "FormalChem-Research 档案与 12 篇伴随 PDF / Zenodo DOI 及 16 条开放猜想接入"
       : "FormalChem-Research archive connected: 12 companion PDFs / Zenodo DOIs and 16 open conjectures",
     body: zh
-      ? `FormalChem-Research 以 ${SITE.research_entries.length} 条研究条目、${formatNumber(SITE.companion_repos.formalchem_research.declarations_count)} 条注册声明归档论文、猜想与经典比较器挑战。门户接入 ${SITE.stats.companion_pdfs ?? 12} 篇伴随 PDF 与 ${SITE.stats.zenodo_dois ?? 12} 个 Zenodo DOI，并列出 ${SITE.conjectures.length} 条开放化学猜想。`
-      : `FormalChem-Research archives paper suites, conjectures, and classical comparator challenges across ${SITE.research_entries.length} research entries and ${formatNumber(SITE.companion_repos.formalchem_research.declarations_count)} registered declarations. The portal now surfaces ${SITE.stats.companion_pdfs ?? 12} companion PDFs with ${SITE.stats.zenodo_dois ?? 12} Zenodo DOIs and lists ${SITE.conjectures.length} open chemistry conjectures.`,
+      ? `FormalChem-Research 以 ${(SITE.research_entries ?? []).length} 条研究条目、${formatNumber(SITE.companion_repos?.formalchem_research?.declarations_count ?? 0)} 条注册声明归档论文、猜想与经典比较器挑战。门户接入 ${SITE.stats.companion_pdfs ?? 12} 篇伴随 PDF 与 ${SITE.stats.zenodo_dois ?? 12} 个 Zenodo DOI，并列出 ${SITE.conjectures.length} 条开放化学猜想。`
+      : `FormalChem-Research archives paper suites, conjectures, and classical comparator challenges across ${(SITE.research_entries ?? []).length} research entries and ${formatNumber(SITE.companion_repos?.formalchem_research?.declarations_count ?? 0)} registered declarations. The portal now surfaces ${SITE.stats.companion_pdfs ?? 12} companion PDFs with ${SITE.stats.zenodo_dois ?? 12} Zenodo DOIs and lists ${SITE.conjectures.length} open chemistry conjectures.`,
     links: [
       { label: zh ? "伴随论文与推导" : "Companion papers", href: `${researchHref}#papers` },
       { label: zh ? "开放猜想" : "Open conjectures", href: `${researchHref}#conjectures` },

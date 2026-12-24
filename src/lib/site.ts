@@ -130,7 +130,15 @@ export function docsUrl(
 }
 
 export function researchRepo(): { url: string; slug: string; commit: string; commitShort: string } {
-  const r = SITE.companion_repos.formalchem_research
+  const r = SITE.companion_repos?.formalchem_research
+  if (!r) {
+    return {
+      url: "https://github.com/FormalChem/FormalChem-Research",
+      slug: "FormalChem/FormalChem-Research",
+      commit: "",
+      commitShort: "—",
+    }
+  }
   return {
     url: r.repo_url,
     slug: r.repo,
@@ -144,7 +152,7 @@ export function chemlibRepoUrl(): string {
 }
 
 export function researchArchiveCounts() {
-  const entries = SITE.research_entries
+  const entries = SITE.research_entries ?? []
   const count = (pred: (e: ResearchEntry) => boolean) => entries.filter(pred).length
   return {
     total: entries.length,
@@ -161,7 +169,7 @@ export function researchArchiveCounts() {
 }
 
 export function companionPapers(): ResearchEntry[] {
-  return SITE.research_entries
+  return (SITE.research_entries ?? [])
     .filter(
       (e) =>
         e.proved &&

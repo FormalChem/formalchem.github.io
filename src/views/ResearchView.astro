@@ -29,7 +29,7 @@ const research = researchRepo()
 const papersIndex = docsUrl("papers_index", lang)
 
 const kindOrder: Record<string, number> = { paper: 0, conjecture: 1, comparator: 2 }
-const archiveEntries = SITE.research_entries
+const archiveEntries = (SITE.research_entries ?? [])
   .slice()
   .sort((a, b) => {
     const ka = kindOrder[a.kind] ?? 9

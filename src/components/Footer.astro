@@ -10,7 +10,7 @@ interface Props {
 
 const { lang } = Astro.props
 const base = currentBase()
-const research = SITE.companion_repos.formalchem_research
+const research = SITE.companion_repos?.formalchem_research
 const docs = SITE.community_docs
 const zh = lang === "zh"
 
@@ -61,7 +61,7 @@ const exploreLinks = [
         <h2>{zh ? "仓库" : "Repositories"}</h2>
         <ul>
           <li><a href={SITE.upstream_core.repo} target="_blank" rel="noopener noreferrer">{t(lang, "footer.chemlib")} ({SITE.upstream_core.rev}) ↗</a></li>
-          <li><a href={research.repo_url} target="_blank" rel="noopener noreferrer">{t(lang, "footer.research")} ↗</a></li>
+          {research && <li><a href={research.repo_url} target="_blank" rel="noopener noreferrer">{t(lang, "footer.research")} ↗</a></li>}
           <li><a href="https://github.com/FormalChem/FormalChem-PDE" target="_blank" rel="noopener noreferrer">{t(lang, "footer.pde")} ↗</a></li>
           <li><a href="https://github.com/FormalChem/formalchem.github.io" target="_blank" rel="noopener noreferrer">{t(lang, "footer.portal")} ↗</a></li>
         </ul>

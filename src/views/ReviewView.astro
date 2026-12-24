@@ -7,6 +7,7 @@ import { currentBase, localePath, withBase } from "../lib/paths"
 import { t } from "../lib/glossary"
 import { formatNumber, formatPercent, shortCommit } from "../lib/format"
 import type { Lang } from "../lib/types"
+import "../styles/expert-review.css"
 
 interface Props {
   lang: Lang
@@ -77,6 +78,30 @@ const expertSteps = zh
       </p>
     </div>
   </div>
+
+  <section class="wrap section" id="expert-workbench-callout">
+    <div class="card er-callout">
+      <p class="section-label">{zh ? "人类化学专家审稿" : "HUMAN CHEMISTRY EXPERT REVIEW"}</p>
+      <h2>
+        {zh
+          ? `面向人类化学教授的零遗漏审稿工作台：全部 ${formatNumber(SITE.stats.entries + 3)} 个单元`
+          : `A zero-omission review workbench for human chemistry professors: all ${formatNumber(SITE.stats.entries + 3)} units`}
+      </h2>
+      <p>
+        {zh
+          ? "按四层地基优先路线逐条审阅 chemlib 与 FormalChem 的每个已证单元：模块概要、模型假设、前提结构与见证、AI 双盲适用边界与已证声明都在同一页；四项化学审阅检查 + 结论自动保存，可一键导出 Markdown / JSON 或提交 GitHub Issue，无需安装 Lean，也无需 GitHub 账号。"
+          : "Audit every proved unit across chemlib and FormalChem on a four-tier foundation-first roadmap: module summary, model assumptions, premise structures and witnesses, AI dual-blind caveats and verified declarations all on one page. Four-point chemistry checks and verdicts save locally and export as Markdown / JSON or a GitHub issue — no Lean install and no GitHub account required."}
+      </p>
+      <div class="er-callout-actions">
+        <a class="btn btn-primary" href={withBase(localePath(lang, "expert-review/"), base)}>
+          {zh ? "打开人类专家审稿工作台 →" : "Open the human expert review workbench →"}
+        </a>
+        <span class="small muted">
+          {zh ? "T0 地基必审 87 · T1 核心全量 259 · T2 旗舰入核 72 · T3 拓展全量 189" : "T0 foundation 87 · T1 core 259 · T2 flagship 72 · T3 domain 189"}
+        </span>
+      </div>
+    </div>
+  </section>
 
   <section class="wrap section" id="summary">
     <p class="section-label">{zh ? "审计总览" : "AUDIT OVERVIEW"}</p>
