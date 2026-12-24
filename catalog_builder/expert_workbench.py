@@ -878,56 +878,62 @@ def build_expert_review_pack(
             }
         )
 
-    # Shared non-cataloged chemlib infrastructure modules.
-    for spec in _INFRA_UNITS:
-        module = spec["module"]
-        lean_path = _entry_lean_path(source, chemlib, "chemlib", spec["path"])
-        lean_text = ""
-        if lean_path is not None:
+    # Shared non-cataloged chemlib infrastructure modules. Only emit them when
+    # an upstream chemlib checkout is available, the module file exists, and a
+    # commit-pinned source URL can be built (single-repo mode emits none).
+    if chemlib is not None:
+        for spec in _INFRA_UNITS:
+            module = spec["module"]
+            lean_path = _entry_lean_path(source, chemlib, "chemlib", spec["path"])
+            if lean_path is None or not lean_path.is_file():
+                continue
+            source_url = None
+            if chemlib_full_sha:
+                source_url = f"{chemlib_repo_url}/blob/{chemlib_full_sha}/{spec['path']}"
+            if not source_url:
+                continue
+            lean_text = ""
             try:
                 lean_text = lean_path.read_text(encoding="utf-8", errors="ignore")
             except OSError:
                 lean_text = ""
-        source_url = None
-        if chemlib_full_sha:
-            source_url = f"{chemlib_repo_url}/blob/{chemlib_full_sha}/{spec['path']}"
-        premise_structures = (
-            _premise_structures_for_path(premise_metadata, spec["path"])
-            if spec["id"] == "INFRA-CHEMLIB-Premises"
-            else []
-        )
-        units.append(
-            {
-                "id": spec["id"],
-                "title": spec["title"],
-                "title_zh": spec["title_zh"],
-                "repo": "chemlib",
-                "domain": spec["domain"],
-                "path": spec["path"],
-                "module": module,
-                "tier": "T0",
-                "tier_reasons": list(spec["tier_reasons"]),
-                "fan_in": _entry_fan_in([module], fan_in_map),
-                "theorems": spec["theorems"],
-                "depth": None,
-                "verdict": spec["verdict"],
-                "caveats": list(spec["caveats"]),
-                "audited_commit": spec["audited_commit"],
-                "primary_theorem": spec["primary_theorem"],
-                "declarations": list(spec["declarations"]),
-                "doc_summary": _extract_doc_summary(lean_text),
-                "model_assumptions": _extract_model_assumptions(lean_text),
-                "premise_structures": premise_structures,
-                "source_url": source_url,
-                "blueprint_url": _BLUEPRINT_URLS["chemlib"],
-                "docgen_url": _module_docgen_url("chemlib", module),
-                "entry_url": None,
-                "expert_queued": False,
-                "expert_status": None,
-                "expert_priority": None,
-                "expert_rationale": None,
-            }
-        )
+            premise_structures = (
+                _premise_structures_for_path(premise_metadata, spec["path"])
+                if spec["id"] == "INFRA-CHEMLIB-Premises"
+                else []
+            )
+            units.append(
+                {
+                    "id": spec["id"],
+                    "title": spec["title"],
+                    "title_zh": spec["title_zh"],
+                    "repo": "chemlib",
+                    "domain": spec["domain"],
+                    "path": spec["path"],
+                    "module": module,
+                    "tier": "T0",
+                    "tier_reasons": list(spec["tier_reasons"]),
+                    "fan_in": _entry_fan_in([module], fan_in_map),
+                    "theorems": spec["theorems"],
+                    "depth": None,
+                    "verdict": spec["verdict"],
+                    "caveats": list(spec["caveats"]),
+                    "audited_commit": spec["audited_commit"],
+                    "primary_theorem": spec["primary_theorem"],
+                    "declarations": list(spec["declarations"]),
+                    "doc_summary": _extract_doc_summary(lean_text),
+                    "model_assumptions": _extract_model_assumptions(lean_text),
+                    "premise_structures": premise_structures,
+                    "source_url": source_url,
+                    "blueprint_url": _BLUEPRINT_URLS["chemlib"],
+                    "docgen_url": _module_docgen_url("chemlib", module),
+                    "entry_url": None,
+                    "expert_queued": False,
+                    "expert_status": None,
+                    "expert_priority": None,
+                    "expert_rationale": None,
+                }
+            )
 
     tier_order = {"T0": 0, "T1": 1, "T2": 2, "T3": 3}
     units.sort(key=lambda u: (tier_order[u["tier"]], -u["fan_in"], u["id"]))

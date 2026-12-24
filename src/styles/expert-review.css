@@ -544,3 +544,41 @@
   font-size: 0.84rem;
   color: var(--ink-muted);
 }
+
+/* Storage failure warning */
+.er-storage-warning {
+  border: 1px solid color-mix(in srgb, var(--amber) 55%, var(--rule));
+  background: var(--amber-wash);
+  color: var(--ink-body);
+  border-radius: 8px;
+  padding: 0.75rem 0.95rem;
+  font-size: 0.84rem;
+}
+.er-storage-warning strong {
+  display: block;
+  color: var(--amber);
+  margin-bottom: 0.2rem;
+}
+.er-storage-warning p {
+  margin: 0;
+}
+
+/* Per-record reviewer attribution */
+.er-attribution {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.85rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--rule-soft);
+  border-radius: 6px;
+  background: var(--sheet);
+}
+.er-attribution code {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+.er-issue-truncated {
+  margin: 0.35rem 0 0;
+  flex-basis: 100%;
+}

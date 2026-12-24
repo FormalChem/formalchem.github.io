@@ -89,11 +89,20 @@ type Checks = {
   caveats: boolean
 }
 
+type ReviewerSnapshot = {
+  name: string
+  affiliation: string
+  orcid: string
+  specialty: string
+}
+
 type ReviewRecord = {
   verdict: ExpertVerdict | ""
   checks: Checks
   notes: string
   updated_at: string
+  reviewed_commit: string | null
+  reviewer: ReviewerSnapshot | null
 }
 
 type Profile = {
@@ -229,6 +238,20 @@ const COPY = {
     profileSummary: "{name} · {affiliation}",
     profileSummaryNoAff: "{name}",
     noProfile: "Unnamed reviewer",
+    olderCommitBadge: "Reviewed on older commit {commit}",
+    reviewerAttribution: "Reviewer",
+    reviewedCommitLabel: "Reviewed commit",
+    importedForeignReviewer:
+      "Imported {n} review(s); kept your current reviewer profile — imported records keep their own reviewer attribution.",
+    storageWarningTitle: "Browser storage unavailable — your drafts are not being saved.",
+    storageWarningBody:
+      "Local storage failed ({reason}). Your edits stay in memory only: export JSON or Markdown now to avoid losing work.",
+    saveFailedHint: "Not saved to browser storage — export now.",
+    copyIssueMd: "Copy issue Markdown",
+    issueCopied: "Issue Markdown copied",
+    issueTruncated:
+      "Notes exceed the GitHub URL limit; the link is truncated. Use “Copy issue Markdown” to paste the full text.",
+    storageUnknownError: "unknown error",
   },
   zh: {
     loading: "正在加载完整专家审稿数据包…",
@@ -340,6 +363,19 @@ const COPY = {
     profileSummary: "{name} · {affiliation}",
     profileSummaryNoAff: "{name}",
     noProfile: "未署名审稿人",
+    olderCommitBadge: "审阅于旧提交 {commit}",
+    reviewerAttribution: "审稿人",
+    reviewedCommitLabel: "审阅提交",
+    importedForeignReviewer:
+      "已导入 {n} 条审阅记录；保留您当前的审稿人信息，导入记录各自保留原审稿人署名。",
+    storageWarningTitle: "浏览器本地存储不可用——草稿未能保存。",
+    storageWarningBody:
+      "本地存储写入失败（{reason}）。当前修改仅保存在内存中：请立即导出 JSON 或 Markdown，以免丢失。",
+    saveFailedHint: "未写入浏览器本地存储——请立即导出。",
+    copyIssueMd: "复制单条 Issue 正文",
+    issueCopied: "Issue 正文已复制",
+    issueTruncated: "备注过长，链接正文已截断；请用「复制单条 Issue 正文」粘贴完整内容。",
+    storageUnknownError: "未知错误",
   },
 } as const
 
@@ -369,15 +405,62 @@ function isVerdict(value: unknown): value is ExpertVerdict {
   return typeof value === "string" && (VERDICT_OPTIONS as string[]).includes(value)
 }
 
+function sanitizeReviewer(raw: unknown): ReviewerSnapshot | null {
+  if (!raw || typeof raw !== "object") return null
+  const obj = raw as Record<string, unknown>
+  const name = typeof obj.name === "string" ? obj.name.trim() : ""
+  const affiliation = typeof obj.affiliation === "string" ? obj.affiliation.trim() : ""
+  const orcid =
+    typeof obj.orcid === "string"
+      ? obj.orcid.trim()
+      : typeof obj.contact === "string"
+        ? obj.contact.trim()
+        : ""
+  const specialty = typeof obj.specialty === "string" ? obj.specialty.trim() : ""
+  if (!name && !affiliation && !orcid && !specialty) return null
+  return { name, affiliation, orcid, specialty }
+}
+
+function snapshotProfile(profile: Profile): ReviewerSnapshot {
+  return {
+    name: profile.name.trim(),
+    affiliation: profile.affiliation.trim(),
+    orcid: profile.contact.trim(),
+    specialty: profile.specialty.trim(),
+  }
+}
+
+function hasSnapshot(snapshot: ReviewerSnapshot | null | undefined): boolean {
+  return Boolean(
+    snapshot && (snapshot.name || snapshot.affiliation || snapshot.orcid || snapshot.specialty),
+  )
+}
+
+function reviewerLine(snapshot: ReviewerSnapshot | null | undefined, c: Copy): string {
+  if (!hasSnapshot(snapshot)) return "—"
+  const parts = [snapshot!.name, snapshot!.affiliation, snapshot!.orcid, snapshot!.specialty].filter(Boolean)
+  return parts.length ? parts.join(" · ") : c.noProfile
+}
+
+function shortCommit(sha: string | null | undefined): string {
+  return sha ? sha.slice(0, 8) : "—"
+}
+
+function isOlderCommit(record: ReviewRecord | undefined, unit: Unit): boolean {
+  return Boolean(
+    record?.reviewed_commit && unit.audited_commit && record.reviewed_commit !== unit.audited_commit,
+  )
+}
+
 function sanitizeRecord(raw: unknown): ReviewRecord | null {
   if (!raw || typeof raw !== "object") return null
   const obj = raw as Record<string, unknown>
   const checksRaw = (obj.checks && typeof obj.checks === "object" ? obj.checks : {}) as Record<string, unknown>
   const checks: Checks = {
-    definitions: Boolean(checksRaw.definitions),
-    assumptions: Boolean(checksRaw.assumptions),
-    conclusion: Boolean(checksRaw.conclusion),
-    caveats: Boolean(checksRaw.caveats),
+    definitions: checksRaw.definitions === true,
+    assumptions: checksRaw.assumptions === true,
+    conclusion: checksRaw.conclusion === true,
+    caveats: checksRaw.caveats === true,
   }
   const verdict = isVerdict(obj.verdict) ? obj.verdict : ""
   const notes = typeof obj.notes === "string" ? obj.notes : ""
@@ -387,10 +470,22 @@ function sanitizeRecord(raw: unknown): ReviewRecord | null {
       : typeof obj.updatedAt === "string"
         ? obj.updatedAt
         : ""
+  const reviewedCommit =
+    typeof obj.reviewed_commit === "string" && obj.reviewed_commit.trim()
+      ? obj.reviewed_commit.trim()
+      : null
+  const reviewer = sanitizeReviewer(obj.reviewer)
   if (!verdict && !notes && !checks.definitions && !checks.assumptions && !checks.conclusion && !checks.caveats) {
     return null
   }
-  return { verdict, checks, notes, updated_at: updated }
+  return {
+    verdict,
+    checks,
+    notes,
+    updated_at: updated,
+    reviewed_commit: reviewedCommit,
+    reviewer,
+  }
 }
 
 function statusOf(record: ReviewRecord | undefined): "unreviewed" | "draft" | ExpertVerdict {
@@ -544,6 +639,19 @@ function buildMarkdownReport(
     lines.push(`- Fan-in / 下游依赖: ${unit.fan_in}`)
     lines.push(`- Pinned commit / 锁定提交: \`${s.chemlib_commit ?? "—"}\``)
     if (unit.audited_commit) lines.push(`- Audited commit / 审计提交: \`${unit.audited_commit}\``)
+    lines.push(`- Reviewed commit / 审阅提交: \`${record.reviewed_commit ?? "—"}\``)
+    if (isOlderCommit(record, unit)) {
+      lines.push(
+        `- Commit status / 提交状态: ${lang === "zh" ? "审阅于旧提交" : "Reviewed on older commit"} \`${shortCommit(
+          record.reviewed_commit,
+        )}\` (${lang === "zh" ? "当前审计提交" : "current audited commit"} \`${shortCommit(
+          unit.audited_commit,
+        )}\`)`,
+      )
+    }
+    lines.push(
+      `- Reviewer / 审稿人: ${reviewerLine(record.reviewer, COPY[lang])}`,
+    )
     lines.push(`- Expert verdict / 专家结论: \`${record.verdict || "draft"}\``)
     lines.push(
       `- Checklist / 检查项: definitions=${record.checks.definitions ? "yes" : "no"}; assumptions=${
@@ -621,12 +729,21 @@ function buildChecklistMarkdown(
   return lines.join("\n")
 }
 
-function buildIssueUrl(unit: Unit, record: ReviewRecord | undefined, profile: Profile, pack: Pack, lang: Lang): string {
+const ISSUE_URL_MAX_LENGTH = 7500
+
+function buildIssueContent(
+  unit: Unit,
+  record: ReviewRecord | undefined,
+  profile: Profile,
+  pack: Pack,
+  lang: Lang,
+): { title: string; body: string } {
   const slug = repoSlug(unit.repo)
   const commit = unit.repo === "chemlib" ? pack.summary.chemlib_commit : pack.summary.formalchem_commit
   const checks = record?.checks ?? emptyChecks()
   const check = (value: boolean) => (value ? "x" : " ")
   const verdict = record?.verdict || "verified_faithful / verified_with_caveats / needs_revision / abstain"
+  const reviewer = hasSnapshot(record?.reviewer) ? record!.reviewer! : snapshotProfile(profile)
   const title =
     lang === "zh" ? `人类化学专家审阅：${unit.id}` : `Human chemistry expert review: ${unit.id}`
   const body = [
@@ -641,6 +758,7 @@ function buildIssueUrl(unit: Unit, record: ReviewRecord | undefined, profile: Pr
     `- Module: \`${unit.module}\``,
     `- Pinned commit: \`${commit ?? "—"}\``,
     `- Audited commit: \`${unit.audited_commit ?? "—"}\``,
+    `- Reviewed commit: \`${record?.reviewed_commit ?? "—"}\``,
     `- Source: ${unit.source_url ?? "—"}`,
     "",
     lang === "zh" ? "## 化学审阅四项检查" : "## Four-point chemistry audit",
@@ -656,18 +774,52 @@ function buildIssueUrl(unit: Unit, record: ReviewRecord | undefined, profile: Pr
     "",
     lang === "zh" ? "## 审稿人" : "## Reviewer",
     "",
-    `- Name: ${profile.name.trim() || "—"}`,
-    `- Affiliation: ${profile.affiliation.trim() || "—"}`,
-    `- Specialty: ${profile.specialty.trim() || "—"}`,
-    `- ORCID / Email: ${profile.contact.trim() || "—"}`,
+    `- Name: ${reviewer.name || "—"}`,
+    `- Affiliation: ${reviewer.affiliation || "—"}`,
+    `- Specialty: ${reviewer.specialty || "—"}`,
+    `- ORCID / Email: ${reviewer.orcid || "—"}`,
     "",
     lang === "zh" ? "## 备注" : "## Notes",
     "",
     record?.notes.trim() || "—",
     "",
   ].join("\n")
-  const params = new URLSearchParams({ title, body })
-  return `https://github.com/${slug}/issues/new?${params.toString()}`
+  return { title, body }
+}
+
+function buildIssueLink(
+  unit: Unit,
+  record: ReviewRecord | undefined,
+  profile: Profile,
+  pack: Pack,
+  lang: Lang,
+): { url: string; truncated: boolean } {
+  const slug = repoSlug(unit.repo)
+  const { title, body } = buildIssueContent(unit, record, profile, pack, lang)
+  const makeUrl = (candidate: string) =>
+    `https://github.com/${slug}/issues/new?${new URLSearchParams({ title, body: candidate }).toString()}`
+  const full = makeUrl(body)
+  if (full.length <= ISSUE_URL_MAX_LENGTH) {
+    return { url: full, truncated: false }
+  }
+  const notice =
+    lang === "zh"
+      ? "\n\n---\n\n> 备注过长，GitHub Issue 链接已截断。完整正文请使用「复制单条 Issue 正文」按钮粘贴。\n"
+      : "\n\n---\n\n> Notes were truncated to fit the GitHub issue URL limit. Use “Copy issue Markdown” to paste the full text.\n"
+  let lo = 0
+  let hi = body.length
+  let best = makeUrl(notice)
+  while (lo <= hi) {
+    const mid = Math.floor((lo + hi) / 2)
+    const candidate = makeUrl(body.slice(0, mid) + notice)
+    if (candidate.length <= ISSUE_URL_MAX_LENGTH) {
+      best = candidate
+      lo = mid + 1
+    } else {
+      hi = mid - 1
+    }
+  }
+  return { url: best, truncated: true }
 }
 
 export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base: string }) {
@@ -689,6 +841,8 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
   const [profile, setProfile] = useState<Profile>(emptyProfile())
   const [profileOpen, setProfileOpen] = useState(false)
   const [toast, setToast] = useState("")
+  const [storageStatus, setStorageStatus] = useState<"ok" | "error">("ok")
+  const [storageErrorMessage, setStorageErrorMessage] = useState("")
   const [hydrated, setHydrated] = useState(false)
   const importRef = useRef<HTMLInputElement | null>(null)
   const toastTimer = useRef<number | null>(null)
@@ -779,19 +933,14 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
     if (!hydrated) return
     try {
       window.localStorage.setItem(PROFILE_KEY, JSON.stringify(profile))
-    } catch {
-      /* ignore quota errors */
-    }
-  }, [profile, hydrated])
-
-  useEffect(() => {
-    if (!hydrated) return
-    try {
       window.localStorage.setItem(RECORDS_KEY, JSON.stringify(records))
-    } catch {
-      /* ignore quota errors */
+      setStorageStatus("ok")
+      setStorageErrorMessage("")
+    } catch (err) {
+      setStorageStatus("error")
+      setStorageErrorMessage(err instanceof Error ? err.message : String(err))
     }
-  }, [records, hydrated])
+  }, [profile, records, hydrated])
 
   // Keep the shareable URL in sync with the active filters.
   useEffect(() => {
@@ -877,23 +1026,36 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
     setPage(1)
   }, [])
 
-  const updateReview = useCallback((id: string, patch: Partial<ReviewRecord>) => {
-    setRecords((prev) => {
-      const existing = prev[id] ?? {
-        verdict: "",
-        checks: emptyChecks(),
-        notes: "",
-        updated_at: "",
-      }
-      const next: ReviewRecord = {
-        ...existing,
-        ...patch,
-        checks: patch.checks ? { ...existing.checks, ...patch.checks } : existing.checks,
-        updated_at: new Date().toISOString(),
-      }
-      return { ...prev, [id]: next }
-    })
-  }, [])
+  const updateReview = useCallback(
+    (unit: Unit, patch: Partial<ReviewRecord>) => {
+      setRecords((prev) => {
+        const existing = prev[unit.id] ?? {
+          verdict: "",
+          checks: emptyChecks(),
+          notes: "",
+          updated_at: "",
+          reviewed_commit: null,
+          reviewer: null,
+        }
+        const currentReviewer = snapshotProfile(profile)
+        const reviewer = hasSnapshot(currentReviewer)
+          ? currentReviewer
+          : (existing.reviewer ?? null)
+        const next: ReviewRecord = {
+          ...existing,
+          ...patch,
+          checks: patch.checks ? { ...existing.checks, ...patch.checks } : existing.checks,
+          // Preserve an imported record's original reviewed_commit; only stamp
+          // the unit's current audited commit when none was recorded yet.
+          reviewed_commit: existing.reviewed_commit ?? unit.audited_commit ?? null,
+          reviewer,
+          updated_at: new Date().toISOString(),
+        }
+        return { ...prev, [unit.id]: next }
+      })
+    },
+    [profile],
+  )
 
   const clearReview = useCallback(
     (id: string) => {
@@ -972,6 +1134,9 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
           checks: record.checks,
           notes: record.notes,
           updated_at: record.updated_at,
+          reviewed_commit: record.reviewed_commit,
+          audited_commit: unit.audited_commit,
+          reviewer: hasSnapshot(record.reviewer) ? record.reviewer : snapshotProfile(profile),
         }
       }),
     }
@@ -1045,16 +1210,44 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
             }
           }
           setRecords(nextRecords)
-          if (parsed.reviewer && typeof parsed.reviewer === "object") {
-            const r = parsed.reviewer as Partial<Profile>
-            setProfile((prev) => ({
-              name: typeof r.name === "string" ? r.name : prev.name,
-              affiliation: typeof r.affiliation === "string" ? r.affiliation : prev.affiliation,
-              specialty: typeof r.specialty === "string" ? r.specialty : prev.specialty,
-              contact: typeof r.contact === "string" ? r.contact : prev.contact,
-            }))
+          const importedReviewerRaw =
+            parsed.reviewer && typeof parsed.reviewer === "object"
+              ? (parsed.reviewer as Record<string, unknown>)
+              : null
+          const importedReviewer: Profile | null = importedReviewerRaw
+            ? {
+                name: typeof importedReviewerRaw.name === "string" ? importedReviewerRaw.name.trim() : "",
+                affiliation:
+                  typeof importedReviewerRaw.affiliation === "string"
+                    ? importedReviewerRaw.affiliation.trim()
+                    : "",
+                specialty:
+                  typeof importedReviewerRaw.specialty === "string"
+                    ? importedReviewerRaw.specialty.trim()
+                    : "",
+                contact:
+                  typeof importedReviewerRaw.contact === "string"
+                    ? importedReviewerRaw.contact.trim()
+                    : typeof importedReviewerRaw.orcid === "string"
+                      ? importedReviewerRaw.orcid.trim()
+                      : "",
+              }
+            : null
+          const currentProfile = snapshotProfile(profile)
+          const hasCurrentProfile = hasSnapshot(currentProfile)
+          const importedHasProfile = hasSnapshot(importedReviewer ? snapshotProfile(importedReviewer) : null)
+          if (importedReviewer && importedHasProfile && !hasCurrentProfile) {
+            setProfile(importedReviewer)
           }
-          showToast(fill(c.imported, { n: merged }))
+          const foreignReviewer =
+            importedHasProfile &&
+            hasCurrentProfile &&
+            importedReviewer !== null &&
+            (importedReviewer.name !== currentProfile.name ||
+              importedReviewer.contact !== currentProfile.orcid)
+          showToast(
+            fill(foreignReviewer ? c.importedForeignReviewer : c.imported, { n: merged }),
+          )
         } catch {
           showToast(c.importError)
         }
@@ -1062,7 +1255,7 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
       reader.onerror = () => showToast(c.importError)
       reader.readAsText(file)
     },
-    [units, records, c.imported, c.importError, showToast],
+    [units, records, profile, c.imported, c.importedForeignReviewer, c.importError, showToast],
   )
 
   if (loadState === "loading") {
@@ -1124,6 +1317,17 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
       <div className="er-toast" role="status" aria-live="polite" hidden={!toast}>
         {toast}
       </div>
+
+      {storageStatus === "error" && (
+        <div className="er-storage-warning" role="alert">
+          <strong>{c.storageWarningTitle}</strong>
+          <p>
+            {fill(c.storageWarningBody, {
+              reason: storageErrorMessage || c.storageUnknownError,
+            })}
+          </p>
+        </div>
+      )}
 
       {/* Reviewer profile */}
       <section className="er-panel" aria-labelledby="er-profile-title">
@@ -1405,6 +1609,8 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
                 : unit.verdict === "verified_with_caveats"
                   ? "badge badge-amber"
                   : "badge"
+            const olderCommit = isOlderCommit(record, unit)
+            const issueLink = isOpen ? buildIssueLink(unit, record, profile, pack, lang) : null
             return (
               <article key={unit.id} className={`er-card er-card-${unit.tier}`}>
                 <div className="er-card-head">
@@ -1424,6 +1630,11 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
                     </span>
                   )}
                   {unit.expert_queued && <span className="badge badge-amber">{c.badgeQueued}</span>}
+                  {olderCommit && (
+                    <span className="badge badge-amber">
+                      {fill(c.olderCommitBadge, { commit: shortCommit(record?.reviewed_commit) })}
+                    </span>
+                  )}
                   <span className={localClass}>{localLabel}</span>
                 </div>
 
@@ -1566,6 +1777,21 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
                       aria-label={c.auditFormTitle}
                     >
                       <h4 className="er-detail-heading">{c.auditFormTitle}</h4>
+                      {record && (hasSnapshot(record.reviewer) || record.reviewed_commit) && (
+                        <div className="er-attribution">
+                          <span className="small muted">
+                            {c.reviewerAttribution}: {reviewerLine(record.reviewer, c)}
+                          </span>
+                          <span className="small muted">
+                            {c.reviewedCommitLabel}: <code>{shortCommit(record.reviewed_commit)}</code>
+                          </span>
+                          {olderCommit && (
+                            <span className="badge badge-amber">
+                              {fill(c.olderCommitBadge, { commit: shortCommit(record.reviewed_commit) })}
+                            </span>
+                          )}
+                        </div>
+                      )}
                       <div className="er-checklist">
                         {(
                           [
@@ -1580,7 +1806,7 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
                               type="checkbox"
                               checked={Boolean(record?.checks[key])}
                               onChange={(event) =>
-                                updateReview(unit.id, {
+                                updateReview(unit, {
                                   checks: { ...(record?.checks ?? emptyChecks()), [key]: event.target.checked },
                                 })
                               }
@@ -1605,7 +1831,7 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
                                 name={`er-verdict-${unit.id}`}
                                 value={option}
                                 checked={record?.verdict === option}
-                                onChange={() => updateReview(unit.id, { verdict: option })}
+                                onChange={() => updateReview(unit, { verdict: option })}
                               />
                               <span>{verdictLabel(c, option)}</span>
                             </label>
@@ -1620,27 +1846,45 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
                           rows={4}
                           value={record?.notes ?? ""}
                           placeholder={c.notesPlaceholder}
-                          onChange={(event) => updateReview(unit.id, { notes: event.target.value })}
+                          onChange={(event) => updateReview(unit, { notes: event.target.value })}
                         />
                       </div>
 
                       <div className="er-audit-footer">
-                        <span className="small muted">{c.saveHint}</span>
-                        {record?.updated_at && (
+                        <span className="small muted">
+                          {storageStatus === "error" ? c.saveFailedHint : c.saveHint}
+                        </span>
+                        {storageStatus === "ok" && record?.updated_at && (
                           <span className="small muted">
                             {fill(c.updatedAt, { time: record.updated_at.slice(0, 16).replace("T", " ") })}
                           </span>
                         )}
                         <div className="er-audit-buttons">
-                          <a
-                            className="btn btn-primary btn-sm"
-                            href={buildIssueUrl(unit, record, profile, pack, lang)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title={fill(c.issueHint, { repo: repoSlug(unit.repo) })}
+                          {issueLink && (
+                            <a
+                              className="btn btn-primary btn-sm"
+                              href={issueLink.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title={fill(c.issueHint, { repo: repoSlug(unit.repo) })}
+                            >
+                              {c.submitIssue} ↗
+                            </a>
+                          )}
+                          <button
+                            type="button"
+                            className="btn btn-sm"
+                            onClick={() => {
+                              const content = buildIssueContent(unit, record, profile, pack, lang)
+                              const text = `# ${content.title}\n\n${content.body}`
+                              copyText(text).then(
+                                () => showToast(c.issueCopied),
+                                () => showToast(c.copyFailed),
+                              )
+                            }}
                           >
-                            {c.submitIssue} ↗
-                          </a>
+                            {c.copyIssueMd}
+                          </button>
                           <button
                             type="button"
                             className="btn btn-sm"
@@ -1649,6 +1893,9 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
                             {c.clearReview}
                           </button>
                         </div>
+                        {issueLink?.truncated && (
+                          <p className="small muted er-issue-truncated">{c.issueTruncated}</p>
+                        )}
                       </div>
                     </form>
                   </div>
