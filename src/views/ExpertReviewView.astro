@@ -29,9 +29,9 @@ const leanProves = zh
 const expertsCertify = zh
   ? [
       "物理定义、常数取值与单位约定是否忠实于化学事实与文献。",
-      "`ModelAssumptions` 中的物理假设与适用区间是否遗漏关键条件。",
+      "模块文档中模型假设一节的物理假设与适用区间是否遗漏关键条件。",
       "形式化定理结论是否准确对应物理含义、没有过度声称。",
-      "已记录的适用边界（caveats）是否如实反映真实局限。",
+      "已记录的适用边界是否如实反映真实局限。",
     ]
   : [
       "Physical definitions, constant values and unit conventions faithfully match chemistry and the literature.",
@@ -43,9 +43,9 @@ const expertsCertify = zh
 const steps = zh
   ? [
       "选择审稿层级（建议从 T0 地基必审的 87 个单元开始）或按学科筛选，并可复制当前筛选链接发给同行。",
-      "展开每个单元的审稿卡：模块概要、模型假设、前提结构与见证、AI 双盲适用边界、已证声明列表与源码/Blueprint/doc-gen4 链接都在同一页。",
+      "展开每个单元的审稿卡：模块概要、模型假设、前提结构与见证、AI 双盲适用边界、已证声明列表以及源码、蓝图与 doc-gen4 文档链接都在同一页。",
       "在卡片内完成四项化学审阅检查并给出结论；草稿自动保存在浏览器本地，无需安装 Lean，也无需 GitHub 账号。",
-      "审阅完成后一键导出 Markdown 报告或 JSON 文件回传，或逐条通过预填的 GitHub Issue 提交。",
+      "审阅完成后一键导出 Markdown 报告或 JSON 文件回传，或逐条通过预填的 GitHub 议题提交。",
     ]
   : [
       "Pick a review tier (start with the 87-unit T0 foundation TCB) or filter by discipline, then copy the shareable link for a colleague.",
@@ -104,7 +104,7 @@ const steps = zh
     </div>
     <p class="er-trust-note">
       {zh
-        ? "双盲语义审计（AI 独立复核）与人类专家审阅分开记录：下方每张审稿卡展示的 AI 判定与适用边界是审阅参考，您的四项检查与结论会单独保存并随导出报告 / GitHub Issue 回传。所有草稿仅保存在您当前浏览器本地。"
+        ? "双盲语义审计（AI 独立复核）与人类专家审阅分开记录：下方每张审稿卡展示的 AI 判定与适用边界是审阅参考，您的四项检查与结论会单独保存并随导出报告 / GitHub 议题回传。所有草稿仅保存在您当前浏览器本地。"
         : "Dual-blind semantic audits (independent AI review) and human expert sign-off are tracked separately: the AI verdicts and caveats shown in each card are review aids, while your four-point checks and verdict are saved separately and returned with the exported report or GitHub issue. All drafts stay in this browser only."}
     </p>
   </section>
@@ -131,13 +131,13 @@ const steps = zh
         <h3 class="card-title">{zh ? "审阅范围" : "Review scope"}</h3>
         <ul class="link-list link-list-stack">
           <li>
-            <strong>T0</strong> · {zh ? "地基必审：3 个共享基础设施模块 + Meta / Foundations / Bridges + 核心接口算子 + 高下游依赖 + 上游专家待审队列（87 个单元）" : "Foundation TCB: 3 shared infrastructure modules + Meta / Foundations / Bridges + core interface operators + high fan-in hubs + upstream expert queue (87 units)"}
+            <strong>T0</strong> · {zh ? "地基必审：3 个共享基础设施模块 + 元数据 / 基础 / 跨域桥接 + 核心接口算子 + 高下游依赖 + 上游专家待审队列（87 个单元）" : "Foundation TCB: 3 shared infrastructure modules + Meta / Foundations / Bridges + core interface operators + high fan-in hubs + upstream expert queue (87 units)"}
           </li>
           <li>
             <strong>T1</strong> · {zh ? "核心全量：其余 chemlib 核心条目（259 个单元，与 T0 合计覆盖 chemlib 100%）" : "Core library: remaining chemlib core entries (259 units; with T0 covers 100% of chemlib)"}
           </li>
           <li>
-            <strong>T2</strong> · {zh ? "旗舰入核：FormalChem 专家待审队列、双盲忠实无误、综合模块与 Foundations 条目（72 个单元）" : "Flagship, foundations & synthesis: FormalChem review-queue targets, verified-faithful verdicts, synthesis modules and Foundations entries (72 units)"}
+            <strong>T2</strong> · {zh ? "旗舰入核：FormalChem 专家待审队列、双盲忠实无误、综合模块与基础领域条目（72 个单元）" : "Flagship, foundations & synthesis: FormalChem review-queue targets, verified-faithful verdicts, synthesis modules and Foundations entries (72 units)"}
           </li>
           <li>
             <strong>T3</strong> · {zh ? "拓展全量：其余 FormalChem 领域条目（189 个单元，与 T2 合计覆盖 FormalChem 100%）" : "Domain extensions: remaining FormalChem domain entries (189 units; with T2 covers 100% of FormalChem)"}
@@ -145,7 +145,7 @@ const steps = zh
         </ul>
         <p class="small muted mt-2">
           {zh
-            ? "排序规则：T0 → T1 → T2 → T3，同一层内按下游被依赖数（fan-in）从高到低，优先审阅影响面最大的地基模块。"
+            ? "排序规则：T0 → T1 → T2 → T3，同一层内按下游被依赖数从高到低，优先审阅影响面最大的地基模块。"
             : "Ordering: T0 → T1 → T2 → T3, and within each tier by downstream fan-in descending, so the highest-impact foundation modules come first."}
         </p>
       </div>

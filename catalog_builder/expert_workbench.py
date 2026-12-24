@@ -27,7 +27,7 @@ from pathlib import Path
 
 import yaml
 
-from .config import CHEMLIB_REPO_URL, REPO_URL
+from .config import BASE, CHEMLIB_REPO_URL, REPO_URL
 
 _SCHEMA_VERSION = 1
 
@@ -71,6 +71,13 @@ _CORE_MODULE_SUFFIXES: tuple[str, ...] = (
 _FOUNDATION_DOMAINS = ("Meta", "Foundations", "Bridges")
 _FANIN_THRESHOLD = 6
 
+# Chinese labels for domains that are not present in the library's target
+# catalog (or whose catalog label is still English).
+_DOMAIN_LABEL_ZH_FALLBACK = {
+    "Bridges": "跨域桥接",
+    "Megatheorems": "大定理",
+}
+
 _BLUEPRINT_URLS = {
     "chemlib": "https://formalchem.github.io/chemlib/blueprint/",
     "formalchem": "https://formalchem.github.io/FormalChem/blueprint/",
@@ -79,6 +86,81 @@ _DOCGEN_BASES = {
     "chemlib": "https://formalchem.github.io/chemlib/",
     "formalchem": "https://formalchem.github.io/FormalChem/docs/",
 }
+
+
+def _load_json_dict(path: Path) -> dict:
+    """Read a JSON object whose values are objects; missing files yield {}."""
+    if not path.is_file():
+        return {}
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(doc, dict):
+        return {}
+    return {key: value for key, value in doc.items() if isinstance(value, dict)}
+
+
+def _load_expert_review_zh() -> dict:
+    """Optional hand-written Chinese copy for expert review units."""
+    return _load_json_dict(BASE / "translations" / "expert-review-zh.json")
+
+
+def _load_entry_titles_zh() -> dict[str, str]:
+    """Chinese entry titles from the portal translation tables."""
+    titles: dict[str, str] = {}
+    for name in ("entries.json", "entries-w3.json"):
+        for key, value in _load_json_dict(BASE / "translations" / name).items():
+            title = value.get("title")
+            if isinstance(title, str) and title.strip():
+                titles[key] = title.strip()
+    return titles
+
+
+def _domain_label_zh(name: str, label_zh: str | None = None) -> str:
+    label = (label_zh or "").strip() or name
+    if label == name and name in _DOMAIN_LABEL_ZH_FALLBACK:
+        return _DOMAIN_LABEL_ZH_FALLBACK[name]
+    return label
+
+
+def _tier_reason_zh(reason: str, domain_zh: dict[str, str]) -> str:
+    """Translate every deterministic tier-reason template into natural Chinese."""
+    if reason == "Shared core infrastructure module":
+        return "共享核心底座模块"
+    if reason.startswith("Foundation domain: "):
+        domain = reason[len("Foundation domain: ") :]
+        return f"核心基础域：{domain_zh.get(domain, _domain_label_zh(domain))}"
+    if reason == "Core interface / operator / manifold module":
+        return "核心类型类 / 算符 / 流形模块"
+    fan = re.fullmatch(r"High downstream fan-in \((\d+) importing modules\)", reason)
+    if fan:
+        return f"跨仓高入度（被 {fan.group(1)} 个模块依赖）"
+    if reason == "Queued for human expert review":
+        return "原人类专家待审队列"
+    if reason == "Remaining chemlib core entry":
+        return "其余 chemlib 核心条目"
+    if reason == "Dual-blind verdict: verified_faithful":
+        return "双盲裁决：无附加限定"
+    if reason == "Flagship synthesis module":
+        return "跨领域综合模块"
+    if reason == "Foundations domain":
+        return "物理基础域"
+    if reason == "FormalChem domain entry":
+        return "FormalChem 拓展领域条目"
+    return reason
+
+
+def _zh_text(translation: dict, key: str) -> str:
+    value = translation.get(key)
+    return value.strip() if isinstance(value, str) else ""
+
+
+def _zh_list(translation: dict, key: str) -> list[str]:
+    value = translation.get(key)
+    if not isinstance(value, list):
+        return []
+    return [item.strip() for item in value if isinstance(item, str) and item.strip()]
 
 _TIER_META: list[dict] = [
     {
@@ -769,6 +851,13 @@ def build_expert_review_pack(
     fan_in_map = _build_fan_in(source, chemlib)
     premise_metadata = _load_premise_metadata(chemlib)
     queue = _load_expert_queue(source)
+    expert_zh = _load_expert_review_zh()
+    entry_titles_zh = _load_entry_titles_zh()
+    domain_zh: dict[str, str] = {}
+    for domain in catalog.get("domains") or []:
+        name = domain.get("name")
+        if name:
+            domain_zh[name] = _domain_label_zh(name, domain.get("label_zh"))
 
     formalchem_entries = [e for e in entries if e.get("source_repo") != "chemlib"]
     ledger_structures = _load_formalchem_ledger_structures(source, formalchem_entries)
@@ -845,27 +934,38 @@ def build_expert_review_pack(
             kind = "tree" if (source / path).is_dir() else "blob"
             source_url = f"{repo_url}/{kind}/{full_sha}/{path}"
 
+        translation = expert_zh.get(entry["id"]) or {}
         units.append(
             {
                 "id": entry["id"],
                 "title": entry.get("title", ""),
-                "title_zh": entry.get("title_zh") or entry.get("title", ""),
+                "title_zh": (
+                    _zh_text(translation, "title_zh")
+                    or entry_titles_zh.get(entry["id"])
+                    or entry.get("title", "")
+                ),
                 "repo": repo,
                 "domain": entry.get("domain", ""),
                 "path": path,
                 "module": module,
                 "tier": tier,
                 "tier_reasons": tier_reasons,
+                "tier_reasons_zh": [
+                    _tier_reason_zh(reason, domain_zh) for reason in tier_reasons
+                ],
                 "fan_in": fan_in,
                 "theorems": int(entry.get("theorems") or 0),
                 "depth": entry.get("derivation_depth"),
                 "verdict": verdict,
                 "caveats": _merge_caveats(entry),
+                "caveats_zh": _zh_list(translation, "caveats_zh"),
                 "audited_commit": audit.get("audited_commit"),
                 "primary_theorem": entry.get("primary_theorem"),
                 "declarations": _short_declarations(entry),
                 "doc_summary": _extract_doc_summary(lean_text),
+                "doc_summary_zh": _zh_text(translation, "doc_summary_zh"),
                 "model_assumptions": _extract_model_assumptions(lean_text),
+                "model_assumptions_zh": _zh_list(translation, "model_assumptions_zh"),
                 "premise_structures": premise_structures,
                 "source_url": source_url,
                 "blueprint_url": _BLUEPRINT_URLS[repo],
@@ -875,6 +975,7 @@ def build_expert_review_pack(
                 "expert_status": target.get("status") if target else None,
                 "expert_priority": target.get("priority_tier") if target else None,
                 "expert_rationale": target.get("selection_rationale") if target else None,
+                "expert_rationale_zh": _zh_text(translation, "expert_rationale_zh"),
             }
         )
 
@@ -902,27 +1003,35 @@ def build_expert_review_pack(
                 if spec["id"] == "INFRA-CHEMLIB-Premises"
                 else []
             )
+            translation = expert_zh.get(spec["id"]) or {}
             units.append(
                 {
                     "id": spec["id"],
                     "title": spec["title"],
-                    "title_zh": spec["title_zh"],
+                    "title_zh": _zh_text(translation, "title_zh") or spec["title_zh"],
                     "repo": "chemlib",
                     "domain": spec["domain"],
                     "path": spec["path"],
                     "module": module,
                     "tier": "T0",
                     "tier_reasons": list(spec["tier_reasons"]),
+                    "tier_reasons_zh": [
+                        _tier_reason_zh(reason, domain_zh)
+                        for reason in spec["tier_reasons"]
+                    ],
                     "fan_in": _entry_fan_in([module], fan_in_map),
                     "theorems": spec["theorems"],
                     "depth": None,
                     "verdict": spec["verdict"],
                     "caveats": list(spec["caveats"]),
+                    "caveats_zh": _zh_list(translation, "caveats_zh"),
                     "audited_commit": spec["audited_commit"],
                     "primary_theorem": spec["primary_theorem"],
                     "declarations": list(spec["declarations"]),
                     "doc_summary": _extract_doc_summary(lean_text),
+                    "doc_summary_zh": _zh_text(translation, "doc_summary_zh"),
                     "model_assumptions": _extract_model_assumptions(lean_text),
+                    "model_assumptions_zh": _zh_list(translation, "model_assumptions_zh"),
                     "premise_structures": premise_structures,
                     "source_url": source_url,
                     "blueprint_url": _BLUEPRINT_URLS["chemlib"],
@@ -932,6 +1041,7 @@ def build_expert_review_pack(
                     "expert_status": None,
                     "expert_priority": None,
                     "expert_rationale": None,
+                    "expert_rationale_zh": _zh_text(translation, "expert_rationale_zh"),
                 }
             )
 
@@ -952,14 +1062,21 @@ def build_expert_review_pack(
             {
                 "name": name,
                 "label": domain.get("label", name),
-                "label_zh": domain.get("label_zh", name),
+                "label_zh": _domain_label_zh(name, domain.get("label_zh")),
                 "count": by_domain.get(name, 0),
             }
         )
     known = {d["name"] for d in domains}
     for name in sorted(by_domain):
         if name not in known:
-            domains.append({"name": name, "label": name, "label_zh": name, "count": by_domain[name]})
+            domains.append(
+                {
+                    "name": name,
+                    "label": name,
+                    "label_zh": _domain_label_zh(name),
+                    "count": by_domain[name],
+                }
+            )
 
     summary = {
         "total_units": len(units),

@@ -295,6 +295,23 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem 1.4rem;
 }
+.er-english-toggle-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.55rem;
+}
+.er-english-original {
+  border: 1px dashed var(--rule);
+  border-radius: 6px;
+  background: var(--neutral-wash);
+  padding: 0.7rem 0.85rem;
+  margin: 0.75rem 0;
+}
+.er-expert-rationale {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-body);
+}
 @media (max-width: 820px) {
   .er-detail-grid { grid-template-columns: 1fr; }
 }

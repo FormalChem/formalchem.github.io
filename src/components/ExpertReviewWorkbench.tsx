@@ -22,16 +22,20 @@ type Unit = {
   module: string
   tier: Tier
   tier_reasons: string[]
+  tier_reasons_zh?: string[]
   fan_in: number
   theorems: number
   depth: string | null
   verdict: string | null
   caveats: string[]
+  caveats_zh?: string[]
   audited_commit: string | null
   primary_theorem: string | null
   declarations: string[]
   doc_summary: string
+  doc_summary_zh?: string
   model_assumptions: string[]
+  model_assumptions_zh?: string[]
   premise_structures: PremiseStructure[]
   source_url: string | null
   blueprint_url: string
@@ -41,6 +45,7 @@ type Unit = {
   expert_status: string | null
   expert_priority: string | null
   expert_rationale: string | null
+  expert_rationale_zh?: string | null
 }
 
 type TierMeta = {
@@ -252,6 +257,10 @@ const COPY = {
     issueTruncated:
       "Notes exceed the GitHub URL limit; the link is truncated. Use “Copy issue Markdown” to paste the full text.",
     storageUnknownError: "unknown error",
+    showEnglish: "Show English original",
+    hideEnglish: "Hide English original",
+    englishOriginal: "Original English text",
+    expertRationale: "Expert queue rationale",
   },
   zh: {
     loading: "正在加载完整专家审稿数据包…",
@@ -259,10 +268,10 @@ const COPY = {
     retry: "重试",
     profileTitle: "审稿人信息",
     profileHint:
-      "填写一次即可；姓名与单位会自动附加到本地草稿、导出文件与 GitHub Issue。仅保存在当前浏览器。",
+      "填写一次即可；姓名与单位会自动附加到本地草稿、导出文件与 GitHub 议题。仅保存在当前浏览器。",
     profileEdit: "编辑信息",
     profileHide: "收起信息",
-    profileEmpty: "尚未填写审稿人信息——请填写姓名与单位，便于导出报告与 Issue 署名。",
+    profileEmpty: "尚未填写审稿人信息——请填写姓名与单位，便于导出报告与议题署名。",
     profileName: "姓名",
     profileNamePh: "张化学 教授",
     profileAffiliation: "单位 / 院系",
@@ -320,8 +329,8 @@ const COPY = {
     auditBtn: "展开审稿卡",
     closeBtn: "收起审稿卡",
     sourceLink: "GitHub 源码",
-    blueprintLink: "Blueprint",
-    docgenLink: "doc-gen4 API",
+    blueprintLink: "蓝图",
+    docgenLink: "doc-gen4 文档",
     entryLink: "条目页",
     statusUnreviewedShort: "未审阅",
     statusDraftShort: "草稿",
@@ -351,10 +360,10 @@ const COPY = {
     notesLabel: "备注：补充边界、文献引用、符号 / 单位意见",
     notesPlaceholder: "例如：式 (4) 符号约定与 Bard & Faulkner 第 3 章一致；需 T > 0 且稀薄理想溶液……",
     saveHint: "草稿会自动保存在当前浏览器。",
-    submitIssue: "通过 GitHub Issue 提交本条审阅",
+    submitIssue: "通过 GitHub 议题提交本条审阅",
     clearReview: "清空本条审阅",
     cleared: "已清空本条审阅。",
-    issueHint: "将在 {repo} 上打开预填的 GitHub Issue。",
+    issueHint: "将在 {repo} 上打开预填的 GitHub 议题。",
     updatedAt: "已保存 {time}",
     tierLabel: "层级",
     repoLabelShort: "仓库",
@@ -372,10 +381,14 @@ const COPY = {
     storageWarningBody:
       "本地存储写入失败（{reason}）。当前修改仅保存在内存中：请立即导出 JSON 或 Markdown，以免丢失。",
     saveFailedHint: "未写入浏览器本地存储——请立即导出。",
-    copyIssueMd: "复制单条 Issue 正文",
-    issueCopied: "Issue 正文已复制",
-    issueTruncated: "备注过长，链接正文已截断；请用「复制单条 Issue 正文」粘贴完整内容。",
+    copyIssueMd: "复制单条议题正文",
+    issueCopied: "议题正文已复制",
+    issueTruncated: "备注过长，链接正文已截断；请用「复制单条议题正文」粘贴完整内容。",
     storageUnknownError: "未知错误",
+    showEnglish: "对照英文原文",
+    hideEnglish: "收起英文原文",
+    englishOriginal: "英文原文对照",
+    expertRationale: "专家待审理由",
   },
 } as const
 
@@ -503,24 +516,55 @@ function statusOf(record: ReviewRecord | undefined): "unreviewed" | "draft" | Ex
   return "unreviewed"
 }
 
+const DOMAIN_ZH_FALLBACK: Record<string, string> = {
+  Bridges: "跨域桥接",
+  Megatheorems: "大定理",
+}
+
 function translateReason(reason: string, lang: Lang): string {
   if (lang === "en") return reason
   if (reason.startsWith("Foundation domain: ")) {
-    return `基础领域：${reason.slice("Foundation domain: ".length)}`
+    const domain = reason.slice("Foundation domain: ".length)
+    return `核心基础域：${DOMAIN_ZH_FALLBACK[domain] ?? domain}`
   }
   if (reason === "Core interface / operator / manifold module") {
-    return "核心接口 / 算子 / 流形模块"
+    return "核心类型类 / 算符 / 流形模块"
   }
   const fan = reason.match(/^High downstream fan-in \((\d+) importing modules\)$/)
-  if (fan) return `高下游依赖（被 ${fan[1]} 个模块导入）`
-  if (reason === "Queued for human expert review") return "已列入人类专家待审队列"
-  if (reason === "Dual-blind verdict: verified_faithful") return "双盲判定：忠实无误"
-  if (reason === "Flagship synthesis module") return "旗舰综合模块"
-  if (reason === "Foundations domain") return "Foundations 基础领域"
+  if (fan) return `跨仓高入度（被 ${fan[1]} 个模块依赖）`
+  if (reason === "Queued for human expert review") return "原人类专家待审队列"
+  if (reason === "Dual-blind verdict: verified_faithful") return "双盲裁决：无附加限定"
+  if (reason === "Flagship synthesis module") return "跨领域综合模块"
+  if (reason === "Foundations domain") return "物理基础域"
   if (reason === "Remaining chemlib core entry") return "其余 chemlib 核心条目"
-  if (reason === "FormalChem domain entry") return "FormalChem 领域条目"
-  if (reason === "Shared core infrastructure module") return "共享核心基础设施模块"
+  if (reason === "FormalChem domain entry") return "FormalChem 拓展领域条目"
+  if (reason === "Shared core infrastructure module") return "共享核心底座模块"
   return reason
+}
+
+function unitTierReasons(unit: Unit, lang: Lang): string[] {
+  if (lang === "zh" && unit.tier_reasons_zh?.length) return unit.tier_reasons_zh
+  return unit.tier_reasons.map((reason) => translateReason(reason, lang))
+}
+
+function unitDocSummary(unit: Unit, lang: Lang): string {
+  if (lang === "zh" && unit.doc_summary_zh) return unit.doc_summary_zh
+  return unit.doc_summary
+}
+
+function unitModelAssumptions(unit: Unit, lang: Lang): string[] {
+  if (lang === "zh" && unit.model_assumptions_zh?.length) return unit.model_assumptions_zh
+  return unit.model_assumptions
+}
+
+function unitCaveats(unit: Unit, lang: Lang): string[] {
+  if (lang === "zh" && unit.caveats_zh?.length) return unit.caveats_zh
+  return unit.caveats
+}
+
+function unitExpertRationale(unit: Unit, lang: Lang): string | null {
+  if (lang === "zh" && unit.expert_rationale_zh) return unit.expert_rationale_zh
+  return unit.expert_rationale
 }
 
 function verdictLabel(c: Copy, verdict: string | null): string {
@@ -588,8 +632,14 @@ function titleOf(unit: Unit, lang: Lang): string {
 
 function domainLabelOf(domain: string, domains: DomainMeta[], lang: Lang): string {
   const meta = domains.find((d) => d.name === domain)
-  if (!meta) return domain
-  return lang === "zh" ? meta.label_zh : meta.label
+  if (lang === "zh") {
+    if (!meta) return DOMAIN_ZH_FALLBACK[domain] ?? domain
+    const label = meta.label_zh || meta.name
+    return label === meta.name && DOMAIN_ZH_FALLBACK[meta.name]
+      ? DOMAIN_ZH_FALLBACK[meta.name]
+      : label
+  }
+  return meta ? meta.label : domain
 }
 
 function profileLine(profile: Profile, c: Copy): string {
@@ -607,22 +657,24 @@ function buildMarkdownReport(
   profile: Profile,
   lang: Lang,
 ): string {
+  const zh = lang === "zh"
+  const t = (en: string, zhText: string) => (zh ? zhText : en)
   const units = pack.units.filter((u) => records[u.id])
   const s = pack.summary
   const lines: string[] = []
-  lines.push(lang === "zh" ? "# 人类化学专家审阅报告" : "# Human Chemistry Expert Review Report")
+  lines.push(zh ? "# 人类化学专家审阅报告" : "# Human Chemistry Expert Review Report")
   lines.push("")
-  lines.push(`- Reviewer / 审稿人: ${profile.name.trim() || "—"}`)
-  lines.push(`- Affiliation / 单位: ${profile.affiliation.trim() || "—"}`)
-  lines.push(`- Specialty / 专长: ${profile.specialty.trim() || "—"}`)
-  lines.push(`- ORCID / Email: ${profile.contact.trim() || "—"}`)
-  lines.push(`- Generated / 导出时间: ${new Date().toISOString()}`)
+  lines.push(`- ${t("Reviewer", "审稿人")}: ${profile.name.trim() || "—"}`)
+  lines.push(`- ${t("Affiliation", "单位")}: ${profile.affiliation.trim() || "—"}`)
+  lines.push(`- ${t("Specialty", "专长")}: ${profile.specialty.trim() || "—"}`)
+  lines.push(`- ORCID / ${t("Email", "邮箱")}: ${profile.contact.trim() || "—"}`)
+  lines.push(`- ${t("Generated", "导出时间")}: ${new Date().toISOString()}`)
   lines.push(
-    `- Pack / 数据版本: chemlib ${s.chemlib_rev ?? "—"} (${s.chemlib_commit ?? "—"}) + FormalChem ${
+    `- ${t("Pack", "数据版本")}: chemlib ${s.chemlib_rev ?? "—"} (${s.chemlib_commit ?? "—"}) + FormalChem ${
       s.formalchem_rev ?? "—"
     } (${s.formalchem_commit ?? "—"})`,
   )
-  lines.push(`- Units reviewed / 已审单元: ${units.length} / ${s.total_units}`)
+  lines.push(`- ${t("Units reviewed", "已审单元")}: ${units.length} / ${s.total_units}`)
   lines.push("")
   for (const unit of units) {
     const record = records[unit.id]
@@ -631,39 +683,44 @@ function buildMarkdownReport(
     lines.push("")
     lines.push(`## ${unit.id} — ${titleOf(unit, lang)}`)
     lines.push("")
-    lines.push(`- Tier / 层级: \`${unit.tier}\``)
-    lines.push(`- Repository / 仓库: \`${repoSlug(unit.repo)}\``)
-    lines.push(`- Domain / 学科: \`${unit.domain}\``)
-    lines.push(`- Path / 路径: \`${unit.path}\``)
-    lines.push(`- Module / 模块: \`${unit.module}\``)
-    lines.push(`- Fan-in / 下游依赖: ${unit.fan_in}`)
-    lines.push(`- Pinned commit / 锁定提交: \`${s.chemlib_commit ?? "—"}\``)
-    if (unit.audited_commit) lines.push(`- Audited commit / 审计提交: \`${unit.audited_commit}\``)
-    lines.push(`- Reviewed commit / 审阅提交: \`${record.reviewed_commit ?? "—"}\``)
+    lines.push(`- ${t("Tier", "层级")}: \`${unit.tier}\``)
+    lines.push(`- ${t("Repository", "仓库")}: \`${repoSlug(unit.repo)}\``)
+    lines.push(`- ${t("Domain", "学科")}: ${domainLabelOf(unit.domain, pack.domains, lang)}`)
+    lines.push(`- ${t("Path", "路径")}: \`${unit.path}\``)
+    lines.push(`- ${t("Module", "模块")}: \`${unit.module}\``)
+    lines.push(`- ${t("Fan-in", "下游依赖")}: ${unit.fan_in}`)
+    const pinnedCommit = unit.repo === "chemlib" ? s.chemlib_commit : s.formalchem_commit
+    lines.push(`- ${t("Pinned commit", "锁定提交")}: \`${pinnedCommit ?? "—"}\``)
+    if (unit.audited_commit) lines.push(`- ${t("Audited commit", "审计提交")}: \`${unit.audited_commit}\``)
+    lines.push(`- ${t("Reviewed commit", "审阅提交")}: \`${record.reviewed_commit ?? "—"}\``)
     if (isOlderCommit(record, unit)) {
       lines.push(
-        `- Commit status / 提交状态: ${lang === "zh" ? "审阅于旧提交" : "Reviewed on older commit"} \`${shortCommit(
+        `- ${t("Commit status", "提交状态")}: ${zh ? "审阅于旧提交" : "Reviewed on older commit"} \`${shortCommit(
           record.reviewed_commit,
-        )}\` (${lang === "zh" ? "当前审计提交" : "current audited commit"} \`${shortCommit(
+        )}\` (${zh ? "当前审计提交" : "current audited commit"} \`${shortCommit(
           unit.audited_commit,
         )}\`)`,
       )
     }
+    lines.push(`- ${t("Reviewer", "审稿人")}: ${reviewerLine(record.reviewer, COPY[lang])}`)
+    lines.push(`- ${t("Expert verdict", "专家结论")}: \`${record.verdict || "draft"}\``)
     lines.push(
-      `- Reviewer / 审稿人: ${reviewerLine(record.reviewer, COPY[lang])}`,
+      zh
+        ? `- 检查项: 物理定义、常数与单位=${record.checks.definitions ? "是" : "否"}；假设与适用区间=${
+            record.checks.assumptions ? "是" : "否"
+          }；定理结论=${record.checks.conclusion ? "是" : "否"}；适用边界=${
+            record.checks.caveats ? "是" : "否"
+          }`
+        : `- Checklist: definitions=${record.checks.definitions ? "yes" : "no"}; assumptions=${
+            record.checks.assumptions ? "yes" : "no"
+          }; conclusion=${record.checks.conclusion ? "yes" : "no"}; caveats=${
+            record.checks.caveats ? "yes" : "no"
+          }`,
     )
-    lines.push(`- Expert verdict / 专家结论: \`${record.verdict || "draft"}\``)
-    lines.push(
-      `- Checklist / 检查项: definitions=${record.checks.definitions ? "yes" : "no"}; assumptions=${
-        record.checks.assumptions ? "yes" : "no"
-      }; conclusion=${record.checks.conclusion ? "yes" : "no"}; caveats=${
-        record.checks.caveats ? "yes" : "no"
-      }`,
-    )
-    if (record.updated_at) lines.push(`- Saved / 保存时间: ${record.updated_at}`)
+    if (record.updated_at) lines.push(`- ${t("Saved", "保存时间")}: ${record.updated_at}`)
     lines.push("")
     if (record.notes.trim()) {
-      lines.push(lang === "zh" ? "### 备注" : "### Notes")
+      lines.push(zh ? "### 备注" : "### Notes")
       lines.push("")
       lines.push(record.notes.trim())
       lines.push("")
@@ -678,13 +735,15 @@ function buildChecklistMarkdown(
   filterSummary: string,
   lang: Lang,
 ): string {
+  const zh = lang === "zh"
+  const t = (en: string, zhText: string) => (zh ? zhText : en)
   const lines: string[] = []
-  lines.push(lang === "zh" ? "# 化学专家审稿清单" : "# Chemistry Expert Review Checklist")
+  lines.push(zh ? "# 化学专家审稿清单" : "# Chemistry Expert Review Checklist")
   lines.push("")
-  lines.push(`- Filter / 筛选条件: ${filterSummary}`)
-  lines.push(`- Units / 单元数: ${units.length} / ${pack.summary.total_units}`)
+  lines.push(`- ${t("Filter", "筛选条件")}: ${filterSummary}`)
+  lines.push(`- ${t("Units", "单元数")}: ${units.length} / ${pack.summary.total_units}`)
   lines.push(
-    `- Pack / 数据版本: chemlib ${pack.summary.chemlib_rev ?? "—"} (${pack.summary.chemlib_commit ?? "—"}) + FormalChem ${
+    `- ${t("Pack", "数据版本")}: chemlib ${pack.summary.chemlib_rev ?? "—"} (${pack.summary.chemlib_commit ?? "—"}) + FormalChem ${
       pack.summary.formalchem_rev ?? "—"
     } (${pack.summary.formalchem_commit ?? "—"})`,
   )
@@ -692,35 +751,55 @@ function buildChecklistMarkdown(
   for (const unit of units) {
     lines.push(`## ${unit.id} — ${titleOf(unit, lang)}`)
     lines.push("")
+    const domainLabel = domainLabelOf(unit.domain, pack.domains, lang)
     lines.push(
-      `- Tier \`${unit.tier}\` · Repo \`${unit.repo}\` · Domain \`${unit.domain}\` · Fan-in ${unit.fan_in} · Theorems ${unit.theorems}`,
+      zh
+        ? `- 层级 \`${unit.tier}\` · 仓库 \`${unit.repo}\` · 学科 ${domainLabel} · 下游依赖 ${unit.fan_in} · 定理数 ${unit.theorems}`
+        : `- Tier \`${unit.tier}\` · Repo \`${unit.repo}\` · Domain ${domainLabel} · Fan-in ${unit.fan_in} · Theorems ${unit.theorems}`,
     )
-    lines.push(`- Path: \`${unit.path}\``)
-    if (unit.source_url) lines.push(`- Source: ${unit.source_url}`)
-    if (unit.primary_theorem) lines.push(`- Primary theorem: \`${unit.primary_theorem}\``)
-    lines.push(`- Tier rationale: ${unit.tier_reasons.map((r) => translateReason(r, lang)).join("; ")}`)
-    if (unit.doc_summary) {
+    lines.push(`- ${t("Path", "路径")}: \`${unit.path}\``)
+    if (unit.source_url) lines.push(`- ${t("Source", "源码")}: ${unit.source_url}`)
+    if (unit.primary_theorem) lines.push(`- ${t("Primary theorem", "主定理")}: \`${unit.primary_theorem}\``)
+    lines.push(
+      `- ${t("Tier rationale", "入选本层原因")}: ${unitTierReasons(unit, lang).join(zh ? "；" : "; ")}`,
+    )
+    const rationale = unitExpertRationale(unit, lang)
+    if (rationale) lines.push(`- ${t("Expert queue rationale", "专家待审理由")}: ${rationale}`)
+    const summary = unitDocSummary(unit, lang)
+    if (summary) {
       lines.push("")
-      lines.push(unit.doc_summary)
+      lines.push(summary)
     }
-    if (unit.model_assumptions.length) {
+    const assumptions = unitModelAssumptions(unit, lang)
+    if (assumptions.length) {
       lines.push("")
-      lines.push(lang === "zh" ? "### 模型假设与物理适用范围" : "### Model assumptions & physical scope")
-      for (const item of unit.model_assumptions) lines.push(`- ${item}`)
+      lines.push(zh ? "### 模型假设与物理适用范围" : "### Model assumptions & physical scope")
+      for (const item of assumptions) lines.push(`- ${item}`)
     }
-    if (unit.caveats.length) {
+    const caveats = unitCaveats(unit, lang)
+    if (caveats.length) {
       lines.push("")
-      lines.push(lang === "zh" ? "### AI 双盲适用边界" : "### AI dual-blind caveats")
-      for (const item of unit.caveats) lines.push(`- ${item}`)
+      lines.push(zh ? "### AI 双盲适用边界" : "### AI dual-blind caveats")
+      for (const item of caveats) lines.push(`- ${item}`)
     }
     if (unit.premise_structures.length) {
       lines.push("")
-      lines.push(lang === "zh" ? "### 前提结构与见证" : "### Premise structures & witnesses")
+      lines.push(zh ? "### 前提结构与见证" : "### Premise structures & witnesses")
       for (const item of unit.premise_structures) {
         lines.push(
           `- \`${item.name}\`: ${item.fields.length ? item.fields.join(", ") : "—"}${
-            item.inherited ? ` (${item.inherited} inherited)` : ""
-          }${item.witness ? ` — witness \`${item.witness}\`` : ""}`,
+            item.inherited
+              ? zh
+                ? `（继承 ${item.inherited} 个字段）`
+                : ` (${item.inherited} inherited)`
+              : ""
+          }${
+            item.witness
+              ? zh
+                ? ` — 见证 \`${item.witness}\``
+                : ` — witness \`${item.witness}\``
+              : ""
+          }`,
         )
       }
     }
@@ -738,52 +817,93 @@ function buildIssueContent(
   pack: Pack,
   lang: Lang,
 ): { title: string; body: string } {
+  const zh = lang === "zh"
   const slug = repoSlug(unit.repo)
   const commit = unit.repo === "chemlib" ? pack.summary.chemlib_commit : pack.summary.formalchem_commit
   const checks = record?.checks ?? emptyChecks()
   const check = (value: boolean) => (value ? "x" : " ")
   const verdict = record?.verdict || "verified_faithful / verified_with_caveats / needs_revision / abstain"
   const reviewer = hasSnapshot(record?.reviewer) ? record!.reviewer! : snapshotProfile(profile)
+  const domainLabel = domainLabelOf(unit.domain, pack.domains, lang)
   const title =
-    lang === "zh" ? `人类化学专家审阅：${unit.id}` : `Human chemistry expert review: ${unit.id}`
-  const body = [
-    lang === "zh" ? "## 审阅单元" : "## Unit",
-    "",
-    `- ID: \`${unit.id}\``,
-    `- Title: ${titleOf(unit, lang)}`,
-    `- Repository: \`${slug}\``,
-    `- Domain: \`${unit.domain}\``,
-    `- Tier: \`${unit.tier}\``,
-    `- Path: \`${unit.path}\``,
-    `- Module: \`${unit.module}\``,
-    `- Pinned commit: \`${commit ?? "—"}\``,
-    `- Audited commit: \`${unit.audited_commit ?? "—"}\``,
-    `- Reviewed commit: \`${record?.reviewed_commit ?? "—"}\``,
-    `- Source: ${unit.source_url ?? "—"}`,
-    "",
-    lang === "zh" ? "## 化学审阅四项检查" : "## Four-point chemistry audit",
-    "",
-    `- [${check(checks.definitions)}] ${COPY[lang].check1}`,
-    `- [${check(checks.assumptions)}] ${COPY[lang].check2}`,
-    `- [${check(checks.conclusion)}] ${COPY[lang].check3}`,
-    `- [${check(checks.caveats)}] ${COPY[lang].check4}`,
-    "",
-    lang === "zh" ? "## 专家结论" : "## Expert verdict",
-    "",
-    `\`${verdict}\``,
-    "",
-    lang === "zh" ? "## 审稿人" : "## Reviewer",
-    "",
-    `- Name: ${reviewer.name || "—"}`,
-    `- Affiliation: ${reviewer.affiliation || "—"}`,
-    `- Specialty: ${reviewer.specialty || "—"}`,
-    `- ORCID / Email: ${reviewer.orcid || "—"}`,
-    "",
-    lang === "zh" ? "## 备注" : "## Notes",
-    "",
-    record?.notes.trim() || "—",
-    "",
-  ].join("\n")
+    zh ? `人类化学专家审阅：${unit.id}` : `Human chemistry expert review: ${unit.id}`
+  const body = zh
+    ? [
+        "## 审阅单元",
+        "",
+        `- ID: \`${unit.id}\``,
+        `- 标题: ${titleOf(unit, lang)}`,
+        `- 仓库: \`${slug}\``,
+        `- 学科: ${domainLabel}`,
+        `- 层级: \`${unit.tier}\``,
+        `- 路径: \`${unit.path}\``,
+        `- 模块: \`${unit.module}\``,
+        `- 锁定提交: \`${commit ?? "—"}\``,
+        `- 审计提交: \`${unit.audited_commit ?? "—"}\``,
+        `- 审阅提交: \`${record?.reviewed_commit ?? "—"}\``,
+        `- 源码: ${unit.source_url ?? "—"}`,
+        "",
+        "## 化学审阅四项检查",
+        "",
+        `- [${check(checks.definitions)}] ${COPY[lang].check1}`,
+        `- [${check(checks.assumptions)}] ${COPY[lang].check2}`,
+        `- [${check(checks.conclusion)}] ${COPY[lang].check3}`,
+        `- [${check(checks.caveats)}] ${COPY[lang].check4}`,
+        "",
+        "## 专家结论",
+        "",
+        `\`${verdict}\``,
+        "",
+        "## 审稿人",
+        "",
+        `- 姓名: ${reviewer.name || "—"}`,
+        `- 单位: ${reviewer.affiliation || "—"}`,
+        `- 专长: ${reviewer.specialty || "—"}`,
+        `- ORCID / 邮箱: ${reviewer.orcid || "—"}`,
+        "",
+        "## 备注",
+        "",
+        record?.notes.trim() || "—",
+        "",
+      ].join("\n")
+    : [
+        "## Unit",
+        "",
+        `- ID: \`${unit.id}\``,
+        `- Title: ${titleOf(unit, lang)}`,
+        `- Repository: \`${slug}\``,
+        `- Domain: ${domainLabel}`,
+        `- Tier: \`${unit.tier}\``,
+        `- Path: \`${unit.path}\``,
+        `- Module: \`${unit.module}\``,
+        `- Pinned commit: \`${commit ?? "—"}\``,
+        `- Audited commit: \`${unit.audited_commit ?? "—"}\``,
+        `- Reviewed commit: \`${record?.reviewed_commit ?? "—"}\``,
+        `- Source: ${unit.source_url ?? "—"}`,
+        "",
+        "## Four-point chemistry audit",
+        "",
+        `- [${check(checks.definitions)}] ${COPY[lang].check1}`,
+        `- [${check(checks.assumptions)}] ${COPY[lang].check2}`,
+        `- [${check(checks.conclusion)}] ${COPY[lang].check3}`,
+        `- [${check(checks.caveats)}] ${COPY[lang].check4}`,
+        "",
+        "## Expert verdict",
+        "",
+        `\`${verdict}\``,
+        "",
+        "## Reviewer",
+        "",
+        `- Name: ${reviewer.name || "—"}`,
+        `- Affiliation: ${reviewer.affiliation || "—"}`,
+        `- Specialty: ${reviewer.specialty || "—"}`,
+        `- ORCID / Email: ${reviewer.orcid || "—"}`,
+        "",
+        "## Notes",
+        "",
+        record?.notes.trim() || "—",
+        "",
+      ].join("\n")
   return { title, body }
 }
 
@@ -804,7 +924,7 @@ function buildIssueLink(
   }
   const notice =
     lang === "zh"
-      ? "\n\n---\n\n> 备注过长，GitHub Issue 链接已截断。完整正文请使用「复制单条 Issue 正文」按钮粘贴。\n"
+      ? "\n\n---\n\n> 备注过长，GitHub 议题链接已截断。完整正文请使用「复制单条议题正文」按钮粘贴。\n"
       : "\n\n---\n\n> Notes were truncated to fit the GitHub issue URL limit. Use “Copy issue Markdown” to paste the full text.\n"
   let lo = 0
   let hi = body.length
@@ -836,6 +956,7 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
   const [query, setQuery] = useState("")
   const [page, setPage] = useState(1)
   const [expanded, setExpanded] = useState<string | null>(null)
+  const [showEnglish, setShowEnglish] = useState(false)
 
   const [records, setRecords] = useState<Record<string, ReviewRecord>>({})
   const [profile, setProfile] = useState<Profile>(emptyProfile())
@@ -1003,9 +1124,19 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
           unit.path,
           unit.module,
           unit.domain,
+          domainLabelOf(unit.domain, domains, lang),
           unit.tier,
           unit.primary_theorem ?? "",
+          unit.doc_summary,
+          unit.doc_summary_zh ?? "",
+          ...unit.tier_reasons,
+          ...(unit.tier_reasons_zh ?? []),
+          ...unit.model_assumptions,
+          ...(unit.model_assumptions_zh ?? []),
           ...unit.caveats,
+          ...(unit.caveats_zh ?? []),
+          unit.expert_rationale ?? "",
+          unit.expert_rationale_zh ?? "",
         ]
           .join(" ")
           .toLowerCase()
@@ -1015,7 +1146,7 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
       }
       return true
     })
-  }, [units, tier, domain, repo, verdict, status, query, records])
+  }, [units, domains, tier, domain, repo, verdict, status, query, records, lang])
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
   const safePage = Math.min(page, totalPages)
@@ -1162,14 +1293,48 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
 
   const handleDownloadChecklist = useCallback(() => {
     if (!pack) return
+    const zh = lang === "zh"
     const parts: string[] = []
-    if (tier !== "all") parts.push(`tier=${tier}`)
-    if (domain !== "all") parts.push(`domain=${domain}`)
-    if (repo !== "all") parts.push(`repo=${repo}`)
-    if (verdict !== "all") parts.push(`verdict=${verdict}`)
-    if (status !== "all") parts.push(`status=${status}`)
-    if (query.trim()) parts.push(`q=${query.trim()}`)
-    const filterSummary = parts.length ? parts.join(", ") : lang === "zh" ? "全部单元" : "all units"
+    if (tier !== "all") parts.push(zh ? `层级：${tier}` : `tier=${tier}`)
+    if (domain !== "all") {
+      parts.push(
+        zh ? `学科：${domainLabelOf(domain, domains, lang)}` : `domain=${domainLabelOf(domain, domains, lang)}`,
+      )
+    }
+    if (repo !== "all") {
+      const repoName = repo === "chemlib" ? "chemlib" : "FormalChem"
+      parts.push(zh ? `仓库：${repoName}` : `repo=${repoName}`)
+    }
+    if (verdict !== "all") {
+      const verdictName =
+        verdict === "verified_faithful"
+          ? c.aiVerdictFaithful
+          : verdict === "verified_with_caveats"
+            ? c.aiVerdictCaveats
+            : verdict === "none"
+              ? c.aiVerdictNone
+              : verdict
+      parts.push(zh ? `AI 判定：${verdictName}` : `verdict=${verdict}`)
+    }
+    if (status !== "all") {
+      const statusName =
+        status === "unreviewed"
+          ? c.statusUnreviewed
+          : status === "draft"
+            ? c.statusDraft
+            : status === "reviewed"
+              ? c.statusReviewed
+              : status === "needs_revision"
+                ? c.statusNeedsRevision
+                : status
+      parts.push(zh ? `审阅状态：${statusName}` : `status=${status}`)
+    }
+    if (query.trim()) parts.push(zh ? `搜索：${query.trim()}` : `q=${query.trim()}`)
+    const filterSummary = parts.length
+      ? parts.join(zh ? "；" : ", ")
+      : zh
+        ? "全部单元"
+        : "all units"
     const text = buildChecklistMarkdown(filtered, pack, filterSummary, lang)
     downloadFile(
       `formalchem-expert-checklist-${tier !== "all" ? tier : "all"}${
@@ -1178,7 +1343,7 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
       text,
       "text/markdown;charset=utf-8",
     )
-  }, [pack, filtered, tier, domain, repo, verdict, status, query, lang])
+  }, [pack, filtered, domains, tier, domain, repo, verdict, status, query, lang, c])
 
   const handleImportFile = useCallback(
     (file: File) => {
@@ -1306,7 +1471,9 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
     [
       tier !== "all" ? `${c.tierLabel}: ${tier}` : "",
       domain !== "all" ? `${c.domainLabel}: ${domainLabelOf(domain, domains, lang)}` : "",
-      repo !== "all" ? `${c.repoLabelShort}: ${repo}` : "",
+      repo !== "all"
+        ? `${c.repoLabelShort}: ${repo === "chemlib" ? "chemlib" : "FormalChem"}`
+        : "",
       query.trim() ? `${c.searchLabel}: ${query.trim()}` : "",
     ]
       .filter(Boolean)
@@ -1418,7 +1585,9 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
               aria-pressed={tier === card.key}
               onClick={() => updateFilter(() => setTier(card.key))}
             >
-              <span className="er-tier-id">{card.key === "all" ? "ALL" : card.key}</span>
+              <span className="er-tier-id">
+                {card.key === "all" ? (lang === "zh" ? "全部" : "ALL") : card.key}
+              </span>
               <span className="er-tier-count">{formatNumber(card.count)}</span>
               <span className="er-tier-label">{card.label}</span>
               <span className="er-tier-desc">{card.description}</span>
@@ -1611,6 +1780,11 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
                   : "badge"
             const olderCommit = isOlderCommit(record, unit)
             const issueLink = isOpen ? buildIssueLink(unit, record, profile, pack, lang) : null
+            const reasons = unitTierReasons(unit, lang)
+            const summary = unitDocSummary(unit, lang)
+            const assumptions = unitModelAssumptions(unit, lang)
+            const caveats = unitCaveats(unit, lang)
+            const rationale = unitExpertRationale(unit, lang)
             return (
               <article key={unit.id} className={`er-card er-card-${unit.tier}`}>
                 <div className="er-card-head">
@@ -1654,7 +1828,10 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
                     className="btn btn-primary btn-sm"
                     aria-expanded={isOpen}
                     aria-controls={`er-detail-${unit.id}`}
-                    onClick={() => setExpanded(isOpen ? null : unit.id)}
+                    onClick={() => {
+                      setExpanded(isOpen ? null : unit.id)
+                      setShowEnglish(false)
+                    }}
                   >
                     {isOpen ? c.closeBtn : c.auditBtn}
                   </button>
@@ -1677,11 +1854,23 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
 
                 {isOpen && (
                   <div className="er-detail" id={`er-detail-${unit.id}`}>
+                    {lang === "zh" && (
+                      <div className="er-english-toggle-row">
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          aria-expanded={showEnglish}
+                          onClick={() => setShowEnglish((value) => !value)}
+                        >
+                          {showEnglish ? c.hideEnglish : c.showEnglish}
+                        </button>
+                      </div>
+                    )}
                     <div className="er-detail-grid">
                       <div>
                         <h4 className="er-detail-heading">{c.aboutModule}</h4>
-                        {unit.doc_summary ? (
-                          <p className="er-doc-summary">{unit.doc_summary}</p>
+                        {summary ? (
+                          <p className="er-doc-summary">{summary}</p>
                         ) : (
                           <p className="small muted">{c.noneRecorded}</p>
                         )}
@@ -1694,11 +1883,17 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
                         <div className="er-kv">
                           <span className="mono-label">{c.tierRationale}</span>
                           <ul className="er-bullet-list">
-                            {unit.tier_reasons.map((reason, index) => (
-                              <li key={index}>{translateReason(reason, lang)}</li>
+                            {reasons.map((reason, index) => (
+                              <li key={index}>{reason}</li>
                             ))}
                           </ul>
                         </div>
+                        {rationale && (
+                          <div className="er-kv">
+                            <span className="mono-label">{c.expertRationale}</span>
+                            <p className="er-expert-rationale">{rationale}</p>
+                          </div>
+                        )}
                         <div className="er-link-row">
                           {unit.source_url && (
                             <a href={unit.source_url} target="_blank" rel="noopener noreferrer">
@@ -1716,9 +1911,9 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
                       </div>
                       <div>
                         <h4 className="er-detail-heading">{c.modelAssumptions}</h4>
-                        {unit.model_assumptions.length ? (
+                        {assumptions.length ? (
                           <ul className="er-bullet-list">
-                            {unit.model_assumptions.map((item, index) => (
+                            {assumptions.map((item, index) => (
                               <li key={index}>{item}</li>
                             ))}
                           </ul>
@@ -1747,11 +1942,55 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
                       </div>
                     </div>
 
+                    {lang === "zh" && showEnglish && (
+                      <div className="er-english-original">
+                        <h4 className="er-detail-heading">{c.englishOriginal}</h4>
+                        {unit.doc_summary ? (
+                          <div className="er-kv">
+                            <span className="mono-label">{c.aboutModule}</span>
+                            <p className="er-doc-summary">{unit.doc_summary}</p>
+                          </div>
+                        ) : null}
+                        {unit.model_assumptions.length ? (
+                          <div className="er-kv">
+                            <span className="mono-label">{c.modelAssumptions}</span>
+                            <ul className="er-bullet-list">
+                              {unit.model_assumptions.map((item, index) => (
+                                <li key={index}>{item}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        ) : null}
+                        {unit.caveats.length ? (
+                          <div className="er-kv">
+                            <span className="mono-label">{c.caveatsTitle}</span>
+                            <ul className="er-caveat-list">
+                              {unit.caveats.map((item, index) => (
+                                <li key={index}>{item}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        ) : null}
+                        {unit.expert_rationale ? (
+                          <div className="er-kv">
+                            <span className="mono-label">{c.expertRationale}</span>
+                            <p className="er-expert-rationale">{unit.expert_rationale}</p>
+                          </div>
+                        ) : null}
+                        {!unit.doc_summary &&
+                          !unit.model_assumptions.length &&
+                          !unit.caveats.length &&
+                          !unit.expert_rationale && (
+                            <p className="small muted">{c.noneRecorded}</p>
+                          )}
+                      </div>
+                    )}
+
                     <div>
                       <h4 className="er-detail-heading">{c.caveatsTitle}</h4>
-                      {unit.caveats.length ? (
+                      {caveats.length ? (
                         <ul className="er-caveat-list">
-                          {unit.caveats.map((item, index) => (
+                          {caveats.map((item, index) => (
                             <li key={index}>{item}</li>
                           ))}
                         </ul>
