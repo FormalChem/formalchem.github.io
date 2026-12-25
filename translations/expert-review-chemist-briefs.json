@@ -8103,12 +8103,12 @@
     ],
     "review_questions_zh": [
       "复合物偏离准稳态零斜线的误差界中，指数项衰减速率为何是解离速率常数加催化速率常数，而不是单独的催化速率常数？",
-      "误差界中的小参数如何由酶浓度以及底物浓度与米氏常数之比定义？在什么条件下准稳态近似才有效？",
+      "准稳态误差界中，漂移参数 η = e₀/Kₘ 与 Segel–Slemrod 准稳态小参数 ε = η/(1+σ)（其中 σ = s₀/Kₘ）的区分是否清晰？在什么条件下准稳态近似才有效？",
       "误差界要求完整轨迹非负，若初始底物为零，界中的指数项与漂移项分别起什么作用？"
     ],
     "review_questions_en": [
       "In the bound on the complex deviation from the quasi-steady-state nullcline, why is the exponential decay rate the dissociation rate constant plus the catalytic rate constant rather than the catalytic rate constant alone?",
-      "How is the small parameter in the error bound defined by the enzyme concentration and the ratio of substrate concentration to Michaelis constant, and under what conditions is the quasi-steady-state approximation valid?",
+      "Is the distinction between the enzyme abundance (drift) parameter η = e₀/Kₘ and the Segel–Slemrod quasi-steady-state parameter ε = η/(1+σ) (with σ = s₀/Kₘ) clear, and under what conditions is the quasi-steady-state approximation valid?",
       "The error bound requires a nonnegative full trajectory; if the initial substrate is zero, what roles do the exponential and drift terms play?"
     ]
   },
