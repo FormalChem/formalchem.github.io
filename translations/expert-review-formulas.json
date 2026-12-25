@@ -1,0 +1,1282 @@
+{
+  "M4-W1-NernstEquation": [
+    {
+      "decl": "nernst",
+      "kind": "def",
+      "label_zh": "能斯特方程：电池电势随反应商变化",
+      "label_en": "Nernst equation: cell potential vs. reaction quotient",
+      "latex": "E = E_0 - \\frac{RT}{nF}\\ln Q",
+      "conditions_zh": "理想稀溶液、等温、零净电流；R、T、n、F、Q 均严格为正；Q 为无量纲反应商（活度比）",
+      "conditions_en": "Ideal dilute solution, isothermal, zero net current; R, T, n, F, Q strictly positive; Q is the dimensionless reaction quotient."
+    },
+    {
+      "decl": "nernstSlope",
+      "kind": "def",
+      "label_zh": "能斯特斜率（每单位 ln Q 的电势变化）",
+      "label_en": "Nernst slope (potential change per unit ln Q)",
+      "latex": "\\frac{RT}{nF}",
+      "conditions_zh": "R、T、n、F 均为正；T = 298.15 K 时约为 0.02569/n V",
+      "conditions_en": "R, T, n, F positive; about 0.02569/n V at 298.15 K."
+    },
+    {
+      "decl": "equilibriumConstantFromE0",
+      "kind": "def",
+      "label_zh": "由标准电势换算的平衡常数",
+      "label_en": "Equilibrium constant implied by the standard potential",
+      "latex": "K = \\exp\\!\\left(\\frac{nFE_0}{RT}\\right)",
+      "conditions_zh": "理想溶液、等温；E0 为标准电池电势，n 为转移电子数",
+      "conditions_en": "Ideal solution, isothermal; E0 is the standard cell potential and n the electron number."
+    },
+    {
+      "decl": "nernst_eq_zero_iff",
+      "kind": "theorem",
+      "label_zh": "零电池电势条件等价于 ln Q = nFE0/(RT)",
+      "label_en": "Zero cell potential iff ln Q = nFE0/(RT)",
+      "latex": "E = 0 \\iff \\ln Q = \\frac{nFE_0}{RT}",
+      "conditions_zh": "R、T、n、F、Q 严格为正（Q 为反应商）",
+      "conditions_en": "R, T, n, F, Q strictly positive (Q the reaction quotient)."
+    }
+  ],
+  "M1-ButlerVolmer": [
+    {
+      "decl": "bvForward",
+      "kind": "def",
+      "label_zh": "阳极（正向）速率常数",
+      "label_en": "Anodic (forward) rate constant",
+      "latex": "k_{\\mathrm{f}} = k_0 \\exp(\\alpha f \\eta)",
+      "conditions_zh": "f = nF/(RT) 为热电压倒数，α 为传递系数，η 为过电势，k0 为交换速率常数",
+      "conditions_en": "f = nF/(RT), α the transfer coefficient, η the overpotential, k0 the exchange rate constant."
+    },
+    {
+      "decl": "bvReverse",
+      "kind": "def",
+      "label_zh": "阴极（逆向）速率常数",
+      "label_en": "Cathodic (reverse) rate constant",
+      "latex": "k_{\\mathrm{b}} = k_0 \\exp\\!\\left(-(1-\\alpha) f \\eta\\right)",
+      "conditions_zh": "与正向共用 k0、α、f、η；α ∈ (0,1) 时正逆向系数之和为 1",
+      "conditions_en": "Shares k0, α, f, η with the forward branch; for α ∈ (0,1) the exponents sum to −fη."
+    },
+    {
+      "decl": "bvCurrent",
+      "kind": "def",
+      "label_zh": "Butler–Volmer 电流–过电势关系",
+      "label_en": "Butler–Volmer current–overpotential relation",
+      "latex": "i(\\eta) = i_0\\left[\\exp(\\alpha f\\eta) - \\exp\\!\\left(-(1-\\alpha)f\\eta\\right)\\right]",
+      "conditions_zh": "i0 为交换电流密度，α 为传递系数，f = nF/(RT)，η 为过电势；η = 0 时净电流为 0",
+      "conditions_en": "i0 exchange current density, α transfer coefficient, f = nF/(RT), η overpotential; zero net current at η = 0."
+    },
+    {
+      "decl": "bvEyringCurrent_eq",
+      "kind": "theorem",
+      "label_zh": "Eyring 绝对速率理论推导出 Butler–Volmer 形式",
+      "label_en": "Eyring absolute-rate theory recovers Butler–Volmer",
+      "latex": "i_{\\mathrm{Eyring}} = nF\\Gamma\\left[k_{\\mathrm{ET}}(G-\\alpha nF\\eta) - k_{\\mathrm{ET}}(G+(1-\\alpha)nF\\eta)\\right]",
+      "conditions_zh": "k_ET(G) = (k_BT/h)·trans·exp(−G/RT)；等价于 i0 = nFΓ·k_ET(G) 的 Butler–Volmer 式",
+      "conditions_en": "k_ET(G) = (k_BT/h)·trans·exp(−G/RT); equals the Butler–Volmer form with i0 = nFΓ·k_ET(G)."
+    },
+    {
+      "decl": "bv_ratio",
+      "kind": "theorem",
+      "label_zh": "正逆向速率常数之比只依赖过电势",
+      "label_en": "Ratio of forward to reverse rate constants",
+      "latex": "\\frac{k_{\\mathrm{f}}}{k_{\\mathrm{b}}} = \\frac{k_p}{k_m}\\,e^{f\\eta}",
+      "conditions_zh": "kp、km 为指前因子，f 为热电压倒数，η 为过电势",
+      "conditions_en": "kp, km prefactors; f inverse thermal voltage; η overpotential."
+    },
+    {
+      "decl": "bvCurrent_resistance",
+      "kind": "theorem",
+      "label_zh": "小过电势极限给出电荷转移电阻 RT/(nF i0)",
+      "label_en": "Small-overpotential limit gives charge-transfer resistance RT/(nF i0)",
+      "latex": "\\lim_{\\eta\\to 0}\\frac{\\eta}{i(\\eta)} = \\frac{RT}{nF i_0}",
+      "conditions_zh": "i0 > 0、n > 0、F > 0、RT > 0；过电势趋近于 0",
+      "conditions_en": "i0 > 0, n > 0, F > 0, RT > 0; overpotential approaching 0."
+    }
+  ],
+  "M4-W1-LangmuirIsotherm": [
+    {
+      "decl": "langmuirK",
+      "kind": "def",
+      "label_zh": "Langmuir 吸附平衡常数",
+      "label_en": "Langmuir adsorption equilibrium constant",
+      "latex": "K = \\frac{k_a}{k_d}",
+      "conditions_zh": "ka 为吸附速率常数，kd 为脱附速率常数（kd ≠ 0）",
+      "conditions_en": "ka adsorption rate constant, kd desorption rate constant (kd ≠ 0)."
+    },
+    {
+      "decl": "coverage",
+      "kind": "def",
+      "label_zh": "Langmuir 覆盖度",
+      "label_en": "Langmuir surface coverage",
+      "latex": "\\theta = \\frac{Kp}{1 + Kp}",
+      "conditions_zh": "单层、均匀、无相互作用的吸附位点；K > 0、p > 0 时 0 < θ < 1",
+      "conditions_en": "Monolayer, uniform, non-interacting sites; 0 < θ < 1 for K > 0, p > 0."
+    },
+    {
+      "decl": "adsorbedAmount",
+      "kind": "def",
+      "label_zh": "吸附量（饱和容量 × 覆盖度）",
+      "label_en": "Adsorbed amount (saturation capacity × coverage)",
+      "latex": "n_{\\mathrm{ads}} = n_{\\max}\\,\\theta",
+      "conditions_zh": "nMax 为饱和吸附容量，θ 为覆盖度",
+      "conditions_en": "nMax is the saturation capacity and θ the coverage."
+    },
+    {
+      "decl": "competitiveCoverage",
+      "kind": "def",
+      "label_zh": "多组分竞争吸附覆盖度",
+      "label_en": "Competitive multi-species coverage",
+      "latex": "\\theta_i = \\frac{K_i p_i}{1 + \\sum_j K_j p_j}",
+      "conditions_zh": "各组分共享同一批吸附位点，竞争 Langmuir 模型；各 Ki、pi 为正",
+      "conditions_en": "Species compete for one site pool (competitive Langmuir); Ki, pi positive."
+    },
+    {
+      "decl": "inv_coverage_eq",
+      "kind": "theorem",
+      "label_zh": "覆盖度倒数线性化（Lineweaver–Burk 形式）",
+      "label_en": "Reciprocal coverage linearisation",
+      "latex": "\\frac{1}{\\theta} = 1 + \\frac{1}{Kp}",
+      "conditions_zh": "K > 0、p > 0；1/θ 对 1/p 作图为直线，截距 1、斜率 1/K",
+      "conditions_en": "K > 0, p > 0; 1/θ vs. 1/p is a line with intercept 1 and slope 1/K."
+    },
+    {
+      "decl": "coverage_over_vacancy",
+      "kind": "theorem",
+      "label_zh": "覆盖度与空位之比等于 Kp（位点平衡）",
+      "label_en": "Coverage-to-vacancy ratio equals Kp",
+      "latex": "\\frac{\\theta}{1-\\theta} = Kp",
+      "conditions_zh": "K > 0、p > 0；等价于吸附/脱附速率相等时的位点平衡",
+      "conditions_en": "K > 0, p > 0; equivalent to site balance at adsorption–desorption equilibrium."
+    },
+    {
+      "decl": "adsorbedAmount_lineweaverBurk",
+      "kind": "theorem",
+      "label_zh": "吸附量双倒数线性化（由截距求饱和容量）",
+      "label_en": "Double-reciprocal linearisation of adsorbed amount",
+      "latex": "\\frac{1}{n_{\\mathrm{ads}}} = \\frac{1}{n_{\\max}} + \\frac{1}{n_{\\max}K}\\cdot\\frac{1}{p}",
+      "conditions_zh": "nMax > 0、K > 0、p > 0；截距 1/nMax，斜率 1/(nMax·K)",
+      "conditions_en": "nMax > 0, K > 0, p > 0; intercept 1/nMax, slope 1/(nMax·K)."
+    }
+  ],
+  "M3-BoltzmannGibbs": [
+    {
+      "decl": "Z",
+      "kind": "def",
+      "label_zh": "正则配分函数",
+      "label_en": "Canonical partition function",
+      "latex": "Z(\\beta) = \\sum_i e^{-\\beta E_i}",
+      "conditions_zh": "β > 0（β = 1/(k_BT)），能级集合有限；E_i 为第 i 个微观态能量",
+      "conditions_en": "β > 0 (β = 1/(k_BT)), finite set of energy levels; E_i the i-th level energy."
+    },
+    {
+      "decl": "boltz",
+      "kind": "def",
+      "label_zh": "玻尔兹曼分布概率",
+      "label_en": "Boltzmann probability",
+      "latex": "p_i = \\frac{e^{-\\beta E_i}}{Z(\\beta)}",
+      "conditions_zh": "β > 0；对全部微观态求和为 1",
+      "conditions_en": "β > 0; sums to 1 over all microstates."
+    },
+    {
+      "decl": "meanE",
+      "kind": "def",
+      "label_zh": "平均能量",
+      "label_en": "Mean energy",
+      "latex": "\\langle E\\rangle = \\sum_i p_i E_i",
+      "conditions_zh": "按玻尔兹曼概率加权求和",
+      "conditions_en": "Boltzmann-weighted average over microstates."
+    },
+    {
+      "decl": "entropy",
+      "kind": "def",
+      "label_zh": "吉布斯–香农熵",
+      "label_en": "Gibbs–Shannon entropy",
+      "latex": "S = -\\sum_i p_i \\ln p_i",
+      "conditions_zh": "p_i 为归一化玻尔兹曼概率",
+      "conditions_en": "p_i the normalised Boltzmann probabilities."
+    },
+    {
+      "decl": "freeEnergy",
+      "kind": "def",
+      "label_zh": "亥姆霍兹自由能",
+      "label_en": "Helmholtz free energy",
+      "latex": "F = -\\frac{1}{\\beta}\\ln Z(\\beta)",
+      "conditions_zh": "β > 0；与 S = β⟨E⟩ + ln Z 一致",
+      "conditions_en": "β > 0; consistent with S = β⟨E⟩ + ln Z."
+    },
+    {
+      "decl": "heatCapacity",
+      "kind": "def",
+      "label_zh": "定容热容与能量涨落的关系",
+      "label_en": "Heat capacity from energy fluctuations",
+      "latex": "C_V = \\beta^2\\,\\mathrm{Var}(E)",
+      "conditions_zh": "β > 0；涨落–耗散恒等式，C_V ≥ 0",
+      "conditions_en": "β > 0; fluctuation–dissipation identity, C_V ≥ 0."
+    },
+    {
+      "decl": "gibbs_inequality",
+      "kind": "theorem",
+      "label_zh": "Gibbs 不等式（相对熵非负）",
+      "label_en": "Gibbs inequality (nonnegative relative entropy)",
+      "latex": "\\sum_i p_i \\ln\\frac{p_i}{q_i} \\ge 0",
+      "conditions_zh": "p_i ≥ 0、q_i > 0，且 ∑p_i = ∑q_i = 1；等号当且仅当 p = q",
+      "conditions_en": "p_i ≥ 0, q_i > 0, ∑p_i = ∑q_i = 1; equality iff p = q."
+    },
+    {
+      "decl": "entropy_eq_beta_energy_sub_logZ",
+      "kind": "theorem",
+      "label_zh": "熵与平均能量、配分函数的关系",
+      "label_en": "Entropy in terms of mean energy and ln Z",
+      "latex": "S = \\beta\\langle E\\rangle + \\ln Z",
+      "conditions_zh": "β > 0；由玻尔兹曼分布直接代入",
+      "conditions_en": "β > 0; direct substitution of the Boltzmann distribution."
+    }
+  ],
+  "M4-W1-ArrheniusLaw": [
+    {
+      "decl": "arrhenius",
+      "kind": "def",
+      "label_zh": "Arrhenius 速率定律",
+      "label_en": "Arrhenius rate law",
+      "latex": "k(T) = A \\exp\\!\\left(-\\frac{E_a}{RT}\\right)",
+      "conditions_zh": "A > 0 指前因子，Ea 活化能，R 气体常数，T > 0 绝对温度",
+      "conditions_en": "A > 0 pre-exponential factor, Ea activation energy, R gas constant, T > 0 absolute temperature."
+    },
+    {
+      "decl": "log_arrhenius",
+      "kind": "theorem",
+      "label_zh": "Arrhenius 方程的对数形式",
+      "label_en": "Logarithmic Arrhenius form",
+      "latex": "\\ln k = \\ln A - \\frac{E_a}{RT}",
+      "conditions_zh": "A > 0；ln k 对 1/T 为直线，斜率 −Ea/R",
+      "conditions_en": "A > 0; ln k vs. 1/T is a line of slope −Ea/R."
+    },
+    {
+      "decl": "arrhenius_two_temperatures",
+      "kind": "theorem",
+      "label_zh": "双温度 Arrhenius 比值公式",
+      "label_en": "Two-temperature Arrhenius ratio",
+      "latex": "\\ln\\frac{k(T_2)}{k(T_1)} = -\\frac{E_a}{R}\\left(\\frac{1}{T_2}-\\frac{1}{T_1}\\right)",
+      "conditions_zh": "A > 0、R > 0、T1 > 0、T2 > 0",
+      "conditions_en": "A > 0, R > 0, T1 > 0, T2 > 0."
+    },
+    {
+      "decl": "activationEnergy_recovered",
+      "kind": "theorem",
+      "label_zh": "由两个温度的速率反演活化能",
+      "label_en": "Activation energy recovered from two temperatures",
+      "latex": "E_a = R\\,\\frac{\\ln\\!\\left(k(T_1)/k(T_2)\\right)}{\\frac{1}{T_2}-\\frac{1}{T_1}}",
+      "conditions_zh": "A > 0、R > 0、T1, T2 > 0 且 T1 ≠ T2",
+      "conditions_en": "A > 0, R > 0, T1, T2 > 0 and T1 ≠ T2."
+    },
+    {
+      "decl": "inflectionTemperature",
+      "kind": "def",
+      "label_zh": "k(T) 曲线拐点温度",
+      "label_en": "Inflection temperature of k(T)",
+      "latex": "T^* = \\frac{E_a}{2R}",
+      "conditions_zh": "Ea > 0 时 k(T) 在 T < T* 严格凸、T > T* 严格凹",
+      "conditions_en": "For Ea > 0, k(T) is strictly convex below T* and strictly concave above T*."
+    }
+  ],
+  "M1-MassAction": [
+    {
+      "decl": "monomial",
+      "kind": "def",
+      "label_zh": "浓度幂积（质量作用单项式）",
+      "label_en": "Concentration power product (mass-action monomial)",
+      "latex": "x^{y} = \\prod_i x_i^{y_i}",
+      "conditions_zh": "x_i 为物种浓度（非负），y_i 为化学计量指数（自然数）",
+      "conditions_en": "x_i species concentrations (nonnegative), y_i stoichiometric exponents (naturals)."
+    },
+    {
+      "decl": "massActionVF_apply",
+      "kind": "def",
+      "label_zh": "质量作用动力学向量场（物种 i 的净生成速率）",
+      "label_en": "Mass-action vector field (net rate of species i)",
+      "latex": "\\dot{x}_i = \\sum_r k_r \\left(\\prod_j x_j^{\\alpha_{rj}}\\right)\\nu_{ri}",
+      "conditions_zh": "k_r 为反应 r 的速率常数，α_{rj} 为反应物计量数，ν_{ri} 为化学计量系数（生成物为正、反应物为负）",
+      "conditions_en": "k_r rate constant of reaction r, α_{rj} reactant stoichiometry, ν_{ri} net stoichiometric coefficient (positive products, negative reactants)."
+    },
+    {
+      "decl": "channelNetFlux",
+      "kind": "def",
+      "label_zh": "单通道净反应通量（正向减逆向）",
+      "label_en": "Single-channel net flux (forward minus reverse)",
+      "latex": "J_r = k_{\\mathrm{f}}\\prod_j x_j^{\\alpha_{rj}} - k_{\\mathrm{b}}\\prod_j x_j^{\\beta_{rj}}",
+      "conditions_zh": "kf、kb 为正逆向速率常数；α、β 分别为反应物与生成物计量数",
+      "conditions_en": "kf, kb forward/reverse rate constants; α, β reactant and product stoichiometries."
+    },
+    {
+      "decl": "channelQuotient",
+      "kind": "def",
+      "label_zh": "通道反应商（生成物浓度幂积 / 反应物浓度幂积）",
+      "label_en": "Channel reaction quotient",
+      "latex": "Q_r = \\frac{\\prod_j x_j^{\\beta_{rj}}}{\\prod_j x_j^{\\alpha_{rj}}}",
+      "conditions_zh": "x_i > 0 时为正；平衡时 Q_r = kf/kb",
+      "conditions_en": "Positive for x_i > 0; at equilibrium Q_r = kf/kb."
+    }
+  ],
+  "M6-W1-ChemicalPotential": [
+    {
+      "decl": "chemicalPotential",
+      "kind": "def",
+      "label_zh": "理想溶液化学势",
+      "label_en": "Chemical potential of an ideal solution",
+      "latex": "\\mu = \\mu^\\circ + RT\\ln a",
+      "conditions_zh": "a > 0 为活度（以标准态为参考），μ° 为标准化学势，R、T 为正",
+      "conditions_en": "a > 0 activity referenced to the standard state, μ° standard chemical potential, R, T positive."
+    },
+    {
+      "decl": "partitionConstant",
+      "kind": "def",
+      "label_zh": "相间分配常数",
+      "label_en": "Phase partition constant",
+      "latex": "K = \\exp\\!\\left(\\frac{\\mu_B^\\circ - \\mu_A^\\circ}{RT}\\right)",
+      "conditions_zh": "R > 0、T > 0；两相处于平衡 μ_A = μ_B",
+      "conditions_en": "R > 0, T > 0; phase equilibrium μ_A = μ_B."
+    },
+    {
+      "decl": "activity_ratio_of_phaseEquilibrium",
+      "kind": "theorem",
+      "label_zh": "相平衡时活度比等于分配常数",
+      "label_en": "Activity ratio equals the partition constant at equilibrium",
+      "latex": "\\frac{a_A}{a_B} = K",
+      "conditions_zh": "R > 0、T > 0、a_A > 0、a_B > 0，且 μ_A = μ_B",
+      "conditions_en": "R > 0, T > 0, a_A > 0, a_B > 0 and μ_A = μ_B."
+    },
+    {
+      "decl": "reactionQuotientNatRatio",
+      "kind": "def",
+      "label_zh": "反应商（生成物活度幂积 / 反应物活度幂积）",
+      "label_en": "Reaction quotient (products over reactants)",
+      "latex": "Q = \\frac{\\prod_i a_i^{\\nu_i^{\\mathrm{prod}}}}{\\prod_i a_i^{\\nu_i^{\\mathrm{react}}}}",
+      "conditions_zh": "a_i > 0；prod、react 分别为生成物与反应物的化学计量数",
+      "conditions_en": "a_i > 0; prod, react are product and reactant stoichiometries."
+    },
+    {
+      "decl": "raoult_of_phaseEquilibrium",
+      "kind": "theorem",
+      "label_zh": "由相平衡推出拉乌尔定律",
+      "label_en": "Raoult's law from phase equilibrium",
+      "latex": "p = x\\,p_{\\mathrm{sat}}",
+      "conditions_zh": "理想溶液、气液平衡；纯组分饱和蒸气压 p_sat > 0，液相摩尔分数 x > 0",
+      "conditions_en": "Ideal solution, gas–liquid equilibrium; pure-component vapour pressure p_sat > 0 and liquid mole fraction x > 0."
+    }
+  ],
+  "CORE-THERMO-03": [
+    {
+      "decl": "compressibilityFactor",
+      "kind": "def",
+      "label_zh": "压缩因子（实际体积与理想气体体积之比）",
+      "label_en": "Compressibility factor",
+      "latex": "Z = \\frac{pV}{nRT}",
+      "conditions_zh": "p 为压力，V 为摩尔体积，nR 为气体常数项，T > 0",
+      "conditions_en": "p pressure, V molar volume, nR gas-constant term, T > 0."
+    },
+    {
+      "decl": "pressure_eq_compressibility_mul_ideal",
+      "kind": "theorem",
+      "label_zh": "实际气体状态方程的压缩因子形式",
+      "label_en": "Compressibility-factor form of the equation of state",
+      "latex": "p = Z\\,\\frac{nRT}{V}",
+      "conditions_zh": "T > 0 且 V > 最小体积 minVolume；Z = 1 时退化为理想气体",
+      "conditions_en": "T > 0 and V above minVolume; reduces to ideal gas when Z = 1."
+    },
+    {
+      "decl": "compressibilityFactor_eq_one_iff",
+      "kind": "theorem",
+      "label_zh": "Z = 1 当且仅当满足理想气体状态方程",
+      "label_en": "Z = 1 iff the ideal-gas law holds",
+      "latex": "Z = 1 \\iff pV = nRT",
+      "conditions_zh": "T > 0、V > minVolume",
+      "conditions_en": "T > 0, V above minVolume."
+    },
+    {
+      "decl": "internalPressure",
+      "kind": "def",
+      "label_zh": "内压（热力学状态方程）",
+      "label_en": "Internal pressure (thermodynamic equation of state)",
+      "latex": "\\left(\\frac{\\partial U}{\\partial V}\\right)_T = T\\left(\\frac{\\partial p}{\\partial T}\\right)_V - p",
+      "conditions_zh": "对真实气体由等容斜率定义；理想气体时恒为 0",
+      "conditions_en": "Defined from the isochoric slope for a real gas; identically 0 for an ideal gas."
+    },
+    {
+      "decl": "isothermalBulkModulus",
+      "kind": "def",
+      "label_zh": "等温体积模量",
+      "label_en": "Isothermal bulk modulus",
+      "latex": "K_T = -V\\left(\\frac{\\partial p}{\\partial V}\\right)_T",
+      "conditions_zh": "T > 0；压力随体积增大而下降时 K_T > 0",
+      "conditions_en": "T > 0; K_T > 0 when pressure decreases with volume."
+    },
+    {
+      "decl": "isothermalCompressibility",
+      "kind": "def",
+      "label_zh": "等温压缩率",
+      "label_en": "Isothermal compressibility",
+      "latex": "\\kappa_T = -\\frac{1}{V}\\left(\\frac{\\partial p}{\\partial V}\\right)_T^{-1}",
+      "conditions_zh": "T > 0；与 K_T 互为倒数：κ_T·K_T = 1",
+      "conditions_en": "T > 0; reciprocal of K_T: κ_T·K_T = 1."
+    }
+  ],
+  "CORE-KIN-01": [
+    {
+      "decl": "rate_eq_arrhenius",
+      "kind": "theorem",
+      "label_zh": "Arrhenius 型活化过程的速率定律",
+      "label_en": "Rate law of an Arrhenius activated process",
+      "latex": "k(T) = A\\exp\\!\\left(-\\frac{E_a}{RT}\\right)",
+      "conditions_zh": "ArrheniusProcess 类型类；rt = R·T",
+      "conditions_en": "ArrheniusProcess typeclass; rt = R·T."
+    },
+    {
+      "decl": "butlerVolmer_rate_ratio",
+      "kind": "theorem",
+      "label_zh": "阳极/阴极速率常数之比由过电势决定",
+      "label_en": "Anodic/cathodic rate ratio from overpotential",
+      "latex": "\\frac{k_{\\mathrm{f}}}{k_{\\mathrm{b}}} = \\exp\\!\\left(\\frac{nF\\eta}{RT}\\right)",
+      "conditions_zh": "ButlerVolmerAnodic 过程，rt > 0",
+      "conditions_en": "ButlerVolmerAnodic process, rt > 0."
+    },
+    {
+      "decl": "rate_eq_bvReverse",
+      "kind": "theorem",
+      "label_zh": "阴极分支的 Butler–Volmer 速率",
+      "label_en": "Cathodic Butler–Volmer branch",
+      "latex": "k_{\\mathrm{b}} = k_0\\exp\\!\\left(-(1-\\alpha)\\frac{nF\\eta}{RT}\\right)",
+      "conditions_zh": "ButlerVolmerCathodic 过程；k0、α 取自阳极参数，f = nF/(RT)",
+      "conditions_en": "ButlerVolmerCathodic process; k0, α from the anodic parameters, f = nF/(RT)."
+    },
+    {
+      "decl": "rate_eq_marcusRate",
+      "kind": "theorem",
+      "label_zh": "Marcus 电子转移速率",
+      "label_en": "Marcus electron-transfer rate",
+      "latex": "k = A\\exp\\!\\left(-\\frac{(\\lambda+\\Delta G^\\circ)^2}{4\\lambda k_BT}\\right)",
+      "conditions_zh": "MarcusElectronTransfer 过程；λ 为重组能，ΔG° 为反应驱动力，k_BT 为热能",
+      "conditions_en": "MarcusElectronTransfer process; λ reorganisation energy, ΔG° driving force, k_BT thermal energy."
+    }
+  ],
+  "CORE-KIN-05": [
+    {
+      "decl": "bv_netFlux",
+      "kind": "theorem",
+      "label_zh": "Butler–Volmer 净电流作为可逆界面通量",
+      "label_en": "Butler–Volmer net current as a reversible interface flux",
+      "latex": "J(\\eta) = i_0\\left[e^{\\alpha f\\eta} - e^{-(1-\\alpha)f\\eta}\\right]",
+      "conditions_zh": "ButlerVolmer 界面模型；i0 为交换电流，f 为热电压倒数，α 为传递系数",
+      "conditions_en": "ButlerVolmer interface model; i0 exchange current, f inverse thermal voltage, α transfer coefficient."
+    },
+    {
+      "decl": "haldane_equilibrium",
+      "kind": "theorem",
+      "label_zh": "Haldane 关系：净通量为零时的平衡比",
+      "label_en": "Haldane relation: equilibrium ratio at zero net flux",
+      "latex": "J = 0 \\iff \\frac{x_2}{x_1} = \\frac{V_f K_p}{V_r K_s}",
+      "conditions_zh": "x1 > 0、x2 > 0；Vf、Vr 为正逆向最大速率，Ks、Kp 为底物/产物常数",
+      "conditions_en": "x1 > 0, x2 > 0; Vf, Vr forward/reverse maximum rates, Ks, Kp substrate/product constants."
+    },
+    {
+      "decl": "marcus_mirror",
+      "kind": "theorem",
+      "label_zh": "Marcus 正向/逆向速率关于驱动力符号对称",
+      "label_en": "Marcus forward/reverse mirror symmetry",
+      "latex": "k_{\\mathrm{rev}}(u) = k_{\\mathrm{fwd}}(-u)",
+      "conditions_zh": "MarcusPair 对称抛物面模型，u 为驱动力变量",
+      "conditions_en": "MarcusPair symmetric parabolas, u the driving-force variable."
+    }
+  ],
+  "M3-VariationalPrinciple": [
+    {
+      "decl": "rayleigh",
+      "kind": "def",
+      "label_zh": "Rayleigh 商（试探波函数的能量期望值）",
+      "label_en": "Rayleigh quotient",
+      "latex": "E[\\psi] = \\frac{\\langle\\psi|\\hat{H}|\\psi\\rangle}{\\|\\psi\\|^2}",
+      "conditions_zh": "H 为 Hermitian 矩阵，ψ 为归一化（或任意非零）试探态",
+      "conditions_en": "H Hermitian matrix, ψ a normalised (or nonzero) trial state."
+    },
+    {
+      "decl": "rayleigh_ge_groundEnergy",
+      "kind": "theorem",
+      "label_zh": "变分原理：Rayleigh 商不低于基态能量",
+      "label_en": "Variational principle: Rayleigh quotient bounds the ground energy",
+      "latex": "E_0 \\le \\frac{\\langle\\psi|\\hat{H}|\\psi\\rangle}{\\|\\psi\\|^2}",
+      "conditions_zh": "H Hermitian，ψ ≠ 0；E0 为 H 的最小本征值",
+      "conditions_en": "H Hermitian, ψ ≠ 0; E0 the smallest eigenvalue of H."
+    },
+    {
+      "decl": "hellmann_feynman",
+      "kind": "theorem",
+      "label_zh": "Hellmann–Feynman 定理",
+      "label_en": "Hellmann–Feynman theorem",
+      "latex": "\\frac{dE(\\lambda)}{d\\lambda} = \\left\\langle \\gamma(\\lambda)\\left|\\frac{\\partial H}{\\partial\\lambda}\\right|\\gamma(\\lambda)\\right\\rangle",
+      "conditions_zh": "H(λ) = H0 + λV 为 Hermitian，γ(λ) 为归一化本征态，E(λ) 为其本征值",
+      "conditions_en": "H(λ) = H0 + λV Hermitian, γ(λ) normalised eigenstate, E(λ) its eigenvalue."
+    },
+    {
+      "decl": "groundEnergy",
+      "kind": "def",
+      "label_zh": "基态能量（最小本征值）",
+      "label_en": "Ground-state energy (smallest eigenvalue)",
+      "latex": "E_0 = \\min_i \\lambda_i(H)",
+      "conditions_zh": "H 为有限维 Hermitian 矩阵，n ≥ 1",
+      "conditions_en": "H finite-dimensional Hermitian matrix, n ≥ 1."
+    }
+  ],
+  "M4-W5-HenryLaw": [
+    {
+      "decl": "henryConstant",
+      "kind": "def",
+      "label_zh": "Henry 常数（以标准压力与化学势定义）",
+      "label_en": "Henry constant from standard pressure and chemical potentials",
+      "latex": "k_H = p^\\circ \\exp\\!\\left(\\frac{\\mu_{\\mathrm{gas}}^\\circ - \\mu_{\\mathrm{liq}}^\\circ}{RT}\\right)",
+      "conditions_zh": "R > 0、T > 0、p° > 0 为标准压力；gas、liq 分别为气相与液相标准化学势",
+      "conditions_en": "R > 0, T > 0, p° > 0 standard pressure; gas, liq gas/liquid standard chemical potentials."
+    },
+    {
+      "decl": "pressure_eq_henry_mul_activity",
+      "kind": "theorem",
+      "label_zh": "Henry 定律：分压与活度成正比",
+      "label_en": "Henry's law: pressure proportional to activity",
+      "latex": "p = k_H\\,a",
+      "conditions_zh": "R > 0、T > 0、p° > 0、p > 0、a > 0，且气液处于相平衡",
+      "conditions_en": "R > 0, T > 0, p° > 0, p > 0, a > 0 and gas–liquid phase equilibrium."
+    },
+    {
+      "decl": "dilute_pressure",
+      "kind": "theorem",
+      "label_zh": "稀溶液极限下的 Henry 定律 p/x = k_H",
+      "label_en": "Dilute-limit Henry law p/x = k_H",
+      "latex": "\\frac{p}{x} = k_H",
+      "conditions_zh": "R > 0、T > 0、p° > 0、p > 0、x > 0（活度系数取 1）",
+      "conditions_en": "R > 0, T > 0, p° > 0, p > 0, x > 0 (activity coefficient = 1)."
+    },
+    {
+      "decl": "distribution_eq_henry_ratio",
+      "kind": "theorem",
+      "label_zh": "两相分配比等于 Henry 常数之比",
+      "label_en": "Partition ratio equals the ratio of Henry constants",
+      "latex": "\\frac{x_B}{x_A} = \\frac{k_{H,A}}{k_{H,B}}",
+      "conditions_zh": "两液相与同一气相平衡；R > 0、T > 0、p° > 0、p > 0、xA, xB > 0",
+      "conditions_en": "Two liquid phases equilibrated with one gas phase; R > 0, T > 0, p° > 0, p > 0, xA, xB > 0."
+    }
+  ],
+  "M4-W5-ElectrochemicalPotential": [
+    {
+      "decl": "electrochem",
+      "kind": "def",
+      "label_zh": "电化学势（含静电势贡献）",
+      "label_en": "Electrochemical potential",
+      "latex": "\\tilde{\\mu} = \\mu + zF\\phi",
+      "conditions_zh": "μ 为化学势，z 为电荷数，F 为法拉第常数，φ 为内电势",
+      "conditions_en": "μ chemical potential, z charge number, F Faraday constant, φ inner potential."
+    },
+    {
+      "decl": "idealElectrochem",
+      "kind": "def",
+      "label_zh": "理想溶液的电化学势",
+      "label_en": "Electrochemical potential of an ideal solution",
+      "latex": "\\tilde{\\mu} = \\mu^\\circ + RT\\ln a + zF\\phi",
+      "conditions_zh": "a > 0 活度，μ° 标准化学势，zFφ 为静电项",
+      "conditions_en": "a > 0 activity, μ° standard chemical potential, zFφ electrostatic term."
+    },
+    {
+      "decl": "galvaniDrop",
+      "kind": "def",
+      "label_zh": "Galvani 电势差（由化学势差决定）",
+      "label_en": "Galvani potential drop from chemical potentials",
+      "latex": "\\Delta\\phi = \\frac{\\mu_1 - \\mu_2}{zF}",
+      "conditions_zh": "zF ≠ 0；两相电化学势相等时成立",
+      "conditions_en": "zF ≠ 0; holds at equality of electrochemical potentials."
+    },
+    {
+      "decl": "equilibrium_galvani",
+      "kind": "theorem",
+      "label_zh": "电化学平衡下的 Galvani 电势差",
+      "label_en": "Galvani potential difference at electrochemical equilibrium",
+      "latex": "\\phi_2 - \\phi_1 = \\frac{\\mu_1 - \\mu_2}{zF}",
+      "conditions_zh": "zF ≠ 0 且 μ̃_1 = μ̃_2",
+      "conditions_en": "zF ≠ 0 and μ̃_1 = μ̃_2."
+    },
+    {
+      "decl": "donnanRatio",
+      "kind": "def",
+      "label_zh": "Donnan 分配比",
+      "label_en": "Donnan ratio",
+      "latex": "r = \\exp\\!\\left(\\frac{zF(\\phi_1-\\phi_2)}{RT}\\right)",
+      "conditions_zh": "z 为离子电荷数，φ1、φ2 为两相电势，R、T 为正",
+      "conditions_en": "z ionic charge, φ1, φ2 phase potentials, R, T positive."
+    },
+    {
+      "decl": "donnan_log_ratio",
+      "kind": "theorem",
+      "label_zh": "Donnan 平衡时活度比的对数",
+      "label_en": "Log activity ratio at Donnan equilibrium",
+      "latex": "\\ln\\frac{a_2}{a_1} = \\frac{zF(\\phi_1-\\phi_2)}{RT}",
+      "conditions_zh": "R > 0、T > 0、a1, a2 > 0，且电化学势平衡",
+      "conditions_en": "R > 0, T > 0, a1, a2 > 0 and electrochemical equilibrium."
+    }
+  ],
+  "M5-W26-LimitingCurrent": [
+    {
+      "decl": "massTransfer",
+      "kind": "def",
+      "label_zh": "传质系数（扩散层模型）",
+      "label_en": "Mass-transfer coefficient (diffusion-layer model)",
+      "latex": "k_m = \\frac{D}{\\delta}",
+      "conditions_zh": "D 为扩散系数，δ 为扩散层厚度（Nernst 扩散层近似）",
+      "conditions_en": "D diffusion coefficient, δ diffusion-layer thickness (Nernst layer approximation)."
+    },
+    {
+      "decl": "current",
+      "kind": "def",
+      "label_zh": "扩散限制电流（表面浓度 cs、本体浓度 cb）",
+      "label_en": "Diffusion-limited current",
+      "latex": "i = nF\\frac{D}{\\delta}(c_b - c_s)",
+      "conditions_zh": "n 为转移电子数，F 为法拉第常数，cb 为本体浓度，cs 为电极表面浓度",
+      "conditions_en": "n electron number, F Faraday constant, cb bulk concentration, cs surface concentration."
+    },
+    {
+      "decl": "limitingCurrent",
+      "kind": "def",
+      "label_zh": "极限扩散电流（cs = 0）",
+      "label_en": "Limiting diffusion current (cs = 0)",
+      "latex": "i_L = nF\\frac{D}{\\delta}c_b",
+      "conditions_zh": "表面浓度降为零时的最大稳态电流；n、F、D、δ、cb 为正",
+      "conditions_en": "Maximum steady current at zero surface concentration; n, F, D, δ, cb positive."
+    },
+    {
+      "decl": "overpotential",
+      "kind": "def",
+      "label_zh": "浓差过电势",
+      "label_en": "Concentration overpotential",
+      "latex": "\\eta = \\frac{RT}{nF}\\ln\\frac{c_s}{c_b}",
+      "conditions_zh": "Nernst 近似下由表面/本体浓度比给出",
+      "conditions_en": "From the surface-to-bulk concentration ratio in the Nernst approximation."
+    },
+    {
+      "decl": "concentrationOverpotential",
+      "kind": "def",
+      "label_zh": "以电流比表示的浓差过电势",
+      "label_en": "Concentration overpotential in terms of current ratio",
+      "latex": "\\eta_c = \\frac{RT}{nF}\\ln\\!\\left(1 - \\frac{i}{i_L}\\right)",
+      "conditions_zh": "i < i_L；i → i_L 时过电势趋于 −∞",
+      "conditions_en": "i < i_L; tends to −∞ as i → i_L."
+    },
+    {
+      "decl": "surface_relation",
+      "kind": "theorem",
+      "label_zh": "表面浓度与电流的线性关系",
+      "label_en": "Linear relation between surface concentration and current",
+      "latex": "\\frac{c_s}{c_b} = 1 - \\frac{i}{i_L}",
+      "conditions_zh": "n、F、D、δ、cb 为正；i ≤ i_L",
+      "conditions_en": "n, F, D, δ, cb positive; i ≤ i_L."
+    }
+  ],
+  "M6-W1-InterfaceKinetics": [
+    {
+      "decl": "inverseThermalVoltage",
+      "kind": "def",
+      "label_zh": "热电压倒数",
+      "label_en": "Inverse thermal voltage",
+      "latex": "f = \\frac{nF}{RT}",
+      "conditions_zh": "n 为转移电子数，F 为法拉第常数，R、T 为正",
+      "conditions_en": "n electron number, F Faraday constant, R, T positive."
+    },
+    {
+      "decl": "activatedRate",
+      "kind": "def",
+      "label_zh": "活化速率（Arrhenius/Eyring 形式）",
+      "label_en": "Activated rate (Arrhenius/Eyring form)",
+      "latex": "k = A\\exp\\!\\left(-\\frac{\\Delta G}{RT}\\right)",
+      "conditions_zh": "A 为指前因子，ΔG 为活化自由能，RT 为热能",
+      "conditions_en": "A prefactor, ΔG activation free energy, RT thermal energy."
+    },
+    {
+      "decl": "netCurrent",
+      "kind": "def",
+      "label_zh": "净电流 = 正向电流 − 逆向电流",
+      "label_en": "Net current = forward minus reverse",
+      "latex": "j_{\\mathrm{net}}(\\eta) = j_{\\mathrm{fwd}}(\\eta) - j_{\\mathrm{rev}}(\\eta)",
+      "conditions_zh": "jFwd、jRev 为过电势 η 的正/逆向电流",
+      "conditions_en": "jFwd, jRev forward/reverse currents at overpotential η."
+    },
+    {
+      "decl": "reverse_to_forward_ratio",
+      "kind": "theorem",
+      "label_zh": "逆向/正向电流比随过电势指数衰减",
+      "label_en": "Reverse-to-forward current ratio decays exponentially",
+      "latex": "\\left|\\frac{j_{\\mathrm{net}}(\\eta)}{j_{\\mathrm{fwd}}(\\eta)} - 1\\right| = e^{-f\\eta}",
+      "conditions_zh": "IsInterfaceKinetics 模型（正逆向均为指数型），f 为热电压倒数",
+      "conditions_en": "IsInterfaceKinetics model (exponential branches), f inverse thermal voltage."
+    },
+    {
+      "decl": "activatedRate_net_eq_bvCurrent",
+      "kind": "theorem",
+      "label_zh": "活化速率净电流等价于 Butler–Volmer 电流",
+      "label_en": "Activated-rate net current equals Butler–Volmer current",
+      "latex": "Ae^{-\\frac{\\Delta G-\\alpha nF\\eta}{RT}} - Ae^{-\\frac{\\Delta G+(1-\\alpha)nF\\eta}{RT}} = i_0\\left(e^{\\alpha f\\eta} - e^{-(1-\\alpha)f\\eta}\\right)",
+      "conditions_zh": "0 < α < 1；i0 = A·exp(−ΔG/(RT))，f = nF/(RT)",
+      "conditions_en": "0 < α < 1; i0 = A·exp(−ΔG/(RT)), f = nF/(RT)."
+    },
+    {
+      "decl": "nernstSlope_mul_inverseThermalVoltage",
+      "kind": "theorem",
+      "label_zh": "能斯特斜率与热电压倒数互为倒数",
+      "label_en": "Nernst slope times inverse thermal voltage equals 1",
+      "latex": "\\frac{RT}{nF}\\cdot\\frac{nF}{RT} = 1",
+      "conditions_zh": "n、F、R、T 均为正",
+      "conditions_en": "n, F, R, T all positive."
+    }
+  ],
+  "Electrochemistry-TafelIdentifiability": [
+    {
+      "decl": "decadeVoltage",
+      "kind": "def",
+      "label_zh": "每十倍电流的电势跨度（decade voltage）",
+      "label_en": "Voltage span per decade of current",
+      "latex": "V_{\\mathrm{dec}} = \\frac{\\ln 10}{f}",
+      "conditions_zh": "f 为热电压倒数（f = nF/(RT)）",
+      "conditions_en": "f inverse thermal voltage (f = nF/(RT))."
+    },
+    {
+      "decl": "apparentAlpha",
+      "kind": "def",
+      "label_zh": "表观传递系数（由极化曲线斜率定义）",
+      "label_en": "Apparent transfer coefficient from polarisation slope",
+      "latex": "\\alpha_{\\mathrm{app}} = \\frac{1}{f}\\,\\frac{d\\ln j}{d\\eta} = \\frac{1}{f}\\frac{j'(\\eta)}{j(\\eta)}",
+      "conditions_zh": "j(η) > 0 且在 η 处可导；f 为热电压倒数",
+      "conditions_en": "j(η) > 0 and differentiable at η; f inverse thermal voltage."
+    },
+    {
+      "decl": "localTafelSlope",
+      "kind": "def",
+      "label_zh": "局域 Tafel 斜率",
+      "label_en": "Local Tafel slope",
+      "latex": "b_{\\mathrm{loc}} = \\frac{\\ln 10}{f\\,\\alpha_{\\mathrm{app}}}",
+      "conditions_zh": "与表观传递系数互为倒数关系：b_loc = V_dec / α_app",
+      "conditions_en": "Inverse relation: b_loc = V_dec / α_app."
+    },
+    {
+      "decl": "reactionOrder",
+      "kind": "def",
+      "label_zh": "反应级数（定过电势下对浓度的弹性）",
+      "label_en": "Reaction order (concentration elasticity at fixed overpotential)",
+      "latex": "\\rho = \\frac{c}{j}\\frac{\\partial j}{\\partial c}",
+      "conditions_zh": "j(c, η) > 0 且对 c 可导",
+      "conditions_en": "j(c, η) > 0 and differentiable in c."
+    },
+    {
+      "decl": "cardinal_tafel_non_identifiable",
+      "kind": "theorem",
+      "label_zh": "表观传递系数不可唯一辨识（多种机理可拟合同一斜率）",
+      "label_en": "Apparent transfer coefficient is not uniquely identifiable",
+      "latex": "\\forall \\varepsilon > 0,\\ \\exists w_1 \\neq w_2:\\ |\\alpha_{\\mathrm{app}}(w_1) - \\alpha_{\\mathrm{app}}(w_2)| < \\varepsilon",
+      "conditions_zh": "对目标值 1/2、1、3/2、2 及任意 ε > 0，存在两种不同机理，其表观传递系数都落在目标 ε 邻域内",
+      "conditions_en": "For target values 1/2, 1, 3/2, 2 and any ε > 0, two distinct mechanisms have apparent transfer coefficients within ε of the target."
+    }
+  ],
+  "M4-W3-TafelKinetics": [
+    {
+      "decl": "tafelLog",
+      "kind": "def",
+      "label_zh": "相对电流的对数",
+      "label_en": "Logarithm of relative current",
+      "latex": "\\ln\\frac{i}{i_{\\mathrm{ref}}}",
+      "conditions_zh": "i、i_ref > 0",
+      "conditions_en": "i, i_ref > 0."
+    },
+    {
+      "decl": "tafelSlope",
+      "kind": "def",
+      "label_zh": "Tafel 斜率",
+      "label_en": "Tafel slope",
+      "latex": "b = \\frac{\\ln 10}{\\alpha f}",
+      "conditions_zh": "α 为传递系数，f 为热电压倒数；b 是电流每增大十倍所需的过电势",
+      "conditions_en": "α transfer coefficient, f inverse thermal voltage; overpotential per decade of current."
+    },
+    {
+      "decl": "tafelLog_eq_affine",
+      "kind": "theorem",
+      "label_zh": "Tafel 线性区：ln(i/i_ref) 与过电势成线性",
+      "label_en": "Tafel region: ln(i/i_ref) affine in overpotential",
+      "latex": "\\ln\\frac{i(\\eta)}{i_{\\mathrm{ref}}} = \\ln\\frac{k_0}{i_{\\mathrm{ref}}} + \\alpha f\\eta",
+      "conditions_zh": "k0 > 0、i_ref > 0；取正向（阳极）分支",
+      "conditions_en": "k0 > 0, i_ref > 0; forward (anodic) branch."
+    },
+    {
+      "decl": "tafelSlope_eq",
+      "kind": "theorem",
+      "label_zh": "Tafel 斜率与温度、传递系数的关系（n = 1）",
+      "label_en": "Tafel slope vs. temperature and transfer coefficient (n = 1)",
+      "latex": "b = \\frac{RT\\ln 10}{\\alpha F}",
+      "conditions_zh": "α > 0、F > 0、R > 0、T > 0；f = F/(RT)（单电子）",
+      "conditions_en": "α > 0, F > 0, R > 0, T > 0; f = F/(RT) (single electron)."
+    },
+    {
+      "decl": "tafelLine_decade_shift",
+      "kind": "theorem",
+      "label_zh": "过电势增加一个 Tafel 斜率，电流增大十倍",
+      "label_en": "One Tafel slope shifts current by one decade",
+      "latex": "i(\\eta + b) = 10\\,i(\\eta)",
+      "conditions_zh": "α > 0、f > 0；正向分支",
+      "conditions_en": "α > 0, f > 0; forward branch."
+    },
+    {
+      "decl": "exchangeCurrentFromIntercept",
+      "kind": "def",
+      "label_zh": "由 Tafel 截距反推交换电流",
+      "label_en": "Exchange current from Tafel intercept",
+      "latex": "i_0 = i_{\\mathrm{ref}}\\exp(b_{\\mathrm{int}})",
+      "conditions_zh": "b_int 为 ln(i/i_ref) 在 η = 0 处的截距；i_ref > 0",
+      "conditions_en": "b_int is the ln(i/i_ref) intercept at η = 0; i_ref > 0."
+    }
+  ],
+  "M3-Marcus": [
+    {
+      "decl": "reorgEnergy",
+      "kind": "def",
+      "label_zh": "重组能（两抛物面极小值间的垂直能量差）",
+      "label_en": "Reorganisation energy",
+      "latex": "\\lambda = \\frac{1}{2}k(q_P - q_R)^2",
+      "conditions_zh": "k 为力常数（k > 0），qR、qP 为反应物/产物平衡坐标（qR ≠ qP）",
+      "conditions_en": "k force constant (k > 0), qR, qP reactant/product equilibrium coordinates (qR ≠ qP)."
+    },
+    {
+      "decl": "marcusBarrier",
+      "kind": "def",
+      "label_zh": "Marcus 活化能垒",
+      "label_en": "Marcus activation barrier",
+      "latex": "\\Delta G^\\ddagger = \\frac{(\\lambda + \\Delta G^\\circ)^2}{4\\lambda}",
+      "conditions_zh": "λ > 0 为重组能，ΔG° 为反应标准自由能（驱动力）",
+      "conditions_en": "λ > 0 reorganisation energy, ΔG° reaction standard free energy."
+    },
+    {
+      "decl": "marcusRate",
+      "kind": "def",
+      "label_zh": "Marcus 电子转移速率常数",
+      "label_en": "Marcus electron-transfer rate constant",
+      "latex": "k = A\\exp\\!\\left(-\\frac{(\\lambda+\\Delta G^\\circ)^2}{4\\lambda k_BT}\\right)",
+      "conditions_zh": "A 为指前因子，λ > 0，k_BT > 0；驱动力 ΔG° 可正可负",
+      "conditions_en": "A prefactor, λ > 0, k_BT > 0; driving force ΔG° may be positive or negative."
+    },
+    {
+      "decl": "transferCoeff",
+      "kind": "def",
+      "label_zh": "Marcus 传递系数",
+      "label_en": "Marcus transfer coefficient",
+      "latex": "\\alpha = \\frac{1}{2}\\left(1 + \\frac{\\Delta G^\\circ}{\\lambda}\\right)",
+      "conditions_zh": "λ > 0；ΔG° = 0 时 α = 1/2，ΔG° = −λ 时 α = 0",
+      "conditions_en": "λ > 0; α = 1/2 at ΔG° = 0 and α = 0 at ΔG° = −λ."
+    },
+    {
+      "decl": "marcus_cross_barrier",
+      "kind": "theorem",
+      "label_zh": "交叉反应能垒的 Marcus 关系",
+      "label_en": "Marcus cross-relation for the cross-reaction barrier",
+      "latex": "\\Delta G^\\ddagger_{12} = \\frac{\\Delta G^\\ddagger_{11} + \\Delta G^\\ddagger_{22}}{2} + \\frac{\\Delta G_{12}}{2} + \\frac{\\Delta G_{12}^2}{4\\lambda_{12}}",
+      "conditions_zh": "λ11, λ22 > 0，λ12 = (λ11 + λ22)/2；ΔG12 为交叉反应自由能",
+      "conditions_en": "λ11, λ22 > 0, λ12 = (λ11 + λ22)/2; ΔG12 cross-reaction free energy."
+    },
+    {
+      "decl": "marcus_cross_relation",
+      "kind": "theorem",
+      "label_zh": "Marcus 交叉关系（由自交换速率估算交叉速率）",
+      "label_en": "Marcus cross-relation",
+      "latex": "k_{12} = \\sqrt{k_{11}k_{22}K_{12}f_{12}},\\quad f_{12} = \\exp\\!\\left(-\\frac{\\Delta G_{12}^2}{2\\lambda_{12}k_BT}\\right)",
+      "conditions_zh": "A12 = √(A11·A22)，λ12 = (λ11+λ22)/2，λ11, λ22 > 0，k_BT > 0",
+      "conditions_en": "A12 = √(A11·A22), λ12 = (λ11+λ22)/2, λ11, λ22 > 0, k_BT > 0."
+    }
+  ],
+  "M4-W9-DebyeHuckelActivity": [
+    {
+      "decl": "ionicStrength",
+      "kind": "def",
+      "label_zh": "离子强度",
+      "label_en": "Ionic strength",
+      "latex": "I = \\frac{1}{2}\\sum_i c_i z_i^2",
+      "conditions_zh": "c_i 为离子浓度（非负），z_i 为电荷数",
+      "conditions_en": "c_i ion concentrations (nonnegative), z_i charge numbers."
+    },
+    {
+      "decl": "inverseDebyeLength",
+      "kind": "def",
+      "label_zh": "德拜长度倒数",
+      "label_en": "Inverse Debye length",
+      "latex": "\\kappa = \\sqrt{\\frac{e^2}{\\varepsilon k_BT}\\sum_i c_i z_i^2}",
+      "conditions_zh": "ε 为介电常数，thermal 为 k_BT，e 为元电荷；c_i ≥ 0",
+      "conditions_en": "ε permittivity, thermal = k_BT, e elementary charge; c_i ≥ 0."
+    },
+    {
+      "decl": "limitingCoefficient",
+      "kind": "def",
+      "label_zh": "Debye–Hückel 极限斜率系数 A",
+      "label_en": "Debye–Hückel limiting slope coefficient A",
+      "latex": "A = \\frac{e^2}{8\\pi\\varepsilon\\, k_BT}\\sqrt{\\frac{2e^2}{\\varepsilon k_BT}}",
+      "conditions_zh": "ε、thermal 为正；对应水溶液 298 K 的极限斜率",
+      "conditions_en": "ε, thermal positive; limiting slope for aqueous solution at 298 K."
+    },
+    {
+      "decl": "log_singleIonActivity",
+      "kind": "theorem",
+      "label_zh": "Debye–Hückel 极限定律（单离子活度系数）",
+      "label_en": "Debye–Hückel limiting law (single-ion activity coefficient)",
+      "latex": "\\ln\\gamma_i = -A z_i^2\\sqrt{I}",
+      "conditions_zh": "I ≥ 0；仅适用于极稀强电解质溶液（极限定律）",
+      "conditions_en": "I ≥ 0; valid only in the very dilute strong-electrolyte limit."
+    },
+    {
+      "decl": "meanActivity",
+      "kind": "def",
+      "label_zh": "平均离子活度系数",
+      "label_en": "Mean ionic activity coefficient",
+      "latex": "\\gamma_\\pm = \\left(\\gamma_+^{n_+}\\gamma_-^{n_-}\\right)^{\\frac{1}{n_+ + n_-}}",
+      "conditions_zh": "n_+、n_- 为电解质解离出的正/负离子数，γ_+、γ_- 为单离子活度系数",
+      "conditions_en": "n_+, n_- numbers of cations/anions, γ_+, γ_- single-ion activity coefficients."
+    },
+    {
+      "decl": "log10_meanActivity",
+      "kind": "theorem",
+      "label_zh": "平均离子活度系数的常用对数形式",
+      "label_en": "Base-10 log of mean ionic activity coefficient",
+      "latex": "\\log_{10}\\gamma_\\pm = -\\frac{A}{\\ln 10}|z_+z_-|\\sqrt{I}",
+      "conditions_zh": "电中性 n_+z_+ + n_-z_- = 0，n_+, n_- > 0，z_+ > 0，z_- < 0，γ_± > 0，I ≥ 0",
+      "conditions_en": "Electroneutral n_+z_+ + n_-z_- = 0, n_+, n_- > 0, z_+ > 0, z_- < 0, γ_± > 0, I ≥ 0."
+    }
+  ],
+  "CORE-SURF-01": [
+    {
+      "decl": "DissociativeLangmuir.coverage_eq",
+      "kind": "theorem",
+      "label_zh": "解离吸附的 Langmuir 覆盖度",
+      "label_en": "Langmuir coverage for dissociative adsorption",
+      "latex": "\\theta = \\frac{\\sqrt{Kp}}{1 + \\sqrt{Kp}}",
+      "conditions_zh": "双原子分子解离吸附（每个分子占两个位点），K、p > 0",
+      "conditions_en": "Diatomic dissociative adsorption (two sites per molecule), K, p > 0."
+    },
+    {
+      "decl": "LangmuirSite.occupancyOdds_eq",
+      "kind": "theorem",
+      "label_zh": "Langmuir 位点的占据/空位比",
+      "label_en": "Occupancy odds of a Langmuir site",
+      "latex": "\\frac{\\theta}{1-\\theta} = Kp",
+      "conditions_zh": "p ≥ 0，K > 0；LangmuirSite 类型类",
+      "conditions_en": "p ≥ 0, K > 0; LangmuirSite typeclass."
+    },
+    {
+      "decl": "CompetitiveSpeciesTwo.coverage_eq",
+      "kind": "theorem",
+      "label_zh": "双组分竞争吸附的覆盖度",
+      "label_en": "Two-species competitive Langmuir coverage",
+      "latex": "\\theta_2 = \\frac{K_2 p_2}{1 + K_1 p_1 + K_2 p_2}",
+      "conditions_zh": "两组分竞争同一批位点；K1、K2、p1、p2 > 0",
+      "conditions_en": "Two species competing for one site pool; K1, K2, p1, p2 > 0."
+    }
+  ],
+  "M2-Stoichiometry": [
+    {
+      "decl": "ElementBalanced",
+      "kind": "def",
+      "label_zh": "元素守恒条件",
+      "label_en": "Element balance condition",
+      "latex": "\\sum_i E_{ei}S_{ir} = 0 \\quad \\forall e, r",
+      "conditions_zh": "E 为元素矩阵（元素 × 物种），S 为化学计量矩阵（物种 × 反应）",
+      "conditions_en": "E element matrix (elements × species), S stoichiometric matrix (species × reactions)."
+    },
+    {
+      "decl": "elementBalanced_iff_mul_eq_zero",
+      "kind": "theorem",
+      "label_zh": "元素守恒等价于矩阵乘积 E·S = 0",
+      "label_en": "Element balance iff E·S = 0",
+      "latex": "\\text{ElementBalanced}(E,S) \\iff ES = 0",
+      "conditions_zh": "有限物种与元素集合；E、S 为整数矩阵",
+      "conditions_en": "Finite species and element sets; E, S integer matrices."
+    },
+    {
+      "decl": "conservation_on_compatClass",
+      "kind": "theorem",
+      "label_zh": "化学计量守恒量在相容类上保持不变",
+      "label_en": "Stoichiometric conservation law on a compatibility class",
+      "latex": "y^\\top (x - c) = 0 \\quad\\text{若}\\quad x - c \\in \\operatorname{im} S,\\ y \\in \\ker S^\\top",
+      "conditions_zh": "S 为化学计量矩阵；y 为守恒向量（左零空间），x − c 为计量变化",
+      "conditions_en": "S stoichiometric matrix; y conservation vector (left nullspace), x − c stoichiometric change."
+    },
+    {
+      "decl": "fullStoichMatrix",
+      "kind": "def",
+      "label_zh": "含电子转移的完整化学计量矩阵",
+      "label_en": "Full stoichiometric matrix including electron transfer",
+      "latex": "S_{\\mathrm{full}} = \\begin{pmatrix} S_X \\\\ S_Y \\\\ s_{\\mathrm{electron}}^\\top \\end{pmatrix}",
+      "conditions_zh": "把 X 相、Y 相与电子计量行堆叠为统一化学计量矩阵",
+      "conditions_en": "Stacks the X-phase, Y-phase and electron rows into one stoichiometric matrix."
+    }
+  ],
+  "CORE-STATMECH-02": [
+    {
+      "decl": "HarmonicCanonical.partitionZ_eq",
+      "kind": "theorem",
+      "label_zh": "量子谐振子的正则配分函数",
+      "label_en": "Canonical partition function of a quantum harmonic oscillator",
+      "latex": "Z = \\frac{e^{-\\beta\\hbar\\omega/2}}{1 - e^{-\\beta\\hbar\\omega}}",
+      "conditions_zh": "x = βħω > 0；包含零点能 ħω/2",
+      "conditions_en": "x = βħω > 0; includes zero-point energy ħω/2."
+    },
+    {
+      "decl": "HarmonicCanonical.meanEnergy_eq",
+      "kind": "theorem",
+      "label_zh": "谐振子平均能量",
+      "label_en": "Mean energy of a harmonic oscillator",
+      "latex": "\\langle E\\rangle = \\hbar\\omega\\left(\\frac{1}{2} + \\frac{1}{e^{\\beta\\hbar\\omega} - 1}\\right)",
+      "conditions_zh": "βħω > 0；包含零点能贡献",
+      "conditions_en": "βħω > 0; includes the zero-point contribution."
+    },
+    {
+      "decl": "HarmonicCanonical.heatCapacity_eq",
+      "kind": "theorem",
+      "label_zh": "单模热容",
+      "label_en": "Single-mode heat capacity",
+      "latex": "C_V = \\frac{x^2 e^x}{(e^x - 1)^2},\\quad x = \\beta\\hbar\\omega",
+      "conditions_zh": "x > 0；x → 0 时趋于 1（Dulong–Petit 极限），x → ∞ 时趋于 0",
+      "conditions_en": "x > 0; tends to 1 as x → 0 (Dulong–Petit limit) and to 0 as x → ∞."
+    },
+    {
+      "decl": "HarmonicCanonical.groundProbability_eq",
+      "kind": "theorem",
+      "label_zh": "基态占据概率",
+      "label_en": "Ground-state probability",
+      "latex": "p_0 = \\frac{e^{-x/2}}{Z} = 1 - e^{-x}",
+      "conditions_zh": "x = βħω > 0",
+      "conditions_en": "x = βħω > 0."
+    }
+  ],
+  "M6-W3-HarmonicOscillatorEnsemble": [
+    {
+      "decl": "singleModeHeatCapacity",
+      "kind": "def",
+      "label_zh": "单模热容（Einstein 模型）",
+      "label_en": "Single-mode heat capacity (Einstein model)",
+      "latex": "C_V = \\frac{x^2 e^x}{(e^x - 1)^2}",
+      "conditions_zh": "x = ħω/(k_BT) > 0",
+      "conditions_en": "x = ħω/(k_BT) > 0."
+    },
+    {
+      "decl": "singleModeHeatCapacity_eq_sinh",
+      "kind": "theorem",
+      "label_zh": "单模热容的双曲正弦形式",
+      "label_en": "Hyperbolic-sine form of single-mode heat capacity",
+      "latex": "C_V = \\left(\\frac{x/2}{\\sinh(x/2)}\\right)^2",
+      "conditions_zh": "x > 0",
+      "conditions_en": "x > 0."
+    },
+    {
+      "decl": "meanOccupation_eq",
+      "kind": "theorem",
+      "label_zh": "平均声子占据数（Bose–Einstein 分布）",
+      "label_en": "Mean occupation number (Bose–Einstein)",
+      "latex": "\\langle n\\rangle = \\frac{1}{e^x - 1}",
+      "conditions_zh": "x > 0",
+      "conditions_en": "x > 0."
+    },
+    {
+      "decl": "zpeMeanEnergy_eq",
+      "kind": "theorem",
+      "label_zh": "含零点能的平均能量",
+      "label_en": "Mean energy including zero-point energy",
+      "latex": "\\langle E\\rangle = \\varepsilon\\left(\\frac{1}{2} + \\frac{1}{e^{\\beta\\varepsilon} - 1}\\right)",
+      "conditions_zh": "ε > 0（能级间距），β > 0",
+      "conditions_en": "ε > 0 level spacing, β > 0."
+    },
+    {
+      "decl": "zpePartition_eq",
+      "kind": "theorem",
+      "label_zh": "含零点能的配分函数",
+      "label_en": "Partition function including zero-point energy",
+      "latex": "Z = \\frac{e^{-x/2}}{1 - e^{-x}}",
+      "conditions_zh": "x > 0",
+      "conditions_en": "x > 0."
+    },
+    {
+      "decl": "excitationPartition_eq",
+      "kind": "theorem",
+      "label_zh": "激发态配分函数",
+      "label_en": "Excitation partition function",
+      "latex": "Z_{\\mathrm{exc}} = \\frac{1}{1 - e^{-x}}",
+      "conditions_zh": "x > 0",
+      "conditions_en": "x > 0."
+    }
+  ],
+  "M4-W16-RandlesSevcik": [
+    {
+      "decl": "randles_sevcik_peak_current",
+      "kind": "theorem",
+      "label_zh": "Randles–Ševčík 峰电流公式",
+      "label_en": "Randles–Ševčík peak current",
+      "latex": "i_p = \\kappa\\, \\frac{F\\sqrt{F}}{\\sqrt{RT}}\\,(n\\sqrt{n})\\,A\\sqrt{D}\\,C\\,\\sqrt{v}",
+      "conditions_zh": "v > 0 为扫描速率；n、A、D、C 为正；κ 为峰系数（含 √π 归一化）",
+      "conditions_en": "v > 0 scan rate; n, A, D, C positive; κ is the peak coefficient (√π normalised)."
+    },
+    {
+      "decl": "peak_current_scan_rate_ratio",
+      "kind": "theorem",
+      "label_zh": "峰电流与扫描速率的平方根成正比",
+      "label_en": "Peak current scales with the square root of scan rate",
+      "latex": "\\frac{i_p(w)}{i_p(v)} = \\sqrt{\\frac{w}{v}}",
+      "conditions_zh": "v > 0、w > 0 为两个扫描速率",
+      "conditions_en": "v > 0, w > 0 are two scan rates."
+    },
+    {
+      "decl": "amplitude",
+      "kind": "def",
+      "label_zh": "电流振幅系数（含 Nernst 斜率）",
+      "label_en": "Current amplitude coefficient (includes Nernst slope)",
+      "latex": "i_{\\mathrm{amp}} = \\frac{nFA\\,C\\sqrt{D}\\sqrt{v/\\theta}}{\\sqrt{\\pi}},\\quad \\theta = \\frac{RT}{nF}",
+      "conditions_zh": "θ = RT/(nF) 为能斯特斜率，v 为扫描速率",
+      "conditions_en": "θ = RT/(nF) Nernst slope, v scan rate."
+    }
+  ],
+  "M5-W24-WarburgImpedance": [
+    {
+      "decl": "impedance",
+      "kind": "def",
+      "label_zh": "Warburg 扩散阻抗",
+      "label_en": "Warburg diffusion impedance",
+      "latex": "Z_W(\\omega) = \\frac{\\sigma}{\\sqrt{\\omega}}(1 - i)",
+      "conditions_zh": "ω > 0 为角频率；σ 为 Warburg 系数（由 σ(m) 给出）",
+      "conditions_en": "ω > 0 angular frequency; σ the Warburg coefficient."
+    },
+    {
+      "decl": "coefficient",
+      "kind": "def",
+      "label_zh": "Warburg 系数",
+      "label_en": "Warburg coefficient",
+      "latex": "\\sigma = \\frac{RT}{n^2F^2A\\sqrt{2}}\\left(\\frac{1}{C_O\\sqrt{D_O}} + \\frac{1}{C_R\\sqrt{D_R}}\\right)",
+      "conditions_zh": "C_O、C_R 为氧化/还原态浓度，D_O、D_R 为扩散系数，A 为电极面积",
+      "conditions_en": "C_O, C_R concentrations, D_O, D_R diffusivities, A electrode area."
+    },
+    {
+      "decl": "warburg_impedance",
+      "kind": "theorem",
+      "label_zh": "由扩散通量边界条件推出 Warburg 阻抗",
+      "label_en": "Warburg impedance derived from diffusion-flux boundary conditions",
+      "latex": "\\frac{\\Delta E}{i} = Z_W(\\omega) = \\frac{\\sigma}{\\sqrt{\\omega}}(1-i)",
+      "conditions_zh": "ω > 0，j ≠ 0，且氧化/还原表面通量大小相等方向相反",
+      "conditions_en": "ω > 0, j ≠ 0, equal and opposite surface fluxes of O and R."
+    },
+    {
+      "decl": "impedance_components",
+      "kind": "theorem",
+      "label_zh": "Warburg 阻抗的实部与虚部相等（Nyquist 45° 直线）",
+      "label_en": "Warburg impedance has equal real and imaginary parts (45° Nyquist line)",
+      "latex": "\\operatorname{Re} Z_W = \\frac{\\sigma}{\\sqrt{\\omega}},\\qquad \\operatorname{Im} Z_W = -\\frac{\\sigma}{\\sqrt{\\omega}}",
+      "conditions_zh": "ω > 0",
+      "conditions_en": "ω > 0."
+    }
+  ],
+  "M5-W33-CottrellResponse": [
+    {
+      "decl": "cottrell_current",
+      "kind": "theorem",
+      "label_zh": "Cottrell 电流–时间关系",
+      "label_en": "Cottrell current–time relation",
+      "latex": "i(t) = nFA\\,c_b\\sqrt{\\frac{D}{\\pi t}}",
+      "conditions_zh": "D > 0、t > 0；恒电位阶跃、半无限线性扩散、表面浓度为零",
+      "conditions_en": "D > 0, t > 0; potential step, semi-infinite linear diffusion, zero surface concentration."
+    },
+    {
+      "decl": "cottrellCoefficient",
+      "kind": "def",
+      "label_zh": "Cottrell 系数",
+      "label_en": "Cottrell coefficient",
+      "latex": "k_C = nFA\\,c_b\\sqrt{\\frac{D}{\\pi}}",
+      "conditions_zh": "n、F、A、cb、D 为体系参数",
+      "conditions_en": "n, F, A, cb, D system parameters."
+    },
+    {
+      "decl": "current_scaling",
+      "kind": "theorem",
+      "label_zh": "i(t)·√t 为常数（Cottrell 特征）",
+      "label_en": "i(t)·√t is constant (Cottrell signature)",
+      "latex": "i(t)\\,\\sqrt{t} = k_C",
+      "conditions_zh": "D > 0、t > 0",
+      "conditions_en": "D > 0, t > 0."
+    }
+  ],
+  "M5-W37-SandEquation": [
+    {
+      "decl": "transitionTime",
+      "kind": "def",
+      "label_zh": "Sand 过渡时间",
+      "label_en": "Sand transition time",
+      "latex": "\\tau = \\frac{\\pi D (nFc_b)^2}{4j^2}",
+      "conditions_zh": "j 为恒电流密度，D 为扩散系数，c_b 为本体浓度，n、F 为电荷与法拉第常数",
+      "conditions_en": "j constant current density, D diffusivity, c_b bulk concentration, n, F charge and Faraday constant."
+    },
+    {
+      "decl": "sand_product",
+      "kind": "theorem",
+      "label_zh": "Sand 乘积 j√τ 与电流密度无关",
+      "label_en": "Sand product j√τ independent of current density",
+      "latex": "j\\sqrt{\\tau} = \\frac{nFc_b\\sqrt{\\pi D}}{2}",
+      "conditions_zh": "ModelAssumptions n F cb D j（各量为正）",
+      "conditions_en": "ModelAssumptions n F cb D j (all positive)."
+    },
+    {
+      "decl": "sand_product_independent",
+      "kind": "theorem",
+      "label_zh": "不同电流密度下 j√τ 相同",
+      "label_en": "j√τ is the same at different current densities",
+      "latex": "j\\sqrt{\\tau(j)} = k\\sqrt{\\tau(k)}",
+      "conditions_zh": "k > 0 为另一电流密度",
+      "conditions_en": "k > 0 is another current density."
+    }
+  ],
+  "M5-W24-KohlrauschConductivity": [
+    {
+      "decl": "ionConductivity",
+      "kind": "def",
+      "label_zh": "离子摩尔电导率",
+      "label_en": "Ionic molar conductivity",
+      "latex": "\\lambda_i = |z_i|\\,F\\,u_i",
+      "conditions_zh": "z_i 为离子电荷数，F 为法拉第常数，u_i 为离子迁移率",
+      "conditions_en": "z_i ionic charge, F Faraday constant, u_i ionic mobility."
+    },
+    {
+      "decl": "molarSum",
+      "kind": "def",
+      "label_zh": "Kohlrausch 加和：摩尔电导率为各离子贡献之和",
+      "label_en": "Kohlrausch additivity of molar conductivity",
+      "latex": "\\Lambda_m = \\sum_i \\nu_i\\,|z_i|\\,F\\,u_i",
+      "conditions_zh": "ν_i 为电解质中离子 i 的化学计量数",
+      "conditions_en": "ν_i stoichiometric number of ion i in the electrolyte."
+    },
+    {
+      "decl": "binaryLimit",
+      "kind": "def",
+      "label_zh": "1:1 二元电解质极限摩尔电导率",
+      "label_en": "Limiting molar conductivity of a binary electrolyte",
+      "latex": "\\Lambda_m^\\infty = \\nu_+\\lambda_+ + \\nu_-\\lambda_-",
+      "conditions_zh": "ν_+、ν_- 为阳/阴离子数，λ_± 为极限离子电导率",
+      "conditions_en": "ν_+, ν_- cation/anion numbers, λ_± limiting ionic conductivities."
+    },
+    {
+      "decl": "onsagerConductivity",
+      "kind": "def",
+      "label_zh": "Debye–Hückel–Onsager 电导率公式",
+      "label_en": "Debye–Hückel–Onsager conductivity law",
+      "latex": "\\Lambda_m(c) = L - (A + B L)\\sqrt{c}",
+      "conditions_zh": "c > 0 为浓度，L 为极限电导率，A、B 为 Onsager 系数",
+      "conditions_en": "c > 0 concentration, L limiting conductivity, A, B Onsager coefficients."
+    },
+    {
+      "decl": "nernstEinstein_molarSum",
+      "kind": "theorem",
+      "label_zh": "Nernst–Einstein 关系下的摩尔电导率",
+      "label_en": "Molar conductivity under the Nernst–Einstein relation",
+      "latex": "\\Lambda_m = \\frac{F^2}{RT}\\sum_i \\nu_i z_i^2 D_i",
+      "conditions_zh": "T、η（黏度）、κ 为正，a_i > 0；D_i 由 Stokes–Einstein 扩散系数给出",
+      "conditions_en": "T, η (viscosity), κ positive, a_i > 0; D_i the Stokes–Einstein diffusivity."
+    }
+  ]
+}
