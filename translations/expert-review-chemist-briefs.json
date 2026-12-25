@@ -817,7 +817,7 @@
     ],
     "review_questions_zh": [
       "线性关系的成员判据、复合与张量积定义是否与连线方程的消元一致？",
-      "反馈使输出等于输入后，所得关系是否在内部块可逆时退化为标准闭环转移矩阵？",
+      "反馈使输出等于输入后，所得关系是否在内部块可逆时退化为标准反馈回路转移矩阵？",
       "空端口组与奇异内部块的处理是否符合公理？"
     ],
     "review_questions_en": [
@@ -4893,13 +4893,13 @@
       "周转频率以总活性位点的物质的量归一，反应速率取摩尔速率。",
       "Langmuir 暴露量假设只有一种气体吸附，且处于低压线性区。",
       "BET 容量按固定单个分子占位面积换算，表面视为均匀。",
-      "分子入射通量中的 P/(k_B T) 只是数密度，还需乘以单侧法向速度因子才是通量。"
+      "分子入射通量中的 P/(kB T) 只是数密度，还需乘以单侧法向速度因子才是通量。"
     ],
     "assumptions_en": [
       "Turnover frequency is normalised by the molar amount of active sites, and the rate is a molar rate.",
       "Langmuir exposure assumes a single adsorbing gas in the low-pressure linear regime.",
       "BET capacity is converted with a fixed molecular footprint per molecule, treating the surface as uniform.",
-      "The factor P/(k_B T) in the molecular impingement law is only a number density; a one-sided normal velocity factor is still required to obtain a flux."
+      "The factor P/(kB T) in the molecular impingement law is only a number density; a one-sided normal velocity factor is still required to obtain a flux."
     ],
     "limitations_zh": [
       "只给量纲一致的定义与正性结论，不含竞争吸附、覆盖度依赖或多组分混合气。",
@@ -4913,12 +4913,12 @@
     ],
     "review_questions_zh": [
       "周转频率的归一化是否应使用暴露在表面的活性位点而不是全部位点？",
-      "P/(k_B T) 给出的是数密度，为何分子入射通量还必须补上单侧法向速度因子？",
+      "P/(kB T) 给出的是数密度，为何分子入射通量还必须补上单侧法向速度因子？",
       "表面能等于表面张力乘面积这一关系在表面应力或温度变化时是否仍成立？"
     ],
     "review_questions_en": [
       "Should turnover frequency be normalised by exposed surface active sites rather than all sites?",
-      "Since P/(k_B T) is a number density, why must the molecular impingement flux include an additional one-sided normal velocity factor?",
+      "Since P/(kB T) is a number density, why must the molecular impingement flux include an additional one-sided normal velocity factor?",
       "Does surface energy equal to surface tension times area remain valid when surface stress or temperature changes?"
     ]
   },
@@ -5161,7 +5161,7 @@
   },
   "CORE-THERMO-03": {
     "one_liner_zh": "定义压缩因子与实际流体内压、等温体积模量和压缩率，证明压缩因子等于一当且仅当理想气体定律成立，并给出通用流体状态方程。",
-    "one_liner_en": "Defines the compressibility factor Z = pV/(nRT), internal pressure, isothermal bulk modulus and compressibility, and proves that Z equals one exactly when the ideal-gas law holds.",
+    "one_liner_en": "Defines the compressibility factor Z = pV/(RT) with molar volume V, internal pressure, isothermal bulk modulus and compressibility, and proves that Z equals one exactly when the ideal-gas law holds.",
     "symbols": [
       {
         "sym": "Z",
@@ -5175,13 +5175,8 @@
       },
       {
         "sym": "V",
-        "zh": "体积",
-        "en": "volume"
-      },
-      {
-        "sym": "n",
-        "zh": "物质的量",
-        "en": "amount of substance"
+        "zh": "摩尔体积",
+        "en": "molar volume"
       },
       {
         "sym": "R",
@@ -5403,12 +5398,12 @@
     "review_questions_zh": [
       "压缩因子 Z = PV/(RT) 偏离 1 时反映哪些真实气体效应？",
       "为何摩尔体积必须大于排除体积才能定义压强？",
-      "Z = 1 推出 P = P_ideal 是定义结果还是真实气体性质？"
+      "Z = 1 时压强回到理想气体压强值，这是定义推出的结果还是真实气体性质？"
     ],
     "review_questions_en": [
       "Which real-gas effects are reflected when the compressibility factor Z = PV/(RT) deviates from 1?",
       "Why must the molar volume exceed the excluded volume for pressure to be defined?",
-      "Is P = P_ideal at Z = 1 a definitional consequence or a real-gas property?"
+      "Is the pressure returning to the ideal-gas value at Z = 1 a definitional consequence or a real-gas property?"
     ]
   },
   "CORE-THERMO-07": {
@@ -6067,20 +6062,20 @@
     "limitations_zh": [
       "若能量没有下界，即使耗散恒正，能量也可能无限线性下降而不收敛。",
       "只讨论前向时间非负的渐近行为，不包含负时间或可逆轨道。",
-      "Horn–Jackson 自由能的存在性与非负性只针对化学计量相容类，不保证在非相容状态下有定义。"
+      "Horn–Jackson 相对熵的非负性要求参考平衡态各分量严格为正且当前组成非负；组成出现负分量时对数无定义，模型不适用。"
     ],
     "limitations_en": [
       "Without a lower bound, even constant positive dissipation allows energy to decrease linearly forever.",
       "Only forward-time behavior is treated; negative time and reversible orbits are excluded.",
-      "The Horn–Jackson free energy is defined only on stoichiometric compatibility classes, not for incompatible states."
+      "Nonnegativity of the Horn–Jackson relative entropy requires strictly positive components of the reference equilibrium state and nonnegative current composition; negative components leave the logarithm undefined."
     ],
     "review_questions_zh": [
-      "Horn–Jackson 自由能在平衡点取零且在任意相容状态非负，这一性质是否要求平衡点与初态处于同一化学计量相容类？",
+      "Horn–Jackson 自由能在平衡点取零且对任意非负组成非负，这一性质是否要求参考平衡态各分量严格为正，而不要求初态与平衡点处于同一化学计量相容类？",
       "在紧致集合、速度有界且耗散非负的条件下，能量有下界是否能保证轨道收敛到平衡点，而不是仅保证能量有极限？",
       "全局前向解与右半轴解的等价性是否只依赖时间定义域上的导数，而不需要额外的 Lipschitz 条件？"
     ],
     "review_questions_en": [
-      "Does the Horn–Jackson free energy vanishing at equilibrium and staying nonnegative require the equilibrium and initial state to lie in the same stoichiometric compatibility class?",
+      "Does the Horn–Jackson free energy vanishing at equilibrium and staying nonnegative require strictly positive components of the reference equilibrium state, rather than the initial state and equilibrium lying in the same stoichiometric compatibility class?",
       "Under compactness, bounded speed and nonnegative dissipation, does a bounded-below energy guarantee convergence to equilibrium, or only that the energy has a limit?",
       "Does the equivalence of global forward and right-half-line solutions rely only on derivatives on the time domain, without extra Lipschitz conditions?"
     ]
@@ -6392,19 +6387,19 @@
       "Nonequilibrium processes, viscous dissipation and reactions away from equilibrium are not treated."
     ],
     "review_questions_zh": [
-      "Gibbs–Duhem 关系（温度乘熵微分减压力乘体积微分加各组分化学势乘物质的量微分之和为零）与 Euler 关系求全微分后是否一致？",
-      "内能微分中强度变量温度、压力和化学势的定义是否与内能对相应广延变量的偏导数对应？",
+      "Gibbs–Duhem 关系（熵乘温度微分减体积乘压力微分加各组分物质的量乘化学势微分之和为零）与 Euler 关系求全微分后是否一致？",
+      "内能微分中强度变量温度、压力和化学势的定义是否分别对应内能对熵的偏导数、对体积偏导数的负值以及对各组分物质的量偏导数？",
       "Euler 广延性假设内能对广延变量一次齐次，这一假设在含表面或界面的纳米体系中为何失效？"
     ],
     "review_questions_en": [
-      "Is the Gibbs–Duhem relation (temperature times entropy differential minus pressure times volume differential plus sum of chemical potential times amount differentials equals zero) consistent with the total differential of the Euler relation?",
-      "In the internal-energy differential, do the intensive variables temperature, pressure and chemical potential correspond to partial derivatives with respect to the appropriate extensive variables?",
+      "Is the Gibbs–Duhem relation (entropy times temperature differential minus volume times pressure differential plus sum of amount times chemical-potential differentials equals zero) consistent with the total differential of the Euler relation?",
+      "In the internal-energy differential, do the intensive variables temperature, pressure and chemical potential correspond respectively to the partial derivative with respect to entropy, minus the partial derivative with respect to volume, and partial derivatives with respect to species amounts?",
       "Euler extensivity assumes degree-one homogeneity in extensive variables; why does it fail in nanoscale systems with surfaces or interfaces?"
     ]
   },
   "M2-GibbsPhaseRule": {
-    "one_liner_zh": "对含反应的多元多相体系，用化学计量约束与相平衡残差定义共存条件，由隐函数定理证明自由度为组分数加二减相数，并给出吉布斯–杜亥姆关系与局部参数化。",
-    "one_liner_en": "For reacting multicomponent multiphase systems, stoichiometric constraints and phase-equilibrium residuals define coexistence; under regularity hypotheses the number of degrees of freedom is components plus two minus phases, and the Gibbs–Duhem relation parametrizes the local coexistence manifold.",
+    "one_liner_zh": "对含反应的多元多相体系，用化学计量约束与相平衡残差定义共存条件，在雅可比满射的正则性假设下证明自由度为独立组分数加二减相数，并用隐函数定理给出局部共存流形的参数化及吉布斯–杜亥姆行形式。",
+    "one_liner_en": "For reacting multicomponent multiphase systems, stoichiometric constraints and phase-equilibrium residuals define coexistence; under a surjective-Jacobian regularity hypothesis the number of degrees of freedom is independent components plus two minus phases, and the implicit-function theorem gives a local parametrization of the coexistence manifold together with a Gibbs–Duhem-row form.",
     "symbols": [
       {
         "sym": "F",
@@ -6429,13 +6424,13 @@
     ],
     "assumptions_zh": [
       "物种、相与反应类型均为有限集，化学计量矩阵给出反应约束。",
-      "各相化学势与温度、压力满足吉布斯–杜亥姆关系，平衡条件为吉布斯能最小。",
+      "相状态由温度、压力与化学势向量描述，共存条件为各相残差与反应亲和势同时为零。",
       "隐函数定理所需的雅可比满射作为正则性假设。",
       "体系处于热力学平衡，无外场与界面效应。"
     ],
     "assumptions_en": [
       "Species, phases and reaction types are finite, and the stoichiometric matrix encodes reaction constraints.",
-      "Each phase's chemical potentials satisfy the Gibbs–Duhem relation with temperature and pressure, and equilibrium is Gibbs-energy minimization.",
+      "A phase state pairs temperature and pressure with a chemical-potential vector, and coexistence is the joint vanishing of the phase residuals and the reaction affinities.",
       "Surjectivity of the relevant Jacobian is assumed as the regularity hypothesis for the implicit function theorem.",
       "The system is at thermodynamic equilibrium without external fields or interfacial effects."
     ],
@@ -7162,8 +7157,8 @@
     ]
   },
   "M3-BoltzmannGibbs": {
-    "one_liner_zh": "在有限能级正则系综中定义配分函数、玻尔兹曼分布与吉布斯熵，证明相对熵非负、熵与平均能量及配分函数的关系以及定容热容等于能量涨落的平方。",
-    "one_liner_en": "Defines the partition function, Boltzmann weights and Gibbs entropy on a finite canonical ensemble and proves nonnegative relative entropy, the entropy–energy identity and the fluctuation formula for constant-volume heat capacity.",
+    "one_liner_zh": "在有限能级正则系综中定义配分函数、玻尔兹曼分布、吉布斯熵与亥姆霍兹自由能，证明相对熵非负、熵与平均能量及配分函数的关系，并将定容热容定义为逆温度平方乘以能量方差，进而证明它等于平均能量对温度的导数。",
+    "one_liner_en": "Defines the partition function, Boltzmann weights, Gibbs entropy and Helmholtz free energy on a finite canonical ensemble, proves nonnegative relative entropy and the entropy–energy identity, and defines constant-volume heat capacity as inverse temperature squared times energy variance, then proves that it equals the temperature derivative of mean energy.",
     "symbols": [
       {
         "sym": "Z",
@@ -7204,13 +7199,13 @@
     "assumptions_zh": [
       "微观态集合有限且非空，每个微观态具有确定的离散能量，体积固定。",
       "系统处于正则系综，微观态概率正比于能量负值与逆温度乘积的指数。",
-      "热容取定容能量涨落形式，等于逆温度平方乘以能量方差，不涉及体积变化或对外做功。",
+      "定容热容定义为逆温度平方乘以能量方差，不涉及体积变化或对外做功；其后证明它等于平均能量对温度的导数。",
       "热力学量用自然单位（玻尔兹曼常数取一）书写，最后再按能量单位换算。"
     ],
     "assumptions_en": [
       "The set of microstates is finite and nonempty, each microstate has a definite discrete energy, and volume is fixed.",
       "The system is in a canonical ensemble with microstate probability proportional to the exponential of minus inverse temperature times energy.",
-      "Heat capacity is taken in the constant-volume fluctuation form, equal to inverse temperature squared times energy variance, with no volume change or external work.",
+      "Constant-volume heat capacity is defined as inverse temperature squared times energy variance, with no volume change or external work; it is then shown to equal the temperature derivative of mean energy.",
       "Thermodynamic quantities are written in natural units (Boltzmann constant set to one) and converted to energy units afterwards."
     ],
     "limitations_zh": [
@@ -7227,12 +7222,12 @@
     ],
     "review_questions_zh": [
       "亥姆霍兹自由能取为负的逆温度倒数乘以配分函数对数时，逆温度是否必须为正？逆温度趋近零的极限是否对应高温经典极限？",
-      "定容热容等于逆温度平方乘以能量方差这一关系，对任意有限能级分布是否都成立，还是要求能量与温度之间的正则对应？",
+      "定容热容被定义为逆温度平方乘以能量方差后，热力学标准定义是平均能量对温度的导数；证明两者相等时为何要求温度为正，自然单位约定又如何进入该恒等式？",
       "熵等于逆温度乘平均能量加配分函数对数这一关系，是否默认了玻尔兹曼常数取一的单位约定，换算回 SI 时需乘什么因子？"
     ],
     "review_questions_en": [
       "In the Helmholtz free energy written as minus the inverse of inverse temperature times the log of the partition function, must the inverse temperature be positive, and does it approaching zero correspond to the high-temperature classical limit?",
-      "Does the heat-capacity fluctuation relation (inverse temperature squared times energy variance) hold for any finite level distribution, or does it require the canonical temperature–energy correspondence?",
+      "After defining constant-volume heat capacity as inverse temperature squared times energy variance, the standard thermodynamic definition is the temperature derivative of mean energy; why does proving the two agree require positive temperature, and how does the natural-unit convention enter?",
       "Does the entropy relation (inverse temperature times mean energy plus log partition function) assume the Boltzmann constant is set to one, and what factor restores SI units?"
     ]
   },
@@ -8108,12 +8103,12 @@
     ],
     "review_questions_zh": [
       "复合物偏离准稳态零斜线的误差界中，指数项衰减速率为何是解离速率常数加催化速率常数，而不是单独的催化速率常数？",
-      "漂移项中的小参数如何由底物浓度与米氏常数之比定义？在什么条件下准稳态近似才有效？",
+      "误差界中的小参数如何由酶浓度以及底物浓度与米氏常数之比定义？在什么条件下准稳态近似才有效？",
       "误差界要求完整轨迹非负，若初始底物为零，界中的指数项与漂移项分别起什么作用？"
     ],
     "review_questions_en": [
       "In the bound on the complex deviation from the quasi-steady-state nullcline, why is the exponential decay rate the dissociation rate constant plus the catalytic rate constant rather than the catalytic rate constant alone?",
-      "How is the small parameter in the drift term defined from the ratio of substrate concentration to Michaelis constant, and under what conditions is the quasi-steady-state approximation valid?",
+      "How is the small parameter in the error bound defined by the enzyme concentration and the ratio of substrate concentration to Michaelis constant, and under what conditions is the quasi-steady-state approximation valid?",
       "The error bound requires a nonnegative full trajectory; if the initial substrate is zero, what roles do the exponential and drift terms play?"
     ]
   },
@@ -8927,13 +8922,13 @@
       "At high pressure both the ideal-gas assumption and site independence may fail."
     ],
     "review_questions_zh": [
-      "由吸附与脱附速率相等推出平衡常数等于吸附速率常数除以脱附速率常数时，吸附速率中的分压是否应使用标准压力归一化，才能使该常数具有压强倒数的量纲？",
-      "吸附量对分压的双倒数线性关系中，纵轴截距的倒数给出饱和容量、斜率给出平衡常数，这是否要求饱和容量与平衡常数均为正且与分压无关？",
+      "由吸附与脱附速率相等得到平衡常数等于吸附速率常数除以脱附速率常数：若吸附速率直接用未归一化分压，则该常数具有压强倒数的量纲；若分压先除以标准压力，则该常数无量纲，这两种写法如何相互换算？",
+      "吸附量对分压的双倒数线性关系中，纵轴截距的倒数给出饱和容量，纵轴截距与斜率之比给出平衡常数，这是否要求饱和容量与平衡常数均为正且与分压无关？",
       "多组分竞争吸附覆盖度分母中的求和是否只对竞争组分进行，空位分数与各组分覆盖度之和是否满足为一？"
     ],
     "review_questions_en": [
-      "When equating adsorption and desorption rates to obtain the equilibrium constant as the ratio of adsorption to desorption rate constants, should the partial pressure be normalized by a standard pressure so that the constant has inverse-pressure dimensions?",
-      "In the double-reciprocal relation for adsorbed amount versus pressure, does recovering saturation capacity from the intercept and the equilibrium constant from the slope require both to be positive and pressure-independent?",
+      "Equating adsorption and desorption rates gives the equilibrium constant as the ratio of adsorption to desorption rate constants: with unnormalized partial pressure it has inverse-pressure dimensions, whereas normalizing pressure by a standard pressure makes it dimensionless; how are the two conventions related?",
+      "In the double-reciprocal relation for adsorbed amount versus pressure, the reciprocal of the intercept gives the saturation capacity and the ratio of intercept to slope gives the equilibrium constant; does this require both to be positive and independent of pressure?",
       "In competitive coverage, should the denominator sum run only over competing species, and do the vacancy plus all component coverages sum to one?"
     ]
   },
@@ -9002,12 +8997,12 @@
       "Temperature and pressure coefficients of the standard potential require separate Gibbs-energy derivatives."
     ],
     "review_questions_zh": [
-      "能斯特方程中标准电势前取负号、反应商取自然对数，这一负号是否对应反应商增大时电动势降低，且电子数是否取总反应转移电子数的正值？",
+      "能斯特方程中负号位于 (RT/nF) ln Q 项之前而不是标准电势之前，这一负号是否对应反应商增大时电动势降低，且电子数是否取总反应转移电子数的正值？",
       "由标准电势换算平衡常数时，是否要求标准电势以伏特计、气体常数乘温度除以电子数乘法拉第常数的量纲与标准电势一致，且平衡常数为无量纲热力学平衡常数？",
       "零电池电势条件是否与吉布斯自由能变等于负电子数乘法拉第常数乘电动势为零的平衡条件完全等价，是否还要求反应商等于平衡常数？"
     ],
     "review_questions_en": [
-      "Does the minus sign in the Nernst equation correspond to a potential drop as the reaction quotient increases, and is n the positive total number of electrons transferred?",
+      "In the Nernst equation the minus sign multiplies the (RT/nF) ln Q term rather than the standard potential; does it correspond to a potential drop as the reaction quotient increases, and is n the positive total number of electrons transferred?",
       "When converting standard potential to the equilibrium constant, must the standard potential be in volts with gas constant times temperature over electron count times Faraday constant in the same units, and is the constant dimensionless?",
       "Is zero cell potential fully equivalent to the equilibrium condition that Gibbs free-energy change is zero, and does it also require the reaction quotient to equal the equilibrium constant?"
     ]
@@ -9119,12 +9114,12 @@
     "review_questions_zh": [
       "为什么沿任意坐标轴的自旋测量本征值都是 ±1/2？",
       "Bloch 映射为何把正交旋量映到单位球面上的对径点？",
-      "Bloch 内积公式 2|⟨ψ|φ⟩|² = 1 + r_ψ·r_φ 的几何意义是什么？"
+      "Bloch 内积公式 2|⟨ψ|φ⟩|² = 1 + rψ·rφ 的几何意义是什么？"
     ],
     "review_questions_en": [
       "Why are the spin eigenvalues ±1/2 along every coordinate axis?",
       "Why does the Bloch map send orthogonal spinors to antipodal points of the unit sphere?",
-      "What is the geometric meaning of the Bloch overlap formula 2|⟨ψ|φ⟩|² = 1 + r_ψ·r_φ?"
+      "What is the geometric meaning of the Bloch overlap formula 2|⟨ψ|φ⟩|² = 1 + rψ·rφ?"
     ]
   },
   "M4-W1-StokesEinstein": {
@@ -10169,12 +10164,12 @@
     ],
     "review_questions_zh": [
       "条件稳定常数 K' 为什么要把质子化比例并入自由配体池？",
-      "目标转化率条件 α/(1−α)² ≤ K' C_M 在等当点附近如何限制可达到的转化率？",
+      "目标转化率条件 α/(1−α)² ≤ K' C(M) 在等当点附近如何限制可达到的转化率？",
       "氧化还原等当点时为何两电对浓度比互为倒数，这与电子转移数是否有关？"
     ],
     "review_questions_en": [
       "Why does the conditional formation constant K' fold ligand protonation into the free-ligand pool?",
-      "How does the target conversion condition alpha/(1-alpha)^2 <= K' C_M limit the achievable conversion near equivalence?",
+      "How does the target conversion condition alpha/(1-alpha)^2 <= K' C(M) limit the achievable conversion near equivalence?",
       "Why are the concentration ratios of the two redox couples reciprocal at equivalence, and does this depend on electron stoichiometry?"
     ]
   },
@@ -11732,8 +11727,8 @@
       },
       {
         "sym": "\\nabla g_i(x)",
-        "zh": "活跃约束函数 g_i 在 x 处的梯度",
-        "en": "gradient at x of active constraint function g_i"
+        "zh": "活跃约束函数 gᵢ 在 x 处的梯度",
+        "en": "gradient at x of active constraint function gᵢ"
       }
     ],
     "assumptions_zh": [
@@ -13143,8 +13138,8 @@
       },
       {
         "sym": "\\beta",
-        "zh": "逆热能（1/(k_B T)）",
-        "en": "inverse thermal energy (1/(k_B T))"
+        "zh": "逆热能（1/(kB T)）",
+        "en": "inverse thermal energy (1/(kB T))"
       },
       {
         "sym": "\\mu",
@@ -15048,12 +15043,12 @@
       "For reduced interaction below minus four the isotherm has three branches, requiring an extra stability criterion to choose."
     ],
     "review_questions_zh": [
-      "为什么临界点出现在 W=−4k_BT 与覆盖度二分之一处？",
+      "为什么临界点出现在 W = −4 kB T 与覆盖度二分之一处？",
       "无侧向作用时等温式为何退化为 Langmuir 式？",
       "平均场近似忽略了哪些短程关联，对相变描述有何影响？"
     ],
     "review_questions_en": [
-      "Why does the critical point occur at W=-4 k_B T and half coverage?",
+      "Why does the critical point occur at W = -4 kB T and half coverage?",
       "Why does the isotherm reduce to the Langmuir form when lateral interaction vanishes?",
       "Which short-range correlations does the mean-field approximation ignore, and how does this affect the phase transition description?"
     ]
@@ -15105,7 +15100,7 @@
     ],
     "review_questions_zh": [
       "为什么硬度是能量对电子数二阶导的一半而不是其本身？",
-      "电荷转移能 ΔE(q)=(η_a+η_b)q²−(χ_a−χ_b)q 的最小点给出 q=(χ_a−χ_b)/(2(η_a+η_b))，这符合化学直觉吗？",
+      "电荷转移能 ΔE(q)=(ηa+ηb)q²−(χa−χb)q 的最小点给出 q=(χa−χb)/(2(ηa+ηb))，这符合化学直觉吗？",
       "比较不同构型为何仅靠二次式的曲率不够？"
     ],
     "review_questions_en": [
@@ -15576,12 +15571,12 @@
     ],
     "assumptions_zh": [
       "电极表面为平面半无限一维菲克扩散，氧化态与还原态扩散系数相等，总浓度恒定。",
-      "电子转移无限快（能斯特平衡），正向扫描从极负电位开始，电流以还原为正。",
+      "电子转移无限快（能斯特平衡），正向扫描从远高于标准电势的电位开始（无量纲电位 z → −∞），电流以还原为正。",
       "扫描速率为正，无量纲电位定义为标准电位减电极电位除以能斯特斜率，扫描窗口包含全局峰位才可达到峰电流。"
     ],
     "assumptions_en": [
       "The electrode is planar with semi-infinite one-dimensional Fick diffusion, equal oxidized and reduced diffusivities, and constant total concentration.",
-      "Electron transfer is infinitely fast (Nernst equilibrium), the forward ramp starts at very negative potential, and reduction current is positive.",
+      "Electron transfer is infinitely fast (Nernst equilibrium), the forward ramp starts at very positive potential (z → −∞), and reduction current is positive.",
       "The scan rate is positive, the dimensionless potential is standard potential minus electrode potential over the Nernst slope, and the scan window must contain the global peak to attain the peak current."
     ],
     "limitations_zh": [
@@ -15597,12 +15592,12 @@
     "review_questions_zh": [
       "峰电流与扫描速率的平方根成正比，而吸附态单层的峰电流与扫描速率成正比，如何用两者之比区分扩散控制与吸附控制？",
       "峰系数约为零点四四六三，它是如何从无量纲能斯特占据与阿贝尔核的全局极大值得到的？",
-      "若扫描窗口在远负电位处截断，为什么峰电流会严格小于全局最大值？"
+      "若扫描窗口在远正于标准电势处截断（无量纲电位 z ≤ −ln 10），为什么峰电流会严格小于全局最大值？"
     ],
     "review_questions_en": [
       "The peak current scales with the square root of scan rate while that of an adsorbed monolayer scales linearly with scan rate; how does comparing the two distinguish diffusion control from adsorption control?",
       "The peak coefficient is about 0.4463; how is it obtained as the global maximum of the dimensionless Nernst occupancy convolved with the Abel kernel?",
-      "Why is the peak current strictly below the global maximum when the scan window is truncated at very negative potential?"
+      "Why is the peak current strictly below the global maximum when the scan window is truncated at very positive potential (z ≤ −ln 10)?"
     ]
   },
   "M4-W16-TransitionStateTheory": {
@@ -16391,7 +16386,7 @@
       "索末菲展开在什么温度区间失效？"
     ],
     "review_questions_en": [
-      "Why is the low-temperature chemical-potential correction negative, minus pi squared over 12 times (k_B T/E_F)^2?",
+      "Why is the low-temperature chemical-potential correction negative, minus pi squared over 12 times the square of the thermal energy over the Fermi energy?",
       "What does the ratio of the particle-number coefficient pi squared over 8 to the energy coefficient 5 pi squared over 8 indicate?",
       "In what temperature range does the Sommerfeld expansion fail?"
     ]
@@ -16816,8 +16811,8 @@
     "symbols": [
       {
         "sym": "q",
-        "zh": "无量纲势阱深度参数（k_0 乘 R）",
-        "en": "dimensionless well-depth parameter (k_0 times R)"
+        "zh": "无量纲势阱深度参数（k₀ 乘 R）",
+        "en": "dimensionless well-depth parameter (k₀ times R)"
       },
       {
         "sym": "k",
@@ -16837,12 +16832,12 @@
     ],
     "assumptions_zh": [
       "只计数约化径向 S 态本征函数（差一个整体幅度），正结合能从连续谱向下测量。",
-      "无量纲深度参数为 k_0 乘 R，k_0 的平方等于 2 倍约化质量乘势阱深度除以 ℏ 平方；阱外坐标从阱边缘起算。",
+      "无量纲深度参数为 k₀ 乘 R，k₀ 的平方等于 2 倍约化质量乘势阱深度除以 ℏ 平方；阱外坐标从阱边缘起算。",
       "半径指有限阱下的中子–质子均方根距离；角向论证用观测到的三重态正宇称氘核通道与单体四极算符。"
     ],
     "assumptions_en": [
       "Only reduced radial S-state eigenfunctions are counted up to overall amplitude, and positive binding energy is measured down from the continuum.",
-      "The depth parameter is q = k_0 R with k_0^2 = 2 mu V_0 / h-bar^2; the outside coordinate is distance from the well edge.",
+      "The depth parameter is q = k₀ R with k₀^2 = 2 mu V₀ / h-bar^2; the outside coordinate is distance from the well edge.",
       "The radius is the rms neutron-proton separation for the finite well; the angular argument uses the observed triplet positive-parity deuteron channel and the one-body quadrupole operator."
     ],
     "limitations_zh": [
@@ -19461,12 +19456,12 @@
       "Mass-transfer rates and interfacial resistance are not included; only equilibrium partitioning is given."
     ],
     "review_questions_zh": [
-      "Henry 常数由参考压力乘以气相与液相标准化学势之差除以气体常数与温度乘积的指数给出，气相与液相标准化学势的先后顺序与指数符号是否正确？",
+      "Henry 常数由参考压力乘以（液相标准化学势减气相标准化学势）除以气体常数与温度乘积的指数给出，这一液相与气相的先后顺序及指数符号是否与分压等于 Henry 常数乘活度相容？",
       "稀溶液极限下分压与摩尔分数之比等于 Henry 常数是否要求活度系数趋于一，且 Henry 常数的量纲与分压除以摩尔分数一致？",
       "两相分配比等于两 Henry 常数之比时，分子与分母的 Henry 常数顺序是否与分配方向一致，且在有限浓度下是否需要乘活度系数比？"
     ],
     "review_questions_en": [
-      "The Henry constant is reference pressure times the exponential of the gas-minus-liquid standard-potential difference over gas constant times temperature; are the ordering of gas and liquid standard potentials and the sign of the exponent correct?",
+      "The Henry constant is reference pressure times the exponential of the liquid-minus-gas standard-potential difference over gas constant times temperature; is this ordering of liquid and gas standard potentials and the sign of the exponent consistent with pressure equalling the Henry constant times activity?",
       "Does pressure over mole fraction equalling the Henry constant in the dilute limit require the activity coefficient to approach one, and does the Henry constant have pressure-per-mole-fraction dimensions?",
       "In the partition ratio equal to a ratio of Henry constants, is the Henry-constant ordering consistent with the partitioning direction, and would finite concentration require an activity-coefficient ratio?"
     ]
@@ -20611,7 +20606,7 @@
       "当排斥小于吸引时渗透压修正为负，这对蛋白质溶液的意义是什么？"
     ],
     "review_questions_en": [
-      "At the theta condition B_2 vanishes: what balance between the repulsive and attractive parts of the (1-g)r^2 integral does that express?",
+      "At the theta condition B₂ vanishes: what balance between the repulsive and attractive parts of the (1-g)r^2 integral does that express?",
       "When repulsion is weaker than attraction the osmotic pressure correction is negative; what does this imply for a protein solution?"
     ]
   },
@@ -23015,8 +23010,8 @@
       },
       {
         "sym": "P_k",
-        "zh": "与 Q_k 共轭的简正动量",
-        "en": "normal momentum conjugate to Q_k"
+        "zh": "与 Qₖ 共轭的简正动量",
+        "en": "normal momentum conjugate to Qₖ"
       }
     ],
     "assumptions_zh": [
@@ -23566,8 +23561,8 @@
     ]
   },
   "M5-W19-LindemannFalloff": {
-    "one_liner_zh": "在强碰撞模型下描述单分子反应的活化、失活与产物生成，用稳态近似消去激发态中间体，得到有效速率常数随浴槽浓度下降的表达式与质量守恒。",
-    "one_liner_en": "Describes unimolecular activation, deactivation, and product formation in the strong-collision model, eliminates the excited intermediate by a steady-state approximation, and obtains the falloff expression for the effective rate constant and mass conservation.",
+    "one_liner_zh": "在强碰撞模型下描述单分子反应的活化、失活与产物生成，用稳态近似消去激发态中间体，得到有效速率常数 k₁k₂[M]/(kᵣ[M]+k₂)：它随浴槽浓度 [M] 严格递增，并在高压极限饱和于 k₁k₂/kᵣ，同时证明质量守恒。",
+    "one_liner_en": "Describes unimolecular activation, deactivation and product formation in the strong-collision model, eliminates the excited intermediate by a steady-state approximation, and obtains the effective rate constant k₁k₂[M]/(kᵣ[M]+k₂), which strictly increases with bath concentration [M] and saturates to the high-pressure limit k₁k₂/kᵣ, together with mass conservation.",
     "symbols": [
       {
         "sym": "k_{\\mathrm{eff}}(m)",
@@ -24231,7 +24226,7 @@
     ]
   },
   "M5-W20-FugacityModel": {
-    "one_liner_zh": "多介质逸度模型把封闭环境分为若干均相隔室，各相共享逸度标准和线性容量系数，总质量守恒给出唯一平衡逸度，各室逸度相等且容量份额随容量和体积增加。",
+    "one_liner_zh": "多介质逸度模型把封闭的多介质环境分为若干均相隔室，各相共享逸度标准和线性容量系数，总质量守恒给出唯一平衡逸度，各室逸度相等且容量份额随容量和体积增加。",
     "one_liner_en": "The multimedia fugacity model divides a closed environment into homogeneous compartments that share one fugacity standard and linear capacity coefficients; total mass balance fixes a unique equilibrium fugacity, equal in every compartment, and capacity shares increase monotonically with capacity and volume.",
     "symbols": [
       {
@@ -24705,7 +24700,7 @@
     ],
     "review_questions_zh": [
       "线性关系的成员判据、复合与张量积定义是否与连线方程的消元一致？",
-      "半反馈把输出等于输入之后，所得关系是否在内部块可逆时退化为标准闭环转移矩阵？",
+      "半反馈把输出等于输入之后，所得关系是否在内部块可逆时退化为标准反馈回路转移矩阵？",
       "空端口组与奇异内部块的处理是否符合幺半范畴公理？"
     ],
     "review_questions_en": [
@@ -27045,11 +27040,11 @@
       "Variational transition states and non-classical pathways off the saddle point are outside the model."
     ],
     "review_questions_zh": [
-      "为什么轻同位素取代通常使 k_A/k_B 大于一，这与虚频在两边的位置有什么关系？",
+      "为什么轻同位素取代通常使 kA/kB 大于一，这与虚频在两边的位置有什么关系？",
       "如果把对称数改为随同位素变化，约化配分函数比公式中的哪一项会改变？"
     ],
     "review_questions_en": [
-      "Why does light-isotope substitution usually give k_A/k_B greater than one, and how does that relate to the imaginary frequency on the two sides?",
+      "Why does light-isotope substitution usually give kA/kB greater than one, and how does that relate to the imaginary frequency on the two sides?",
       "If symmetry numbers changed with isotope, which factor in the reduced partition function ratio would change?"
     ]
   },
@@ -27754,7 +27749,7 @@
       "Higher virial terms, association and quantum effects in real gases are absent."
     ],
     "review_questions_zh": [
-      "Joule-Thomson 转化条件 μ = 0 ⇔ T(∂V/∂T)_p = V 对范德瓦耳斯流体给出的转化压力最大值在何处？",
+      "Joule-Thomson 转化条件 μ = 0 ⇔ T(∂V/∂T)ₚ = V 对范德瓦耳斯流体给出的转化压力最大值在何处？",
       "为什么理想气体的 Joule-Thomson 系数恒为零，而节流冷却必须依赖实际气体偏离理想性？"
     ],
     "review_questions_en": [
@@ -28621,8 +28616,8 @@
       "Langmuir-type saturation assumes no lateral interactions and a monolayer, excluding multilayer adsorption and surface phase transitions."
     ],
     "review_questions_zh": [
-      "吉布斯吸附等温式 dγ = −ΣΓ_i dμ_i 中，表面过剩 Γ_i 的定义为什么要指定分割面位置？",
-      "如何从 Szyszkowski 方程通过吉布斯吸附等温式反推 Langmuir 等温式，极限表面过剩 Γ_max 对应什么？"
+      "吉布斯吸附等温式 dγ = −ΣΓᵢ dμᵢ 中，表面过剩 Γᵢ 的定义为什么要指定分割面位置？",
+      "如何从 Szyszkowski 方程通过吉布斯吸附等温式反推 Langmuir 等温式，极限表面过剩 Γₘₐₓ 对应什么？"
     ],
     "review_questions_en": [
       "In the Gibbs adsorption isotherm, why does the definition of surface excess require specifying the dividing surface?",
@@ -28719,7 +28714,7 @@
       }
     ],
     "assumptions_zh": [
-      "频率涨落是平稳的指数相关过程，相关函数只有单一相关时间 τ_c，且没有布居数弛豫。",
+      "频率涨落是平稳的指数相关过程，相关函数只有单一相关时间 τc，且没有布居数弛豫。",
       "相位累积函数取双时间积分，偶极弛豫函数为相位累积函数的负指数，吸收线型由其余弦变换给出。"
     ],
     "assumptions_en": [
@@ -28737,7 +28732,7 @@
       "Inhomogeneous broadening distributions and quadrupolar interactions are not described."
     ],
     "review_questions_zh": [
-      "在慢调制极限 Δτ_c ≫ 1 和快调制极限 Δτ_c ≪ 1 下，Kubo 线型分别呈什么形状和宽度？",
+      "在慢调制极限 Δτc ≫ 1 和快调制极限 Δτc ≪ 1 下，Kubo 线型分别呈什么形状和宽度？",
       "为什么运动变窄时线宽随相关时间减小而减小，而慢极限线宽由 Δ 决定？"
     ],
     "review_questions_en": [
@@ -28951,9 +28946,9 @@
       }
     ],
     "assumptions_zh": [
-      "自旋系综彼此无相互作用，横向磁化按旋转坐标系中的布洛赫方程自由进动，静态频偏由屏蔽常数差 γB₀(σ_ref−σ) 给出。",
+      "自旋系综彼此无相互作用，横向磁化按旋转坐标系中的布洛赫方程自由进动，静态频偏由屏蔽常数差 γB₀(σref−σ) 给出。",
       "180° 脉冲在 t=τ 瞬时作用，绕 x 轴使横向磁化复共轭（绕 y 轴取负），之后按同一布洛赫方程继续进动。",
-      "均匀场梯度中的分子自扩散只引入随何恩序列累积的随机相位，其方差按三角核 f_τ(t)=min(t,2τ−t) 累积。"
+      "均匀场梯度中的分子自扩散只引入随何恩序列累积的随机相位，其方差按三角核 fτ(t)=min(t,2τ−t) 累积。"
     ],
     "assumptions_en": [
       "The spin ensemble is noninteracting and each transverse magnetization follows the rotating-frame Bloch equation with static offset equal to the Larmor factor times applied field times the difference of shielding constants.",
@@ -29477,12 +29472,12 @@
     ],
     "review_questions_zh": [
       "德拜截止频率为什么由 6π² 乘以原子数密度再开三次方确定，这个因子来自哪些计数？",
-      "低温热容趋于 (12π⁴/5) N k_B 乘以 (T/Θ_D)³，其中 12π⁴/5 这个数值系数由什么积分给出？",
+      "低温热容趋于 (12π⁴/5) N kB 乘以 (T/ΘD)³，其中 12π⁴/5 这个数值系数由什么积分给出？",
       "把德拜温度写成约化普朗克常数乘截止频率除以玻尔兹曼常数后，为什么不同固体的热容可以用约化温度统一比较？"
     ],
     "review_questions_en": [
       "Why is the Debye cutoff frequency fixed by the cube root of 6 pi squared times the number density, and which counts produce this factor?",
-      "The low-temperature heat capacity tends to (12 pi to the fourth over 5) N k_B times (T over Theta_D) cubed; which integral gives the numerical coefficient 12 pi to the fourth over 5?",
+      "The low-temperature heat capacity tends to (12 pi to the fourth over 5) N kB times (T over ΘD) cubed; which integral gives the numerical coefficient 12 pi to the fourth over 5?",
       "Once the Debye temperature is written as hbar times cutoff frequency over the Boltzmann constant, why can heat capacities of different solids be compared through reduced temperature?"
     ]
   },
@@ -30424,11 +30419,11 @@
       "Substrate or inhibitor depletion, enzyme inactivation, product inhibition and slow binding are absent."
     ],
     "review_questions_zh": [
-      "混合型抑制中 a 与 b 同时非零时，表观 V_max 和表观 K_M 如何随抑制剂浓度变化？如何区分竞争型、反竞争型与非竞争型？",
+      "混合型抑制中 a 与 b 同时非零时，表观 Vmax 和表观 KM 如何随抑制剂浓度变化？如何区分竞争型、反竞争型与非竞争型？",
       "Dixon 图中不同底物浓度直线的交点给出什么信息，为何其外推的横轴截距不等于实测抑制常数？"
     ],
     "review_questions_en": [
-      "With both a and b nonzero in mixed inhibition, how do apparent V_max and K_M vary with inhibitor concentration, and how are competitive, uncompetitive and noncompetitive cases told apart?",
+      "With both a and b nonzero in mixed inhibition, how do apparent Vmax and KM vary with inhibitor concentration, and how are competitive, uncompetitive and noncompetitive cases told apart?",
       "What do intersections of lines at different substrate concentrations in a Dixon plot give, and why is the extrapolated abscissa intercept not a measured inhibition constant?"
     ]
   },
@@ -31138,12 +31133,12 @@
       "Only single-electron ionization or affinity is treated, not multi-electron excitation or strongly correlated systems."
     ],
     "review_questions_zh": [
-      "Koopmans 定理中电离能近似等于 −ε_k，为何通常高于实验电离能，轨道弛豫起什么作用？",
-      "为什么核排斥常数在 E_HF(O∖{k}) − E_HF(O) 中精确抵消？"
+      "Koopmans 定理中电离能近似等于 −εₖ，为何通常高于实验电离能，轨道弛豫起什么作用？",
+      "为什么核排斥常数在 EHF(O∖{k}) − EHF(O) 中精确抵消？"
     ],
     "review_questions_en": [
       "Why does the Koopmans estimate, minus the orbital energy, usually exceed the experimental ionization energy, and what role does orbital relaxation play?",
-      "Why does the constant nuclear repulsion cancel exactly in E_HF(O minus {k}) - E_HF(O)?"
+      "Why does the constant nuclear repulsion cancel exactly in EHF(O minus {k}) - EHF(O)?"
     ]
   },
   "M5-W29-PulayForces": {
@@ -31982,11 +31977,11 @@
       "Electronic resistance of the solid matrix and bulk electrolyte coupling are not represented."
     ],
     "review_questions_zh": [
-      "低频极限下为什么阻抗等于纯电容 1/(iωC_tot) 加上常数电阻 RL/3？",
+      "低频极限下为什么阻抗等于纯电容 1/(iωCtot) 加上常数电阻 RL/3？",
       "在 ω 趋于无穷时 de Levie 阻抗按 ω 的什么幂次衰减，这与有限孔深的传输线行为一致吗？"
     ],
     "review_questions_en": [
-      "Why does the low-frequency impedance equal the pure capacitance 1/(i omega C_tot) plus the constant resistance R L / 3?",
+      "Why does the low-frequency impedance equal the pure capacitance 1/(i omega Ctot) plus the constant resistance R L / 3?",
       "As omega tends to infinity, with what power of omega does the de Levie impedance decay, and is that consistent with a finite-depth transmission line?"
     ]
   },
@@ -32340,11 +32335,11 @@
       }
     ],
     "assumptions_zh": [
-      "封闭固定组成系统，热量只在环境温度 T_0 下交换，体积功只对环境压力 p_0 做。",
+      "封闭固定组成系统，热量只在环境温度 T₀ 下交换，体积功只对环境压力 p₀ 做。",
       "过程律取自能量守恒与单热源克劳修斯不等式，可逆过程定义为总熵产为零。"
     ],
     "assumptions_en": [
-      "The closed fixed-composition system exchanges heat only at ambient temperature T_0 and displacement work at ambient pressure p_0.",
+      "The closed fixed-composition system exchanges heat only at ambient temperature T₀ and displacement work at ambient pressure p₀.",
       "Process laws are energy balance and the single-bath Clausius inequality, with reversibility identified as zero total entropy production."
     ],
     "limitations_zh": [
@@ -32358,12 +32353,12 @@
       "The closed-system assumption excludes availability analysis of open streams."
     ],
     "review_questions_zh": [
-      "为什么最大有用功等于初末有效能之差而不是内能差，环境温度 T_0 与压力 p_0 在有效能中如何出现？",
-      "若过程不可逆，损失功 T_0 S_gen 大于零，它与实际有用功偏离最大值的量是什么关系？"
+      "为什么最大有用功等于初末有效能之差而不是内能差，环境温度 T₀ 与压力 p₀ 在有效能中如何出现？",
+      "若过程不可逆，损失功 T₀ Sgen 大于零，它与实际有用功偏离最大值的量是什么关系？"
     ],
     "review_questions_en": [
-      "Why is maximum useful work the decrease in exergy rather than in internal energy, and how do T_0 and p_0 enter exergy?",
-      "For an irreversible process the lost work T_0 S_gen is positive; how does it relate to the shortfall of actual useful work from the maximum?"
+      "Why is maximum useful work the decrease in exergy rather than in internal energy, and how do T₀ and p₀ enter exergy?",
+      "For an irreversible process the lost work T₀ Sgen is positive; how does it relate to the shortfall of actual useful work from the maximum?"
     ]
   },
   "M5-W31-OnsagerReciprocity": {
@@ -32415,12 +32410,12 @@
       "No quantitative linear-response window is specified, and the regression bridge assumes row-wise linear regression."
     ],
     "review_questions_zh": [
-      "为什么 Onsager 倒易关系中出现宇称因子 ε_iε_j，它对磁场下输运系数矩阵意味着什么？",
-      "熵产生微分 D_a S(h) = h·F(a) 中的广义力 F(a) 与广义流如何配对？"
+      "为什么 Onsager 倒易关系中出现宇称因子 εᵢεⱼ，它对磁场下输运系数矩阵意味着什么？",
+      "熵产生微分 Dₐ S(h) = h·F(a) 中的广义力 F(a) 与广义流如何配对？"
     ],
     "review_questions_en": [
       "Why does a parity factor appear in Onsager reciprocity, and what does it imply for transport coefficient matrices in a magnetic field?",
-      "In D_a S(h) = h . F(a), how do the generalized forces F(a) pair with the generalized fluxes?"
+      "In Dₐ S(h) = h . F(a), how do the generalized forces F(a) pair with the generalized fluxes?"
     ]
   },
   "M5-W31-OsmoticVirial": {
@@ -33038,8 +33033,8 @@
       },
       {
         "sym": "T^{(b)}_{p_2}",
-        "zh": "秩为 b、分量指标为 p_2 的球张量算符",
-        "en": "spherical-tensor operator of rank b with component index p_2"
+        "zh": "秩为 b、分量指标为 p₂ 的球张量算符",
+        "en": "spherical-tensor operator of rank b with component index p₂"
       }
     ],
     "assumptions_zh": [
@@ -33252,7 +33247,7 @@
   },
   "M5-W33-DebyeHeatCapacity": {
     "one_liner_zh": "把德拜固体热容除以三倍原子数与玻尔兹曼常数之积，得只依赖约化温度的函数，其值严格介于零和一之间，低温下按约化温度三次方趋于 4π⁴/5 倍。",
-    "one_liner_en": "Dividing a Debye solid's heat capacity by 3Nk_B gives a function of reduced temperature T over Theta_D alone; this reduced heat capacity lies strictly between zero and one, tends at low temperature to 4 pi to the fourth over five times y cubed, and makes different Debye solids obey corresponding states.",
+    "one_liner_en": "Dividing a Debye solid's heat capacity by 3NkB gives a function of reduced temperature T over ΘD alone; this reduced heat capacity lies strictly between zero and one, tends at low temperature to 4 pi to the fourth over five times y cubed, and makes different Debye solids obey corresponding states.",
     "symbols": [
       {
         "sym": "f(y)",
@@ -33262,7 +33257,7 @@
       {
         "sym": "y",
         "zh": "约化温度（温度除以德拜温度）",
-        "en": "reduced temperature (T over Theta_D)"
+        "en": "reduced temperature (T over ΘD)"
       },
       {
         "sym": "\\Theta_D",
@@ -33664,11 +33659,11 @@
     ],
     "review_questions_zh": [
       "质量作用定律为何与费米能级位置无关？",
-      "温度升高时 N_c 与 N_v 按 T^{3/2} 增长，这对本征载流子浓度有什么影响？"
+      "温度升高时 Nc 与 Nv 按 T^{3/2} 增长，这对本征载流子浓度有什么影响？"
     ],
     "review_questions_en": [
       "Why is the mass-action law independent of the Fermi-level position?",
-      "As temperature rises N_c and N_v grow as T^{3/2}; what does that do to the intrinsic carrier concentration?"
+      "As temperature rises Nc and Nv grow as T^{3/2}; what does that do to the intrinsic carrier concentration?"
     ]
   },
   "M5-W33-UnderwoodReflux": {
@@ -34557,11 +34552,11 @@
     ],
     "review_questions_zh": [
       "为什么耦合簇相似变换的 BCH 展开在占据-虚替代算符下是有限的？",
-      "中间归一化（参考系数为一）如何简化能量表达式 E = (Hψ)_ref？"
+      "中间归一化（参考系数为一）如何简化能量表达式 E = (Hψ) 的参考态分量？"
     ],
     "review_questions_en": [
       "Why is the Baker-Campbell-Hausdorff expansion of the coupled-cluster similarity transform finite for occupied-to-virtual substitution operators?",
-      "How does intermediate normalization (reference coefficient one) simplify the energy expression E = (H psi)_ref?"
+      "How does intermediate normalization (reference coefficient one) simplify the expression of the energy as the reference component of H psi?"
     ]
   },
   "M5-W36-HyperfineStructure": {
@@ -36342,12 +36337,12 @@
       "Gas activities share one standard pressure, and replacing pressures by inverse molar volumes requires an isothermal unit-compressibility pair."
     ],
     "review_questions_zh": [
-      "为什么正向电子转移速率 r(a,s,E) > 0 恰好对应外加电位 E 低于能斯特电位 E_Nernst(s)？",
-      "稳态条件 change a(rate) = 0 为什么给出 E = E_Nernst(s)，而扩散源项的化学计量向量为何是 (−1, 1, 1, −1)ᵀ？"
+      "为什么正向电子转移速率 r(a,s,E) > 0 恰好对应外加电位 E 低于能斯特电位？",
+      "稳态条件为什么给出 E 等于能斯特电位，而扩散源项的化学计量向量为何是 (−1, 1, 1, −1)ᵀ？"
     ],
     "review_questions_en": [
-      "Why does a positive forward electron-transfer rate r(a,s,E) > 0 correspond exactly to an applied potential E below the Nernst potential E_Nernst(s)?",
-      "Why does the steady condition change a(rate) = 0 give E = E_Nernst(s), and why is the stoichiometric vector of the diffusive source (-1, 1, 1, -1)^T?"
+      "Why does a positive forward electron-transfer rate r(a,s,E) > 0 correspond exactly to an applied potential E below the Nernst potential?",
+      "Why does the steady-state condition give E equal to the Nernst potential, and why is the stoichiometric vector of the diffusive source (-1, 1, 1, -1)^T?"
     ]
   },
   "M6-W1-ChemicalPotential": {
