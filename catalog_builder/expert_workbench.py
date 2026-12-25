@@ -69,6 +69,9 @@ _CORE_MODULE_SUFFIXES: tuple[str, ...] = (
 )
 
 _FOUNDATION_DOMAINS = ("Meta", "Foundations", "Bridges")
+# Domains that are mathematical / dimensional scaffolding rather than a
+# chemistry law; pure chemistry units sort ahead of them within each tier.
+_FOUNDATIONAL_MATH_DOMAINS = ("Foundations", "Meta", "Bridges", "Composition")
 _FANIN_THRESHOLD = 6
 
 # Chinese labels for domains that are not present in the library's target
@@ -104,6 +107,16 @@ def _load_json_dict(path: Path) -> dict:
 def _load_expert_review_zh() -> dict:
     """Optional hand-written Chinese copy for expert review units."""
     return _load_json_dict(BASE / "translations" / "expert-review-zh.json")
+
+
+def _load_expert_review_chemist_briefs() -> dict:
+    """Optional chemist-first brief per unit id.
+
+    Missing or malformed files yield {}, so the pack still builds before the
+    hand-written briefs are merged in. Each value is the raw JSON object for
+    one unit (one-liner, symbols, assumptions, limitations, review questions).
+    """
+    return _load_json_dict(BASE / "translations" / "expert-review-chemist-briefs.json")
 
 
 def _load_expert_review_formulas() -> dict[str, list[dict]]:
@@ -1149,6 +1162,11 @@ def _is_infra_unit(unit_id: str, domain: str) -> bool:
     return unit_id.startswith("INFRA-") or domain == "Meta"
 
 
+def _is_foundational_math(is_infra: bool, domain: str) -> bool:
+    """True for maths / dimensional infrastructure rather than a chemistry law."""
+    return bool(is_infra) or domain in _FOUNDATIONAL_MATH_DOMAINS
+
+
 def _short_declarations(entry: dict) -> list[str]:
     names: list[str] = []
     seen: set[str] = set()
@@ -1192,6 +1210,7 @@ def build_expert_review_pack(
     premise_metadata = _load_premise_metadata(chemlib)
     queue = _load_expert_queue(source)
     expert_zh = _load_expert_review_zh()
+    chemist_briefs = _load_expert_review_chemist_briefs()
     formulas = _load_expert_review_formulas()
     entry_titles_zh = _load_entry_titles_zh()
     domain_zh: dict[str, str] = {}
@@ -1279,6 +1298,7 @@ def build_expert_review_pack(
         declarations = _extract_unit_declarations(
             source, chemlib, repo, path, repo_url, full_sha
         )
+        is_infra = _is_infra_unit(entry["id"], entry.get("domain", ""))
         units.append(
             {
                 "id": entry["id"],
@@ -1290,7 +1310,10 @@ def build_expert_review_pack(
                 ),
                 "repo": repo,
                 "domain": entry.get("domain", ""),
-                "is_infra": _is_infra_unit(entry["id"], entry.get("domain", "")),
+                "is_infra": is_infra,
+                "is_foundational_math": _is_foundational_math(
+                    is_infra, entry.get("domain", "")
+                ),
                 "path": path,
                 "module": module,
                 "tier": tier,
@@ -1322,6 +1345,7 @@ def build_expert_review_pack(
                 "expert_priority": target.get("priority_tier") if target else None,
                 "expert_rationale": target.get("selection_rationale") if target else None,
                 "expert_rationale_zh": _zh_text(translation, "expert_rationale_zh"),
+                "chemist_brief": chemist_briefs.get(entry["id"]),
             }
         )
 
@@ -1353,6 +1377,7 @@ def build_expert_review_pack(
             declarations = _extract_unit_declarations(
                 source, chemlib, "chemlib", spec["path"], chemlib_repo_url, chemlib_full_sha
             )
+            infra_is_infra = _is_infra_unit(spec["id"], spec["domain"])
             units.append(
                 {
                     "id": spec["id"],
@@ -1360,7 +1385,10 @@ def build_expert_review_pack(
                     "title_zh": _zh_text(translation, "title_zh") or spec["title_zh"],
                     "repo": "chemlib",
                     "domain": spec["domain"],
-                    "is_infra": _is_infra_unit(spec["id"], spec["domain"]),
+                    "is_infra": infra_is_infra,
+                    "is_foundational_math": _is_foundational_math(
+                        infra_is_infra, spec["domain"]
+                    ),
                     "path": spec["path"],
                     "module": module,
                     "tier": "T0",
@@ -1393,14 +1421,24 @@ def build_expert_review_pack(
                     "expert_priority": None,
                     "expert_rationale": None,
                     "expert_rationale_zh": _zh_text(translation, "expert_rationale_zh"),
+                    "chemist_brief": chemist_briefs.get(spec["id"]),
                 }
             )
 
     tier_order = {"T0": 0, "T1": 1, "T2": 2, "T3": 3}
-    # Chemistry units come ahead of compiler/meta infrastructure tools within
-    # each tier, so chemists never land on a simplification-attribute module
-    # as the first card. Tier memberships are unchanged.
-    units.sort(key=lambda u: (tier_order[u["tier"]], bool(u.get("is_infra")), -u["fan_in"], u["id"]))
+    # Within each tier, pure chemistry domain laws come ahead of foundational
+    # maths / dimensional scaffolding, and chemistry units come ahead of
+    # compiler/meta infrastructure tools, so chemists land on a real chemistry
+    # law first. Tier memberships are unchanged.
+    units.sort(
+        key=lambda u: (
+            tier_order[u["tier"]],
+            bool(u.get("is_foundational_math")),
+            bool(u.get("is_infra")),
+            -u["fan_in"],
+            u["id"],
+        )
+    )
 
     by_tier = Counter(u["tier"] for u in units)
     by_domain = Counter(u["domain"] for u in units)
