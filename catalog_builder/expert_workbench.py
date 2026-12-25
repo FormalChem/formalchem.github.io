@@ -27,7 +27,7 @@ from pathlib import Path
 
 import yaml
 
-from .config import CHEMLIB_REPO_URL, REPO_URL
+from .config import BASE, CHEMLIB_REPO_URL, REPO_URL
 
 _SCHEMA_VERSION = 1
 
@@ -71,6 +71,13 @@ _CORE_MODULE_SUFFIXES: tuple[str, ...] = (
 _FOUNDATION_DOMAINS = ("Meta", "Foundations", "Bridges")
 _FANIN_THRESHOLD = 6
 
+# Chinese labels for domains that are not present in the library's target
+# catalog (or whose catalog label is still English).
+_DOMAIN_LABEL_ZH_FALLBACK = {
+    "Bridges": "跨域桥接",
+    "Megatheorems": "大定理",
+}
+
 _BLUEPRINT_URLS = {
     "chemlib": "https://formalchem.github.io/chemlib/blueprint/",
     "formalchem": "https://formalchem.github.io/FormalChem/blueprint/",
@@ -79,6 +86,107 @@ _DOCGEN_BASES = {
     "chemlib": "https://formalchem.github.io/chemlib/",
     "formalchem": "https://formalchem.github.io/FormalChem/docs/",
 }
+
+
+def _load_json_dict(path: Path) -> dict:
+    """Read a JSON object whose values are objects; missing files yield {}."""
+    if not path.is_file():
+        return {}
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(doc, dict):
+        return {}
+    return {key: value for key, value in doc.items() if isinstance(value, dict)}
+
+
+def _load_expert_review_zh() -> dict:
+    """Optional hand-written Chinese copy for expert review units."""
+    return _load_json_dict(BASE / "translations" / "expert-review-zh.json")
+
+
+def _load_expert_review_formulas() -> dict[str, list[dict]]:
+    """Optional per-unit formula translations keyed by unit id.
+
+    Each value is a list of formula items with ``decl`` (exact Lean declaration
+    name), ``kind``, ``label_zh`` / ``label_en``, ``latex`` and optional
+    ``conditions_zh`` / ``conditions_en``. Missing or malformed files yield {}.
+    """
+    path = BASE / "translations" / "expert-review-formulas.json"
+    if not path.is_file():
+        return {}
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(doc, dict):
+        return {}
+    out: dict[str, list[dict]] = {}
+    for key, value in doc.items():
+        if not isinstance(key, str) or not isinstance(value, list):
+            continue
+        items = [item for item in value if isinstance(item, dict)]
+        if items:
+            out[key] = items
+    return out
+
+
+def _load_entry_titles_zh() -> dict[str, str]:
+    """Chinese entry titles from the portal translation tables."""
+    titles: dict[str, str] = {}
+    for name in ("entries.json", "entries-w3.json"):
+        for key, value in _load_json_dict(BASE / "translations" / name).items():
+            title = value.get("title")
+            if isinstance(title, str) and title.strip():
+                titles[key] = title.strip()
+    return titles
+
+
+def _domain_label_zh(name: str, label_zh: str | None = None) -> str:
+    label = (label_zh or "").strip() or name
+    if label == name and name in _DOMAIN_LABEL_ZH_FALLBACK:
+        return _DOMAIN_LABEL_ZH_FALLBACK[name]
+    return label
+
+
+def _tier_reason_zh(reason: str, domain_zh: dict[str, str]) -> str:
+    """Translate every deterministic tier-reason template into natural Chinese."""
+    if reason == "Shared core infrastructure module":
+        return "共享核心底座模块"
+    if reason.startswith("Foundation domain: "):
+        domain = reason[len("Foundation domain: ") :]
+        return f"核心基础域：{domain_zh.get(domain, _domain_label_zh(domain))}"
+    if reason == "Core interface / operator / manifold module":
+        return "核心类型类 / 算符 / 流形模块"
+    fan = re.fullmatch(r"High downstream fan-in \((\d+) importing modules\)", reason)
+    if fan:
+        return f"跨仓高入度（被 {fan.group(1)} 个模块依赖）"
+    if reason == "Queued for human expert review":
+        return "原人类专家待审队列"
+    if reason == "Remaining chemlib core entry":
+        return "其余 chemlib 核心条目"
+    if reason == "Dual-blind verdict: verified_faithful":
+        return "双盲裁决：无附加限定"
+    if reason == "Flagship synthesis module":
+        return "跨领域综合模块"
+    if reason == "Foundations domain":
+        return "物理基础域"
+    if reason == "FormalChem domain entry":
+        return "FormalChem 拓展领域条目"
+    return reason
+
+
+def _zh_text(translation: dict, key: str) -> str:
+    value = translation.get(key)
+    return value.strip() if isinstance(value, str) else ""
+
+
+def _zh_list(translation: dict, key: str) -> list[str]:
+    value = translation.get(key)
+    if not isinstance(value, list):
+        return []
+    return [item.strip() for item in value if isinstance(item, str) and item.strip()]
 
 _TIER_META: list[dict] = [
     {
@@ -727,6 +835,320 @@ def _entry_lean_path(source: Path, chemlib: Path | None, repo: str, path: str) -
     return None
 
 
+_DECL_RE = re.compile(
+    r"^[ \t]*(?:@\[[^\]]*\][ \t]*)?"
+    r"(?:(?:noncomputable|private|protected|partial|unsafe|scoped)[ \t]+)*"
+    r"(?P<kw>def|abbrev|theorem|lemma|structure|class)[ \t]+"
+    r"(?P<name>[A-Za-z_][A-Za-z0-9_.']*)",
+    re.MULTILINE,
+)
+_REGISTER_ATTR_RE = re.compile(
+    r"^[ \t]*register_simp_attr[ \t]+(?P<name>[A-Za-z_][A-Za-z0-9_.']*)",
+    re.MULTILINE,
+)
+_SYNTAX_RE = re.compile(
+    r"^[ \t]*syntax\b[^\n]*?\(name[ \t]*:=[ \t]*(?P<name>[A-Za-z_][A-Za-z0-9_']*)\)",
+    re.MULTILINE,
+)
+_MACRO_RULES_RE = re.compile(r"^[ \t]*macro_rules\b", re.MULTILINE)
+
+
+def _mask_lean(text: str) -> str:
+    """Blank out Lean comments and string literals while preserving newlines."""
+    out = list(text)
+    i = 0
+    n = len(text)
+    depth = 0
+    while i < n:
+        ch = text[i]
+        if depth:
+            if text.startswith("/-", i):
+                depth += 1
+                out[i] = " "
+                out[i + 1] = " "
+                i += 2
+                continue
+            if text.startswith("-/", i):
+                depth -= 1
+                out[i] = " "
+                out[i + 1] = " "
+                i += 2
+                continue
+            if ch != "\n":
+                out[i] = " "
+            i += 1
+            continue
+        if text.startswith("/-", i):
+            depth = 1
+            out[i] = " "
+            out[i + 1] = " "
+            i += 2
+            continue
+        if text.startswith("--", i):
+            while i < n and text[i] != "\n":
+                out[i] = " "
+                i += 1
+            continue
+        if ch == '"':
+            out[i] = " "
+            i += 1
+            while i < n:
+                if text[i] == "\\" and i + 1 < n:
+                    out[i] = " "
+                    out[i + 1] = " "
+                    i += 2
+                    continue
+                if text[i] == '"':
+                    out[i] = " "
+                    i += 1
+                    break
+                if text[i] != "\n":
+                    out[i] = " "
+                i += 1
+            continue
+        i += 1
+    return "".join(out)
+
+
+def _leading_indent(line: str) -> int:
+    expanded = line.expandtabs(4)
+    return len(expanded) - len(expanded.lstrip(" "))
+
+
+def _collect_decl_lines(
+    lines: list[str], start_idx: int, max_lines: int
+) -> list[str]:
+    """Collect a declaration block from ``start_idx`` up to ``max_lines``."""
+    base_indent = _leading_indent(lines[start_idx])
+    collected = [lines[start_idx].rstrip()]
+    continuation = (
+        "|",
+        ":=",
+        "where",
+        "else",
+        "then",
+        "deriving",
+        "termination_by",
+        "decreasing_by",
+        "fun ",
+        "match ",
+        "if ",
+        "by",
+    )
+    for j in range(start_idx + 1, len(lines)):
+        if len(collected) >= max_lines:
+            break
+        raw = lines[j]
+        stripped = raw.strip()
+        if not stripped:
+            break
+        if _leading_indent(raw) <= base_indent and not stripped.startswith(continuation):
+            break
+        collected.append(raw.rstrip())
+    return collected
+
+
+def _top_level_assign_index(block: str) -> int:
+    """Index of the first top-level ``:=`` in ``block``, or -1."""
+    depth = 0
+    i = 0
+    n = len(block)
+    while i < n:
+        ch = block[i]
+        if ch in "([{⟨":
+            depth += 1
+        elif ch in ")]}⟩":
+            depth = max(0, depth - 1)
+        elif ch == '"':
+            i += 1
+            while i < n:
+                if block[i] == "\\":
+                    i += 2
+                    continue
+                if block[i] == '"':
+                    break
+                i += 1
+        elif depth == 0 and block.startswith(":=", i):
+            return i
+        i += 1
+    return -1
+
+
+def _declaration_code(kind: str, block_lines: list[str]) -> str:
+    block = "\n".join(block_lines)
+    if kind in ("theorem", "lemma"):
+        cut = _top_level_assign_index(block)
+        if cut != -1:
+            block = block[:cut]
+    elif kind in ("def", "abbrev"):
+        match = re.search(r":=\s*by\b", block)
+        if match:
+            block = block[: match.start()]
+    return block.rstrip()
+
+
+def _extract_file_declarations(
+    text: str, rel_file: str, module: str, repo_url: str, full_sha: str | None
+) -> list[dict]:
+    """Extract verbatim ``def``/``abbrev``/``theorem``/``lemma``/``structure``/``class``."""
+    masked = _mask_lean(text)
+    lines = text.splitlines()
+    items: list[dict] = []
+    sha = full_sha or "HEAD"
+
+    def add_item(kind: str, name: str, start_idx: int, max_lines: int) -> None:
+        if start_idx >= len(lines):
+            return
+        line_no = start_idx + 1
+        block_lines = _collect_decl_lines(lines, start_idx, max_lines)
+        code = _declaration_code(kind, block_lines)
+        if not code:
+            return
+        items.append(
+            {
+                "name": name,
+                "fqn": f"{module}.{name}" if module else name,
+                "kind": kind,
+                "lean_code": code,
+                "lean_file": rel_file,
+                "lean_line": line_no,
+                "lean_url": f"{repo_url}/blob/{sha}/{rel_file}#L{line_no}",
+            }
+        )
+
+    for match in _DECL_RE.finditer(masked):
+        kind = match.group("kw")
+        name = match.group("name").rstrip(".")
+        if not name:
+            continue
+        line_no = masked.count("\n", 0, match.start()) + 1
+        max_lines = 16 if kind in ("theorem", "lemma") else 14 if kind in ("structure", "class") else 10
+        add_item(kind, name, line_no - 1, max_lines)
+
+    # Last-resort commands for meta/tactic modules with no def/theorem at all.
+    if not items:
+        for match in _REGISTER_ATTR_RE.finditer(masked):
+            line_no = masked.count("\n", 0, match.start()) + 1
+            add_item("command", match.group("name").rstrip("."), line_no - 1, 2)
+        for match in _SYNTAX_RE.finditer(masked):
+            line_no = masked.count("\n", 0, match.start()) + 1
+            add_item("syntax", match.group("name").rstrip("."), line_no - 1, 2)
+        for match in _MACRO_RULES_RE.finditer(masked):
+            line_no = masked.count("\n", 0, match.start()) + 1
+            add_item("macro", "macro_rules", line_no - 1, 10)
+    return items
+
+
+def _unit_lean_files(
+    source: Path, chemlib: Path | None, repo: str, path: str
+) -> list[tuple[str, Path]]:
+    """Return (repo-relative file path, absolute path) pairs for a unit."""
+    root = chemlib if repo == "chemlib" else source
+    if root is None:
+        return []
+    candidate = root / path
+    if candidate.is_file():
+        return [(path, candidate)]
+    if candidate.is_dir():
+        out: list[tuple[str, Path]] = []
+        for lean_file in sorted(candidate.rglob("*.lean")):
+            try:
+                rel = lean_file.relative_to(root).as_posix()
+            except ValueError:
+                rel = lean_file.as_posix()
+            out.append((rel, lean_file))
+        return out
+    return []
+
+
+def _extract_unit_declarations(
+    source: Path,
+    chemlib: Path | None,
+    repo: str,
+    path: str,
+    repo_url: str,
+    full_sha: str | None,
+) -> list[dict]:
+    """Extract verbatim Lean declarations from a unit's file(s) on disk."""
+    items: list[dict] = []
+    for rel_file, lean_file in _unit_lean_files(source, chemlib, repo, path):
+        try:
+            text = lean_file.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        module = rel_file[:-5].replace("/", ".") if rel_file.endswith(".lean") else rel_file.replace("/", ".")
+        items.extend(
+            _extract_file_declarations(text, rel_file, module, repo_url, full_sha)
+        )
+    return items
+
+
+def _fallback_key_formulas(declarations: list[dict], limit: int = 3) -> list[dict]:
+    """Up to ``limit`` verbatim def/theorem declarations without LaTeX copy."""
+    picked: list[dict] = []
+    for kinds in (("def", "abbrev"), ("theorem", "lemma"), ("structure", "class"), ("command", "syntax", "macro")):
+        for item in declarations:
+            if len(picked) >= limit:
+                break
+            if item["kind"] in kinds:
+                picked.append(item)
+    return [
+        {
+            "decl": item["name"],
+            "kind": item["kind"],
+            "label_zh": "",
+            "label_en": "",
+            "latex": "",
+            "conditions_zh": "",
+            "conditions_en": "",
+            "lean_code": item["lean_code"],
+            "lean_file": item["lean_file"],
+            "lean_line": item["lean_line"],
+            "lean_url": item["lean_url"],
+        }
+        for item in picked[:limit]
+    ]
+
+
+def _unit_key_formulas(
+    formula_items: list[dict] | None, declarations: list[dict]
+) -> list[dict]:
+    """Attach verbatim Lean source to each translated formula item."""
+    if not formula_items:
+        return _fallback_key_formulas(declarations)
+    by_name: dict[str, dict] = {}
+    by_fqn: dict[str, dict] = {}
+    for item in declarations:
+        by_name.setdefault(item["name"], item)
+        by_fqn.setdefault(item["fqn"], item)
+    out: list[dict] = []
+    for raw in formula_items:
+        decl = str(raw.get("decl") or "").strip()
+        found = by_name.get(decl) or by_fqn.get(decl)
+        if found is None and "." in decl:
+            found = by_name.get(decl.rsplit(".", 1)[-1])
+        out.append(
+            {
+                "decl": decl,
+                "kind": str(raw.get("kind") or (found["kind"] if found else "")),
+                "label_zh": str(raw.get("label_zh") or ""),
+                "label_en": str(raw.get("label_en") or ""),
+                "latex": str(raw.get("latex") or ""),
+                "conditions_zh": str(raw.get("conditions_zh") or ""),
+                "conditions_en": str(raw.get("conditions_en") or ""),
+                "lean_code": found["lean_code"] if found else "",
+                "lean_file": found["lean_file"] if found else "",
+                "lean_line": found["lean_line"] if found else None,
+                "lean_url": found["lean_url"] if found else "",
+            }
+        )
+    return out
+
+
+def _is_infra_unit(unit_id: str, domain: str) -> bool:
+    return unit_id.startswith("INFRA-") or domain == "Meta"
+
+
 def _short_declarations(entry: dict) -> list[str]:
     names: list[str] = []
     seen: set[str] = set()
@@ -769,6 +1191,14 @@ def build_expert_review_pack(
     fan_in_map = _build_fan_in(source, chemlib)
     premise_metadata = _load_premise_metadata(chemlib)
     queue = _load_expert_queue(source)
+    expert_zh = _load_expert_review_zh()
+    formulas = _load_expert_review_formulas()
+    entry_titles_zh = _load_entry_titles_zh()
+    domain_zh: dict[str, str] = {}
+    for domain in catalog.get("domains") or []:
+        name = domain.get("name")
+        if name:
+            domain_zh[name] = _domain_label_zh(name, domain.get("label_zh"))
 
     formalchem_entries = [e for e in entries if e.get("source_repo") != "chemlib"]
     ledger_structures = _load_formalchem_ledger_structures(source, formalchem_entries)
@@ -845,28 +1275,44 @@ def build_expert_review_pack(
             kind = "tree" if (source / path).is_dir() else "blob"
             source_url = f"{repo_url}/{kind}/{full_sha}/{path}"
 
+        translation = expert_zh.get(entry["id"]) or {}
+        declarations = _extract_unit_declarations(
+            source, chemlib, repo, path, repo_url, full_sha
+        )
         units.append(
             {
                 "id": entry["id"],
                 "title": entry.get("title", ""),
-                "title_zh": entry.get("title_zh") or entry.get("title", ""),
+                "title_zh": (
+                    _zh_text(translation, "title_zh")
+                    or entry_titles_zh.get(entry["id"])
+                    or entry.get("title", "")
+                ),
                 "repo": repo,
                 "domain": entry.get("domain", ""),
+                "is_infra": _is_infra_unit(entry["id"], entry.get("domain", "")),
                 "path": path,
                 "module": module,
                 "tier": tier,
                 "tier_reasons": tier_reasons,
+                "tier_reasons_zh": [
+                    _tier_reason_zh(reason, domain_zh) for reason in tier_reasons
+                ],
                 "fan_in": fan_in,
                 "theorems": int(entry.get("theorems") or 0),
                 "depth": entry.get("derivation_depth"),
                 "verdict": verdict,
                 "caveats": _merge_caveats(entry),
+                "caveats_zh": _zh_list(translation, "caveats_zh"),
                 "audited_commit": audit.get("audited_commit"),
                 "primary_theorem": entry.get("primary_theorem"),
                 "declarations": _short_declarations(entry),
                 "doc_summary": _extract_doc_summary(lean_text),
+                "doc_summary_zh": _zh_text(translation, "doc_summary_zh"),
                 "model_assumptions": _extract_model_assumptions(lean_text),
+                "model_assumptions_zh": _zh_list(translation, "model_assumptions_zh"),
                 "premise_structures": premise_structures,
+                "key_formulas": _unit_key_formulas(formulas.get(entry["id"]), declarations),
                 "source_url": source_url,
                 "blueprint_url": _BLUEPRINT_URLS[repo],
                 "docgen_url": _module_docgen_url(repo, module),
@@ -875,6 +1321,7 @@ def build_expert_review_pack(
                 "expert_status": target.get("status") if target else None,
                 "expert_priority": target.get("priority_tier") if target else None,
                 "expert_rationale": target.get("selection_rationale") if target else None,
+                "expert_rationale_zh": _zh_text(translation, "expert_rationale_zh"),
             }
         )
 
@@ -902,28 +1349,41 @@ def build_expert_review_pack(
                 if spec["id"] == "INFRA-CHEMLIB-Premises"
                 else []
             )
+            translation = expert_zh.get(spec["id"]) or {}
+            declarations = _extract_unit_declarations(
+                source, chemlib, "chemlib", spec["path"], chemlib_repo_url, chemlib_full_sha
+            )
             units.append(
                 {
                     "id": spec["id"],
                     "title": spec["title"],
-                    "title_zh": spec["title_zh"],
+                    "title_zh": _zh_text(translation, "title_zh") or spec["title_zh"],
                     "repo": "chemlib",
                     "domain": spec["domain"],
+                    "is_infra": _is_infra_unit(spec["id"], spec["domain"]),
                     "path": spec["path"],
                     "module": module,
                     "tier": "T0",
                     "tier_reasons": list(spec["tier_reasons"]),
+                    "tier_reasons_zh": [
+                        _tier_reason_zh(reason, domain_zh)
+                        for reason in spec["tier_reasons"]
+                    ],
                     "fan_in": _entry_fan_in([module], fan_in_map),
                     "theorems": spec["theorems"],
                     "depth": None,
                     "verdict": spec["verdict"],
                     "caveats": list(spec["caveats"]),
+                    "caveats_zh": _zh_list(translation, "caveats_zh"),
                     "audited_commit": spec["audited_commit"],
                     "primary_theorem": spec["primary_theorem"],
                     "declarations": list(spec["declarations"]),
                     "doc_summary": _extract_doc_summary(lean_text),
+                    "doc_summary_zh": _zh_text(translation, "doc_summary_zh"),
                     "model_assumptions": _extract_model_assumptions(lean_text),
+                    "model_assumptions_zh": _zh_list(translation, "model_assumptions_zh"),
                     "premise_structures": premise_structures,
+                    "key_formulas": _unit_key_formulas(formulas.get(spec["id"]), declarations),
                     "source_url": source_url,
                     "blueprint_url": _BLUEPRINT_URLS["chemlib"],
                     "docgen_url": _module_docgen_url("chemlib", module),
@@ -932,11 +1392,15 @@ def build_expert_review_pack(
                     "expert_status": None,
                     "expert_priority": None,
                     "expert_rationale": None,
+                    "expert_rationale_zh": _zh_text(translation, "expert_rationale_zh"),
                 }
             )
 
     tier_order = {"T0": 0, "T1": 1, "T2": 2, "T3": 3}
-    units.sort(key=lambda u: (tier_order[u["tier"]], -u["fan_in"], u["id"]))
+    # Chemistry units come ahead of compiler/meta infrastructure tools within
+    # each tier, so chemists never land on a simplification-attribute module
+    # as the first card. Tier memberships are unchanged.
+    units.sort(key=lambda u: (tier_order[u["tier"]], bool(u.get("is_infra")), -u["fan_in"], u["id"]))
 
     by_tier = Counter(u["tier"] for u in units)
     by_domain = Counter(u["domain"] for u in units)
@@ -952,14 +1416,21 @@ def build_expert_review_pack(
             {
                 "name": name,
                 "label": domain.get("label", name),
-                "label_zh": domain.get("label_zh", name),
+                "label_zh": _domain_label_zh(name, domain.get("label_zh")),
                 "count": by_domain.get(name, 0),
             }
         )
     known = {d["name"] for d in domains}
     for name in sorted(by_domain):
         if name not in known:
-            domains.append({"name": name, "label": name, "label_zh": name, "count": by_domain[name]})
+            domains.append(
+                {
+                    "name": name,
+                    "label": name,
+                    "label_zh": _domain_label_zh(name),
+                    "count": by_domain[name],
+                }
+            )
 
     summary = {
         "total_units": len(units),
