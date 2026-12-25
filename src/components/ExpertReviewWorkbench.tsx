@@ -27,6 +27,24 @@ type KeyFormula = {
   lean_url: string
 }
 
+type SymbolItem = {
+  sym: string
+  zh?: string
+  en?: string
+}
+
+type ChemistBrief = {
+  one_liner_zh?: string
+  one_liner_en?: string
+  symbols?: SymbolItem[]
+  assumptions_zh?: string[]
+  assumptions_en?: string[]
+  limitations_zh?: string[]
+  limitations_en?: string[]
+  review_questions_zh?: string[]
+  review_questions_en?: string[]
+}
+
 type Unit = {
   id: string
   title: string
@@ -34,6 +52,7 @@ type Unit = {
   repo: "chemlib" | "formalchem" | string
   domain: string
   is_infra?: boolean
+  is_foundational_math?: boolean
   path: string
   module: string
   tier: Tier
@@ -63,6 +82,7 @@ type Unit = {
   expert_priority: string | null
   expert_rationale: string | null
   expert_rationale_zh?: string | null
+  chemist_brief?: ChemistBrief | null
 }
 
 type TierMeta = {
@@ -213,7 +233,7 @@ const COPY = {
     prev: "Previous",
     next: "Next",
     empty: "No topics match these filters.",
-    badgeFormulas: "{n} key formulas",
+    badgeFormulas: "{n} formulas",
     badgeTheorems: "{n} theorems",
     startBtn: "Start review",
     continueBtn: "Continue review",
@@ -232,13 +252,13 @@ const COPY = {
     kindTheorem: "theorem",
     summaryTitle: "📖 Topic summary",
     noneRecorded: "None recorded.",
-    assumptionsTitle: "📋 Key assumptions & applicability",
+    assumptionsTitle: "Assumptions and simplifications this model relies on",
     assumptionsPrompt:
       "Please check: do these assumptions make chemical sense, and is any key condition missing?",
-    caveatsTitle: "⚠️ Recorded limitations & boundaries",
+    caveatsTitle: "Explicitly excluded effects / known limitations",
     caveatsPrompt: "Please check: are these limitations accurate and complete, and is any boundary missing?",
     caveatsNone: "No limitations recorded.",
-    auditFormTitle: "✅ Your chemistry review",
+    auditFormTitle: "⑤ What to check on this topic + your review",
     check1: "The physical quantities, constants and units in the formulas follow chemistry conventions.",
     check2: "The premises and applicability conditions omit no key restriction.",
     check3: "The conclusions match physical chemistry facts without overclaiming.",
@@ -270,7 +290,7 @@ const COPY = {
     olderCommitBadge: "Reviewed on older commit {commit}",
     englishDetails: "English original",
     englishOriginal: "Original English text",
-    techDetails: "Technical details & full source (chemists can skip)",
+    techDetails: "Technical details, raw AI audit record & Lean source (chemists can skip)",
     techId: "ID",
     techRepo: "Repository",
     techPath: "Source path",
@@ -302,6 +322,49 @@ const COPY = {
     aboutModule: "Topic summary",
     modelAssumptions: "Key assumptions & applicability",
     tierRationale: "Why this batch",
+    foundMathTag: "Maths & dimensional foundation",
+    sectionOneLiner: "① In one sentence",
+    sectionSymbols: "② Symbols and physical quantities",
+    symbolColumnSym: "Symbol",
+    symbolColumnMeaning: "Meaning",
+    sectionFormulas: "③ Core mathematical formulas",
+    sectionFormulasSub:
+      "Formulas are labelled “model definition” or “proved theorem”; check both the chemistry and the plain-language wording.",
+    groupModel: "Starting point: model definitions",
+    groupProved: "Core conclusions derived by the machine (proved theorems)",
+    badgeProved: "Proved theorem",
+    badgeModelDef: "Model definition",
+    badgeFoundation: "Foundation",
+    rawCodeToggle: "Verify raw Lean code ▾",
+    expandAllSources: "Expand all raw Lean code",
+    collapseAllSources: "Collapse all raw Lean code",
+    sectionAssumptions: "④ Assumptions vs known limitations",
+    sectionQuestionsLead: "This topic — please help us confirm:",
+    sectionQuestionsTitle: "⑤ What to check on this topic + your review",
+    fallbackQ1: "Do the quantities, symbols, signs and units in the formula follow textbook conventions in this field?",
+    fallbackQ2: "Do the assumptions on the left omit a key condition, or state too broad a scope?",
+    fallbackQ3: "Are the known limitations on the right accurate and complete?",
+    verdictFaithfulRubric:
+      "Formula, symbols, assumptions and stated limitations all match chemical fact; textbook idealisations listed under known limitations are fine.",
+    verdictCaveatsRubric:
+      "Core formula is right, but a key restriction is missing — add one line in the notes.",
+    verdictNeedsRevisionRubric:
+      "A substantive error in the formula, symbols, signs or chemical concept.",
+    verdictAbstainRubric: "Not a field I know well — skip it.",
+    verdictFaithfulShort: "Accurate",
+    verdictCaveatsShort: "Basically correct; note limitations",
+    verdictNeedsRevisionShort: "Needs revision",
+    verdictAbstainShort: "Outside my expertise / no opinion",
+    rawAuditTitle: "AI pre-check raw copy (Chinese originals)",
+    rawSummary: "Original summary",
+    rawAssumptions: "Original assumptions",
+    rawCaveats: "Original limitations",
+    rawQuestions: "Suggested review questions",
+    englishBriefOneLiner: "English one-liner",
+    englishAssumptions: "English assumptions",
+    englishLimitations: "English limitations",
+    englishQuestions: "English review questions",
+    oneLinerNote: "What this topic models and proves:",
   },
   zh: {
     loading: "正在加载专家审稿数据包…",
@@ -369,7 +432,7 @@ const COPY = {
     prev: "上一页",
     next: "下一页",
     empty: "没有符合当前筛选条件的专题。",
-    badgeFormulas: "{n} 条核心公式",
+    badgeFormulas: "{n} 条公式",
     badgeTheorems: "{n} 条定理",
     startBtn: "开始审阅",
     continueBtn: "继续审阅",
@@ -387,19 +450,19 @@ const COPY = {
     kindTheorem: "定理",
     summaryTitle: "📖 本专题概述",
     noneRecorded: "文档中未记录。",
-    assumptionsTitle: "📋 核心假设与适用条件",
+    assumptionsTitle: "本模型依赖的前提与简化",
     assumptionsPrompt: "请核对：这些假设是否符合化学常理，有无遗漏关键限制条件？",
-    caveatsTitle: "⚠️ 目前已记录的局限与边界",
+    caveatsTitle: "明确排除的效应 / 已知局限",
     caveatsPrompt: "请核对：下列局限是否准确客观，是否还缺少重要边界？",
     caveatsNone: "未记录适用边界。",
-    auditFormTitle: "✅ 您的化学审阅",
+    auditFormTitle: "⑤ 本条请重点把关 + 您的审阅意见",
     check1: "公式里的物理量定义、常数与单位符合化学规范",
     check2: "前提假设与适用条件没有遗漏关键限制",
     check3: "推导结论符合物理化学事实，没有夸大适用范围",
     check4: "“目前已记录的局限”准确客观（或已在下方备注补充）",
     verdictLabel: "您的判断",
     verdictFaithful: "准确无误",
-    verdictCaveats: "基本正确，需注明局限",
+    verdictCaveats: "基本正确，需补充局限",
     verdictNeedsRevision: "有问题，需要修改",
     verdictAbstain: "超出专长 / 暂不表态",
     notesLabel: "备注（可写补充条件、文献依据、符号 / 单位意见）",
@@ -422,7 +485,7 @@ const COPY = {
     olderCommitBadge: "审阅于旧提交 {commit}",
     englishDetails: "对照英文原文",
     englishOriginal: "英文原文对照",
-    techDetails: "技术细节与完整源码（化学专家可忽略）",
+    techDetails: "技术详情、AI 原始审计记录与 Lean 源码（化学专家可忽略）",
     techId: "编号",
     techRepo: "来源仓库",
     techPath: "源码路径",
@@ -454,6 +517,46 @@ const COPY = {
     aboutModule: "本专题概述",
     modelAssumptions: "核心假设与适用条件",
     tierRationale: "入选本批原因",
+    foundMathTag: "数学与量纲基础",
+    sectionOneLiner: "① 一句话看懂本专题",
+    sectionSymbols: "② 符号与物理量说明",
+    symbolColumnSym: "符号",
+    symbolColumnMeaning: "物理量含义",
+    sectionFormulas: "③ 核心数学公式",
+    sectionFormulasSub: "公式按「模型定义」与「已证结论」分开标注；请同时核对化学含义与中文说明是否准确。",
+    groupModel: "模型出发点（定义）",
+    groupProved: "机器推导出的核心结论（已证定理）",
+    badgeProved: "已证结论",
+    badgeModelDef: "模型定义",
+    badgeFoundation: "基础定义",
+    rawCodeToggle: "核对程序原式 ▾",
+    expandAllSources: "展开全部程序原式",
+    collapseAllSources: "收起全部程序原式",
+    sectionAssumptions: "④ 前提假设 vs 已知局限",
+    sectionQuestionsLead: "本条请重点帮我们确认：",
+    sectionQuestionsTitle: "⑤ 本条请重点把关 + 您的审阅意见",
+    fallbackQ1: "公式中的物理量、符号、正负号与单位是否符合本领域的教材惯例？",
+    fallbackQ2: "左侧列出的前提与简化是否遗漏了关键适用条件，或把适用范围写得过宽？",
+    fallbackQ3: "右侧列出的已知局限是否准确、完整？",
+    verdictFaithfulRubric:
+      "公式、符号、前提与已知局限均符合化学事实（教科书常见理想化简化，只要已在“已知局限”写明，直接选此项）。",
+    verdictCaveatsRubric: "核心公式没问题，但前提或局限漏了关键限制，在备注补一句即可。",
+    verdictNeedsRevisionRubric: "公式、符号、正负号或化学概念存在实质错误。",
+    verdictAbstainRubric: "非本人熟悉领域，直接跳过。",
+    verdictFaithfulShort: "准确无误",
+    verdictCaveatsShort: "基本正确，需补充局限",
+    verdictNeedsRevisionShort: "有问题，需要修改",
+    verdictAbstainShort: "超出专长 / 暂不表态",
+    rawAuditTitle: "AI 原始审计记录（中文原文）",
+    rawSummary: "原始概述",
+    rawAssumptions: "原始假设",
+    rawCaveats: "原始局限",
+    rawQuestions: "建议重点确认的问题",
+    englishBriefOneLiner: "英文一句话概述",
+    englishAssumptions: "英文前提假设",
+    englishLimitations: "英文已知局限",
+    englishQuestions: "英文重点问题",
+    oneLinerNote: "本专题建了什么模型、证明了什么结论：",
   },
 } as const
 
@@ -634,6 +737,133 @@ function unitExpertRationale(unit: Unit, lang: Lang): string | null {
 
 function unitKeyFormulas(unit: Unit): KeyFormula[] {
   return unit.key_formulas ?? []
+}
+
+function unitBrief(unit: Unit): ChemistBrief | null {
+  const brief = unit.chemist_brief
+  return brief && typeof brief === "object" ? brief : null
+}
+
+function cleanBriefList(value: unknown): string[] {
+  if (!Array.isArray(value)) return []
+  return value
+    .filter((item): item is string => typeof item === "string" && item.trim().length > 0)
+    .map((item) => item.trim())
+}
+
+function briefText(value: unknown): string {
+  return typeof value === "string" ? value.trim() : ""
+}
+
+function unitOneLiner(unit: Unit, lang: Lang): string {
+  const brief = unitBrief(unit)
+  const fromBrief = briefText(lang === "zh" ? brief?.one_liner_zh : brief?.one_liner_en)
+  if (fromBrief) return fromBrief
+  return unitDocSummary(unit, lang)
+}
+
+function normalizeForDedup(text: string): string {
+  return text
+    .replace(/^[^—]*—+/, "")
+    .replace(/[\s，。；、：:,.;()（）"]/g, "")
+    .toLowerCase()
+}
+
+function unitBriefSymbols(unit: Unit, lang: Lang): { sym: string; meaning: string }[] {
+  const brief = unitBrief(unit)
+  const raw = brief?.symbols
+  if (!Array.isArray(raw)) return []
+  const out: { sym: string; meaning: string }[] = []
+  for (const item of raw) {
+    if (!item || typeof item !== "object") continue
+    const sym = typeof item.sym === "string" ? item.sym.trim() : ""
+    if (!sym) continue
+    const zh = typeof item.zh === "string" ? item.zh.trim() : ""
+    const en = typeof item.en === "string" ? item.en.trim() : ""
+    const meaning = lang === "zh" ? zh || en : en || zh
+    out.push({ sym, meaning })
+  }
+  return out
+}
+
+function unitBriefAssumptions(unit: Unit, lang: Lang): string[] {
+  const brief = unitBrief(unit)
+  const fromBrief = cleanBriefList(lang === "zh" ? brief?.assumptions_zh : brief?.assumptions_en)
+  const list = fromBrief.length ? fromBrief : unitModelAssumptions(unit, lang)
+  // Never repeat the overview paragraph inside the assumptions panel.
+  const overview = normalizeForDedup(unitOneLiner(unit, lang))
+  const seen = new Set<string>()
+  const out: string[] = []
+  for (const item of list) {
+    const norm = normalizeForDedup(item)
+    if (!norm || seen.has(norm)) continue
+    if (norm.length > 12 && overview && (overview === norm || overview.includes(norm))) continue
+    seen.add(norm)
+    out.push(item)
+  }
+  return out
+}
+
+function unitBriefLimitations(unit: Unit, lang: Lang): string[] {
+  const brief = unitBrief(unit)
+  const fromBrief = cleanBriefList(lang === "zh" ? brief?.limitations_zh : brief?.limitations_en)
+  return fromBrief.length ? fromBrief : unitCaveats(unit, lang)
+}
+
+function unitBriefQuestions(unit: Unit, lang: Lang, c: Copy): string[] {
+  const brief = unitBrief(unit)
+  const fromBrief = cleanBriefList(
+    lang === "zh" ? brief?.review_questions_zh : brief?.review_questions_en,
+  )
+  if (fromBrief.length) return fromBrief
+  return [c.fallbackQ1, c.fallbackQ2, c.fallbackQ3]
+}
+
+function formulaIsTheorem(formula: KeyFormula): boolean {
+  return formula.kind === "theorem" || formula.kind === "lemma"
+}
+
+function formulaKindLabel(formula: KeyFormula, c: Copy): string {
+  if (formulaIsTheorem(formula)) return c.badgeProved
+  if (formula.kind === "def" || formula.kind === "abbrev") return c.badgeModelDef
+  return c.badgeFoundation
+}
+
+function formulaKindClass(formula: KeyFormula): string {
+  if (formulaIsTheorem(formula)) return "theorem"
+  if (formula.kind === "def" || formula.kind === "abbrev") return "def"
+  return "foundation"
+}
+
+function formulaSourceKey(unitId: string, index: number, formula: KeyFormula): string {
+  return `${unitId}:${index}:${formula.decl}`
+}
+
+function renderInlineFormulaHtml(latex: string): string {
+  if (!latex) return ""
+  try {
+    return katex.renderToString(latex, {
+      displayMode: false,
+      throwOnError: false,
+      strict: "ignore",
+      trust: false,
+    })
+  } catch {
+    return ""
+  }
+}
+
+function verdictRubricText(c: Copy, verdict: ExpertVerdict): string {
+  switch (verdict) {
+    case "verified_faithful":
+      return c.verdictFaithfulRubric
+    case "verified_with_caveats":
+      return c.verdictCaveatsRubric
+    case "needs_revision":
+      return c.verdictNeedsRevisionRubric
+    case "abstain":
+      return c.verdictAbstainRubric
+  }
 }
 
 function formulaLabel(formula: KeyFormula, lang: Lang): string {
@@ -1058,6 +1288,8 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
   const [page, setPage] = useState(1)
   const [expanded, setExpanded] = useState<string | null>(null)
   const [autoExpand, setAutoExpand] = useState(false)
+  const [openSources, setOpenSources] = useState<Record<string, boolean>>({})
+  const initialExpandDone = useRef(false)
 
   const [records, setRecords] = useState<Record<string, ReviewRecord>>({})
   const [profile, setProfile] = useState<Profile>(emptyProfile())
@@ -1283,6 +1515,16 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
     }
     window.requestAnimationFrame(() => attempt(3))
   }, [])
+
+  // On first load, open the first matching card so chemists land on a full,
+  // readable card instead of a list of closed titles.
+  useEffect(() => {
+    if (loadState !== "ready" || initialExpandDone.current) return
+    initialExpandDone.current = true
+    if (expanded === null && filtered.length > 0) {
+      setExpanded(filtered[0].id)
+    }
+  }, [loadState, expanded, filtered])
 
   // After picking a discipline, immediately open the first matching card.
   useEffect(() => {
@@ -1913,13 +2155,95 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
             const olderCommit = isOlderCommit(record, unit)
             const issueLink = isOpen ? buildIssueLink(unit, record, profile, pack, lang) : null
             const reasons = unitTierReasons(unit, lang)
-            const summary = unitDocSummary(unit, lang)
-            const assumptions = unitModelAssumptions(unit, lang)
-            const caveats = unitCaveats(unit, lang)
+            const oneLiner = unitOneLiner(unit, lang)
+            const symbols = unitBriefSymbols(unit, lang)
+            const assumptions = unitBriefAssumptions(unit, lang)
+            const limitations = unitBriefLimitations(unit, lang)
+            const questions = unitBriefQuestions(unit, lang, c)
             const rationale = unitExpertRationale(unit, lang)
             const formulas = unitKeyFormulas(unit)
             const hasLatex = formulas.some((f) => Boolean(f.latex))
-            const summaryPreview = summary
+            const brief = unitBrief(unit)
+            const sourceKeys = formulas.flatMap((formula, index) =>
+              formula.lean_code ? [formulaSourceKey(unit.id, index, formula)] : [],
+            )
+            const allSourcesOpen =
+              sourceKeys.length > 0 && sourceKeys.every((key) => Boolean(openSources[key]))
+            const toggleAllSources = (open: boolean) => {
+              setOpenSources((prev) => {
+                const next = { ...prev }
+                for (const key of sourceKeys) next[key] = open
+                return next
+              })
+            }
+            const modelEntries = formulas
+              .map((formula, index) => ({ formula, index }))
+              .filter((entry) => !formulaIsTheorem(entry.formula))
+            const theoremEntries = formulas
+              .map((formula, index) => ({ formula, index }))
+              .filter((entry) => formulaIsTheorem(entry.formula))
+            const hasBothGroups = modelEntries.length > 0 && theoremEntries.length > 0
+            const renderFormulaCard = (formula: KeyFormula, index: number) => {
+              const label = formulaLabel(formula, lang)
+              const conditions = formulaConditions(formula, lang)
+              const html = formula.latex ? renderFormulaHtml(formula.latex) : ""
+              const sourceKey = formulaSourceKey(unit.id, index, formula)
+              return (
+                <div key={`${formula.decl}-${index}`} className="er-formula-card">
+                  <div className="er-formula-head">
+                    <span className={`er-formula-badge er-formula-badge-${formulaKindClass(formula)}`}>
+                      {formulaKindLabel(formula, c)}
+                    </span>
+                    <div className="er-formula-title">{label || formula.decl}</div>
+                  </div>
+                  {conditions && <p className="er-formula-cond">{conditions}</p>}
+                  {html && (
+                    <div
+                      className="formula-box"
+                      // KaTeX output for our own translation strings (trust: false).
+                      dangerouslySetInnerHTML={{ __html: html }}
+                    />
+                  )}
+                  {formula.lean_code && (
+                    <details
+                      className="er-formula-source"
+                      open={Boolean(openSources[sourceKey])}
+                      onToggle={(event) => {
+                        const nextOpen = event.currentTarget.open
+                        setOpenSources((prev) => {
+                          if (Boolean(prev[sourceKey]) === nextOpen) return prev
+                          return { ...prev, [sourceKey]: nextOpen }
+                        })
+                      }}
+                    >
+                      <summary>{c.rawCodeToggle}</summary>
+                      <div className="er-lean-block">
+                        <div className="er-lean-label">{c.leanBlockLabel}</div>
+                        <pre className="er-lean-code">
+                          <code>{formula.lean_code}</code>
+                        </pre>
+                        <div className="er-lean-foot">
+                          {formula.lean_file && (
+                            <span className="er-lean-file">{formula.lean_file}</span>
+                          )}
+                          {formula.lean_url && (
+                            <a
+                              href={formula.lean_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              {fill(c.sourceLineLink, {
+                                n: formula.lean_line ?? "—",
+                              })}
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </details>
+                  )}
+                </div>
+              )
+            }
             return (
               <article
                 key={unit.id}
@@ -1935,7 +2259,9 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
                         {tierShortLabel(c, unit.tier)}
                       </span>
                       <span className="badge">{fill(c.badgeFormulas, { n: formulas.length })}</span>
-                      <span className="badge">{fill(c.badgeTheorems, { n: unit.theorems })}</span>
+                      {unit.is_foundational_math && (
+                        <span className="er-found-tag">{c.foundMathTag}</span>
+                      )}
                       {olderCommit && (
                         <span className="badge badge-amber">
                           {fill(c.olderCommitBadge, { commit: shortCommit(record?.reviewed_commit) })}
@@ -1943,9 +2269,7 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
                       )}
                       <span className={localClass}>{localLabel}</span>
                     </div>
-                    {!isOpen && summaryPreview && (
-                      <p className="er-card-preview">{summaryPreview}</p>
-                    )}
+                    {!isOpen && oneLiner && <p className="er-card-preview">{oneLiner}</p>}
                   </div>
                   <div className="er-card-summary-actions">
                     <button
@@ -1962,116 +2286,126 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
 
                 {isOpen && (
                   <div className="er-detail" id={`er-detail-${unit.id}`}>
-                    {/* 1. Formulas first */}
-                    <section className="er-formulas" aria-label={c.formulasTitle}>
-                      <h4 className="er-section-heading">{c.formulasTitle}</h4>
-                      <p className="er-formulas-trust">{c.formulasTrust}</p>
+                    {/* 1. One-sentence summary */}
+                    <section className="er-block">
+                      <h4 className="er-section-heading">{c.sectionOneLiner}</h4>
+                      <div className="er-oneliner">
+                        <span className="er-oneliner-note">{c.oneLinerNote}</span>
+                        {oneLiner ? (
+                          <p>{oneLiner}</p>
+                        ) : (
+                          <p className="small muted">{c.noneRecorded}</p>
+                        )}
+                      </div>
+                    </section>
+
+                    {/* 2. Symbols and physical quantities */}
+                    {symbols.length > 0 && (
+                      <section className="er-block" aria-label={c.sectionSymbols}>
+                        <h4 className="er-section-heading">{c.sectionSymbols}</h4>
+                        <div className="er-symbol-grid">
+                          {symbols.map((item, index) => {
+                            const symHtml = renderInlineFormulaHtml(item.sym)
+                            return (
+                              <div className="er-symbol-chip" key={`${item.sym}-${index}`}>
+                                <span className="er-symbol-sym">
+                                  {symHtml ? (
+                                    <span
+                                      // KaTeX output for our own symbol strings (trust: false).
+                                      dangerouslySetInnerHTML={{ __html: symHtml }}
+                                    />
+                                  ) : (
+                                    <code>{item.sym}</code>
+                                  )}
+                                </span>
+                                <span className="er-symbol-meaning">{item.meaning}</span>
+                              </div>
+                            )
+                          })}
+                        </div>
+                      </section>
+                    )}
+
+                    {/* 3. Core formulas: model definitions vs proved theorems */}
+                    <section className="er-formulas" aria-label={c.sectionFormulas}>
+                      <div className="er-section-head-row">
+                        <h4 className="er-section-heading">{c.sectionFormulas}</h4>
+                        {sourceKeys.length > 0 && (
+                          <button
+                            type="button"
+                            className="btn btn-sm er-formula-toggle"
+                            onClick={() => toggleAllSources(!allSourcesOpen)}
+                          >
+                            {allSourcesOpen ? c.collapseAllSources : c.expandAllSources}
+                          </button>
+                        )}
+                      </div>
+                      <p className="er-formulas-trust">{c.sectionFormulasSub}</p>
                       {!hasLatex && formulas.length > 0 && (
                         <p className="small muted">{c.formulaFallbackNote}</p>
                       )}
                       {formulas.length === 0 ? (
                         <p className="small muted">{c.noneRecorded}</p>
+                      ) : hasBothGroups ? (
+                        <div className="er-formula-groups">
+                          <div className="er-formula-group">
+                            <h5 className="er-formula-group-title er-formula-group-model">{c.groupModel}</h5>
+                            <div className="er-formula-list">
+                              {modelEntries.map(({ formula, index }) =>
+                                renderFormulaCard(formula, index),
+                              )}
+                            </div>
+                          </div>
+                          <div className="er-formula-group">
+                            <h5 className="er-formula-group-title er-formula-group-proved">{c.groupProved}</h5>
+                            <div className="er-formula-list">
+                              {theoremEntries.map(({ formula, index }) =>
+                                renderFormulaCard(formula, index),
+                              )}
+                            </div>
+                          </div>
+                        </div>
                       ) : (
                         <div className="er-formula-list">
-                          {formulas.map((formula, index) => {
-                            const label = formulaLabel(formula, lang)
-                            const conditions = formulaConditions(formula, lang)
-                            const html = formula.latex ? renderFormulaHtml(formula.latex) : ""
-                            const kindLabel =
-                              formula.kind === "theorem" || formula.kind === "lemma"
-                                ? c.kindTheorem
-                                : formula.kind === "def" || formula.kind === "abbrev"
-                                  ? c.kindDef
-                                  : formula.kind
-                            return (
-                              <div key={`${formula.decl}-${index}`} className="er-formula-card">
-                                <div className="er-formula-head">
-                                  <div className="er-formula-title">{label || formula.decl}</div>
-                                  <div className="er-formula-meta">
-                                    <code>{formula.decl}</code>
-                                    {kindLabel && <span className="er-formula-kind">{kindLabel}</span>}
-                                  </div>
-                                </div>
-                                {conditions && <p className="er-formula-cond">{conditions}</p>}
-                                {html && (
-                                  <div
-                                    className="formula-box"
-                                    // KaTeX output for our own translation strings (trust: false).
-                                    dangerouslySetInnerHTML={{ __html: html }}
-                                  />
-                                )}
-                                {formula.lean_code && (
-                                  <div className="er-lean-block">
-                                    <div className="er-lean-label">{c.leanBlockLabel}</div>
-                                    <pre className="er-lean-code">
-                                      <code>{formula.lean_code}</code>
-                                    </pre>
-                                    <div className="er-lean-foot">
-                                      {formula.lean_file && (
-                                        <span className="er-lean-file">{formula.lean_file}</span>
-                                      )}
-                                      {formula.lean_url && (
-                                        <a
-                                          href={formula.lean_url}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                        >
-                                          {fill(c.sourceLineLink, {
-                                            n: formula.lean_line ?? "—",
-                                          })}
-                                        </a>
-                                      )}
-                                    </div>
-                                  </div>
-                                )}
-                              </div>
-                            )
-                          })}
+                          {[...modelEntries, ...theoremEntries].map(({ formula, index }) =>
+                            renderFormulaCard(formula, index),
+                          )}
                         </div>
                       )}
                     </section>
 
-                    {/* 2. Summary */}
-                    <section className="er-block">
-                      <h4 className="er-section-heading">{c.summaryTitle}</h4>
-                      {summary ? (
-                        <p className="er-doc-summary">{summary}</p>
-                      ) : (
-                        <p className="small muted">{c.noneRecorded}</p>
-                      )}
+                    {/* 4. Assumptions vs known limitations */}
+                    <section className="er-block" aria-label={c.sectionAssumptions}>
+                      <h4 className="er-section-heading">{c.sectionAssumptions}</h4>
+                      <div className="er-assumption-grid">
+                        <div className="er-panel er-panel-assumptions">
+                          <h5 className="er-panel-title">{c.assumptionsTitle}</h5>
+                          {assumptions.length ? (
+                            <ul className="er-bullet-list">
+                              {assumptions.map((item, index) => (
+                                <li key={index}>{item}</li>
+                              ))}
+                            </ul>
+                          ) : (
+                            <p className="small muted">{c.noneRecorded}</p>
+                          )}
+                        </div>
+                        <div className="er-panel er-panel-limitations">
+                          <h5 className="er-panel-title">{c.caveatsTitle}</h5>
+                          {limitations.length ? (
+                            <ul className="er-caveat-list">
+                              {limitations.map((item, index) => (
+                                <li key={index}>{item}</li>
+                              ))}
+                            </ul>
+                          ) : (
+                            <p className="small muted">{c.caveatsNone}</p>
+                          )}
+                        </div>
+                      </div>
                     </section>
 
-                    {/* 3. Assumptions */}
-                    <section className="er-block">
-                      <h4 className="er-section-heading">{c.assumptionsTitle}</h4>
-                      <p className="er-check-prompt">{c.assumptionsPrompt}</p>
-                      {assumptions.length ? (
-                        <ul className="er-bullet-list">
-                          {assumptions.map((item, index) => (
-                            <li key={index}>{item}</li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <p className="small muted">{c.noneRecorded}</p>
-                      )}
-                    </section>
-
-                    {/* 4. Caveats */}
-                    <section className="er-block">
-                      <h4 className="er-section-heading">{c.caveatsTitle}</h4>
-                      <p className="er-check-prompt">{c.caveatsPrompt}</p>
-                      {caveats.length ? (
-                        <ul className="er-caveat-list">
-                          {caveats.map((item, index) => (
-                            <li key={index}>{item}</li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <p className="small muted">{c.caveatsNone}</p>
-                      )}
-                    </section>
-
-                    {/* 5. Your chemistry review */}
+                    {/* 5. What to check + your chemistry review */}
                     <form
                       className="er-audit-form"
                       onSubmit={(event) => event.preventDefault()}
@@ -2093,6 +2427,14 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
                           )}
                         </div>
                       )}
+                      <div className="er-questions" role="note">
+                        <div className="er-questions-lead">{c.sectionQuestionsLead}</div>
+                        <ol className="er-questions-list">
+                          {questions.map((question, index) => (
+                            <li key={index}>{question}</li>
+                          ))}
+                        </ol>
+                      </div>
                       <div className="er-checklist">
                         {(
                           [
@@ -2134,7 +2476,10 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
                                 checked={record?.verdict === option}
                                 onChange={() => updateReview(unit, { verdict: option })}
                               />
-                              <span>{verdictLabel(c, option)}</span>
+                              <span className="er-verdict-text">
+                                <span className="er-verdict-name">{verdictLabel(c, option)}</span>
+                                <span className="er-verdict-rubric">{verdictRubricText(c, option)}</span>
+                              </span>
                             </label>
                           ))}
                         </div>
@@ -2231,10 +2576,26 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
                               <p className="er-doc-summary">{unit.title}</p>
                             </div>
                           )}
+                          {briefText(brief?.one_liner_en) && (
+                            <div className="er-kv">
+                              <span className="mono-label">{c.englishBriefOneLiner}</span>
+                              <p className="er-doc-summary">{briefText(brief?.one_liner_en)}</p>
+                            </div>
+                          )}
                           {unit.doc_summary && (
                             <div className="er-kv">
                               <span className="mono-label">{c.aboutModule}</span>
                               <p className="er-doc-summary">{unit.doc_summary}</p>
+                            </div>
+                          )}
+                          {cleanBriefList(brief?.assumptions_en).length > 0 && (
+                            <div className="er-kv">
+                              <span className="mono-label">{c.englishAssumptions}</span>
+                              <ul className="er-bullet-list">
+                                {cleanBriefList(brief?.assumptions_en).map((item, index) => (
+                                  <li key={index}>{item}</li>
+                                ))}
+                              </ul>
                             </div>
                           )}
                           {unit.model_assumptions.length > 0 && (
@@ -2242,6 +2603,16 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
                               <span className="mono-label">{c.modelAssumptions}</span>
                               <ul className="er-bullet-list">
                                 {unit.model_assumptions.map((item, index) => (
+                                  <li key={index}>{item}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                          {cleanBriefList(brief?.limitations_en).length > 0 && (
+                            <div className="er-kv">
+                              <span className="mono-label">{c.englishLimitations}</span>
+                              <ul className="er-caveat-list">
+                                {cleanBriefList(brief?.limitations_en).map((item, index) => (
                                   <li key={index}>{item}</li>
                                 ))}
                               </ul>
@@ -2257,6 +2628,16 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
                               </ul>
                             </div>
                           )}
+                          {cleanBriefList(brief?.review_questions_en).length > 0 && (
+                            <div className="er-kv">
+                              <span className="mono-label">{c.englishQuestions}</span>
+                              <ol className="er-bullet-list">
+                                {cleanBriefList(brief?.review_questions_en).map((item, index) => (
+                                  <li key={index}>{item}</li>
+                                ))}
+                              </ol>
+                            </div>
+                          )}
                           {unit.expert_rationale && (
                             <div className="er-kv">
                               <span className="mono-label">{c.expertRationale}</span>
@@ -2264,9 +2645,13 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
                             </div>
                           )}
                           {!unit.title &&
+                            !briefText(brief?.one_liner_en) &&
                             !unit.doc_summary &&
+                            !cleanBriefList(brief?.assumptions_en).length &&
                             !unit.model_assumptions.length &&
+                            !cleanBriefList(brief?.limitations_en).length &&
                             !unit.caveats.length &&
+                            !cleanBriefList(brief?.review_questions_en).length &&
                             !unit.expert_rationale && (
                               <p className="small muted">{c.noneRecorded}</p>
                             )}
@@ -2274,7 +2659,7 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
                       </details>
                     )}
 
-                    {/* 7. Technical details & full source */}
+                    {/* 7. Technical details, raw AI audit record & Lean source */}
                     <details className="disclosure er-tech-details">
                       <summary>{c.techDetails}</summary>
                       <div className="er-tech-body">
@@ -2329,6 +2714,40 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
                           </div>
                         )}
                         <div className="er-kv">
+                          <span className="mono-label">{c.rawAuditTitle}</span>
+                          {unit.doc_summary_zh && (
+                            <div className="er-kv">
+                              <span className="mono-label">{c.rawSummary}</span>
+                              <p className="er-doc-summary">{unit.doc_summary_zh}</p>
+                            </div>
+                          )}
+                          {unit.model_assumptions_zh && unit.model_assumptions_zh.length > 0 && (
+                            <div className="er-kv">
+                              <span className="mono-label">{c.rawAssumptions}</span>
+                              <ul className="er-bullet-list">
+                                {unit.model_assumptions_zh.map((item, index) => (
+                                  <li key={index}>{item}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                          {unit.caveats_zh && unit.caveats_zh.length > 0 && (
+                            <div className="er-kv">
+                              <span className="mono-label">{c.rawCaveats}</span>
+                              <ul className="er-caveat-list">
+                                {unit.caveats_zh.map((item, index) => (
+                                  <li key={index}>{item}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                          {!unit.doc_summary_zh &&
+                            !(unit.model_assumptions_zh && unit.model_assumptions_zh.length) &&
+                            !(unit.caveats_zh && unit.caveats_zh.length) && (
+                              <p className="small muted">{c.noneRecorded}</p>
+                            )}
+                        </div>
+                        <div className="er-kv">
                           <span className="mono-label">{c.premiseStructures}</span>
                           {unit.premise_structures.length ? (
                             <ul className="er-structure-list">
@@ -2382,6 +2801,7 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
           })}
         </div>
       )}
+
 
       {totalPages > 1 && (
         <div className="er-pagination">

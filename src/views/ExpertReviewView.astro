@@ -22,28 +22,90 @@ const nernstDisplay = katex.renderToString("E = E_0 - \\frac{RT}{nF}\\ln Q", {
   trust: false,
 })
 
-const steps = zh
+const contextCards = zh
   ? [
-      "选您的研究方向",
-      "看公式与原式，勾选判断并写意见",
-      "一键复制结果发微信/邮件，或下载报告",
+      {
+        title: "我们在建什么",
+        body: "一个“机器可验证的化学定理底座”：让未来 AI 做化学推理时，公式有据可查、不胡编、不漏前提。",
+      },
+      {
+        title: "为什么请您审",
+        body: "计算机已保证推导步骤零失误；但公式定义、正负号、适用前提和已知局限是否符合化学事实，必须由化学专家把关。",
+      },
     ]
   : [
-      "Pick your field",
-      "Read the formula and its source line, tick your judgement and comment",
-      "Copy the result for email/WeChat, or download a report",
+      {
+        title: "What we are building",
+        body: "A machine-verifiable base of chemistry theorems, so future AI reasoning can cite formulas with explicit assumptions instead of inventing them or dropping conditions.",
+      },
+      {
+        title: "Why we need you",
+        body: "The computer guarantees every derivation step; whether the definitions, signs, applicability conditions and stated limitations match chemical fact is for a chemist to judge.",
+      },
     ]
+
+const verdictRubric = zh
+  ? [
+      {
+        label: "准确无误",
+        tone: "faithful",
+        body: "公式、符号、前提与已知局限均符合化学事实。教科书常见的理想化简化，只要已在“已知局限”写明，直接选此项。",
+      },
+      {
+        label: "基本正确，需补充局限",
+        tone: "caveats",
+        body: "核心公式没问题，但前提或局限漏了关键限制，在备注补一句即可。",
+      },
+      {
+        label: "有问题，需要修改",
+        tone: "revision",
+        body: "公式、符号、正负号或化学概念存在实质错误。",
+      },
+      {
+        label: "超出专长 / 暂不表态",
+        tone: "abstain",
+        body: "非本人熟悉领域，直接跳过。",
+      },
+    ]
+  : [
+      {
+        label: "Accurate",
+        tone: "faithful",
+        body: "Formula, symbols, assumptions and stated limitations all match chemical fact. Standard textbook idealisations are fine as long as they are listed under known limitations.",
+      },
+      {
+        label: "Basically correct; note limitations",
+        tone: "caveats",
+        body: "The core formula is right, but a key restriction is missing from the assumptions or limitations — add one line in the notes.",
+      },
+      {
+        label: "Needs revision",
+        tone: "revision",
+        body: "A substantive error in the formula, symbols, signs or chemical concept.",
+      },
+      {
+        label: "Outside my expertise / no opinion",
+        tone: "abstain",
+        body: "Not a field I know well — skip it.",
+      },
+    ]
+
+const steps = zh
+  ? ["选研究方向", "看公式与前提", "勾选判断并写备注", "保存并审阅下一条"]
+  : ["Pick your field", "Read formulas & assumptions", "Tick your judgement and comment", "Save and review next"]
 
 const exampleChecks = zh
   ? [
-      "公式对不对：E = E₀ − (RT/nF)·ln Q 是否就是教材里的能斯特方程（符号、正负号、n 与 F 的位置）？",
-      "假设全不全：理想稀溶液、等温、零净电流、Q > 0——有没有漏掉关键前提？",
-      "与机器原式一致：卡片里同时给出计算机实际证明的源码原式，您可直接核对中文说明有没有转写偏差。",
+      "一句话看懂：本专题建了什么模型、证明了什么结论。",
+      "符号表与公式：公式先按「模型定义」和「机器已证结论」分开标注，符号含义与适用条件写在旁边。",
+      "前提与局限、请重点把关：左侧是模型依赖的前提，右侧是明确排除的效应；下方列出这一条请重点确认的 2–3 个化学问题。",
+      "核对程序原式（可选）：每条公式下方都可展开逐字提取的 Lean 源码原式，核对中文说明有无转写偏差。",
     ]
   : [
-      "Is the formula right: does E = E₀ − (RT/nF)·ln Q match the textbook Nernst equation (signs, n and F placement)?",
-      "Are the assumptions complete: ideal dilute solution, isothermal, zero net current, Q > 0 — is any key condition missing?",
-      "Does it match the machine-checked source: each card also shows the verbatim Lean source line, so you can check the plain-language translation against it.",
+      "One-liner: what model this topic builds and what conclusion it proves.",
+      "Symbols and formulas: formulas are labelled “model definition” vs “proved theorem”, with symbol meanings and conditions alongside.",
+      "Assumptions vs limitations, and what to check: the left panel lists assumptions, the right panel lists excluded effects, and 2–3 concrete questions follow.",
+      "Raw source line (optional): each formula can expand the verbatim Lean source to check the plain-language version.",
     ]
 ---
 
@@ -57,8 +119,8 @@ const exampleChecks = zh
   }
   description={
     zh
-      ? "607 个化学专题的数学推导已由计算机逐行核对。您无需懂编程：选熟悉的学科，直接看卡片上的数学公式与中文说明，勾选判断并写意见即可。"
-      : "The derivations of 607 chemistry topics have been machine-checked line by line. No programming needed: pick your field, read the formulas and plain-language notes, tick your judgement and comment."
+      ? "607 个化学专题的数学推导已由计算机逐行核对。您无需懂编程：选熟悉的学科，直接看卡片上的化学公式、符号、前提与已知局限，勾选判断并写意见即可。"
+      : "The derivations of 607 chemistry topics have been machine-checked line by line. No programming needed: pick your field, read the formulas, symbols, assumptions and limitations, tick your judgement and comment."
   }
   activeNav="library"
 >
@@ -72,19 +134,46 @@ const exampleChecks = zh
       </h1>
       <p class="lede">
         {zh
-          ? "这 607 个化学专题的数学推导步骤已由计算机逐行核对（不会算错或漏步），但计算机无法判断“公式定义是否符合教材与实验事实、前提假设有没有漏条件”。您无需懂编程——只需选自己熟悉的学科，直接看卡片里的数学公式与中文说明，勾选判断并写下意见即可。"
-          : "The mathematical derivations for these 607 chemistry topics have been checked line by line by computer (it cannot miscalculate or skip a step), but a computer cannot judge whether a formula matches textbooks and experimental facts, or whether the stated assumptions omit a condition. You do not need to know programming — simply pick the field you know, read the mathematical formulas and plain-language notes on each card, tick your judgement and leave comments."}
+          ? "选一个您熟悉的学科，逐条看公式、符号、前提与已知局限，选出四档结论之一即可。无需懂编程，也不必看程序代码。"
+          : "Pick a field you know, read each topic's formulas, symbols, assumptions and limitations, and choose one of four verdicts. No programming needed."}
       </p>
     </div>
   </div>
 
-  <section class="wrap er-quickstart" aria-label={zh ? "三步完成审阅" : "Three steps"}>
-    <ol class="er-steps">
+  <section class="wrap er-context" aria-label={zh ? "审阅说明与结论判据" : "Review guide and verdict rubric"}>
+    <div class="er-context-cards">
+      {
+        contextCards.map((card, index) => (
+          <div class="er-context-card">
+            <div class="er-context-label">
+              <span aria-hidden="true">{["①", "②"][index]}</span> {card.title}
+            </div>
+            <p>{card.body}</p>
+          </div>
+        ))
+      }
+    </div>
+    <div class="er-rubric">
+      <div class="er-context-label">
+        <span aria-hidden="true">③</span> {zh ? "四档结论怎么选" : "How to choose a verdict"}
+      </div>
+      <ul class="er-rubric-list">
+        {
+          verdictRubric.map((item) => (
+            <li class={`er-rubric-item er-rubric-${item.tone}`}>
+              <strong>{item.label}</strong>
+              <span>{item.body}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <ol class="er-steps er-steps-compact" aria-label={zh ? "审阅步骤" : "Review steps"}>
       {
         steps.map((step, index) => (
           <li class="er-step">
             <span class="er-step-num" aria-hidden="true">
-              {["①", "②", "③"][index]}
+              {["①", "②", "③", "④"][index]}
             </span>
             <span>{step}</span>
           </li>
@@ -97,39 +186,37 @@ const exampleChecks = zh
     <details class="er-example">
       <summary>
         {zh
-          ? "2 分钟示例：审一条具体看什么？（以能斯特方程为例）"
-          : "2-minute example: what do I actually check? (Nernst equation)"}
+          ? "2 分钟示例：展开一条卡片后看什么？（以能斯特方程为例）"
+          : "2-minute example: what does an expanded card show? (Nernst equation)"}
       </summary>
       <div class="er-example-body">
         <p class="er-example-lead">
           {zh
-            ? "以电化学里的能斯特方程为例，展开一张卡片后您会看到下面三样东西："
-            : "For the Nernst equation in electrochemistry, an expanded card shows three things:"}
+            ? "以电化学里的能斯特方程为例，展开一条卡片后您会按下面的顺序看到："
+            : "For the Nernst equation in electrochemistry, an expanded card shows, in order:"}
         </p>
         <div class="er-example-grid">
           <div class="er-example-block">
-            <div class="er-example-label">{zh ? "① 数学公式" : "① The formula"}</div>
+            <div class="er-example-label">{zh ? "① 公式（模型定义 / 已证结论）" : "① The formula (definition / proved theorem)"}</div>
             <Fragment set:html={nernstDisplay} />
             <p class="small muted">
               {zh
-                ? "旁边会写明符号含义与适用条件：理想稀溶液、等温、零净电流，R、T、n、F、Q 均为正。"
-                : "The card lists symbol meanings and conditions: ideal dilute solution, isothermal, zero net current, R, T, n, F, Q positive."}
+                ? "公式上方标明它是「模型定义」还是「机器已证结论」，旁边写清符号含义与适用条件：理想稀溶液、等温、零净电流，R、T、n、F、Q 均为正。"
+                : "Each formula is labelled “model definition” or “proved theorem”, with symbol meanings and conditions: ideal dilute solution, isothermal, zero net current, R, T, n, F, Q positive."}
             </p>
           </div>
           <div class="er-example-block">
-            <div class="er-example-label">
-              {zh ? "② 计算机实际证明的源码原式" : "② The machine-checked source line"}
-            </div>
+            <div class="er-example-label">{zh ? "② 程序原式（默认收起，需要时再展开）" : "② Raw source line (collapsed by default)"}</div>
             <pre class="er-example-code"><code>E0 - (R * T / (n * F)) * Real.log Q</code></pre>
             <p class="small muted">
               {zh
-                ? "这段原式直接从源码逐字提取、未经改写，并附「查看源码第 N 行 ↗」链接，方便您核对公式与中文说明是否一一对应。"
-                : "Copied verbatim from the source with a “view source line N ↗” link, so you can check the formula and notes correspond one-to-one."}
+                ? "点每条公式下的「核对程序原式 ▾」可展开逐字提取的源码原式，并附「查看源码第 N 行 ↗」链接；也可在公式区一键展开全部。"
+                : "Click “Verify raw Lean code ▾” under any formula to expand the verbatim source and a “view source line N ↗” link; a one-click toggle opens all of them."}
             </p>
           </div>
         </div>
         <div class="er-example-block">
-          <div class="er-example-label">{zh ? "③ 您只需要核对三件事" : "③ You only need to check three things"}</div>
+          <div class="er-example-label">{zh ? "③ 您只需要核对四件事" : "③ You only need to check four things"}</div>
           <ul class="er-example-list">
             {exampleChecks.map((item) => <li>{item}</li>)}
           </ul>
