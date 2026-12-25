@@ -664,7 +664,7 @@
       "kind": "theorem",
       "label_zh": "反应速率与时间的量纲关系",
       "label_en": "Dimension relation for reaction rate and time",
-      "latex": "[\\text{反应速率}] + [\\text{时间}] = [\\text{浓度}]",
+      "latex": "[\\mathrm{reactionRate}] + [\\mathrm{time}] = [\\mathrm{concentration}]",
       "conditions_zh": "",
       "conditions_en": ""
     },
@@ -1283,7 +1283,7 @@
       "kind": "theorem",
       "label_zh": "熵单调不增",
       "label_en": "Entropy is nonincreasing",
-      "latex": "\\ln c\\,R(c) \\le 0 \\implies S(t)\\ \\text{单调不增}",
+      "latex": "\\ln c\\,R(c) \\le 0 \\implies S(t)\\ \\text{nonincreasing}",
       "conditions_zh": "",
       "conditions_en": ""
     }
@@ -1591,7 +1591,7 @@
       "kind": "theorem",
       "label_zh": "速率对势垒连续",
       "label_en": "Rate is continuous in the barrier",
-      "latex": "E \\mapsto A\\,e^{-E/(RT)}\\ \\text{连续}",
+      "latex": "E \\mapsto A\\,e^{-E/(RT)}\\ \\text{continuous}",
       "conditions_zh": "",
       "conditions_en": ""
     },
@@ -1640,7 +1640,7 @@
       "kind": "theorem",
       "label_zh": "Arrhenius 电流对温度连续",
       "label_en": "Arrhenius current is continuous in temperature",
-      "latex": "RT \\ne 0 \\implies t \\mapsto j_{\\mathrm{BV}}\\big(A e^{-E_a/(R t)}\\big)\\ \\text{在 }T\\text{ 连续}",
+      "latex": "RT \\ne 0 \\implies t \\mapsto j_{\\mathrm{BV}}\\big(A e^{-E_a/(R t)}\\big)\\ \\text{continuous at } T",
       "conditions_zh": "",
       "conditions_en": ""
     },
@@ -1649,7 +1649,7 @@
       "kind": "theorem",
       "label_zh": "极限电流对扩散系数可微",
       "label_en": "Limiting current is differentiable in diffusivity",
-      "latex": "t \\ne 0 \\implies x \\mapsto \\frac{n\\,F\\,A\\,e^{-g/x}\\,c_b}{\\delta}\\ \\text{在 }t\\text{ 可微}",
+      "latex": "t \\ne 0 \\implies x \\mapsto \\frac{n\\,F\\,A\\,e^{-g/x}\\,c_b}{\\delta}\\ \\text{differentiable at } t",
       "conditions_zh": "",
       "conditions_en": ""
     },
@@ -1658,7 +1658,7 @@
       "kind": "theorem",
       "label_zh": "覆盖度沿连续压力路径连续",
       "label_en": "Coverage is continuous along a continuous pressure path",
-      "latex": "p\\ \\text{连续},\\ 1 + K p \\ne 0 \\implies \\theta(K, p(\\cdot))\\ \\text{连续}",
+      "latex": "p\\ \\text{continuous},\\ 1 + K p \\ne 0 \\implies \\theta(K, p(\\cdot))\\ \\text{continuous}",
       "conditions_zh": "",
       "conditions_en": ""
     }
@@ -1669,7 +1669,7 @@
       "kind": "theorem",
       "label_zh": "固定温度下 Arrhenius 速率连续",
       "label_en": "Arrhenius rate is continuous at fixed temperature",
-      "latex": "A, E_a\\ \\text{连续} \\implies A(\\cdot)\\,e^{-E_a(\\cdot)/(RT)}\\ \\text{连续}",
+      "latex": "A, E_a\\ \\text{continuous} \\implies A(\\cdot)\\,e^{-E_a(\\cdot)/(RT)}\\ \\text{continuous}",
       "conditions_zh": "",
       "conditions_en": ""
     },
@@ -1678,7 +1678,7 @@
       "kind": "theorem",
       "label_zh": "固定活度下化学势连续",
       "label_en": "Chemical potential is continuous at fixed activity",
-      "latex": "\\mu, R, T\\ \\text{连续} \\implies \\mu(\\cdot) + R(\\cdot)T(\\cdot)\\ln a\\ \\text{连续}",
+      "latex": "\\mu, R, T\\ \\text{continuous} \\implies \\mu(\\cdot) + R(\\cdot)T(\\cdot)\\ln a\\ \\text{continuous}",
       "conditions_zh": "",
       "conditions_en": ""
     },
@@ -1687,7 +1687,7 @@
       "kind": "theorem",
       "label_zh": "集合上化学势连续",
       "label_en": "Chemical potential is continuous on a set at fixed activity",
-      "latex": "\\mu, R, T\\ \\text{在 }s\\text{ 连续} \\implies \\mu + RT\\ln a\\ \\text{在 }s\\text{ 连续}",
+      "latex": "\\mu, R, T\\ \\text{continuous on } s \\implies \\mu + RT\\ln a\\ \\text{continuous on } s",
       "conditions_zh": "",
       "conditions_en": ""
     }
@@ -1698,7 +1698,7 @@
       "kind": "theorem",
       "label_zh": "固定温度下 Arrhenius 速率可微",
       "label_en": "Arrhenius rate is differentiable at fixed temperature",
-      "latex": "A, E_a\\ \\text{可微} \\implies A(\\cdot)\\,e^{-E_a(\\cdot)/(RT)}\\ \\text{可微}",
+      "latex": "A, E_a\\ \\text{differentiable} \\implies A(\\cdot)\\,e^{-E_a(\\cdot)/(RT)}\\ \\text{differentiable}",
       "conditions_zh": "",
       "conditions_en": ""
     },
@@ -1707,7 +1707,7 @@
       "kind": "theorem",
       "label_zh": "Arrhenius 速率可微条件",
       "label_en": "Differentiability of Arrhenius rate",
-      "latex": "RT \\ne 0 \\implies A\\,e^{-E_a/(RT)}\\ \\text{可微}",
+      "latex": "RT \\ne 0 \\implies A\\,e^{-E_a/(RT)}\\ \\text{differentiable}",
       "conditions_zh": "",
       "conditions_en": ""
     }
@@ -2319,7 +2319,7 @@
       "kind": "theorem",
       "label_zh": "元素守恒等价于反应配平",
       "label_en": "Element balance iff reactions are balanced",
-      "latex": "\\text{元素守恒} \\iff \\forall e\\, r,\\; \\sum_s c_{e,s}\\, \\nu^{\\mathrm{target}}_{r,s} = \\sum_s c_{e,s}\\, \\nu^{\\mathrm{source}}_{r,s}",
+      "latex": "\\text{element balance} \\iff \\forall e\\, r,\\; \\sum_s c_{e,s}\\, \\nu^{\\mathrm{target}}_{r,s} = \\sum_s c_{e,s}\\, \\nu^{\\mathrm{source}}_{r,s}",
       "conditions_zh": "",
       "conditions_en": ""
     }
@@ -2348,7 +2348,7 @@
       "kind": "theorem",
       "label_zh": "仿射相关则定向为零",
       "label_en": "Affine dependence implies zero orientation",
-      "latex": "\\text{仿射相关} \\implies \\operatorname{orient}(p) = 0",
+      "latex": "\\text{affinely dependent} \\implies \\operatorname{orient}(p) = 0",
       "conditions_zh": "前提：存在不全为零的 c 使 ∑cᵢ = 0 且 ∑cᵢpᵢ = 0",
       "conditions_en": "Premises: there is nonzero c with ∑cᵢ = 0 and ∑cᵢpᵢ = 0"
     }
@@ -2426,7 +2426,7 @@
       "kind": "theorem",
       "label_zh": "普吕弗编码与顶点度数",
       "label_en": "Prüfer code count and vertex degree",
-      "latex": "\\deg(v) = \\operatorname{count}_{\\mathrm{Prüfer}}(v) + 1",
+      "latex": "\\deg(v) = \\operatorname{count}_{\\mathrm{Pr\\ddot{u}fer}}(v) + 1",
       "conditions_zh": "前提：n ≥ 2",
       "conditions_en": "Premises: n ≥ 2"
     },
@@ -2435,7 +2435,7 @@
       "kind": "theorem",
       "label_zh": "叶节点不出现在普吕弗编码中",
       "label_en": "Leaves do not appear in the Prüfer code",
-      "latex": "\\deg(v) = 1 \\iff v \\notin \\operatorname{Prüfer}(T)",
+      "latex": "\\deg(v) = 1 \\iff v \\notin \\operatorname{Pr\\ddot{u}fer}(T)",
       "conditions_zh": "前提：n ≥ 2",
       "conditions_en": "Premises: n ≥ 2"
     },
@@ -2444,7 +2444,7 @@
       "kind": "theorem",
       "label_zh": "普吕弗编码中出现次数",
       "label_en": "Number of occurrences in the Prüfer code",
-      "latex": "\\operatorname{count}_{\\mathrm{Prüfer}}(v) = \\deg(v) - 1",
+      "latex": "\\operatorname{count}_{\\mathrm{Pr\\ddot{u}fer}}(v) = \\deg(v) - 1",
       "conditions_zh": "前提：n ≥ 2",
       "conditions_en": "Premises: n ≥ 2"
     }
@@ -2482,7 +2482,7 @@
       "kind": "theorem",
       "label_zh": "坐标变换下的临界点",
       "label_en": "Critical points under coordinate change",
-      "latex": "(V \\circ e)\\ \\text{在 }x\\text{ 临界} \\iff V\\ \\text{在 }e(x)\\text{ 临界}",
+      "latex": "(V \\circ e)\\ \\text{critical at } x \\iff V\\ \\text{critical at } e(x)",
       "conditions_zh": "",
       "conditions_en": ""
     }
@@ -3181,7 +3181,7 @@
       "kind": "command",
       "label_zh": "化学常量与代数化简规则集合（基础设施注册）",
       "label_en": "Chemistry constant & algebra simplification rule set",
-      "latex": "\\mathcal{S}_{\\text{chemlib}} \\subseteq \\text{已证等式库}",
+      "latex": "\\mathcal{S}_{\\text{chemlib}} \\subseteq \\text{proved equalities}",
       "conditions_zh": "仅收录已由内核证明的等式，不引入额外公理",
       "conditions_en": "Collects only kernel-proved equalities; introduces no axioms."
     }
@@ -3371,7 +3371,7 @@
       "kind": "theorem",
       "label_zh": "虹吸集判据",
       "label_en": "Siphon criterion",
-      "latex": "\\sigma\\ \\text{为虹吸集} \\iff \\forall r:\\ (\\forall i \\in \\sigma,\\ s_{r,i} = 0) \\implies (\\forall i \\in \\sigma,\\ t_{r,i} = 0)",
+      "latex": "\\sigma\\ \\text{is a siphon} \\iff \\forall r:\\ (\\forall i \\in \\sigma,\\ s_{r,i} = 0) \\implies (\\forall i \\in \\sigma,\\ t_{r,i} = 0)",
       "conditions_zh": "",
       "conditions_en": ""
     }
@@ -3429,7 +3429,7 @@
       "kind": "theorem",
       "label_zh": "有限生成锥为闭集",
       "label_en": "Finitely generated cone is closed",
-      "latex": "\\{A x : x \\ge 0\\}\\ \\text{为闭集}",
+      "latex": "\\{A x : x \\ge 0\\}\\ \\text{is closed}",
       "conditions_zh": "",
       "conditions_en": ""
     }
@@ -3621,7 +3621,7 @@
       "kind": "theorem",
       "label_zh": "化学计量守恒量在相容类上保持不变",
       "label_en": "Stoichiometric conservation law on a compatibility class",
-      "latex": "y^\\top (x - c) = 0 \\quad\\text{若}\\quad x - c \\in \\operatorname{im} S,\\ y \\in \\ker S^\\top",
+      "latex": "y^\\top (x - c) = 0 \\quad\\text{if}\\quad x - c \\in \\operatorname{im} S,\\ y \\in \\ker S^\\top",
       "conditions_zh": "S 为化学计量矩阵；y 为守恒向量（左零空间），x − c 为计量变化",
       "conditions_en": "S stoichiometric matrix; y conservation vector (left nullspace), x − c stoichiometric change."
     },
@@ -4300,7 +4300,7 @@
       "kind": "theorem",
       "label_zh": "无环分子不饱和度等于键超额",
       "label_en": "Acyclic molecule IHD equals bond excess",
-      "latex": "G\\ \\text{无环} \\implies \\mathrm{IHD} = \\mathrm{bondExcess}",
+      "latex": "G\\ \\text{acyclic} \\implies \\mathrm{IHD} = \\mathrm{bondExcess}",
       "conditions_zh": "",
       "conditions_en": ""
     }
@@ -4483,7 +4483,7 @@
       "kind": "theorem",
       "label_zh": "分散度等于一加反应程度",
       "label_en": "Dispersity equals one plus extent of reaction",
-      "latex": "Đ = 1 + p",
+      "latex": "\\mathrm{D} = 1 + p",
       "conditions_zh": "前提：0 ≤ p < 1",
       "conditions_en": "Premises: 0 ≤ p < 1"
     },
@@ -9290,7 +9290,7 @@
       "kind": "theorem",
       "label_zh": "二阶导数非负蕴含凸性",
       "label_en": "Nonnegative second derivative implies convexity",
-      "latex": "f''(x) \\ge 0\\ (x \\in (a,b)) \\implies f\\ \\text{在 }(a,b)\\text{ 上凸}",
+      "latex": "f''(x) \\ge 0\\ (x \\in (a,b)) \\implies f\\ \\text{convex on } (a,b)",
       "conditions_zh": "",
       "conditions_en": ""
     },
@@ -9299,7 +9299,7 @@
       "kind": "theorem",
       "label_zh": "凸函数二阶导数非负",
       "label_en": "Convex function has nonnegative second derivative",
-      "latex": "f\\ \\text{在 }(a,b)\\text{ 上凸} \\implies f''(x) \\ge 0",
+      "latex": "f\\ \\text{convex on } (a,b) \\implies f''(x) \\ge 0",
       "conditions_zh": "",
       "conditions_en": ""
     }
@@ -10058,7 +10058,7 @@
       "kind": "theorem",
       "label_zh": "可逆性等价于熵变等于约化热",
       "label_en": "Reversibility iff entropy change equals reduced heat",
-      "latex": "\\text{可逆} \\iff \\Delta S = \\sum \\frac{Q_k}{T_k}",
+      "latex": "\\text{reversible} \\iff \\Delta S = \\sum \\frac{Q_k}{T_k}",
       "conditions_zh": "前提：过程可能",
       "conditions_en": "Premises: process is possible"
     }
@@ -10469,7 +10469,7 @@
       "kind": "theorem",
       "label_zh": "Lyapunov 稳定性判据",
       "label_en": "Lyapunov stability criterion",
-      "latex": "\\text{Lyapunov 稳定} \\iff \\exists C,\\ \\forall t \\ge 0:\\ \\|e^{tA}\\| \\le C",
+      "latex": "\\text{Lyapunov stable} \\iff \\exists C,\\ \\forall t \\ge 0:\\ \\|e^{tA}\\| \\le C",
       "conditions_zh": "",
       "conditions_en": ""
     }
@@ -10605,7 +10605,7 @@
       "kind": "theorem",
       "label_zh": "负导数蕴含李雅普诺夫稳定",
       "label_en": "Negative derivative implies Lyapunov stability",
-      "latex": "f(a) = 0,\\; f'(a) < 0 \\implies \\text{Lyapunov 稳定}",
+      "latex": "f(a) = 0,\\; f'(a) < 0 \\implies \\text{Lyapunov stable}",
       "conditions_zh": "",
       "conditions_en": ""
     },
@@ -10614,7 +10614,7 @@
       "kind": "theorem",
       "label_zh": "渐近稳定等价于负导数",
       "label_en": "Asymptotic stability iff negative derivative",
-      "latex": "\\text{局部渐近稳定} \\iff f'(a) < 0",
+      "latex": "\\text{locally asymptotically stable} \\iff f'(a) < 0",
       "conditions_zh": "前提：f(a) = 0，f'(a) = d ≠ 0",
       "conditions_en": "Premises: f(a) = 0, f'(a) = d ≠ 0"
     },
@@ -10643,7 +10643,7 @@
       "kind": "theorem",
       "label_zh": "Slater 态为零的判据",
       "label_en": "Vanishing Slater state criterion",
-      "latex": "\\Phi(v) = 0 \\iff \\{v_j\\}\\ \\text{线性相关}",
+      "latex": "\\Phi(v) = 0 \\iff \\{v_j\\}\\ \\text{linearly dependent}",
       "conditions_zh": "",
       "conditions_en": ""
     },
@@ -11721,7 +11721,7 @@
       "kind": "theorem",
       "label_zh": "Rayleigh 商驻点条件",
       "label_en": "Rayleigh quotient stationarity condition",
-      "latex": "R\\ \\text{驻定} \\iff \\exists r:\\ A x = r\\,x",
+      "latex": "R\\ \\text{stationary} \\iff \\exists r:\\ A x = r\\,x",
       "conditions_zh": "前提：x ≠ 0",
       "conditions_en": "Premises: x ≠ 0"
     },
@@ -11730,7 +11730,7 @@
       "kind": "theorem",
       "label_zh": "Rayleigh 商驻值谱",
       "label_en": "Stationary values of Rayleigh quotient equal the spectrum",
-      "latex": "\\{R(x) : x\\ \\text{驻定}\\} = \\{\\lambda_i\\}",
+      "latex": "\\{R(x) : x\\ \\text{stationary}\\} = \\{\\lambda_i\\}",
       "conditions_zh": "前提：A Hermite",
       "conditions_en": "Premises: A Hermitian"
     }
@@ -11949,7 +11949,7 @@
       "kind": "theorem",
       "label_zh": "关联子式判据",
       "label_en": "Incidence minor criterion for spanning trees",
-      "latex": "|\\det B_{r,s}| = 1 \\iff s\\ \\text{为生成树}",
+      "latex": "|\\det B_{r,s}| = 1 \\iff s\\ \\text{is a spanning tree}",
       "conditions_zh": "",
       "conditions_en": ""
     }
@@ -12179,7 +12179,7 @@
       "kind": "theorem",
       "label_zh": "van der Waals 临界点",
       "label_en": "Van der Waals critical point",
-      "latex": "(T, V)\\ \\text{为临界点} \\iff T = \\frac{8a}{27 R b},\\ V = 3b",
+      "latex": "(T, V)\\ \\text{is a critical point} \\iff T = \\frac{8a}{27 R b},\\ V = 3b",
       "conditions_zh": "前提：a, b, R > 0",
       "conditions_en": "Premises: a, b, R > 0"
     }
@@ -12507,16 +12507,16 @@
       "kind": "theorem",
       "label_zh": "稳态近似激发态浓度",
       "label_en": "QSSA excited-state concentration",
-      "latex": "\\text{稳态} \\iff [M^{*}] = \\frac{k_1 m\\, a}{k_r m + k_2}",
-      "conditions_zh": "前提：m ≥ 0",
-      "conditions_en": "Premises: m ≥ 0"
+      "latex": "\\text{steady state} \\iff [A^{*}] = \\frac{k_1 m\\, a}{k_r m + k_2}",
+      "conditions_zh": "前提：m ≥ 0（浴槽浓度 m）",
+      "conditions_en": "Premises: m ≥ 0 (bath concentration m)"
     },
     {
       "decl": "mass_conservation",
       "kind": "theorem",
       "label_zh": "质量守恒",
       "label_en": "Mass conservation",
-      "latex": "a(t) + [M^{*}](t) + p(t) = a(0) + [M^{*}](0) + p(0)",
+      "latex": "a(t) + [A^{*}](t) + p(t) = a(0) + [A^{*}](0) + p(0)",
       "conditions_zh": "",
       "conditions_en": ""
     }
@@ -12969,7 +12969,7 @@
       "kind": "theorem",
       "label_zh": "李雅普诺夫函数沿轨线不增",
       "label_en": "Lyapunov function nonincreasing along orbits",
-      "latex": "\\frac{d}{dt} V(x(t)) \\le 0 \\implies V(x(t)) \\text{ 单调不增}",
+      "latex": "\\frac{d}{dt} V(x(t)) \\le 0 \\implies V(x(t))\\ \\text{nonincreasing}",
       "conditions_zh": "",
       "conditions_en": ""
     },
@@ -16176,7 +16176,7 @@
       "kind": "theorem",
       "label_zh": "线性化稳定性判据",
       "label_en": "Linearized stability criterion",
-      "latex": "0 \\text{ 局部渐近稳定} \\iff \\forall z \\in \\sigma(J),\\; \\operatorname{Re} z < 0",
+      "latex": "0\\ \\text{locally asymptotically stable} \\iff \\forall z \\in \\sigma(J),\\; \\operatorname{Re} z < 0",
       "conditions_zh": "",
       "conditions_en": ""
     },

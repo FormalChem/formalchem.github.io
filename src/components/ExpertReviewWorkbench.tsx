@@ -1352,7 +1352,7 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
       const index = filtered.findIndex((u) => u.id === unit.id)
       const nextUnit = index >= 0 ? filtered[index + 1] : undefined
       if (!nextUnit) {
-        showToast(c.savedLast)
+        showToast(storageStatus === "error" ? c.saveFailedHint : c.savedLast)
         return
       }
       const nextIndex = index + 1
@@ -1361,7 +1361,7 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
       setExpanded(nextUnit.id)
       scrollToCard(nextUnit.id)
     },
-    [filtered, safePage, c.savedLast, scrollToCard, showToast],
+    [filtered, safePage, storageStatus, c.saveFailedHint, c.savedLast, scrollToCard, showToast],
   )
 
   const shareableUrl = useCallback(() => {
