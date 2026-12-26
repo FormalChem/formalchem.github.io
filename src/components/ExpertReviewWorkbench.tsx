@@ -1306,6 +1306,7 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
   const [storageStatus, setStorageStatus] = useState<"ok" | "error">("ok")
   const [storageErrorMessage, setStorageErrorMessage] = useState("")
   const [hydrated, setHydrated] = useState(false)
+  const [deepLinkSettled, setDeepLinkSettled] = useState(false)
   const importRef = useRef<HTMLInputElement | null>(null)
   const toastTimer = useRef<number | null>(null)
 
@@ -1392,6 +1393,8 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
           unit: qUnit,
           formulaIndex: hashMatch ? Number(hashMatch[1]) : null,
         }
+      } else {
+        setDeepLinkSettled(true)
       }
     } catch {
       /* ignore malformed query string */
@@ -1414,7 +1417,7 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
 
   // Keep the shareable URL in sync with the active filters.
   useEffect(() => {
-    if (!hydrated) return
+    if (!hydrated || !deepLinkSettled) return
     try {
       const currentUnit = pack?.units.find((item) => item.id === expanded)
       const formulaCount = currentUnit ? unitKeyFormulas(currentUnit).length : 0
@@ -1432,7 +1435,7 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
     } catch {
       /* ignore history errors */
     }
-  }, [tier, domain, repo, verdict, status, query, expanded, hydrated, pack])
+  }, [tier, domain, repo, verdict, status, query, expanded, hydrated, pack, deepLinkSettled])
 
   const units = useMemo(() => pack?.units ?? [], [pack])
   const domains = useMemo(() => pack?.domains ?? [], [pack])
@@ -1611,6 +1614,11 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
 
   // Apply a ?unit=<id>#formula-<idx> deep link from global search.
   useEffect(() => {
+    if (loadState === "error") {
+      deepLinkRef.current = null
+      setDeepLinkSettled(true)
+      return
+    }
     if (loadState !== "ready" || !pack || !hydrated) return
     const deep = deepLinkRef.current
     if (!deep) return
@@ -1618,6 +1626,7 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
     const unit = pack.units.find((item) => item.id === deep.unit)
     if (!unit) {
       clearFormulaHash()
+      setDeepLinkSettled(true)
       return
     }
     initialExpandDone.current = true
@@ -1639,19 +1648,24 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
       setExpanded(null)
       setPage(1)
       clearFormulaHash()
+      setDeepLinkSettled(true)
       return
     }
     const visible = units.filter((item) =>
       activeQuery ? unitMatchesQuery(item, activeNeedles, activeNormNeedles, activeQuery) : true,
     )
     const index = visible.findIndex((item) => item.id === unit.id)
-    if (index < 0) return
+    if (index < 0) {
+      setDeepLinkSettled(true)
+      return
+    }
     setPage(Math.floor(index / PAGE_SIZE) + 1)
     const formulas = unitKeyFormulas(unit)
     const formulaIndex = validFormulaIndex(deep.formulaIndex, formulas.length)
     if (deep.formulaIndex !== null && formulaIndex === null) clearFormulaHash()
     setExpanded(unit.id)
     scrollToDeepLink(unit.id, formulaIndex)
+    setDeepLinkSettled(true)
   }, [
     loadState,
     pack,

@@ -126,10 +126,10 @@ export function normalizeSymbolText(text: string): string {
   return text.replace(GREEK_LATEX_RE, (match, name: string) => GREEK_LATEX_TO_UNICODE[name] ?? match)
 }
 
-/** True when the trimmed query is a single physical-symbol character. */
+/** True when the trimmed query is a single Latin or Greek physical-symbol character. */
 export function isSingleCharQuery(raw: string): boolean {
   const q = raw.trim()
-  return q.length > 0 && [...q].length === 1
+  return q.length > 0 && [...q].length === 1 && /^[A-Za-z\u0370-\u03FF]$/.test(q)
 }
 
 /**

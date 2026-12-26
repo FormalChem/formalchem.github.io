@@ -9424,8 +9424,8 @@
     ]
   },
   "CORE-STATMECH-14": {
-    "one_liner_zh": "对 Z^d 上平移不变、有限程且有界位点能的格点相互作用，在边长为 L（含 Lᵈ 个格点）的立方体中用边长为 m 的立方体铺砌，可显式控制体积 L 的配分函数与 q^d 个小块配分函数乘积之间的误差，从而证明还原压力存在热力学极限，并继承对化学势的单调性与凸性。",
-    "one_liner_en": "For translation-invariant, finite-range lattice interactions on Z^d with bounded site energy, tiling a cube of side length L (containing Lᵈ lattice sites) by cubes of side m gives an explicit error between the volume-L partition function and the product of q^d small-box partition functions; this proves that the reduced pressure has a thermodynamic limit with monotonicity and convexity in chemical potential.",
+    "one_liner_zh": "对 Z^d 上平移不变、有限程且有界位点能的格点相互作用，在边长为 L（含 Lᵈ 个格点）的立方体中用边长为 m 的立方体铺砌，可显式控制该立方体的配分函数与 q^d 个小块配分函数乘积之间的误差，从而证明还原压力存在热力学极限，并继承对化学势的单调性与凸性。",
+    "one_liner_en": "For translation-invariant, finite-range lattice interactions on Z^d with bounded site energy, tiling a cube of side length L (containing Lᵈ lattice sites) by cubes of side m gives an explicit error between the partition function on that cube and the product of q^d small-box partition functions; this proves that the reduced pressure has a thermodynamic limit with monotonicity and convexity in chemical potential.",
     "symbols": [
       {
         "sym": "d",
@@ -9459,8 +9459,8 @@
       },
       {
         "sym": "Z_{L}",
-        "zh": "体积 L 的巨配分函数",
-        "en": "grand partition function on volume L"
+        "zh": "边长为 L 的立方体（体积 Lᵈ）巨配分函数",
+        "en": "grand partition function on a cube of side L (volume Lᵈ)"
       },
       {
         "sym": "p_{L}",
