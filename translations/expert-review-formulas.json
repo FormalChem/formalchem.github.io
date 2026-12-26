@@ -3375,8 +3375,8 @@
       "label_zh": "Rydberg–Balmer 跃迁能",
       "label_en": "Rydberg–Balmer transition energy",
       "latex": "\\Delta E_{m \\to n} = E_m - E_n = Z^2\\left(\\frac{1}{n^2} - \\frac{1}{m^2}\\right) R_y > 0,\\qquad m > n \\ge 1",
-      "conditions_zh": "前提：发射方向为 m → n（上能级 m，下能级 n），要求 m > n ≥ 1 且光子能量 E_m − E_n > 0",
-      "conditions_en": "Premises: emission is m -> n (upper level m, lower level n), requiring m > n >= 1 and positive photon energy E_m - E_n > 0"
+      "conditions_zh": "前提：发射方向为 m → n（上能级 m，下能级 n），要求 m > n ≥ 1 且光子能量 E(m) − E(n) > 0",
+      "conditions_en": "Premises: emission is m -> n (upper level m, lower level n), requiring m > n >= 1 and positive photon energy E(m) - E(n) > 0"
     },
     {
       "decl": "virial",
