@@ -61,6 +61,23 @@ PAPER_ZENODO_DOIS: dict[str, str] = {
     "Conjectures/Mohar": "10.5281/zenodo.25106438",
 }
 
+# Original deposits for predecessor suites, including those folded into v4.
+# The MorseAnd2DLJ finite-cluster proofs moved into LJ2DCrystallization.
+STUDY_ZENODO_SUITES = {
+    "lj2d-crystallization": "Conjectures/MorseAnd2DLJ",
+    "perdew-sun-exact-exchange": "Conjectures/PerdewSunFx",
+    "muller-q2-atomic": "Conjectures/MullerQ2Atomic",
+    "universal-ionization-67": "Conjectures/UniversalIonization",
+    "be-ionization": "Conjectures/BeIonization",
+    "lj8-global-optimality": "Conjectures/LJ8GlobalMin",
+    "mohar-median-eigenvalues": "Conjectures/Mohar",
+    "lower-endotactic-persistence": "Conjectures/LowerEndotacticPersistence",
+    "catalysis-hopf-erk": "Conjectures/CatalysisHopfERK",
+    "electrocatalysis-limits": "Conjectures/ElectrocatalysisGlobalLimits",
+    "fancher-horowitz-tur": "Conjectures/FancherHorowitz",
+    "phase-eq-nrtl": "Conjectures/PhaseEqThermo",
+}
+
 INFRASTRUCTURE = {"Megatheorems", "Meta"}
 
 # Curated showcase declarations rendered on the portal with verbatim Lean 4
