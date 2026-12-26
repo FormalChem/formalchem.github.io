@@ -5,7 +5,13 @@ import {
   t,
 } from "../lib/glossary"
 import { entryPath, localePath, withBase } from "../lib/paths"
-import { SEARCH_SUGGESTIONS, expandQuery } from "../lib/searchConfig"
+import {
+  SEARCH_SUGGESTIONS,
+  expandQuery,
+  isSingleCharQuery,
+  matchesSingleCharSymbol,
+  normalizeFormulaText,
+} from "../lib/searchConfig"
 import { taskSummary, taskTitle } from "../lib/taskTranslations"
 import type { Lang } from "../lib/types"
 
@@ -87,6 +93,33 @@ type DeclBlock = {
   lower: string[]
 }
 
+type FormulaEntry = {
+  formulaIndex: number
+  decl: string
+  kind: string
+  label: string
+  label_zh: string
+  latex: string
+  conditions?: string
+  conditions_zh?: string
+}
+
+type SymbolEntry = {
+  sym: string
+  meaning: string
+  meaning_zh: string
+}
+
+type FormulaUnit = {
+  id: string
+  title: string
+  title_zh?: string
+  domain: string
+  formulas: FormulaEntry[]
+  symbols: SymbolEntry[]
+  brief?: Record<string, string | string[] | undefined>
+}
+
 type ResultItem = {
   key: string
   title: string
@@ -95,7 +128,7 @@ type ResultItem = {
 }
 
 type ResultGroup = {
-  id: "proofs" | "research" | "tasks"
+  id: "proofs" | "formulas" | "research" | "tasks"
   label: string
   items: ResultItem[]
   total: number
@@ -116,6 +149,8 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
   const [error, setError] = useState(false)
   const [decls, setDecls] = useState<DeclBlock[] | null>(null)
   const [declStatus, setDeclStatus] = useState<"idle" | "loading" | "ready" | "error">("idle")
+  const [formulaUnits, setFormulaUnits] = useState<FormulaUnit[] | null>(null)
+  const [formulaStatus, setFormulaStatus] = useState<"idle" | "loading" | "ready" | "error">("idle")
 
   const inputRef = useRef<HTMLInputElement | null>(null)
   const previousFocusRef = useRef<HTMLElement | null>(null)
@@ -139,6 +174,7 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
   const libraryHref = withBase(localePath(lang, "library/"), base)
   const researchHref = withBase(localePath(lang, "research/"), base)
   const tasksHref = withBase(localePath(lang, "tasks/"), base)
+  const expertReviewHref = withBase(localePath(lang, "expert-review/"), base)
 
   const ensureData = useCallback(() => {
     if (dataStartedRef.current) return
@@ -300,9 +336,35 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
       .catch(() => setDeclStatus("error"))
   }, [open, query, declStatus, base])
 
+  // Lazily fetch the formula & physical-symbol index from the first character.
+  useEffect(() => {
+    if (!open) return
+    if (query.trim().length < 1) return
+    if (formulaStatus !== "idle") return
+    setFormulaStatus("loading")
+    fetch(withBase("data/search-formulas.json", base))
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
+        return res.json()
+      })
+      .then((data: { units?: FormulaUnit[] }) => {
+        const list = Array.isArray(data.units) ? data.units : []
+        setFormulaUnits(
+          list.map((unit) => ({
+            ...unit,
+            formulas: Array.isArray(unit.formulas) ? unit.formulas : [],
+            symbols: Array.isArray(unit.symbols) ? unit.symbols : [],
+          })),
+        )
+        setFormulaStatus("ready")
+      })
+      .catch(() => setFormulaStatus("error"))
+  }, [open, query, formulaStatus, base])
+
   const q = query.trim()
   const needles = useMemo(() => expandQuery(q), [q])
   const qLower = q.toLowerCase()
+  const singleCharQuery = isSingleCharQuery(q)
 
   const entryMap = useMemo(() => {
     const map = new Map<string, IndexEntry>()
@@ -311,7 +373,7 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
   }, [entries])
 
   const proofResults = useMemo<ResultItem[]>(() => {
-    if (!q || !entries) return []
+    if (!q || !entries || singleCharQuery) return []
     const out: ResultItem[] = []
     const seen = new Set<string>()
     const makeItem = (entry: IndexEntry, matchedDecl?: string): ResultItem => {
@@ -366,10 +428,10 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
       }
     }
     return out
-  }, [q, qLower, entries, decls, needles, entryMap, lang, base, domainLabel])
+  }, [q, qLower, singleCharQuery, entries, decls, needles, entryMap, lang, base, domainLabel])
 
   const researchResults = useMemo<ResultItem[]>(() => {
-    if (!q) return []
+    if (!q || singleCharQuery) return []
     const out: ResultItem[] = []
     conjectures.forEach((c, index) => {
       const domainsText = (c.domains?.length ? c.domains : [c.domain]).map(domainLabel).join(" ")
@@ -422,10 +484,134 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
       }
     }
     return out
-  }, [q, conjectures, research, needles, lang, domainLabel, researchHref])
+  }, [q, singleCharQuery, conjectures, research, needles, lang, domainLabel, researchHref])
+
+  const formulaResults = useMemo<{ items: ResultItem[]; total: number }>(() => {
+    if (!q || !formulaUnits) return { items: [], total: 0 }
+    const qNorm = normalizeFormulaText(q)
+    const singleChar = singleCharQuery
+    const rawNeedles = [...new Set(needles.map((n) => n.toLowerCase()).filter(Boolean))]
+    const normNeedles = [...new Set(rawNeedles.map(normalizeFormulaText).filter(Boolean))]
+    const rawHayMatches = (rawHay: string, normHay: string) =>
+      rawNeedles.some((n) => rawHay.includes(n)) ||
+      normNeedles.some((n) => normHay.includes(n)) ||
+      rawHay.includes(qLower) ||
+      normHay.includes(qNorm)
+    type Candidate = { score: number; order: string; item: ResultItem }
+    const candidates: Candidate[] = []
+    for (const unit of formulaUnits) {
+      const domainText = domainLabel(unit.domain)
+      const unitTitle = lang === "zh" ? unit.title_zh || unit.title : unit.title
+      for (const formula of unit.formulas ?? []) {
+        const label = lang === "zh"
+          ? formula.label_zh || formula.label || formula.decl
+          : formula.label || formula.label_zh || formula.decl
+        let score = 5
+        if (singleChar) {
+          // One-character queries match exact physical-symbol tokens only.
+          if (matchesSingleCharSymbol(q, formula.latex)) score = 3
+          else if (matchesSingleCharSymbol(q, formula.label, formula.label_zh)) score = 4
+          else continue
+        } else {
+          const fields = [
+            formula.label,
+            formula.label_zh,
+            formula.decl,
+            formula.latex,
+            formula.conditions ?? "",
+            formula.conditions_zh ?? "",
+          ]
+          const rawHay = fields.join(" ").toLowerCase()
+          const normHay = fields.map(normalizeFormulaText).join(" ")
+          if (!rawHayMatches(rawHay, normHay)) continue
+          const labelRaw = `${formula.label} ${formula.label_zh}`.toLowerCase()
+          const labelNorm = normalizeFormulaText(`${formula.label} ${formula.label_zh}`)
+          const declRaw = formula.decl.toLowerCase()
+          const latexRaw = formula.latex.toLowerCase()
+          const latexNorm = normalizeFormulaText(formula.latex)
+          if (labelRaw.includes(qLower) || labelNorm.includes(qNorm)) score = 2
+          else if (declRaw.includes(qLower)) score = 3
+          else if (latexRaw.includes(qLower) || latexNorm.includes(qNorm)) score = 4
+        }
+        const formulaIndex = formula.formulaIndex
+        candidates.push({
+          score,
+          order: `${unit.id}:${String(formulaIndex).padStart(3, "0")}`,
+          item: {
+            key: `formula-${unit.id}-${formulaIndex}`,
+            title: label || formula.decl,
+            subtitle: `${unit.id} · ${domainText} · ${t(lang, "search.formulaIndex", {
+              n: formulaIndex + 1,
+            })}`,
+            href: `${expertReviewHref}?unit=${encodeURIComponent(unit.id)}#formula-${formulaIndex}`,
+          },
+        })
+      }
+      for (let symbolIndex = 0; symbolIndex < (unit.symbols ?? []).length; symbolIndex += 1) {
+        const symbol = unit.symbols[symbolIndex]
+        const sym = (symbol.sym ?? "").trim()
+        if (!sym) continue
+        let score: number
+        if (singleChar) {
+          const symExact = matchesSingleCharSymbol(q, sym)
+          const meaningExact = matchesSingleCharSymbol(q, symbol.meaning, symbol.meaning_zh)
+          if (!symExact && !meaningExact) continue
+          score = symExact ? 0 : 2
+        } else {
+          const fields = [symbol.sym, symbol.meaning, symbol.meaning_zh]
+          const rawHay = fields.join(" ").toLowerCase()
+          const normHay = fields.map(normalizeFormulaText).join(" ")
+          if (!rawHayMatches(rawHay, normHay)) continue
+          const symNorm = normalizeFormulaText(sym)
+          const exact = symNorm === qNorm || sym.toLowerCase() === qLower
+          const prefix = symNorm.startsWith(qNorm)
+          score = exact ? 0 : prefix ? 1 : 2
+        }
+        const meaning = lang === "zh"
+          ? symbol.meaning_zh || symbol.meaning
+          : symbol.meaning || symbol.meaning_zh
+        candidates.push({
+          score,
+          order: `${unit.id}:s${String(symbolIndex).padStart(3, "0")}`,
+          item: {
+            key: `symbol-${unit.id}-${symbolIndex}`,
+            title: meaning ? `${sym} — ${meaning}` : `${sym} — ${unitTitle}`,
+            subtitle: `${unit.id} · ${domainText} · ${t(lang, "search.symbolKind")}`,
+            href: `${expertReviewHref}?unit=${encodeURIComponent(unit.id)}`,
+          },
+        })
+      }
+      if (!singleChar && unit.brief) {
+        const briefFields: string[] = []
+        for (const value of Object.values(unit.brief)) {
+          if (Array.isArray(value)) briefFields.push(...value)
+          else if (typeof value === "string") briefFields.push(value)
+        }
+        const rawHay = briefFields.join(" ").toLowerCase()
+        const normHay = briefFields.map(normalizeFormulaText).join(" ")
+        if (rawHayMatches(rawHay, normHay)) {
+          candidates.push({
+            score: 6,
+            order: `${unit.id}:brief`,
+            item: {
+              key: `brief-${unit.id}`,
+              title: unitTitle || unit.id,
+              subtitle: `${unit.id} · ${domainText} · ${t(lang, "search.unitKind")}`,
+              href: `${expertReviewHref}?unit=${encodeURIComponent(unit.id)}`,
+            },
+          })
+        }
+      }
+    }
+    candidates.sort((a, b) => a.score - b.score || a.order.localeCompare(b.order))
+    return {
+      items: candidates.slice(0, 60).map((candidate) => candidate.item),
+      total: candidates.length,
+    }
+  }, [q, qLower, singleCharQuery, formulaUnits, needles, lang, domainLabel, expertReviewHref])
 
   const taskResults = useMemo<ResultItem[]>(() => {
-    if (!q || !tasks) return []
+    if (!q || !tasks || singleCharQuery) return []
     const out: ResultItem[] = []
     for (const task of tasks) {
       const hay = [
@@ -449,10 +635,17 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
       })
     }
     return out
-  }, [q, tasks, needles, lang, domainLabel, tasksHref])
+  }, [q, singleCharQuery, tasks, needles, lang, domainLabel, tasksHref])
 
   const groups = useMemo<ResultGroup[]>(() => {
     const list: ResultGroup[] = [
+      {
+        id: "formulas",
+        label: t(lang, "search.group.formulas"),
+        items: formulaResults.items.slice(0, GROUP_LIMIT),
+        total: formulaResults.total,
+        moreHref: `${expertReviewHref}?q=${encodeURIComponent(q)}`,
+      },
       {
         id: "proofs",
         label: t(lang, "search.group.proofs"),
@@ -476,7 +669,18 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
       },
     ]
     return list.filter((group) => group.items.length > 0)
-  }, [proofResults, researchResults, taskResults, lang, libraryHref, researchHref, tasksHref, q])
+  }, [
+    formulaResults,
+    proofResults,
+    researchResults,
+    taskResults,
+    lang,
+    libraryHref,
+    researchHref,
+    tasksHref,
+    expertReviewHref,
+    q,
+  ])
 
   const flat = useMemo(() => groups.flatMap((group) => group.items), [groups])
 
@@ -518,7 +722,11 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
   }
 
   const hasQuery = q.length > 0
-  const busy = loading || (hasQuery && proofResults.length === 0 && declStatus === "loading")
+  const formulaPending = hasQuery && formulaStatus !== "ready" && formulaStatus !== "error"
+  const busy =
+    loading ||
+    formulaPending ||
+    (hasQuery && proofResults.length === 0 && declStatus === "loading")
 
   return (
     <div
@@ -588,7 +796,11 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
             <p className="gs-state">{t(lang, "search.hint")}</p>
           ) : busy && groups.length === 0 ? (
             <p className="gs-state">
-              {loading ? t(lang, "search.loading") : t(lang, "search.loadingDecls")}
+              {loading
+                ? t(lang, "search.loading")
+                : formulaPending
+                  ? t(lang, "search.loadingFormulas")
+                  : t(lang, "search.loadingDecls")}
             </p>
           ) : groups.length === 0 ? (
             <p className="gs-state">{t(lang, "search.empty")}</p>
@@ -597,7 +809,14 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
               <div key={group.id} className="gs-group">
                 <div className="gs-group-head">
                   <span>{group.label}</span>
-                  <span className="gs-group-count">{group.total}</span>
+                  <span className="gs-group-count">
+                    {group.items.length < group.total
+                      ? t(lang, "search.showingCount", {
+                          shown: group.items.length,
+                          total: group.total,
+                        })
+                      : group.total}
+                  </span>
                 </div>
                 {group.items.map((item) => {
                   const index = flat.indexOf(item)
@@ -639,7 +858,10 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
         <div className="gs-footer">
           <span>{t(lang, "search.footer")}</span>
           {declStatus === "loading" && <span>{t(lang, "search.loadingDecls")}</span>}
-          {declStatus === "error" && <span>{t(lang, "search.error")}</span>}
+          {formulaStatus === "loading" && <span>{t(lang, "search.loadingFormulas")}</span>}
+          {(declStatus === "error" || formulaStatus === "error") && (
+            <span>{t(lang, "search.error")}</span>
+          )}
         </div>
       </div>
     </div>

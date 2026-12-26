@@ -828,6 +828,82 @@
       "conditions_en": "Premises: u a coherent unit scale, β an energy quantity, r_k the roots of the matching polynomial"
     }
   ],
+  "CORE-COMPUT-02": [
+    {
+      "decl": "Chemlib.ComputationalChemistry.CoupledClusterField.exponential_terminates",
+      "kind": "theorem",
+      "label_zh": "幂零算符的指数在有限项处截断",
+      "label_en": "Exponential of a nilpotent operator terminates at finite order",
+      "latex": "\\exp(T) = \\sum_{j=0}^{k-1} \\frac{1}{j!}\\,T^{j}",
+      "conditions_zh": "前提：T 的 k 次幂为零；标量域为特征零域，指标集有限",
+      "conditions_en": "Premises: T to the k-th power is zero; characteristic-zero scalar field; finite index set"
+    },
+    {
+      "decl": "Chemlib.ComputationalChemistry.CoupledClusterField.bch_exact",
+      "kind": "theorem",
+      "label_zh": "BCH 精确有限展开",
+      "label_en": "Exact finite BCH expansion",
+      "latex": "e^{-T} H e^{T} = \\sum_{k=0}^{2n} \\frac{1}{k!}\\,\\operatorname{ad}_{T}^{k}(H)",
+      "conditions_zh": "前提：T 的 n+1 次幂为零，H 为行列式基上的算符，域特征为零，迭代对易子取 ad(T)(H) = H T - T H",
+      "conditions_en": "Premises: T to the n+1 power is zero, H is an operator on the determinant basis, the field has characteristic zero, and the iterated commutator uses ad(T)(H) = H T - T H"
+    },
+    {
+      "decl": "Chemlib.ComputationalChemistry.CoupledClusterField.clusterEnergy_bch",
+      "kind": "theorem",
+      "label_zh": "簇能量的投影 BCH 表示",
+      "label_en": "Projected cluster energy from the BCH expansion",
+      "latex": "E_{\\mathrm{cluster}}(r) = \\left(\\sum_{k=0}^{2n} \\frac{1}{k!}\\,(\\operatorname{ad}_{T}^{k} H)_{rr}\\right)\\cdot \\mathrm{scale}",
+      "conditions_zh": "前提：T 的 n+1 次幂为零，H 为实算符，r 为行列式基指标，scale 为能量量",
+      "conditions_en": "Premises: T to the n+1 power is zero, H is a real operator, r is a determinant basis index, and scale is a quantity of energy"
+    },
+    {
+      "decl": "Chemlib.ComputationalChemistry.CoupledClusterField.witnessed_cluster_bound",
+      "kind": "theorem",
+      "label_zh": "带 Rayleigh 见证的簇能量变分下界",
+      "label_en": "Variational cluster-energy bound with a Rayleigh witness",
+      "latex": "E_{\\mathrm{ground}} \\le \\left(\\sum_{k=0}^{2n} \\frac{1}{k!}\\,(\\operatorname{ad}_{T}^{k} A)_{rr}\\right) e",
+      "conditions_zh": "前提：T 的 n+1 次幂为零；缩放后的簇能量数值等于 rayleigh q x；x 为非零容许向量",
+      "conditions_en": "Premises: T to the n+1 power is zero; the scaled cluster energy value equals the Rayleigh quotient rayleigh q x; x is a nonzero admissible vector"
+    }
+  ],
+  "CORE-COMPUT-03": [
+    {
+      "decl": "Chemlib.ComputationalChemistry.EquivarianceD.sum_forceD_eq_zero",
+      "kind": "theorem",
+      "label_zh": "平移不变势能的合力为零",
+      "label_en": "Net force vanishes for a translation-invariant potential",
+      "latex": "\\sum_i \\mathbf{F}_i(r) = \\mathbf{0}",
+      "conditions_zh": "前提：势能 V 平移不变，V 在构型 r 处可微，粒子指标集 N 有限",
+      "conditions_en": "Premises: the potential V is translation invariant, V is differentiable at configuration r, and the particle index set N is finite"
+    },
+    {
+      "decl": "Chemlib.ComputationalChemistry.EquivarianceD.sum_torqueD_eq_zero_of_SOd",
+      "kind": "theorem",
+      "label_zh": "SO(d) 不变势能每个坐标平面的力矩和为零",
+      "label_en": "Every coordinate-plane torque sum vanishes for an SO(d)-invariant potential",
+      "latex": "\\sum_i \\left( r_{i,a} F_{i,b} - r_{i,b} F_{i,a} \\right) = 0",
+      "conditions_zh": "前提：势能 V 为 SO(d) 不变，V 在构型 r 处可微，a 与 b 为空间坐标指标",
+      "conditions_en": "Premises: the potential V is SO(d) invariant, V is differentiable at configuration r, and a and b are spatial coordinate indices"
+    },
+    {
+      "decl": "Chemlib.ComputationalChemistry.EquivarianceD.forceD_orthogonal_equivariant",
+      "kind": "theorem",
+      "label_zh": "正交变换下力的等变性",
+      "label_en": "Equivariance of forces under orthogonal transformations",
+      "latex": "\\mathbf{F}_i(Q r) = Q\\,\\mathbf{F}_i(r)",
+      "conditions_zh": "前提：势能 V 为 O(d) 不变，V 在构型 r 处可微，Q 为正交矩阵",
+      "conditions_en": "Premises: the potential V is O(d) invariant, V is differentiable at configuration r, and Q is an orthogonal matrix"
+    },
+    {
+      "decl": "Chemlib.ComputationalChemistry.EquivarianceD.torque_three_iff",
+      "kind": "theorem",
+      "label_zh": "三维中平面力矩条件与叉积力矩为零等价",
+      "label_en": "In three dimensions plane torque conditions are equivalent to a vanishing cross-product torque",
+      "latex": "\\left(\\forall a,b,\\ \\sum_i \\left(x_{i,a} F_{i,b} - x_{i,b} F_{i,a}\\right) = 0\\right) \\iff \\sum_i x_i \\times \\mathbf{F}_i = 0",
+      "conditions_zh": "前提：U 为三维构型空间上的实值势能，x 为三维构型",
+      "conditions_en": "Premises: U is a real-valued potential on three-dimensional configurations, and x is a three-dimensional configuration"
+    }
+  ],
   "CORE-DYN-01": [
     {
       "decl": "field",
@@ -1047,6 +1123,120 @@
       "conditions_en": ""
     }
   ],
+  "CORE-DYN-07": [
+    {
+      "decl": "Chemlib.Dynamics.BoxNeumannPoincare.variance_eq",
+      "kind": "theorem",
+      "label_zh": "余弦多项式的谱方差公式",
+      "label_en": "Spectral variance formula for a cosine polynomial",
+      "latex": "\\operatorname{Var}(f) = \\sum_{n \\in s \\setminus \\{0\\}} a_n^{2}\\,w(n)",
+      "conditions_zh": "前提：所有边长 L(j) 严格为正；f 为有限模态集 s 上的余弦多项式，a(n) 为展开系数，w(n) 为各模态平方范数权重",
+      "conditions_en": "Premises: all edge lengths L(j) are strictly positive; f is a cosine polynomial on a finite mode set s with coefficients a(n), and w(n) is the squared-norm weight of mode n"
+    },
+    {
+      "decl": "Chemlib.Dynamics.BoxNeumannPoincare.dirichlet_eq",
+      "kind": "theorem",
+      "label_zh": "余弦多项式的谱 Dirichlet 能量公式",
+      "label_en": "Spectral Dirichlet energy formula for a cosine polynomial",
+      "latex": "\\mathcal{D}(f) = \\sum_{n \\in s \\setminus \\{0\\}} a_n^{2}\\,w(n)\\,\\lambda(n),\\quad \\lambda(n) = \\sum_j \\left(\\frac{n_j \\pi}{L_j}\\right)^{2}",
+      "conditions_zh": "前提：所有边长 L(j) 严格为正；f 为有限模态集 s 上的余弦多项式，a(n) 为展开系数，λ(n) 为 Neumann 特征值",
+      "conditions_en": "Premises: all edge lengths L(j) are strictly positive; f is a cosine polynomial on a finite mode set s with coefficients a(n), and lambda(n) is the Neumann eigenvalue"
+    },
+    {
+      "decl": "Chemlib.Dynamics.BoxNeumannPoincare.wirtinger",
+      "kind": "theorem",
+      "label_zh": "有限余弦展开的尖锐 Neumann Poincaré 不等式",
+      "label_en": "Sharp Neumann Poincare inequality for finite cosine expansions",
+      "latex": "\\mu\\,\\operatorname{Var}(f) \\le \\mathcal{D}(f),\\quad \\mu = \\min_j \\left(\\frac{\\pi}{L_j}\\right)^{2}",
+      "conditions_zh": "前提：所有边长 L(j) 严格为正；f 为有限余弦展开的多项式；μ 为矩形盒的尖锐 Neumann 能隙",
+      "conditions_en": "Premises: all edge lengths L(j) are strictly positive; f is a finite cosine expansion polynomial; mu is the sharp Neumann gap of the rectangular box"
+    },
+    {
+      "decl": "Chemlib.Dynamics.BoxNeumannPoincare.sharp",
+      "kind": "theorem",
+      "label_zh": "最长边第一轴向模态取到等号",
+      "label_en": "The first axial mode on a longest side attains equality",
+      "latex": "\\exists\\,n \\neq 0:\\ \\operatorname{Var}(f_n) > 0\\ \\land\\ \\mu\\,\\operatorname{Var}(f_n) = \\mathcal{D}(f_n)",
+      "conditions_zh": "前提：所有边长 L(j) 严格为正；n 为最长边对应的第一轴向模态，f(n) 为该单模态余弦函数",
+      "conditions_en": "Premises: all edge lengths L(j) are strictly positive; n is the first axial mode on a longest side, and f(n) is that single-mode cosine function"
+    }
+  ],
+  "CORE-DYN-08": [
+    {
+      "decl": "Chemlib.Dynamics.IsCaratheodoryForwardSolution.ae_hasDerivAt",
+      "kind": "theorem",
+      "label_zh": "几乎处处恢复微分方程",
+      "label_en": "Almost-everywhere recovery of the differential equation",
+      "latex": "\\frac{d}{dt}x_i(t) = v_i(t, x(t))\\ \\text{a.e. on } t \\ge 0",
+      "conditions_zh": "前提：x 为前向 Carathéodory 解，初值为 x(0)，i 为物种指标",
+      "conditions_en": "Premises: x is a forward Caratheodory solution with initial value x(0), and i is a species index"
+    },
+    {
+      "decl": "Chemlib.Dynamics.IsCaratheodoryForwardSolution.conservation",
+      "kind": "theorem",
+      "label_zh": "线性可观测量的守恒",
+      "label_en": "Conservation of a linear observable",
+      "latex": "c \\cdot x(t) = c \\cdot x(0)",
+      "conditions_zh": "前提：c 与速度场的点积在正时间半轴几乎处处为零，t ≥ 0",
+      "conditions_en": "Premises: the dot product of c with the velocity field vanishes almost everywhere on the nonnegative time half-line, and t is nonnegative"
+    },
+    {
+      "decl": "Chemlib.Dynamics.IsCaratheodoryForwardSolution.massAction_conservation",
+      "kind": "theorem",
+      "label_zh": "含时质量作用速率的线性守恒",
+      "label_en": "Linear conservation for time-dependent mass-action rates",
+      "latex": "c \\cdot x(t) = c \\cdot x(0)\\quad \\text{if } c \\cdot \\nu_r = 0\\ \\forall r",
+      "conditions_zh": "前提：x 为含时质量作用速度场的 Carathéodory 前向解，c 与每条反应向量正交，t ≥ 0",
+      "conditions_en": "Premises: x is a Caratheodory forward solution of the time-dependent mass-action field, c is orthogonal to every reaction vector, and t is nonnegative"
+    },
+    {
+      "decl": "Chemlib.Dynamics.IsCaratheodoryForwardSolution.stoich_conservation",
+      "kind": "theorem",
+      "label_zh": "化学计量守恒子空间上的守恒",
+      "label_en": "Conservation on the stoichiometric conservation subspace",
+      "latex": "w \\cdot x(t) = w \\cdot x_0",
+      "conditions_zh": "前提：w 属于化学计量矩阵的守恒子空间，x 为由任意通量驱动的 Carathéodory 前向解，t ≥ 0",
+      "conditions_en": "Premises: w lies in the conservation subspace of the stoichiometric matrix, x is a Caratheodory forward solution driven by arbitrary fluxes, and t is nonnegative"
+    }
+  ],
+  "CORE-DYN-09": [
+    {
+      "decl": "Chemlib.Dynamics.PositiveInvariance.inward",
+      "kind": "theorem",
+      "label_zh": "零面上的内向速度",
+      "label_en": "Inward velocity on a zero face",
+      "latex": "z \\ge 0,\\ z_i = 0 \\implies v_i(z) \\ge 0",
+      "conditions_zh": "前提：所有速率 k(r) ≥ 0，z 逐分量非负，且 z(i) = 0",
+      "conditions_en": "Premises: all rates k(r) are nonnegative, z is componentwise nonnegative, and z(i) = 0"
+    },
+    {
+      "decl": "Chemlib.Dynamics.PositiveInvariance.nonneg",
+      "kind": "theorem",
+      "label_zh": "非负初值保持非负",
+      "label_en": "Nonnegative initial data stay nonnegative",
+      "latex": "x_i(0) \\ge 0 \\implies x_i(t) \\ge 0\\quad (t \\ge 0)",
+      "conditions_zh": "前提：速率非负，x 为全局古典前向解，初值逐分量非负",
+      "conditions_en": "Premises: rates are nonnegative, x is a global classical forward solution, and the initial data are componentwise nonnegative"
+    },
+    {
+      "decl": "Chemlib.Dynamics.PositiveInvariance.exponential_lower_bound",
+      "kind": "theorem",
+      "label_zh": "正物种的指数下界",
+      "label_en": "Exponential lower bound for a positive species",
+      "latex": "x_i(0)\\,e^{-K t} \\le x_i(t)",
+      "conditions_zh": "前提：所有初始浓度非负，x(i,0) > 0，速率非负，x 为全局古典前向解，t ∈ [0, T]，板带 |x(t)| ≤ B，K 为板带上的 Lipschitz 常数",
+      "conditions_en": "Premises: all initial concentrations are nonnegative, x(i,0) is positive, rates are nonnegative, x is a global classical forward solution, t lies in [0, T], the slab bound is |x(t)| at most B, and K is a Lipschitz constant on the slab"
+    },
+    {
+      "decl": "Chemlib.Dynamics.PositiveInvariance.integral_and_tangent",
+      "kind": "theorem",
+      "label_zh": "积分下界与初始切锥成员",
+      "label_en": "Integral lower bound and initial tangent-cone membership",
+      "latex": "-x_i(0) \\le \\int_0^T v_i(t)\\,dt,\\qquad v_i(0) \\in T_{\\ge 0}(x_i(0))",
+      "conditions_zh": "前提：速率非负，x 为全局古典前向解，初值非负，T > 0",
+      "conditions_en": "Premises: rates are nonnegative, x is a global classical forward solution, the initial data are nonnegative, and T is positive"
+    }
+  ],
   "CORE-ECHEM-01": [
     {
       "decl": "thermalVoltage",
@@ -1141,6 +1331,44 @@
       "latex": "\\theta_{\\mathrm{V}} \\neq \\theta_{\\mathrm{H}},\\qquad b_{\\mathrm{T}}(\\alpha_{\\mathrm{V}}) = b_{\\mathrm{T}}(\\alpha_{\\mathrm{H}}) > 0",
       "conditions_zh": "前提：f > 0（正逆电压尺度）",
       "conditions_en": "Premises: f > 0 (positive inverse voltage scale)"
+    }
+  ],
+  "CORE-ECHEM-04": [
+    {
+      "decl": "Chemlib.Electrochemistry.TafelIdentifiability.UnconstrainedObserver.ecSteadyCurrent_eq_closed_form",
+      "kind": "theorem",
+      "label_zh": "EC 稳态电流的闭式解",
+      "label_en": "Closed form of the steady-state EC current",
+      "latex": "j_{\\mathrm{EC}} = \\frac{c\\,k_{1+}\\,k_{c} - k_{1-}\\,k_{c-}}{c\\,k_{1+} + k_{1-} + k_{c} + k_{c-}}",
+      "conditions_zh": "前提：c > 0；参考速率常数 k1p0、k1m0、kc、kcm 为正；f > 0；β1 为任意实数",
+      "conditions_en": "Premises: c is positive; the reference rate constants k1p0, k1m0, kc and kcm are positive; f is positive; beta1 is an arbitrary real number"
+    },
+    {
+      "decl": "Chemlib.Electrochemistry.TafelIdentifiability.UnconstrainedObserver.vhSteadyCurrent_eq_closed_form",
+      "kind": "theorem",
+      "label_zh": "VH 稳态电流的闭式解",
+      "label_en": "Closed form of the steady-state VH current",
+      "latex": "j_{\\mathrm{VH}} = \\frac{2\\left(c^{2} k_{1+} k_{2+} - k_{1-} k_{2-}\\right)}{c\\,k_{1+} + k_{1-} + c\\,k_{2+} + k_{2-}}",
+      "conditions_zh": "前提：c > 0；四个参考速率常数 k1p0、k1m0、k2p0、k2m0 为正；f > 0；β1 与 β2 为任意实数",
+      "conditions_en": "Premises: c is positive; the four reference rate constants k1p0, k1m0, k2p0 and k2m0 are positive; f is positive; beta1 and beta2 are arbitrary real numbers"
+    },
+    {
+      "decl": "Chemlib.Electrochemistry.TafelIdentifiability.UnconstrainedObserver.vtSteadySlope",
+      "kind": "theorem",
+      "label_zh": "VT 稳态局部 Tafel 斜率",
+      "label_en": "Local steady-state VT Tafel slope",
+      "latex": "b_{\\mathrm{loc}} = \\frac{\\ln 10}{f}\\,\\frac{\\theta\\left(4 k_T \\theta + c k_{1+} + k_{1-}\\right)}{2\\left(\\beta_1 c k_{1+}(1-\\theta) + (1-\\beta_1) k_{1-}\\theta\\right)}",
+      "conditions_zh": "前提：c > 0；kT、k1p0、k1m0 为正；f > 0；θ 为稳态覆盖度，是二次平衡方程 c k1+(1-θ) - k1-θ - 2 kT θ² = 0 的正根；β1 为任意实数",
+      "conditions_en": "Premises: c is positive; kT, k1p0 and k1m0 are positive; f is positive; theta is the steady-state coverage, the positive root of the quadratic balance c k1+(1-theta) - k1-theta - 2 kT theta^2 = 0; beta1 is an arbitrary real number"
+    },
+    {
+      "decl": "Chemlib.Electrochemistry.TafelIdentifiability.UnconstrainedObserver.ReactantCycleParams.response_eq",
+      "kind": "theorem",
+      "label_zh": "串联循环停留时间加权的一阶响应",
+      "label_en": "First-order response weighted by residence times in a serial cycle",
+      "latex": "\\left.\\frac{d}{dt}\\right|_{t=0} K(x + t v) = \\frac{\\sum_i w_i\\,\\ell_i(v)}{\\sum_i w_i},\\qquad w_i = \\frac{e^{-\\ell_i(x)}}{p_i}",
+      "conditions_zh": "前提：串联不可逆步数 m ≥ 1；前因子 p(i) > 0；响应映射 ℓ(i) 为线性映射",
+      "conditions_en": "Premises: the number of serial irreversible steps m is at least one; prefactors p(i) are positive; the response maps ell(i) are linear"
     }
   ],
   "CORE-ENV-01": [
@@ -1637,6 +1865,44 @@
       "latex": "\\exists\\, T, R,\\ T > 0 \\land R > 0",
       "conditions_zh": "前提：取 T = R = 1",
       "conditions_en": "Premises: take T = R = 1"
+    }
+  ],
+  "CORE-FOUND-15": [
+    {
+      "decl": "Chemlib.Foundations.DirectedMatrixTree.DirectedGraph.treeWeightVec_pos",
+      "kind": "theorem",
+      "label_zh": "强连通正速率图的树权为正",
+      "label_en": "Tree weights are positive for a strongly connected positive-rate graph",
+      "latex": "\\tau(a) = \\sum_{T \\in \\mathcal{T}_a} \\prod_{e \\in T} w_e > 0",
+      "conditions_zh": "前提：所有边权 w(e) ≥ 0，正速率子图强连通，a 为根顶点",
+      "conditions_en": "Premises: all edge weights w(e) are nonnegative, the positive-rate subgraph is strongly connected, and a is the root vertex"
+    },
+    {
+      "decl": "Chemlib.Foundations.DirectedMatrixTree.DirectedGraph.directedLaplacian_treeWeightVec",
+      "kind": "theorem",
+      "label_zh": "有向矩阵树恒等式",
+      "label_en": "Directed matrix-tree identity",
+      "latex": "L\\,\\tau = 0",
+      "conditions_zh": "前提：顶点集 V 有限，边标签集 E 有限，G 为有向带权图，边权允许任意实数（含零、负值、自环与平行标签）",
+      "conditions_en": "Premises: the vertex set V is finite, the edge label set E is finite, G is a directed weighted graph, and edge weights may be arbitrary reals including zero, negative values, loops and parallel labels"
+    },
+    {
+      "decl": "Chemlib.Foundations.DirectedMatrixTree.stationary_unique_of_irreducible",
+      "kind": "theorem",
+      "label_zh": "不可约生成元的唯一归一化平稳分布",
+      "label_en": "Unique normalized stationary distribution of an irreducible generator",
+      "latex": "\\exists!\\,p:\\ p_i > 0,\\ \\sum_i p_i = 1,\\ pQ = 0",
+      "conditions_zh": "前提：顶点集 V 非空有限，Q 行和为零，非对角元非负，正速率边图强连通",
+      "conditions_en": "Premises: the vertex set V is nonempty and finite, Q has zero row sums, off-diagonal entries are nonnegative, and the positive-rate edge graph is strongly connected"
+    },
+    {
+      "decl": "Chemlib.Foundations.DirectedMatrixTree.transitionRate_balance",
+      "kind": "theorem",
+      "label_zh": "树平衡下的加权跃迁速率平衡",
+      "label_en": "Weighted transition-rate balance at tree equilibrium",
+      "latex": "\\sum_{e:\\, t(e)=i} \\tau(s(e))\\,k_e = \\sum_{e:\\, s(e)=i} \\tau(s(e))\\,k_e",
+      "conditions_zh": "前提：顶点集 V 有限，边标签集 E 有限，s 与 t 为边的源与目标映射，k 为频率量边权，τ 为树权",
+      "conditions_en": "Premises: the vertex set V is finite, the edge label set E is finite, s and t are the source and target maps of edges, k is a frequency-valued edge rate, and tau is the tree weight"
     }
   ],
   "CORE-KIN-01": [
@@ -2381,6 +2647,196 @@
       "conditions_en": "Premises: the reference satisfies pairwise balance and x is positive"
     }
   ],
+  "CORE-KIN-21": [
+    {
+      "decl": "Chemlib.Kinetics.ReactionNetwork.linkageWeights_eq",
+      "kind": "theorem",
+      "label_zh": "联结类权重与全局树权一致",
+      "label_en": "Linkage-class weights agree with the global tree weights",
+      "latex": "\\mathrm{linkageWeights}(k) = \\mathrm{treeWeight}(k)",
+      "conditions_zh": "前提：反应网络具有有限物种、复类与通道集合，k 为通道速率向量",
+      "conditions_en": "Premises: the reaction network has finite species, complex and channel sets, and k is the channel rate vector"
+    },
+    {
+      "decl": "Chemlib.Kinetics.ReactionNetwork.linkageWeights_kernel",
+      "kind": "theorem",
+      "label_zh": "联结类权重位于全局生成元核中",
+      "label_en": "Linkage-class weights lie in the global generator kernel",
+      "latex": "L(k)\\,\\mathrm{linkageWeights}(k) = 0",
+      "conditions_zh": "前提：有限物种、复类与通道集合；k 为速率向量；L(k) 为该有向图的生成元矩阵",
+      "conditions_en": "Premises: finite species, complex and channel sets; k is the rate vector; L(k) is the generator matrix of the directed graph"
+    },
+    {
+      "decl": "Chemlib.Kinetics.ReactionNetwork.linkageWeights_pos",
+      "kind": "theorem",
+      "label_zh": "弱可逆正速率网络的联结类权重为正",
+      "label_en": "Linkage-class weights are positive for a weakly reversible positive-rate network",
+      "latex": "k_r > 0\\ \\forall r \\implies \\mathrm{linkageWeights}(k)_a > 0",
+      "conditions_zh": "前提：所有速率 k(r) > 0，反应网络弱可逆，a 为复类标签",
+      "conditions_en": "Premises: all rates k(r) are positive, the reaction network is weakly reversible, and a is a complex label"
+    },
+    {
+      "decl": "Chemlib.Kinetics.ReactionNetwork.classGraph_treeWeightVec",
+      "kind": "theorem",
+      "label_zh": "单个联结类的类图树权等于原网络树权",
+      "label_en": "The class-graph tree weight of one linkage class equals the original tree weight",
+      "latex": "\\tau_{\\mathrm{class}}(L, a) = \\tau(a)",
+      "conditions_zh": "前提：L 为联结类，a 为该联结类中的复类顶点，k 为通道速率向量",
+      "conditions_en": "Premises: L is a linkage class, a is a complex vertex in that linkage class, and k is the channel rate vector"
+    }
+  ],
+  "CORE-KIN-22": [
+    {
+      "decl": "Chemlib.Kinetics.ReactionNetwork.massActionVF_jacobian_entry",
+      "kind": "theorem",
+      "label_zh": "多项式质量作用场的雅可比矩阵元",
+      "label_en": "Jacobian entry of the polynomial mass-action field",
+      "latex": "\\frac{\\partial v_i}{\\partial x_j} = \\sum_r \\nu_{r,i}\\,\\frac{\\alpha_{r,j}}{x_j}\\,k_r \\prod_l x_l^{\\alpha_{r,l}}",
+      "conditions_zh": "前提：x 严格为正，i 与 j 为物种指标，α(r,l) 为源复类中物种 l 的化学计量数，ν(r,i) 为反应向量分量",
+      "conditions_en": "Premises: x is strictly positive, i and j are species indices, alpha(r,l) is the source multiplicity of species l, and nu(r,i) is a reaction-vector component"
+    },
+    {
+      "decl": "Chemlib.Kinetics.ReactionNetwork.logFlux_elasticity",
+      "kind": "theorem",
+      "label_zh": "对数通量弹性等于源级数",
+      "label_en": "Log-flux elasticity equals the source multiplicity",
+      "latex": "\\left.\\frac{d}{dt}\\right|_{t=0} \\ln J_r\\!\\left(x + (e^{t}-1)\\,x_j e_j\\right) = \\alpha_{r,j}",
+      "conditions_zh": "前提：x 严格为正，通道 r 的速率常数与源单项式之积为正，j 为物种指标",
+      "conditions_en": "Premises: x is strictly positive, the product of the rate constant and source monomial of channel r is positive, and j is a species index"
+    },
+    {
+      "decl": "Chemlib.Kinetics.ReactionNetworkR.jacobian_entry",
+      "kind": "theorem",
+      "label_zh": "实阶质量作用场的 Fréchet 导数矩阵元",
+      "label_en": "Frechet derivative entry of the real-order mass-action field",
+      "latex": "\\frac{\\partial v_i}{\\partial x_j} = \\sum_r \\nu_{r,i}\\,\\frac{\\alpha_{r,j}}{x_j}\\,J_r(x)",
+      "conditions_zh": "前提：x 严格为正，α(r,j) 与 ν(r,i) 为实系数源复类与反应向量分量，J(r) 为实阶通道通量",
+      "conditions_en": "Premises: x is strictly positive, alpha(r,j) and nu(r,i) are real source-complex and reaction-vector components, and J(r) is the real-order channel flux"
+    },
+    {
+      "decl": "Chemlib.Kinetics.ReactionNetworkR.rate_sensitivity",
+      "kind": "theorem",
+      "label_zh": "活度坐标通量灵敏度换算",
+      "label_en": "Conversion of the activity-coordinate flux sensitivity",
+      "latex": "\\frac{1}{c_{\\mathrm{ref}}}\\,\\frac{\\partial J_r}{\\partial x_j}\\Big|_{x_i = c_i/c_{\\mathrm{ref}}} = \\alpha_{r,j}\\,\\frac{v_r}{c_j}",
+      "conditions_zh": "前提：所有浓度 c(i) > 0，参考浓度为正，k 为速率量，r 为通道标签，j 为物种指标",
+      "conditions_en": "Premises: all concentrations c(i) are positive, the reference concentration is positive, k is a rate quantity, r is a channel label, and j is a species index"
+    }
+  ],
+  "CORE-KIN-23": [
+    {
+      "decl": "Chemlib.Kinetics.PetriCRNComposition.ports_change",
+      "kind": "theorem",
+      "label_zh": "端口网络的库所加权变化等于反应向量点积",
+      "label_en": "Weighted pool change of a ported network equals the dot product with a reaction vector",
+      "latex": "\\Delta_r^{\\mathrm{ports}}(c) = c \\cdot \\nu_r",
+      "conditions_zh": "前提：K 为反应网络，i 与 o 为输入与输出端口映射，c 为物种实权重，r 为通道",
+      "conditions_en": "Premises: K is a reaction network, i and o are input and output port maps, c is a real species weighting, and r is a channel"
+    },
+    {
+      "decl": "Chemlib.Kinetics.PetriCRNComposition.closed_balanced_iff",
+      "kind": "theorem",
+      "label_zh": "无端口网络的平衡等价于零净生成",
+      "label_en": "Balance of a port-free network is equivalent to zero net production",
+      "latex": "\\mathrm{Balanced}(v, 0, 0) \\iff \\sum_r v_r\\,\\nu_r = 0",
+      "conditions_zh": "前提：K 为有限反应网络，v 为实通量向量，端口集为空",
+      "conditions_en": "Premises: K is a finite reaction network, v is a real flux vector, and the port sets are empty"
+    },
+    {
+      "decl": "Chemlib.Kinetics.PetriCRNComposition.serial_balanced",
+      "kind": "theorem",
+      "label_zh": "串联复合保持稳态平衡",
+      "label_en": "Serial composition preserves steady balance",
+      "latex": "\\mathrm{Balanced}_N(v,x,y) \\land \\mathrm{Balanced}_M(u,y,z) \\implies \\mathrm{Balanced}_{N \\bowtie M}(v \\oplus u, x, z)",
+      "conditions_zh": "前提：N 与 M 为有限转移的 cospan 网络，端口有限，v 与 u 为各自的通量向量",
+      "conditions_en": "Premises: N and M are cospan networks with finite transitions and finite ports, and v and u are their flux vectors"
+    },
+    {
+      "decl": "Chemlib.Kinetics.ReactionNetwork.tSemiflow_iff",
+      "kind": "theorem",
+      "label_zh": "T 半流与整数稳态通量锥等价",
+      "label_en": "T-semiflows are equivalent to integer points of the steady flux cone",
+      "latex": "v \\text{ is a T-semiflow} \\iff \\mathrm{cast}(v) \\in C_{\\mathrm{steady}} \\land \\mathrm{cast}(v) \\neq 0",
+      "conditions_zh": "前提：K 为有限反应网络，v 为整数通道向量",
+      "conditions_en": "Premises: K is a finite reaction network, and v is an integer channel vector"
+    }
+  ],
+  "CORE-KIN-24": [
+    {
+      "decl": "Chemlib.Kinetics.ReactionNetworkR.channelRate_value",
+      "kind": "theorem",
+      "label_zh": "带量纲通道速率律的数值",
+      "label_en": "Numerical value of the dimensional channel rate law",
+      "latex": "(v_r) = k_r \\prod_i \\left(\\frac{c_i}{c_{\\mathrm{ref}}}\\right)^{\\alpha_{r,i}}",
+      "conditions_zh": "前提：k 为通道速率量，c 为浓度量，ref 为参考浓度，α(r,i) 为源复类的实系数",
+      "conditions_en": "Premises: k is a channel rate quantity, c is a concentration quantity, ref is the reference concentration, and alpha(r,i) is a real coefficient of the source complex"
+    },
+    {
+      "decl": "Chemlib.Kinetics.ReactionNetworkR.massActionVFR_eq_map",
+      "kind": "theorem",
+      "label_zh": "质量作用速度经复类通量与关联映射分解",
+      "label_en": "Mass-action velocity factors through complex fluxes and incidence",
+      "latex": "\\mathrm{v}(x) = C\\,I\\,J(x)",
+      "conditions_zh": "前提：N 为实复类反应网络，k 为速率向量，x 为浓度向量；C 为复类到物种的映射，I 为关联映射，J 为通道通量",
+      "conditions_en": "Premises: N is a real-complex reaction network, k is a rate vector, x is a concentration vector; C is the complex-to-species map, I is the incidence map, and J is the channel flux"
+    },
+    {
+      "decl": "Chemlib.Kinetics.ReactionNetworkR.IsComplexBalanced.stationary",
+      "kind": "theorem",
+      "label_zh": "复平衡蕴含零物种速度",
+      "label_en": "Complex balance implies zero species velocity",
+      "latex": "I\\,J(k,x) = 0 \\implies \\mathrm{v}(x) = 0",
+      "conditions_zh": "前提：N 为实复类反应网络，x 严格为正，I 为关联映射，J 为质量作用通道通量",
+      "conditions_en": "Premises: N is a real-complex reaction network, x is strictly positive, I is the incidence map, and J is the mass-action channel flux"
+    },
+    {
+      "decl": "Chemlib.Kinetics.ReactionNetworkR.channelRate_pos",
+      "kind": "theorem",
+      "label_zh": "正输入下每个通道速率保持为正",
+      "label_en": "Every channel rate stays positive for positive inputs",
+      "latex": "k_r > 0,\\ c_i > 0,\\ c_{\\mathrm{ref}} > 0 \\implies (v_r) > 0",
+      "conditions_zh": "前提：所有参考速率常数与浓度为正，参考浓度为正，r 为通道",
+      "conditions_en": "Premises: all reference rate constants and concentrations are positive, the reference concentration is positive, and r is a channel"
+    }
+  ],
+  "CORE-KIN-25": [
+    {
+      "decl": "Chemlib.Kinetics.ReactionNetwork.zeroSet_isSiphon",
+      "kind": "theorem",
+      "label_zh": "非负稳态的零浓度集是虹吸",
+      "label_en": "The zero-concentration set of a nonnegative stationary state is a siphon",
+      "latex": "x \\ge 0,\\ v(x) = 0 \\implies Z(x) = \\{i : x_i = 0\\} \\text{ is a siphon}",
+      "conditions_zh": "前提：所有速率 k(r) > 0，x 逐分量非负且为稳态（质量作用速度为 0）",
+      "conditions_en": "Premises: all rates k(r) are positive, x is componentwise nonnegative, and x is a stationary state (mass-action velocity is zero)"
+    },
+    {
+      "decl": "Chemlib.Kinetics.ReactionNetwork.concentration_persistence",
+      "kind": "theorem",
+      "label_zh": "最大虹吸之外的物种在稳态下严格为正",
+      "label_en": "Species outside the greatest siphon are strictly positive at a steady state",
+      "latex": "i \\notin \\mathrm{GS}(W) \\implies c_i > 0",
+      "conditions_zh": "前提：c 逐分量非负，W 之外的 c(i) > 0，所有速率 k(r) > 0，c 为稳态浓度",
+      "conditions_en": "Premises: c is componentwise nonnegative, c(i) is positive outside W, all rates k(r) are positive, and c is a stationary concentration"
+    },
+    {
+      "decl": "Chemlib.Kinetics.ReactionNetwork.flux_pos_outside_siphon",
+      "kind": "theorem",
+      "label_zh": "反应物完全位于最大虹吸之外的通道具有正通量",
+      "label_en": "Channels whose source vanishes on the greatest siphon have positive flux",
+      "latex": "\\alpha_{r,i} = 0\\ (i \\in \\mathrm{GS}(W)) \\implies v_r(c) > 0",
+      "conditions_zh": "前提：所有速率常数 k(r) > 0，c 逐分量非负，W 之外 c(i) > 0，c 为稳态浓度，通道 r 的源复类在最大虹吸上各分量为零",
+      "conditions_en": "Premises: all rate constants k(r) are positive, c is componentwise nonnegative, c(i) is positive outside W, c is a stationary concentration, and the source complex of channel r has zero components on the greatest siphon"
+    },
+    {
+      "decl": "Chemlib.Kinetics.ReactionNetwork.greatestSiphon_isGreatest",
+      "kind": "theorem",
+      "label_zh": "最大虹吸包含 W 内所有虹吸",
+      "label_en": "The greatest siphon contains every siphon inside W",
+      "latex": "X \\subseteq W,\\ \\mathrm{IsSiphon}(X) \\implies X \\subseteq \\mathrm{GS}(W)",
+      "conditions_zh": "前提：W 为有限物种集，S 为有限物种集",
+      "conditions_en": "Premises: W is a finite species set and S is a finite species set"
+    }
+  ],
   "CORE-MAT-01": [
     {
       "decl": "kinetic",
@@ -2881,6 +3337,102 @@
       "latex": "U + pV - TS = U - TS + pV",
       "conditions_zh": "前提：所有变量为实坐标",
       "conditions_en": "Premises: all variables are real coordinates"
+    }
+  ],
+  "CORE-META-13": [
+    {
+      "decl": "Chemlib.Meta.CRNTactics.deficiency_of_rank",
+      "kind": "theorem",
+      "label_zh": "秩下界证书亏格为零",
+      "label_en": "Rank lower-bound certificate of zero deficiency",
+      "latex": "\\dim \\operatorname{range}(I) \\le \\dim \\operatorname{range}(C \\circ I) \\implies \\delta = 0",
+      "conditions_zh": "前提：物种集、复类集与通道集都有限；I 为关联映射，C 为复类映射，δ 为网络亏格",
+      "conditions_en": "Premises: the species, complex and channel sets are finite; I is the incidence map, C is the complex map, and delta is the network deficiency"
+    },
+    {
+      "decl": "Chemlib.Meta.CRNTactics.deficiency_of_injective",
+      "kind": "theorem",
+      "label_zh": "单射复类映射蕴含零亏格",
+      "label_en": "An injective complex map implies zero deficiency",
+      "latex": "\\operatorname{Injective}(C) \\implies \\delta = 0",
+      "conditions_zh": "前提：复类映射 C 为单射",
+      "conditions_en": "Premises: the complex map C is injective"
+    },
+    {
+      "decl": "Chemlib.Meta.CRNTactics.reverse_channels",
+      "kind": "theorem",
+      "label_zh": "反向通道的化学计量向量相消",
+      "label_en": "Stoichiometric vectors of reverse channels cancel",
+      "latex": "t(r) = s(r'),\\ s(r) = t(r') \\implies \\nu_r + \\nu_{r'} = 0",
+      "conditions_zh": "前提：r 与 r' 为两条通道，其源与目标复类互换",
+      "conditions_en": "Premises: r and r' are two channels whose source and target complexes are interchanged"
+    }
+  ],
+  "CORE-META-14": [
+    {
+      "decl": "Chemlib.Meta.MaxwellTactics.MixedPartials.symmetry",
+      "kind": "theorem",
+      "label_zh": "混合偏导数对称性",
+      "label_en": "Symmetry of mixed partial derivatives",
+      "latex": "\\partial_y \\partial_x f = \\partial_x \\partial_y f",
+      "conditions_zh": "前提：在 (x, y, n) 处两个二阶混合偏导数存在且相等（混合偏导见证）",
+      "conditions_en": "Premises: at (x, y, n) both second-order mixed partial derivatives exist and agree (mixed-partial witness)"
+    },
+    {
+      "decl": "Chemlib.Meta.MaxwellTactics.dX_neg",
+      "kind": "theorem",
+      "label_zh": "负势能对第一坐标的偏导",
+      "label_en": "First-coordinate derivative of a negated potential",
+      "latex": "\\partial_x(-f) = -\\partial_x f",
+      "conditions_zh": "前提：f 为定义在三个实变量上的势函数，x 为第一坐标",
+      "conditions_en": "Premises: f is a potential function of three real variables, and x is the first coordinate"
+    },
+    {
+      "decl": "Chemlib.Meta.MaxwellTactics.jacobian_comp",
+      "kind": "theorem",
+      "label_zh": "复合变换的 2x2 Jacobian 行列式相乘",
+      "label_en": "Two-by-two Jacobian determinant multiplies under composition",
+      "latex": "\\det\\begin{pmatrix} ae+bg & af+bh \\\\ ce+dg & cf+dh \\end{pmatrix} = (ad-bc)(eh-fg)",
+      "conditions_zh": "前提：a, b, c, d, e, f, g, h 为实数",
+      "conditions_en": "Premises: a, b, c, d, e, f, g and h are real numbers"
+    },
+    {
+      "decl": "Chemlib.Meta.MaxwellTactics.gibbs_add_heat",
+      "kind": "theorem",
+      "label_zh": "功变换与逆热变换恢复焓",
+      "label_en": "Work transform followed by the inverse heat transform recovers enthalpy",
+      "latex": "U - TS + pV + TS = U + pV",
+      "conditions_zh": "前提：U, T, S, p, V 为实数",
+      "conditions_en": "Premises: U, T, S, p and V are real numbers"
+    }
+  ],
+  "CORE-META-15": [
+    {
+      "decl": "Chemlib.Foundations.UnitSystems.electronVolt_reading",
+      "kind": "theorem",
+      "label_zh": "电子伏特在其标度下的读数为 1",
+      "label_en": "Electronvolt reads as one in its own scale",
+      "latex": "\\mathrm{toUnits}(\\mathrm{evScale},\\ \\mathrm{electronVolt}) = 1",
+      "conditions_zh": "前提：evScale 以电子伏特值缩放质量基准，其余基准单位保持不变",
+      "conditions_en": "Premises: evScale rescales the mass base by the electronvolt value and leaves the other base units unchanged"
+    },
+    {
+      "decl": "Chemlib.Foundations.UnitSystems.wavenumber_energy",
+      "kind": "theorem",
+      "label_zh": "每反厘米波数的光子能量校准",
+      "label_en": "Photon energy calibration at one inverse centimetre",
+      "latex": "\\mathrm{dimScale}(\\mathrm{wavenumberScale}(p),\\ \\mathrm{Energy}) = p.h \\cdot 299792458 \\cdot 100",
+      "conditions_zh": "前提：光速取精确 SI 值 299792458 米每秒，波数单位为每反厘米",
+      "conditions_en": "Premises: the speed of light takes the exact SI value 299792458 metres per second and the wavenumber is in inverse centimetres"
+    },
+    {
+      "decl": "Chemlib.Foundations.UnitSystems.hartree_reading",
+      "kind": "theorem",
+      "label_zh": "Hartree 标度下的倍数读数保持系数",
+      "label_en": "A Hartree-scaled multiple keeps its coefficient as a reading",
+      "latex": "\\mathrm{toUnits}(\\mathrm{hartreeScale}(a),\\ \\mathrm{ofUnits}(\\mathrm{siScale},\\ \\mathrm{Energy},\\ a_{\\mathrm{hartree}} \\cdot x)) = x",
+      "conditions_zh": "前提：a 为原子单位结构，其 hartree 与 bohr 字段均为正实数",
+      "conditions_en": "Premises: a is an atomic-units structure whose hartree and bohr fields are positive real numbers"
     }
   ],
   "CORE-NUCLEAR-01": [
@@ -3654,6 +4206,158 @@
       "conditions_en": "Premises: A self-adjoint and t strictly below the ground energy"
     }
   ],
+  "CORE-QUANT-18": [
+    {
+      "decl": "Chemlib.QuantumChemistry.HartreeFockExistence.hfEnergyComplex_im",
+      "kind": "theorem",
+      "label_zh": "Hermitian 积分使 Hartree–Fock 能量为实数",
+      "label_en": "Hermitian integrals make the Hartree–Fock energy real",
+      "latex": "\\operatorname{Im}\\left(E_{\\mathrm{HF}}^{\\mathbb{C}}(h,V,C)\\right) = 0",
+      "conditions_zh": "前提：h 为 Hermitian（hᴴ = h），且对所有 p, q, r, s 有 V(p,q,r,s) = conj V(q,p,s,r)",
+      "conditions_en": "Premises: h is Hermitian (hᴴ = h) and V(p,q,r,s) = conj V(q,p,s,r) for all p, q, r, s"
+    },
+    {
+      "decl": "Chemlib.QuantumChemistry.HartreeFockExistence.exists_hfEnergy_minimizer",
+      "kind": "theorem",
+      "label_zh": "有限基下的 Hartree–Fock 极小化框架存在",
+      "label_en": "A minimizing Hartree–Fock frame exists in a finite basis",
+      "latex": "\\exists\\, C \\in \\mathrm{Stiefel}(M,N),\\ \\forall D \\in \\mathrm{Stiefel}(M,N),\\ E_{\\mathrm{HF}}(C) \\le E_{\\mathrm{HF}}(D)",
+      "conditions_zh": "前提：占据自旋轨道数 N 不超过基组大小 M",
+      "conditions_en": "Premises: the number of occupied spin orbitals N does not exceed the basis size M"
+    },
+    {
+      "decl": "Chemlib.QuantumChemistry.HartreeFockExistence.hfEnergy_mul_unitary",
+      "kind": "theorem",
+      "label_zh": "占据轨道的酉旋转不改变 Hartree–Fock 能量",
+      "label_en": "Unitary rotation of occupied orbitals leaves the Hartree–Fock energy unchanged",
+      "latex": "E_{\\mathrm{HF}}(C U) = E_{\\mathrm{HF}}(C),\\quad U^{\\mathrm{H}} U = 1",
+      "conditions_zh": "前提：Cᴴ C = 1，U 为 N×N 酉矩阵",
+      "conditions_en": "Premises: Cᴴ C = 1 and U is an N-by-N unitary matrix"
+    },
+    {
+      "decl": "Chemlib.QuantumChemistry.HartreeFockExistence.stiefel_norm",
+      "kind": "theorem",
+      "label_zh": "Stiefel 框架的 Frobenius 范数为根号 N",
+      "label_en": "The Frobenius norm of a Stiefel frame is the square root of N",
+      "latex": "\\|C\\| = \\sqrt{N}",
+      "conditions_zh": "前提：Cᴴ C = 1，其中 C 为 M×N 复矩阵",
+      "conditions_en": "Premises: Cᴴ C = 1 for an M-by-N complex matrix C"
+    }
+  ],
+  "CORE-QUANT-19": [
+    {
+      "decl": "Chemlib.QuantumChemistry.MolecularSymmetryAction.abs_det_ortho",
+      "kind": "theorem",
+      "label_zh": "正交变换的雅可比行列式绝对值为 1",
+      "label_en": "The Jacobian determinant of an orthogonal map has absolute value one",
+      "latex": "\\left|\\det g\\right| = 1",
+      "conditions_zh": "前提：g 是正交群元素（旋转或反射）",
+      "conditions_en": "Premise: g is an element of the orthogonal group (a rotation or a reflection)"
+    },
+    {
+      "decl": "Chemlib.QuantumChemistry.MolecularSymmetryAction.norm_orthoPullback",
+      "kind": "theorem",
+      "label_zh": "正交拉回保持波函数范数",
+      "label_en": "Orthogonal pullback preserves the wavefunction norm",
+      "latex": "\\left\\|\\mathrm{orthoPullback}(g)\\,\\psi\\right\\| = \\left\\|\\psi\\right\\|",
+      "conditions_zh": "前提：ψ 为复平方可积波函数",
+      "conditions_en": "Premise: ψ is a complex square-integrable wavefunction"
+    },
+    {
+      "decl": "Chemlib.QuantumChemistry.MolecularSymmetryAction.orthogonal_energy_sectors",
+      "kind": "theorem",
+      "label_zh": "不同能量扇区相互正交",
+      "label_en": "Distinct energy sectors are orthogonal",
+      "latex": "\\langle \\psi, \\varphi \\rangle = 0",
+      "conditions_zh": "前提：ψ 属于能量 E 的本征空间，φ 属于能量 F 的本征空间，且 E ≠ F",
+      "conditions_en": "Premises: ψ lies in the energy eigenspace at E, φ at F, and E ≠ F"
+    },
+    {
+      "decl": "Chemlib.QuantumChemistry.MolecularSymmetryAction.multiplet_degeneracy",
+      "kind": "theorem",
+      "label_zh": "有限维本征空间中的对称伙伴导致简并",
+      "label_en": "Independent symmetry partners force degeneracy in a finite-dimensional eigenspace",
+      "latex": "2 \\le \\dim_{\\mathbb{C}}\\,\\mathrm{energyEigenspace}(A,E)",
+      "conditions_zh": "前提：拉回保持哈密顿量定义域并与哈密顿量交换，能量本征空间有限维，ψ 属于该空间，且 ψ 与其对称伙伴线性无关",
+      "conditions_en": "Premises: the pullback preserves the Hamiltonian domain and commutes with the Hamiltonian, the energy eigenspace is finite-dimensional, ψ lies in it, and ψ and its symmetry partner are linearly independent"
+    }
+  ],
+  "CORE-QUANT-20": [
+    {
+      "decl": "Chemlib.QuantumChemistry.Operators.RadialWavefunction.hardy",
+      "kind": "theorem",
+      "label_zh": "径向 Hardy 不等式",
+      "label_en": "Radial Hardy inequality",
+      "latex": "\\int_{0}^{\\infty} \\frac{|u(r)|^{2}}{r^{2}}\\,dr \\le 4\\int_{0}^{\\infty} |u'(r)|^{2}\\,dr",
+      "conditions_zh": "前提：u 为实约化径向振幅（RadialWavefunction）：u、u/r 与 u′ 在开半轴 (0, ∞) 上平方可积（关于 dr 测度），u 在 (0, ∞) 上连续可微，且 u²/r 在 0 与无穷远处趋于 0",
+      "conditions_en": "Premises: u is a real reduced radial amplitude (RadialWavefunction): u, u/r and u′ are square-integrable on the open half-line (0, ∞) with respect to dr, u is continuously differentiable on (0, ∞), and u²/r tends to 0 at 0 and at infinity"
+    },
+    {
+      "decl": "Chemlib.QuantumChemistry.Operators.RadialWavefunction.kinetic_interpolation",
+      "kind": "theorem",
+      "label_zh": "动能插值不等式",
+      "label_en": "Kinetic interpolation inequality",
+      "latex": "\\left\\|u'\\right\\|_{2}^{2} \\le \\left\\|u\\right\\|_{2}\\,\\left\\|u''\\right\\|_{2}",
+      "conditions_zh": "前提：u 为实约化径向振幅：u、u/r 与 u′ 在开半轴 (0, ∞) 上平方可积（关于 dr 测度），u 在 (0, ∞) 上连续可微且二阶连续可微，u²/r 在 0 与无穷远处趋于 0，且 u″ 在 (0, ∞) 上平方可积",
+      "conditions_en": "Premises: u is a real reduced radial amplitude: u, u/r and u′ are square-integrable on the open half-line (0, ∞) with respect to dr, u is continuously and twice continuously differentiable on (0, ∞), u²/r tends to 0 at 0 and at infinity, and u″ is square-integrable on (0, ∞)"
+    },
+    {
+      "decl": "Chemlib.QuantumChemistry.Operators.RadialWavefunction.coulomb_relative_bound",
+      "kind": "theorem",
+      "label_zh": "Coulomb 势的相对界",
+      "label_en": "Relative bound for the Coulomb potential",
+      "latex": "\\left\\|\\frac{Z\\,u}{r}\\right\\|_{2} \\le \\varepsilon\\,\\left\\|u''\\right\\|_{2} + \\frac{Z^{2}}{\\varepsilon}\\,\\left\\|u\\right\\|_{2}",
+      "conditions_zh": "前提：u 为实约化径向振幅：u、u/r 与 u′ 在开半轴 (0, ∞) 上平方可积（关于 dr 测度），u 在 (0, ∞) 上连续可微且二阶连续可微，u²/r 在 0 与无穷远处趋于 0，u″ 在 (0, ∞) 上平方可积，且 ε > 0",
+      "conditions_en": "Premises: u is a real reduced radial amplitude: u, u/r and u′ are square-integrable on the open half-line (0, ∞) with respect to dr, u is continuously and twice continuously differentiable on (0, ∞), u²/r tends to 0 at 0 and at infinity, u″ is square-integrable on (0, ∞), and ε > 0"
+    },
+    {
+      "decl": "Chemlib.QuantumChemistry.Operators.DenselyDefinedSymmetricOp.coulomb_selfAdjoint_lower_bound",
+      "kind": "theorem",
+      "label_zh": "Kato–Rellich 微扰的自伴性与能量下界",
+      "label_en": "Self-adjointness and lower bound of the Kato–Rellich perturbation",
+      "latex": "c_{\\mathrm{low}} = c - \\max\\left(\\frac{b}{1-a},\\ a|c| + b\\right)",
+      "conditions_zh": "前提：A 自伴且在 c 下方有界，B 为对称微扰，A 的定义域包含于 B 的定义域，且 B 关于 A 的相对界参数满足 0 ≤ a < 1 与 b ≥ 0",
+      "conditions_en": "Premises: A is self-adjoint and bounded below by c, B is a symmetric perturbation, the domain of A is contained in the domain of B, and the relative-bound parameters of B with respect to A satisfy 0 ≤ a < 1 and b ≥ 0"
+    }
+  ],
+  "CORE-QUANT-21": [
+    {
+      "decl": "Chemlib.QuantumChemistry.Operators.QuantumHamiltonianSystemFamily.rayleigh_lower_bound",
+      "kind": "theorem",
+      "label_zh": "Rayleigh 商给出扇区下界之上的上界",
+      "label_en": "The Rayleigh quotient is bounded below by the sector lower bound",
+      "latex": "E_{0}(q) \\le \\frac{\\langle x, H_{q}\\,x\\rangle}{\\|x\\|^{2}}",
+      "conditions_zh": "前提：x 非零且属于扇区 q 的算子定义域",
+      "conditions_en": "Premises: x is nonzero and lies in the operator domain of sector q"
+    },
+    {
+      "decl": "Chemlib.QuantumChemistry.Operators.QuantumHamiltonianSystemFamily.ionization_gap_lower_bound",
+      "kind": "theorem",
+      "label_zh": "电离能隙的下界",
+      "label_en": "Lower bound for the ionization gap",
+      "latex": "l - u \\le \\Delta E_{\\mathrm{ion}}",
+      "conditions_zh": "前提：试探态 ψ 属于中性扇区算子定义域且非零，l 不超过离子扇区的能量，ψ 的 Rayleigh 商不超过 u",
+      "conditions_en": "Premises: the trial state ψ lies in the operator domain of the neutral sector and is nonzero, l is at most the ion-sector energy, and the Rayleigh quotient of ψ is at most u"
+    },
+    {
+      "decl": "Chemlib.QuantumChemistry.Operators.QuantumHamiltonianSystemFamily.ionization_gap_upper_bound",
+      "kind": "theorem",
+      "label_zh": "电离能隙的上界",
+      "label_en": "Upper bound for the ionization gap",
+      "latex": "\\Delta E_{\\mathrm{ion}} \\le u - l",
+      "conditions_zh": "前提：试探态 ψ 属于离子扇区算子定义域且非零，l 不超过中性扇区的能量，ψ 的 Rayleigh 商不超过 u",
+      "conditions_en": "Premises: the trial state ψ lies in the operator domain of the ion sector and is nonzero, l is at most the neutral-sector energy, and the Rayleigh quotient of ψ is at most u"
+    },
+    {
+      "decl": "Chemlib.QuantumChemistry.Operators.QuantumHamiltonianSystemFamily.toUnits_ionization_gap_of_trials",
+      "kind": "theorem",
+      "label_zh": "两个归一化试探态在任意单位制下夹逼电离能隙",
+      "label_en": "Two normalized trial states enclose the ionization gap in every unit system",
+      "latex": "\\mathrm{toUnits}(s,\\ E_{0}^{\\mathrm{ion}} - R_{\\mathrm{neutral}}(x)) \\le \\mathrm{toUnits}(s,\\ \\Delta E_{\\mathrm{ion}}) \\le \\mathrm{toUnits}(s,\\ R_{\\mathrm{ion}}(y) - E_{0}^{\\mathrm{neutral}})",
+      "conditions_zh": "前提：x、y 分别为中性扇区与离子扇区算子定义域中的单位向量（范数为 1）",
+      "conditions_en": "Premises: x and y are unit vectors (norm 1) in the operator domains of the neutral and ion sectors"
+    }
+  ],
   "CORE-SPEC-01": [
     {
       "decl": "photonEnergy",
@@ -4166,6 +4870,120 @@
       "latex": "\\exists\\,C:\\mathrm{Ensemble}(o)",
       "conditions_zh": "",
       "conditions_en": ""
+    }
+  ],
+  "CORE-STATMECH-12": [
+    {
+      "decl": "Chemlib.StatisticalMechanics.IsingCenteredBox.expectMinus_eq",
+      "kind": "theorem",
+      "label_zh": "自旋翻转交换正负边界期望",
+      "label_en": "Spin flip exchanges plus- and minus-boundary expectations",
+      "latex": "\\mathbb{E}_{\\beta J}^{-L}[f] = \\mathbb{E}_{\\beta J}^{+L}[f \\circ \\mathrm{spinFlip}]",
+      "conditions_zh": "无额外前提（对所有边界条件与柱函数成立）",
+      "conditions_en": "No extra premise (holds for every boundary condition and cylinder function)"
+    },
+    {
+      "decl": "Chemlib.StatisticalMechanics.IsingCenteredBox.separation",
+      "kind": "theorem",
+      "label_zh": "低温下正负边界原点磁化的间隙分离",
+      "label_en": "Gap separation of the origin magnetization under opposite boundaries at low temperature",
+      "latex": "0 < g(\\beta J) \\le \\langle \\sigma_{0} \\rangle_{+} \\quad \\mathrm{and} \\quad \\langle \\sigma_{0} \\rangle_{-} \\le -g(\\beta J)",
+      "conditions_zh": "前提：Cold(β J)，即 3 exp(−2 β J) < 1/4",
+      "conditions_en": "Premise: Cold(β J), i.e. 3 exp(−2 β J) < 1/4"
+    },
+    {
+      "decl": "Chemlib.StatisticalMechanics.IsingCenteredBox.finite_dlr",
+      "kind": "theorem",
+      "label_zh": "有限体积 DLR 恒等式",
+      "label_en": "Finite-volume DLR identity",
+      "latex": "\\mathbb{E}_{\\beta J, b, L}[f] = \\mathbb{E}_{\\beta J, b, L}\\left[\\mathrm{dlrKernel}(\\beta J, \\Lambda, f)\\right]",
+      "conditions_zh": "前提：有限区域 Λ 严格位于中心盒内（对 Λ 中每个点，两个坐标的绝对值都小于 L）",
+      "conditions_en": "Premise: the finite region Λ lies strictly inside the centered box (both coordinates of every site have absolute value below L)"
+    },
+    {
+      "decl": "Chemlib.StatisticalMechanics.IsingCenteredBox.Patch.normalizer_eq",
+      "kind": "theorem",
+      "label_zh": "钉扎配分函数与局域自由能",
+      "label_en": "Pinned partition function and local free energy",
+      "latex": "\\log Z_{\\beta J, \\Lambda}(\\sigma) = -\\beta\\,F",
+      "conditions_zh": "前提：逆温 β > 0",
+      "conditions_en": "Premise: the inverse temperature β is positive"
+    }
+  ],
+  "CORE-STATMECH-13": [
+    {
+      "decl": "Chemlib.StatisticalMechanics.IsingGibbsCoexistence.coexistence",
+      "kind": "theorem",
+      "label_zh": "低温相共存给出两个不同 DLR 态",
+      "label_en": "Low-temperature coexistence gives two distinct DLR states",
+      "latex": "\\exists\\, \\mu, \\nu,\\quad \\mu(\\sigma_{0}) > 0,\\ \\nu(\\sigma_{0}) < 0,\\ \\mu \\ne \\nu",
+      "conditions_zh": "前提：Cold(β J)，即 3 exp(−2 β J) < 1/4",
+      "conditions_en": "Premise: Cold(β J), i.e. 3 exp(−2 β J) < 1/4"
+    },
+    {
+      "decl": "Chemlib.StatisticalMechanics.IsingGibbsCoexistence.cluster_gap",
+      "kind": "theorem",
+      "label_zh": "正负边界聚点保留 Peierls 磁化间隙",
+      "label_en": "Opposite-boundary cluster points retain the Peierls magnetization gap",
+      "latex": "g(\\beta J) \\le \\mu(\\sigma_{0}),\\qquad \\nu(\\sigma_{0}) \\le -g(\\beta J)",
+      "conditions_zh": "前提：Cold(β J)，μ 为正边界有限体积期望的聚点，ν 为负边界有限体积期望的聚点",
+      "conditions_en": "Premises: Cold(β J), μ is a cluster point of plus-boundary finite-volume expectations and ν of minus-boundary ones"
+    },
+    {
+      "decl": "Chemlib.StatisticalMechanics.IsingGibbsCoexistence.fieldEnergy_value",
+      "kind": "theorem",
+      "label_zh": "外场能与原点序参量的线性关系",
+      "label_en": "External field energy is linear in the origin order parameter",
+      "latex": "E_{\\mathrm{field}}(h,\\mu) = -h\\,\\mu(\\sigma_{0})",
+      "conditions_zh": "前提：h 为外场能量的量值，μ 为态",
+      "conditions_en": "Premises: h is the external field energy and μ is a state"
+    },
+    {
+      "decl": "Chemlib.StatisticalMechanics.IsingGibbsCoexistence.field_splitting",
+      "kind": "theorem",
+      "label_zh": "正外场使两个 Gibbs 态产生能量劈裂",
+      "label_en": "A positive field splits the energies of two Gibbs states",
+      "latex": "\\exists\\, \\mu, \\nu,\\quad E_{\\mathrm{field}}(h,\\mu) < E_{\\mathrm{field}}(h,\\nu)",
+      "conditions_zh": "前提：Cold(β J) 且外场 h > 0",
+      "conditions_en": "Premises: Cold(β J) and the field h is positive"
+    }
+  ],
+  "CORE-STATMECH-14": [
+    {
+      "decl": "Chemlib.StatisticalMechanics.MultiDimLatticeLimit.Model.pressure_error",
+      "kind": "theorem",
+      "label_zh": "每格点还原压力的显式误差界",
+      "label_en": "Explicit error bound for the reduced pressure per site",
+      "latex": "\\left|p_{L}(\\beta,\\mu) - p_{m}(\\beta,\\mu)\\right| \\le \\frac{\\mathrm{cutCost}(\\beta)}{m} + \\frac{2\\,C(\\beta,\\mu)\\,d\\,m}{L}",
+      "conditions_zh": "前提：β > 0，m > 0，L > 0，且 cutCost 为 4 β B d R",
+      "conditions_en": "Premises: β > 0, m > 0, L > 0, and cutCost equals 4 β B d R"
+    },
+    {
+      "decl": "Chemlib.StatisticalMechanics.MultiDimLatticeLimit.Model.pressure_limit",
+      "kind": "theorem",
+      "label_zh": "热力学极限中的压力收敛",
+      "label_en": "Pressure converges in the thermodynamic limit",
+      "latex": "\\lim_{L \\to \\infty} p_{L}(\\beta,\\mu) = p_{\\infty}(\\beta,\\mu)",
+      "conditions_zh": "前提：β > 0",
+      "conditions_en": "Premise: β > 0"
+    },
+    {
+      "decl": "Chemlib.StatisticalMechanics.MultiDimLatticeLimit.Model.pressure_convex",
+      "kind": "theorem",
+      "label_zh": "极限压力关于化学势的凸性",
+      "label_en": "Convexity of the limiting pressure in the chemical potential",
+      "latex": "p_{\\infty}(\\beta, a\\mu_{1} + b\\mu_{2}) \\le a\\,p_{\\infty}(\\beta,\\mu_{1}) + b\\,p_{\\infty}(\\beta,\\mu_{2})",
+      "conditions_zh": "前提：β > 0，a ≥ 0，b ≥ 0，a + b = 1",
+      "conditions_en": "Premises: β > 0, a ≥ 0, b ≥ 0, a + b = 1"
+    },
+    {
+      "decl": "Chemlib.StatisticalMechanics.MultiDimLatticeLimit.Model.partition_product",
+      "kind": "theorem",
+      "label_zh": "铺砌的配分函数乘积误差界",
+      "label_en": "Product error bound for the tiled partition function",
+      "latex": "\\exp(-E)\\,Z_{m}^{q^{d}} \\le Z_{L} \\le \\exp(E)\\,Z_{m}^{q^{d}}",
+      "conditions_zh": "前提：β > 0，L = q m + r 且 0 ≤ r < m，误差 E 取 error(L, m, β, μ)",
+      "conditions_en": "Premises: β > 0, L = q m + r with 0 ≤ r < m, and E is error(L, m, β, μ)"
     }
   ],
   "CORE-STRUCT-01": [
@@ -4702,6 +5520,44 @@
       "latex": "\\frac{|E_{\\mathrm{Redhead}} - E|}{E} \\le 0.02",
       "conditions_zh": "前提：处于脱附峰，且 E/(RT) 位于 [25, 40]",
       "conditions_en": "Premises: at a desorption peak and E/(RT) in [25, 40]"
+    }
+  ],
+  "CORE-SURF-08": [
+    {
+      "decl": "Chemlib.SurfaceAndCatalysis.UnicyclicCatalyticCycle.christiansen_steady_state",
+      "kind": "theorem",
+      "label_zh": "稳态 Christiansen 周转公式",
+      "label_en": "Steady-state Christiansen turnover formula",
+      "latex": "r = L\\,\\mathrm{unicyclicNetFlux}(f,b)",
+      "conditions_zh": "前提：环大小 m ≥ 2，所有 f(i) > 0 且 b(i) > 0，总负载 Σ x(i) = L，且对每个 i 有 f(i) x(i) − b(i) x(i+1) = r",
+      "conditions_en": "Premises: the ring size satisfies m ≥ 2, f(i) > 0 and b(i) > 0 for all i, total loading Σ x(i) = L, and f(i) x(i) − b(i) x(i+1) = r for every i"
+    },
+    {
+      "decl": "Chemlib.SurfaceAndCatalysis.UnicyclicCatalyticCycle.thermodynamic_cycle",
+      "kind": "theorem",
+      "label_zh": "热力学环与滞留点",
+      "label_en": "Thermodynamic cycle and stall point",
+      "latex": "\\frac{\\prod_{i} f_{i}}{\\prod_{i} b_{i}} = K_{\\mathrm{eq}}(g),\\qquad \\mathrm{TOF} = 0 \\iff K_{\\mathrm{eq}}(g) = 1",
+      "conditions_zh": "前提：所有 f(i) > 0 且 b(i) > 0，且局域细致平衡 f(i)/b(i) = exp(−g(i))",
+      "conditions_en": "Premises: f(i) > 0 and b(i) > 0 for all i, with local detailed balance f(i)/b(i) = exp(−g(i))"
+    },
+    {
+      "decl": "Chemlib.SurfaceAndCatalysis.UnicyclicCatalyticCycle.campbell_sum",
+      "kind": "theorem",
+      "label_zh": "Campbell 速率控制系数之和为 1",
+      "label_en": "The Campbell degrees of rate control sum to one",
+      "latex": "\\sum_{i} X_{\\mathrm{RC}}(i) = 1",
+      "conditions_zh": "前提：所有 f(i) > 0 且 b(i) > 0，且净通量非零（非滞留点）",
+      "conditions_en": "Premises: f(i) > 0 and b(i) > 0 for all i, and the net flux is nonzero (no stall)"
+    },
+    {
+      "decl": "Chemlib.SurfaceAndCatalysis.UnicyclicCatalyticCycle.bepRate_scaled",
+      "kind": "theorem",
+      "label_zh": "Brønsted–Evans–Polanyi 势垒的标度形式",
+      "label_en": "Scaled Brønsted–Evans–Polanyi barrier form",
+      "latex": "k = A\\,\\exp\\left(-\\mathrm{invRT}\\,(E + \\alpha\\,G)\\right)",
+      "conditions_zh": "前提：invRT 表示 1/(RT)，E 为势垒截距，α 为 Brønsted–Evans–Polanyi 斜率，G 为反应自由能",
+      "conditions_en": "Premises: invRT denotes 1/(RT), E is the barrier intercept, α the Brønsted–Evans–Polanyi slope and G the reaction free energy"
     }
   ],
   "CORE-THERMO-01": [
@@ -5263,6 +6119,44 @@
       "latex": "\\Delta_{\\mathrm{r}} G(-\\nu) = -\\Delta_{\\mathrm{r}} G(\\nu)",
       "conditions_zh": "",
       "conditions_en": ""
+    }
+  ],
+  "CORE-THERMO-16": [
+    {
+      "decl": "Chemlib.Thermodynamics.ExcessGibbsPhaseEq.excess_euler",
+      "kind": "theorem",
+      "label_zh": "过量 Gibbs 能量的 Euler 关系",
+      "label_en": "Euler relation for the excess Gibbs energy",
+      "latex": "\\sum_{i} x_{i}\\,\\log \\gamma_{i} = g(x)",
+      "conditions_zh": "前提：x 位于摩尔分数单纯形（各分量非负且总和为 1）",
+      "conditions_en": "Premise: x lies on the mole-fraction simplex (nonnegative entries summing to one)"
+    },
+    {
+      "decl": "Chemlib.Thermodynamics.ExcessGibbsPhaseEq.gibbsDuhem",
+      "kind": "theorem",
+      "label_zh": "活度系数的 Gibbs–Duhem 关系",
+      "label_en": "Gibbs–Duhem relation for activity coefficients",
+      "latex": "\\sum_{i} x_{i}\\,D(\\log \\gamma_{i})(x)[v] = 0",
+      "conditions_zh": "前提：x 位于单纯形，g 在 x 处可微且其一阶导数在 x 处可微，v 为任意组成方向",
+      "conditions_en": "Premises: x lies on the simplex, g is differentiable at x with differentiable first derivative, and v is any composition direction"
+    },
+    {
+      "decl": "Chemlib.Thermodynamics.ExcessGibbsPhaseEq.tpd_affine",
+      "kind": "theorem",
+      "label_zh": "仿射能量不驱动相分离",
+      "label_en": "An affine energy does not drive phase separation",
+      "latex": "\\mathrm{tpd}(L(\\cdot) + c,\\ x,\\ z) = 0",
+      "conditions_zh": "前提：L 为线性泛函，c 为常数，x 与 z 为组成向量",
+      "conditions_en": "Premises: L is a linear functional, c is a constant, and x and z are composition vectors"
+    },
+    {
+      "decl": "Chemlib.Thermodynamics.ExcessGibbsPhaseEq.envelope_eq_iff_tpd",
+      "kind": "theorem",
+      "label_zh": "相对内点处包络与切平面稳定性的等价",
+      "label_en": "At a relative interior point, the envelope touches the energy exactly when the tangent plane test passes",
+      "latex": "\\mathrm{env}(g)(x) = g(x) \\iff \\forall z \\in \\Delta,\\ \\mathrm{tpd}(g,x,z) \\ge 0",
+      "conditions_zh": "前提：g 在闭单纯形上连续，x 位于单纯形的相对内点（各分量严格为正），且 g 在 x 处可微",
+      "conditions_en": "Premises: g is continuous on the closed simplex, x lies in the relative interior of the simplex (all components strictly positive), and g is differentiable at x"
     }
   ],
   "Electrochemistry-TafelIdentifiability": [
@@ -20783,6 +21677,44 @@
       "conditions_en": "Premises: τ, k > 0"
     }
   ],
+  "M6-ComplexSylvesterSchur": [
+    {
+      "decl": "FormalChem.Foundations.ComplexSylvesterSchur.hermitianForm_congruence",
+      "kind": "theorem",
+      "label_zh": "Hermitian 型的合同变换",
+      "label_en": "Hermitian form under congruence",
+      "latex": "\\mathrm{hermitianForm}(P^{\\mathrm{H}} A P,\\ x) = \\mathrm{hermitianForm}(A,\\ P x)",
+      "conditions_zh": "前提：A 为 Hermitian 矩阵，P 为同阶方阵",
+      "conditions_en": "Premises: A is a Hermitian matrix and P is a square matrix of the same size"
+    },
+    {
+      "decl": "FormalChem.Foundations.ComplexSylvesterSchur.inertia_congruence",
+      "kind": "theorem",
+      "label_zh": "复 Hermitian 矩阵的惯性指数合同不变",
+      "label_en": "Inertia of a complex Hermitian matrix is invariant under congruence",
+      "latex": "\\mathrm{inertia}(P^{\\mathrm{H}} A P) = \\mathrm{inertia}(A)",
+      "conditions_zh": "前提：A 为 Hermitian，P 可逆",
+      "conditions_en": "Premises: A is Hermitian and P is invertible"
+    },
+    {
+      "decl": "FormalChem.Foundations.ComplexSylvesterSchur.block_det",
+      "kind": "theorem",
+      "label_zh": "分块行列式分解（允许奇异主元）",
+      "label_en": "Block determinant factorization (allowing a singular pivot)",
+      "latex": "\\det\\begin{pmatrix} A & B \\\\ B^{\\mathrm{H}} & D \\end{pmatrix} = \\det A \\cdot \\det(D - X^{\\mathrm{H}} A X)",
+      "conditions_zh": "前提：A 为 Hermitian 且 B = A X（A 无需可逆）",
+      "conditions_en": "Premises: A is Hermitian and B = A X (A need not be invertible)"
+    },
+    {
+      "decl": "FormalChem.Foundations.ComplexSylvesterSchur.block_posSemidef_iff",
+      "kind": "theorem",
+      "label_zh": "奇异半正定主元的广义 Schur 判据",
+      "label_en": "Generalized Schur criterion for a possibly singular positive semidefinite pivot",
+      "latex": "\\begin{pmatrix} A & B \\\\ B^{\\mathrm{H}} & D \\end{pmatrix} \\succeq 0 \\iff D - X^{\\mathrm{H}} A X \\succeq 0",
+      "conditions_zh": "前提：A 半正定且 B = A X",
+      "conditions_en": "Premises: A is positive semidefinite and B = A X"
+    }
+  ],
   "M6-ComputationalElectronicSynthesis": [
     {
       "decl": "reweighted_truncation",
@@ -20812,6 +21744,44 @@
       "conditions_en": "Premises: β > 0, A the second derivative with eigenvalues λ_i = ω_i² ≠ 0"
     }
   ],
+  "M6-CrystallographyD": [
+    {
+      "decl": "FormalChem.MaterialsAndSolidState.CrystallographyD.reciprocalD_biorthogonal",
+      "kind": "theorem",
+      "label_zh": "倒易基与正格矢双正交",
+      "label_en": "Reciprocal and direct vectors are biorthogonal",
+      "latex": "\\sum_{k} (\\mathrm{reciprocalD}\\,A)_{jk}\\,A_{ik} = 2\\pi\\,\\delta_{ij}",
+      "conditions_zh": "前提：A 的行列式非零",
+      "conditions_en": "Premise: A has nonzero determinant"
+    },
+    {
+      "decl": "FormalChem.MaterialsAndSolidState.CrystallographyD.det_reciprocalD",
+      "kind": "theorem",
+      "label_zh": "倒易晶格行列式",
+      "label_en": "Determinant of the reciprocal lattice matrix",
+      "latex": "\\det(\\mathrm{reciprocalD}\\,A) = \\frac{(2\\pi)^{d}}{\\det A}",
+      "conditions_zh": "前提：A 的行列式非零",
+      "conditions_en": "Premise: A has nonzero determinant"
+    },
+    {
+      "decl": "FormalChem.MaterialsAndSolidState.CrystallographyD.dSpacingD_scale",
+      "kind": "theorem",
+      "label_zh": "均匀缩放对晶面间距的影响",
+      "label_en": "Uniform dilation scales the interplanar spacing",
+      "latex": "d_{hkl}(cA) = c\\,d_{hkl}(A)",
+      "conditions_zh": "前提：A 的行列式非零，c > 0",
+      "conditions_en": "Premises: A has nonzero determinant and c > 0"
+    },
+    {
+      "decl": "FormalChem.MaterialsAndSolidState.CrystallographyD.a2PackingDensity_eq",
+      "kind": "theorem",
+      "label_zh": "单位三角晶格的堆积分数",
+      "label_en": "Packing fraction of the unit triangular lattice",
+      "latex": "\\rho_{\\mathrm{A}_{2}} = \\frac{\\pi}{2\\sqrt{3}}",
+      "conditions_zh": "前提：A₂ 晶格取单位最近邻距离，每个原胞计一个圆盘",
+      "conditions_en": "Premise: the A₂ lattice has unit nearest-neighbor distance and one disk is counted per primitive cell"
+    }
+  ],
   "M6-EnvironmentalProcessSynthesis": [
     {
       "decl": "donnan_selectivity",
@@ -20839,6 +21809,44 @@
       "latex": "D_{\\mathrm{crit}}\\!\\bigl(d, a, c\\,g(s), z\\bigr) < D_{\\mathrm{crit}}\\!\\bigl(d, a, c\\,g(s^{(i\\to y)}), z\\bigr)",
       "conditions_zh": "前提：i 为限制性资源，rate_i(s_i) < rate_i(y)，d, a, c > 0，z ≥ 0，a z < d c g(s)",
       "conditions_en": "Premises: i limiting, rate_i(s_i) < rate_i(y), d, a, c > 0, z ≥ 0, a z < d c g(s)"
+    }
+  ],
+  "M6-GershgorinCertificates": [
+    {
+      "decl": "FormalChem.Foundations.GershgorinCertificates.scaled_charpoly",
+      "kind": "theorem",
+      "label_zh": "对角相似保持特征多项式",
+      "label_en": "Diagonal similarity preserves the characteristic polynomial",
+      "latex": "\\chi_{\\mathrm{scaled}(A,w)} = \\chi_{A}",
+      "conditions_zh": "前提：所有权重 w(i) 严格为正",
+      "conditions_en": "Premise: every weight w(i) is strictly positive"
+    },
+    {
+      "decl": "FormalChem.Foundations.GershgorinCertificates.scaled_rowRadius",
+      "kind": "theorem",
+      "label_zh": "加权半径等于相似矩阵的行半径",
+      "label_en": "The weighted radius equals the row radius of the similar matrix",
+      "latex": "\\mathrm{rowRadius}(\\mathrm{scaled}(A,w),\\ i) = \\sum_{j \\ne i} \\frac{w_{j}}{w_{i}}\\,\\left|A_{ij}\\right|",
+      "conditions_zh": "前提：所有权重 w(i) 严格为正",
+      "conditions_en": "Premise: every weight w(i) is strictly positive"
+    },
+    {
+      "decl": "FormalChem.Foundations.GershgorinCertificates.eigenvalue_mem_scaled_interval_disc",
+      "kind": "theorem",
+      "label_zh": "加权区间圆盘包含全部特征值",
+      "label_en": "Weighted interval discs contain every eigenvalue",
+      "latex": "\\exists\\, i,\\ \\left|\\mu - C_{ii}\\right| \\le E_{ii} + \\sum_{j \\ne i} \\frac{w_{j}}{w_{i}}\\left(\\left|C_{ij}\\right| + E_{ij}\\right)",
+      "conditions_zh": "前提：w(i) > 0，逐元素误差满足 |A(i,j) − C(i,j)| ≤ E(i,j)，μ 为 A 的特征值",
+      "conditions_en": "Premises: w(i) > 0, the entrywise error satisfies |A(i,j) − C(i,j)| ≤ E(i,j), and μ is an eigenvalue of A"
+    },
+    {
+      "decl": "FormalChem.Foundations.GershgorinCertificates.posDef_of_interval_dominance",
+      "kind": "theorem",
+      "label_zh": "区间占优推出正定性",
+      "label_en": "Interval dominance implies positive definiteness",
+      "latex": "\\left(\\forall i,\\ \\mathrm{intervalRadius}(C,E,w,i) < \\operatorname{Re} C_{ii}\\right) \\implies A \\succ 0",
+      "conditions_zh": "前提：A 为 Hermitian，w(i) > 0，且逐元素误差满足 |A(i,j) − C(i,j)| ≤ E(i,j)",
+      "conditions_en": "Premises: A is Hermitian, w(i) > 0, and the entrywise error satisfies |A(i,j) − C(i,j)| ≤ E(i,j)"
     }
   ],
   "M6-NuclearDecayChainSynthesis": [
@@ -20926,6 +21934,82 @@
       "latex": "(Nb)^2 - \\mathrm{MS}(Nb,\\,p) \\le \\frac{\\tau_{\\mathrm{ren}}\\,\\pi^2 a^2\\,\\Theta}{3\\,p\\,\\gamma\\,b}",
       "conditions_zh": "前提：N, a, N_e, b, p, thermal, friction > 0，a² = N_e b²",
       "conditions_en": "Premises: N, a, N_e, b, p, thermal, friction > 0, a² = N_e b²"
+    }
+  ],
+  "M6-SpectralIndexBridges": [
+    {
+      "decl": "FormalChem.Foundations.SpectralIndexBridges.eigenvalues_bounds",
+      "kind": "theorem",
+      "label_zh": "特征值的端点界",
+      "label_en": "Endpoint bounds for eigenvalues",
+      "latex": "\\lambda_{\\min}(A) \\le \\lambda_{i} \\le \\lambda_{\\max}(A)",
+      "conditions_zh": "前提：A 为 Hermitian 矩阵，指标集合非空",
+      "conditions_en": "Premises: A is a Hermitian matrix and the index set is nonempty"
+    },
+    {
+      "decl": "FormalChem.Foundations.SpectralIndexBridges.sum_ordered_eq_trace",
+      "kind": "theorem",
+      "label_zh": "递减特征值之和等于实迹",
+      "label_en": "The decreasing spectrum sums to the real trace",
+      "latex": "\\sum_{i} \\lambda_{i} = \\operatorname{Re}\\operatorname{tr}(A)",
+      "conditions_zh": "前提：A 为 Hermitian 矩阵",
+      "conditions_en": "Premise: A is a Hermitian matrix"
+    },
+    {
+      "decl": "FormalChem.Foundations.SpectralIndexBridges.sum_sq_eq_trace_sq",
+      "kind": "theorem",
+      "label_zh": "特征值平方和等于 A² 的迹",
+      "label_en": "The sum of squared eigenvalues equals the trace of A squared",
+      "latex": "\\sum_{i} \\lambda_{i}^{2} = \\operatorname{Re}\\operatorname{tr}(A^{2})",
+      "conditions_zh": "前提：A 为 Hermitian 矩阵",
+      "conditions_en": "Premise: A is a Hermitian matrix"
+    },
+    {
+      "decl": "FormalChem.Foundations.SpectralIndexBridges.ascending_cost",
+      "kind": "theorem",
+      "label_zh": "Hoffman–Wielandt 升序代价",
+      "label_en": "Hoffman–Wielandt ascending cost",
+      "latex": "\\sum_{i} \\left(\\lambda_{i}^{\\uparrow}(A) - \\lambda_{i}^{\\uparrow}(B)\\right)^{2} = \\sum_{i} \\left(\\lambda_{i}(A) - \\lambda_{i}(B)\\right)^{2}",
+      "conditions_zh": "前提：A 与 B 均为 Hermitian 矩阵",
+      "conditions_en": "Premises: A and B are Hermitian matrices"
+    }
+  ],
+  "M6-StructureFactor2D": [
+    {
+      "decl": "FormalChem.StatisticalMechanics.StructureFactor2D.structureFactor2D_nonneg",
+      "kind": "theorem",
+      "label_zh": "静态结构因子非负",
+      "label_en": "The static structure factor is nonnegative",
+      "latex": "S(\\mathbf{k}) \\ge 0",
+      "conditions_zh": "前提：N 个点散射体位于平面，k 为角波矢",
+      "conditions_en": "Premises: N point scatterers lie in the plane and k is an angular wave vector"
+    },
+    {
+      "decl": "FormalChem.StatisticalMechanics.StructureFactor2D.structureFactor2D_le",
+      "kind": "theorem",
+      "label_zh": "结构因子的相干上界",
+      "label_en": "Coherent upper bound for the structure factor",
+      "latex": "S(\\mathbf{k}) \\le N",
+      "conditions_zh": "前提：N > 0",
+      "conditions_en": "Premise: N > 0"
+    },
+    {
+      "decl": "FormalChem.StatisticalMechanics.StructureFactor2D.structureFactor2D_zero",
+      "kind": "theorem",
+      "label_zh": "前向散射达到相干上界",
+      "label_en": "Forward scattering attains the coherent upper bound",
+      "latex": "S(\\mathbf{0}) = N",
+      "conditions_zh": "前提：波矢为零",
+      "conditions_en": "Premise: the wave vector is zero"
+    },
+    {
+      "decl": "FormalChem.StatisticalMechanics.StructureFactor2D.structureFactor2D_a2_bragg",
+      "kind": "theorem",
+      "label_zh": "A₂ 倒易矢量处的完整 Bragg 峰",
+      "label_en": "Full Bragg peak at an A₂ reciprocal vector",
+      "latex": "S\\left(\\mathrm{recipVecD}(A_{\\mathrm{A}_{2}}, m)\\right) = N",
+      "conditions_zh": "前提：每个位置 r(j) 都是 A₂ 原胞基向量的整数组合",
+      "conditions_en": "Premise: every position r(j) is an integer combination of the A₂ primitive basis vectors"
     }
   ],
   "M6-StructureMaterialsSynthesis": [

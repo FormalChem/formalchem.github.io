@@ -962,10 +962,16 @@ def _collect_decl_lines(
 
 
 def _top_level_assign_index(block: str) -> int:
-    """Index of the first top-level ``:=`` in ``block``, or -1."""
+    """Index of the first top-level ``:=`` terminating the type, or -1.
+
+    ``let``/``have`` bindings inside a type also use ``:=``; skip those so the
+    extracted statement keeps the full conclusion rather than cutting at the
+    binding.
+    """
     depth = 0
     i = 0
     n = len(block)
+    pending_binding = False
     while i < n:
         ch = block[i]
         if ch in "([{⟨":
@@ -981,8 +987,19 @@ def _top_level_assign_index(block: str) -> int:
                 if block[i] == '"':
                     break
                 i += 1
+        elif depth == 0 and (ch.isalpha() or ch == "_"):
+            j = i
+            while j < n and (block[j].isalnum() or block[j] in "_'"):
+                j += 1
+            if block[i:j] in ("let", "have"):
+                pending_binding = True
+            i = j
+            continue
         elif depth == 0 and block.startswith(":=", i):
-            return i
+            if pending_binding:
+                pending_binding = False
+            else:
+                return i
         i += 1
     return -1
 
@@ -1009,7 +1026,35 @@ def _extract_file_declarations(
     items: list[dict] = []
     sha = full_sha or "HEAD"
 
-    def add_item(kind: str, name: str, start_idx: int, max_lines: int) -> None:
+    # Track Lean namespaces so the fully qualified name matches the real
+    # declaration name even when a file basename differs from its namespace.
+    namespace_by_line: list[str] = [""] * (len(lines) + 1)
+    ns_stack: list[tuple[str, str]] = []
+    for idx, raw_line in enumerate(lines):
+        stripped = raw_line.strip()
+        ns_match = re.match(r"namespace\s+([A-Za-z_][A-Za-z0-9_.']*)", stripped)
+        sec_match = re.match(r"section\b(?:\s+([A-Za-z_][A-Za-z0-9_.']*))?", stripped)
+        end_match = re.match(r"end\b(?:\s+([A-Za-z_][A-Za-z0-9_.']*))?\s*$", stripped)
+        if ns_match:
+            ns_stack.append(("namespace", ns_match.group(1)))
+        elif sec_match:
+            ns_stack.append(("section", sec_match.group(1) or ""))
+        elif end_match:
+            end_name = end_match.group(1) or ""
+            if end_name:
+                while ns_stack:
+                    kind, name = ns_stack.pop()
+                    if name == end_name or name.endswith("." + end_name):
+                        break
+            elif ns_stack:
+                ns_stack.pop()
+        namespace_by_line[idx + 1] = ".".join(
+            name for kind, name in ns_stack if kind == "namespace" and name
+        )
+
+    def add_item(
+        kind: str, name: str, start_idx: int, max_lines: int, namespace: str = ""
+    ) -> None:
         if start_idx >= len(lines):
             return
         line_no = start_idx + 1
@@ -1017,10 +1062,16 @@ def _extract_file_declarations(
         code = _declaration_code(kind, block_lines)
         if not code:
             return
+        if namespace and not (name == namespace or name.startswith(namespace + ".")):
+            fqn = f"{namespace}.{name}"
+        elif namespace:
+            fqn = name
+        else:
+            fqn = f"{module}.{name}" if module else name
         items.append(
             {
                 "name": name,
-                "fqn": f"{module}.{name}" if module else name,
+                "fqn": fqn,
                 "kind": kind,
                 "lean_code": code,
                 "lean_file": rel_file,
@@ -1036,7 +1087,7 @@ def _extract_file_declarations(
             continue
         line_no = masked.count("\n", 0, match.start()) + 1
         max_lines = 16 if kind in ("theorem", "lemma") else 14 if kind in ("structure", "class") else 10
-        add_item(kind, name, line_no - 1, max_lines)
+        add_item(kind, name, line_no - 1, max_lines, namespace_by_line[line_no])
 
     # Last-resort commands for meta/tactic modules with no def/theorem at all.
     if not items:
@@ -1129,17 +1180,36 @@ def _unit_key_formulas(
     """Attach verbatim Lean source to each translated formula item."""
     if not formula_items:
         return _fallback_key_formulas(declarations)
-    by_name: dict[str, dict] = {}
+    by_name: dict[str, list[dict]] = {}
     by_fqn: dict[str, dict] = {}
     for item in declarations:
-        by_name.setdefault(item["name"], item)
+        by_name.setdefault(item["name"], []).append(item)
         by_fqn.setdefault(item["fqn"], item)
     out: list[dict] = []
     for raw in formula_items:
         decl = str(raw.get("decl") or "").strip()
-        found = by_name.get(decl) or by_fqn.get(decl)
+        found = by_fqn.get(decl)
+        if found is None:
+            named = by_name.get(decl, [])
+            if len(named) == 1:
+                found = named[0]
         if found is None and "." in decl:
-            found = by_name.get(decl.rsplit(".", 1)[-1])
+            suffix = "." + decl
+            matches = [item for item in declarations if item["fqn"].endswith(suffix)]
+            if len(matches) == 1:
+                found = matches[0]
+        if found is None and "." in decl:
+            named = by_name.get(decl.rsplit(".", 1)[-1], [])
+            if len(named) == 1:
+                found = named[0]
+        if found is None:
+            # Pre-existing short-name formulas may be ambiguous across nested
+            # namespaces; keep the first declaration as before.
+            named = by_name.get(decl) or (
+                by_name.get(decl.rsplit(".", 1)[-1]) if "." in decl else None
+            )
+            if named:
+                found = named[0]
         out.append(
             {
                 "decl": decl,
@@ -1513,8 +1583,8 @@ def write_expert_review_pack(
     source: Path,
     chemlib: Path | None,
     public_data_dir: Path,
-) -> int:
-    """Write ``expert-review-pack.json`` and return its byte size."""
+) -> tuple[int, dict]:
+    """Write ``expert-review-pack.json`` and return its byte size and payload."""
     pack = build_expert_review_pack(catalog, source=source, chemlib=chemlib)
     path = public_data_dir / "expert-review-pack.json"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -1527,4 +1597,4 @@ def write_expert_review_pack(
         f"T0={s['by_tier']['T0']} T1={s['by_tier']['T1']} "
         f"T2={s['by_tier']['T2']} T3={s['by_tier']['T3']})"
     )
-    return size
+    return size, pack

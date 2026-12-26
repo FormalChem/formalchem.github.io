@@ -146,6 +146,96 @@ def write_indexes(directory: Path, catalog: dict, texts: dict[str, dict]) -> Non
                   {name: translations[name] for name in keys if name in translations})
 
 
+def build_search_formulas_index(pack: dict) -> dict:
+    """Build the compact client-side formula and physical-symbol index."""
+    units: list[dict] = []
+    formula_total = 0
+    symbol_total = 0
+    for unit in pack.get("units") or []:
+        formulas: list[dict] = []
+        for index, formula in enumerate(unit.get("key_formulas") or []):
+            formulas.append(
+                {
+                    "formulaIndex": index,
+                    "decl": formula.get("decl") or "",
+                    "kind": formula.get("kind") or "",
+                    "label": formula.get("label_en") or "",
+                    "label_zh": formula.get("label_zh") or "",
+                    "latex": formula.get("latex") or "",
+                    "conditions": formula.get("conditions_en") or "",
+                    "conditions_zh": formula.get("conditions_zh") or "",
+                }
+            )
+        brief = unit.get("chemist_brief") or {}
+        symbols: list[dict] = []
+        for item in brief.get("symbols") or []:
+            if not isinstance(item, dict):
+                continue
+            sym = str(item.get("sym") or "").strip()
+            if not sym:
+                continue
+            symbols.append(
+                {
+                    "sym": sym,
+                    "meaning": str(item.get("en") or "").strip(),
+                    "meaning_zh": str(item.get("zh") or "").strip(),
+                }
+            )
+        brief_text = {
+            key: brief.get(key)
+            for key in (
+                "one_liner_en",
+                "one_liner_zh",
+                "assumptions_en",
+                "assumptions_zh",
+                "limitations_en",
+                "limitations_zh",
+                "review_questions_en",
+                "review_questions_zh",
+            )
+            if brief.get(key)
+        }
+        formula_total += len(formulas)
+        symbol_total += len(symbols)
+        units.append(
+            {
+                "id": unit.get("id") or "",
+                "title": unit.get("title") or "",
+                "title_zh": unit.get("title_zh") or "",
+                "domain": unit.get("domain") or "",
+                "formulas": formulas,
+                "symbols": symbols,
+                "brief": brief_text,
+            }
+        )
+    units.sort(key=lambda item: item["id"])
+    summary = pack.get("summary") or {}
+    return {
+        "schema_version": 1,
+        "generated": pack.get("generated"),
+        "chemlib_rev": summary.get("chemlib_rev"),
+        "formalchem_rev": summary.get("formalchem_rev"),
+        "counts": {
+            "units": len(units),
+            "formulas": formula_total,
+            "symbols": symbol_total,
+        },
+        "units": units,
+    }
+
+
+def write_search_formulas_index(pack: dict, public_data_dir: Path) -> int:
+    """Write ``search-formulas.json`` and return its byte size."""
+    index = build_search_formulas_index(pack)
+    size = write(public_data_dir / "search-formulas.json", index)
+    counts = index["counts"]
+    print(
+        f"wrote {public_data_dir / 'search-formulas.json'} ({size / 1024:.1f} KB, "
+        f"units={counts['units']} formulas={counts['formulas']} symbols={counts['symbols']})"
+    )
+    return size
+
+
 def write_exports(
     catalog: dict, *, source: Path, chemlib: Path | None, out: Path, site: Path, public_data_dir: Path,
     include_papers: bool, research: dict | None, evidence_summary: dict,
@@ -204,9 +294,10 @@ def write_exports(
     write(public_data_dir / "atlas.json", atlas)
     write(public_data_dir / "review-index.json", review)
     write_indexes(public_data_dir, catalog, texts)
-    write_expert_review_pack(
+    _, pack = write_expert_review_pack(
         catalog, source=source, chemlib=chemlib, public_data_dir=public_data_dir
     )
+    write_search_formulas_index(pack, public_data_dir)
     payload = dict(catalog, companion_repos=summary_export.get("companion_repos", {}))
     if legacy:
         for lang, mapping in statements.items():
