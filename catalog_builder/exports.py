@@ -299,8 +299,6 @@ def write_exports(
     )
     write_search_formulas_index(pack, public_data_dir)
     payload = dict(catalog, companion_repos=summary_export.get("companion_repos", {}))
-    if research is not None and research["summary"]["schema_version"] == 2:
-        payload["research_archive"] = research
     if legacy:
         for lang, mapping in statements.items():
             write(out.parent / f"statements.{lang}.json", mapping)

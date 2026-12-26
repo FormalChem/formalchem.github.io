@@ -866,8 +866,11 @@ _SYNTAX_RE = re.compile(
 _MACRO_RULES_RE = re.compile(r"^[ \t]*macro_rules\b", re.MULTILINE)
 
 
+_LEAN_CHAR = re.compile(r"'(?:[^'\\\n]|\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|[^\n]))'")
+
+
 def _mask_lean(text: str) -> str:
-    """Blank out Lean comments and string literals while preserving newlines."""
+    """Blank out Lean comments, character and string literals while preserving newlines."""
     out = list(text)
     i = 0
     n = len(text)
@@ -901,6 +904,10 @@ def _mask_lean(text: str) -> str:
             while i < n and text[i] != "\n":
                 out[i] = " "
                 i += 1
+            continue
+        if ch == "'" and (literal := _LEAN_CHAR.match(text, i)):
+            out[i:literal.end()] = " " * len(literal[0])
+            i = literal.end()
             continue
         if ch == '"':
             out[i] = " "

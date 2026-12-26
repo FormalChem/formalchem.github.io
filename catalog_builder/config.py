@@ -61,10 +61,8 @@ PAPER_ZENODO_DOIS: dict[str, str] = {
     "Conjectures/Mohar": "10.5281/zenodo.25106438",
 }
 
-# Original deposits for predecessor suites, including those folded into v4.
-# The MorseAnd2DLJ finite-cluster proofs moved into LJ2DCrystallization.
+# Only exact study-to-deposit matches. MorseAnd2DLJ covers just part of the v4 monograph.
 STUDY_ZENODO_SUITES = {
-    "lj2d-crystallization": "Conjectures/MorseAnd2DLJ",
     "perdew-sun-exact-exchange": "Conjectures/PerdewSunFx",
     "muller-q2-atomic": "Conjectures/MullerQ2Atomic",
     "universal-ionization-67": "Conjectures/UniversalIonization",

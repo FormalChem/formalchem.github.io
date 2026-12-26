@@ -7,10 +7,14 @@ import re
 import subprocess
 from collections import defaultdict
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import yaml
 
-from .config import FEATURED_EXAMPLE_FQNS, _FULL_SHA_RE, _VALID_AUDIT_VERDICTS
+from .config import (
+    FEATURED_EXAMPLE_FQNS, PAPERS_RELEASE_TAG, PAPER_PDF_ASSETS, REPO_URL,
+    _FULL_SHA_RE, _VALID_AUDIT_VERDICTS,
+)
 
 
 _YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
@@ -161,6 +165,10 @@ def verify_payload(
             if isinstance(val, str) and val:
                 urls.append((f"entry[{eid}].{field}", val, owner, None))
 
+    release_pdfs = {
+        f"{REPO_URL}/releases/download/{PAPERS_RELEASE_TAG}/{filename}"
+        for filename, _ in PAPER_PDF_ASSETS.values()
+    }
     for entry in research_entries:
         eid = entry.get("id", "<unknown>")
         entry_url = entry.get("url")
@@ -173,6 +181,9 @@ def verify_payload(
             urls.append(
                 (f"research_entry[{eid}].url", entry_url, "formalchem-research", expected_rel)
             )
+        pdf = entry.get("paper_pdf_url")
+        if pdf and urlsplit(pdf).hostname == "github.com" and pdf not in release_pdfs:
+            urls.append((f"research_entry[{eid}].paper_pdf_url", pdf, "formalchem-research", None))
         for field in (
             "derivation_url",
             "suite_readme_url",
