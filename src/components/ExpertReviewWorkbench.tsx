@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import katex from "katex"
 import { withBase } from "../lib/paths"
+import { normalizeFormulaText } from "../lib/searchConfig"
 import type { Lang } from "../lib/types"
 
 type Tier = "T0" | "T1" | "T2" | "T3"
@@ -1290,6 +1291,7 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
   const [autoExpand, setAutoExpand] = useState(false)
   const [openSources, setOpenSources] = useState<Record<string, boolean>>({})
   const initialExpandDone = useRef(false)
+  const deepLinkRef = useRef<{ unit: string; formulaIndex: number | null } | null>(null)
 
   const [records, setRecords] = useState<Record<string, ReviewRecord>>({})
   const [profile, setProfile] = useState<Profile>(emptyProfile())
@@ -1377,6 +1379,14 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
       if (qStatus) setStatus(qStatus)
       const qQuery = params.get("q")
       if (qQuery) setQuery(qQuery)
+      const qUnit = params.get("unit")
+      if (qUnit) {
+        const hashMatch = /^#formula-(\d+)$/.exec(window.location.hash)
+        deepLinkRef.current = {
+          unit: qUnit,
+          formulaIndex: hashMatch ? Number(hashMatch[1]) : null,
+        }
+      }
     } catch {
       /* ignore malformed query string */
     }
@@ -1412,12 +1422,13 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
       setOrDelete("verdict", verdict, "all")
       setOrDelete("status", status, "all")
       setOrDelete("q", query.trim(), "")
+      setOrDelete("unit", expanded ?? "", "")
       const next = `${url.pathname}${params.toString() ? `?${params.toString()}` : ""}${url.hash}`
       window.history.replaceState(null, "", next)
     } catch {
       /* ignore history errors */
     }
-  }, [tier, domain, repo, verdict, status, query, hydrated])
+  }, [tier, domain, repo, verdict, status, query, expanded, hydrated])
 
   const units = useMemo(() => pack?.units ?? [], [pack])
   const domains = useMemo(() => pack?.domains ?? [], [pack])
@@ -1442,6 +1453,7 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
 
   const filtered = useMemo(() => {
     const needles = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
+    const normNeedles = needles.map(normalizeFormulaText)
     return units.filter((unit) => {
       if (tier !== "all" && unit.tier !== tier) return false
       if (domain !== "all" && unit.domain !== domain) return false
@@ -1455,6 +1467,7 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
       }
       if (status === "needs_revision" && st !== "needs_revision") return false
       if (needles.length) {
+        const brief = unitBrief(unit)
         const hay = [
           unit.id,
           unit.title,
@@ -1484,11 +1497,20 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
             f.conditions_en,
             f.lean_code,
           ]),
-        ]
-          .join(" ")
-          .toLowerCase()
-        for (const needle of needles) {
-          if (!hay.includes(needle)) return false
+          brief?.one_liner_zh ?? "",
+          brief?.one_liner_en ?? "",
+          ...(brief?.assumptions_zh ?? []),
+          ...(brief?.assumptions_en ?? []),
+          ...(brief?.limitations_zh ?? []),
+          ...(brief?.limitations_en ?? []),
+          ...(brief?.review_questions_zh ?? []),
+          ...(brief?.review_questions_en ?? []),
+          ...(brief?.symbols ?? []).flatMap((s) => [s.sym ?? "", s.zh ?? "", s.en ?? ""]),
+        ].join(" ")
+        const rawHay = hay.toLowerCase()
+        const normHay = normalizeFormulaText(hay)
+        for (let i = 0; i < needles.length; i += 1) {
+          if (!rawHay.includes(needles[i]) && !normHay.includes(normNeedles[i])) return false
         }
       }
       return true
@@ -1516,10 +1538,56 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
     window.requestAnimationFrame(() => attempt(3))
   }, [])
 
+  const scrollToDeepLink = useCallback((unitId: string, formulaIndex: number | null) => {
+    const attempt = (tries: number) => {
+      const formulaNode =
+        formulaIndex !== null ? document.getElementById(`formula-${formulaIndex}`) : null
+      const node = formulaNode ?? document.getElementById(`er-card-${unitId}`)
+      if (node) {
+        node.scrollIntoView({ behavior: "smooth", block: "start" })
+        return
+      }
+      if (tries > 0) window.setTimeout(() => attempt(tries - 1), 60)
+    }
+    window.requestAnimationFrame(() => attempt(12))
+  }, [])
+
+  // Apply a ?unit=<id>#formula-<idx> deep link from global search.
+  useEffect(() => {
+    if (loadState !== "ready" || !pack || !hydrated) return
+    const deep = deepLinkRef.current
+    if (!deep) return
+    deepLinkRef.current = null
+    const unit = pack.units.find((item) => item.id === deep.unit)
+    if (!unit) return
+    initialExpandDone.current = true
+    const hasActiveFilters =
+      tier !== "all" ||
+      domain !== "all" ||
+      repo !== "all" ||
+      verdict !== "all" ||
+      status !== "all" ||
+      query.trim().length > 0
+    if (hasActiveFilters) {
+      setTier("all")
+      setDomain("all")
+      setRepo("all")
+      setVerdict("all")
+      setStatus("all")
+      setQuery("")
+    }
+    const index = units.findIndex((item) => item.id === unit.id)
+    if (index < 0) return
+    setPage(Math.floor(index / PAGE_SIZE) + 1)
+    setExpanded(unit.id)
+    scrollToDeepLink(unit.id, deep.formulaIndex)
+  }, [loadState, pack, hydrated, units, tier, domain, repo, verdict, status, query, scrollToDeepLink])
+
   // On first load, open the first matching card so chemists land on a full,
   // readable card instead of a list of closed titles.
   useEffect(() => {
     if (loadState !== "ready" || initialExpandDone.current) return
+    if (deepLinkRef.current) return
     initialExpandDone.current = true
     if (expanded === null && filtered.length > 0) {
       setExpanded(filtered[0].id)
@@ -1619,9 +1687,10 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
     setOrDelete("verdict", verdict, "all")
     setOrDelete("status", status, "all")
     setOrDelete("q", query.trim(), "")
+    setOrDelete("unit", expanded ?? "", "")
     url.search = params.toString()
     return url.toString()
-  }, [tier, domain, repo, verdict, status, query])
+  }, [tier, domain, repo, verdict, status, query, expanded])
 
   const handleCopyLink = useCallback(() => {
     copyText(shareableUrl()).then(
@@ -2189,7 +2258,11 @@ export default function ExpertReviewWorkbench({ lang, base }: { lang: Lang; base
               const html = formula.latex ? renderFormulaHtml(formula.latex) : ""
               const sourceKey = formulaSourceKey(unit.id, index, formula)
               return (
-                <div key={`${formula.decl}-${index}`} className="er-formula-card">
+                <div
+                  key={`${formula.decl}-${index}`}
+                  id={`formula-${index}`}
+                  className="er-formula-card"
+                >
                   <div className="er-formula-head">
                     <span className={`er-formula-badge er-formula-badge-${formulaKindClass(formula)}`}>
                       {formulaKindLabel(formula, c)}

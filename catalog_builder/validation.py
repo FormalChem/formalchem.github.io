@@ -442,17 +442,22 @@ def _merge_local_evidence(
                 raise RuntimeError(f"{chemlib_meta_path}: entries must match chemlib proved IDs exactly")
             for eid, item in cmeta.items():
                 cavs = item.get("caveats") if "caveats" in item else item.get("caveats_en")
+                # chemlib allows audit records without a rationale field (its own
+                # check_repo.py only requires record_id, reference and caveats_en).
+                rationale = item.get("rationale")
                 if (
                     not isinstance(item, dict) or item.get("derivation_depth") not in _DERIVATION_DEPTHS
                     or not _nonempty(item.get("primary_theorem"))
                     or item["primary_theorem"] not in upstream_decls[eid]
-                    or not _nonempty(item.get("rationale")) or not _valid_caveats(cavs)
+                    or (rationale is not None and not isinstance(rationale, str))
+                    or not _valid_caveats(cavs)
                 ):
                     raise RuntimeError(f"{chemlib_meta_path}: invalid semantic metadata for {eid}")
                 counts[item["derivation_depth"]] += 1
                 upstream[eid]["derivation_depth"] = item["derivation_depth"]
                 upstream[eid]["primary_theorem"] = item["primary_theorem"]
-                upstream[eid]["rationale"] = item["rationale"]
+                if _nonempty(rationale):
+                    upstream[eid]["rationale"] = rationale
                 upstream[eid]["caveats"] = cavs
                 if _nonempty(item.get("reference")):
                     upstream[eid]["reference"] = item["reference"]

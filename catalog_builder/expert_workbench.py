@@ -1513,8 +1513,8 @@ def write_expert_review_pack(
     source: Path,
     chemlib: Path | None,
     public_data_dir: Path,
-) -> int:
-    """Write ``expert-review-pack.json`` and return its byte size."""
+) -> tuple[int, dict]:
+    """Write ``expert-review-pack.json`` and return its byte size and payload."""
     pack = build_expert_review_pack(catalog, source=source, chemlib=chemlib)
     path = public_data_dir / "expert-review-pack.json"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -1527,4 +1527,4 @@ def write_expert_review_pack(
         f"T0={s['by_tier']['T0']} T1={s['by_tier']['T1']} "
         f"T2={s['by_tier']['T2']} T3={s['by_tier']['T3']})"
     )
-    return size
+    return size, pack
