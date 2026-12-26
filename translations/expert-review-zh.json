@@ -8,6 +8,16 @@
     "caveats_zh": [],
     "expert_rationale_zh": null
   },
+  "CORE-ANALYT-02": {
+    "title_zh": "过程测量与分析响应",
+    "doc_summary_zh": "过程测量与分析响应——平衡转化率与溶剂萃取分数均落在 0 到 1 之间，因此转化并萃取后的回收量不超过投料量；EDTA 滴定目标判据等价于条件稳定常数与金属总浓度的乘积判据；恒定加标使累积回收率漂移随样品数线性增长；空白响应对三倍噪声扰动的导数给出 3σ 检测限；范第姆特塔板高度给出空间窗函数的第一零点；连续反应一级产物的固定时间转化率、逆流有效数与检测阈值比都以正参数为前提；对数活度对比沿参考组分可加，其符号判别富集。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [
+      "简化标量分析公式（平衡转化率、萃取分数、线性校准、3σ 检测限）；基质效应、干扰组分与非理想响应未纳入。",
+      "综合了理想化的平衡转化、萃取、校准与传质模型；各导入模型自身的适用范围假设仍然有效。"
+    ],
+    "expert_rationale_zh": null
+  },
   "CORE-BIOCHEM-01": {
     "title_zh": "生化系统中的质子动力势、催化、渗透、折叠与周转定律",
     "doc_summary_zh": "生化系统的量纲定律——膜电压差与 pH 差采用相同取向。折叠使用带符号的摩尔变化量。只有这些差的正分支才有正性结论。催化效率是单位酶的低底物斜率，周转时间假设饱和。渗透假设理想稀溶质。",
@@ -80,6 +90,16 @@
     "caveats_zh": [],
     "expert_rationale_zh": null
   },
+  "CORE-BIOCHEM-08": {
+    "title_zh": "代谢通量、能量约束与酶调控",
+    "doc_summary_zh": "代谢通量、能量约束与酶调控——复平衡质量作用通量同时落在有界 FBA 多面体与通量锥内；非负稳态通量沿闭合循环的净 Gibbs 贡献为零；正反应亲和势等价于前向可行；代谢控制系数之和继承电子守恒给出的产率上界；pKa 匹配时两站点酶在最适 pH 处净电荷为零；最适活性区室为膜质子动力势贡献中点 pH 项；不可逆衰减后最适 pH 处速率仍低于初始本征速率；约化连锁能变化积分负的摄取差；折叠活性分数严格介于 0 与 1 之间；校读降低判别因子；Hill 系数超过位点数时开关增益胜过 MWC 斜率。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [
+      "约化酶学/热力学模型带有显式模型假设（MWC 饱和、校读赔率、FBA/通量锥假设），综合结论继承这些假设。",
+      "结论继承有限网络、通量锥、两态/MWC、Hill 等专门模型假设；不声称一般代谢存在性定理。"
+    ],
+    "expert_rationale_zh": null
+  },
   "CORE-BRIDGE-01": {
     "title_zh": "跨化学学科的共同量纲定律",
     "doc_summary_zh": "跨化学学科的共同量纲定律——物理量等式保持量纲。标量模型使用其输入的 SI 值。代数恒等式延拓到 Lean 的全函数除法。物理解释要求正的速率、温度、频率和分母。",
@@ -99,6 +119,66 @@
   "CORE-BRIDGE-03": {
     "title_zh": "由表面周转测量得到表观活化能",
     "doc_summary_zh": "由表面周转测量得到表观活化能——基元速率具有时间的倒数单位。吸附指前因子则具有压力的倒数单位。两者服从同一活化定律，其中吸附焓带符号。在固定正压力下，周转频率与基元速率之比给出占据分数。其补集控制表观势垒的移动。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-BRIDGE-04": {
+    "title_zh": "哈密顿量对称扇区与偶极选择",
+    "doc_summary_zh": "哈密顿量对称扇区与偶极选择——前提结构：Symmetry 要求幺正性、定义域不变性与对易性。",
+    "model_assumptions_zh": [
+      "前提结构：Symmetry 要求幺正性、定义域不变性与对易性。",
+      "物理理想化：群在线性状态向量空间上作用。",
+      "有效范围：哈密顿量仅作用于容许向量。",
+      "失效模式：若不对易，群作用可能混合不同能量本征空间。",
+      "与适用范围无关的结果：能量到频率的换算采用普朗克关系。"
+    ],
+    "caveats_zh": [
+      "对称性要求给定一个保持恰当算符定义域并与算符对易的幺正作用；偶极禁戒使用显式的特征和假设。",
+      "需要保定义域的幺正对称性；扇区结果还要求有限不可约表示；偶极禁戒使用所述特征和条件。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-BRIDGE-05": {
+    "title_zh": "正则系综与摩尔相",
+    "doc_summary_zh": "正则系综与摩尔相——分子谱使用 β = 1/(k_B T)，而与相态匹配需要 β = 1/(R T) 的摩尔谱；两种描述的能量零点必须一致，力学数据与组成来自相态。分子 Helmholtz 自由能由配分函数给出，分子 Legendre 变换以玻尔兹曼常数恢复熵单位；约化热容是能量的缩放二阶累积量且非负；正则熵与有限 Boltzmann 权重的 Shannon 和一致；平动涨落重现理想气体热容；Corresponds 匹配温度、内能、熵与定容热容，从而把宏观摩尔 Helmholtz 能与微观自由能等同，并给出摩尔 Gibbs 能等于自由能加压力功、定容热容由摩尔能量涨落表示。",
+    "model_assumptions_zh": [
+      "前提结构：Corresponds 匹配温度、能量、熵与热容。",
+      "物理理想化：系综表示固定体积下的相态。",
+      "有效范围：摩尔谱共享能量零点与尺度 R T。",
+      "失效模式：分子逆温度会改变向摩尔量的换算。",
+      "与适用范围无关的结果：分子 Legendre 恒等式不需要匹配的相态。"
+    ],
+    "caveats_zh": [
+      "Corresponds 要求在定容下匹配温度、内能、熵与热容；摩尔谱使用 β = 1/(RT) 与共同能量零点。",
+      "Corresponds 要求共同能量零点、摩尔 β = 1/(RT)、熵匹配与定容响应；它并不是自动的分子到摩尔识别。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-BRIDGE-06": {
+    "title_zh": "跨领域反应网络实例",
+    "doc_summary_zh": "跨领域反应网络实例——把连续反应、Brusselator、Lotka–Volterra、Langmuir–Hinshelwood 与 Eley–Rideal 机理写成质量作用反应网络，验证其净通量与各自动力学场一致，并给出分支比与通道抵消性质。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-BRIDGE-07": {
+    "title_zh": "系综、渗透与冷曲线相模型",
+    "doc_summary_zh": "系综、渗透与冷曲线相模型——溶液相以每链摩尔一个有效组分计，溶剂浴贡献恒定压强，冷曲线忽略热压强而保留最低阶电子热容；给出理想气体摩尔气体定律、Flory–Huggins 体积分数、渗透维里定律与 Sommerfeld 线性热容。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-BRIDGE-08": {
+    "title_zh": "电解质、溶液与缓冲液中的活度",
+    "doc_summary_zh": "电解质、溶液与缓冲液中的活度——二元下标按氧化剂/还原剂、酸/碱或溶剂/溶质排列，活度表达中的浓度与质量摩尔浓度相对于单位标准态；给出 Henderson–Hasselbalch、化学势差分解、氧化还原反应商与 Henry 定律。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-BRIDGE-09": {
+    "title_zh": "谱学哈密顿量与跃迁频率",
+    "doc_summary_zh": "谱学哈密顿量与跃迁频率——刚性转子、驱动两能级 Rabi 模型与对称分块哈密顿量实例化为谱学哈密顿量，给出能隙、对称选择定则与跃迁频率组合律。",
     "model_assumptions_zh": [],
     "caveats_zh": [],
     "expert_rationale_zh": null
@@ -132,6 +212,16 @@
     "caveats_zh": [],
     "expert_rationale_zh": null
   },
+  "CORE-COMPUT-01": {
+    "title_zh": "分子结构与计算能量估计",
+    "doc_summary_zh": "分子结构与计算能量估计——固定节点计算在试探向量位于物理定义域且矩阵基态由非零向量实现时给出物理基态上界；校准后的 CISD Rayleigh 值在 SI 坐标下给出基态上界；两个相同碎片在同一单体校准下，加性簇能量严格低于截断 CI 二聚体能量（正耦合）；匹配边界项时减式与加式混合能量的构象平均相同；扭转带完整一周不改变采样势垒；分子自同构下锚定 Gram 矩阵不变且秩不超过嵌入维数；甲烷配体置换的氢循环数之和等于氢原子总数；标号树的度平方和不超过 Wiener 指数的四倍；四站点链的匹配根和给出任意单位下的 Coulson 能量；森林的共振校正相对于任何能量参考为零。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [
+      "基态能量界以校准后的试探向量/基态能量恒等式（固定节点、CISD）为条件，混合能量、扭转与嵌入结果也有显式假设。",
+      "变分比较要求校准的 Rayleigh/矩阵基态能量等式以及 Hermitian 或图模型假设；它们不是无关联的从头算误差界。"
+    ],
+    "expert_rationale_zh": null
+  },
   "CORE-DYN-01": {
     "title_zh": "均匀 Brusselator 模型",
     "doc_summary_zh": "均匀 Brusselator 模型——进料参数为 A 与 B。对固定正 A，唯一稳态处线性化的共轭特征值在 B = 1 + A ^ 2 处穿越虚轴。稳定性陈述针对浓度扰动中的线性化流。",
@@ -156,6 +246,43 @@
     "caveats_zh": [],
     "expert_rationale_zh": null
   },
+  "CORE-DYN-03": {
+    "title_zh": "耦合反应–扩散平衡",
+    "doc_summary_zh": "耦合反应–扩散平衡——标量弱 Green 规则对每个组分分别施加，源项可非线性依赖整个浓度向量；衰减结果中的空间平均使用归一化体积；反应间隙沿轨迹施加，从而可限制在目标平衡的化学计量类内。",
+    "model_assumptions_zh": [
+      "前提结构：SpatialGap 把正间隙与非正反应功结合在一起。",
+      "物理理想化：空间积分规则不含边界通量项。",
+      "有效范围：方差估计使用归一化体积与有限组分族。",
+      "失效模式：正反应功可能放大非恒定模态。",
+      "与适用范围无关的结果：积分平衡不需要谱间隙。"
+    ],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-DYN-04": {
+    "title_zh": "定态扩散驱动不稳定性",
+    "doc_summary_zh": "定态扩散驱动不稳定性——谱变量 q 为角波数的平方；行列式抛物线的顶点给出最负行列式的位置，但在开不稳定带内它通常不同于最快增长模态。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [
+      "稳定均匀态附近的两组分线性化反应–扩散，q = k²；离散 Neumann 特征值是外部输入，最快模态结果针对连续 q。",
+      "采用正对角扩散与稳定均匀 Jacobian 的两组分线性化；离散域失稳还需要开带内存在允许的 Neumann 模态。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-DYN-05": {
+    "title_zh": "有限余弦展开的尖锐 Neumann 不等式",
+    "doc_summary_zh": "有限余弦展开的尖锐 Neumann 不等式——归一化积分取在闭区间上，有限和的频率从 1 开始，故常数项恒为空间平均；给出精确方差、Dirichlet 积分模态分解与带等号判据的 Wirtinger 不等式。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-DYN-06": {
+    "title_zh": "正向 Neumann 反应与扩散",
+    "doc_summary_zh": "正向 Neumann 反应与扩散——时间变量 u 映射到 u² 使得在初始时刻也能在积分号下求导且无需负时间正性假设；两物种解含衰减的均匀分量与第一 Neumann 模态。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
   "CORE-ECHEM-01": {
     "title_zh": "量纲类型的热电压、Nernst 斜率、欧姆、功率与双电层定律",
     "doc_summary_zh": "量纲电化学——通篇使用正量值。Nernst 斜率乘以带正电子数的自然对数。集总欧姆电阻与恒定双电层电容描述电压降与储存电荷。功率采用无源符号约定。",
@@ -173,6 +300,16 @@
     ],
     "caveats_zh": [
       "`ofRatio` 接受任意两个正的同量纲量，而不证明其比值等于反应商；电子数是正实数，而非经过校验的化学计量整数。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-ECHEM-03": {
+    "title_zh": "可逆电压、液接电势校正与极限电流",
+    "doc_summary_zh": "可逆电压、液接电势校正与极限电流——交换液接电势端点后平均读数等于 Nernst 电位；同一自发反应在共存两相上给出正电压；固定可逆电压下 Levich 功率密度随转速增大；相对正参考电压的下坡电池读数为正；两种可区分机理可给出相同的每十倍正电压位移斜率；半反应相减对应 Gibbs 能相减与反应商相除。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [
+      "约化的 Nernst/Levich/Tafel 与液接电势模型在各自模型假设下成立；正电池电压假设反应 Gibbs 能小于零。",
+      "在正输运与动力学参数下综合可逆电池、Henderson 液接、Levich 与理想化 Tafel 区域。"
     ],
     "expert_rationale_zh": null
   },
@@ -289,6 +426,37 @@
     "caveats_zh": [],
     "expert_rationale_zh": null
   },
+  "CORE-FOUND-12": {
+    "title_zh": "有限化学混合物",
+    "doc_summary_zh": "有限化学混合物——总物质的量为正；缺席组分对理想混合熵贡献为零；活度律与定温定压微分是显式假设，因此都不由正性推出。",
+    "model_assumptions_zh": [
+      "总物质的量为正。缺席组分对理想混合熵贡献为零。活度律与定温定压微分是显式假设，因此都不由正性推出。"
+    ],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-FOUND-13": {
+    "title_zh": "由活度律指定的混合物",
+    "doc_summary_zh": "由活度律指定的混合物——物质的量与活度是独立输入；理想特化使用严格为正的物质的量，使每个摩尔分数落在对数的物理定义域内。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [
+      "活度与物质的量是独立输入；理想活度要求每个组分的物质的量严格为正，因此该实例排除了边界组成。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-FOUND-14": {
+    "title_zh": "热力学模型的符号参数",
+    "doc_summary_zh": "热力学模型的符号参数——每个原始记录把一个实参数与严格正性证明配对；模型可扩展这些记录，而无需假设数值或物理定律；具体有量纲常数在单位模块中具有量类型；本模块不引入物理公理、类型类或化简引理。",
+    "model_assumptions_zh": [
+      "前提结构：PositiveTemperature（2 个局部字段——T、T_pos；无父结构）。GasConstant（2 个局部字段——R、R_pos；无父结构）。BoltzmannConstant（2 个局部字段——kB、kB_pos；无父结构）。FaradayConstant（2 个局部字段——F、F_pos；无父结构）。PlanckConstant（2 个局部字段——h、h_pos；无父结构）。ThermalState（0 个局部字段；继承 PositiveTemperature、GasConstant 的 4 个字段——T、T_pos、R、R_pos）。PositiveVolume（2 个局部字段——V、V_pos；无父结构）。PositivePressure（2 个局部字段——P、P_pos；无父结构）。PositiveAmount（2 个局部字段——n、n_pos；无父结构）。PositiveConcentration（2 个局部字段——c、c_pos；无父结构）。PositiveActivity（2 个局部字段——a、a_pos；无父结构）。FluidState（0 个局部字段；继承 ThermalState、PositiveVolume 的 6 个字段——T、T_pos、R、R_pos、V、V_pos）。SolutionState（0 个局部字段；继承 ThermalState、PositiveConcentration 的 6 个字段——T、T_pos、R、R_pos、c、c_pos）。",
+      "物理理想化：每个物理尺度都是符号正实数，不指定数值校准。",
+      "有效范围：记录只要求严格正性，不施加无量纲近似窗口。",
+      "失效模式：零温度无法为除以 R * T 提供正热尺度；零体积使除以 V 失效；即使模型允许组分缺席，零浓度与零活度也被排除。",
+      "与适用范围无关的结果：每个记录都存在取值为 1 的见证，与任何本构律无关；在流体态中，R * T / V 仅由算术即为正。"
+    ],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
   "CORE-KIN-01": {
     "title_zh": "活化速率定律与热学尺度的依赖关系",
     "doc_summary_zh": "固定指前因子与势垒下的活化速率——热学尺度：热能严格为正，且与势垒采用相同单位。",
@@ -397,6 +565,95 @@
     "caveats_zh": [],
     "expert_rationale_zh": null
   },
+  "CORE-KIN-11": {
+    "title_zh": "封闭自催化反应器中的浓度与增长",
+    "doc_summary_zh": "封闭自催化反应器中的浓度与增长——精确 logistic 解使产物/底物比值具有恒定的倍增间隔；产物浓度本身趋于饱和，不会无限倍增。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [
+      "封闭体系 logistic 自催化，总浓度固定且速率常数为正；倍增适用于产物/底物比值，而不是产物浓度本身。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-KIN-12": {
+    "title_zh": "逐点化学主方程与乘积 Poisson 定态",
+    "doc_summary_zh": "逐点化学主方程与乘积 Poisson 定态——降阶阶乘自动屏蔽不可用反应物；体积因子写成商以允许零级反应；前向算符的入射项要求整个目标复合物存在，避免截断减法带来的虚假前驱态；复平衡参考态下乘积 Poisson 权重对每个计数向量逐点满足主方程，且非负归一，给出严格正的定态概率分布；截断到计数盒的反射主方程严格守恒总质量。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [
+      "有限反应网络，具有随机质量作用倾向函数与正的复平衡参考态；定态是逐点成立的，不声称爆炸控制或所有主方程解的唯一性。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-KIN-13": {
+    "title_zh": "定态乘积 Poisson 权重的大体积极限",
+    "doc_summary_zh": "定态乘积 Poisson 权重的大体积极限——计数取各广延浓度向下取整；每体积观测浓度向量的宏观代价等于 Horn–Jackson 能量；精确标量极限由 Stirling 公式控制，平方根前因子贡献一个对数计数除以体积的次级项；复平衡同时给出精确的逐点定态方程与同一权重族的大体积极限。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [
+      "大偏差极限沿向下取整的密度在实体积趋于无穷时逐点成立；它识别标量速率函数（等于 Horn–Jackson 能量），而非完整路径空间大偏差原理。",
+      "局部大体积极限限于严格正的参考浓度与观测浓度；边界速率函数行为与全局样本路径大偏差原理不在范围内。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-KIN-14": {
+    "title_zh": "亏格零与复平衡",
+    "doc_summary_zh": "亏格零与复平衡——亏格由复合物映射限制在关联通量上的秩亏定义；亏格为零时正定态必为复平衡（无需可逆性假设）；Horn–Jackson 能量在正正交象限严格凸，沿质量作用轨迹单调耗散，零点条件刻画复平衡；每个正周期轨道必为常值；复平衡蕴含弱可逆性；正定态存在性以见证形式给出，故在亏格零下得到复平衡、弱可逆性与相容类内唯一性。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [
+      "正定态存在性以见证形式提供；本模块证明平衡、弱可逆性、耗散与类内唯一性，而不是亏格零理论的存在性部分。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-KIN-15": {
+    "title_zh": "反应通量、不变量约束与扩散尺度",
+    "doc_summary_zh": "反应通量、不变量约束与扩散尺度——Poisson 代价为零时组分增量为零；正复平衡下每个通道仍有正周转但净通量为零；守恒权重湮灭动力学通量加任意内部反应进度；活化酶通道的损失与生成之比为正；RRKM 碰撞近似继承精确瞬态通量偏差；零活化体积把速率比固定为与压力无关的捕获频率；第一积分加权不改变 Lotka–Volterra 场的散度；稳定 Brusselator 存在正定二次 Lyapunov 函数；局部递增的活跃约束排除亚容量 logistic 增长；正色散顶点选出正扩散弛豫时间的波长。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [
+      "综合在所述假设下组合约化动力学/动力学模型（复平衡、零 Poisson 代价、Lyapunov/SpatialGap 或切锥条件）。",
+      "继承有限质量作用、活化速率、光滑向量场与扩散模型假设；通道步冻结瞬时通量，而不是对非线性动力学积分。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-KIN-16": {
+    "title_zh": "有限质量作用系统",
+    "doc_summary_zh": "有限质量作用系统——复合物数与反应数可随网络变化；速率律在固定相干单位下使用浓度；相对熵比较正状态；其静态最小值本身既不声明平衡态存在，也不声明轨迹收敛。",
+    "model_assumptions_zh": [
+      "复合物数与反应数可随网络变化。速率律在固定相干单位下使用浓度。相对熵比较正状态。其静态最小值本身既不声明平衡态存在，也不声明轨迹收敛。"
+    ],
+    "caveats_zh": [
+      "有限网络、正速率与用于相对熵的正状态；仅凭该类型类不能推出平衡态存在或轨迹收敛。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-KIN-17": {
+    "title_zh": "有限质量作用实现",
+    "doc_summary_zh": "有限质量作用实现——速率与浓度使用固定相干 SI 坐标；通道步保持其入射通量不变，因此不必等同于积分的非线性轨迹。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [
+      "带速率网络实例是精确的；亏格零唯一性仍需正定态见证，channelStep 在一个时间步内保持通道通量不变，而不是对非线性轨迹积分。",
+      "使用正的固定相干单位速率；unique_steady 需要亏格零与同类稳态见证，通道步使用冻结通量。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-KIN-18": {
+    "title_zh": "有向树权重与复平衡",
+    "doc_summary_zh": "有向树权重与复平衡——Kirchhoff 有向生成树权重位于网络拉普拉斯核中，缺额为零时把树权重的对数提升为复平衡浓度，从而得到复平衡态的存在性。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-KIN-19": {
+    "title_zh": "正相容类中的缺额零存在性",
+    "doc_summary_zh": "正相容类中的缺额零存在性——Birch 定理保证每个正相容类含复平衡态，缺额零定理保证速率全正、弱可逆且缺额为零时每个正相容类内有唯一正平衡，且 Horn–Jackson 能量沿正轨道耗散。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-KIN-20": {
+    "title_zh": "基元与成对质量作用机理",
+    "doc_summary_zh": "基元与成对质量作用机理——一级衰变、平行分支、Lindemann 单分子反应、自催化与成对可逆机理写成质量作用反应网络，验证其净通量与物种速度公式，并给出稳态与成对平衡的等价条件。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
   "CORE-MAT-01": {
     "title_zh": "零温 Fermi 气体基础与 Fermi-Dirac 尾矩",
     "doc_summary_zh": "三维 Sommerfeld 气体——每个周期盒动量有两个自旋态，模连续且单胞体积为 (2π)³/V，色散 E = ℏ² k²/(2m)，占据独立且盒子刚性。能量从能带底量起。态密度包含盒子体积。热能为 θ = k_B T。低温系数针对固定粒子数。我们将粒子与空穴能量关于 μ 配对，并通过几何级数与 Basel 和计算尾矩。控制收敛分别应用于积分及其温度导数。",
@@ -433,6 +690,25 @@
       "独立范围：散度乘积法则本身仅需该点处空间可微。"
     ],
     "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-MAT-05": {
+    "title_zh": "固相、环境输运与辐射",
+    "doc_summary_zh": "固相、环境输运与辐射——电子热容对体积膨胀的贡献可由相干量热读数直接计算；晶面距离比抵消 Coulomb 能的逆膨胀；两相温度升高增加活化扩散系数；共存压力导数乘温度与体积跃变恢复焓跃变；摄取平衡时辐射强迫只依赖速率比；饱和指数为正且质子活度按过饱和比缩放时表面电荷升高；被动层后 α 源的透射份额严格小于 1；阈值处 Compton 反冲转移严格小于结合能且归一化转移与能量单位无关；正厚度层严格降低正入射强度；共存时按体积排序等价于按压力功排序；浴压决定剩余功的符号。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [
+      "约化的固态、环境与核模型（Grüneisen、Wulff、Clapeyron、辐射强迫、衰减、Compton 反冲）在各自显式模型假设下成立。",
+      "专门的自由电子、Arrhenius、Clapeyron、表面、衰减与散射模型保留其正参数与相互作用假设。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-MAT-06": {
+    "title_zh": "由自由电子密度给出的费米能（SI 坐标）",
+    "doc_summary_zh": "由自由电子密度给出的费米能（SI 坐标）——费米能来自自由电子密度；费米温度等于费米能除以玻尔兹曼常数；低温电子热容除以温度在温度从上方趋于零时趋于线性系数 π²/3 乘玻尔兹曼常数平方再乘费米能级处态密度；电子热容相对读数的单位不变。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [
+      "三维自由电子 Sommerfeld 低温渐近；electronicCapacity_linear 是温度从上方趋于零时的极限，不是全局线性定律。"
+    ],
     "expert_rationale_zh": null
   },
   "CORE-META-01": {
@@ -533,7 +809,21 @@
   },
   "CORE-META-10": {
     "title_zh": "化学的符号、单位与代数策略",
-    "doc_summary_zh": "化学的符号、单位与代数策略——chemlib_pos 使局部前提记录中的符号见证可供正性策略使用。",
+    "doc_summary_zh": "化学的符号、单位与代数策略——chemlib_pos 使局部前提记录中的符号见证可供正性策略使用；chemlib_units 强制量纲一致性检查，正性与非零分母仍需显式物理前提。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-META-11": {
+    "title_zh": "反应进度与守恒量",
+    "doc_summary_zh": "反应进度与守恒量——在把矩阵乘积展开为有限和之前，优先使用值域与核的见证。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-META-12": {
+    "title_zh": "热力学代数",
+    "doc_summary_zh": "热力学代数——所有变量都是实坐标；导数与平衡关系以所给本构方程为条件；该策略不推断物理假设。",
     "model_assumptions_zh": [],
     "caveats_zh": [],
     "expert_rationale_zh": null
@@ -547,6 +837,16 @@
     "caveats_zh": [],
     "expert_rationale_zh": null
   },
+  "CORE-ORG-01": {
+    "title_zh": "活化通道的轨道稳定化与选择性",
+    "doc_summary_zh": "活化通道的轨道稳定化与选择性——较小势垒在相同指前因子下选出更快通道；实测频率比可直接用于 Hammett 判据；Arrhenius 测量服从同一自由能判据；同位素取代保留电子指前因子，只留下势垒比；有符号供体位移高估精确降能，其差等于精确降能的平方除以能隙；反式对齐使二阶位移最小；硬度间隙作分母时，较大电离间隙削弱混合；捕获比等于相反剖面顺序下的过渡态比；仿射配体依赖正向速率决定相邻催化剂比；闭式簇每增加一个顶点增加十四个价电子；取代速率保持参考频率的正性。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [
+      "物理有机结果是在各自模型假设下的约化代数/二阶轨道与动力学模型（Curtin–Hammett、Hammett、同位素效应、Wade–Mingos）。",
+      "使用二阶微扰轨道、Arrhenius/Eyring、Hammett、HSAB 与理想化有机金属/簇模型；等指前因子与匹配剖面条件很重要。"
+    ],
+    "expert_rationale_zh": null
+  },
   "CORE-POLYMER-01": {
     "title_zh": "聚合物系统的熵弹簧、渗透、毛细、Rouse 时间与黏性应力定律",
     "doc_summary_zh": "聚合物系统的量纲定律——高斯链具有 N 个长度为 b 的统计链段。自由穿流 Rouse 标度省略数值模式因子并使用链段摩擦系数。渗透为稀理想情形。压力跃变为球形界面，剪切应力为 Newtonian。",
@@ -554,6 +854,16 @@
       "高斯链具有 N 个长度为 b 的统计链段。自由穿流 Rouse 标度省略数值模式因子并使用链段摩擦系数。渗透为稀理想情形。压力跃变为球形界面，剪切应力为 Newtonian。"
     ],
     "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-POLYMER-02": {
+    "title_zh": "链增长、扩散与膜输运",
+    "doc_summary_zh": "链增长、扩散与膜输运——溶剂平衡时球形膜承受 Laplace 渗透压；定常凸界面在每个单位制下都提高压力比；理想渗透驱动力为可渗透膜的渗透通量排序；提高转化率增大数均链长处的 Gaussian 半径；等球捕获即使对溶胀的 Flory 半径也失去尺寸依赖；Rouse 均方位移的线性响应随时间步长线性缩放；被动线性响应的通量按 min(D(π/L)², k_f + k_b) 指数衰减。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [
+      "渗透–Laplace 等式与压力比结果要求显式的溶剂平衡与定常界面导数假设；其余结果是约化的链/输运模型。",
+      "假设 Gaussian/Flory 链、理想渗透响应、球形 Laplace 界面与线性输运定律；Rouse 关系是专门的模型恒等式。"
+    ],
     "expert_rationale_zh": null
   },
   "CORE-QUANT-01": {
@@ -624,6 +934,81 @@
     "caveats_zh": [],
     "expert_rationale_zh": null
   },
+  "CORE-QUANT-08": {
+    "title_zh": "外部多极的径向衰减",
+    "doc_summary_zh": "外部多极的径向衰减——外部多极相对参考球面的衰减因子为 (r/R)^(l+1)；内部半径 0 < r ≤ R 时该比值不超过 1；每增加一个角量子数就多一个径向因子；外径向因子与所选长度单位无关；调和展开在任意相干单位制下成立。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-09": {
+    "title_zh": "耦合态中的角动量守恒",
+    "doc_summary_zh": "耦合态中的角动量守恒——非零 Clebsch–Gordan 系数识别总磁投影；物理耦合基态的投影作用量等于两未耦合分量作用量之和；测量投影不匹配则禁止耦合；耦合投影以约化普朗克常数的倍数读取；反转耦合投影使角动量反号。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-10": {
+    "title_zh": "类氢束缚态",
+    "doc_summary_zh": "类氢束缚态——约化三维径向方程采用测度 dr 与原点正则边界条件；构造非相对论离散本征族，证明固定角动量下的径向正交性并计算维里比；壳层计数使用磁多重度与可选自旋加倍；完备性、算符定义域分类与连续散射态不在结果范围内。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-11": {
+    "title_zh": "缔合 Laguerre 多项式",
+    "doc_summary_zh": "缔合 Laguerre 多项式——升阶公式固定了自然权重指数的经典归一化；分部积分把每一步升阶转移到另一因子的导数上；加权乘积（含指标相等时的平方）绝对可积；正交性在经典 Laguerre 权重下成立，平方范数等于 (a+k)!/k!。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-12": {
+    "title_zh": "有下界的量子哈密顿量",
+    "doc_summary_zh": "有下界的量子哈密顿量——稠密定义域上的对称性足以得到变分下界；下界不必取到；频率带符号，向上跃迁取正值；只有非零本征态才通过 Rayleigh 商给出谱线。",
+    "model_assumptions_zh": [
+      "稠密定义域上的对称性足以得到变分下界。下界不必取到。频率带符号，向上跃迁取正值。只有非零本征态才通过 Rayleigh 商给出谱线。"
+    ],
+    "caveats_zh": [
+      "lowerBound 是给定的类型类前提，groundEnergy 不必取到；变分、本征值与跃迁陈述在恰当对称定义域上精确成立。",
+      "只假设二次型下界；基态能量不必取到，且仅凭对称性不能得到本质自伴性或完备谱分解。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-13": {
+    "title_zh": "具体的有下界哈密顿量与跃迁能量",
+    "doc_summary_zh": "具体的有下界哈密顿量与跃迁能量——有限矩阵系统以最小本征值为精确二次型下界，单位能级间距的谐振子给出半量子基态与等距能级，氢原子壳层模型以每个主壳层一个坐标实现任意两能级间的玻尔频率。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-14": {
+    "title_zh": "对称算符的相对扰动",
+    "doc_summary_zh": "对称算符的相对扰动——当相对界斜率 a < 1 时，扰动保持图闭性，并在 μ > b/(1−a) 时保持两个虚轴位移 ±iμ 的满射性；这些结果不在此处识别伴随定义域或判定自伴性。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-15": {
+    "title_zh": "能隙与光谱观测量",
+    "doc_summary_zh": "能隙与光谱观测量——自旋–轨道相邻能级给出朗德间隔频率，多极修正按径向比逐级缩放，跃迁功率等于普朗克常数乘玻尔频率乘速率，闭合三跃迁的频率和为零。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-16": {
+    "title_zh": "离散谱、轨道矩阵与有限微扰",
+    "doc_summary_zh": "离散谱、轨道矩阵与有限微扰——谐振子能级、两能级谱、Pauli–Zeeman 下能级、Fock 轨道矩阵、投影试验哈密顿量与简并微扰分支在具体模型上实例化。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-17": {
+    "title_zh": "相对有界扰动下的自伴性",
+    "doc_summary_zh": "相对有界扰动下的自伴性——Kato–Rellich 判据保持自伴性与伴随定义域，给出二次型下界的显式下降量，并在低于基态能时保证位移算符处处双射。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
   "CORE-SPEC-01": {
     "title_zh": "量纲类型的光子、波数、转子、零点与热比定律",
     "doc_summary_zh": "量纲光谱学——速度 v 与波长指同一介质。频率与波数按周期计数。转子为刚性，振子为谐振。热能与光子能量之比仅比较标度，不预测 Doppler 线宽。所有输入为正。",
@@ -640,6 +1025,13 @@
     "caveats_zh": [
       "特征标和为零是充分的禁止判据（允许的跃迁仍可能为零）；Laporte 矩阵元定理使用实不变双线性配对，`allowed_but_zero` 只是仅考虑宇称的例子，而非自伴偶极模型。"
     ],
+    "expert_rationale_zh": null
+  },
+  "CORE-SPEC-03": {
+    "title_zh": "对称适配分子轨道与跃迁振幅",
+    "doc_summary_zh": "对称适配分子轨道与跃迁振幅——用群特征构造对称适配轨道投影算符，证明其幂等、不同不可约表示正交、哈密顿量在对称块间无耦合，并给出同宇称间的拉波特禁阻。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
     "expert_rationale_zh": null
   },
   "CORE-STATMECH-01": {
@@ -690,6 +1082,48 @@
     "model_assumptions_zh": [
       "线性稳定性界排除次可加广延量的坍缩。当有限体积内的单调性与凸性成立时，它们传递到其密度。示例使用约化压力（每格点的大配分函数对数），化学势与排斥能以热学单位度量。对相互作用限于不相交的最近邻二聚体，在奇数尺寸时留下一个自由位点。"
     ],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-STATMECH-06": {
+    "title_zh": "外场选择与有限盒子 Peierls 估计",
+    "doc_summary_zh": "外场选择与有限盒子 Peierls 估计——平均场自洽方程在非零外场下选出唯一全局极小，Peierls 轮廓注入估计要求提供满足周长、计数与覆盖假设的轮廓族，单点盒子给出存在性见证，任意盒子的轮廓提取未在此构造。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-STATMECH-07": {
+    "title_zh": "有限程开放端晶格气体",
+    "doc_summary_zh": "有限程开放端晶格气体——平移不变且带硬截断的成对势给出 Ruelle 稳定性与表面能量差有界，对数配分函数近似次可加，从而约化压强与单位格点巨势在无限体积极限下存在，且压强对化学势单调、凸。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-STATMECH-08": {
+    "title_zh": "有量纲的居里点与约化平均场耦合",
+    "doc_summary_zh": "有量纲的居里点与约化平均场耦合——交换能以每条键计，配位数统计单个自旋的近邻数；居里温度等于 zJ 除以玻尔兹曼常数，临界点处热能等于 zJ，约化交换能与居里温度比在单位变换下不变。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-STATMECH-09": {
+    "title_zh": "相稳定性与统计系综",
+    "doc_summary_zh": "相稳定性与统计系综——相自由能超出参考值含机械功读数，非零能量涨落迫使正等压热容，单能量壳层条件化使热响应为零，平均场交换判据等价于 Ising 温度比较。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-STATMECH-10": {
+    "title_zh": "填充团簇与方格对偶",
+    "doc_summary_zh": "填充团簇与方格对偶——方格坐标第一分量向东、第二分量向北，flag 为 false 的键横跨垂直对偶边；沿每条线求和梯度给出离散分部求和（含外边界键），并证明填充团簇的切口无真欧拉子轮廓。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-STATMECH-11": {
+    "title_zh": "Peierls 轮廓与长程序",
+    "doc_summary_zh": "Peierls 轮廓与长程序——沿定向边界走到首次重复边即耗尽最小切口，用根位置与非回溯转向字给出 (n+4)3^{n+4} 的轮廓计数上界，并在任意有限方格上证明低温下的均匀正磁化。",
+    "model_assumptions_zh": [],
     "caveats_zh": [],
     "expert_rationale_zh": null
   },
@@ -784,6 +1218,13 @@
     "caveats_zh": [],
     "expert_rationale_zh": null
   },
+  "CORE-STRUCT-09": {
+    "title_zh": "相对匹配多项式根绝对值和拓扑共振能",
+    "doc_summary_zh": "相对匹配多项式根绝对值和拓扑共振能——拓扑共振能等于 π 电子能量减去匹配多项式根绝对值之和，再乘以能量标度；对无环图（森林）该差值恒为零。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
   "CORE-SURF-01": {
     "title_zh": "吸附等温线与空位界",
     "doc_summary_zh": "沿吸附等温线的分数覆盖度——条件：压力变化时温度与表面参数保持不变。",
@@ -837,6 +1278,20 @@
       "电子促进是在固定覆盖度、温度和指前因子下的独立 Arrhenius 比较，其中 0 < prefactor、0 < R 且 0 < T。几何模型不包括重构和体相扩散。",
       "参考文献：C. H. Bartholomew，Mechanisms of catalyst deactivation，Applied Catalysis A 212（2001），17–60。"
     ],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-SURF-06": {
+    "title_zh": "位点可用性、热活化与负载型催化剂",
+    "doc_summary_zh": "位点可用性、热活化与负载型催化剂——最优竞争吸附处达到半覆盖，半饱和使质量速率按每个所需空位折半，活化周转为正当且仅当覆盖度低于饱和，正升温速率加速活化表面扩散。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-SURF-07": {
+    "title_zh": "相干单位下的升温曲线与脱附峰",
+    "doc_summary_zh": "相干单位下的升温曲线与脱附峰——线性升温曲线、一级 Polanyi–Wigner 脱附速率、Redhead 峰温能量估计，以及 E/(RT) 位于 [25, 40] 时相对误差不超过 2% 的界。",
+    "model_assumptions_zh": [],
     "caveats_zh": [],
     "expert_rationale_zh": null
   },
@@ -942,6 +1397,41 @@
     "model_assumptions_zh": [
       "在正温度且摩尔体积大于排除体积时，吸引降低压力，排除体积升高压力。在固定有限体积下令一个系数为零可隔离另一修正。这些边界情形在临界点模型严格正参数假设之外使用压力定律。两个系数均为正时，某一状态处的抵消给出单位压缩因子，但并不意味着该气体为理想气体。"
     ],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-THERMO-11": {
+    "title_zh": "稳定相与化学共存",
+    "doc_summary_zh": "稳定相与化学共存——所有热力学势指同一均匀相并以摩尔量计，共存比较同一载体上共享物种参考态的状态，稳定性只作局部假设；给出 Gibbs–Helmholtz 关系、组成加权化学势与相共存条件。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-THERMO-12": {
+    "title_zh": "化学样品上的稳定均相",
+    "doc_summary_zh": "化学样品上的稳定均相——样品固定摩尔吉布斯能，熵与压力功决定其余热力学势，响应系数只描述局部稳定性；给出相变潜热、状态方程一致性以及由物种化学势读数得到相吉布斯能。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-THERMO-13": {
+    "title_zh": "热、机械功与化学功率",
+    "doc_summary_zh": "热、机械功与化学功率——Clausius 积分为零对应两端点互为绝热可达，自由能可判定压强阈值与熵的符号，正向放能反应逆向吸能。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-THERMO-14": {
+    "title_zh": "稳定状态方程分支上的单组分相",
+    "doc_summary_zh": "稳定状态方程分支上的单组分相——吉布斯参考与熵作为单点数据给出，非理想气体的热容增量独立给出，不假设可微的热容状态方程；由自由能恢复压强、熵，并给出热容比下界与理想气体热容差。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-THERMO-15": {
+    "title_zh": "溶液、储库与气体中的混合物",
+    "doc_summary_zh": "溶液、储库与气体中的混合物——Margules 系数使用约化过量能，储库活度相对平衡参考反演势律，气体分压在同一体积与共同温度下计算；给出过量能、Dalton 分压加和、活度反解与逆反应能变号。",
+    "model_assumptions_zh": [],
     "caveats_zh": [],
     "expert_rationale_zh": null
   },

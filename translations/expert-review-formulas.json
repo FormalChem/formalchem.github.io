@@ -37,6 +37,44 @@
       "conditions_en": "Premises: ε > 0, b > 0, c > 0"
     }
   ],
+  "CORE-ANALYT-02": [
+    {
+      "decl": "recovered_le_feed",
+      "kind": "theorem",
+      "label_zh": "回收量不超过投料量",
+      "label_en": "Recovered amount does not exceed the feed",
+      "latex": "n_i\\,X\\,E \\le n_i",
+      "conditions_zh": "前提：K > 0，溶剂萃取分布模型假设成立，n_i ≥ 0，X 为平衡转化率，E 为萃取分数",
+      "conditions_en": "Premises: K > 0, solvent-extraction distribution model assumptions hold, n_i ≥ 0, X is the equilibrium conversion and E the extracted fraction"
+    },
+    {
+      "decl": "titration_target",
+      "kind": "theorem",
+      "label_zh": "EDTA 滴定目标与条件稳定常数判据",
+      "label_en": "EDTA titration target and conditional-formation criterion",
+      "latex": "x \\le \\frac{B}{c_{\\mathrm{M}}} \\iff \\frac{x}{(1-x)^2} \\le K'\\,c_{\\mathrm{M}}",
+      "conditions_zh": "前提：x = χ_i X 且 0 ≤ x < 1，金属总浓度等于配体总浓度，K > 0",
+      "conditions_en": "Premises: x = χ_i X with 0 ≤ x < 1, total metal equals total ligand, K > 0"
+    },
+    {
+      "decl": "spike_cusum",
+      "kind": "theorem",
+      "label_zh": "恒定加标的累积和漂移",
+      "label_en": "Cumulative-sum shift under a constant spike",
+      "latex": "\\mathrm{CUSUM}_n = n\\,(100\\,b - \\mathrm{target})",
+      "conditions_zh": "前提：d > 0，每个样品的加标回收率增量为 100b/d，n 为样品数",
+      "conditions_en": "Premises: d > 0, the per-sample spike recovery increment is 100b/d, n is the sample count"
+    },
+    {
+      "decl": "threshold_ratio",
+      "kind": "theorem",
+      "label_zh": "检测阈值的相对读数",
+      "label_en": "Relative detection-threshold reading",
+      "latex": "\\frac{[c]_{\\mathrm{LOD}}}{[c]_{\\mathrm{ref}}} = \\frac{3\\sigma}{b\\,c_{\\mathrm{ref}}}",
+      "conditions_zh": "前提：σ > 0，b > 0，参考浓度为正，采用同一相干单位",
+      "conditions_en": "Premises: σ > 0, b > 0, positive reference concentration, same coherent units"
+    }
+  ],
   "CORE-BIOCHEM-01": [
     {
       "decl": "protonMotiveForce",
@@ -303,6 +341,44 @@
       "conditions_en": ""
     }
   ],
+  "CORE-BIOCHEM-08": [
+    {
+      "decl": "cone_cycle_energy",
+      "kind": "theorem",
+      "label_zh": "闭合循环通量的净 Gibbs 贡献为零",
+      "label_en": "Zero net Gibbs contribution around a closed flux cycle",
+      "latex": "\\sum_j v_j\\,\\Delta_r G_j = 0",
+      "conditions_zh": "前提：通量向量 v 属于化学计量通量锥，rt > 0",
+      "conditions_en": "Premises: flux vector v lies in the stoichiometric flux cone, rt > 0"
+    },
+    {
+      "decl": "downhill_iff",
+      "kind": "theorem",
+      "label_zh": "前向可行等价于正反应亲和势",
+      "label_en": "Forward feasibility is equivalent to positive reaction affinity",
+      "latex": "\\Delta_r G < 0 \\iff \\mathcal{A} > 0",
+      "conditions_zh": "前提：ν 为带符号化学计量向量，A = −Δ_r G",
+      "conditions_en": "Premises: ν is the signed stoichiometric vector, A = −Δ_r G"
+    },
+    {
+      "decl": "optimum_voltage",
+      "kind": "theorem",
+      "label_zh": "最适 pH 处的质子动力势",
+      "label_en": "Proton motive force at the optimal pH",
+      "latex": "\\Delta p = v - \\left(\\frac{\\mathrm{p}K_{a,1} + \\mathrm{p}K_{a,2}}{2} - \\mathrm{pH}_o\\right)\\beta",
+      "conditions_zh": "前提：a > 0，b > 0，o > 0（两个 pKa 参数与外部 pH 为正），β 为 pH 换算系数",
+      "conditions_en": "Premises: a > 0, b > 0, o > 0 (positive pKa parameters and external pH), β the pH conversion coefficient"
+    },
+    {
+      "decl": "surviving_peak",
+      "kind": "theorem",
+      "label_zh": "衰减后最适 pH 速率仍低于本征速率",
+      "label_en": "Peak rate at optimal pH stays below the intrinsic rate after decay",
+      "latex": "\\mathrm{rate}\\!\\left(a, b, V\\,e^{-k t}, \\mathrm{pH}^{*}\\right) < V",
+      "conditions_zh": "前提：a > 0，b > 0，V > 0，k ≥ 0，t ≥ 0",
+      "conditions_en": "Premises: a > 0, b > 0, V > 0, k ≥ 0, t ≥ 0"
+    }
+  ],
   "CORE-BRIDGE-01": [
     {
       "decl": "osmoticPressure_eq_idealGasPressure",
@@ -408,6 +484,234 @@
       "conditions_en": "Premises: A, B, p > 0"
     }
   ],
+  "CORE-BRIDGE-04": [
+    {
+      "decl": "eigenspace",
+      "kind": "theorem",
+      "label_zh": "能量本征空间在群作用下不变",
+      "label_en": "Energy eigenspaces are invariant under the group action",
+      "latex": "\\hat{H} x = E\\,x \\implies \\hat{H}(U_g x) = E\\,U_g x",
+      "conditions_zh": "前提：g ∈ G，U_g 为对称表示，x 在算符定义域内且为本征态",
+      "conditions_en": "Premises: g ∈ G, U_g the symmetry representation, x in the operator domain and an eigenstate"
+    },
+    {
+      "decl": "matrixElement",
+      "kind": "theorem",
+      "label_zh": "对称变换保持矩阵元",
+      "label_en": "Symmetry transformations preserve matrix elements",
+      "latex": "\\langle U_g x, \\hat{H}\\,U_g y \\rangle = \\langle x, \\hat{H}\\,y \\rangle",
+      "conditions_zh": "前提：Symmetry 假设成立（幺正、定义域不变、对易）",
+      "conditions_en": "Premises: the Symmetry hypotheses hold (unitarity, domain invariance, commutation)"
+    },
+    {
+      "decl": "symmetryGap",
+      "kind": "theorem",
+      "label_zh": "对称相关态的跃迁能量为零",
+      "label_en": "Symmetry-related states have zero transition energy",
+      "latex": "\\Delta E(x, U_g x) = 0",
+      "conditions_zh": "前提：g ∈ G，Symmetry 假设成立",
+      "conditions_en": "Premises: g ∈ G and the Symmetry hypotheses hold"
+    },
+    {
+      "decl": "forbiddenDipole",
+      "kind": "theorem",
+      "label_zh": "特征和为零导致偶极线强度为零",
+      "label_en": "Vanishing character sum kills the dipole line strength",
+      "latex": "\\sum_{g \\in P} \\chi_\\nu(g)\\,\\operatorname{tr}(g^{-1})\\,\\chi_\\mu(g^{-1}) = 0 \\implies E_{\\mathrm{line}} = 0",
+      "conditions_zh": "前提：P 为 O(3) 的有限子群，T 为交错映射，特征和条件成立",
+      "conditions_en": "Premises: P a finite subgroup of O(3), T an intertwining map, the character-sum condition holds"
+    }
+  ],
+  "CORE-BRIDGE-05": [
+    {
+      "decl": "molecularHelmholtz",
+      "kind": "theorem",
+      "label_zh": "分子 Helmholtz 自由能",
+      "label_en": "Molecular Helmholtz free energy",
+      "latex": "F = -k_B T \\ln Z",
+      "conditions_zh": "前提：invTemp a = 1/(k_B T)，k_B > 0，T > 0",
+      "conditions_en": "Premises: invTemp a = 1/(k_B T), k_B > 0, T > 0"
+    },
+    {
+      "decl": "partition",
+      "kind": "theorem",
+      "label_zh": "摩尔 Helmholtz 能与配分函数",
+      "label_en": "Molar Helmholtz energy and partition function",
+      "latex": "F_{\\mathrm{m}} = -R T \\ln Z",
+      "conditions_zh": "前提：Corresponds 成立（β = 1/(RT)、能量与熵匹配）",
+      "conditions_en": "Premises: Corresponds holds (β = 1/(RT), energy and entropy matching)"
+    },
+    {
+      "decl": "gibbs",
+      "kind": "theorem",
+      "label_zh": "摩尔 Gibbs 能加压力功",
+      "label_en": "Molar Gibbs energy adds pressure work",
+      "latex": "G_{\\mathrm{m}} = F + P\\,V_{\\mathrm{m}}",
+      "conditions_zh": "前提：Corresponds 成立，P 为相态压力",
+      "conditions_en": "Premises: Corresponds holds, P the phase pressure"
+    },
+    {
+      "decl": "fluctuations",
+      "kind": "theorem",
+      "label_zh": "定容热容与能量涨落",
+      "label_en": "Isochoric heat capacity from energy fluctuations",
+      "latex": "C_{V,\\mathrm{m}} = R\\,\\beta^2\\,\\operatorname{Var}(E)",
+      "conditions_zh": "前提：Corresponds 成立，β = invTemp a",
+      "conditions_en": "Premises: Corresponds holds, β = invTemp a"
+    }
+  ],
+  "CORE-BRIDGE-06": [
+    {
+      "decl": "ConsecutiveSeriesNetwork.flux",
+      "kind": "theorem",
+      "label_zh": "连续反应 A → B → C 的净通量",
+      "label_en": "Net flux of the consecutive reaction A -> B -> C",
+      "latex": "\\dot{x} = \\left(-k_1 x_A,\\ k_1 x_A - k_2 x_B,\\ k_2 x_B\\right)",
+      "conditions_zh": "前提：两个速率常数均为正",
+      "conditions_en": "Premises: both rate constants positive"
+    },
+    {
+      "decl": "BrusselatorNetwork.flux",
+      "kind": "theorem",
+      "label_zh": "Brusselator 网络恢复完整非线性场",
+      "label_en": "Brusselator network recovers the full nonlinear field",
+      "latex": "\\dot{x} = A - (B+1)x + x^{2} y,\\quad \\dot{y} = B x - x^{2} y",
+      "conditions_zh": "前提：A、B 为正",
+      "conditions_en": "Premises: A and B positive"
+    },
+    {
+      "decl": "LotkaVolterraNetwork.flux",
+      "kind": "theorem",
+      "label_zh": "Lotka–Volterra 网络的坐标转换通量",
+      "label_en": "Coordinate-converted flux of the Lotka–Volterra network",
+      "latex": "\\dot{x} = \\alpha x - \\beta x y,\\quad \\dot{y} = \\delta x y - \\gamma y",
+      "conditions_zh": "前提：四个速率参数为正",
+      "conditions_en": "Premises: the four rate parameters positive"
+    },
+    {
+      "decl": "branch_ratio",
+      "kind": "theorem",
+      "label_zh": "同一源络合物的分支比与浓度无关",
+      "label_en": "Branching ratio from a common source complex is concentration-independent",
+      "latex": "\\frac{J_i}{J_j} = \\frac{k_i}{k_j}",
+      "conditions_zh": "前提：浓度为正，两个通道源络合物相同",
+      "conditions_en": "Premises: positive concentrations and equal source complexes"
+    }
+  ],
+  "CORE-BRIDGE-07": [
+    {
+      "decl": "CanonicalIdealGasPhase.molar_conversion",
+      "kind": "theorem",
+      "label_zh": "正则理想气体相的摩尔体积与摩尔气体定律",
+      "label_en": "Molar volume and molar gas law of the canonical ideal-gas phase",
+      "latex": "V_{\\mathrm{m}} = \\frac{V}{N/N_{\\mathrm{A}}},\\quad P = \\frac{R\\,T}{V_{\\mathrm{m}}}",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "FloryHugginsSolutionPhase.fraction",
+      "kind": "theorem",
+      "label_zh": "Flory–Huggins 溶液的聚合物体积分数位于开区间 (0,1)",
+      "label_en": "Polymer volume fraction in the Flory–Huggins solution lies in (0,1)",
+      "latex": "\\phi = \\frac{N\\,v_{\\mathrm{solv}}}{v} \\in (0, 1)",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "OsmoticVirialSolutionPhase.virial",
+      "kind": "theorem",
+      "label_zh": "渗透维里溶液的过量压强满足维里定律",
+      "label_en": "Excess pressure of the osmotic virial solution obeys the virial law",
+      "latex": "P - P_{\\mathrm{bath}} = R\\,T\\,\\frac{1}{v}\\left(1 + \\frac{B_2}{v}\\right)",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "SommerfeldColdFermiPhase.linear",
+      "kind": "theorem",
+      "label_zh": "低温 Sommerfeld 电子热容随温度线性增长",
+      "label_en": "Low-temperature Sommerfeld electronic heat capacity grows linearly with temperature",
+      "latex": "C_V = \\gamma\\,T > 0",
+      "conditions_zh": "",
+      "conditions_en": ""
+    }
+  ],
+  "CORE-BRIDGE-08": [
+    {
+      "decl": "AcidBaseBufferMixture.buffer",
+      "kind": "theorem",
+      "label_zh": "Henderson–Hasselbalch 方程",
+      "label_en": "Henderson–Hasselbalch equation",
+      "latex": "\\mathrm{pH} = \\mathrm{p}K_{\\mathrm{a}} + \\log_{10}\\!\\left(\\frac{a_{\\mathrm{B}}}{a_{\\mathrm{A}}}\\right)",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "potential_difference",
+      "kind": "theorem",
+      "label_zh": "化学势差分解为标准项与活度比",
+      "label_en": "Chemical potential difference splits into standard term and activity ratio",
+      "latex": "\\mu_i - \\mu_j = \\mu_i^{\\circ} - \\mu_j^{\\circ} + R\\,T\\,\\ln\\!\\left(\\frac{a_i}{a_j}\\right)",
+      "conditions_zh": "前提：化学势满足活度对数律",
+      "conditions_en": "Premises: chemical potentials obey the logarithmic activity law"
+    },
+    {
+      "decl": "RedoxNernstMixture.quotient",
+      "kind": "theorem",
+      "label_zh": "氧化还原对的反应商等于还原态与氧化态活度比",
+      "label_en": "Reaction quotient of the redox pair equals reduced over oxidized activity",
+      "latex": "Q = \\frac{a_{\\mathrm{red}}}{a_{\\mathrm{ox}}}",
+      "conditions_zh": "前提：还原反应消耗一个氧化剂并生成一个还原剂",
+      "conditions_en": "Premises: reduction consumes one oxidant and produces one reductant"
+    },
+    {
+      "decl": "HenryDiluteSolutionMixture.henry",
+      "kind": "theorem",
+      "label_zh": "Henry 定律：气相分压等于 Henry 常数乘液相溶质活度",
+      "label_en": "Henry's law: gas pressure equals Henry constant times liquid solute activity",
+      "latex": "p = k_{\\mathrm{H}}\\,a",
+      "conditions_zh": "",
+      "conditions_en": ""
+    }
+  ],
+  "CORE-BRIDGE-09": [
+    {
+      "decl": "ground",
+      "kind": "theorem",
+      "label_zh": "零角动量转动态能量为零",
+      "label_en": "Zero angular momentum rotational state has zero energy",
+      "latex": "E_{j=0} = 0",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "gap",
+      "kind": "theorem",
+      "label_zh": "缀饰能级间距等于有效频率",
+      "label_en": "Dressed energy separation equals the effective frequency",
+      "latex": "\\Delta E = \\Omega_{\\mathrm{eff}} = \\sqrt{\\Omega^{2} + \\Delta^{2}}",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "decoupled",
+      "kind": "theorem",
+      "label_zh": "不等价不可约对称块的哈密顿量耦合为零",
+      "label_en": "Inequivalent irreducible symmetry blocks have zero Hamiltonian coupling",
+      "latex": "\\langle x, H y\\rangle = 0",
+      "conditions_zh": "前提：两个不可约表示不等价，群作用保持内积并与 H 对易",
+      "conditions_en": "Premises: the two irreducible representations are inequivalent, the group action preserves the inner product and commutes with H"
+    },
+    {
+      "decl": "combination",
+      "kind": "theorem",
+      "label_zh": "里茨组合原理：跃迁频率可加",
+      "label_en": "Ritz combination principle: transition frequencies add",
+      "latex": "\\nu_{xy} + \\nu_{yz} = \\nu_{xz}",
+      "conditions_zh": "",
+      "conditions_en": ""
+    }
+  ],
   "CORE-CHEMENG-01": [
     {
       "decl": "fickFlux_si",
@@ -486,6 +790,44 @@
       "conditions_en": "Premises: N ≅ M"
     }
   ],
+  "CORE-COMPUT-01": [
+    {
+      "decl": "fixed_node_bound",
+      "kind": "theorem",
+      "label_zh": "固定节点能量给出基态上界",
+      "label_en": "Fixed-node energy bounds the ground energy from above",
+      "latex": "E_0 \\le E_{\\mathrm{FN}}",
+      "conditions_zh": "前提：试探向量非零且 Rayleigh 商等于矩阵基态能量，矩阵 Hermitian，节点集不覆盖全部位点",
+      "conditions_en": "Premises: the trial vector is nonzero with Rayleigh quotient equal to the matrix ground energy, the matrix is Hermitian, and the node set omits at least one site"
+    },
+    {
+      "decl": "cisd_bound",
+      "kind": "theorem",
+      "label_zh": "CISD 校准给出基态上界",
+      "label_en": "Calibrated CISD gives a ground-energy upper bound",
+      "latex": "E_0 \\le -\\sqrt{2}\\,g\\,\\Lambda",
+      "conditions_zh": "前提：g ≥ 0，CISD 矩阵 Hermitian，Rayleigh 商等于矩阵基态乘能量尺度 Λ",
+      "conditions_en": "Premises: g ≥ 0, the CISD matrix is Hermitian, the Rayleigh quotient equals the matrix ground energy times the energy scale Λ"
+    },
+    {
+      "decl": "fragment_comparison",
+      "kind": "theorem",
+      "label_zh": "加性簇能量低于截断 CI 二聚体能量",
+      "label_en": "Additive cluster energy lies below the truncated CI dimer energy",
+      "latex": "E_{\\mathrm{add}} < E_{\\mathrm{CISD}}",
+      "conditions_zh": "前提：耦合 g > 0，单体校准能量相等，碎片矩阵 Hermitian，扰动算符幂零",
+      "conditions_en": "Premises: coupling g > 0, matched monomer calibration energies, Hermitian fragment matrices, nilpotent perturbation"
+    },
+    {
+      "decl": "path_binding",
+      "kind": "theorem",
+      "label_zh": "四站点链的共振能",
+      "label_en": "Resonance energy of the four-site chain",
+      "latex": "E_{\\mathrm{res}} = \\left(2\\sqrt{5} - \\sum_k |r_k|\\right)\\beta",
+      "conditions_zh": "前提：u 为相干单位标度，β 为能量量，r_k 为匹配多项式根",
+      "conditions_en": "Premises: u a coherent unit scale, β an energy quantity, r_k the roots of the matching polynomial"
+    }
+  ],
   "CORE-DYN-01": [
     {
       "decl": "field",
@@ -553,6 +895,158 @@
       "conditions_en": ""
     }
   ],
+  "CORE-DYN-03": [
+    {
+      "decl": "balance",
+      "kind": "theorem",
+      "label_zh": "带测试函数的反应–扩散平衡",
+      "label_en": "Reaction-diffusion balance with a test function",
+      "latex": "\\frac{d}{dt}\\int f(c_i)\\,dx = -D_i\\int g'(c_i)\\,|\\nabla c_i|^2\\,dx + \\int g(c_i)\\,R_i\\,dx",
+      "conditions_zh": "前提：可容许性、f 与 g 的导数条件以及无通量 Green 规则成立",
+      "conditions_en": "Premises: admissibility, derivative conditions on f and g, and the no-flux Green rule hold"
+    },
+    {
+      "decl": "dissipation",
+      "kind": "theorem",
+      "label_zh": "相对自由能耗散恒等式",
+      "label_en": "Relative free-energy dissipation identity",
+      "latex": "\\frac{d}{dt}\\mathcal{F} = -\\mathcal{D} - \\mathcal{R} \\le 0",
+      "conditions_zh": "前提：参考浓度 a_j > 0，熵可容许性成立，且反应损失非负（0 ≤ reactionLoss）",
+      "conditions_en": "Premises: reference concentrations a_j > 0, entropy admissibility holds, and the reaction loss is nonnegative (0 ≤ reactionLoss)"
+    },
+    {
+      "decl": "fluctuation_decay",
+      "kind": "theorem",
+      "label_zh": "空间方差按两倍间隙乘最慢扩散系数衰减",
+      "label_en": "Spatial variance decays at twice the gap times the slowest diffusivity",
+      "latex": "V(t) \\le V(s)\\,e^{-2\\,l\\,D_{\\min}\\,(t-s)}",
+      "conditions_zh": "前提：s ≤ t，SpatialGap l 成立（正间隙、Poincaré 不等式、非放大反应功）",
+      "conditions_en": "Premises: s ≤ t, SpatialGap l holds (positive gap, Poincaré inequality, non-amplifying reaction work)"
+    },
+    {
+      "decl": "relaxation_pos",
+      "kind": "theorem",
+      "label_zh": "特征扩散时间",
+      "label_en": "Characteristic diffusion time",
+      "latex": "\\tau = \\frac{L^2}{D} > 0",
+      "conditions_zh": "前提：L > 0，D > 0",
+      "conditions_en": "Premises: L > 0, D > 0"
+    }
+  ],
+  "CORE-DYN-04": [
+    {
+      "decl": "dispersion",
+      "kind": "theorem",
+      "label_zh": "色散行列式作为 q 的二次式",
+      "label_en": "Dispersion determinant as a quadratic in q",
+      "latex": "\\det J(q) = D_u D_v\\,q^2 - (a D_v + d D_u)\\,q + (a d - b c)",
+      "conditions_zh": "前提：D_u > 0，D_v > 0，q 为平方波数",
+      "conditions_en": "Premises: D_u > 0, D_v > 0, q is the squared wavenumber"
+    },
+    {
+      "decl": "continuous_iff",
+      "kind": "theorem",
+      "label_zh": "连续定态不稳定性判据",
+      "label_en": "Continuous stationary instability criterion",
+      "latex": "\\exists\\, q > 0,\\ \\det J(q) < 0 \\iff a D_v + d D_u > 0 \\ \\land\\ (a D_v + d D_u)^2 > 4 D_u D_v\\,(a d - b c)",
+      "conditions_zh": "前提：均匀态稳定（a + d < 0 且 a d − b c > 0），D_u、D_v > 0",
+      "conditions_en": "Premises: homogeneous state stable (a + d < 0 and a d − b c > 0), D_u, D_v > 0"
+    },
+    {
+      "decl": "band",
+      "kind": "theorem",
+      "label_zh": "开不稳定带",
+      "label_en": "Open unstable band",
+      "latex": "\\det J(q) < 0 \\iff q_- < q < q_+,\\qquad q_\\pm = \\frac{(a D_v + d D_u) \\pm \\sqrt{\\Delta}}{2 D_u D_v}",
+      "conditions_zh": "前提：Δ = (a D_v + d D_u)^2 − 4 D_u D_v (a d − b c)，D_u、D_v > 0",
+      "conditions_en": "Premises: Δ = (a D_v + d D_u)^2 − 4 D_u D_v (a d − b c), D_u, D_v > 0"
+    },
+    {
+      "decl": "ratio_iff",
+      "kind": "theorem",
+      "label_zh": "抑制剂/激活剂扩散系数比阈值",
+      "label_en": "Inhibitor-to-activator diffusivity ratio threshold",
+      "latex": "\\left(\\frac{\\sqrt{a d - b c} + \\sqrt{-b c}}{a}\\right)^2 < \\frac{D_v}{D_u}",
+      "conditions_zh": "前提：均匀态稳定，a > 0，d < 0，b c < 0，D_u、D_v > 0",
+      "conditions_en": "Premises: homogeneous state stable, a > 0, d < 0, b c < 0, D_u, D_v > 0"
+    }
+  ],
+  "CORE-DYN-05": [
+    {
+      "decl": "centered",
+      "kind": "theorem",
+      "label_zh": "有限余弦展开的精确方差",
+      "label_en": "Exact variance of a finite cosine expansion",
+      "latex": "\\frac{1}{L}\\int_{0}^{L} (u - \\bar{u})^{2}\\,dx = \\sum_{k=1}^{N} \\frac{a_k^{2}}{2}",
+      "conditions_zh": "前提：L > 0",
+      "conditions_en": "Premises: L > 0"
+    },
+    {
+      "decl": "wirtinger",
+      "kind": "theorem",
+      "label_zh": "Neumann 边界下的尖锐 Wirtinger 不等式",
+      "label_en": "Sharp Wirtinger inequality with Neumann boundary",
+      "latex": "\\frac{1}{L}\\int_{0}^{L} (u - \\bar{u})^{2}\\,dx \\le \\left(\\frac{L}{\\pi}\\right)^{2}\\frac{1}{L}\\int_{0}^{L} (u')^{2}\\,dx",
+      "conditions_zh": "前提：L > 0；等号成立当且仅当所有 k 不小于 2 的系数为零",
+      "conditions_en": "Premises: L > 0; equality holds iff all coefficients with k at least 2 vanish"
+    },
+    {
+      "decl": "gradient",
+      "kind": "theorem",
+      "label_zh": "Dirichlet 积分的模态分解",
+      "label_en": "Modal decomposition of the Dirichlet integral",
+      "latex": "\\left(\\frac{L}{\\pi}\\right)^{2}\\frac{1}{L}\\int_{0}^{L} (u')^{2}\\,dx = \\sum_{k=1}^{N} \\frac{a_k^{2}}{2}\\,k^{2}",
+      "conditions_zh": "前提：L > 0",
+      "conditions_en": "Premises: L > 0"
+    },
+    {
+      "decl": "mean_poly",
+      "kind": "theorem",
+      "label_zh": "常数项等于余弦展开的空间平均",
+      "label_en": "Constant coefficient equals the spatial mean of the cosine expansion",
+      "latex": "\\frac{1}{L}\\int_{0}^{L} u\\,dx = a_0",
+      "conditions_zh": "前提：L > 0",
+      "conditions_en": "Premises: L > 0"
+    }
+  ],
+  "CORE-DYN-06": [
+    {
+      "decl": "ForwardSpatialGap",
+      "kind": "structure",
+      "label_zh": "ForwardSpatialGap：Poincaré 不等式与反应功不放大涨落",
+      "label_en": "ForwardSpatialGap: Poincaré inequality and non-amplifying reaction work",
+      "latex": "2\\,l\\,\\mathrm{fluct}_j(t) \\le \\mathrm{dirichlet}_j(t),\\qquad \\sum_j \\mathrm{work}_j(t) \\le 0",
+      "conditions_zh": "前提：l > 0",
+      "conditions_en": "Premises: l > 0"
+    },
+    {
+      "decl": "fluctuation_decay",
+      "kind": "theorem",
+      "label_zh": "空间涨落方差的指数衰减",
+      "label_en": "Exponential decay of the spatial fluctuation variance",
+      "latex": "V(t) \\le V(s)\\,\\exp\\!\\left(-2\\,l\\,D_{\\min}\\,(t - s)\\right)",
+      "conditions_zh": "前提：0 ≤ s ≤ t，ForwardSpatialGap l 与 ForwardRegular 成立",
+      "conditions_en": "Premises: 0 <= s <= t, ForwardSpatialGap l and ForwardRegular hold"
+    },
+    {
+      "decl": "relaxationRate",
+      "kind": "def",
+      "label_zh": "第一 Neumann 模态的扩散弛豫频率",
+      "label_en": "Diffusive relaxation frequency of the first Neumann mode",
+      "latex": "\\lambda_1 = D\\left(\\frac{\\pi}{L}\\right)^{2}",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "tendsto_distance",
+      "kind": "theorem",
+      "label_zh": "归一化 L² 距离随时间趋于零",
+      "label_en": "Normalized L2 distance tends to zero at late times",
+      "latex": "\\lim_{t \\to \\infty} \\mathrm{distance}(m, t) = 0",
+      "conditions_zh": "",
+      "conditions_en": ""
+    }
+  ],
   "CORE-ECHEM-01": [
     {
       "decl": "thermalVoltage",
@@ -609,6 +1103,44 @@
       "latex": "\\ln\\!\\left(\\frac{x}{y}\\right) = \\ln\\!\\left(\\frac{x_u}{y_u}\\right)",
       "conditions_zh": "前提：x, y > 0",
       "conditions_en": "Premises: x, y > 0"
+    }
+  ],
+  "CORE-ECHEM-03": [
+    {
+      "decl": "junctionMean",
+      "kind": "theorem",
+      "label_zh": "端点交换后平均液接校正等于 Nernst 电位",
+      "label_en": "Swapping junction endpoints cancels in the mean reading",
+      "latex": "\\frac{(E_N + E_H^{a,b}) + (E_N + E_H^{b,a})}{2} = E^{\\circ} - \\frac{R T}{n F}\\ln Q",
+      "conditions_zh": "前提：a_i > 0，b_i > 0（液接模型端点组成为正）",
+      "conditions_en": "Premises: a_i > 0, b_i > 0 (positive endpoint compositions of the junction model)"
+    },
+    {
+      "decl": "coexistenceVoltage_pos",
+      "kind": "theorem",
+      "label_zh": "共存相上的下坡反应给出正电压",
+      "label_en": "Downhill reaction gives positive voltage on coexisting phases",
+      "latex": "\\Delta_r G < 0 \\implies E_{\\mathrm{cell}} > 0",
+      "conditions_zh": "前提：两相共存，q > 0（每摩尔转移电荷为正）",
+      "conditions_en": "Premises: two phases coexist, q > 0 (positive molar charge transferred)"
+    },
+    {
+      "decl": "diskPower_lt",
+      "kind": "theorem",
+      "label_zh": "固定电压下 Levich 功率密度随转速增大",
+      "label_en": "Levich power density increases with rotation at fixed voltage",
+      "latex": "\\omega_1 < \\omega_2 \\implies E\\,j(\\omega_1) < E\\,j(\\omega_2)",
+      "conditions_zh": "前提：E > 0（下坡反应），a、D、ν、n、c > 0，ω_1 < ω_2",
+      "conditions_en": "Premises: E > 0 (downhill reaction), a, D, ν, n, c > 0, ω_1 < ω_2"
+    },
+    {
+      "decl": "ambiguousSlope",
+      "kind": "theorem",
+      "label_zh": "可区分机理具有相同的 Tafel 斜率",
+      "label_en": "Distinguishable mechanisms share a Tafel slope",
+      "latex": "\\theta_{\\mathrm{V}} \\neq \\theta_{\\mathrm{H}},\\qquad b_{\\mathrm{T}}(\\alpha_{\\mathrm{V}}) = b_{\\mathrm{T}}(\\alpha_{\\mathrm{H}}) > 0",
+      "conditions_zh": "前提：f > 0（正逆电压尺度）",
+      "conditions_en": "Premises: f > 0 (positive inverse voltage scale)"
     }
   ],
   "CORE-ENV-01": [
@@ -1002,6 +1534,111 @@
       "conditions_en": ""
     }
   ],
+  "CORE-FOUND-12": [
+    {
+      "decl": "molarGibbs_eq_sum",
+      "kind": "theorem",
+      "label_zh": "摩尔 Gibbs 能为化学势的组成平均",
+      "label_en": "Molar Gibbs energy is the composition average of chemical potentials",
+      "latex": "G_{\\mathrm{m}} = \\sum_i x_i\\,\\mu_i",
+      "conditions_zh": "前提：组分有限，总物质的量为正",
+      "conditions_en": "Premises: finitely many species, positive total amount"
+    },
+    {
+      "decl": "reactionGibbs_eq_standard_add_log",
+      "kind": "theorem",
+      "label_zh": "反应 Gibbs 能等于标准值加 RT ln Q",
+      "label_en": "Reaction Gibbs energy equals the standard value plus RT ln Q",
+      "latex": "\\Delta_r G = \\Delta_r G^{\\circ} + R T \\ln Q",
+      "conditions_zh": "前提：每个组分的化学势满足活度律 μ_i = μ_i° + RT ln a_i",
+      "conditions_en": "Premises: each chemical potential obeys the activity law μ_i = μ_i° + RT ln a_i"
+    },
+    {
+      "decl": "gibbs_duhem",
+      "kind": "theorem",
+      "label_zh": "Gibbs–Duhem 关系",
+      "label_en": "Gibbs–Duhem relation",
+      "latex": "\\sum_i n_i\\,d\\mu_i = 0",
+      "conditions_zh": "前提：定温定压下 dG = ∑ μ_i dn_i 的 Gibbs 微分作为显式假设",
+      "conditions_en": "Premises: the Gibbs differential dG = ∑ μ_i dn_i at fixed T and p is an explicit hypothesis"
+    },
+    {
+      "decl": "mixingEntropy_nonneg",
+      "kind": "theorem",
+      "label_zh": "理想混合熵非负",
+      "label_en": "Ideal mixing entropy is nonnegative",
+      "latex": "\\Delta_{\\mathrm{mix}}S_{\\mathrm{m}} = -R\\sum_i x_i \\ln x_i \\ge 0",
+      "conditions_zh": "前提：摩尔分数非负且和为 1，R > 0",
+      "conditions_en": "Premises: nonnegative mole fractions summing to one, R > 0"
+    }
+  ],
+  "CORE-FOUND-13": [
+    {
+      "decl": "IdealMixtureState.activity_eq",
+      "kind": "theorem",
+      "label_zh": "理想混合物的活度等于摩尔分数",
+      "label_en": "Ideal activity equals the mole fraction",
+      "latex": "a_i = x_i = \\frac{n_i}{\\sum_j n_j}",
+      "conditions_zh": "前提：理想混合物各组分物质的量严格为正",
+      "conditions_en": "Premises: strictly positive amounts of every species in the ideal mixture"
+    },
+    {
+      "decl": "ActivityMixtureState.reaction_eq",
+      "kind": "theorem",
+      "label_zh": "活度混合物的反应 Gibbs 能",
+      "label_en": "Reaction Gibbs energy of an activity mixture",
+      "latex": "\\Delta_r G = \\Delta_r G^{\\circ} + R T \\ln Q",
+      "conditions_zh": "前提：每个组分的化学势为 μ_i° + RT ln a_i",
+      "conditions_en": "Premises: each chemical potential is μ_i° + RT ln a_i"
+    },
+    {
+      "decl": "ChemicalMixture.toUnits_reaction",
+      "kind": "theorem",
+      "label_zh": "反应能在任意相干单位下的读数",
+      "label_en": "Reaction energy reading in any coherent units",
+      "latex": "[\\Delta_r G]_u = \\sum_i \\nu_i\\,[\\mu_i]_u",
+      "conditions_zh": "前提：u 为相干单位标度，ν_i 为带符号化学计量数",
+      "conditions_en": "Premises: u a coherent unit scale, ν_i signed stoichiometric coefficients"
+    }
+  ],
+  "CORE-FOUND-14": [
+    {
+      "decl": "FluidState.idealPressure_pos",
+      "kind": "theorem",
+      "label_zh": "理想压力尺度为正",
+      "label_en": "Ideal pressure scale is positive",
+      "latex": "\\frac{R\\,T}{V} > 0",
+      "conditions_zh": "前提：R > 0，T > 0，V > 0",
+      "conditions_en": "Premises: R > 0, T > 0, V > 0"
+    },
+    {
+      "decl": "fluidState_nonempty",
+      "kind": "theorem",
+      "label_zh": "流体态存在见证",
+      "label_en": "Fluid state admits a witness",
+      "latex": "\\exists\\, T, R, V,\\ T > 0 \\land R > 0 \\land V > 0",
+      "conditions_zh": "前提：取 T = R = V = 1",
+      "conditions_en": "Premises: take T = R = V = 1"
+    },
+    {
+      "decl": "solutionState_nonempty",
+      "kind": "theorem",
+      "label_zh": "溶液态存在见证",
+      "label_en": "Solution state admits a witness",
+      "latex": "\\exists\\, T, R, c,\\ T > 0 \\land R > 0 \\land c > 0",
+      "conditions_zh": "前提：取 T = R = c = 1",
+      "conditions_en": "Premises: take T = R = c = 1"
+    },
+    {
+      "decl": "thermalState_nonempty",
+      "kind": "theorem",
+      "label_zh": "热态存在见证",
+      "label_en": "Thermal state admits a witness",
+      "latex": "\\exists\\, T, R,\\ T > 0 \\land R > 0",
+      "conditions_zh": "前提：取 T = R = 1",
+      "conditions_en": "Premises: take T = R = 1"
+    }
+  ],
   "CORE-KIN-01": [
     {
       "decl": "rate_eq_arrhenius",
@@ -1364,6 +2001,386 @@
       "conditions_en": ""
     }
   ],
+  "CORE-KIN-11": [
+    {
+      "decl": "batch_total",
+      "kind": "theorem",
+      "label_zh": "封闭反应器的物料衡算",
+      "label_en": "Material balance of the closed reactor",
+      "latex": "[P] + [S] = [S]_0",
+      "conditions_zh": "前提：总浓度 M.total 固定为正",
+      "conditions_en": "Premises: the total concentration M.total is fixed and positive"
+    },
+    {
+      "decl": "concentration_ratio",
+      "kind": "theorem",
+      "label_zh": "产物/底物比值的指数增长",
+      "label_en": "Exponential growth of the product-to-substrate ratio",
+      "latex": "\\frac{[P]}{[S]} = e^{k\\,c_0\\,(t-\\tau)}",
+      "conditions_zh": "前提：速率常数 k > 0，总浓度 c_0 > 0，τ 为初始时间",
+      "conditions_en": "Premises: rate constant k > 0, total concentration c_0 > 0, τ the initial time"
+    },
+    {
+      "decl": "ratio_doubles",
+      "kind": "theorem",
+      "label_zh": "一个倍增间隔使比值加倍",
+      "label_en": "One doubling interval doubles the ratio",
+      "latex": "R(t + t_d) = 2\\,R(t),\\qquad t_d = \\frac{\\ln 2}{k\\,c_0}",
+      "conditions_zh": "前提：倍增时间 t_d = ln 2 / (k c_0)，速率与总浓度为正",
+      "conditions_en": "Premises: doubling time t_d = ln 2 / (k c_0), positive rate and total concentration"
+    },
+    {
+      "decl": "production_pos",
+      "kind": "theorem",
+      "label_zh": "有限反应时间下产物生成速率为正",
+      "label_en": "Product formation rate is positive at finite time",
+      "latex": "v = k\\,[P]\\,[S] > 0",
+      "conditions_zh": "前提：k > 0，有限时间 t，浓度满足 logistic 界",
+      "conditions_en": "Premises: k > 0, finite time t, concentrations satisfy the logistic bounds"
+    }
+  ],
+  "CORE-KIN-12": [
+    {
+      "decl": "poissonWeight",
+      "kind": "def",
+      "label_zh": "乘积 Poisson 权重",
+      "label_en": "Product Poisson weight",
+      "latex": "\\pi(n) = \\prod_i \\frac{(V b_i)^{n_i}}{n_i!}\\,e^{-V b_i}",
+      "conditions_zh": "前提：V > 0，b_i > 0",
+      "conditions_en": "Premises: V > 0, b_i > 0"
+    },
+    {
+      "decl": "propensity_blocked",
+      "kind": "theorem",
+      "label_zh": "缺少反应物时倾向函数为零",
+      "label_en": "Propensity vanishes when a reactant is missing",
+      "latex": "\\neg(y \\le n) \\implies a_r(n) = 0",
+      "conditions_zh": "前提：y 为源复合物的计数向量",
+      "conditions_en": "Premises: y is the count vector of the source complex"
+    },
+    {
+      "decl": "poisson_stationary",
+      "kind": "theorem",
+      "label_zh": "复平衡参考下乘积 Poisson 权重逐点定态",
+      "label_en": "Product Poisson weights are pointwise stationary at complex balance",
+      "latex": "(\\mathcal{L}\\pi)(n) = 0 \\quad \\forall\\, n",
+      "conditions_zh": "前提：V > 0，b 为复平衡参考态",
+      "conditions_en": "Premises: V > 0, b a complex-balanced reference state"
+    },
+    {
+      "decl": "stationary_probability",
+      "kind": "theorem",
+      "label_zh": "定态解是严格正的概率分布",
+      "label_en": "The stationary solution is a strictly positive probability distribution",
+      "latex": "\\sum_n \\pi(n) = 1,\\qquad \\pi(n) > 0,\\qquad (\\mathcal{L}\\pi)(n) = 0",
+      "conditions_zh": "前提：V > 0，b 为复平衡参考态",
+      "conditions_en": "Premises: V > 0, b a complex-balanced reference state"
+    }
+  ],
+  "CORE-KIN-13": [
+    {
+      "decl": "poissonRate",
+      "kind": "def",
+      "label_zh": "每体积 Poisson 速率函数",
+      "label_en": "Per-volume Poisson rate function",
+      "latex": "I(x\\,\\|\\,b) = \\sum_i \\left(x_i \\ln\\frac{x_i}{b_i} - x_i + b_i\\right)",
+      "conditions_zh": "前提：b_i > 0，x_i > 0",
+      "conditions_en": "Premises: b_i > 0, x_i > 0"
+    },
+    {
+      "decl": "poisson_large_deviation",
+      "kind": "theorem",
+      "label_zh": "大体积极限给出速率函数",
+      "label_en": "Large-volume limit gives the rate function",
+      "latex": "\\lim_{V \\to \\infty} -\\frac{1}{V}\\ln \\pi_V(\\lfloor V x \\rfloor) = I(x\\,\\|\\,b)",
+      "conditions_zh": "前提：b 与 x 均为正向量",
+      "conditions_en": "Premises: b and x are positive vectors"
+    },
+    {
+      "decl": "poissonRate_zero_iff",
+      "kind": "theorem",
+      "label_zh": "速率函数唯一零点为参考浓度",
+      "label_en": "The unique zero of the rate function is the reference concentration",
+      "latex": "I(x\\,\\|\\,b) = 0 \\iff x = b",
+      "conditions_zh": "前提：b_i > 0，x_i > 0",
+      "conditions_en": "Premises: b_i > 0, x_i > 0"
+    },
+    {
+      "decl": "stationary_energy_bridge",
+      "kind": "theorem",
+      "label_zh": "复平衡定态与大体积极限的统一",
+      "label_en": "Complex balance links pointwise stationarity to the large-volume limit",
+      "latex": "(\\mathcal{L}\\pi_V)(n) = 0\\ \\ \\forall\\, V > 0,\\ n \\quad \\land \\quad \\lim_{V\\to\\infty} -\\frac{1}{V}\\ln\\pi_V(\\lfloor V x\\rfloor) = E_{\\mathrm{HJ}}(b, x)",
+      "conditions_zh": "前提：b 为复平衡参考态，x 为正向量",
+      "conditions_en": "Premises: b a complex-balanced reference state, x a positive vector"
+    }
+  ],
+  "CORE-KIN-14": [
+    {
+      "decl": "deficiency_zero_iff_count",
+      "kind": "theorem",
+      "label_zh": "亏格零的计数刻画",
+      "label_en": "Zero deficiency as a count identity",
+      "latex": "\\delta = 0 \\iff \\dim_{\\mathbb{R}}\\mathcal{S} + \\ell = |\\mathcal{C}|",
+      "conditions_zh": "前提：S 为化学计量子空间，ℓ 为连接类数，|C| 为复合物数",
+      "conditions_en": "Premises: S the stoichiometric subspace, ℓ the number of linkage classes, |C| the number of complexes"
+    },
+    {
+      "decl": "entropy_gap",
+      "kind": "theorem",
+      "label_zh": "标量熵间隙",
+      "label_en": "Scalar entropy gap",
+      "latex": "u\\left(\\ln\\frac{u}{v} - 1\\right) + v \\ge 0,\\qquad = 0 \\iff u = v",
+      "conditions_zh": "前提：u > 0，v > 0",
+      "conditions_en": "Premises: u > 0, v > 0"
+    },
+    {
+      "decl": "energy_dissipation",
+      "kind": "theorem",
+      "label_zh": "Horn–Jackson 能量沿轨迹耗散",
+      "label_en": "Horn–Jackson energy dissipates along trajectories",
+      "latex": "\\frac{d}{dt}E_b(u(t)) \\le 0,\\qquad \\frac{d}{dt}E_b(u(t)) = 0 \\iff u(t)\\ \\text{is complex balanced}",
+      "conditions_zh": "前提：正速率 k > 0，b 复平衡，u 为全局前向解，t > 0 且 u(t) > 0",
+      "conditions_en": "Premises: positive rates k > 0, b complex balanced, u a global forward solution, t > 0 and u(t) > 0"
+    },
+    {
+      "decl": "deficiency_zero_with_witness",
+      "kind": "theorem",
+      "label_zh": "亏格零加正定态见证的三重结论",
+      "label_en": "Zero deficiency with a positive steady witness yields three conclusions",
+      "latex": "\\delta = 0 \\land b\\ \\text{positive equilibrium} \\implies \\text{weakly reversible} \\land \\text{complex balanced} \\land \\text{unique in class}",
+      "conditions_zh": "前提：正速率 k > 0，b 为正定态见证",
+      "conditions_en": "Premises: positive rates k > 0, b a positive steady-state witness"
+    }
+  ],
+  "CORE-KIN-15": [
+    {
+      "decl": "balancedTurnover",
+      "kind": "theorem",
+      "label_zh": "复平衡下的通道周转与净通量为零",
+      "label_en": "Positive channel turnover with zero net flux at complex balance",
+      "latex": "J_r(x)\\,\\Delta t > 0,\\qquad N\\,v(x) = 0",
+      "conditions_zh": "前提：x 正复平衡，r 为反应通道，Δt > 0",
+      "conditions_en": "Premises: x positive complex balanced, r a reaction channel, Δt > 0"
+    },
+    {
+      "decl": "augmentedBalance",
+      "kind": "theorem",
+      "label_zh": "守恒权重湮灭动力学通量与内部进度",
+      "label_en": "A conserved weight annihilates kinetic flux plus internal extent",
+      "latex": "w^{\\top}\\!\\left(N\\,v(x) + S\\,\\xi\\right) = 0",
+      "conditions_zh": "前提：w 属于化学计量矩阵的守恒子空间",
+      "conditions_en": "Premises: w lies in the conservation subspace of the stoichiometric matrix"
+    },
+    {
+      "decl": "collisionError",
+      "kind": "theorem",
+      "label_zh": "RRKM 碰撞近似的瞬态通量误差",
+      "label_en": "Transient flux discrepancy of the RRKM collision approximation",
+      "latex": "\\left|J_{\\mathrm{prod}}(t) - k_{\\mathrm{coll}}\\,a(t)\\right| = k\\,\\left|R(t)\\right|",
+      "conditions_zh": "前提：k > 0，ω > 0（Lindemann 速率常数构造）",
+      "conditions_en": "Premises: k > 0, ω > 0 (Lindemann rate-constant construction)"
+    },
+    {
+      "decl": "brusselatorEnergy",
+      "kind": "theorem",
+      "label_zh": "稳定 Brusselator 的二次 Lyapunov 函数",
+      "label_en": "Quadratic Lyapunov function of the stable Brusselator",
+      "latex": "J^{\\top} P + P J = -q\\,I,\\qquad P \\succ 0,\\qquad q > 0",
+      "conditions_zh": "前提：A > 0 且 B < 1 + A^2",
+      "conditions_en": "Premises: A > 0 and B < 1 + A^2"
+    }
+  ],
+  "CORE-KIN-16": [
+    {
+      "decl": "massActionFlux",
+      "kind": "def",
+      "label_zh": "单通道质量作用通量",
+      "label_en": "Single-channel mass-action flux",
+      "latex": "J_r(c) = k_r \\prod_i c_i^{\\,y_{ri}}",
+      "conditions_zh": "前提：速率常数 k_r > 0，y_r 为源复合物计数向量",
+      "conditions_en": "Premises: rate constant k_r > 0, y_r the source-complex count vector"
+    },
+    {
+      "decl": "netFlux_eq_sum",
+      "kind": "theorem",
+      "label_zh": "展开为化学计量速率方程",
+      "label_en": "Expansion into the stoichiometric rate equation",
+      "latex": "\\dot{c} = \\sum_r J_r(c)\\,s_r",
+      "conditions_zh": "前提：s_r 为通道 r 的反应向量",
+      "conditions_en": "Premises: s_r the reaction vector of channel r"
+    },
+    {
+      "decl": "hornJacksonEnergy",
+      "kind": "def",
+      "label_zh": "Horn–Jackson 相对熵",
+      "label_en": "Horn–Jackson relative entropy",
+      "latex": "E_b(c) = \\sum_i \\left(c_i \\ln\\frac{c_i}{b_i} - c_i + b_i\\right)",
+      "conditions_zh": "前提：b 为参考浓度，c 为正浓度",
+      "conditions_en": "Premises: b the reference concentration, c a positive concentration"
+    },
+    {
+      "decl": "conservation",
+      "kind": "theorem",
+      "label_zh": "守恒向量湮灭速度",
+      "label_en": "A conservation vector annihilates the velocity",
+      "latex": "\\ell^{\\top}\\dot{c} = 0",
+      "conditions_zh": "前提：ℓ 与每个反应向量正交",
+      "conditions_en": "Premises: ℓ is orthogonal to every reaction vector"
+    }
+  ],
+  "CORE-KIN-17": [
+    {
+      "decl": "exchange_flux",
+      "kind": "theorem",
+      "label_zh": "可逆一级交换的净通量",
+      "label_en": "Net flux of reversible first-order exchange",
+      "latex": "\\dot{c}_B = k_f\\,c_A - k_r\\,c_B",
+      "conditions_zh": "前提：正向与逆向速率常数均为正（A ⇌ B，物种顺序 A、B）",
+      "conditions_en": "Premises: positive forward and reverse rate constants (A ⇌ B, species ordered A, B)"
+    },
+    {
+      "decl": "channelStep_value",
+      "kind": "theorem",
+      "label_zh": "冻结通量的通道浓度步",
+      "label_en": "Channel concentration step at frozen flux",
+      "latex": "\\Delta c_r = J_r(x)\\,\\Delta t",
+      "conditions_zh": "前提：x 为当前浓度，Δt 为时间步",
+      "conditions_en": "Premises: x the current concentration, Δt the time step"
+    },
+    {
+      "decl": "zero_iff_count",
+      "kind": "theorem",
+      "label_zh": "按复合物数表述的亏格零判据",
+      "label_en": "Zero-deficiency criterion in terms of the complex count",
+      "latex": "\\delta = 0 \\iff \\dim_{\\mathbb{R}}\\mathcal{S} + \\ell = n_{\\mathrm{c}}",
+      "conditions_zh": "前提：n_c 为复合物数，ℓ 为连接类数",
+      "conditions_en": "Premises: n_c the number of complexes, ℓ the number of linkage classes"
+    },
+    {
+      "decl": "unique_steady",
+      "kind": "theorem",
+      "label_zh": "亏格零下相容类内正定态唯一",
+      "label_en": "Positive steady states are unique within a compatibility class at zero deficiency",
+      "latex": "\\delta = 0 \\land x\\ \\text{positive steady} \\land y \\sim x \\implies y = x",
+      "conditions_zh": "前提：x 为正定态，y 与 x 同类且为正定态",
+      "conditions_en": "Premises: x a positive steady state, y in the same class as x and a positive steady state"
+    }
+  ],
+  "CORE-KIN-18": [
+    {
+      "decl": "treeWeight",
+      "kind": "def",
+      "label_zh": "Kirchhoff 有向生成树权重之和",
+      "label_en": "Kirchhoff sum of directed spanning-tree weights",
+      "latex": "\\kappa(a) = \\sum_{T \\in \\mathcal{T}_a} \\prod_{e \\in T} k_e",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "treeWeight_pos",
+      "kind": "theorem",
+      "label_zh": "正速率与弱可逆给出严格正的树权重",
+      "label_en": "Positive rates and weak reversibility give strictly positive tree weights",
+      "latex": "\\kappa(a) > 0",
+      "conditions_zh": "前提：所有速率常数为正且网络弱可逆",
+      "conditions_en": "Premises: all rate constants positive and the network weakly reversible"
+    },
+    {
+      "decl": "laplacian_treeWeight",
+      "kind": "theorem",
+      "label_zh": "树权重位于网络拉普拉斯核中（矩阵树恒等式）",
+      "label_en": "Tree weights lie in the kernel of the network Laplacian (matrix-tree identity)",
+      "latex": "L\\,\\kappa = 0",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "exists_complexBalanced",
+      "kind": "theorem",
+      "label_zh": "缺额零把 Kirchhoff 核提升为复平衡态",
+      "label_en": "Zero deficiency lifts the Kirchhoff kernel to a complex-balanced state",
+      "latex": "\\delta = 0 \\;\\Rightarrow\\; \\exists\\,x > 0:\\ L\\,m(x) = 0",
+      "conditions_zh": "前提：速率全正、缺额为零且网络弱可逆",
+      "conditions_en": "Premises: positive rates, zero deficiency and weak reversibility"
+    }
+  ],
+  "CORE-KIN-19": [
+    {
+      "decl": "energy_expanded",
+      "kind": "theorem",
+      "label_zh": "Horn–Jackson 能量的展开形式",
+      "label_en": "Expanded form of the Horn–Jackson energy",
+      "latex": "E(x) = \\sum_{i} \\left(x_i \\ln\\frac{x_i}{b_i} - x_i + b_i\\right)",
+      "conditions_zh": "前提：参考浓度 b 为正",
+      "conditions_en": "Premises: reference concentration b positive"
+    },
+    {
+      "decl": "birch_complexBalanced",
+      "kind": "theorem",
+      "label_zh": "Birch 定理：每个正相容类含复平衡态",
+      "label_en": "Birch's theorem: every positive compatibility class contains a complex-balanced state",
+      "latex": "\\exists\\,x \\succ 0:\\ x - x_0 \\in S,\\ \\mathrm{complexBalanced}(x)",
+      "conditions_zh": "前提：b 为复平衡态，初始态 x0 为正",
+      "conditions_en": "Premises: b is complex balanced and initial state x0 positive"
+    },
+    {
+      "decl": "deficiency_zero_theorem",
+      "kind": "theorem",
+      "label_zh": "缺额零定理：每个正相容类有唯一正平衡",
+      "label_en": "Deficiency-zero theorem: unique positive equilibrium in every positive class",
+      "latex": "\\delta = 0,\\ \\text{weakly reversible} \\;\\Rightarrow\\; \\exists!\\,x > 0:\\ x \\in \\mathcal{C}_+(x_0),\\ \\mathrm{complexBalanced}(x)",
+      "conditions_zh": "前提：速率常数全正、网络缺额为零且弱可逆，初始态 x0 为正；唯一性限制在过 x0 的正化学计量相容类中",
+      "conditions_en": "Premises: positive rates, zero deficiency, weak reversibility and positive initial state x0; uniqueness is within the positive stoichiometric compatibility class through x0"
+    },
+    {
+      "decl": "deficiency_zero_dissipation",
+      "kind": "theorem",
+      "label_zh": "相对复平衡态的 Horn–Jackson 能量沿正轨道耗散",
+      "label_en": "Horn–Jackson energy relative to a complex-balanced state dissipates along positive trajectories",
+      "latex": "\\exists\\,b:\\ b \\in \\mathcal{C}_+(x_0),\\ \\mathrm{complexBalanced}(b),\\quad \\forall t > 0,\\ \\frac{d}{dt}E_b(u(t)) \\le 0,\\quad \\frac{d}{dt}E_b(u(t)) = 0 \\iff \\mathrm{complexBalanced}(u(t))",
+      "conditions_zh": "前提：速率常数全正、网络缺额为零且弱可逆，初始态 x0 为正，u 为正浓度处的全局正向质量作用轨道；t > 0 且 u(t) 为正，参考态 b 位于过 x0 的同一正相容类",
+      "conditions_en": "Premises: positive rates, zero deficiency, weak reversibility, positive initial state x0, and a global forward mass-action trajectory u at positive concentrations; t > 0 with u(t) positive, and reference state b in the same positive compatibility class through x0"
+    }
+  ],
+  "CORE-KIN-20": [
+    {
+      "decl": "FirstOrderDecayNetwork.flux",
+      "kind": "theorem",
+      "label_zh": "一级衰变 A → B 的净通量",
+      "label_en": "Net flux of first-order decay A -> B",
+      "latex": "\\dot{x}_A = -k\\,x_A,\\quad \\dot{x}_B = k\\,x_A",
+      "conditions_zh": "前提：k > 0",
+      "conditions_en": "Premises: k > 0"
+    },
+    {
+      "decl": "ParallelBranchingNetwork.flux",
+      "kind": "theorem",
+      "label_zh": "平行分支 A → B、A → C 的净通量",
+      "label_en": "Net flux of parallel branching A -> B and A -> C",
+      "latex": "\\dot{x}_A = -(k_1+k_2)x_A,\\quad \\dot{x}_B = k_1 x_A,\\quad \\dot{x}_C = k_2 x_A",
+      "conditions_zh": "前提：k1、k2 为正",
+      "conditions_en": "Premises: k1 and k2 positive"
+    },
+    {
+      "decl": "coordinate_flux",
+      "kind": "theorem",
+      "label_zh": "物种速度为各通道质量作用通量的标量加和",
+      "label_en": "Species velocity as a scalar sum of channel mass-action fluxes",
+      "latex": "\\dot{x}_i = \\sum_{j} J_j\\,\\nu_{ji}",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "PairedReversibleNetwork.steady",
+      "kind": "theorem",
+      "label_zh": "有成对详细平衡参考时稳态等价于成对平衡",
+      "label_en": "With a detailed-balanced reference, stationarity equals pairwise balance",
+      "latex": "J(x) = 0 \\iff \\mathrm{Balanced}(x)",
+      "conditions_zh": "前提：参考态满足成对平衡，x 为正",
+      "conditions_en": "Premises: the reference satisfies pairwise balance and x is positive"
+    }
+  ],
   "CORE-MAT-01": [
     {
       "decl": "kinetic",
@@ -1487,6 +2504,82 @@
       "latex": "\\frac{\\partial c}{\\partial t}=D\\frac{\\partial^{2}c}{\\partial x^{2}}",
       "conditions_zh": "前提：D 为常数",
       "conditions_en": "Premises: D is constant"
+    }
+  ],
+  "CORE-MAT-05": [
+    {
+      "decl": "electronic_expansion",
+      "kind": "theorem",
+      "label_zh": "电子热容对体积膨胀的贡献",
+      "label_en": "Electronic heat-capacity contribution to volume expansion",
+      "latex": "\\frac{1}{C_{\\mathrm{ref}}}\\,\\frac{\\gamma\\,C_{\\mathrm{el}}(T)}{B\\,V} = \\frac{\\gamma}{B\\,V}\\,\\frac{C_{\\mathrm{el}}(T)}{C_{\\mathrm{ref}}}",
+      "conditions_zh": "前提：u 为相干单位标度，ref 为熵参考量，C_el 为电子热容",
+      "conditions_en": "Premises: u a coherent unit scale, ref an entropy reference quantity, C_el the electronic heat capacity"
+    },
+    {
+      "decl": "phase_latent_heat",
+      "kind": "theorem",
+      "label_zh": "共存斜率乘温度与体积跃变恢复焓跃变",
+      "label_en": "Coexistence slope times temperature and volume jump recovers the enthalpy jump",
+      "latex": "\\frac{df}{dT}\\,T\\,\\Delta \\bar{V} = \\Delta \\bar{H}",
+      "conditions_zh": "前提：两相在温度 T 处共存，f 为共存压力函数，摩尔体积跃变非零",
+      "conditions_en": "Premises: two phases coexist at temperature T, f the coexistence pressure function, nonzero molar volume jump"
+    },
+    {
+      "decl": "balanced_forcing",
+      "kind": "theorem",
+      "label_zh": "摄取平衡时的辐射强迫",
+      "label_en": "Radiative forcing at uptake balance",
+      "latex": "F = \\frac{c_0}{\\lambda}\\ln\\frac{k_u}{k_e}",
+      "conditions_zh": "前提：k_u b = k_e c，b > 0，c > 0，k_e > 0",
+      "conditions_en": "Premises: k_u b = k_e c, b > 0, c > 0, k_e > 0"
+    },
+    {
+      "decl": "recoil_below_threshold",
+      "kind": "theorem",
+      "label_zh": "阈值处 Compton 反冲转移小于结合能",
+      "label_en": "Compton recoil transfer stays below the binding energy at threshold",
+      "latex": "\\frac{E_{\\mathrm{rec}}(t)}{E_{\\mathrm{bind}}} < 1",
+      "conditions_zh": "前提：μ、a、κ > 0，满足 Compton 散射运动学模型假设",
+      "conditions_en": "Premises: μ, a, κ > 0 and the Compton scattering kinematics model assumptions hold"
+    }
+  ],
+  "CORE-MAT-06": [
+    {
+      "decl": "fermiTemperature",
+      "kind": "def",
+      "label_zh": "费米温度",
+      "label_en": "Fermi temperature",
+      "latex": "T_F = \\frac{E_F}{k_B}",
+      "conditions_zh": "前提：E 为费米能量量，k 为玻尔兹曼常数量",
+      "conditions_en": "Premises: E the Fermi-energy quantity, k the Boltzmann-constant quantity"
+    },
+    {
+      "decl": "fermiTemperature_toUnits",
+      "kind": "theorem",
+      "label_zh": "任意相干单位下的费米温度读数",
+      "label_en": "Fermi-temperature reading in any coherent units",
+      "latex": "[T_F]_u = \\frac{[E_F]_u}{[k_B]_u}",
+      "conditions_zh": "前提：u 为相干单位标度",
+      "conditions_en": "Premises: u a coherent unit scale"
+    },
+    {
+      "decl": "electronicCapacity_linear",
+      "kind": "theorem",
+      "label_zh": "低温电子热容的线性系数极限",
+      "label_en": "Low-temperature limit of the electronic heat-capacity coefficient",
+      "latex": "\\lim_{T \\to 0^+} \\frac{C_{\\mathrm{el}}(T)}{T} = \\frac{\\pi^2}{3}\\,k_B^2\\,g(E_F)",
+      "conditions_zh": "前提：自由电子 Sommerfeld 模型假设成立",
+      "conditions_en": "Premises: the free-electron Sommerfeld model assumptions hold"
+    },
+    {
+      "decl": "electronicCapacity_ratio",
+      "kind": "theorem",
+      "label_zh": "电子热容相对读数的单位不变性",
+      "label_en": "Unit invariance of the relative electronic heat-capacity reading",
+      "latex": "\\frac{[C_{\\mathrm{el}}]_u}{[C_{\\mathrm{ref}}]_u} = \\frac{C_{\\mathrm{el}}(T)}{C_{\\mathrm{ref}}}",
+      "conditions_zh": "前提：u 为相干单位标度，ref 为熵参考量",
+      "conditions_en": "Premises: u a coherent unit scale, ref an entropy reference quantity"
     }
   ],
   "CORE-META-01": [
@@ -1732,6 +2825,64 @@
       "conditions_en": ""
     }
   ],
+  "CORE-META-11": [
+    {
+      "decl": "conserved_extent",
+      "kind": "theorem",
+      "label_zh": "反应进度对守恒线性可观测量贡献为零",
+      "label_en": "Reaction extent contributes zero to every conserved linear observable",
+      "latex": "y^{\\top} S\\,v = 0",
+      "conditions_zh": "前提：y 属于化学计量矩阵 S 的守恒子空间，v 为任意反应进度向量",
+      "conditions_en": "Premises: y lies in the conservation subspace of the stoichiometric matrix S, v any reaction extent vector"
+    },
+    {
+      "decl": "balanced_extent",
+      "kind": "theorem",
+      "label_zh": "配平反应保持元素总量（含带符号电荷行）",
+      "label_en": "A balanced reaction preserves every element total (including a signed charge row)",
+      "latex": "E_{\\mathrm{elem}}\\,S\\,v = 0",
+      "conditions_zh": "前提：元素矩阵 E 与化学计量矩阵 S 满足元素守恒条件",
+      "conditions_en": "Premises: the element matrix E and stoichiometric matrix S satisfy element balance"
+    }
+  ],
+  "CORE-META-12": [
+    {
+      "decl": "gibbs_helmholtz",
+      "kind": "theorem",
+      "label_zh": "定压路径上的 Gibbs–Helmholtz 关系",
+      "label_en": "Gibbs–Helmholtz relation along a fixed-pressure path",
+      "latex": "\\frac{d}{dT}\\left(\\frac{G}{T}\\right) = -\\frac{H}{T^2}",
+      "conditions_zh": "前提：g′(T) = −S，H = g(T) + T S，T ≠ 0",
+      "conditions_en": "Premises: g′(T) = −S, H = g(T) + T S, T ≠ 0"
+    },
+    {
+      "decl": "standard_state",
+      "kind": "theorem",
+      "label_zh": "标准 Gibbs 能与平衡常数",
+      "label_en": "Standard Gibbs energy and equilibrium constant",
+      "latex": "\\Delta G^{\\circ} = -R T \\ln K \\iff K = e^{-\\Delta G^{\\circ}/(R T)}",
+      "conditions_zh": "前提：R > 0，T > 0，K > 0",
+      "conditions_en": "Premises: R > 0, T > 0, K > 0"
+    },
+    {
+      "decl": "van_t_hoff",
+      "kind": "theorem",
+      "label_zh": "等焓积分 van 't Hoff 形式",
+      "label_en": "Integrated constant-enthalpy van 't Hoff form",
+      "latex": "-\\frac{H}{R}\\left(\\frac{1}{T_2} - \\frac{1}{T_1}\\right) = \\frac{H\\,(T_2 - T_1)}{R\\,T_1\\,T_2}",
+      "conditions_zh": "前提：R > 0，T_1 > 0，T_2 > 0",
+      "conditions_en": "Premises: R > 0, T_1 > 0, T_2 > 0"
+    },
+    {
+      "decl": "gibbs_transforms",
+      "kind": "theorem",
+      "label_zh": "两个 Legendre 变换可交换",
+      "label_en": "The two Legendre transforms commute",
+      "latex": "U + pV - TS = U - TS + pV",
+      "conditions_zh": "前提：所有变量为实坐标",
+      "conditions_en": "Premises: all variables are real coordinates"
+    }
+  ],
   "CORE-NUCLEAR-01": [
     {
       "decl": "activity",
@@ -1770,6 +2921,44 @@
       "conditions_en": "Premises: m > 0, c > 0"
     }
   ],
+  "CORE-ORG-01": [
+    {
+      "decl": "barrier_selectivity",
+      "kind": "theorem",
+      "label_zh": "相同指前因子下较小势垒选出更快通道",
+      "label_en": "With equal prefactors a lower barrier selects the faster channel",
+      "latex": "p_a = p_b \\land G_a^{\\ddagger} < G_b^{\\ddagger} \\implies \\frac{k_a}{k_b} = e^{-(G_a^{\\ddagger} - G_b^{\\ddagger})/(RT)} > 1",
+      "conditions_zh": "前提：rt > 0（热能尺度），两通道指前因子相等，a 的势垒小于 b",
+      "conditions_en": "Premises: rt > 0 (thermal energy scale), equal prefactors, barrier of a below barrier of b"
+    },
+    {
+      "decl": "measured_hammett",
+      "kind": "theorem",
+      "label_zh": "实测频率比的 Hammett 判据",
+      "label_en": "Hammett criterion for a measured frequency ratio",
+      "latex": "\\log_{10}\\frac{k_x}{k_y} = \\rho\\,\\sigma \\iff -R T\\ln\\frac{k_x}{k_y} = -(\\ln 10)\\,R T\\,\\rho\\,\\sigma",
+      "conditions_zh": "前提：x、y 为同一热态下的频率量，ρ、σ 为 Hammett 参数",
+      "conditions_en": "Premises: x, y frequency quantities at one thermal state, ρ, σ Hammett parameters"
+    },
+    {
+      "decl": "donor_remainder",
+      "kind": "theorem",
+      "label_zh": "有符号供体位移的余项",
+      "label_en": "Remainder of the signed donor shift",
+      "latex": "-\\Delta E^{(2)} - \\Delta E_{\\mathrm{ex}} = \\frac{(\\Delta E_{\\mathrm{ex}})^2}{g}",
+      "conditions_zh": "前提：能隙 g > 0，耦合 v 为实数，ΔE^{(2)} = −v²/g",
+      "conditions_en": "Premises: gap g > 0, real coupling v, ΔE^{(2)} = −v²/g"
+    },
+    {
+      "decl": "closo_increment",
+      "kind": "theorem",
+      "label_zh": "闭式簇每增加一个顶点增加十四个价电子",
+      "label_en": "Each additional closo vertex adds fourteen valence electrons",
+      "latex": "\\mathrm{MVE}(n+1) = \\mathrm{MVE}(n) + 14",
+      "conditions_zh": "前提：两簇均为无空位的闭式簇（holes.card = 0），顶点数增加 1",
+      "conditions_en": "Premises: both clusters are closo with no holes (holes.card = 0), vertex count increases by 1"
+    }
+  ],
   "CORE-POLYMER-01": [
     {
       "decl": "springConstant",
@@ -1806,6 +2995,44 @@
       "latex": "0 < k",
       "conditions_zh": "前提：T > 0，N > 0，b > 0",
       "conditions_en": "Premises: T > 0, N > 0, b > 0"
+    }
+  ],
+  "CORE-POLYMER-02": [
+    {
+      "decl": "osmotic_laplace",
+      "kind": "theorem",
+      "label_zh": "球形膜的 Laplace 渗透压",
+      "label_en": "Laplace osmotic pressure of a spherical membrane",
+      "latex": "\\Pi = \\frac{2\\gamma}{r}",
+      "conditions_zh": "前提：r > 0，溶剂平衡条件成立，界面为定常球面（法向能量导数为零）",
+      "conditions_en": "Premises: r > 0, solvent balance holds, the interface is a stationary sphere (normal-energy derivative zero)"
+    },
+    {
+      "decl": "pressure_ratio",
+      "kind": "theorem",
+      "label_zh": "定常凸界面提高压力比",
+      "label_en": "A stationary convex interface raises the pressure ratio",
+      "latex": "1 < \\frac{[p]_u}{[q]_u}",
+      "conditions_zh": "前提：γ > 0，r > 0，界面法向能量导数为零",
+      "conditions_en": "Premises: γ > 0, r > 0, normal-energy derivative of the interface is zero"
+    },
+    {
+      "decl": "swollen_capture",
+      "kind": "theorem",
+      "label_zh": "等球捕获核与尺寸无关",
+      "label_en": "Equal-sphere capture kernel is independent of size",
+      "latex": "k_{\\mathrm{coll}} = \\frac{8 k_B T}{3\\eta}",
+      "conditions_zh": "前提：N > 0，η > 0，trap > 0，采用 Flory 半径",
+      "conditions_en": "Premises: N > 0, η > 0, trap > 0, Flory radius used"
+    },
+    {
+      "decl": "responseDecay",
+      "kind": "theorem",
+      "label_zh": "被动响应的指数衰减上界",
+      "label_en": "Exponential upper bound for a passive response",
+      "latex": "J(t) \\le J(0)\\,e^{-\\min\\left(D(\\pi/L)^2,\\ k_f + k_b\\right)\\,t}",
+      "conditions_zh": "前提：t ≥ 0，线性输运定律成立",
+      "conditions_en": "Premises: t ≥ 0 and the linear transport law holds"
     }
   ],
   "CORE-QUANT-01": [
@@ -2047,6 +3274,386 @@
       "conditions_en": ""
     }
   ],
+  "CORE-QUANT-08": [
+    {
+      "decl": "attenuation",
+      "kind": "def",
+      "label_zh": "外部多极衰减因子",
+      "label_en": "Exterior multipole attenuation factor",
+      "latex": "\\left(\\frac{r}{R}\\right)^{l+1}",
+      "conditions_zh": "前提：l 为角量子数，r 与 R 为长度量",
+      "conditions_en": "Premises: l the angular degree, r and R length quantities"
+    },
+    {
+      "decl": "attenuation_le_one",
+      "kind": "theorem",
+      "label_zh": "内部半径的衰减因子不超过 1",
+      "label_en": "Attenuation factor is at most one for an interior radius",
+      "latex": "0 < r \\le R \\implies \\left(\\frac{r}{R}\\right)^{l+1} \\le 1",
+      "conditions_zh": "前提：r > 0，r ≤ R",
+      "conditions_en": "Premises: r > 0, r ≤ R"
+    },
+    {
+      "decl": "attenuation_succ",
+      "kind": "theorem",
+      "label_zh": "角量子数增加一级引入一个径向因子",
+      "label_en": "Each additional angular degree introduces one radial factor",
+      "latex": "\\left(\\frac{r}{R}\\right)^{l+2} = \\left(\\frac{r}{R}\\right)^{l+1}\\,\\frac{r}{R}",
+      "conditions_zh": "前提：l 为自然数",
+      "conditions_en": "Premises: l a natural number"
+    },
+    {
+      "decl": "exterior_expansion",
+      "kind": "theorem",
+      "label_zh": "任意相干单位制下的调和展开",
+      "label_en": "Harmonic expansion in any coherent unit system",
+      "latex": "\\left(\\frac{r}{R}\\right)^{l+1}\\frac{4\\pi}{2l+1}\\sum_{j=1}^{2l+1} Y_{lj}(u)\\,Y_{lj}^{*}(v) = \\left(\\frac{r}{R}\\right)^{l+1} P_l(u \\cdot v)",
+      "conditions_zh": "前提：s 为相干单位标度，u、v 为方向，外部多极解释要求 0 < r_inner ≤ r_outer",
+      "conditions_en": "Premises: s a coherent unit scale, u, v directions; the exterior multipole reading requires 0 < r_inner ≤ r_outer"
+    }
+  ],
+  "CORE-QUANT-09": [
+    {
+      "decl": "action_conservation",
+      "kind": "theorem",
+      "label_zh": "非零 CG 系数保持总投影守恒",
+      "label_en": "A nonzero CG coefficient identifies the total projection",
+      "latex": "C^{j_1 j_2 j}_{m_1 m_2 M} \\neq 0 \\implies M = m_1 + m_2",
+      "conditions_zh": "前提：i 为乘积基指标，j 为耦合基指标，a、b 为两倍自旋",
+      "conditions_en": "Premises: i a product-basis index, j a coupled-basis index, a, b twice the spins"
+    },
+    {
+      "decl": "forbidden_units",
+      "kind": "theorem",
+      "label_zh": "投影不匹配禁止耦合",
+      "label_en": "A projection mismatch forbids the coupling",
+      "latex": "M \\neq m_1 + m_2 \\implies C^{j_1 j_2 j}_{m_1 m_2 M} = 0",
+      "conditions_zh": "前提：u 为相干单位标度，读取的投影作用量不匹配",
+      "conditions_en": "Premises: u a coherent unit scale, the read projection actions do not match"
+    },
+    {
+      "decl": "coupledAction_units",
+      "kind": "theorem",
+      "label_zh": "耦合投影以约化普朗克常数倍数读取",
+      "label_en": "Coupled projection reads as a multiple of the reduced Planck constant",
+      "latex": "[A_j]_u = M\\,[\\hbar]_u",
+      "conditions_zh": "前提：u 为相干单位标度，p 为普朗克常数量",
+      "conditions_en": "Premises: u a coherent unit scale, p the Planck-constant quantity"
+    },
+    {
+      "decl": "reversed_projection",
+      "kind": "theorem",
+      "label_zh": "反转耦合投影使角动量反号",
+      "label_en": "Reversing the coupled projection reverses the angular momentum",
+      "latex": "A(-M) = -A(M)",
+      "conditions_zh": "前提：p 为普朗克常数量，M 为耦合投影权",
+      "conditions_en": "Premises: p the Planck-constant quantity, M the coupled projection weight"
+    }
+  ],
+  "CORE-QUANT-10": [
+    {
+      "decl": "radial",
+      "kind": "theorem",
+      "label_zh": "约化径向波函数",
+      "label_en": "Reduced radial wave function",
+      "latex": "u_{nl}(r) = r^{l+1}\\,e^{-Z r/(n a_0)}\\,L_{n-l-1}^{2l+1}\\!\\left(\\frac{2 Z r}{n a_0}\\right)",
+      "conditions_zh": "前提：n、l 为自然数，r 为径向坐标，a₀ > 0",
+      "conditions_en": "Premises: n, l natural numbers, r the radial coordinate, a₀ > 0"
+    },
+    {
+      "decl": "bohr",
+      "kind": "theorem",
+      "label_zh": "Bohr 能级公式",
+      "label_en": "Bohr energy-level formula",
+      "latex": "E_n = -\\frac{Z^2 R_y}{n^2},\\qquad R_y = \\frac{c}{a_0^2}",
+      "conditions_zh": "前提：Z > 0，a₀ > 0，c > 0，n ≥ 1（物理束缚态）",
+      "conditions_en": "Premises: Z > 0, a₀ > 0, c > 0, n ≥ 1 (physical bound states)"
+    },
+    {
+      "decl": "balmer",
+      "kind": "theorem",
+      "label_zh": "Rydberg–Balmer 跃迁能",
+      "label_en": "Rydberg–Balmer transition energy",
+      "latex": "\\Delta E_{m \\to n} = E_m - E_n = Z^2\\left(\\frac{1}{n^2} - \\frac{1}{m^2}\\right) R_y > 0,\\qquad m > n \\ge 1",
+      "conditions_zh": "前提：发射方向为 m → n（上能级 m，下能级 n），要求 m > n ≥ 1 且光子能量 E(m) − E(n) > 0",
+      "conditions_en": "Premises: emission is m -> n (upper level m, lower level n), requiring m > n >= 1 and positive photon energy E(m) - E(n) > 0"
+    },
+    {
+      "decl": "virial",
+      "kind": "theorem",
+      "label_zh": "库仑维里定理",
+      "label_en": "Coulomb virial theorem",
+      "latex": "\\langle T \\rangle = -E_n,\\qquad \\langle V \\rangle = 2 E_n",
+      "conditions_zh": "前提：l + 1 ≤ n（容许壳层），积分按波函数平方范数归一",
+      "conditions_en": "Premises: l + 1 ≤ n (admissible shell), integrals normalized by the squared wave-function norm"
+    }
+  ],
+  "CORE-QUANT-11": [
+    {
+      "decl": "ode",
+      "kind": "theorem",
+      "label_zh": "缔合 Laguerre 微分方程",
+      "label_en": "Associated Laguerre differential equation",
+      "latex": "x\\,L_k^{a\\,\\prime\\prime}(x) + (a + 1 - x)\\,L_k^{a\\,\\prime}(x) + k\\,L_k^{a}(x) = 0",
+      "conditions_zh": "前提：k、a 为自然数，x 为实数",
+      "conditions_en": "Premises: k, a natural numbers, x real"
+    },
+    {
+      "decl": "recurrence",
+      "kind": "theorem",
+      "label_zh": "三项递推关系",
+      "label_en": "Three-term recurrence",
+      "latex": "(k+2)\\,L_{k+2}^{a}(x) = (2k + a + 3 - x)\\,L_{k+1}^{a}(x) - (k + a + 1)\\,L_k^{a}(x)",
+      "conditions_zh": "前提：k、a 为自然数，x 为实数",
+      "conditions_en": "Premises: k, a natural numbers, x real"
+    },
+    {
+      "decl": "norm_sq",
+      "kind": "theorem",
+      "label_zh": "经典权重下的平方范数",
+      "label_en": "Squared norm under the classical weight",
+      "latex": "\\int_0^{\\infty} x^a e^{-x}\\left(L_k^{a}(x)\\right)^2\\,dx = \\frac{(a+k)!}{k!}",
+      "conditions_zh": "前提：a、k 为自然数",
+      "conditions_en": "Premises: a, k natural numbers"
+    },
+    {
+      "decl": "lowering",
+      "kind": "theorem",
+      "label_zh": "微分降低指标并提高权重指数",
+      "label_en": "Differentiation lowers the degree and raises the weight exponent",
+      "latex": "\\frac{d}{dx}L_{k+1}^{a}(x) = -L_k^{a+1}(x)",
+      "conditions_zh": "前提：k、a 为自然数",
+      "conditions_en": "Premises: k, a natural numbers"
+    }
+  ],
+  "CORE-QUANT-12": [
+    {
+      "decl": "rayleigh",
+      "kind": "def",
+      "label_zh": "容许试探态上的 Rayleigh 商",
+      "label_en": "Rayleigh quotient on admissible trial states",
+      "latex": "E_{\\mathrm{R}}[x] = \\frac{\\operatorname{Re}\\langle x, \\hat{H}x\\rangle}{\\|x\\|^2}",
+      "conditions_zh": "前提：x 在哈密顿量定义域内且 x ≠ 0",
+      "conditions_en": "Premises: x in the Hamiltonian domain and x ≠ 0"
+    },
+    {
+      "decl": "rayleigh_lower_bound",
+      "kind": "theorem",
+      "label_zh": "非零试探态给出基态估计的上界",
+      "label_en": "Every nonzero trial state bounds the ground estimate from above",
+      "latex": "E_{\\mathrm{gs}} \\le E_{\\mathrm{R}}[x]",
+      "conditions_zh": "前提：x ≠ 0 且在算符定义域内",
+      "conditions_en": "Premises: x ≠ 0 and in the operator domain"
+    },
+    {
+      "decl": "transitionEnergy_of_eigen",
+      "kind": "theorem",
+      "label_zh": "本征态上的跃迁能等于谱隙",
+      "label_en": "On eigenstates the transition energy is the spectral gap",
+      "latex": "\\Delta E(x \\to y) = E_b - E_a",
+      "conditions_zh": "前提：x、y 为非零本征态，本征值分别为 a、b",
+      "conditions_en": "Premises: x, y nonzero eigenstates with eigenvalues a, b"
+    },
+    {
+      "decl": "bohr_relation",
+      "kind": "theorem",
+      "label_zh": "Bohr 关系",
+      "label_en": "Bohr relation",
+      "latex": "\\Delta E = h\\,\\nu,\\qquad \\nu = \\frac{\\Delta E}{h}",
+      "conditions_zh": "前提：h > 0，ν 为带符号普通频率",
+      "conditions_en": "Premises: h > 0, ν the signed ordinary frequency"
+    }
+  ],
+  "CORE-QUANT-13": [
+    {
+      "decl": "oscillatorGround",
+      "kind": "theorem",
+      "label_zh": "谐振子基态能量为半个量子（单位能级间距）",
+      "label_en": "Oscillator ground energy is half a quantum (unit level spacing)",
+      "latex": "E_{0} = \\frac{1}{2}",
+      "conditions_zh": "设定：单位能级间距的无界谐振子",
+      "conditions_en": "Setting: unbounded harmonic oscillator with unit level spacing"
+    },
+    {
+      "decl": "oscillatorGap",
+      "kind": "theorem",
+      "label_zh": "相邻谐振子能级差为 1 个能量量子",
+      "label_en": "Adjacent oscillator levels differ by one energy quantum",
+      "latex": "E_{n+1} - E_{n} = 1",
+      "conditions_zh": "前提：存在相邻两个归一化本征态",
+      "conditions_en": "Premises: normalized eigenstates at adjacent levels exist"
+    },
+    {
+      "decl": "gapFrequency",
+      "kind": "theorem",
+      "label_zh": "跃迁频率等于能隙除以普朗克常数",
+      "label_en": "Transition frequency equals energy gap over Planck constant",
+      "latex": "\\nu = \\frac{\\Delta E}{h}",
+      "conditions_zh": "设定：能量与频率采用相干单位",
+      "conditions_en": "Setting: coherent energy and frequency units"
+    },
+    {
+      "decl": "shellTransition",
+      "kind": "theorem",
+      "label_zh": "氢原子壳层模型实现任意两能级间的谱线",
+      "label_en": "Hydrogenic shell model realizes every pair of levels as a spectral line",
+      "latex": "\\nu_{i+1 \\to j+1} = \\nu_{\\mathrm{H}}(i+1,\\, j+1)",
+      "conditions_zh": "前提：正整数壳层指标 i、j 与普朗克常数 p",
+      "conditions_en": "Premises: positive shell indices i, j and Planck constant p"
+    }
+  ],
+  "CORE-QUANT-14": [
+    {
+      "decl": "IsRelativelyBounded",
+      "kind": "structure",
+      "label_zh": "相对有界条件：斜率小于 1 且截距非负",
+      "label_en": "Relative bound with slope below one and nonnegative intercept",
+      "latex": "\\|B x\\| \\le a\\,\\|A x\\| + b\\,\\|x\\|,\\quad 0 \\le a < 1,\\ b \\ge 0",
+      "conditions_zh": "设定：扰动定义域包含未扰动算符定义域",
+      "conditions_en": "Setting: perturbation domain contains the unperturbed domain"
+    },
+    {
+      "decl": "inverse_bound",
+      "kind": "theorem",
+      "label_zh": "非实位移在定义域上的反演估计",
+      "label_en": "Inverse estimate for a nonreal shift on the domain",
+      "latex": "\\|x\\| \\le \\frac{1}{|\\operatorname{Im} z|}\\,\\|(A - z)x\\|",
+      "conditions_zh": "前提：Im z 不等于 0",
+      "conditions_en": "Premises: Im z is nonzero"
+    },
+    {
+      "decl": "closed_perturb",
+      "kind": "theorem",
+      "label_zh": "相对小扰动保持图闭性",
+      "label_en": "Relatively small perturbation preserves graph closedness",
+      "latex": "\\operatorname{closed}(A) \\implies \\operatorname{closed}(A+B)",
+      "conditions_zh": "前提：相对斜率 a < 1、截距 b ≥ 0，A 为闭算符",
+      "conditions_en": "Premises: relative slope a < 1, intercept b >= 0, A closed"
+    },
+    {
+      "decl": "kato_rellich",
+      "kind": "theorem",
+      "label_zh": "Kato–Rellich 虚轴位移满射判据",
+      "label_en": "Kato–Rellich criterion for surjectivity of imaginary shifts",
+      "latex": "\\mu > \\frac{b}{1-a} \\implies \\operatorname{ran}\\!\\left((A+B)\\mp i\\mu\\right) = H",
+      "conditions_zh": "前提：A 对称、B 相对 A 有界，且 A 在 ±iμ 处的位移满射",
+      "conditions_en": "Premises: A symmetric, B relatively bounded by A, and the shifts of A at ±iμ are surjective"
+    }
+  ],
+  "CORE-QUANT-15": [
+    {
+      "decl": "landeBohr",
+      "kind": "theorem",
+      "label_zh": "自旋–轨道相邻能级的朗德间隔频率",
+      "label_en": "Landé interval frequency from adjacent spin–orbit levels",
+      "latex": "\\nu = \\frac{A\\,(u/2)}{h},\\quad u = l + 2",
+      "conditions_zh": "前提：两本征态分别对应角动量 l 与 u = l + 2 的自旋–轨道能级",
+      "conditions_en": "Premises: the two eigenstates have spin–orbit levels l and u = l + 2"
+    },
+    {
+      "decl": "attenuatedLine",
+      "kind": "theorem",
+      "label_zh": "逐级多极修正的谱线强度按径向比缩放",
+      "label_en": "Successive multipole corrections scale the line by the radial ratio",
+      "latex": "\\nu_{l+1} = \\frac{r}{R}\\,\\nu_{l}",
+      "conditions_zh": "设定：衰减系数作用在玻尔频率上，径向长度采用相干单位",
+      "conditions_en": "Setting: attenuation acts on the Bohr frequency and radial lengths use coherent units"
+    },
+    {
+      "decl": "transitionPower",
+      "kind": "theorem",
+      "label_zh": "跃迁功率等于普朗克常数乘玻尔频率乘速率",
+      "label_en": "Transition power equals Planck constant times Bohr frequency times rate",
+      "latex": "P = h\\,\\nu\\,r",
+      "conditions_zh": "符号约定：能隙为末态减初态；速率非负时向上跃迁吸收功率",
+      "conditions_en": "Sign convention: the gap is final minus initial; for nonnegative rate an upward transition absorbs power"
+    },
+    {
+      "decl": "closedLines",
+      "kind": "theorem",
+      "label_zh": "闭合三跃迁的频率和为零（里茨组合原理）",
+      "label_en": "Closed three-transition loop has zero net frequency (Ritz combination)",
+      "latex": "\\nu_{xy} + \\nu_{yz} + \\nu_{zx} = 0",
+      "conditions_zh": "",
+      "conditions_en": ""
+    }
+  ],
+  "CORE-QUANT-16": [
+    {
+      "decl": "energy",
+      "kind": "def",
+      "label_zh": "谐振子等距能级",
+      "label_en": "Equally spaced harmonic oscillator ladder",
+      "latex": "E_j = \\hbar\\omega\\left(j + \\frac{1}{2}\\right)",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "twoLevelSpectrum",
+      "kind": "theorem",
+      "label_zh": "迹与行列式确定两能级谱（含简并零场）",
+      "label_en": "Trace and determinant fix both two-level energies (including the degenerate zero field)",
+      "latex": "\\operatorname{tr} A = 0,\\ \\det A = -r^{2} \\implies E_0 = -r,\\ \\exists\\,\\lambda = r",
+      "conditions_zh": "前提：r ≥ 0",
+      "conditions_en": "Premises: r >= 0"
+    },
+    {
+      "decl": "orbital_eigenvalue",
+      "kind": "theorem",
+      "label_zh": "实 Fock 矩阵的本征值在复嵌入下仍有非零本征向量",
+      "label_en": "Every real Fock eigenvalue has a nonzero complex eigenvector after complexification",
+      "latex": "F_{\\mathbb{C}}\\,v = \\varepsilon_j\\,v,\\quad v \\neq 0",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "excitation_nonneg",
+      "kind": "theorem",
+      "label_zh": "激发能相对于下界非负",
+      "label_en": "Excitation energy above the lower bound is nonnegative",
+      "latex": "0 \\le \\frac{\\langle x, H x\\rangle}{\\|x\\|^{2}} - E_0",
+      "conditions_zh": "前提：x 非零",
+      "conditions_en": "Premises: x nonzero"
+    }
+  ],
+  "CORE-QUANT-17": [
+    {
+      "decl": "isSelfAdjointOp_iff_surjective_shifts",
+      "kind": "theorem",
+      "label_zh": "Von Neumann 判据：自伴当且仅当 ±iμ 位移满射",
+      "label_en": "Von Neumann criterion: self-adjoint iff both imaginary shifts are surjective",
+      "latex": "A = A^{*} \\iff \\operatorname{ran}(A - i\\mu) = H \\wedge \\operatorname{ran}(A + i\\mu) = H",
+      "conditions_zh": "前提：A 为稠密定义对称算符，μ 不等于 0",
+      "conditions_en": "Premises: A densely defined symmetric and mu nonzero"
+    },
+    {
+      "decl": "kato_rellich_selfAdjoint",
+      "kind": "theorem",
+      "label_zh": "Kato–Rellich 自伴性保持",
+      "label_en": "Kato–Rellich preservation of self-adjointness",
+      "latex": "A = A^{*},\\ B \\subseteq B^{*},\\ \\operatorname{dom} A \\subseteq \\operatorname{dom} B,\\ a < 1 \\;\\Rightarrow\\; (A+B)^{*} = A+B,\\quad \\operatorname{dom}(A+B)^{*} = \\operatorname{dom} A",
+      "conditions_zh": "前提：A 自伴；B 为稠密定义对称算符，D(A) ⊆ D(B)，B 相对 A 有界且斜率 a < 1、截距 b ≥ 0",
+      "conditions_en": "Premises: A self-adjoint; B densely defined and symmetric with D(A) subset of D(B), relatively bounded by A with slope a < 1 and intercept b >= 0"
+    },
+    {
+      "decl": "kato_rellich_lower_bound",
+      "kind": "theorem",
+      "label_zh": "Kato–Rellich 形式下界",
+      "label_en": "Kato–Rellich quadratic-form lower bound",
+      "latex": "\\inf_{x \\neq 0} \\frac{\\langle x, (A+B)x\\rangle}{\\|x\\|^{2}} \\ge c - \\max\\!\\left(\\frac{b}{1-a},\\, a|c| + b\\right)",
+      "conditions_zh": "前提：A 自伴且有二次型下界 c；B 为稠密定义对称算符且相对 A 有界（斜率 a < 1，截距 b ≥ 0）；所得下界是充分下界，不声称最优",
+      "conditions_en": "Premises: A self-adjoint with quadratic-form lower bound c; B densely defined and symmetric, relatively bounded by A (slope a < 1, intercept b >= 0); the resulting bound is sufficient and not claimed sharp"
+    },
+    {
+      "decl": "bijective_below_ground",
+      "kind": "theorem",
+      "label_zh": "低于基态能时位移算符双射",
+      "label_en": "Shift operator is bijective below the ground energy",
+      "latex": "t < E_0 \\implies (A - t)\\ \\text{is bijective}",
+      "conditions_zh": "前提：A 自伴，t 严格小于基态能",
+      "conditions_en": "Premises: A self-adjoint and t strictly below the ground energy"
+    }
+  ],
   "CORE-SPEC-01": [
     {
       "decl": "photonEnergy",
@@ -2103,6 +3710,44 @@
       "latex": "\\rho \\not\\simeq \\sigma \\implies T = 0",
       "conditions_zh": "",
       "conditions_en": ""
+    }
+  ],
+  "CORE-SPEC-03": [
+    {
+      "decl": "salc",
+      "kind": "def",
+      "label_zh": "对称适配轨道投影算符（SALC 投影）",
+      "label_en": "Symmetry-adapted orbital projector (SALC projector)",
+      "latex": "P_{\\alpha} = \\sum_{g \\in G} w_{\\alpha}(g)\\,\\rho(g),\\quad w_{\\alpha}(g) = \\frac{\\dim\\alpha}{|G|}\\,\\chi_{\\alpha}(g^{-1})",
+      "conditions_zh": "设定：有限群 G 在复轨道空间上的表示 ρ，α 为不可约表示",
+      "conditions_en": "Setting: finite group G represented on the complex orbital space, with irreducible representation alpha"
+    },
+    {
+      "decl": "idempotent",
+      "kind": "theorem",
+      "label_zh": "投影算符幂等",
+      "label_en": "The projector is idempotent",
+      "latex": "P_{\\alpha}^{2} = P_{\\alpha}",
+      "conditions_zh": "前提：群阶在复数中可逆且 α 不可约",
+      "conditions_en": "Premises: group order invertible in the complex numbers and alpha irreducible"
+    },
+    {
+      "decl": "hamiltonian_zero",
+      "kind": "theorem",
+      "label_zh": "不同不可约对称块的哈密顿量耦合为零",
+      "label_en": "Hamiltonian coupling between inequivalent symmetry blocks vanishes",
+      "latex": "\\langle x, H y\\rangle = 0",
+      "conditions_zh": "前提：α 与 β 不等价不可约，内积在群作用下不变，H 与群作用对易",
+      "conditions_en": "Premises: alpha and beta inequivalent irreducible, invariant inner product, H commutes with the group action"
+    },
+    {
+      "decl": "laporte",
+      "kind": "theorem",
+      "label_zh": "同宇称态之间的偶极跃迁被拉波特定则禁阻",
+      "label_en": "Dipole transition between same-parity states is Laporte-forbidden",
+      "latex": "B\\!\\left(u, T(x \\otimes v)\\right) = 0",
+      "conditions_zh": "前提：u 与 v 同为偶宇称或同为奇宇称，T 为偶极型算符",
+      "conditions_en": "Premises: u and v have the same parity, T is a dipole-type operator"
     }
   ],
   "CORE-STATMECH-01": [
@@ -2293,6 +3938,234 @@
       "latex": "f \\le \\frac{F_n}{n}",
       "conditions_zh": "前提：n ≠ 0",
       "conditions_en": "Premises: n ≠ 0"
+    }
+  ],
+  "CORE-STATMECH-06": [
+    {
+      "decl": "gap",
+      "kind": "def",
+      "label_zh": "平均场自洽方程的残差（响应减试验磁化）",
+      "label_en": "Mean-field self-consistency residual (response minus trial magnetization)",
+      "latex": "g(x) = \\tanh\\!\\left(\\beta(K x + h)\\right) - x",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "energy_drop",
+      "kind": "theorem",
+      "label_zh": "翻转轮廓内部带来的精确能量降低",
+      "label_en": "Exact energy drop from flipping the interior of a contour",
+      "latex": "E(s) - E(\\mathrm{flip}_{A}\\,s) = 2\\,J\\,|\\mathrm{cut}(A)|",
+      "conditions_zh": "前提：轮廓内部 A 的所有切口键均未被满足",
+      "conditions_en": "Premises: every cut bond of the interior A is unsatisfied"
+    },
+    {
+      "decl": "contour_bound",
+      "kind": "theorem",
+      "label_zh": "单个轮廓的 Peierls 注入估计",
+      "label_en": "Peierls injection estimate for a fixed contour",
+      "latex": "\\mathbb{P}(\\mathrm{Occurs}\\,A) \\le \\exp\\!\\left(-2\\,\\beta\\,J\\,|\\mathrm{cut}(A)|\\right)",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "uniform_order",
+      "kind": "theorem",
+      "label_zh": "低温下的均匀正磁化下界",
+      "label_en": "Uniform positive magnetization lower bound at low temperature",
+      "latex": "0 < 1 - 2\\sum_{n} \\mathrm{term}(\\beta J, n) \\le m(\\beta J, o)",
+      "conditions_zh": "前提：提供满足周长、计数与覆盖假设的轮廓族，且低温条件 3 exp(−2βJ) < 1/4 成立",
+      "conditions_en": "Premises: a contour family satisfying the perimeter, count and cover hypotheses, and the cold condition 3 exp(-2 beta J) < 1/4"
+    }
+  ],
+  "CORE-STATMECH-07": [
+    {
+      "decl": "localEnergy",
+      "kind": "def",
+      "label_zh": "开放链晶格气体的单格点成对能量",
+      "label_en": "Single-site pair energy of the open-chain lattice gas",
+      "latex": "E(s) = \\sum_{i} \\sum_{d=0}^{R-1} \\varphi(d+1)\\,n_i\\,n_{i+d+1}",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "stable",
+      "kind": "theorem",
+      "label_zh": "Ruelle 稳定性（对势符号任意）",
+      "label_en": "Ruelle stability for pair potentials of either sign",
+      "latex": "E(s) \\ge -B\\,n,\\quad B = \\sum_{d=1}^{R} |\\varphi(d)|",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "log_split",
+      "kind": "theorem",
+      "label_zh": "对数配分函数的表面修正有界",
+      "label_en": "Surface correction of the log partition function is bounded",
+      "latex": "\\left|\\log Z_{m+n} - \\log Z_{m} - \\log Z_{n}\\right| \\le \\beta\\,R\\,B",
+      "conditions_zh": "前提：β > 0",
+      "conditions_en": "Premises: beta > 0"
+    },
+    {
+      "decl": "pressure_limit",
+      "kind": "theorem",
+      "label_zh": "有限体积约化压强收敛到无限体积极限",
+      "label_en": "Finite-volume reduced pressure converges to the infinite-volume limit",
+      "latex": "\\frac{1}{n}\\log Z_{n} \\to p(\\beta, \\mu)",
+      "conditions_zh": "前提：β > 0",
+      "conditions_en": "Premises: beta > 0"
+    }
+  ],
+  "CORE-STATMECH-08": [
+    {
+      "decl": "curiePoint",
+      "kind": "def",
+      "label_zh": "平均场居里温度",
+      "label_en": "Mean-field Curie temperature",
+      "latex": "T_{\\mathrm{c}} = \\frac{z\\,J}{k_{\\mathrm{B}}}",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "criticalThermalEnergy",
+      "kind": "theorem",
+      "label_zh": "临界点热能与总交换能标度相等",
+      "label_en": "Critical thermal energy equals the total exchange scale",
+      "latex": "k_{\\mathrm{B}}\\,T_{\\mathrm{c}} = z\\,J",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "reducedExchange",
+      "kind": "theorem",
+      "label_zh": "约化交换能为无量纲比值 βJ",
+      "label_en": "Reduced exchange energy is the dimensionless ratio beta J",
+      "latex": "\\frac{J}{k_{\\mathrm{B}}\\,T} = \\beta J",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "reducedCoupling_eq_temperatureRatio",
+      "kind": "theorem",
+      "label_zh": "平均场控制参数等于居里温度比",
+      "label_en": "Mean-field control parameter equals the Curie temperature ratio",
+      "latex": "\\beta\\,z\\,J = \\frac{T_{\\mathrm{c}}}{T}",
+      "conditions_zh": "",
+      "conditions_en": ""
+    }
+  ],
+  "CORE-STATMECH-09": [
+    {
+      "decl": "phaseExcess",
+      "kind": "theorem",
+      "label_zh": "相自由能超出参考值的分解（含机械功读数）",
+      "label_en": "Phase free-energy excess over a reference including mechanical work",
+      "latex": "g - g_{\\mathrm{ref}} = f + P\\,V_{\\mathrm{m}} - g_{\\mathrm{ref}}",
+      "conditions_zh": "前提：相与正则系综状态对应，单位制相干",
+      "conditions_en": "Premises: the phase corresponds to a canonical ensemble state in coherent units"
+    },
+    {
+      "decl": "positiveCapacity",
+      "kind": "theorem",
+      "label_zh": "非零能量涨落推出正等压热容",
+      "label_en": "Nonzero energy fluctuations force positive isobaric heat capacity",
+      "latex": "C_P \\ge C_V = R\\,\\beta^{2}\\,\\operatorname{Var}(E) > 0",
+      "conditions_zh": "前提：r、D、t 为正，能量涨落等于 Ornstein–Uhlenbeck 方差",
+      "conditions_en": "Premises: r, D, t positive and the energy variance equals the Ornstein–Uhlenbeck variance"
+    },
+    {
+      "decl": "conditionedResponse",
+      "kind": "theorem",
+      "label_zh": "单能量壳层条件化使热响应为零",
+      "label_en": "Conditioning on a single energy shell kills the thermal response",
+      "latex": "C_V = 0 \\quad (\\text{single energy shell})",
+      "conditions_zh": "前提：微观样本被条件化到单一能量壳层",
+      "conditions_en": "Premises: the microscopic sample is conditioned on a single energy shell"
+    },
+    {
+      "decl": "exchangeThreshold",
+      "kind": "theorem",
+      "label_zh": "平均场交换判据等价于 Ising 温度比较",
+      "label_en": "Mean-field exchange criterion equals the Ising temperature comparison",
+      "latex": "T < T_{\\mathrm{c}}^{\\mathrm{Ising}}(zJ) \\iff 1 < \\frac{T_{\\mathrm{c}}^{\\mathrm{MF}}(J, z)}{T}",
+      "conditions_zh": "",
+      "conditions_en": ""
+    }
+  ],
+  "CORE-STATMECH-10": [
+    {
+      "decl": "cut_injective",
+      "kind": "theorem",
+      "label_zh": "切口唯一决定轮廓内部",
+      "label_en": "The cut uniquely determines the interior",
+      "latex": "\\mathrm{cut}(A) = \\mathrm{cut}(B) \\implies A = B",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "perimeter_bound",
+      "kind": "theorem",
+      "label_zh": "非空内部的周长下界（每条占据行列至少贡献两条键）",
+      "label_en": "Perimeter lower bound for a nonempty interior (two bonds per occupied line)",
+      "latex": "2\\,\\mathrm{cols}(A) + 2\\,\\mathrm{rows}(A) \\le |\\mathrm{cut}(A)|",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "minimal_eulerian",
+      "kind": "theorem",
+      "label_zh": "填充团簇的边界没有非空真欧拉子轮廓",
+      "label_en": "The filled-cluster boundary has no nonempty proper Eulerian subcontour",
+      "latex": "B \\subseteq \\mathrm{cut}(A),\\ B \\neq \\varnothing,\\ \\mathrm{Eulerian}(B) \\implies B = \\mathrm{cut}(A)",
+      "conditions_zh": "前提：A 为填充的负自旋团簇内部",
+      "conditions_en": "Premises: A is a filled minus-spin cluster interior"
+    },
+    {
+      "decl": "cut_restore",
+      "kind": "theorem",
+      "label_zh": "模二积分从偶度边界恢复全部切口（含外边界键）",
+      "label_en": "Mod-two integration recovers every Eulerian boundary (including exterior bonds)",
+      "latex": "\\mathrm{Eulerian}(B) \\implies \\mathrm{cut}(\\mathrm{restore}(B)) = B",
+      "conditions_zh": "",
+      "conditions_en": ""
+    }
+  ],
+  "CORE-STATMECH-11": [
+    {
+      "decl": "walk_cycle",
+      "kind": "theorem",
+      "label_zh": "根化 Peierls 行走在周长步后首次回到起点",
+      "label_en": "Rooted Peierls walk first returns after one perimeter",
+      "latex": "\\mathrm{walk}_e(p) = \\mathrm{walk}_e(0),\\quad p = |\\mathrm{cut}(A)|",
+      "conditions_zh": "前提：标记格点为负自旋，e 为切口键",
+      "conditions_en": "Premises: marked site is minus spin and e is a cut bond"
+    },
+    {
+      "decl": "layer_count",
+      "kind": "theorem",
+      "label_zh": "根化轮廓计数上界（周长 n+4）",
+      "label_en": "Rooted contour count bound (perimeter n+4)",
+      "latex": "|\\mathcal{L}(o, n)| \\le (n+4)\\,3^{n+4}",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "peierls_long_range_order",
+      "kind": "theorem",
+      "label_zh": "任意有限方格在低温下的均匀正磁化",
+      "label_en": "Uniform positive magnetization in every finite square at low temperature",
+      "latex": "0 < 1 - 2\\sum_{n} \\mathrm{term}(\\beta J, n) \\le m(\\beta J, o)",
+      "conditions_zh": "前提：低温条件 3 exp(−2βJ) < 1/4",
+      "conditions_en": "Premises: cold condition 3 exp(-2 beta J) < 1/4"
+    },
+    {
+      "decl": "arbitrary_box_ensemble",
+      "kind": "theorem",
+      "label_zh": "任意有限方格都存在满足覆盖假设的轮廓族",
+      "label_en": "Every finite square admits a contour family satisfying the cover hypothesis",
+      "latex": "\\exists\\,C:\\mathrm{Ensemble}(o)",
+      "conditions_zh": "",
+      "conditions_en": ""
     }
   ],
   "CORE-STRUCT-01": [
@@ -2554,6 +4427,35 @@
       "conditions_en": "Premises: G is a tree on n vertices"
     }
   ],
+  "CORE-STRUCT-09": [
+    {
+      "decl": "resonanceEnergy",
+      "kind": "def",
+      "label_zh": "拓扑共振能的定义",
+      "label_en": "Definition of topological resonance energy",
+      "latex": "E_{\\mathrm{res}} = \\left(\\mathrm{PE}(G) - \\sum_{r} |r|\\right)\\beta",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "resonanceEnergy_toUnits",
+      "kind": "theorem",
+      "label_zh": "拓扑共振能在任意相干单位下的读数",
+      "label_en": "Topological resonance energy reading in arbitrary coherent units",
+      "latex": "E_{\\mathrm{res}}[u] = \\left(\\mathrm{PE}(G) - \\sum_{r} |r|\\right)\\beta[u]",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "resonanceEnergy_forest",
+      "kind": "theorem",
+      "label_zh": "无环图的拓扑共振能为零",
+      "label_en": "Topological resonance energy of an acyclic graph vanishes",
+      "latex": "E_{\\mathrm{res}}(G, \\beta) = 0 \\quad (G\\ \\text{acyclic})",
+      "conditions_zh": "",
+      "conditions_en": ""
+    }
+  ],
   "CORE-SURF-01": [
     {
       "decl": "DissociativeLangmuir.coverage_eq",
@@ -2724,6 +4626,82 @@
       "latex": "0 \\le p_1 < p_2 \\implies r(p_1) > r(p_2)",
       "conditions_zh": "前提：clean > 0，m > 0，k_p > 0，k_a > 0，a ≥ 0",
       "conditions_en": "Premises: clean > 0, m > 0, k_p > 0, k_a > 0, a ≥ 0"
+    }
+  ],
+  "CORE-SURF-06": [
+    {
+      "decl": "optimum_matches_ideal",
+      "kind": "theorem",
+      "label_zh": "最优竞争分压处覆盖度等于理想晶格气体参考点",
+      "label_en": "Optimal competitive pressure matches the ideal lattice-gas reference point",
+      "latex": "\\theta_{\\mathrm{opt}} = \\frac{1}{2}",
+      "conditions_zh": "前提：竞争吸附参数 a、b 与分压 p 为正",
+      "conditions_en": "Premises: positive competitive adsorption parameters a, b and pressure p"
+    },
+    {
+      "decl": "halfBlockedMassRate",
+      "kind": "theorem",
+      "label_zh": "半饱和下每个空位需求使质量速率折半",
+      "label_en": "Half saturation reduces the mass rate by one factor of two per required free site",
+      "latex": "r_{\\mathrm{mass}} = \\frac{k\\,(1/2)^{n}\\,d_{\\mathrm{crit}}\\,w\\,N_{\\mathrm{A}}}{M\\,d}",
+      "conditions_zh": "前提：v、a、d 为正",
+      "conditions_en": "Premises: v, a, d positive"
+    },
+    {
+      "decl": "activatedSites_iff",
+      "kind": "theorem",
+      "label_zh": "活化周转为正当且仅当覆盖度低于饱和",
+      "label_en": "Activated turnover is positive exactly below saturation",
+      "latex": "\\Gamma > 0 \\iff \\theta < 1",
+      "conditions_zh": "前提：A、B、p 为正，所需空位数 n > 0",
+      "conditions_en": "Premises: A, B, p positive and the required free-site count n > 0"
+    },
+    {
+      "decl": "diffusion_ramp",
+      "kind": "theorem",
+      "label_zh": "正升温速率下活化表面扩散系数增大",
+      "label_en": "Activated surface diffusivity increases under a positive heating ramp",
+      "latex": "D_{\\mathrm{act}}(T + \\beta t) > D_{\\mathrm{act}}(T)",
+      "conditions_zh": "前提：温度、升温速率、时间为正，活化能为正",
+      "conditions_en": "Premises: positive temperature, heating rate, time and activation energy"
+    }
+  ],
+  "CORE-SURF-07": [
+    {
+      "decl": "ramp_value",
+      "kind": "theorem",
+      "label_zh": "线性升温曲线",
+      "label_en": "Linear temperature ramp",
+      "latex": "T(t) = T_{0} + \\beta\\,t",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "polanyiWigner",
+      "kind": "def",
+      "label_zh": "一级 Polanyi–Wigner 脱附速率",
+      "label_en": "First-order Polanyi–Wigner desorption rate",
+      "latex": "r_{\\mathrm{des}} = \\nu\\,\\theta\\,\\exp\\!\\left(-\\frac{E}{R\\,T}\\right)",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "redheadEnergy",
+      "kind": "def",
+      "label_zh": "Redhead 峰温能量估计（经验对数修正 3.64）",
+      "label_en": "Redhead peak-temperature energy estimate (empirical log correction 3.64)",
+      "latex": "E_{\\mathrm{Redhead}} = R\\,T\\left(\\ln\\frac{\\nu\\,T}{\\beta} - 3.64\\right)",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "redhead_relative_error",
+      "kind": "theorem",
+      "label_zh": "Redhead 估计在 E/(RT) 位于 [25,40] 时误差不超过 2%",
+      "label_en": "Redhead estimate has relative error at most 2% for E/(RT) in [25,40]",
+      "latex": "\\frac{|E_{\\mathrm{Redhead}} - E|}{E} \\le 0.02",
+      "conditions_zh": "前提：处于脱附峰，且 E/(RT) 位于 [25, 40]",
+      "conditions_en": "Premises: at a desorption peak and E/(RT) in [25, 40]"
     }
   ],
   "CORE-THERMO-01": [
@@ -3095,6 +5073,196 @@
       "latex": "\\frac{p\\,V}{RT} = 1 \\iff \\frac{a}{V^2} = \\frac{RT\\,b}{V\\,(V-b)}",
       "conditions_zh": "前提：b ≥ 0，b < V，s 为流体状态",
       "conditions_en": "Premises: b ≥ 0, b < V, s is a fluid state"
+    }
+  ],
+  "CORE-THERMO-11": [
+    {
+      "decl": "gibbs_eq_helmholtz_add_pv",
+      "kind": "theorem",
+      "label_zh": "吉布斯能等于亥姆霍兹能加压力功",
+      "label_en": "Gibbs energy equals Helmholtz energy plus pressure work",
+      "latex": "G = A + P\\,V_{\\mathrm{m}}",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "gibbs_sub_enthalpy_eq_neg_ts",
+      "kind": "theorem",
+      "label_zh": "吉布斯能与焓的差为负的温度乘熵",
+      "label_en": "Gibbs minus enthalpy equals minus temperature times entropy",
+      "latex": "G - H = -T\\,S",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "gibbs_eq_sum",
+      "kind": "theorem",
+      "label_zh": "相吉布斯能为组成加权的物种化学势之和",
+      "label_en": "Phase Gibbs energy is the composition-weighted sum of species chemical potentials",
+      "latex": "G = \\sum_{i} x_i\\,\\mu_i",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "InPhaseCoexistence",
+      "kind": "def",
+      "label_zh": "相共存：温度、压强与各组分化学势相等",
+      "label_en": "Phase coexistence: equal temperature, pressure and species chemical potentials",
+      "latex": "T_p = T_q,\\quad P_p = P_q,\\quad \\mu_{i,p} = \\mu_{i,q}",
+      "conditions_zh": "",
+      "conditions_en": ""
+    }
+  ],
+  "CORE-THERMO-12": [
+    {
+      "decl": "enthalpy",
+      "kind": "def",
+      "label_zh": "由样品吉布斯能与熵重构的摩尔焓",
+      "label_en": "Molar enthalpy reconstructed from sample Gibbs energy and entropy",
+      "latex": "H = G + T\\,S",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "latent_heat",
+      "kind": "theorem",
+      "label_zh": "等温等压相变潜热等于温度乘熵变",
+      "label_en": "Isothermal isobaric latent heat equals temperature times entropy change",
+      "latex": "H_q - H_p = T\\,(S_q - S_p)",
+      "conditions_zh": "前提：两相温度相同且摩尔吉布斯能相等",
+      "conditions_en": "Premises: equal temperature and equal molar Gibbs energy for both phases"
+    },
+    {
+      "decl": "eos_work",
+      "kind": "theorem",
+      "label_zh": "焓与内能之差等于压缩因子乘 RT",
+      "label_en": "Enthalpy minus internal energy equals compressibility factor times RT",
+      "latex": "H - U = Z\\,R\\,T",
+      "conditions_zh": "前提：压强与给定状态方程一致，且摩尔体积大于状态方程最小体积",
+      "conditions_en": "Premises: pressure agrees with the equation of state and molar volume exceeds its minimum volume"
+    },
+    {
+      "decl": "gibbs_reading",
+      "kind": "theorem",
+      "label_zh": "由物种化学势读数直接得到相吉布斯能",
+      "label_en": "Phase Gibbs energy read directly from species chemical potentials",
+      "latex": "G[u] = \\sum_{i} x_i\\,\\mu_i[u]",
+      "conditions_zh": "",
+      "conditions_en": ""
+    }
+  ],
+  "CORE-THERMO-13": [
+    {
+      "decl": "cycleAccessibility",
+      "kind": "theorem",
+      "label_zh": "Clausius 积分为零时两端点互为绝热可达",
+      "label_en": "Zero Clausius integral makes the endpoints mutually adiabatically accessible",
+      "latex": "\\oint \\frac{\\delta Q}{T} = 0 \\;\\Rightarrow\\; x_0 \\preceq x_1 \\ \\text{and}\\ x_1 \\preceq x_0",
+      "conditions_zh": "前提：沿路径可微的规范熵导数等于热流率除以温度",
+      "conditions_en": "Premises: the canonical entropy derivative along the path equals heat rate over temperature"
+    },
+    {
+      "decl": "pressureThreshold",
+      "kind": "theorem",
+      "label_zh": "用自由能判定压强阈值",
+      "label_en": "Pressure threshold tested with free energies alone",
+      "latex": "b < P \\iff b\\,V_{\\mathrm{m}} < G - A",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "entropyCriterion",
+      "kind": "theorem",
+      "label_zh": "熵为正等价于吉布斯能低于焓",
+      "label_en": "Positive entropy is equivalent to Gibbs energy below enthalpy",
+      "latex": "0 < S \\iff G < H",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "reverseUphill",
+      "kind": "theorem",
+      "label_zh": "正向自发反应逆向吸能",
+      "label_en": "A downhill forward reaction is uphill in reverse",
+      "latex": "0 < \\Delta_{\\mathrm{r}} G(-\\nu) \\iff \\Delta_{\\mathrm{r}} G(\\nu) < 0",
+      "conditions_zh": "",
+      "conditions_en": ""
+    }
+  ],
+  "CORE-THERMO-14": [
+    {
+      "decl": "pressure_of_free_energies",
+      "kind": "theorem",
+      "label_zh": "由自由能恢复压强",
+      "label_en": "Pressure recovered from free energies",
+      "latex": "P = \\frac{G - A}{V_{\\mathrm{m}}}",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "entropy_of_gibbs",
+      "kind": "theorem",
+      "label_zh": "由吉布斯修正得到熵",
+      "label_en": "Entropy follows from the Gibbs correction",
+      "latex": "S = \\frac{H - G}{T}",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "one_le_capacity_ratio",
+      "kind": "theorem",
+      "label_zh": "热容比不小于 1",
+      "label_en": "Heat-capacity ratio is at least unity",
+      "latex": "1 \\le \\frac{C_P}{C_V}",
+      "conditions_zh": "前提：等容热容为正",
+      "conditions_en": "Premises: isochoric heat capacity positive"
+    },
+    {
+      "decl": "IdealGasPhaseState.cp_eq",
+      "kind": "theorem",
+      "label_zh": "理想气体的等压–等容热容差为 R",
+      "label_en": "Isobaric minus isochoric heat capacity of an ideal gas equals R",
+      "latex": "C_P = C_V + R",
+      "conditions_zh": "",
+      "conditions_en": ""
+    }
+  ],
+  "CORE-THERMO-15": [
+    {
+      "decl": "excess_eq",
+      "kind": "theorem",
+      "label_zh": "Margules 二元混合物的加权对数活度系数等于约化过量能",
+      "label_en": "Weighted log activity coefficients of a Margules binary mixture equal the reduced excess energy",
+      "latex": "x\\ln\\gamma_0 + (1-x)\\ln\\gamma_1 = g^{\\mathrm{E}}(x)",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "dalton",
+      "kind": "theorem",
+      "label_zh": "理想气体混合物的 Dalton 分压加和",
+      "label_en": "Dalton partial-pressure sum of an ideal gas mixture",
+      "latex": "\\sum_{i} p_i = \\frac{n_{\\mathrm{tot}}\\,R\\,T}{V}",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "activity_from_shift",
+      "kind": "theorem",
+      "label_zh": "由化学势偏移反解活度",
+      "label_en": "Activity recovered from the chemical-potential shift",
+      "latex": "a_i = \\exp\\!\\left(\\frac{\\mu_i - \\mu_i^{\\circ}}{R\\,T}\\right)",
+      "conditions_zh": "前提：化学势满足活度对数律",
+      "conditions_en": "Premises: chemical potentials obey the logarithmic activity law"
+    },
+    {
+      "decl": "reverse_reaction_energy",
+      "kind": "theorem",
+      "label_zh": "逆反应的吉布斯能变号",
+      "label_en": "Reverse reaction Gibbs energy changes sign",
+      "latex": "\\Delta_{\\mathrm{r}} G(-\\nu) = -\\Delta_{\\mathrm{r}} G(\\nu)",
+      "conditions_zh": "",
+      "conditions_en": ""
     }
   ],
   "Electrochemistry-TafelIdentifiability": [
