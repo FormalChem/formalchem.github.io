@@ -21,7 +21,7 @@ _COMPACT_BASELINE = "SA-BASELINE-COMPACT-v1"
 # Match the family aliases in FormalChem/scripts/audit.py.
 _AUDITOR_PREFIX = re.compile(
     r"(?:(?P<openai>gpt|openai|codex)|(?P<google>gemini|google)|"
-    r"claude|deepseek|kimi|qwen|llama|grok)(?=$|[._ -]|\d)"
+    r"claude|deepseek|kimi|qwen|llama|grok|minimax)(?=$|[._ -]|\d)"
 )
 # The v1 split is frozen at the same source as FormalChem/scripts/audit.py.
 _RESEARCH_MIGRATION = "SA-MIGRATION-RESEARCH-v1"

@@ -62,6 +62,84 @@
       "The one-electron Nernst coefficient is the gas constant times temperature over the Faraday constant; how should it be modified if the electrode reaction transfers two electrons?"
     ]
   },
+  "CORE-ANALYT-02": {
+    "one_liner_zh": "分析过程测量综合：平衡转化率与溶剂萃取分数都不超过 1，因此转化并萃取后的回收量不超过投料量；EDTA 滴定目标等价于条件稳定常数判据；恒定加标使累积回收率漂移按样品数线性累加；3σ 检测限与线性校准斜率之比给出相对检测阈值。",
+    "one_liner_en": "Analytical process measurements: equilibrium conversion and extraction fraction are at most one, so the recovered amount never exceeds the feed; the EDTA titration target is equivalent to a conditional-formation criterion; a constant spike produces a cumulative recovery shift linear in sample count; the 3σ detection limit over the calibration slope gives the relative detection threshold.",
+    "symbols": [
+      {
+        "sym": "n_i",
+        "zh": "组分 i 的物质的量",
+        "en": "amount of species i"
+      },
+      {
+        "sym": "X",
+        "zh": "平衡转化率",
+        "en": "equilibrium conversion"
+      },
+      {
+        "sym": "E",
+        "zh": "萃取分数",
+        "en": "extracted fraction"
+      },
+      {
+        "sym": "\\chi_i",
+        "zh": "组分 i 的摩尔分数",
+        "en": "mole fraction of species i"
+      },
+      {
+        "sym": "\\sigma",
+        "zh": "空白响应噪声标准差",
+        "en": "blank-response noise standard deviation"
+      },
+      {
+        "sym": "b",
+        "zh": "线性校准斜率",
+        "en": "linear calibration slope"
+      },
+      {
+        "sym": "c_{\\mathrm{LOD}}",
+        "zh": "检测限浓度",
+        "en": "detection-limit concentration"
+      },
+      {
+        "sym": "\\mathrm{CUSUM}_n",
+        "zh": "n 个样品的累积和统计量",
+        "en": "cumulative-sum statistic over n samples"
+      }
+    ],
+    "assumptions_zh": [
+      "平衡转化率与萃取分数都落在 0 到 1 之间，因此两者乘积不超过 1。",
+      "滴定判据假设金属总浓度等于配体总浓度，且条件稳定常数与平衡常数均为正。",
+      "校准响应取线性形式，空白响应对扰动的导数在原点等于 3σ 除以校准斜率。",
+      "加标增量按每个样品恒定计，累积和随样品数线性增长。"
+    ],
+    "assumptions_en": [
+      "Equilibrium conversion and extracted fraction both lie between 0 and 1, so their product is at most one.",
+      "The titration criterion assumes total metal equals total ligand and that the conditional formation constant and equilibrium constant are positive.",
+      "The calibration response is linear, and the derivative of the blank response with respect to the perturbation at the origin equals 3σ divided by the calibration slope.",
+      "The spike increment is constant per sample, so the cumulative sum grows linearly with sample count."
+    ],
+    "limitations_zh": [
+      "采用简化的标量分析公式，未包含基质效应、干扰组分与非理想响应。",
+      "综合了理想化平衡转化、萃取、校准与传质模型，各子模型的适用范围仍然成立。",
+      "检测限只按 3σ 阈值与线性斜率定义，不涉及非线性校准或协方差传播。"
+    ],
+    "limitations_en": [
+      "Simplified scalar analytical formulas are used; matrix effects, interferents and non-ideal responses are not included.",
+      "Idealized equilibrium-conversion, extraction, calibration and transport models are combined, and each submodel's validity conditions still apply.",
+      "The detection limit is defined only by the 3σ threshold and the linear slope, without nonlinear calibration or covariance propagation."
+    ],
+    "review_questions_zh": [
+      "为什么平衡转化率与萃取分数都小于 1 就能保证回收量不超过投料量？若转化率超过 1 或萃取分数出现负偏差，结论会如何失效？",
+      "EDTA 滴定判据中，条件稳定常数增大时滴定目标如何变化？金属总浓度变化又会怎样影响判据？",
+      "3σ 检测限除以校准斜率得到阈值浓度，若校准斜率降低或噪声增大，相对检测阈值如何变化？"
+    ],
+    "review_questions_en": [
+      "Why does having both equilibrium conversion and extraction fraction below one guarantee that the recovered amount does not exceed the feed, and how would the result fail if conversion exceeded one or the extraction fraction went negative?",
+      "In the EDTA titration criterion, how does the titration target shift as the conditional formation constant grows, and how does total metal concentration enter the criterion?",
+      "The 3σ detection limit over the calibration slope gives the threshold concentration; how does the relative threshold change if the slope drops or the noise increases?"
+    ]
+  },
   "CORE-BIOCHEM-01": {
     "one_liner_zh": "质子动力势等于膜电位减去氢离子活度差乘热能除以法拉第常数，渗透压为浓度乘气体常数乘温度，折叠自由能为焓变减温度乘熵变。",
     "one_liner_en": "Dimensional biochemical laws: the proton motive force equals membrane potential minus hydrogen-ion activity difference times thermal energy over the Faraday constant, osmotic pressure is concentration times gas constant times temperature, folding free energy is enthalpy change minus temperature times entropy change, and catalytic efficiency is the catalytic rate over the Michaelis constant.",
@@ -499,6 +577,84 @@
       "How does the scaled form of the mass-action vector field show enzyme activities multiplying rate constants and concentrations multiplying substrate terms?"
     ]
   },
+  "CORE-BIOCHEM-08": {
+    "one_liner_zh": "代谢通量与酶调控综合：复平衡通量同时属于有界 FBA 多面体与通量锥；闭合循环上的非负稳态通量净 Gibbs 贡献为零；正亲和势等价于前向可行；最适 pH 使两站点酶净电荷为零并给质子动力势贡献中点 pH 项；不可逆衰减后最适速率仍低于本征速率；折叠活性分数介于 0 与 1 之间，校读进一步降低判别因子。",
+    "one_liner_en": "Metabolic flux and enzyme regulation: complex-balanced flux belongs to both the bounded FBA polytope and the flux cone; a nonnegative steady flux makes zero net Gibbs contribution around a closed cycle; positive affinity is equivalent to forward feasibility; the optimal pH makes the two-site enzyme neutral and contributes a midpoint pH term to the proton motive force; after irreversible decay the peak rate stays below the intrinsic rate; the folded active fraction lies between 0 and 1, and proofreading lowers the discrimination factor further.",
+    "symbols": [
+      {
+        "sym": "v_j",
+        "zh": "第 j 个反应的通量",
+        "en": "flux of reaction j"
+      },
+      {
+        "sym": "\\Delta_r G_j",
+        "zh": "第 j 个反应的 Gibbs 能变",
+        "en": "Gibbs energy change of reaction j"
+      },
+      {
+        "sym": "\\mathcal{A}",
+        "zh": "反应亲和势（负的 Gibbs 能变）",
+        "en": "reaction affinity (minus the Gibbs energy change)"
+      },
+      {
+        "sym": "\\mathrm{p}K_a",
+        "zh": "酸解离常数负对数",
+        "en": "negative log acid dissociation constant"
+      },
+      {
+        "sym": "\\Delta p",
+        "zh": "质子动力势",
+        "en": "proton motive force"
+      },
+      {
+        "sym": "\\beta",
+        "zh": "pH 换算系数",
+        "en": "pH conversion coefficient"
+      },
+      {
+        "sym": "f",
+        "zh": "折叠且具活性的分数",
+        "en": "folded active fraction"
+      },
+      {
+        "sym": "\\theta_{\\mathrm{MWC}}",
+        "zh": "MWC 饱和分数",
+        "en": "MWC saturation fraction"
+      }
+    ],
+    "assumptions_zh": [
+      "复平衡质量作用动力学与给定通量上界同时成立，通量落在有界 FBA 多面体与通量锥的交集中。",
+      "循环能量恒等式要求非负稳态通量属于化学计量通量锥，并要求热能尺度为正。",
+      "最适 pH 结果要求两个 pKa 参数与外部 pH 均为正，且两站点解离常数匹配。",
+      "衰减项取指数形式且衰减速率非负、时间非负，因此存活因子不超过 1；折叠活性分数要求非负浓度参数、非负变构常数、正配体活性与正热能尺度。"
+    ],
+    "assumptions_en": [
+      "Complex-balanced mass-action kinetics and a given flux upper bound hold together, placing the flux in the intersection of the bounded FBA polytope and the flux cone.",
+      "The cycle energy identity requires the nonnegative steady flux to lie in the stoichiometric flux cone and the thermal energy scale to be positive.",
+      "The optimal-pH result requires both pKa parameters and the external pH to be positive, with matched two-site dissociation constants.",
+      "The decay factor is exponential with nonnegative decay rate and nonnegative time, so the survival factor is at most one; the folded active fraction requires nonnegative concentration parameters, a nonnegative allosteric constant, positive ligand activity and a positive thermal energy scale."
+    ],
+    "limitations_zh": [
+      "只覆盖约化的酶学与热力学模型，MWC 饱和、校读赔率、FBA/通量锥等假设由各子模型继承。",
+      "结论依赖有限网络、通量锥、两态/MWC、Hill 等专门模型假设，不构成一般代谢存在性结论。",
+      "开关增益比较要求 Hill 系数满足显式不等式：两个配体项的 a/(1+2a) 与 b/(1+2b) 之和小于 1/(k+1)。"
+    ],
+    "limitations_en": [
+      "Only reduced enzyme and thermodynamic models are covered; MWC saturation, proofreading odds, FBA and flux-cone hypotheses are inherited from the submodels.",
+      "Results inherit finite-network, flux-cone, two-state/MWC, Hill and other specialized model assumptions, and do not claim a general metabolic existence result.",
+      "The switch-gain comparison requires the Hill coefficient to satisfy the explicit inequality that a/(1+2a) plus b/(1+2b) is less than 1/(k+1)."
+    ],
+    "review_questions_zh": [
+      "为什么非负稳态通量沿闭合循环的净 Gibbs 贡献为零？若通量离开通量锥，这一恒等式会怎样破坏？",
+      "最适 pH 使两站点酶的净电荷为零，此时质子动力势中的中点 pH 项如何随两个 pKa 变化？",
+      "不可逆衰减后最适 pH 速率仍低于初始本征速率，衰减速率常数增大时峰值如何变化？"
+    ],
+    "review_questions_en": [
+      "Why does a nonnegative steady flux make zero net Gibbs contribution around a closed cycle, and how would the identity break if the flux left the flux cone?",
+      "The optimal pH makes the two-site enzyme neutral; how does the midpoint pH term in the proton motive force shift with the two pKa values?",
+      "After irreversible decay the peak rate at optimal pH stays below the intrinsic rate; how does the peak change as the decay rate constant increases?"
+    ]
+  },
   "CORE-BRIDGE-01": {
     "one_liner_zh": "把渗透压、一级反应半衰期与热电压等不同分支的定律统一到量纲一致的标量形式，并保持量纲不变。",
     "one_liner_en": "Laws from different branches—osmotic pressure, first-order half-life and thermal voltage—are unified in dimensionally consistent scalar form.",
@@ -704,6 +860,464 @@
       "How is coverage made dimensionless when the adsorption equilibrium constant carries pressure units?"
     ]
   },
+  "CORE-BRIDGE-04": {
+    "one_liner_zh": "哈密顿量对称性：保定义域的幺正群作用与哈密顿量对易时，能量本征空间、矩阵元与 Rayleigh 能量都保持不变，因此对称相关态之间跃迁能量为零；有限群特征投影留在算符定义域内，不等价不可约扇区之间的非对角矩阵元为零；偶极特征和为零时加权线强度为零，与能隙大小无关。",
+    "one_liner_en": "Hamiltonian symmetry: when a domain-preserving unitary group action commutes with the Hamiltonian, energy eigenspaces, matrix elements and Rayleigh energies are unchanged, so symmetry-related states have zero transition energy; finite-group character projections stay in the operator domain, off-diagonal blocks between inequivalent irreducible sectors vanish, and a vanishing dipole character sum kills the weighted line strength regardless of the gap.",
+    "symbols": [
+      {
+        "sym": "\\hat{H}",
+        "zh": "哈密顿算符",
+        "en": "Hamiltonian operator"
+      },
+      {
+        "sym": "U_g",
+        "zh": "群元素 g 的表示算符",
+        "en": "representation operator of group element g"
+      },
+      {
+        "sym": "E",
+        "zh": "能量本征值",
+        "en": "energy eigenvalue"
+      },
+      {
+        "sym": "\\Delta E",
+        "zh": "跃迁能量（末态减初态）",
+        "en": "transition energy (final minus initial)"
+      },
+      {
+        "sym": "\\chi_\\mu",
+        "zh": "不可约表示的特征标",
+        "en": "character of an irreducible representation"
+      },
+      {
+        "sym": "E_{\\mathrm{line}}",
+        "zh": "能量加权线强度",
+        "en": "energy-weighted line strength"
+      },
+      {
+        "sym": "P",
+        "zh": "O(3) 的有限子群",
+        "en": "finite subgroup of O(3)"
+      }
+    ],
+    "assumptions_zh": [
+      "对称性要求表示幺正、保持算符定义域，并在容许态上与哈密顿量对易。",
+      "群作用在线性状态向量空间上；哈密顿量只作用于其定义域内的容许向量。",
+      "扇区结果要求群为有限群且所涉不可约表示不等价；偶极禁戒另需特征和为零的显式条件。",
+      "能量到频率的换算使用普朗克关系，与对称性无关。"
+    ],
+    "assumptions_en": [
+      "Symmetry requires the representation to be unitary, to preserve the operator domain, and to commute with the Hamiltonian on admissible states.",
+      "The group acts linearly on state vectors, and the Hamiltonian acts only on admissible vectors in its domain.",
+      "Sector results require a finite group with inequivalent irreducible representations; dipole exclusion additionally needs the explicit vanishing character-sum condition.",
+      "Converting energy to frequency uses Planck's relation independently of the symmetry."
+    ],
+    "limitations_zh": [
+      "若群作用不与哈密顿量对易，它可能混合不同能量本征空间，本征空间不变性失效。",
+      "偶极禁戒只给出特征和为零的充分条件，不给出所有可能跃迁的强度。",
+      "扇区结果依赖有限群与不可约表示假设，未覆盖无限群或非幺正对称。"
+    ],
+    "limitations_en": [
+      "If the group action fails to commute with the Hamiltonian, it can mix different energy eigenspaces and eigenspace invariance is lost.",
+      "Dipole exclusion gives only a sufficient vanishing character-sum condition, not intensities for all possible transitions.",
+      "Sector results rely on finite-group and irreducible-representation assumptions and do not cover infinite groups or non-unitary symmetries."
+    ],
+    "review_questions_zh": [
+      "为什么群作用与哈密顿量对易就能保证能量本征空间不变？若不对易，会混合哪些能量本征空间？",
+      "对称相关态之间的跃迁能量为什么为零？这对光谱选择定则意味着什么？",
+      "偶极特征和为零时线强度为零且与能隙无关，这一判据在什么情况下会给出假阳性或假阴性？"
+    ],
+    "review_questions_en": [
+      "Why does commutation between the group action and the Hamiltonian guarantee invariance of energy eigenspaces, and which eigenspaces would be mixed without commutation?",
+      "Why do symmetry-related states have zero transition energy, and what does this mean for spectroscopic selection rules?",
+      "When the dipole character sum vanishes the line strength is zero independent of the gap; when could this criterion give false positives or false negatives?"
+    ]
+  },
+  "CORE-BRIDGE-05": {
+    "one_liner_zh": "正则系综到摩尔相态的桥接：分子 Helmholtz 自由能等于负的玻尔兹曼常数乘温度再乘配分函数对数；与相态匹配要求摩尔逆温度为 1/(RT)、能量零点一致，从而摩尔 Helmholtz 能等于负的 RT 乘配分函数对数，摩尔 Gibbs 能再加压力功 PV；定容热容是能量方差的 β² 倍再乘摩尔气体常数，且非负。",
+    "one_liner_en": "Bridging canonical ensembles to molar phases: the molecular Helmholtz free energy is minus Boltzmann's constant times temperature times the log partition function; matching a phase requires molar inverse temperature 1/(RT) and a common energy zero, giving molar Helmholtz energy minus RT times the log partition function and molar Gibbs energy plus pressure work PV; the isochoric heat capacity is the molar gas constant times β² times the energy variance and is nonnegative.",
+    "symbols": [
+      {
+        "sym": "F",
+        "zh": "分子 Helmholtz 自由能",
+        "en": "molecular Helmholtz free energy"
+      },
+      {
+        "sym": "F_{\\mathrm{m}}",
+        "zh": "摩尔 Helmholtz 自由能",
+        "en": "molar Helmholtz free energy"
+      },
+      {
+        "sym": "G_{\\mathrm{m}}",
+        "zh": "摩尔 Gibbs 自由能",
+        "en": "molar Gibbs free energy"
+      },
+      {
+        "sym": "Z",
+        "zh": "正则配分函数",
+        "en": "canonical partition function"
+      },
+      {
+        "sym": "\\beta",
+        "zh": "逆温度",
+        "en": "inverse temperature"
+      },
+      {
+        "sym": "C_{V,\\mathrm{m}}",
+        "zh": "定容摩尔热容",
+        "en": "isochoric molar heat capacity"
+      },
+      {
+        "sym": "\\operatorname{Var}(E)",
+        "zh": "能量方差",
+        "en": "energy variance"
+      }
+    ],
+    "assumptions_zh": [
+      "匹配条件要求相态与正则系综在定容下温度、内能、熵与热容一一对应。",
+      "系综表示固定体积下的单一相态，分子逆温度取 1/(玻尔兹曼常数乘温度)，摩尔逆温度取 1/(RT)。",
+      "两种描述共享同一能量零点，否则换算会引入额外偏移。",
+      "玻尔兹曼常数与摩尔气体常数均为正，温度为正。"
+    ],
+    "assumptions_en": [
+      "Matching requires the phase and the canonical ensemble to agree in temperature, internal energy, entropy and heat capacity at fixed volume.",
+      "The ensemble represents a single phase at fixed volume, with molecular inverse temperature 1/(Boltzmann constant times temperature) and molar inverse temperature 1/(RT).",
+      "Both descriptions share the same energy zero; otherwise the conversion picks up an extra offset.",
+      "Boltzmann's constant and the molar gas constant are positive, and the temperature is positive."
+    ],
+    "limitations_zh": [
+      "若分子逆温度与摩尔逆温度混用，向摩尔量的换算会改变，匹配条件不再成立。",
+      "匹配条件依赖定容响应，不直接覆盖定压热容或非理想相态。",
+      "分子 Legendre 恒等式不需要匹配相态，因此不能单独用来证明宏观-微观对应。"
+    ],
+    "limitations_en": [
+      "Mixing molecular and molar inverse temperatures changes the conversion to molar quantities, so the matching condition fails.",
+      "Matching relies on the isochoric response and does not directly cover isobaric heat capacity or non-ideal phases.",
+      "The molecular Legendre identity does not need a matching phase, so it cannot by itself establish the macro-micro correspondence."
+    ],
+    "review_questions_zh": [
+      "为什么摩尔谱的逆温度必须用 1/(RT) 而不是 1/(玻尔兹曼常数乘温度)？混用会在哪些量上产生偏差？",
+      "匹配条件为什么要同时对应能量、熵与定容热容？只匹配能量零点是否足够？",
+      "定容热容等于摩尔气体常数乘 β² 乘能量方差，这一关系为什么保证热容非负？"
+    ],
+    "review_questions_en": [
+      "Why must the molar inverse temperature be 1/(RT) rather than 1/(Boltzmann constant times temperature), and which quantities shift if the two are mixed?",
+      "Why must matching align energy, entropy and isochoric heat capacity together, and is matching the energy zero alone sufficient?",
+      "The isochoric heat capacity equals the molar gas constant times β² times the energy variance; why does this guarantee a nonnegative heat capacity?"
+    ]
+  },
+  "CORE-BRIDGE-06": {
+    "one_liner_zh": "把连续反应、Brusselator、Lotka–Volterra、Langmuir–Hinshelwood 与 Eley–Rideal 机理写成质量作用反应网络，证明净通量与各自动力学场一致，并给出分支比与通道抵消性质。",
+    "one_liner_en": "Consecutive reactions, Brusselator, Lotka–Volterra, Langmuir–Hinshelwood and Eley–Rideal mechanisms are written as mass-action reaction networks, their net fluxes match the corresponding kinetic fields, and branching ratios and channel cancellation are established.",
+    "symbols": [
+      {
+        "sym": "k_1",
+        "zh": "第一步速率常数",
+        "en": "first-step rate constant"
+      },
+      {
+        "sym": "k_2",
+        "zh": "第二步速率常数",
+        "en": "second-step rate constant"
+      },
+      {
+        "sym": "A",
+        "zh": "Brusselator 进料参数",
+        "en": "Brusselator feed parameter"
+      },
+      {
+        "sym": "B",
+        "zh": "Brusselator 参数",
+        "en": "Brusselator parameter"
+      },
+      {
+        "sym": "J_i",
+        "zh": "通道 i 的质量作用通量",
+        "en": "mass-action flux of channel i"
+      },
+      {
+        "sym": "k_i",
+        "zh": "通道 i 的速率常数",
+        "en": "rate constant of channel i"
+      },
+      {
+        "sym": "\\nu_i",
+        "zh": "通道 i 的化学计量向量",
+        "en": "stoichiometric vector of channel i"
+      }
+    ],
+    "assumptions_zh": [
+      "所有速率常数取正值，质量作用通量按反应物浓度幂次乘积给出。",
+      "Brusselator 与 Lotka–Volterra 把外部进料和损失写成外加络合物的开系统通道。",
+      "Langmuir–Hinshelwood 与 Eley–Rideal 的位点平衡归一化覆盖度与空位之和为 1。",
+      "同一源络合物的两个分支共享浓度因子，故分支比只取决于速率常数。"
+    ],
+    "assumptions_en": [
+      "All rate constants are positive, and mass-action fluxes are products of reactant concentration powers.",
+      "Brusselator and Lotka–Volterra write external feed and loss as open-system channels with an added complex.",
+      "Langmuir–Hinshelwood and Eley–Rideal site balance normalizes coverage plus vacancies to 1.",
+      "Two branches from a common source complex share the concentration factor, so the branching ratio depends only on rate constants."
+    ],
+    "limitations_zh": [
+      "只验证网络净通量与既有动力学场一致，不分析稳定性或分岔。",
+      "表面机理的约化在吸附准平衡与位点归一化下成立。",
+      "Lotka–Volterra 与 Brusselator 的动力学行为只作为已知场引用。"
+    ],
+    "limitations_en": [
+      "Only agreement of net fluxes with the existing kinetic fields is checked; stability and bifurcations are not analysed.",
+      "Reduction of surface mechanisms holds under adsorption quasi-equilibrium and site normalization.",
+      "The dynamical behaviour of Lotka–Volterra and Brusselator is cited as known fields."
+    ],
+    "review_questions_zh": [
+      "连续反应 A → B → C 的净通量为什么是三个方程的耦合形式？",
+      "同一源络合物的两个分支为何分支比与浓度无关？",
+      "Langmuir–Hinshelwood 与 Eley–Rideal 的吸附准平衡条件有何区别？"
+    ],
+    "review_questions_en": [
+      "Why is the net flux of the consecutive reaction A -> B -> C a coupled system of three equations?",
+      "Why is the branching ratio of two branches from a common source complex independent of concentration?",
+      "How do the adsorption quasi-equilibrium conditions differ between Langmuir–Hinshelwood and Eley–Rideal?"
+    ]
+  },
+  "CORE-BRIDGE-07": {
+    "one_liner_zh": "把正则与巨正则理想气体、Flory–Huggins 与渗透维里溶液相以及 Sommerfeld 冷费米相实例化为热力学相，并给出过量压强与浴压修正关系。",
+    "one_liner_en": "Canonical and grand-canonical ideal gases, Flory–Huggins and osmotic-virial solution phases, and the Sommerfeld cold Fermi phase are realized as thermodynamic phases, with excess-pressure and bath-pressure corrections.",
+    "symbols": [
+      {
+        "sym": "N_{\\mathrm{A}}",
+        "zh": "阿伏伽德罗常数",
+        "en": "Avogadro constant"
+      },
+      {
+        "sym": "V_{\\mathrm{m}}",
+        "zh": "摩尔体积",
+        "en": "molar volume"
+      },
+      {
+        "sym": "R",
+        "zh": "摩尔气体常数",
+        "en": "molar gas constant"
+      },
+      {
+        "sym": "T",
+        "zh": "绝对温度",
+        "en": "absolute temperature"
+      },
+      {
+        "sym": "P_{\\mathrm{bath}}",
+        "zh": "溶剂浴压强",
+        "en": "solvent bath pressure"
+      },
+      {
+        "sym": "B_2",
+        "zh": "第二维里系数",
+        "en": "second virial coefficient"
+      },
+      {
+        "sym": "\\phi",
+        "zh": "聚合物体积分数",
+        "en": "polymer volume fraction"
+      },
+      {
+        "sym": "\\gamma",
+        "zh": "Sommerfeld 电子热容系数",
+        "en": "Sommerfeld electronic heat-capacity coefficient"
+      },
+      {
+        "sym": "v",
+        "zh": "摩尔体积（按链摩尔计）",
+        "en": "molar volume (per mole of chains)"
+      }
+    ],
+    "assumptions_zh": [
+      "溶液相采用每个链摩尔一个有效组分，溶剂浴贡献恒定压强。",
+      "冷曲线忽略热压强，只保留最低阶电子热容。",
+      "理想气体相的粒子数与体积为正，气体常数等于阿伏伽德罗常数乘玻尔兹曼常数。",
+      "Flory–Huggins 与渗透维里溶液相要求稳定性导数与堆积分数条件成立。"
+    ],
+    "assumptions_en": [
+      "Solution phases use one effective component per mole of chains, and the solvent bath contributes constant pressure.",
+      "The cold curve neglects thermal pressure and keeps only the leading electronic heat capacity.",
+      "Ideal-gas phases have positive particle number and volume, and the gas constant equals the Avogadro constant times the Boltzmann constant.",
+      "The Flory–Huggins and osmotic-virial solution phases require a positive stability derivative and packing-fraction condition."
+    ],
+    "limitations_zh": [
+      "溶液相只保留单有效组分，不描述多分散性或链构象细节。",
+      "Sommerfeld 模型只保留费米面附近的电子热容线性项。",
+      "相实例只给出局部热力学响应，不构造相图或相变。"
+    ],
+    "limitations_en": [
+      "Solution phases keep a single effective component and do not describe polydispersity or chain conformations.",
+      "The Sommerfeld model keeps only the linear electronic heat capacity near the Fermi surface.",
+      "The phase instances give local thermodynamic responses only, without phase diagrams or transitions."
+    ],
+    "review_questions_zh": [
+      "为什么正则理想气体的摩尔体积等于总体积除以摩尔数？",
+      "渗透维里溶液相的过量压强公式中 B₂ 的符号如何影响稳定性？",
+      "Sommerfeld 电子热容为什么在低温下与温度成正比？"
+    ],
+    "review_questions_en": [
+      "Why does the molar volume of a canonical ideal gas equal total volume divided by moles?",
+      "How does the sign of B₂ affect stability in the osmotic-virial excess-pressure formula?",
+      "Why is the Sommerfeld electronic heat capacity proportional to temperature at low temperature?"
+    ]
+  },
+  "CORE-BRIDGE-08": {
+    "one_liner_zh": "把电化学 Nernst 对、Debye–Hückel 电解质、Henry 稀溶液、Raoult 汽液平衡、酸碱缓冲液、Flory–Huggins 聚合物与渗透稀溶液统一到活度框架，并给出相应的平衡定律。",
+    "one_liner_en": "Electrochemical Nernst pairs, Debye–Hückel electrolytes, Henry dilute solutions, Raoult vapour–liquid equilibrium, acid–base buffers, Flory–Huggins polymers and osmotic dilute solutions are unified in the activity framework with their equilibrium laws.",
+    "symbols": [
+      {
+        "sym": "a_i",
+        "zh": "组分 i 的活度",
+        "en": "activity of component i"
+      },
+      {
+        "sym": "Q",
+        "zh": "反应商",
+        "en": "reaction quotient"
+      },
+      {
+        "sym": "\\mathrm{pH}",
+        "zh": "溶液 pH",
+        "en": "solution pH"
+      },
+      {
+        "sym": "\\mathrm{p}K_{\\mathrm{a}}",
+        "zh": "酸解离常数负对数",
+        "en": "negative log acid dissociation constant"
+      },
+      {
+        "sym": "R",
+        "zh": "摩尔气体常数",
+        "en": "molar gas constant"
+      },
+      {
+        "sym": "T",
+        "zh": "绝对温度",
+        "en": "absolute temperature"
+      },
+      {
+        "sym": "\\mu_i",
+        "zh": "组分 i 的化学势",
+        "en": "chemical potential of component i"
+      },
+      {
+        "sym": "p",
+        "zh": "气相分压",
+        "en": "gas partial pressure"
+      },
+      {
+        "sym": "\\Pi",
+        "zh": "渗透压",
+        "en": "osmotic pressure"
+      }
+    ],
+    "assumptions_zh": [
+      "二元组分的下标顺序按氧化剂/还原剂、酸/碱或溶剂/溶质排列。",
+      "活度表达式中的浓度与质量摩尔浓度均相对于单位标准态。",
+      "Debye–Hückel 活度系数取极限律指数形式，离子强度与介电常数满足正性条件。",
+      "缓冲液在质量作用平衡下满足氢离子浓度乘共轭碱浓度等于 Ka 乘酸浓度。"
+    ],
+    "assumptions_en": [
+      "Binary indices follow the order oxidant/reductant, acid/base or solvent/solute.",
+      "Concentrations and molalities in activity expressions are relative to unit standards.",
+      "The Debye–Hückel activity coefficient uses the limiting-law exponential, with positive ionic strength and permittivity.",
+      "The buffer obeys mass-action equilibrium: hydrogen-ion concentration times conjugate-base concentration equals Ka times acid concentration."
+    ],
+    "limitations_zh": [
+      "Debye–Hückel 使用极限律，不包含扩展项或高离子强度偏离。",
+      "Henry 与 Raoult 定律分别假设稀溶液与理想液相。",
+      "未涉及活度系数的实验测定或非理想混合热力学模型细节。"
+    ],
+    "limitations_en": [
+      "Debye–Hückel uses the limiting law and omits extended terms or high-ionic-strength deviations.",
+      "Henry's and Raoult's laws assume dilute solutions and ideal liquid phases respectively.",
+      "Experimental activity-coefficient measurements and nonideal mixing model details are not covered."
+    ],
+    "review_questions_zh": [
+      "Henderson–Hasselbalch 方程中活度比如何从质量作用平衡推出？",
+      "Debye–Hückel 极限律中活度系数为何随离子强度平方根指数衰减？",
+      "氧化还原反应商 Q 与 Nernst 电池商为何一致？"
+    ],
+    "review_questions_en": [
+      "How is the activity ratio in the Henderson–Hasselbalch equation derived from mass-action equilibrium?",
+      "Why does the Debye–Hückel limiting-law activity coefficient decay exponentially with the square root of ionic strength?",
+      "Why does the redox reaction quotient Q agree with the Nernst cell quotient?"
+    ]
+  },
+  "CORE-BRIDGE-09": {
+    "one_liner_zh": "把刚性转子、驱动两能级 Rabi 模型与对称分块哈密顿量实例化为谱学哈密顿量，并给出能隙、对称选择定则与跃迁频率组合律。",
+    "one_liner_en": "Rigid rotors, the driven two-level Rabi model and symmetry-block Hamiltonians are realized as spectroscopic Hamiltonians, with energy gaps, symmetry selection rules and the frequency combination law.",
+    "symbols": [
+      {
+        "sym": "B",
+        "zh": "转动能量常数",
+        "en": "rotational energy constant"
+      },
+      {
+        "sym": "j",
+        "zh": "转动角动量量子数",
+        "en": "rotational angular momentum quantum number"
+      },
+      {
+        "sym": "\\Omega",
+        "zh": "Rabi 耦合强度",
+        "en": "Rabi coupling strength"
+      },
+      {
+        "sym": "\\Delta",
+        "zh": "激光失谐",
+        "en": "laser detuning"
+      },
+      {
+        "sym": "\\Omega_{\\mathrm{eff}}",
+        "zh": "广义有效角频率（缀饰能级间距）",
+        "en": "effective generalized angular frequency (dressed-level splitting)"
+      },
+      {
+        "sym": "H",
+        "zh": "对称哈密顿量",
+        "en": "symmetry-invariant Hamiltonian"
+      },
+      {
+        "sym": "\\nu",
+        "zh": "玻尔跃迁频率",
+        "en": "Bohr transition frequency"
+      }
+    ],
+    "assumptions_zh": [
+      "刚性转子每个转动量子数只保留一个能级坐标，不含磁简并。",
+      "两能级 Rabi 模型在旋转坐标系中以约化普朗克作用为单位，失谐带符号、耦合为正。",
+      "有限群对称作用保持内积并与哈密顿量对易，偶极算符宇称奇。",
+      "跃迁频率定义为末态与初态瑞利商之差除以普朗克常数。"
+    ],
+    "assumptions_en": [
+      "The rigid rotor keeps one energy coordinate per rotational quantum number, without magnetic degeneracy.",
+      "The two-level Rabi model is in the rotating frame in units of reduced Planck action, with signed detuning and positive coupling.",
+      "The finite-group symmetry action preserves the inner product and commutes with the Hamiltonian; the dipole operator is parity-odd.",
+      "The transition frequency is the difference of final and initial Rayleigh quotients over the Planck constant."
+    ],
+    "limitations_zh": [
+      "不包含转动–振动耦合、离心畸变或磁场简并。",
+      "Rabi 模型只含两个缀饰能级，不含自发辐射或退相干。",
+      "选择定则只给出零耦合的对称性排除，不给强度绝对值。"
+    ],
+    "limitations_en": [
+      "Rotation–vibration coupling, centrifugal distortion and magnetic degeneracy are not included.",
+      "The Rabi model has only two dressed levels and no spontaneous emission or decoherence.",
+      "Selection rules only exclude coupling by symmetry and give no absolute intensity."
+    ],
+    "review_questions_zh": [
+      "为什么刚性转子零角动量态的能量为零？",
+      "Rabi 缀饰能级间距为什么等于有效频率，在零失谐时是多少？",
+      "里茨组合原理中三个跃迁频率为何满足 ν(x→y) 加 ν(y→z) 等于 ν(x→z)？"
+    ],
+    "review_questions_en": [
+      "Why does the zero-angular-momentum state of a rigid rotor have zero energy?",
+      "Why does the Rabi dressed-level splitting equal the effective frequency, and what is it at zero detuning?",
+      "Why do three transition frequencies in the Ritz combination principle satisfy nu(x->y) + nu(y->z) = nu(x->z)?"
+    ]
+  },
   "CORE-CHEMENG-01": {
     "one_liner_zh": "在一致量纲下给出 Fick 扩散通量、Péclet 数、Poiseuille 流量标度、停留时间与 Sherwood 数的正量表达式。",
     "one_liner_en": "Dimensionally consistent positive expressions are given for Fickian diffusion flux, the Péclet number, a Poiseuille flow scale, residence time and the Sherwood number.",
@@ -879,6 +1493,79 @@
       "When the legs are embeddings, does the construction agree with standard decorated-cospan gluing?"
     ]
   },
+  "CORE-COMPUT-01": {
+    "one_liner_zh": "分子结构与计算能量估计：固定节点与校准 CISD 的 Rayleigh 商给出物理基态上界；两个相同碎片在正耦合下，加性簇能量严格低于截断 CI 二聚体能量；匹配边界项时减式与加式混合能量给出相同的构象平均；扭转势完整一周的采样势垒不变；分子自同构保持锚定 Gram 矩阵；标号树的度平方和不超过 Wiener 指数的四倍；四站点链的共振能等于 2√5 减去匹配多项式根绝对值之和再乘 β。",
+    "one_liner_en": "Molecular geometry and computational energy estimates: fixed-node and calibrated CISD Rayleigh quotients bound the physical ground energy from above; for two identical fragments at positive coupling the additive cluster energy lies strictly below the truncated CI dimer energy; matched boundary terms make subtractive and additive hybrid energies give the same conformational average; a full turn of the torsional potential leaves the sampled barrier unchanged; a molecular automorphism preserves the anchored Gram matrix; the squared degree sum of a labelled tree is at most four times its Wiener index; the four-site chain resonance energy equals 2√5 minus the sum of absolute matching-polynomial roots times β.",
+    "symbols": [
+      {
+        "sym": "E_0",
+        "zh": "物理基态能量",
+        "en": "physical ground-state energy"
+      },
+      {
+        "sym": "E_{\\mathrm{FN}}",
+        "zh": "固定节点能量",
+        "en": "fixed-node energy"
+      },
+      {
+        "sym": "E_{\\mathrm{CISD}}",
+        "zh": "截断 CI 二聚体能量",
+        "en": "truncated CI dimer energy"
+      },
+      {
+        "sym": "g",
+        "zh": "耦合强度",
+        "en": "coupling strength"
+      },
+      {
+        "sym": "\\beta",
+        "zh": "共振积分",
+        "en": "resonance integral"
+      },
+      {
+        "sym": "E_{\\mathrm{res}}",
+        "zh": "共振能",
+        "en": "resonance energy"
+      },
+      {
+        "sym": "W(T)",
+        "zh": "树的 Wiener 指数",
+        "en": "Wiener index of a tree"
+      }
+    ],
+    "assumptions_zh": [
+      "固定节点界要求试探向量位于算符定义域且非零，其 Rayleigh 商等于矩阵基态能量。",
+      "CISD 界要求耦合 g ≥ 0、CISD 矩阵 Hermitian，且 Rayleigh 商等于矩阵基态乘能量尺度。",
+      "碎片比较要求两个碎片相同、单体校准一致、耦合为正且扰动算符幂零。",
+      "混合能量比较要求边界项匹配，扭转势满足周期性，嵌入结果要求颜色类内坐标一致。"
+    ],
+    "assumptions_en": [
+      "The fixed-node bound requires a nonzero trial vector in the operator domain whose Rayleigh quotient equals the matrix ground energy.",
+      "The CISD bound requires coupling g ≥ 0, a Hermitian CISD matrix, and a Rayleigh quotient equal to the matrix ground energy times the energy scale.",
+      "The fragment comparison requires two identical fragments, matched monomer calibration, positive coupling and a nilpotent perturbation operator.",
+      "The hybrid-energy comparison requires matched boundary terms; the torsional potential is periodic; the embedding result requires equal coordinates within each colour class."
+    ],
+    "limitations_zh": [
+      "基态界以校准恒等式为条件，不构成无关联的从头算误差界。",
+      "变分比较依赖 Hermitian 或图模型假设，未涵盖非 Hermitian 或非变分方法。",
+      "结构结果只覆盖匹配多项式、锚定 Gram 矩阵与标号树等离散模型。"
+    ],
+    "limitations_en": [
+      "Ground-energy bounds are conditional on calibration identities and are not uncorrelated ab initio error bounds.",
+      "Variational comparisons rely on Hermitian or graph-model assumptions and do not cover non-Hermitian or non-variational methods.",
+      "Structural results cover only discrete models such as matching polynomials, anchored Gram matrices and labelled trees."
+    ],
+    "review_questions_zh": [
+      "固定节点能量为什么是物理基态的上界？若试探向量不在物理定义域内，界还成立吗？",
+      "两个相同碎片的加性簇能量为什么严格低于截断 CI 二聚体能量？耦合强度增大时差距如何变化？",
+      "四站点链的共振能为什么等于 2√5 减去匹配多项式根绝对值之和再乘 β？森林情形为何为零？"
+    ],
+    "review_questions_en": [
+      "Why is the fixed-node energy an upper bound on the physical ground energy, and does the bound still hold if the trial vector lies outside the physical domain?",
+      "Why does the additive cluster energy of two identical fragments lie strictly below the truncated CI dimer energy, and how does the gap change as coupling grows?",
+      "Why does the four-site chain resonance energy equal 2√5 minus the sum of absolute matching-polynomial roots times β, and why is it zero for a forest?"
+    ]
+  },
   "CORE-DYN-01": {
     "one_liner_zh": "写出均匀布鲁塞尔振子的二维速率方程，求出唯一正稳态，并证明稳态线性化渐近稳定当且仅当第二个进料参数小于一加第一个参数的平方，临界点处特征值穿过虚轴。",
     "one_liner_en": "The homogeneous Brusselator has a unique positive steady state whose linearization is asymptotically stable exactly when the second feed parameter is below one plus the square of the first; at the threshold a pair of conjugate eigenvalues crosses the imaginary axis.",
@@ -998,6 +1685,316 @@
       "The amplitude of a periodic orbit is set by the initial energy; how do changes in the rate parameters affect the equilibrium and the amplitude?"
     ]
   },
+  "CORE-DYN-03": {
+    "one_liner_zh": "耦合反应–扩散：对测试函数求积分导数后，扩散项经无通量 Green 恒等式化为负的耗散积分，源项保留积分形式；相对自由能的导数等于负的扩散损失减反应损失，在反应损失非负时单调不增；空间方差按两倍间隙乘最慢扩散系数指数衰减，特征扩散时间为长度平方除以扩散系数。",
+    "one_liner_en": "Coupled reaction-diffusion: differentiating a tested integral converts the diffusion term via a no-flux Green identity into a negative dissipation integral while the source term stays integral; the derivative of relative free energy equals minus the diffusion loss minus the reaction loss and is nonpositive when the reaction loss is nonnegative; the spatial variance decays exponentially at twice the gap times the slowest diffusivity, and the characteristic diffusion time is length squared over diffusivity.",
+    "symbols": [
+      {
+        "sym": "c_i",
+        "zh": "组分 i 的浓度",
+        "en": "concentration of species i"
+      },
+      {
+        "sym": "D_i",
+        "zh": "组分 i 的扩散系数",
+        "en": "diffusivity of species i"
+      },
+      {
+        "sym": "R_i",
+        "zh": "组分 i 的反应源项",
+        "en": "reaction source of species i"
+      },
+      {
+        "sym": "\\mathcal{F}",
+        "zh": "相对自由能",
+        "en": "relative free energy"
+      },
+      {
+        "sym": "\\mathcal{D}",
+        "zh": "扩散损失（Fisher 信息型）",
+        "en": "diffusion loss (Fisher-information type)"
+      },
+      {
+        "sym": "\\mathcal{R}",
+        "zh": "积分反应损失",
+        "en": "integrated reaction loss"
+      },
+      {
+        "sym": "l",
+        "zh": "第一非恒定空间特征值（Poincaré 间隙）",
+        "en": "first nonconstant spatial eigenvalue (Poincaré gap)"
+      },
+      {
+        "sym": "D_{\\min}",
+        "zh": "最慢扩散系数",
+        "en": "slowest diffusivity"
+      },
+      {
+        "sym": "\\tau",
+        "zh": "特征扩散时间",
+        "en": "characteristic diffusion time"
+      }
+    ],
+    "assumptions_zh": [
+      "标量弱 Green 规则对每个组分分别施加，不含边界通量项。",
+      "空间平均采用归一化体积，组分族有限。",
+      "空间间隙假设正间隙、Poincaré 不等式以及反应项不放大空间方差。",
+      "相对自由能耗散要求参考浓度为正，且反应损失非负。"
+    ],
+    "assumptions_en": [
+      "A scalar weak Green rule is imposed separately for each component and contains no boundary-flux term.",
+      "Spatial averages use normalized volume, and the species family is finite.",
+      "The spatial-gap condition assumes a positive gap, the Poincaré inequality and reaction work that does not amplify spatial variance.",
+      "Relative free-energy dissipation requires positive reference concentrations and a nonnegative reaction loss."
+    ],
+    "limitations_zh": [
+      "若反应功为正，可能放大非恒定模态，方差衰减估计失效。",
+      "均匀模态的全局衰减还需沿轨迹的独立反应间隙假设，不能只由空间间隙条件推出。",
+      "模型只覆盖无通量边界与连续空间，未包含非零边界通量或离散格点效应。"
+    ],
+    "limitations_en": [
+      "Positive reaction work can amplify nonconstant modes and invalidate the variance decay estimate.",
+      "Global decay of the uniform mode also needs an independent reaction gap along the trajectory; it does not follow from the spatial gap alone.",
+      "The model covers only no-flux boundaries and continuous space, not nonzero boundary flux or discrete lattice effects."
+    ],
+    "review_questions_zh": [
+      "为什么带测试函数的积分导数能把扩散项写成负的平方梯度积分？无通量边界条件在哪里起作用？",
+      "相对自由能的导数为什么等于负的扩散损失减反应损失？若反应损失为负，单调性会怎样？",
+      "空间方差的衰减率为什么是两倍间隙乘最慢扩散系数？最慢扩散系数由哪个组分决定？"
+    ],
+    "review_questions_en": [
+      "Why does differentiating a tested integral write the diffusion term as a negative squared-gradient integral, and where does the no-flux boundary condition enter?",
+      "Why does the derivative of relative free energy equal minus the diffusion loss minus the reaction loss, and what happens to monotonicity if the reaction loss is negative?",
+      "Why is the spatial-variance decay rate twice the gap times the slowest diffusivity, and which species sets the slowest diffusivity?"
+    ]
+  },
+  "CORE-DYN-04": {
+    "one_liner_zh": "定态图灵不稳定性：在稳定均匀态附近线性化两组分反应–扩散系统，模态行列式是平方波数 q 的二次式，二次项为两扩散系数之积、一次项为 a 乘抑制剂扩散系数加 d 乘激活剂扩散系数、常数项为 a d − b c；存在正 q 使行列式为负，当且仅当一次项斜率为正且其平方大于四倍两扩散系数之积乘常数项；不稳定 q 落在开带内，顶点给出最深负行列式，最快增长模态位于顶点以下。",
+    "one_liner_en": "Stationary Turing instability: linearizing a two-species reaction-diffusion system about a stable homogeneous state gives a modal determinant that is quadratic in the squared wavenumber q, with leading coefficient the product of the two diffusivities, linear coefficient a times inhibitor diffusivity plus d times activator diffusivity, and constant term a d − b c; a positive q with negative determinant exists exactly when the slope is positive and its square exceeds four times the diffusivity product times the constant term; unstable q lie in an open band, the vertex gives the deepest negative determinant, and the fastest growing mode lies below the vertex.",
+    "symbols": [
+      {
+        "sym": "q",
+        "zh": "平方角波数",
+        "en": "squared angular wavenumber"
+      },
+      {
+        "sym": "J(q)",
+        "zh": "模态 Jacobian 矩阵",
+        "en": "modal Jacobian matrix"
+      },
+      {
+        "sym": "D_u",
+        "zh": "激活剂扩散系数",
+        "en": "activator diffusivity"
+      },
+      {
+        "sym": "D_v",
+        "zh": "抑制剂扩散系数",
+        "en": "inhibitor diffusivity"
+      },
+      {
+        "sym": "a, b, c, d",
+        "zh": "均匀动力学 Jacobian 元素",
+        "en": "homogeneous kinetic Jacobian entries"
+      },
+      {
+        "sym": "\\Delta",
+        "zh": "判别式",
+        "en": "discriminant"
+      },
+      {
+        "sym": "q_{\\pm}",
+        "zh": "边缘稳定平方波数端点",
+        "en": "marginal-stability squared-wavenumber endpoints"
+      }
+    ],
+    "assumptions_zh": [
+      "两组分线性化系统，扩散系数为正且对角。",
+      "均匀态满足 Hurwitz 稳定条件：迹为负、行列式为正。",
+      "连续 q 取正实数；离散 Neumann 模态是外部给定的特征值集合。",
+      "扩散使迹更负，因此不存在 Hopf 穿越，失稳只能来自定态行列式变负。"
+    ],
+    "assumptions_en": [
+      "A two-species linearized system with positive diagonal diffusion.",
+      "The homogeneous state satisfies the Hurwitz stability test: negative trace and positive determinant.",
+      "Continuous q is a positive real number; discrete Neumann modes form an externally supplied eigenvalue set.",
+      "Diffusion makes the trace more negative, excluding a Hopf crossing, so instability can only come from a negative stationary determinant."
+    ],
+    "limitations_zh": [
+      "只覆盖两组分线性化，不包含非线性饱和或三组分以上体系。",
+      "离散域失稳还需允许的 Neumann 特征值落在开带内；小间隔可能完全错过连续不稳定带。",
+      "最快增长模态一般不等于行列式顶点，只在显式斜率与判别式条件下刻画。"
+    ],
+    "limitations_en": [
+      "Only a two-species linearization is covered, without nonlinear saturation or three-or-more-species systems.",
+      "Discrete-domain instability additionally requires an allowed Neumann eigenvalue inside the open band; a coarse mesh can miss the continuous unstable band entirely.",
+      "The fastest growing mode is generally not the determinant vertex and is characterized only under explicit slope and discriminant conditions."
+    ],
+    "review_questions_zh": [
+      "为什么扩散使模态迹更负，从而排除 Hopf 失稳？定态失稳为什么等价于行列式为负？",
+      "不稳定带的两个端点如何随抑制剂与激活剂扩散系数之比变化？",
+      "为什么最快增长模态位于行列式顶点以下？顶点与最快模态的区别在什么条件下最明显？"
+    ],
+    "review_questions_en": [
+      "Why does diffusion make the modal trace more negative, excluding Hopf instability, and why is stationary instability equivalent to a negative determinant?",
+      "How do the two endpoints of the unstable band move with the inhibitor-to-activator diffusivity ratio?",
+      "Why does the fastest growing mode lie below the determinant vertex, and when is the difference between vertex and fastest mode most pronounced?"
+    ]
+  },
+  "CORE-DYN-05": {
+    "one_liner_zh": "对闭区间上的有限余弦展开，证明其空间平均等于常数项、方差等于各模态平方和的一半，并给出 Neumann 边界下带精确等号判据的尖锐 Wirtinger 不等式。",
+    "one_liner_en": "For finite cosine expansions on a closed interval, the spatial mean equals the constant coefficient, the variance equals half the sum of squared mode amplitudes, and the sharp Wirtinger inequality with Neumann boundary and an exact equality criterion is proved.",
+    "symbols": [
+      {
+        "sym": "L",
+        "zh": "区间长度",
+        "en": "interval length"
+      },
+      {
+        "sym": "u",
+        "zh": "有限余弦展开函数",
+        "en": "finite cosine expansion"
+      },
+      {
+        "sym": "a_k",
+        "zh": "第 k 个余弦模态系数",
+        "en": "k-th cosine mode coefficient"
+      },
+      {
+        "sym": "\\bar{u}",
+        "zh": "空间平均",
+        "en": "spatial mean"
+      },
+      {
+        "sym": "V",
+        "zh": "归一化方差（涨落平方平均）",
+        "en": "normalized variance (mean squared fluctuation)"
+      },
+      {
+        "sym": "E",
+        "zh": "缩放 Dirichlet 能量",
+        "en": "scaled Dirichlet energy"
+      },
+      {
+        "sym": "\\pi",
+        "zh": "圆周率",
+        "en": "pi"
+      }
+    ],
+    "assumptions_zh": [
+      "归一化积分取在闭区间 [0, L] 上，频率从 1 开始，故常数项恒为空间平均。",
+      "函数为有限余弦展开，边界满足 Neumann 反射条件。",
+      "区间长度 L 为正。"
+    ],
+    "assumptions_en": [
+      "The normalized integral is taken on the closed interval [0, L]; frequencies start at 1, so the constant coefficient is always the spatial mean.",
+      "The function is a finite cosine expansion whose boundary satisfies the Neumann reflection condition.",
+      "The interval length L is positive."
+    ],
+    "limitations_zh": [
+      "只处理有限余弦展开，不涉及一般 Sobolev 函数或无穷级数。",
+      "不等式只针对 Neumann 边界，不覆盖 Dirichlet 或周期边界。",
+      "等号判据只在有限模态上给出，不含高次谐波衰减率。"
+    ],
+    "limitations_en": [
+      "Only finite cosine expansions are treated, not general Sobolev functions or infinite series.",
+      "The inequality applies only to Neumann boundaries, not Dirichlet or periodic boundaries.",
+      "The equality criterion is given only for finite modes and does not give high-harmonic decay rates."
+    ],
+    "review_questions_zh": [
+      "为什么余弦展开的常数项等于空间平均？",
+      "Wirtinger 不等式为何对 Neumann 边界给出 (L/π) 的平方的常数？",
+      "等号成立时为什么只剩第一个余弦模态？"
+    ],
+    "review_questions_en": [
+      "Why does the constant coefficient of a cosine expansion equal the spatial mean?",
+      "Why does the Wirtinger inequality have the constant (L/pi)^2 for Neumann boundaries?",
+      "Why does only the first cosine mode remain when equality holds?"
+    ]
+  },
+  "CORE-DYN-06": {
+    "one_liner_zh": "在反射 Neumann 边界下建立多物种正向反应–扩散流，证明空间涨落方差按 2l 乘最小扩散系数指数衰减，并构造两物种可逆反应–扩散显式解，给出 L² 距离的指数收敛。",
+    "one_liner_en": "A multi-species forward reaction–diffusion flow is built with reflecting Neumann boundaries, the spatial fluctuation variance decays exponentially at rate 2l times the slowest diffusivity, and an explicit two-species reversible solution yields exponential convergence in L2 distance.",
+    "symbols": [
+      {
+        "sym": "D",
+        "zh": "扩散系数",
+        "en": "diffusivity"
+      },
+      {
+        "sym": "l",
+        "zh": "第一非零 Neumann 特征值（Poincaré 间隙）",
+        "en": "first nonzero Neumann eigenvalue (Poincaré gap)"
+      },
+      {
+        "sym": "V(t)",
+        "zh": "组合空间半方差",
+        "en": "combined half-variance"
+      },
+      {
+        "sym": "k_{\\mathrm{f}}",
+        "zh": "正向速率常数",
+        "en": "forward rate constant"
+      },
+      {
+        "sym": "k_{\\mathrm{b}}",
+        "zh": "逆向速率常数",
+        "en": "backward rate constant"
+      },
+      {
+        "sym": "L",
+        "zh": "区间长度",
+        "en": "interval length"
+      },
+      {
+        "sym": "\\delta",
+        "zh": "均匀扰动幅度",
+        "en": "uniform perturbation amplitude"
+      },
+      {
+        "sym": "\\varepsilon",
+        "zh": "第一余弦模态幅度",
+        "en": "first cosine mode amplitude"
+      },
+      {
+        "sym": "m",
+        "zh": "详细平衡下的平衡浓度",
+        "en": "equilibrium concentrations under detailed balance"
+      }
+    ],
+    "assumptions_zh": [
+      "采用反射边界（Neumann），所有物种共享同一空间间隙 l。",
+      "时间取非负值，空间域取归一化体积，浓度保持正。",
+      "空间间隙假设同时包含 Poincaré 不等式与反应功不放大空间涨落。",
+      "两物种显式解满足详细平衡 kf 乘 m0 等于 kb 乘 m1，且 |ε| 加 |δ| 小于最小平衡浓度。"
+    ],
+    "assumptions_en": [
+      "Reflecting (Neumann) boundaries are used and all species share one spatial gap l.",
+      "Times are nonnegative, the spatial domain has normalized volume, and concentrations stay positive.",
+      "The spatial-gap assumption combines the Poincaré inequality with non-amplifying reaction work on fluctuations.",
+      "The explicit two-species solution satisfies detailed balance kf m0 = kb m1, and |epsilon| + |delta| is below the smallest equilibrium concentration."
+    ],
+    "limitations_zh": [
+      "正向净涨落功为正时方差衰减估计可能失效。",
+      "收敛速度取空间间隙与均匀模反应间隙的较小者，不覆盖非线性反应。",
+      "两物种解只含均匀分量与第一余弦模态，不含高阶模态。"
+    ],
+    "limitations_en": [
+      "Positive net fluctuation work can invalidate the variance-decay estimate.",
+      "The convergence rate is the smaller of the spatial gap and the uniform-mode reaction gap, and nonlinear reactions are not covered.",
+      "The two-species solution contains only the uniform component and the first cosine mode, not higher modes."
+    ],
+    "review_questions_zh": [
+      "为什么方差衰减率是 2 乘 l 乘最小扩散系数？",
+      "反应功在什么条件下不放大空间涨落？",
+      "两物种显式解为何收敛速度由 D(π/L)² 与 kf+kb 的较小者决定？"
+    ],
+    "review_questions_en": [
+      "Why is the variance decay rate 2 l times the slowest diffusivity?",
+      "Under what condition does reaction work not amplify spatial fluctuations?",
+      "Why is the convergence rate of the explicit two-species solution the smaller of D(pi/L)^2 and kf + kb?"
+    ]
+  },
   "CORE-ECHEM-01": {
     "one_liner_zh": "在正量输入下给出量纲一致的电化学基本关系：热电压与能斯特斜率由气体常数、温度、法拉第常数与电子数决定，并涵盖欧姆压降、被动符号约定功率与双电层电荷。",
     "one_liner_en": "Using positive inputs, a dimensionally consistent set of electrochemical relations is established: thermal voltage and Nernst slope follow from gas constant, temperature, Faraday constant and electron count, alongside ohmic drop, passive-sign-convention power, and double-layer capacitance charge.",
@@ -1115,6 +2112,84 @@
       "Over what concentration range can analytical concentrations be inserted directly into the reaction quotient without losing Nernst accuracy, and how does the equation deviate at high ionic strength?",
       "How is the sign convention for reduction potentials embodied in the formula, and which term changes if the reaction direction is reversed?",
       "If the standard cell potential varies with temperature, what additional thermodynamic data are needed to compute the electrode potential at a given temperature?"
+    ]
+  },
+  "CORE-ECHEM-03": {
+    "one_liner_zh": "可逆电化学综合：交换液接电势两端点后 Henderson 校正相互抵消，平均读数等于 Nernst 电位；两相共存时同一自发反应的亲和势相等，故正电压在任一相上都成立；固定可逆电压下 Levich 极限电流密度随转速增大，功率密度也随之增大；两种可区分的 Tafel 机理仍可能具有相同的名义传递系数与相同的 Tafel 斜率。",
+    "one_liner_en": "Reversible electrochemistry: swapping the two endpoints of the liquid-junction potential cancels the Henderson corrections, so the mean reading equals the Nernst potential; at phase coexistence the same downhill reaction has equal affinity on both phases, so positive voltage holds on either phase; at fixed reversible voltage the Levich limiting current density and hence the power density grow with rotation speed; two distinguishable Tafel mechanisms can still share the same nominal transfer coefficient and the same Tafel slope.",
+    "symbols": [
+      {
+        "sym": "E_N",
+        "zh": "Nernst 电位",
+        "en": "Nernst potential"
+      },
+      {
+        "sym": "E_H",
+        "zh": "Henderson 液接电势",
+        "en": "Henderson liquid-junction potential"
+      },
+      {
+        "sym": "E_{\\mathrm{cell}}",
+        "zh": "可逆电池电压",
+        "en": "reversible cell voltage"
+      },
+      {
+        "sym": "\\Delta_r G",
+        "zh": "反应 Gibbs 能变",
+        "en": "reaction Gibbs energy change"
+      },
+      {
+        "sym": "j",
+        "zh": "极限电流密度",
+        "en": "limiting current density"
+      },
+      {
+        "sym": "\\omega",
+        "zh": "旋转角速度",
+        "en": "angular rotation speed"
+      },
+      {
+        "sym": "b_{\\mathrm{T}}",
+        "zh": "Tafel 斜率",
+        "en": "Tafel slope"
+      },
+      {
+        "sym": "\\alpha_{\\mathrm{nom}}",
+        "zh": "名义传递系数",
+        "en": "nominal transfer coefficient"
+      }
+    ],
+    "assumptions_zh": [
+      "液接电势端点组成均为正，Henderson 公式在交换端点后变号。",
+      "正电池电压要求反应 Gibbs 能小于零且转移电荷为正。",
+      "Levich 极限电流模型要求动力学与输运参数（a、D、ν、n、c）均为正。",
+      "Tafel 比较在正的逆电压尺度下进行，机理的可观测量向量彼此不同。"
+    ],
+    "assumptions_en": [
+      "Both endpoint compositions of the liquid junction are positive, and the Henderson formula flips sign when the endpoints are swapped.",
+      "Positive cell voltage requires a negative reaction Gibbs energy and positive transferred charge.",
+      "The Levich limiting-current model requires positive kinetic and transport parameters (a, D, ν, n, c).",
+      "The Tafel comparison is made at a positive inverse voltage scale, and the mechanisms have distinct observable vectors."
+    ],
+    "limitations_zh": [
+      "采用约化的 Nernst、Levich、Tafel 与液接模型，各自假设仍然有效。",
+      "正电压结论依赖下坡反应 Gibbs 能，吸能反应不适用。",
+      "机理可区分性针对给定协议下的可观测向量，不保证任意测量协议都能辨识。"
+    ],
+    "limitations_en": [
+      "Reduced Nernst, Levich, Tafel and liquid-junction models are used, and each model's assumptions remain in force.",
+      "The positive-voltage result relies on a downhill reaction Gibbs energy and does not apply to uphill reactions.",
+      "Mechanism distinguishability refers to the observable vectors under a given protocol and does not guarantee identifiability under arbitrary measurement protocols."
+    ],
+    "review_questions_zh": [
+      "为什么交换液接电势的两个端点后平均读数恰好等于 Nernst 电位？若两端点组成不对称会怎样？",
+      "Levich 电流密度为什么随转速的平方根增大？固定电压下功率密度随之增大的条件是什么？",
+      "两种可区分机理为什么能给出相同的 Tafel 斜率？还需要哪些观测量才能区分它们？"
+    ],
+    "review_questions_en": [
+      "Why does swapping the two liquid-junction endpoints make the mean reading equal the Nernst potential, and what changes if the endpoint compositions are asymmetric?",
+      "Why does the Levich current density grow with the square root of rotation speed, and what conditions make the power density grow at fixed voltage?",
+      "Why can two distinguishable mechanisms share the same Tafel slope, and which additional observables would separate them?"
     ]
   },
   "CORE-ENV-01": {
@@ -1845,6 +2920,218 @@
       "When does the single-enthalpy-per-species assumption behind the cycle identity fail?"
     ]
   },
+  "CORE-FOUND-12": {
+    "one_liner_zh": "有限化学混合物：摩尔 Gibbs 能等于各组分摩尔分数乘化学势之和；活度律使反应 Gibbs 能等于标准反应 Gibbs 能加 RT 乘反应商的对数；定温定压下 Gibbs 微分假设给出 Gibbs–Duhem 关系，即各组分物质的量乘化学势微分之和为零；理想混合熵等于负的 R 乘各组分摩尔分数与其对数乘积之和，且非负。",
+    "one_liner_en": "Finite chemical mixtures: molar Gibbs energy is the sum of mole fraction times chemical potential; the activity law makes the reaction Gibbs energy the standard value plus RT times the log reaction quotient; the fixed-temperature, fixed-pressure Gibbs differential hypothesis yields Gibbs-Duhem, the sum of amount times chemical-potential differential being zero; the ideal mixing entropy is minus R times the sum of mole fraction times its logarithm and is nonnegative.",
+    "symbols": [
+      {
+        "sym": "x_i",
+        "zh": "组分 i 的摩尔分数",
+        "en": "mole fraction of species i"
+      },
+      {
+        "sym": "\\mu_i",
+        "zh": "组分 i 的化学势",
+        "en": "chemical potential of species i"
+      },
+      {
+        "sym": "G_{\\mathrm{m}}",
+        "zh": "摩尔 Gibbs 能",
+        "en": "molar Gibbs energy"
+      },
+      {
+        "sym": "Q",
+        "zh": "反应商（活度幂积）",
+        "en": "reaction quotient (product of activities)"
+      },
+      {
+        "sym": "\\Delta_{\\mathrm{mix}}S_{\\mathrm{m}}",
+        "zh": "摩尔混合熵",
+        "en": "molar entropy of mixing"
+      },
+      {
+        "sym": "R",
+        "zh": "摩尔气体常数",
+        "en": "molar gas constant"
+      }
+    ],
+    "assumptions_zh": [
+      "混合物含有限个组分，总物质的量为正，各组分物质的量非负。",
+      "缺席组分对理想混合熵贡献为零，摩尔分数按零取连续端点值。",
+      "活度律与定温定压 Gibbs 微分（总 Gibbs 能的微分等于化学势乘物质的量微分之和）是显式假设，不由正性推出。",
+      "化学势采用共同参考约定，活度为正以便取对数。"
+    ],
+    "assumptions_en": [
+      "The mixture has finitely many species, positive total amount and nonnegative species amounts.",
+      "Absent species contribute zero to the ideal mixing entropy, with mole fractions taking the continuous endpoint value at zero.",
+      "The activity law and the fixed-temperature, fixed-pressure Gibbs differential (the differential of total Gibbs energy equals chemical potential times amount differential, summed) are explicit hypotheses, not consequences of positivity.",
+      "Chemical potentials share a common reference convention, and activities are positive so logarithms exist."
+    ],
+    "limitations_zh": [
+      "Gibbs–Duhem 关系依赖定温定压 Gibbs 微分假设，不从一阶齐次性单独推出。",
+      "混合熵只取理想形式，未包含活度系数或非理想超额项。",
+      "模型不覆盖相变、多相平衡或非有限组分族。"
+    ],
+    "limitations_en": [
+      "Gibbs-Duhem relies on the fixed-temperature, fixed-pressure Gibbs differential hypothesis and is not derived from first-degree homogeneity alone.",
+      "The mixing entropy uses only the ideal form and omits activity coefficients or non-ideal excess terms.",
+      "The model does not cover phase transitions, multiphase equilibrium or non-finite species families."
+    ],
+    "review_questions_zh": [
+      "为什么摩尔 Gibbs 能可以写成摩尔分数与化学势的乘积和？总物质的量缩放时摩尔量为什么不变？",
+      "反应 Gibbs 能等于标准值加 RT 乘反应商的对数需要哪些化学势假设？活度偏离 1 时反应商如何变化？",
+      "Gibbs–Duhem 关系为什么需要显式假设定温定压下的 Gibbs 微分？它与一阶齐次性有何区别？"
+    ],
+    "review_questions_en": [
+      "Why can molar Gibbs energy be written as the sum of mole fraction times chemical potential, and why does the molar value not change when the total amount is rescaled?",
+      "Which chemical-potential hypotheses are needed for the reaction Gibbs energy to equal the standard value plus RT ln Q, and how does Q change when activities depart from one?",
+      "Why does Gibbs-Duhem need the explicit fixed-temperature, fixed-pressure Gibbs differential hypothesis, and how does it differ from first-degree homogeneity?"
+    ]
+  },
+  "CORE-FOUND-13": {
+    "one_liner_zh": "活度律混合物：活度与物质的量独立输入，化学势取标准化学势加 RT 乘活度对数；理想特化把活度取为摩尔分数，要求各组分物质的量严格为正；反应 Gibbs 能在任意相干单位下的读数等于带符号化学计量数乘化学势读数之和。",
+    "one_liner_en": "Activity-law mixtures: activities and amounts are independent inputs, and chemical potential is the standard value plus RT times the log activity; the ideal specialization sets activity equal to mole fraction and requires strictly positive amounts of every species; the reaction Gibbs energy reading in any coherent units equals the sum of signed stoichiometric coefficient times chemical-potential reading.",
+    "symbols": [
+      {
+        "sym": "a_i",
+        "zh": "组分 i 的无量纲活度",
+        "en": "dimensionless activity of species i"
+      },
+      {
+        "sym": "x_i",
+        "zh": "组分 i 的摩尔分数",
+        "en": "mole fraction of species i"
+      },
+      {
+        "sym": "n_i",
+        "zh": "组分 i 的物质的量",
+        "en": "amount of species i"
+      },
+      {
+        "sym": "\\mu_i",
+        "zh": "组分 i 的化学势",
+        "en": "chemical potential of species i"
+      },
+      {
+        "sym": "\\Delta_r G",
+        "zh": "反应 Gibbs 能",
+        "en": "reaction Gibbs energy"
+      },
+      {
+        "sym": "\\nu_i",
+        "zh": "带符号化学计量数",
+        "en": "signed stoichiometric coefficient"
+      }
+    ],
+    "assumptions_zh": [
+      "物质的量与活度是独立输入，活度均为正以便取对数。",
+      "理想情形要求每个组分的物质的量严格为正，从而摩尔分数落在开单纯形内。",
+      "温度与摩尔气体常数为正，化学势取标准项加 RT 乘活度对数。"
+    ],
+    "assumptions_en": [
+      "Amounts and activities are independent inputs, and every activity is positive so its logarithm exists.",
+      "The ideal specialization requires strictly positive amounts of every species, keeping mole fractions in the open simplex.",
+      "Temperature and the molar gas constant are positive, and chemical potential is the standard term plus RT times the log activity."
+    ],
+    "limitations_zh": [
+      "理想情形排除了边界组成（零物质的量组分），不能描述纯组分极限。",
+      "活度律假设温度与气体常数为正，不涵盖非理想活度系数模型。",
+      "反应能恒等式只对带符号化学计量数的线性组合成立。"
+    ],
+    "limitations_en": [
+      "The ideal case excludes boundary compositions (zero-amount species) and cannot describe pure-component limits.",
+      "The activity law assumes positive temperature and gas constant and does not cover non-ideal activity-coefficient models.",
+      "The reaction-energy identity holds only for linear combinations with signed stoichiometric coefficients."
+    ],
+    "review_questions_zh": [
+      "为什么理想混合物的活度必须用严格为正的物质的量定义？零物质的量组分会导致什么问题？",
+      "活度与物质的量独立输入时，化学势如何随组成变化？",
+      "反应能在任意相干单位下的读数为什么等于化学计量数与化学势读数乘积之和？"
+    ],
+    "review_questions_en": [
+      "Why must the ideal activity be defined with strictly positive amounts, and what problem arises for a zero-amount species?",
+      "When activities and amounts are independent inputs, how does the chemical potential vary with composition?",
+      "Why does the reaction energy reading in any coherent units equal the sum of stoichiometric coefficient times chemical-potential reading?"
+    ]
+  },
+  "CORE-FOUND-14": {
+    "one_liner_zh": "热力学符号参数：每个原始记录把一个实参数与其严格正性凭证配对，包括温度、气体常数、玻尔兹曼常数、法拉第常数、普朗克常数、体积、压力、物质的量、浓度与活度；热态、流体态与溶液态由这些记录组合而成；每个记录都有取值为 1 的见证，流体态的理想压力尺度 RT/V 仅由算术即为正。",
+    "one_liner_en": "Symbolic thermodynamic parameters: each primitive record pairs a real parameter with a strict-positivity certificate, covering temperature, gas constant, Boltzmann constant, Faraday constant, Planck constant, volume, pressure, amount, concentration and activity; thermal, fluid and solution states combine these records; each record admits a witness with value one, and the ideal pressure scale RT/V in a fluid state is positive by arithmetic alone.",
+    "symbols": [
+      {
+        "sym": "T",
+        "zh": "绝对温度",
+        "en": "absolute temperature"
+      },
+      {
+        "sym": "R",
+        "zh": "摩尔气体常数",
+        "en": "molar gas constant"
+      },
+      {
+        "sym": "k_B",
+        "zh": "玻尔兹曼常数",
+        "en": "Boltzmann constant"
+      },
+      {
+        "sym": "F",
+        "zh": "法拉第常数",
+        "en": "Faraday constant"
+      },
+      {
+        "sym": "h",
+        "zh": "普朗克常数",
+        "en": "Planck constant"
+      },
+      {
+        "sym": "V",
+        "zh": "体积",
+        "en": "volume"
+      },
+      {
+        "sym": "c",
+        "zh": "浓度",
+        "en": "concentration"
+      },
+      {
+        "sym": "a",
+        "zh": "热力学活度",
+        "en": "thermodynamic activity"
+      }
+    ],
+    "assumptions_zh": [
+      "每个物理尺度都是符号正实数，不预设数值校准。",
+      "记录只要求严格正性，不施加无量纲近似窗口。",
+      "模型可以扩展这些记录，而无需假设数值或物理定律。",
+      "有量纲常数单独在单位模块中表示。"
+    ],
+    "assumptions_en": [
+      "Every physical scale is a symbolic positive real without prescribed numerical calibration.",
+      "The records require strict positivity only and impose no dimensionless approximation window.",
+      "Models can extend these records without assuming numerical values or physical laws.",
+      "Dimensioned constants are represented separately in the units module."
+    ],
+    "limitations_zh": [
+      "零温度无法为除以 RT 提供正热尺度；零体积使除以 V 失效。",
+      "零浓度与零活度被排除，即使模型允许组分缺席。",
+      "本模块不引入物理公理或本构律，因此不能单独推出具体数值。"
+    ],
+    "limitations_en": [
+      "Zero temperature cannot provide a positive thermal scale for division by RT, and zero volume invalidates division by V.",
+      "Zero concentration and zero activity are excluded even when a model allows an absent species.",
+      "The module introduces no physical axioms or constitutive laws, so it cannot by itself produce concrete numerical values."
+    ],
+    "review_questions_zh": [
+      "为什么每个参数记录都要同时携带严格正性凭证？缺少正性会导致哪些除法失效？",
+      "为什么即使允许组分缺席，零浓度与零活度仍被排除？",
+      "流体态中 RT/V 为正为什么只需要算术而不需要本构律？"
+    ],
+    "review_questions_en": [
+      "Why does each parameter record carry a strict-positivity certificate, and which divisions fail when positivity is missing?",
+      "Why are zero concentration and zero activity excluded even when an absent species is allowed?",
+      "Why does RT/V being positive in a fluid state follow from arithmetic alone without any constitutive law?"
+    ]
+  },
   "CORE-KIN-01": {
     "one_liner_zh": "把 Arrhenius 活化速率、Butler–Volmer 与 Marcus 速率统一写成指数势垒形式，并证明正逆速率比由过电势与热电压决定。",
     "one_liner_en": "Writes Arrhenius activated rates, anodic and cathodic Butler–Volmer branches and the Marcus electron-transfer rate in the common form of a pre-factor times the exponential of minus barrier over thermal energy, and shows the forward/reverse rate ratio is fixed by overpotential over thermal voltage.",
@@ -2501,6 +3788,707 @@
       "Concentration and flux control coefficients are summed against different quantities in the connectivity theorem; what physical meaning does this difference carry?"
     ]
   },
+  "CORE-KIN-11": {
+    "one_liner_zh": "封闭自催化反应器：产物与底物浓度之和保持总浓度不变；产物/底物比值按速率常数乘总浓度再乘时间差指数增长；经过一个倍增时间 ln 2 除以（速率常数乘总浓度）后比值精确加倍；有限时间下产物生成速率等于速率常数乘产物与底物浓度之积且严格为正，但产物浓度本身趋于饱和而非无限倍增。",
+    "one_liner_en": "Closed autocatalytic reactor: product and substrate concentrations sum to the fixed total concentration; the product-to-substrate ratio grows exponentially with rate constant times total concentration times elapsed time; one doubling interval of ln 2 over (rate constant times total concentration) exactly doubles the ratio; at finite time the product formation rate equals the rate constant times product times substrate concentration and is strictly positive, while the product concentration itself saturates instead of doubling without bound.",
+    "symbols": [
+      {
+        "sym": "[P]",
+        "zh": "产物浓度",
+        "en": "product concentration"
+      },
+      {
+        "sym": "[S]",
+        "zh": "底物浓度",
+        "en": "substrate concentration"
+      },
+      {
+        "sym": "c_0",
+        "zh": "总浓度",
+        "en": "total concentration"
+      },
+      {
+        "sym": "k",
+        "zh": "双分子速率系数",
+        "en": "bimolecular rate coefficient"
+      },
+      {
+        "sym": "t_d",
+        "zh": "比值倍增时间",
+        "en": "ratio doubling time"
+      },
+      {
+        "sym": "\\tau",
+        "zh": "初始时间",
+        "en": "initial time"
+      },
+      {
+        "sym": "R(t)",
+        "zh": "产物/底物浓度比",
+        "en": "product-to-substrate concentration ratio"
+      }
+    ],
+    "assumptions_zh": [
+      "封闭批式体系，总浓度固定且为正。",
+      "双分子自催化速率系数为正。",
+      "初始时间为 τ，解取闭式 logistic 形式，产物浓度严格介于 0 与总浓度之间。",
+      "倍增时间适用于产物/底物比值，而不是产物浓度本身。"
+    ],
+    "assumptions_en": [
+      "The system is a closed batch with fixed positive total concentration.",
+      "The bimolecular autocatalytic rate coefficient is positive.",
+      "The initial time is τ, the solution has the closed logistic form, and product concentration lies strictly between zero and the total concentration.",
+      "The doubling time applies to the product-to-substrate ratio, not to the product concentration itself."
+    ],
+    "limitations_zh": [
+      "产物浓度本身会饱和，不能把比值倍增直接理解为产物浓度倍增。",
+      "模型只包含双分子自催化与一级消耗，不含逆反应、扩散或非均相效应。",
+      "倍增时间仅描述早期线性化增长与比值的指数增长，不涵盖延迟期或失活。"
+    ],
+    "limitations_en": [
+      "The product concentration itself saturates, so ratio doubling must not be read as product-concentration doubling.",
+      "The model contains only bimolecular autocatalysis and first-order consumption, without reverse reactions, diffusion or heterogeneous effects.",
+      "The doubling time describes only early linearized growth and the exponential growth of the ratio, not a lag phase or deactivation."
+    ],
+    "review_questions_zh": [
+      "为什么产物/底物比值能指数增长，而产物浓度本身却趋于饱和？",
+      "倍增时间为什么等于 ln 2 除以速率系数乘总浓度？总浓度增大时倍增时间如何变化？",
+      "有限时间下产物生成速率为什么严格为正？它如何与 logistic 解的导数一致？"
+    ],
+    "review_questions_en": [
+      "Why can the product-to-substrate ratio grow exponentially while the product concentration itself saturates?",
+      "Why does the doubling time equal ln 2 divided by the rate coefficient times total concentration, and how does it change as total concentration grows?",
+      "Why is the product formation rate strictly positive at finite time, and how does it agree with the derivative of the logistic solution?"
+    ]
+  },
+  "CORE-KIN-12": {
+    "one_liner_zh": "随机化学动力学：倾向函数等于速率常数乘体积因子再乘源复合物各组分降阶阶乘之积，缺少任一反应物时倾向为零；复平衡参考态下，乘积 Poisson 权重对每个计数向量逐点满足主方程（前向算符作用为零），且这些权重非负归一，给出严格正的定态概率分布；截断到计数盒的反射主方程严格守恒总质量。",
+    "one_liner_en": "Stochastic chemical kinetics: the propensity is the rate constant times a volume factor times the product of falling factorials of the source-complex counts, and it vanishes when any reactant is missing; at a complex-balanced reference the product Poisson weights satisfy the master equation pointwise at every count vector (the forward operator acts as zero), and these weights are nonnegative and normalized, giving a strictly positive stationary probability distribution; the reflecting master equation truncated to a count box conserves total mass exactly.",
+    "symbols": [
+      {
+        "sym": "a_r(n)",
+        "zh": "通道 r 在计数 n 处的倾向函数",
+        "en": "propensity of channel r at count n"
+      },
+      {
+        "sym": "k_r",
+        "zh": "通道 r 的速率常数",
+        "en": "rate constant of channel r"
+      },
+      {
+        "sym": "V",
+        "zh": "体积",
+        "en": "volume"
+      },
+      {
+        "sym": "\\pi(n)",
+        "zh": "乘积 Poisson 权重",
+        "en": "product Poisson weight"
+      },
+      {
+        "sym": "b_i",
+        "zh": "组分 i 的复平衡参考浓度",
+        "en": "complex-balanced reference concentration of species i"
+      },
+      {
+        "sym": "\\mathcal{L}",
+        "zh": "主方程前向算符",
+        "en": "master-equation forward operator"
+      },
+      {
+        "sym": "y",
+        "zh": "源复合物计数向量",
+        "en": "source-complex count vector"
+      }
+    ],
+    "assumptions_zh": [
+      "反应网络有限，倾向函数采用随机质量作用形式，体积因子写成商以允许零级反应。",
+      "参考浓度为正且满足复平衡条件。",
+      "降阶阶乘在计数不足时为零，因此缺少任一反应物即不能反应。",
+      "主方程逐点定义在全部计数格上，不依赖对前驱态的无穷求和。"
+    ],
+    "assumptions_en": [
+      "The reaction network is finite, propensities have the stochastic mass-action form, and the volume factor is written as a quotient so zero-order reactions are allowed.",
+      "Reference concentrations are positive and satisfy complex balance.",
+      "Falling factorials vanish when counts are insufficient, so a missing reactant blocks firing.",
+      "The master equation is defined pointwise on the whole count lattice without an infinite sum over predecessor states."
+    ],
+    "limitations_zh": [
+      "定态结论逐点成立，不声称爆炸控制或所有主方程解的唯一性。",
+      "只讨论复平衡参考态下的乘积 Poisson 权重，不涵盖非复平衡网络。",
+      "反射截断守恒总质量，但不是原无限格点主方程的精确解。"
+    ],
+    "limitations_en": [
+      "Stationarity holds pointwise and does not claim explosion control or uniqueness of all master-equation solutions.",
+      "Only product Poisson weights at a complex-balanced reference are discussed, not non-complex-balanced networks.",
+      "The reflecting truncation conserves total mass without loss but is not a true solution of the original infinite-lattice master equation."
+    ],
+    "review_questions_zh": [
+      "为什么降阶阶乘能自动屏蔽不可用反应物？体积因子写成商为何允许零级反应？",
+      "复平衡条件为什么足以让乘积 Poisson 权重逐点成为主方程的定态？",
+      "截断到计数盒的反射主方程为什么严格守恒总质量？"
+    ],
+    "review_questions_en": [
+      "Why do falling factorials automatically block unavailable reactants, and why does writing the volume factor as a quotient allow zero-order reactions?",
+      "Why does complex balance suffice for the product Poisson weights to be pointwise stationary solutions of the master equation?",
+      "Why does the reflecting master equation truncated to a count box conserve total mass exactly?"
+    ]
+  },
+  "CORE-KIN-13": {
+    "one_liner_zh": "大体积随机动力学：定态乘积 Poisson 权重的负对数除以体积，在体积趋于无穷时沿向下取整的浓度逐点收敛到每体积速率函数，即各组分 x 乘 ln(x/b) 减 x 加 b 之和，它恰好等于 Horn–Jackson 能量；该速率函数在正浓度区域内非负，且仅在 x = b 处为零；复平衡同时给出精确的逐点定态方程与同一权重族的大体积极限。",
+    "one_liner_en": "Large-volume stochastic kinetics: minus the log stationary product Poisson weight over volume converges pointwise to the per-volume rate function, the sum over species of x ln(x/b) − x + b, as the volume tends to infinity along floor-rounded concentrations; this rate function is nonnegative on the positive orthant and vanishes only at x = b; complex balance gives both pointwise stationarity and the large-volume limit of the same weight family.",
+    "symbols": [
+      {
+        "sym": "I(x\\,\\|\\,b)",
+        "zh": "每体积 Poisson 速率函数",
+        "en": "per-volume Poisson rate function"
+      },
+      {
+        "sym": "\\pi_V(n)",
+        "zh": "体积 V 下的乘积 Poisson 权重",
+        "en": "product Poisson weight at volume V"
+      },
+      {
+        "sym": "b_i",
+        "zh": "复平衡参考浓度",
+        "en": "complex-balanced reference concentration"
+      },
+      {
+        "sym": "x_i",
+        "zh": "宏观浓度",
+        "en": "macroscopic concentration"
+      },
+      {
+        "sym": "E_{\\mathrm{HJ}}(b,x)",
+        "zh": "Horn–Jackson 能量",
+        "en": "Horn–Jackson energy"
+      },
+      {
+        "sym": "V",
+        "zh": "体积",
+        "en": "volume"
+      }
+    ],
+    "assumptions_zh": [
+      "大偏差极限沿向下取整的密度在实体积趋于无穷时逐点取极限。",
+      "参考浓度与观测浓度均严格为正。",
+      "定态桥接要求参考浓度满足复平衡条件。",
+      "速率函数等于 Horn–Jackson 能量，该恒等式为精确代数等式。"
+    ],
+    "assumptions_en": [
+      "The large-deviation limit is taken pointwise along floor-rounded densities as the real volume tends to infinity.",
+      "Reference and observed concentrations are both strictly positive.",
+      "The stationarity bridge requires the reference concentrations to satisfy complex balance.",
+      "The rate function equals the Horn–Jackson energy; the identity holds by algebra."
+    ],
+    "limitations_zh": [
+      "只识别标量速率函数，不构成完整路径空间大偏差原理。",
+      "边界浓度（零或负）的速率函数行为不在范围内。",
+      "大体积极限限于实体积趋于无穷的逐点极限，不提供有限体积修正。"
+    ],
+    "limitations_en": [
+      "Only the scalar rate function is identified, not a full path-space large-deviation principle.",
+      "Rate-function behavior at boundary concentrations (zero or negative) is out of scope.",
+      "The large-volume limit is a pointwise limit as the real volume tends to infinity and provides no finite-volume correction."
+    ],
+    "review_questions_zh": [
+      "为什么乘积 Poisson 权重的负对数除以体积在大体积极限下等于 Horn–Jackson 能量？",
+      "速率函数为什么非负且只在 x = b 处为零？若 x 偏离 b 较小，速率函数如何二次增长？",
+      "Stirling 公式的平方根前因子为什么只贡献一个除以体积的对数项，从而不影响极限？"
+    ],
+    "review_questions_en": [
+      "Why does minus the log product Poisson weight over volume equal the Horn–Jackson energy in the large-volume limit?",
+      "Why is the rate function nonnegative and zero only at x = b, and how does it grow quadratically for small deviations of x from b?",
+      "Why does the square-root prefactor in Stirling's formula contribute only a log-count over volume term and therefore not affect the limit?"
+    ]
+  },
+  "CORE-KIN-14": {
+    "one_liner_zh": "反应网络亏格零理论：亏格 δ 等于复合物数减去化学计量子空间维数与连接类数之和，δ = 0 时每个正定态必为复平衡且网络弱可逆；Horn–Jackson 能量（各组分 c 乘 ln(c/b) 减 c 加 b 之和）在正正交象限严格凸且非负，沿质量作用轨迹的导数非正，导数为零当且仅当状态复平衡；每个正周期轨道必为常值；同一相容类内的正定态唯一。",
+    "one_liner_en": "Deficiency-zero theory of reaction networks: deficiency δ equals the number of complexes minus the stoichiometric-subspace dimension and the number of linkage classes; at δ = 0 every positive steady state is complex balanced and the network is weakly reversible; the Horn–Jackson energy (sum over species of c ln(c/b) − c + b) is strictly convex and nonnegative on the positive orthant, its derivative along mass-action trajectories is nonpositive and vanishes exactly at complex-balanced states; every positive periodic orbit is constant; positive steady states are unique within a compatibility class.",
+    "symbols": [
+      {
+        "sym": "\\delta",
+        "zh": "网络亏格",
+        "en": "network deficiency"
+      },
+      {
+        "sym": "\\mathcal{S}",
+        "zh": "化学计量子空间",
+        "en": "stoichiometric subspace"
+      },
+      {
+        "sym": "\\ell",
+        "zh": "连接类数",
+        "en": "number of linkage classes"
+      },
+      {
+        "sym": "E_b(c)",
+        "zh": "Horn–Jackson 能量",
+        "en": "Horn–Jackson energy"
+      },
+      {
+        "sym": "k",
+        "zh": "反应速率常数",
+        "en": "reaction rate constants"
+      },
+      {
+        "sym": "b",
+        "zh": "复平衡参考态",
+        "en": "complex-balanced reference state"
+      },
+      {
+        "sym": "\\mathcal{C}",
+        "zh": "复合物集合",
+        "en": "set of complexes"
+      }
+    ],
+    "assumptions_zh": [
+      "反应网络有限，速率常数严格为正。",
+      "相对熵只在正浓度状态之间比较。",
+      "正定态存在性以见证形式给出，而不是由本模块证明。",
+      "耗散与唯一性结论均以复平衡参考态 b 或正定态见证为前提。"
+    ],
+    "assumptions_en": [
+      "The reaction network is finite and the rate constants are strictly positive.",
+      "Relative entropy is compared only between positive-concentration states.",
+      "Existence of a positive steady state is supplied as a witness rather than established by this module.",
+      "Dissipation and uniqueness results assume a complex-balanced reference b or a positive steady-state witness."
+    ],
+    "limitations_zh": [
+      "存在性部分（正定态的存在）以见证形式提供，不由本模块推出。",
+      "结论依赖有限网络与正速率假设，不覆盖零速率或边界定态。",
+      "静态最小值本身不直接断言平衡态存在或轨迹收敛。"
+    ],
+    "limitations_en": [
+      "The existence part (existence of a positive steady state) is supplied as a witness and not derived here.",
+      "Conclusions rely on finite-network and positive-rate assumptions and do not cover zero rates or boundary steady states.",
+      "The static minimum alone does not assert existence of a balanced state or convergence of trajectories."
+    ],
+    "review_questions_zh": [
+      "亏格 δ 为什么等于复合物数减去化学计量维数与连接类数之和？δ = 0 对复合物映射的零空间意味着什么？",
+      "Horn–Jackson 能量为什么在正象限严格凸且沿质量作用轨迹单调不增？导数为零为什么等价于复平衡？",
+      "为什么每个正周期轨道必为常值？同一相容类内正定态为什么唯一？"
+    ],
+    "review_questions_en": [
+      "Why does deficiency δ equal the complex count minus the stoichiometric dimension and the number of linkage classes, and what does δ = 0 imply for the null space of the complex map?",
+      "Why is the Horn–Jackson energy strictly convex on the positive orthant and nonincreasing along mass-action trajectories, and why does a zero derivative mean complex balance?",
+      "Why must every positive periodic orbit be constant, and why is the positive steady state unique within a compatibility class?"
+    ]
+  },
+  "CORE-KIN-15": {
+    "one_liner_zh": "动力学综合：复平衡态下每个通道在有限时间步内仍有正周转，但物种净通量为零；守恒权重湮灭动力学通量与任意内部反应进度之和；RRKM 碰撞近似与精确瞬态产物通量之差等于速率常数乘残差；稳定 Brusselator 存在正定二次 Lyapunov 矩阵 P，使 JᵀP + PJ = −qI；零活化体积把捕获速率比固定为 Smoluchowski 速率；正色散顶点选出正扩散弛豫时间的波长。",
+    "one_liner_en": "Kinetic synthesis: at complex balance each channel still turns over positively over a finite time step while the species net flux vanishes; a conserved weight annihilates kinetic flux plus any internal reaction extent; the difference between the RRKM collision approximation and the true transient product flux equals the rate constant times the residual; the stable Brusselator admits a positive definite quadratic Lyapunov matrix P with JᵀP + PJ = −qI; zero activation volume fixes the capture-rate ratio to the Smoluchowski rate; a positive dispersion vertex selects a wavelength with positive diffusive relaxation time.",
+    "symbols": [
+      {
+        "sym": "J_r(x)",
+        "zh": "通道 r 的通量",
+        "en": "flux of channel r"
+      },
+      {
+        "sym": "N",
+        "zh": "化学计量矩阵",
+        "en": "stoichiometric matrix"
+      },
+      {
+        "sym": "w",
+        "zh": "守恒权重向量",
+        "en": "conserved weight vector"
+      },
+      {
+        "sym": "\\xi",
+        "zh": "内部反应进度向量",
+        "en": "internal extent vector"
+      },
+      {
+        "sym": "k_{\\mathrm{coll}}",
+        "zh": "碰撞速率常数",
+        "en": "collision rate constant"
+      },
+      {
+        "sym": "P",
+        "zh": "二次 Lyapunov 矩阵",
+        "en": "quadratic Lyapunov matrix"
+      },
+      {
+        "sym": "q",
+        "zh": "衰减率参数",
+        "en": "decay-rate parameter"
+      },
+      {
+        "sym": "\\tau",
+        "zh": "扩散弛豫时间",
+        "en": "diffusive relaxation time"
+      }
+    ],
+    "assumptions_zh": [
+      "复平衡与零 Poisson 代价是复平衡周转结论的显式前提。",
+      "守恒权重属于化学计量矩阵的守恒子空间。",
+      "RRKM 误差结论要求碰撞速率常数与速率常数均为正。",
+      "Brusselator 能量结论要求 A > 0 且 B < 1 + A^2；扩散弛豫结论要求扩散系数与色散顶点为正。"
+    ],
+    "assumptions_en": [
+      "Complex balance and zero Poisson cost are explicit premises of the balanced-turnover result.",
+      "The conserved weight lies in the conservation subspace of the stoichiometric matrix.",
+      "The RRKM error result requires positive collision and rate constants.",
+      "The Brusselator energy result requires A > 0 and B < 1 + A^2; the diffusive relaxation result requires positive diffusivity and dispersion vertex."
+    ],
+    "limitations_zh": [
+      "通道步冻结瞬时通量，不等同于对非线性轨迹的积分。",
+      "综合结论继承有限质量作用、活化速率、光滑向量流与扩散模型假设。",
+      "各子结果只在所述 Lyapunov、切锥或零活化体积条件下成立。"
+    ],
+    "limitations_en": [
+      "Channel steps freeze the instantaneous flux and are not equivalent to integrating a nonlinear trajectory.",
+      "The synthesis inherits finite mass-action, activated-rate, smooth-vector-flow and diffusion-model assumptions.",
+      "Each sub-result holds only under the stated Lyapunov, tangent-cone or zero-activation-volume conditions."
+    ],
+    "review_questions_zh": [
+      "复平衡下每个通道仍有正周转，为什么物种净通量却为零？",
+      "守恒权重为什么同时湮灭动力学通量与内部反应进度？",
+      "Brusselator 的二次 Lyapunov 函数存在性为什么要求 B < 1 + A^2？"
+    ],
+    "review_questions_en": [
+      "Why does every channel still turn over positively at complex balance while the species net flux vanishes?",
+      "Why does a conserved weight annihilate both the kinetic flux and any internal reaction extent?",
+      "Why does existence of a quadratic Lyapunov function for the Brusselator require B < 1 + A^2?"
+    ]
+  },
+  "CORE-KIN-16": {
+    "one_liner_zh": "有限质量作用系统：单通道通量等于速率常数乘源复合物各组分浓度幂的乘积，物种净速度等于各通道通量乘反应向量之和；守恒向量与所有反应向量正交时湮灭净速度；Horn–Jackson 相对熵在正象限非负，且仅在当前浓度等于参考浓度时为零；复平衡参考态使相对熵在所有其他正浓度处严格为正。",
+    "one_liner_en": "Finite mass-action systems: the single-channel flux is the rate constant times the product of source-complex concentrations raised to their counts, and the species velocity is the sum of channel flux times reaction vector; a conservation vector orthogonal to every reaction vector annihilates the velocity; the Horn–Jackson relative entropy is nonnegative on the positive orthant and zero only when the current concentration equals the reference; a complex-balanced reference makes the relative entropy strictly positive at every other positive concentration.",
+    "symbols": [
+      {
+        "sym": "J_r(c)",
+        "zh": "通道 r 的质量作用通量",
+        "en": "mass-action flux of channel r"
+      },
+      {
+        "sym": "k_r",
+        "zh": "通道 r 的速率常数",
+        "en": "rate constant of channel r"
+      },
+      {
+        "sym": "s_r",
+        "zh": "通道 r 的反应向量",
+        "en": "reaction vector of channel r"
+      },
+      {
+        "sym": "E_b(c)",
+        "zh": "相对熵（Horn–Jackson 能量）",
+        "en": "relative entropy (Horn–Jackson energy)"
+      },
+      {
+        "sym": "\\ell",
+        "zh": "守恒向量",
+        "en": "conservation vector"
+      },
+      {
+        "sym": "b",
+        "zh": "参考浓度",
+        "en": "reference concentration"
+      }
+    ],
+    "assumptions_zh": [
+      "复合物数与反应数可随网络变化，但速率常数均为正。",
+      "速率律在固定相干单位下使用浓度。",
+      "相对熵只在正浓度状态之间比较。",
+      "相对熵的静态最小值本身不声明平衡态存在或轨迹收敛。"
+    ],
+    "assumptions_en": [
+      "Complex and reaction counts may vary between networks, but rate constants are all positive.",
+      "The rate law uses concentrations in fixed coherent units.",
+      "Relative entropy compares only positive-concentration states.",
+      "The static minimum of relative entropy by itself does not assert existence of a balanced state or convergence of trajectories."
+    ],
+    "limitations_zh": [
+      "仅凭该类型类不能推出平衡态存在或轨迹收敛。",
+      "相对熵比较限于正浓度，边界状态不在范围内。",
+      "速率律使用固定相干单位，单位变化需要重新标度速率常数。"
+    ],
+    "limitations_en": [
+      "The class alone cannot establish existence of a balanced state or convergence of trajectories.",
+      "Relative entropy is compared only at positive concentrations; boundary states are out of scope.",
+      "The rate law uses fixed coherent units, so a change of units requires rescaling the rate constants."
+    ],
+    "review_questions_zh": [
+      "质量作用通量为什么是速率常数乘源复合物浓度的幂积？反应向量在净速度中起什么作用？",
+      "守恒向量为什么湮灭净速度？这对化学计量不变量意味着什么？",
+      "Horn–Jackson 相对熵为什么只在参考浓度处为零？复平衡参考态有何特殊之处？"
+    ],
+    "review_questions_en": [
+      "Why is the mass-action flux the rate constant times the product of source-complex concentrations raised to their counts, and what role do reaction vectors play in the net velocity?",
+      "Why does a conservation vector annihilate the net velocity, and what does this mean for stoichiometric invariants?",
+      "Why is the Horn–Jackson relative entropy zero only at the reference concentration, and what makes a complex-balanced reference special?"
+    ]
+  },
+  "CORE-KIN-17": {
+    "one_liner_zh": "有限质量作用实现：带速率网络把复合物数、反应数与正速率系数固定为有限标签；可逆一级交换的净速度为 kf 乘 A 浓度减 kr 乘 B 浓度；冻结通量的通道步给出浓度增量等于通道通量乘时间步，且对正浓度与正时间严格为正；亏格零时正定态在相容类内唯一，且正定态见证强制网络弱可逆；守恒权重湮灭每个浓度处的净速度。",
+    "one_liner_en": "Finite mass-action realizations: rated networks fix finite label counts of complexes, reactions and positive rate coefficients; the net velocity of reversible first-order exchange is kf times the A concentration minus kr times the B concentration; a frozen-flux channel step gives a concentration increment equal to channel flux times time step and is strictly positive at positive concentrations and positive time; at zero deficiency the positive steady state is unique within its compatibility class, and a positive steady-state witness forces weak reversibility; a conserved weight annihilates the net velocity at every concentration.",
+    "symbols": [
+      {
+        "sym": "k_f",
+        "zh": "正向速率常数",
+        "en": "forward rate constant"
+      },
+      {
+        "sym": "k_r",
+        "zh": "逆向速率常数",
+        "en": "reverse rate constant"
+      },
+      {
+        "sym": "c_A",
+        "zh": "物种 A 的浓度",
+        "en": "concentration of species A"
+      },
+      {
+        "sym": "J_r(x)",
+        "zh": "通道 r 的质量作用通量",
+        "en": "mass-action flux of channel r"
+      },
+      {
+        "sym": "\\Delta t",
+        "zh": "时间步长",
+        "en": "time step"
+      },
+      {
+        "sym": "\\delta",
+        "zh": "网络亏格",
+        "en": "network deficiency"
+      },
+      {
+        "sym": "\\mathcal{S}",
+        "zh": "化学计量子空间",
+        "en": "stoichiometric subspace"
+      }
+    ],
+    "assumptions_zh": [
+      "速率与浓度使用固定相干 SI 坐标，所有通道速率系数严格为正。",
+      "通道步在一个时间步内保持入射通量不变，而不是对非线性轨迹积分。",
+      "亏格零唯一性需要正定态见证与同类稳态。",
+      "可逆一级交换把物种顺序固定为 A、B，两通道互为逆向。"
+    ],
+    "assumptions_en": [
+      "Rates and concentrations use fixed coherent SI coordinates, and every channel rate coefficient is strictly positive.",
+      "A channel step holds its incoming flux fixed over one time step rather than integrating a nonlinear trajectory.",
+      "Zero-deficiency uniqueness requires a positive steady-state witness and a same-class steady state.",
+      "Reversible first-order exchange fixes the species order as A, B, with the two channels reverse to each other."
+    ],
+    "limitations_zh": [
+      "通道步冻结通量，因此只是非线性轨迹的一阶近似。",
+      "亏格零唯一性仍需正定态见证，不由网络本身单独给出。",
+      "实现限于有限标签与正速率，边界速率或无限网络不在范围内。"
+    ],
+    "limitations_en": [
+      "Channel steps freeze the flux, so they are only a first-order approximation to the nonlinear trajectory.",
+      "Zero-deficiency uniqueness still needs a positive steady-state witness and is not supplied by the network alone.",
+      "The realization is limited to finite labels and positive rates; boundary rates or infinite networks are out of scope."
+    ],
+    "review_questions_zh": [
+      "可逆一级交换的净速度为什么是 kf 乘 A 浓度减 kr 乘 B 浓度？平衡时两者满足什么关系？",
+      "冻结通量的通道步与积分的非线性轨迹有什么区别？时间步很小时近似如何改善？",
+      "亏格零下为什么同类正定态唯一？正定态见证在推理中起什么作用？"
+    ],
+    "review_questions_en": [
+      "Why is the net velocity of reversible first-order exchange kf times the A concentration minus kr times the B concentration, and what relation holds at equilibrium?",
+      "How does a frozen-flux channel step differ from an integrated nonlinear trajectory, and how does the approximation improve as the time step shrinks?",
+      "Why is the positive steady state unique within its class at zero deficiency, and what role does the positive steady-state witness play?"
+    ]
+  },
+  "CORE-KIN-18": {
+    "one_liner_zh": "用 Kirchhoff 有向生成树权重刻画网络拉普拉斯核，并在缺额为零时把该核提升为复平衡浓度，从而得到复平衡态的存在性。",
+    "one_liner_en": "Kirchhoff directed spanning-tree weights characterize the kernel of the network Laplacian, and zero deficiency lifts this kernel to complex-balanced concentrations, yielding existence of a complex-balanced state.",
+    "symbols": [
+      {
+        "sym": "\\kappa(a)",
+        "zh": "以络合物 a 为根的树权重之和",
+        "en": "sum of directed spanning-tree weights rooted at complex a"
+      },
+      {
+        "sym": "k_e",
+        "zh": "反应 e 的速率常数",
+        "en": "rate constant of reaction e"
+      },
+      {
+        "sym": "L",
+        "zh": "网络拉普拉斯矩阵",
+        "en": "network Laplacian matrix"
+      },
+      {
+        "sym": "\\delta",
+        "zh": "网络缺额",
+        "en": "network deficiency"
+      },
+      {
+        "sym": "\\mu",
+        "zh": "对数浓度势向量",
+        "en": "logarithmic concentration potential vector"
+      },
+      {
+        "sym": "m(x)",
+        "zh": "质量作用单项式向量",
+        "en": "mass-action monomial vector"
+      }
+    ],
+    "assumptions_zh": [
+      "有向生成树以汇点络合物为根，每个顶点沿有向边可达根且根的出边唯一。",
+      "平行反应通道作为独立标签计入树的枚举。",
+      "速率常数全为正且网络弱可逆，保证每个根存在生成树。"
+    ],
+    "assumptions_en": [
+      "A directed spanning tree is rooted at its sink complex; every vertex reaches the root along directed edges and the root has no outgoing edge.",
+      "Parallel reaction channels are counted as independent labels in the tree enumeration.",
+      "All rate constants are positive and the network is weakly reversible, ensuring a tree exists for every root."
+    ],
+    "limitations_zh": [
+      "只给出树权重与复平衡存在性，不提供数值求解算法。",
+      "缺额零的提升依赖线性代数分解，不处理缺额非零网络。",
+      "孤立络合物的树权重按空积约定为 1。"
+    ],
+    "limitations_en": [
+      "Only tree weights and complex-balanced existence are given; no numerical solution algorithm is provided.",
+      "The zero-deficiency lift relies on a linear-algebraic decomposition and does not treat nonzero-deficiency networks.",
+      "For an isolated complex the tree weight is the empty product, equal to 1."
+    ],
+    "review_questions_zh": [
+      "为什么 Kirchhoff 树权重满足拉普拉斯方程 Lκ = 0？",
+      "缺额为零为何能把树权重的对数提升为复平衡浓度？",
+      "弱可逆性在生成树存在性中起什么作用？"
+    ],
+    "review_questions_en": [
+      "Why do Kirchhoff tree weights satisfy the Laplacian equation L kappa = 0?",
+      "Why does zero deficiency lift the logarithm of tree weights to a complex-balanced concentration?",
+      "What role does weak reversibility play in the existence of spanning trees?"
+    ]
+  },
+  "CORE-KIN-19": {
+    "one_liner_zh": "证明 Birch 定理与缺额零定理：每个正相容类含复平衡态，速率全正、弱可逆且缺额为零时每个正相容类有唯一正平衡，且 Horn–Jackson 能量沿正轨道耗散。",
+    "one_liner_en": "Birch's existence result and the deficiency-zero result: every positive compatibility class contains a complex-balanced state, a positive-rate weakly reversible zero-deficiency network has a unique positive equilibrium in each positive class, and the Horn–Jackson energy dissipates along positive trajectories.",
+    "symbols": [
+      {
+        "sym": "\\delta",
+        "zh": "网络缺额",
+        "en": "network deficiency"
+      },
+      {
+        "sym": "E_b(x)",
+        "zh": "相对于参考态 b 的 Horn–Jackson 能量",
+        "en": "Horn–Jackson energy relative to reference b"
+      },
+      {
+        "sym": "x_0",
+        "zh": "初始浓度向量",
+        "en": "initial concentration vector"
+      },
+      {
+        "sym": "b",
+        "zh": "复平衡参考浓度",
+        "en": "complex-balanced reference concentration"
+      },
+      {
+        "sym": "S",
+        "zh": "化学计量子空间",
+        "en": "stoichiometric subspace"
+      },
+      {
+        "sym": "\\mathcal{C}(x_0)",
+        "zh": "过 x0 的相容类",
+        "en": "compatibility class through x0"
+      }
+    ],
+    "assumptions_zh": [
+      "速率常数全为正，网络缺额为零且弱可逆。",
+      "初始态 x0 位于正相容类中，质量作用动力学保持相容类不变。",
+      "Horn–Jackson 能量以正参考态 b 为基准，且在正浓度处可微。"
+    ],
+    "assumptions_en": [
+      "All rate constants are positive, the network has zero deficiency and is weakly reversible.",
+      "The initial state x0 lies in a positive compatibility class, and mass-action dynamics preserves the class.",
+      "The Horn–Jackson energy is referenced to a positive state b and is differentiable at positive concentrations."
+    ],
+    "limitations_zh": [
+      "缺额零定理只保证正平衡的唯一存在，不给出显式解析式。",
+      "耗散结论只沿正轨道成立，边界上的浓度需另行处理。",
+      "不覆盖缺额非零或非弱可逆网络的稳定性。"
+    ],
+    "limitations_en": [
+      "The deficiency-zero result guarantees unique existence of a positive equilibrium but gives no explicit closed form.",
+      "The dissipation result holds only along positive trajectories; boundary concentrations require separate treatment.",
+      "Stability of networks with nonzero deficiency or without weak reversibility is not covered."
+    ],
+    "review_questions_zh": [
+      "为什么 Horn–Jackson 能量在正相容类上有最小值，且最小值点浓度全为正？",
+      "Birch 定理如何从最小值的正交条件推出复平衡？",
+      "缺额零与弱可逆为什么共同保证正平衡的唯一性？"
+    ],
+    "review_questions_en": [
+      "Why does the Horn–Jackson energy attain a minimum on a positive compatibility class, with all concentrations positive at the minimum?",
+      "How does Birch's result deduce complex balance from the orthogonality condition at the minimum?",
+      "Why do zero deficiency and weak reversibility together guarantee uniqueness of the positive equilibrium?"
+    ]
+  },
+  "CORE-KIN-20": {
+    "one_liner_zh": "把一级衰变、平行分支、Lindemann 单分子反应、自催化与成对可逆机理写成质量作用反应网络，验证其净通量与物种速度公式，并给出稳态与成对平衡的等价条件。",
+    "one_liner_en": "First-order decay, parallel branching, the Lindemann unimolecular mechanism, autocatalysis and paired reversible mechanisms are written as mass-action reaction networks; their net fluxes match species velocity formulas, and stationarity is equivalent to pairwise balance given a detailed-balanced reference.",
+    "symbols": [
+      {
+        "sym": "k",
+        "zh": "速率常数",
+        "en": "rate constant"
+      },
+      {
+        "sym": "k_1,\\ k_2",
+        "zh": "分支或基元步骤的速率常数",
+        "en": "rate constants of branching or elementary steps"
+      },
+      {
+        "sym": "x_A",
+        "zh": "物种 A 的浓度",
+        "en": "concentration of species A"
+      },
+      {
+        "sym": "J_j",
+        "zh": "通道 j 的质量作用通量",
+        "en": "mass-action flux of channel j"
+      },
+      {
+        "sym": "\\nu_{ji}",
+        "zh": "通道 j 对物种 i 的化学计量系数",
+        "en": "stoichiometric coefficient of species i in channel j"
+      }
+    ],
+    "assumptions_zh": [
+      "所有速率常数取正值，质量作用通量按反应物浓度幂次乘积计算。",
+      "Lindemann 机理把浴气体 M 视为守恒组分，其净通量为零。",
+      "自催化机理 A 加 B 生成 2B 保持 A 与 B 的总浓度不变。",
+      "成对可逆机理为每个可逆对选择一个方向，平行对作为独立标签处理。"
+    ],
+    "assumptions_en": [
+      "All rate constants are positive, and mass-action fluxes are products of reactant concentration powers.",
+      "The Lindemann mechanism treats the bath gas M as a conserved species with zero net flux.",
+      "The autocatalytic mechanism A + B -> 2B conserves the sum of A and B concentrations.",
+      "The paired reversible mechanism chooses one orientation per reversible pair, with parallel pairs treated as independent labels."
+    ],
+    "limitations_zh": [
+      "只验证网络通量与既有动力学方程一致，不分析分岔或稳定性。",
+      "Lindemann 机理只含单中间体激发态，不含多步碰撞能量转移。",
+      "成对可逆的稳态等价性要求预先给定成对平衡参考态。"
+    ],
+    "limitations_en": [
+      "Only agreement of network fluxes with the existing kinetic equations is checked; bifurcations and stability are not analysed.",
+      "The Lindemann mechanism has a single excited intermediate and no multi-step collisional energy transfer.",
+      "Stationarity equivalence for paired reversible networks requires a given pairwise-balanced reference state."
+    ],
+    "review_questions_zh": [
+      "一级衰变与平行分支的净通量为何分别对应单指数与双指数衰减？",
+      "自催化反应为什么保持两个物种的浓度之和守恒？",
+      "有成对详细平衡参考态时，为什么零净通量等价于成对平衡？"
+    ],
+    "review_questions_en": [
+      "Why do the net fluxes of first-order decay and parallel branching correspond to single-exponential and bi-exponential decay?",
+      "Why does the autocatalytic reaction conserve the sum of the two species concentrations?",
+      "With a detailed-balanced reference, why is zero net flux equivalent to pairwise balance?"
+    ]
+  },
   "CORE-MAT-01": {
     "one_liner_zh": "对三维周期箱中的自由费米气体，计入自旋简并、二次色散与连续动量模，得到模式数、态密度能量积分、费米能与零温总能量，并给出低温热力学量的尾矩修正。",
     "one_liner_en": "For a free three-dimensional Fermi gas in a periodic box with spin degeneracy, quadratic dispersion and a continuum of momentum modes, the mode count, density-of-states energy integral, Fermi energy and zero-temperature energy are derived, with a low-temperature tail-moment correction for fixed particle number.",
@@ -2736,6 +4724,155 @@
       "Does the second law derived from mass conservation and the flux divergence keep the gradient term when diffusivity varies?",
       "Does the second law reduce exactly to the heat equation for constant diffusivity?",
       "Is the sign of the flux (from high to low concentration) consistent with the definition of the concentration gradient?"
+    ]
+  },
+  "CORE-MAT-05": {
+    "one_liner_zh": "固相、环境与辐射综合：电子热容通过 Gruneisen 系数除以体积模量与体积给出体积膨胀贡献；两相共存时压力对温度的导数乘温度与摩尔体积跃变等于摩尔焓跃变；摄取平衡条件成立时辐射强迫等于对比度除以衰减率再乘摄取与衰减速率比的对数；阈值处 Compton 反冲转移严格小于结合能；正厚度被动层严格降低正入射强度；共存时按体积排序等价于按压力功排序。",
+    "one_liner_en": "Solids, environmental transport and radiation: electronic heat capacity contributes to volume expansion through the Grüneisen coefficient over bulk modulus and volume; at phase coexistence the temperature derivative of pressure times temperature and the molar volume jump equals the molar enthalpy jump; at uptake balance the radiative forcing equals the contrast over the decay rate times the log of the uptake-to-decay rate ratio; at threshold the Compton recoil transfer is strictly below the binding energy; a passive layer of positive thickness strictly lowers a positive incident intensity; at coexistence ordering by volume agrees with ordering by pressure work.",
+    "symbols": [
+      {
+        "sym": "\\gamma",
+        "zh": "Gruneisen 系数",
+        "en": "Grüneisen coefficient"
+      },
+      {
+        "sym": "B",
+        "zh": "体积模量",
+        "en": "bulk modulus"
+      },
+      {
+        "sym": "C_{\\mathrm{el}}",
+        "zh": "电子热容",
+        "en": "electronic heat capacity"
+      },
+      {
+        "sym": "\\Delta \\bar{V}",
+        "zh": "摩尔体积跃变",
+        "en": "molar volume jump"
+      },
+      {
+        "sym": "\\Delta \\bar{H}",
+        "zh": "摩尔焓跃变",
+        "en": "molar enthalpy jump"
+      },
+      {
+        "sym": "F",
+        "zh": "辐射强迫",
+        "en": "radiative forcing"
+      },
+      {
+        "sym": "k_u, k_e",
+        "zh": "摄取与衰减速率常数",
+        "en": "uptake and decay rate constants"
+      },
+      {
+        "sym": "E_{\\mathrm{rec}}",
+        "zh": "Compton 反冲转移能",
+        "en": "Compton recoil transfer energy"
+      },
+      {
+        "sym": "E_{\\mathrm{bind}}",
+        "zh": "结合能",
+        "en": "binding energy"
+      }
+    ],
+    "assumptions_zh": [
+      "电子膨胀结论使用 Gruneisen 体积膨胀与 Sommerfeld 电子热容模型。",
+      "Clapeyron 结论要求两相共存且摩尔体积跃变非零，压力导数为沿共存线的导数。",
+      "辐射强迫结论要求摄取平衡与正浓度。",
+      "衰减与 Compton 反冲结论要求正参数、正厚度以及被动层或运动学模型假设。"
+    ],
+    "assumptions_en": [
+      "The electronic expansion result uses the Grüneisen volume-expansion and Sommerfeld electronic heat-capacity models.",
+      "The Clapeyron result requires two coexisting phases with a nonzero molar volume jump, and the pressure derivative is taken along the coexistence line.",
+      "The radiative forcing result requires uptake balance and positive concentrations.",
+      "The attenuation and Compton recoil results require positive parameters, positive thickness and the passive-layer or kinematics model assumptions."
+    ],
+    "limitations_zh": [
+      "约化的固态、环境与核模型各自假设仍然有效。",
+      "Clapeyron 结果只对共存线上的两相成立，不覆盖临界点附近。",
+      "衰减与散射结果限于正参数与正厚度的被动层模型。"
+    ],
+    "limitations_en": [
+      "The reduced solid-state, environmental and nuclear models retain their own assumptions.",
+      "The Clapeyron result holds only for two phases on the coexistence line and does not cover the vicinity of a critical point.",
+      "The attenuation and scattering results are limited to passive-layer models with positive parameters and positive thickness."
+    ],
+    "review_questions_zh": [
+      "电子热容为什么通过 Gruneisen 系数除以体积模量与体积对体积膨胀做出贡献？Gruneisen 系数增大时膨胀如何变化？",
+      "Clapeyron 关系为什么把共存压力导数、温度与摩尔体积跃变联系到摩尔焓跃变？",
+      "阈值处 Compton 反冲转移为什么严格小于结合能？归一化转移为什么与能量单位无关？"
+    ],
+    "review_questions_en": [
+      "Why does electronic heat capacity contribute to volume expansion through the Grüneisen coefficient over bulk modulus and volume, and how does expansion change as the Grüneisen coefficient grows?",
+      "Why does the Clapeyron relation link the coexistence pressure derivative, temperature and molar volume jump to the molar enthalpy jump?",
+      "Why is the Compton recoil transfer at threshold strictly below the binding energy, and why is the normalized transfer independent of the energy unit?"
+    ]
+  },
+  "CORE-MAT-06": {
+    "one_liner_zh": "自由电子费米气体：费米温度等于费米能除以玻尔兹曼常数，且任意相干单位下的读数保持该比值；低温电子热容除以温度在温度从上方趋于零时收敛到 π²/3 乘玻尔兹曼常数平方再乘费米能级处态密度；电子热容与参考热容之比与所选单位无关。",
+    "one_liner_en": "Free-electron Fermi gas: the Fermi temperature equals the Fermi energy over Boltzmann's constant and every coherent-unit reading keeps that ratio; the low-temperature electronic heat capacity over temperature converges to π²/3 times Boltzmann's constant squared times the density of states at the Fermi level as temperature tends to zero from above; the ratio of electronic heat capacity to a reference heat capacity is independent of the chosen units.",
+    "symbols": [
+      {
+        "sym": "E_F",
+        "zh": "费米能",
+        "en": "Fermi energy"
+      },
+      {
+        "sym": "T_F",
+        "zh": "费米温度",
+        "en": "Fermi temperature"
+      },
+      {
+        "sym": "k_B",
+        "zh": "玻尔兹曼常数",
+        "en": "Boltzmann constant"
+      },
+      {
+        "sym": "C_{\\mathrm{el}}(T)",
+        "zh": "低温电子热容",
+        "en": "low-temperature electronic heat capacity"
+      },
+      {
+        "sym": "g(E_F)",
+        "zh": "费米能级处态密度",
+        "en": "density of states at the Fermi level"
+      },
+      {
+        "sym": "\\pi",
+        "zh": "圆周率",
+        "en": "pi"
+      }
+    ],
+    "assumptions_zh": [
+      "三维自由电子 Sommerfeld 模型，电子数固定。",
+      "费米温度由费米能与玻尔兹曼常数之比定义。",
+      "低温极限是温度从上方趋于零的单侧极限，不是全局线性定律。"
+    ],
+    "assumptions_en": [
+      "Three-dimensional free-electron Sommerfeld model with a fixed electron number.",
+      "The Fermi temperature is defined as the Fermi energy over Boltzmann's constant.",
+      "The low-temperature limit is a one-sided limit as temperature tends to zero from above, not a global linear law."
+    ],
+    "limitations_zh": [
+      "只覆盖三维自由电子低温渐近，不包含能带色散或电子相互作用。",
+      "线性系数只是温度趋于零时的极限，高温下热容不再线性。",
+      "费米能直接由自由电子密度给出，不涉及晶格贡献。"
+    ],
+    "limitations_en": [
+      "Only the three-dimensional free-electron low-temperature asymptotics is covered, without band dispersion or electron interactions.",
+      "The linear coefficient is only a limit as temperature tends to zero; at higher temperature the heat capacity is no longer linear.",
+      "The Fermi energy is given directly by the free-electron density and does not include lattice contributions."
+    ],
+    "review_questions_zh": [
+      "费米温度为什么等于费米能除以玻尔兹曼常数？在任意相干单位下这一比值为什么不变？",
+      "为什么电子热容除以温度在温度趋于零时趋于常数 π²/3 乘玻尔兹曼常数平方再乘费米能级处态密度？",
+      "这一低温线性关系在什么温度范围外会失效？"
+    ],
+    "review_questions_en": [
+      "Why does the Fermi temperature equal the Fermi energy over Boltzmann's constant, and why is that ratio unchanged in any coherent unit system?",
+      "Why does electronic heat capacity over temperature tend to π²/3 times Boltzmann's constant squared times the density of states at the Fermi level as temperature tends to zero?",
+      "Outside which temperature interval does this low-temperature linear relation fail?"
     ]
   },
   "CORE-META-01": {
@@ -3276,6 +5413,140 @@
       "What is RT at 298 K in kilojoules per mole, and how does it compare with typical chemical barriers?"
     ]
   },
+  "CORE-META-11": {
+    "one_liner_zh": "反应进度与守恒量：反应进度向量对化学计量矩阵的守恒线性观测量贡献为零，即守恒权重与化学计量矩阵乘反应进度之内积为零；配平反应保持元素矩阵下的全部元素总量，包括带符号的电荷行；计算前优先使用守恒子空间与零空间的见证，而不展开矩阵乘积。",
+    "one_liner_en": "Reaction extents and conserved quantities: a reaction extent vector contributes zero to every conserved linear observable of the stoichiometric matrix, i.e. the conserved weight dotted with the stoichiometric matrix times the extent vanishes; a balanced reaction preserves every element total under the element matrix, including a signed charge row; before expanding matrix products, use witnesses in conservation subspaces and kernels.",
+    "symbols": [
+      {
+        "sym": "y",
+        "zh": "守恒权重向量",
+        "en": "conserved weight vector"
+      },
+      {
+        "sym": "S",
+        "zh": "化学计量矩阵",
+        "en": "stoichiometric matrix"
+      },
+      {
+        "sym": "v",
+        "zh": "反应进度向量",
+        "en": "reaction extent vector"
+      },
+      {
+        "sym": "E_{\\mathrm{elem}}",
+        "zh": "元素守恒矩阵",
+        "en": "element-balance matrix"
+      }
+    ],
+    "assumptions_zh": [
+      "守恒权重属于化学计量矩阵的守恒子空间。",
+      "配平条件要求元素矩阵与化学计量矩阵满足元素守恒关系。",
+      "反应进度向量可以任意取值，守恒结论对所有进度成立。"
+    ],
+    "assumptions_en": [
+      "The conserved weight lies in the conservation subspace of the stoichiometric matrix.",
+      "Element balance requires the element matrix and the stoichiometric matrix to satisfy the element-conservation relation.",
+      "The reaction extent vector is arbitrary, and the conservation conclusion holds for every extent."
+    ],
+    "limitations_zh": [
+      "只给出守恒与配平的线性恒等式，不涉及动力学或速率。",
+      "守恒子空间与元素矩阵是外部输入，未在此推导其构造。",
+      "结论限于有限维线性模型，不覆盖非线性守恒量。"
+    ],
+    "limitations_en": [
+      "Only linear conservation and balance identities are given, with no kinetics or rates.",
+      "The conservation subspace and element matrix are external inputs; their construction is not derived here.",
+      "Conclusions are limited to finite-dimensional linear models and do not cover nonlinear conserved quantities."
+    ],
+    "review_questions_zh": [
+      "为什么反应进度对守恒线性可观测量的贡献为零？守恒子空间在化学计量中起什么作用？",
+      "配平反应为什么同时保持元素总量与带符号的电荷行？",
+      "为什么先使用像空间与零空间的见证比展开矩阵乘积更直接？"
+    ],
+    "review_questions_en": [
+      "Why does a reaction extent contribute zero to every conserved linear observable, and what role does the conservation subspace play in stoichiometry?",
+      "Why does a balanced reaction preserve both element totals and a signed charge row?",
+      "Why is using image and null-space witnesses more direct than expanding matrix products?"
+    ]
+  },
+  "CORE-META-12": {
+    "one_liner_zh": "热力学代数恒等式：U + pV − TS = U − TS + pV 表明焓与 Helmholtz 两个 Legendre 变换可交换；若 G/T 的导数为 −S 且 H = G + TS，则 G/T 对温度的导数等于 −H/T²（Gibbs–Helmholtz 关系）；标准 Gibbs 能等于 −RT ln K 当且仅当 K = exp(−ΔG°/RT)；等焓 van 't Hoff 积分与 Clausius–Clapeyron 对数斜率均可化为单一分母的有理形式。",
+    "one_liner_en": "Thermodynamic algebra: U + pV − TS = U − TS + pV shows that the enthalpy and Helmholtz Legendre transforms commute; if the derivative of G over T is −S and H = G + TS, then the temperature derivative of G over T equals −H over T² (Gibbs–Helmholtz); the standard Gibbs energy equals −RT ln K exactly when K = exp(−ΔG°/RT); the constant-enthalpy van 't Hoff integral and the Clausius–Clapeyron log-pressure slope reduce to rational forms with a single denominator.",
+    "symbols": [
+      {
+        "sym": "G",
+        "zh": "Gibbs 能",
+        "en": "Gibbs energy"
+      },
+      {
+        "sym": "H",
+        "zh": "焓",
+        "en": "enthalpy"
+      },
+      {
+        "sym": "U",
+        "zh": "内能",
+        "en": "internal energy"
+      },
+      {
+        "sym": "S",
+        "zh": "熵",
+        "en": "entropy"
+      },
+      {
+        "sym": "K",
+        "zh": "平衡常数",
+        "en": "equilibrium constant"
+      },
+      {
+        "sym": "\\Delta G^{\\circ}",
+        "zh": "标准 Gibbs 能变",
+        "en": "standard Gibbs energy change"
+      },
+      {
+        "sym": "T",
+        "zh": "绝对温度",
+        "en": "absolute temperature"
+      },
+      {
+        "sym": "R",
+        "zh": "摩尔气体常数",
+        "en": "molar gas constant"
+      }
+    ],
+    "assumptions_zh": [
+      "所有变量都是实坐标，不预设物理单位。",
+      "导数与平衡关系以所给本构方程（如 H = G + TS、G/T 的导数为 −S）为条件。",
+      "标准 Gibbs 能与平衡常数关系要求 R、T、K 均为正。",
+      "van 't Hoff 与 Clausius–Clapeyron 形式要求温度与压力为正。"
+    ],
+    "assumptions_en": [
+      "All variables are real coordinates without prescribed physical units.",
+      "Derivative and equilibrium relations are conditional on the supplied constitutive equations (such as H = G + TS and the derivative of G over T being −S).",
+      "The standard Gibbs energy and equilibrium constant relation requires positive R, T and K.",
+      "The van 't Hoff and Clausius–Clapeyron forms require positive temperature and pressure."
+    ],
+    "limitations_zh": [
+      "本模块只做代数化简，不推断物理假设或本构关系。",
+      "Gibbs–Helmholtz 关系以定压路径与给定导数条件为前提。",
+      "未包含真实气体的逸度修正或非理想混合效应。"
+    ],
+    "limitations_en": [
+      "The module performs algebraic simplification only and does not infer physical assumptions or constitutive relations.",
+      "The Gibbs–Helmholtz relation assumes a fixed-pressure path and the stated derivative condition.",
+      "Fugacity corrections for real gases and non-ideal mixing effects are not included."
+    ],
+    "review_questions_zh": [
+      "为什么 Gibbs–Helmholtz 关系写作 G/T 对温度的导数等于 −H/T²？它需要哪些导数与焓关系假设？",
+      "标准 Gibbs 能与平衡常数的等价关系为什么要求 K 为正？",
+      "等焓 van 't Hoff 积分为什么可以写成 H(T₂ − T₁)/(R T₁ T₂) 的形式？"
+    ],
+    "review_questions_en": [
+      "Why does the Gibbs–Helmholtz relation read as the temperature derivative of G over T equals −H over T², and which derivative and enthalpy assumptions does it need?",
+      "Why does the equivalence between standard Gibbs energy and equilibrium constant require K to be positive?",
+      "Why can the constant-enthalpy van 't Hoff integral be written as H(T₂ − T₁)/(R T₁ T₂)?"
+    ]
+  },
   "CORE-NUCLEAR-01": {
     "one_liner_zh": "核素系统的量纲定律：放射性活度等于衰变常数乘核数，平均寿命为衰变常数倒数，半衰期为二的自然对数除以衰变常数，静能为质量乘光速平方。",
     "one_liner_en": "Dimensional nuclear laws: activity equals the decay constant times the number of nuclei, mean lifetime is the reciprocal decay constant, half-life is ln two over the decay constant, rest energy is mass times the vacuum speed of light squared, and optical depth describes narrow-beam attenuation in a homogeneous absorber without buildup.",
@@ -3337,6 +5608,84 @@
       "Rest energy equals mass times the speed of light squared; if mass is in atomic mass units, how is it converted to joules or megaelectronvolts?"
     ]
   },
+  "CORE-ORG-01": {
+    "one_liner_zh": "物理有机综合：指前因子相等时较小势垒通道的速率比等于 exp(−(G‡a − G‡b)/(RT)) 且大于 1；实测频率比的常用对数等于 ρσ 当且仅当自由能差等于 −(ln 10) RT ρσ；同位素取代保留电子指前因子，只留下势垒比；有符号二阶供体位移高估精确降能，差值等于精确降能平方除以能隙；反式对齐使二阶位移最小；HSAB 硬度间隙越大混合稳定化越弱；闭式簇每增加一个顶点增加 14 个价电子。",
+    "one_liner_en": "Physical organic synthesis: with equal prefactors the rate ratio of the lower-barrier channel equals exp(−(G‡a − G‡b)/(RT)) and exceeds one; the base-10 log of a measured frequency ratio equals ρσ exactly when the free-energy difference equals −(ln 10) RT ρσ; isotope substitution keeps the electronic prefactor and leaves only a barrier ratio; the signed second-order donor shift overestimates the true two-state lowering by the square of that lowering over the gap; anti alignment minimizes the second-order shift; a larger HSAB hardness gap weakens mixing stabilization; each additional vertex of a closo cluster adds 14 valence electrons.",
+    "symbols": [
+      {
+        "sym": "G^{\\ddagger}",
+        "zh": "活化自由能（过渡态自由能）",
+        "en": "activation free energy (transition-state free energy)"
+      },
+      {
+        "sym": "k_a / k_b",
+        "zh": "两通道速率比（选择性）",
+        "en": "rate ratio of two channels (selectivity)"
+      },
+      {
+        "sym": "\\rho",
+        "zh": "Hammett 反应常数",
+        "en": "Hammett reaction constant"
+      },
+      {
+        "sym": "\\sigma",
+        "zh": "Hammett 取代基常数",
+        "en": "Hammett substituent constant"
+      },
+      {
+        "sym": "\\Delta E^{(2)}",
+        "zh": "二阶微扰能量位移",
+        "en": "second-order perturbative energy shift"
+      },
+      {
+        "sym": "\\Delta E_{\\mathrm{ex}}",
+        "zh": "精确两态降能",
+        "en": "exact two-state lowering"
+      },
+      {
+        "sym": "g",
+        "zh": "能隙",
+        "en": "energy gap"
+      },
+      {
+        "sym": "\\mathrm{MVE}",
+        "zh": "金属价电子数",
+        "en": "metal valence electron count"
+      }
+    ],
+    "assumptions_zh": [
+      "通道选择性比较要求两通道指前因子相等且热能尺度为正。",
+      "Hammett 判据要求实测频率在同一热态下读取，并与自由能差定义一致。",
+      "二阶轨道结果假设能隙为正，并按微扰阶数展开。",
+      "闭式簇规则要求两簇均无空位，且顶点数相差 1。"
+    ],
+    "assumptions_en": [
+      "Channel selectivity requires equal prefactors and a positive thermal energy scale.",
+      "The Hammett criterion requires measured frequencies read at the same thermal state and consistent with the free-energy difference convention.",
+      "Second-order orbital results assume a positive gap and expand in perturbative order.",
+      "The closo rule requires both clusters to have no holes and vertex counts differing by one."
+    ],
+    "limitations_zh": [
+      "使用约化的代数与二阶轨道模型，不覆盖高阶微扰或强耦合。",
+      "等指前因子与匹配剖面条件对选择性结论至关重要。",
+      "HSAB 与簇规则为理想化模型，不包含溶剂化或电子关联细节。"
+    ],
+    "limitations_en": [
+      "Reduced algebraic and second-order orbital models are used, without higher-order perturbation or strong coupling.",
+      "Equal prefactors and matched-profile conditions are essential to the selectivity conclusions.",
+      "HSAB and cluster rules are idealized models and omit solvation or electron-correlation details."
+    ],
+    "review_questions_zh": [
+      "为什么相同指前因子下势垒差就能决定速率比？势垒差为零时选择性如何变化？",
+      "二阶微扰供体位移为什么高估精确降能？余项为什么等于精确降能的平方除以能隙？",
+      "闭式簇每增加一个顶点为什么恰好增加 14 个价电子？"
+    ],
+    "review_questions_en": [
+      "Why does the barrier difference alone fix the rate ratio when prefactors are equal, and how does selectivity behave when the barrier difference is zero?",
+      "Why does the second-order perturbative donor shift overestimate the true lowering, and why does the remainder equal that lowering squared over the gap?",
+      "Why does each additional vertex of a closo cluster add exactly 14 valence electrons?"
+    ]
+  },
   "CORE-POLYMER-01": {
     "one_liner_zh": "高分子量纲定律：高斯链熵弹簧常数为三倍热能除以链段数与链段长度平方之积，渗透压为浓度乘气体常数乘温度，球形界面毛细压力为两倍界面张力除以半径。",
     "one_liner_en": "Dimensional polymer laws: the Gaussian-chain entropic spring constant is three thermal energy units over the product of segment number and squared segment length, polymer osmotic pressure is concentration times RT, capillary pressure across a spherical interface is twice the interfacial tension over radius, and the free-draining Rouse time omits numerical mode factors.",
@@ -3396,6 +5745,79 @@
       "The entropic spring constant increases with temperature; how does this differ fundamentally from the temperature behaviour of an ordinary metal spring?",
       "Does the concentration in the polymer osmotic pressure formula mean chain number concentration or monomer concentration, and why must this be distinguished?",
       "How does a decreasing radius affect capillary pressure, and is the sign convention the same for spherical droplets and bubbles?"
+    ]
+  },
+  "CORE-POLYMER-02": {
+    "one_liner_zh": "高分子与软物质输运：球形膜在溶剂平衡下承受 Laplace 渗透压，即两倍界面张力除以半径，定常凸界面使两相压力比大于 1；理想渗透驱动力使可渗透膜的通量随浓度单调增大；转化率提高使数均链长增大，从而 Gaussian 半径增大；等球 Smoluchowski 捕获速率系数等于 8 乘玻尔兹曼常数与温度之积除以 3η，与链尺寸无关；被动线性响应的通量按扩散间隙与交换速率之和中较小者指数衰减。",
+    "one_liner_en": "Polymer and soft-matter transport: a spherical membrane at solvent balance supports the Laplace osmotic pressure, twice the interfacial tension over radius, and a stationary convex interface makes the pressure ratio exceed one; the ideal osmotic driving force orders fluxes through a permeable membrane monotonically in concentration; higher conversion increases the number-average chain length and hence the Gaussian radius; the equal-sphere Smoluchowski capture rate coefficient equals 8 times Boltzmann's constant times temperature over 3η and is independent of chain size; a passive linear response flux decays exponentially at the smaller of the diffusion gap and the exchange rate sum.",
+    "symbols": [
+      {
+        "sym": "\\Pi",
+        "zh": "渗透压",
+        "en": "osmotic pressure"
+      },
+      {
+        "sym": "\\gamma",
+        "zh": "界面张力",
+        "en": "interfacial tension"
+      },
+      {
+        "sym": "r",
+        "zh": "球形膜半径",
+        "en": "spherical membrane radius"
+      },
+      {
+        "sym": "k_{\\mathrm{coll}}",
+        "zh": "等球捕获速率系数",
+        "en": "equal-sphere capture rate coefficient"
+      },
+      {
+        "sym": "\\eta",
+        "zh": "黏度",
+        "en": "viscosity"
+      },
+      {
+        "sym": "D",
+        "zh": "扩散系数",
+        "en": "diffusion coefficient"
+      },
+      {
+        "sym": "k_f, k_b",
+        "zh": "正向与逆向交换速率常数",
+        "en": "forward and backward exchange rate constants"
+      }
+    ],
+    "assumptions_zh": [
+      "溶剂平衡与定常球面界面假设给出 Laplace 渗透压等式。",
+      "渗透压结论要求半径为正、界面张力为正。",
+      "等球捕获使用 Flory 溶胀半径与正黏度、正温度。",
+      "响应衰减使用线性输运定律与一维扩散间隙。"
+    ],
+    "assumptions_en": [
+      "Solvent balance and a stationary spherical interface give the Laplace osmotic pressure identity.",
+      "The osmotic pressure result requires positive radius and positive interfacial tension.",
+      "Equal-sphere capture uses the Flory swollen radius with positive viscosity and positive temperature.",
+      "Response decay uses a linear transport law and the one-dimensional diffusion gap."
+    ],
+    "limitations_zh": [
+      "假设 Gaussian/Flory 链、理想渗透响应与球形 Laplace 界面。",
+      "Rouse 关系是专门模型恒等式，不涵盖缠结或非均相链。",
+      "界面结果要求定常球面与显式溶剂平衡假设。"
+    ],
+    "limitations_en": [
+      "Gaussian/Flory chains, ideal osmotic response and a spherical Laplace interface are assumed.",
+      "The Rouse relation is a specialized model identity and does not cover entangled or heterogeneous chains.",
+      "The interface results require a stationary sphere and explicit solvent-balance assumptions."
+    ],
+    "review_questions_zh": [
+      "为什么球形膜在溶剂平衡下承受的渗透压等于 2γ/r？半径增大时渗透压如何变化？",
+      "为什么等球捕获速率系数与链的 Flory 半径无关？黏度增大时捕获速率如何变化？",
+      "被动线性响应的通量为什么按扩散间隙与交换速率之和中较小者指数衰减？"
+    ],
+    "review_questions_en": [
+      "Why does a spherical membrane at solvent balance support an osmotic pressure of 2γ/r, and how does it change as the radius grows?",
+      "Why is the equal-sphere capture coefficient independent of the Flory radius, and how does the capture rate change as viscosity grows?",
+      "Why does a passive linear-response flux decay exponentially at the smaller of the diffusion gap and the exchange rate sum?"
     ]
   },
   "CORE-QUANT-01": {
@@ -3819,6 +6241,702 @@
       "Why can the graph norm control the operator action without requiring the operator to be bounded?"
     ]
   },
+  "CORE-QUANT-08": {
+    "one_liner_zh": "外部多极的径向衰减：相对参考球面的衰减因子为 (r/R)^(l+1)；当 0 < r ≤ R 时该因子不超过 1；角量子数每增加 1 就多乘一个 r/R；衰减因子与所选长度单位无关；球谐函数的加法恒等式把 (r/R)^(l+1) 乘 4π/(2l+1) 再乘球谐函数共轭乘积之和化为 (r/R)^(l+1) 乘 l 阶 Legendre 多项式。",
+    "one_liner_en": "Radial attenuation of exterior multipoles: the attenuation factor relative to a reference sphere is (r/R)^(l+1); for 0 < r ≤ R this factor is at most one; each additional unit of angular degree multiplies by one more factor r/R; the attenuation factor is independent of the chosen length unit; the spherical-harmonic addition identity turns (r/R)^(l+1) times 4π/(2l+1) times the sum of harmonic-conjugate products into (r/R)^(l+1) times the Legendre polynomial of degree l.",
+    "symbols": [
+      {
+        "sym": "r",
+        "zh": "观测半径",
+        "en": "observation radius"
+      },
+      {
+        "sym": "R",
+        "zh": "参考球半径",
+        "en": "reference sphere radius"
+      },
+      {
+        "sym": "l",
+        "zh": "角量子数",
+        "en": "angular degree"
+      },
+      {
+        "sym": "Y_{lj}",
+        "zh": "球谐函数",
+        "en": "spherical harmonic"
+      },
+      {
+        "sym": "P_l",
+        "zh": "l 阶 Legendre 多项式",
+        "en": "Legendre polynomial of degree l"
+      },
+      {
+        "sym": "u, v",
+        "zh": "方向向量",
+        "en": "direction vectors"
+      }
+    ],
+    "assumptions_zh": [
+      "衰减因子定义为 (r/R)^(l+1)，其中 r 与 R 具有长度量纲。",
+      "内部半径条件 0 < r ≤ R 用于保证衰减因子不超过 1。",
+      "外部多极解释要求内半径不大于外半径。",
+      "调和展开在任意相干单位制下成立，与长度单位无关。"
+    ],
+    "assumptions_en": [
+      "The attenuation factor is defined as (r/R)^(l+1), with r and R carrying length dimension.",
+      "The interior-radius condition 0 < r ≤ R ensures the attenuation factor is at most one.",
+      "The exterior multipole reading requires the inner radius not to exceed the outer radius.",
+      "The harmonic expansion holds in any coherent unit system, independent of the length unit."
+    ],
+    "limitations_zh": [
+      "只覆盖径向衰减因子，不包含角向积分或电荷分布细节。",
+      "衰减不超过 1 的结论仅对内部半径 0 < r ≤ R 成立。",
+      "加法恒等式给出的是球谐函数与 Legendre 多项式的代数关系。"
+    ],
+    "limitations_en": [
+      "Only the radial attenuation factor is covered, without angular integrals or charge-distribution details.",
+      "The bound of at most one holds only for interior radii 0 < r ≤ R.",
+      "The addition identity is an algebraic relation between spherical harmonics and Legendre polynomials."
+    ],
+    "review_questions_zh": [
+      "为什么外部多极的径向衰减因子是 (r/R)^(l+1)？l 增大时衰减如何变化？",
+      "为什么 0 < r ≤ R 时衰减因子不超过 1？r > R 时公式还能解释为外部多极吗？",
+      "球谐函数加法恒等式如何把共轭乘积之和化为 Legendre 多项式？"
+    ],
+    "review_questions_en": [
+      "Why is the radial attenuation factor of an exterior multipole (r/R)^(l+1), and how does attenuation change as l grows?",
+      "Why is the attenuation factor at most one for 0 < r ≤ R, and can the formula still be read as an exterior multipole when r > R?",
+      "How does the spherical-harmonic addition identity reduce the sum of conjugate products to a Legendre polynomial?"
+    ]
+  },
+  "CORE-QUANT-09": {
+    "one_liner_zh": "角动量耦合：非零 Clebsch–Gordan 系数意味着耦合基的总磁投影等于两未耦合分量投影之和；测量投影不匹配时 CG 系数必为零；耦合基的磁作用量等于总投影乘约化普朗克常数；把耦合投影反号会使作用量整体反号。",
+    "one_liner_en": "Angular-momentum coupling: a nonzero Clebsch–Gordan coefficient means the total magnetic projection of the coupled state equals the sum of the two uncoupled projections; when measured projections do not match, the CG coefficient vanishes; the magnetic action of the coupled state equals the total projection times the reduced Planck constant; reversing the coupled projection reverses the action.",
+    "symbols": [
+      {
+        "sym": "M",
+        "zh": "耦合基总磁投影（以约化普朗克常数为单位）",
+        "en": "total magnetic projection of the coupled state (in units of the reduced Planck constant)"
+      },
+      {
+        "sym": "m_1, m_2",
+        "zh": "两未耦合分量的磁投影",
+        "en": "magnetic projections of the two uncoupled factors"
+      },
+      {
+        "sym": "C^{j_1 j_2 j}_{m_1 m_2 M}",
+        "zh": "Clebsch–Gordan 系数",
+        "en": "Clebsch–Gordan coefficient"
+      },
+      {
+        "sym": "A(M)",
+        "zh": "磁投影对应的作用量",
+        "en": "action of the magnetic projection"
+      },
+      {
+        "sym": "\\hbar",
+        "zh": "约化普朗克常数",
+        "en": "reduced Planck constant"
+      }
+    ],
+    "assumptions_zh": [
+      "自旋以两倍值表示，耦合通道按三角条件枚举。",
+      "磁投影作用量等于投影权乘约化普朗克常数。",
+      "非零 Clebsch–Gordan 系数是总投影守恒的判据。",
+      "单位制变换保持作用量读数与约化普朗克常数读数的同一倍数关系。"
+    ],
+    "assumptions_en": [
+      "Spins are represented by twice their values, and coupling channels are enumerated by the triangle condition.",
+      "The magnetic-projection action equals the projection weight times the reduced Planck constant.",
+      "A nonzero Clebsch–Gordan coefficient is the criterion for total-projection conservation.",
+      "A change of unit system preserves the same multiple relating the action reading to the reduced-Planck-constant reading."
+    ],
+    "limitations_zh": [
+      "只覆盖磁投影守恒，不涉及自旋耦合系数的数值大小或相位约定。",
+      "结论限于有限维角动量表示与给定耦合通道。",
+      "不包含相对论修正或自旋轨道耦合细节。"
+    ],
+    "limitations_en": [
+      "Only magnetic-projection conservation is covered, without numerical values or phase conventions of the coupling coefficients.",
+      "Conclusions are limited to finite-dimensional angular-momentum representations and the given coupling channels.",
+      "Relativistic corrections and spin-orbit coupling details are not included."
+    ],
+    "review_questions_zh": [
+      "为什么非零 Clebsch–Gordan 系数要求总磁投影等于两分量投影之和？",
+      "若测量投影与两分量之和不匹配，为什么耦合必被禁止？",
+      "反转耦合投影时磁作用量为什么反号？这对选择定则意味着什么？"
+    ],
+    "review_questions_en": [
+      "Why does a nonzero Clebsch–Gordan coefficient require the total magnetic projection to equal the sum of the two component projections?",
+      "If the measured projection does not match the sum of the two components, why is the coupling forbidden?",
+      "Why does reversing the coupled projection reverse the magnetic action, and what does this mean for selection rules?"
+    ]
+  },
+  "CORE-QUANT-10": {
+    "one_liner_zh": "类氢原子束缚态：约化径向波函数为 r^(l+1) 乘 exp(−Zr/(n a₀)) 再乘缔合 Laguerre 多项式；能级为 −Z² 乘 Rydberg 能量除以 n²，其中 Rydberg 能量等于动能系数除以 Bohr 半径平方；从 m 到 n 的发射光子能量为 Z²(1/n² − 1/m²) 乘 Rydberg 能量；固定角动量下不同主量子数的径向波函数正交；库仑维里关系给出平均动能为 −E，平均势能为 2E；第 n 壳层的磁多重度之和为 n²，计入自旋后为 2n²。",
+    "one_liner_en": "Hydrogenic bound states: the reduced radial wave function is r^(l+1) times exp(−Zr/(n a₀)) times an associated Laguerre polynomial; the energy level is −Z² times the Rydberg energy over n², where the Rydberg energy is the kinetic coefficient over the Bohr radius squared; the emission photon energy from m to n is Z²(1/n² − 1/m²) times the Rydberg energy; radial wave functions with different principal quantum numbers at fixed angular momentum are orthogonal; the Coulomb virial relation gives average kinetic energy −E and average potential energy 2E; the magnetic multiplicities in shell n sum to n², or 2n² with spin doubling.",
+    "symbols": [
+      {
+        "sym": "u_{nl}(r)",
+        "zh": "约化径向波函数",
+        "en": "reduced radial wave function"
+      },
+      {
+        "sym": "Z",
+        "zh": "核电荷数",
+        "en": "nuclear charge number"
+      },
+      {
+        "sym": "a_0",
+        "zh": "约化质量 Bohr 半径",
+        "en": "reduced-mass Bohr radius"
+      },
+      {
+        "sym": "R_y",
+        "zh": "Rydberg 能量",
+        "en": "Rydberg energy"
+      },
+      {
+        "sym": "E_n",
+        "zh": "第 n 壳层能量",
+        "en": "energy of shell n"
+      },
+      {
+        "sym": "L_{n-l-1}^{2l+1}",
+        "zh": "缔合 Laguerre 多项式",
+        "en": "associated Laguerre polynomial"
+      },
+      {
+        "sym": "\\Delta E_{n \\to m}",
+        "zh": "n 到 m 的跃迁能",
+        "en": "transition energy from n to m"
+      }
+    ],
+    "assumptions_zh": [
+      "约化三维径向方程采用测度 dr 与原点正则边界条件。",
+      "核电荷、Bohr 半径与动能系数均为正；物理束缚态要求 n ≥ 1。",
+      "只构造非相对论离散本征族，不包含连续散射态。",
+      "壳层计数使用磁多重度 2l+1，并可选乘自旋 2。"
+    ],
+    "assumptions_en": [
+      "The reduced three-dimensional radial equation uses the measure dr and the regular boundary condition at the origin.",
+      "Nuclear charge, Bohr radius and kinetic coefficient are positive; physical bound states require n ≥ 1.",
+      "Only the nonrelativistic discrete eigenfamily is constructed, without continuum scattering states.",
+      "Shell counting uses magnetic multiplicities 2l+1 and optionally multiplies by the spin factor 2."
+    ],
+    "limitations_zh": [
+      "完备性、算符定义域分类与连续散射态不在范围内。",
+      "非相对论框架，不包含精细分裂、超精细分裂或 Lamb 位移。",
+      "波函数只确定到归一化常数；正交性在固定角动量下给出。"
+    ],
+    "limitations_en": [
+      "Completeness, operator-domain classification and continuum scattering states are out of scope.",
+      "The framework is nonrelativistic and omits fine splitting, hyperfine splitting and the Lamb shift.",
+      "Wave functions are determined up to a normalization constant; orthogonality is given at fixed angular momentum."
+    ],
+    "review_questions_zh": [
+      "约化径向波函数为什么含有 r^(l+1) 因子与 exp(−Zr/(n a₀)) 衰减因子？",
+      "能级为什么与 −Z²/n² 成正比？主量子数增大时能级如何变化？",
+      "库仑维里关系为什么给出平均动能等于 −E、平均势能等于 2E？"
+    ],
+    "review_questions_en": [
+      "Why does the reduced radial wave function contain the factor r^(l+1) and the decay factor exp(−Zr/(n a₀))?",
+      "Why is the energy level proportional to −Z²/n², and how does it change as the principal quantum number grows?",
+      "Why does the Coulomb virial relation give average kinetic energy −E and average potential energy 2E?"
+    ]
+  },
+  "CORE-QUANT-11": {
+    "one_liner_zh": "缔合 Laguerre 多项式：升阶公式 (k+1) 乘 L(k+1, a) 等于 (a+1−x) 乘 L(k, a+1) 加 x 乘 L(k, a+1) 的导数，固定了经典归一化；微分满足 d L(k+1, a)/dx = −L(k, a+1)；它们满足 x L″ + (a+1−x) L′ + k L = 0 与三项递推 (k+2) L(k+2, a) = (2k+a+3−x) L(k+1, a) − (k+a+1) L(k, a)；在权重 x^a e^(−x) 下不同指标正交，平方范数等于 (a+k)!/k!。",
+    "one_liner_en": "Associated Laguerre polynomials: the raising formula (k+1) times L(k+1, a) equals (a+1−x) times L(k, a+1) plus x times the derivative of L(k, a+1), fixing the classical normalization; differentiation gives d L(k+1, a)/dx = −L(k, a+1); the polynomials satisfy x L″ + (a+1−x) L′ + k L = 0 and the three-term recurrence (k+2) L(k+2, a) = (2k+a+3−x) L(k+1, a) − (k+a+1) L(k, a); under the weight x^a e^(−x) different degrees are orthogonal and the squared norm equals (a+k)!/k!.",
+    "symbols": [
+      {
+        "sym": "L_k^{a}(x)",
+        "zh": "k 阶、参数 a 的缔合 Laguerre 多项式",
+        "en": "associated Laguerre polynomial of degree k and parameter a"
+      },
+      {
+        "sym": "a",
+        "zh": "权重指数参数",
+        "en": "weight exponent parameter"
+      },
+      {
+        "sym": "k",
+        "zh": "多项式阶数",
+        "en": "polynomial degree"
+      },
+      {
+        "sym": "x",
+        "zh": "径向变量",
+        "en": "radial variable"
+      },
+      {
+        "sym": "\\Gamma",
+        "zh": "Gamma 函数",
+        "en": "Gamma function"
+      }
+    ],
+    "assumptions_zh": [
+      "指标 k 与参数 a 为自然数，x 为实变量。",
+      "升阶公式固定经典归一化，与权重指数 a 的取值无关。",
+      "权重 x^a e^(−x) 定义在正半轴，保证所有加权乘积可积。",
+      "正交性对同一参数 a 下不同指标成立。"
+    ],
+    "assumptions_en": [
+      "The degree k and parameter a are natural numbers, and x is real.",
+      "The raising formula fixes the classical normalization independently of the weight exponent a.",
+      "The weight x^a e^(−x) lives on the positive half-line, making every weighted product integrable.",
+      "Orthogonality holds for distinct degrees at the same parameter a."
+    ],
+    "limitations_zh": [
+      "只覆盖自然数指标与参数，不涉及非整数阶的广义 Laguerre 函数。",
+      "归一化采用经典权重，不包含其他正交化约定。",
+      "结果限于正半轴上的积分恒等式。"
+    ],
+    "limitations_en": [
+      "Only natural-number degrees and parameters are covered, without non-integer generalized Laguerre functions.",
+      "Normalization uses the classical weight and does not include other orthogonalization conventions.",
+      "Results are limited to integral identities on the positive half-line."
+    ],
+    "review_questions_zh": [
+      "为什么微分关系会把指标降低 1 同时把权重指数提高 1？",
+      "三项递推关系如何由升阶公式与微分关系推出？",
+      "平方范数为什么等于 (a+k)!/k!？这如何验证经典归一化？"
+    ],
+    "review_questions_en": [
+      "Why does the differentiation relation lower the degree by one while raising the weight exponent by one?",
+      "How does the three-term recurrence follow from the raising formula and the differentiation relation?",
+      "Why does the squared norm equal (a+k)!/k!, and how does this confirm the classical normalization?"
+    ]
+  },
+  "CORE-QUANT-12": {
+    "one_liner_zh": "有下界的量子哈密顿量：在稠密定义域上对称且具有二次型下界的哈密顿量，任意非零试探态的 Rayleigh 商（⟨x, Ĥx⟩ 的实部除以范数平方）都不低于基态能量估计；本征态上的 Rayleigh 商等于本征值，不同本征值的本征态正交；跃迁能量定义为末态与初态 Rayleigh 商之差，本征态上等于谱隙，且满足 Bohr 关系：跃迁能量等于普朗克常数乘频率，向上跃迁对应正频率。",
+    "one_liner_en": "Lower-bounded quantum Hamiltonians: for a Hamiltonian symmetric on a dense domain with a quadratic-form lower bound, the Rayleigh quotient of any nonzero trial state (real part of ⟨x, Ĥx⟩ over the squared norm) is at least the ground-energy estimate; on an eigenstate the Rayleigh quotient equals the eigenvalue, and eigenstates with distinct eigenvalues are orthogonal; transition energy is the difference of final and initial Rayleigh quotients, equals the spectral gap on eigenstates, and obeys the Bohr relation: transition energy equals Planck's constant times frequency, with positive frequency for upward transitions.",
+    "symbols": [
+      {
+        "sym": "\\hat{H}",
+        "zh": "哈密顿算符",
+        "en": "Hamiltonian operator"
+      },
+      {
+        "sym": "E_{\\mathrm{R}}[x]",
+        "zh": "Rayleigh 商",
+        "en": "Rayleigh quotient"
+      },
+      {
+        "sym": "E_{\\mathrm{gs}}",
+        "zh": "基态能量下界估计",
+        "en": "ground-energy lower-bound estimate"
+      },
+      {
+        "sym": "\\Delta E",
+        "zh": "跃迁能量（末态减初态）",
+        "en": "transition energy (final minus initial)"
+      },
+      {
+        "sym": "h",
+        "zh": "普朗克常数",
+        "en": "Planck constant"
+      },
+      {
+        "sym": "\\nu",
+        "zh": "带符号频率",
+        "en": "signed frequency"
+      },
+      {
+        "sym": "a, b",
+        "zh": "本征值",
+        "en": "eigenvalues"
+      }
+    ],
+    "assumptions_zh": [
+      "哈密顿量在稠密定义域上对称，并具有给定的二次型下界。",
+      "基态能量估计是下界，不要求被某个态取到。",
+      "频率带符号，向上跃迁取正值。",
+      "只有非零本征态才通过 Rayleigh 商给出谱线。"
+    ],
+    "assumptions_en": [
+      "The Hamiltonian is symmetric on a dense domain and has a given quadratic-form lower bound.",
+      "The ground-energy estimate is a lower bound and need not be attained by any state.",
+      "Frequencies are signed, with positive values for upward transitions.",
+      "Only nonzero eigenstates yield spectral lines through their Rayleigh quotients."
+    ],
+    "limitations_zh": [
+      "仅假设二次型下界，不提供本质自伴性或完备谱分解。",
+      "基态能量不必被取到，变分界可能不是紧的。",
+      "跃迁能量只对非零本征态精确等于谱隙。"
+    ],
+    "limitations_en": [
+      "Only a quadratic-form lower bound is assumed; essential self-adjointness or a complete spectral decomposition is not provided.",
+      "The ground energy need not be attained, so the variational bound may not be tight.",
+      "Transition energy equals the spectral gap exactly only on nonzero eigenstates."
+    ],
+    "review_questions_zh": [
+      "为什么对称性加二次型下界就能给出变分下界？若下界不被取到会怎样？",
+      "为什么不同本征值的本征态必然正交？Rayleigh 商在本征态上为什么等于本征值？",
+      "Bohr 关系为什么给出跃迁能量等于普朗克常数乘频率？向上跃迁时频率为什么为正？"
+    ],
+    "review_questions_en": [
+      "Why do symmetry plus a quadratic-form lower bound suffice for a variational lower bound, and what happens if the bound is not attained?",
+      "Why must eigenstates with distinct eigenvalues be orthogonal, and why does the Rayleigh quotient equal the eigenvalue on an eigenstate?",
+      "Why does the Bohr relation give transition energy equal to Planck's constant times frequency, and why is the frequency positive for an upward transition?"
+    ]
+  },
+  "CORE-QUANT-13": {
+    "one_liner_zh": "在具体模型上实现有下界的对称哈密顿量：有限矩阵、单位能级间距的谐振子与氢原子壳层，并给出跃迁能隙与玻尔频率的关系。",
+    "one_liner_en": "Concrete realizations of lower-bounded symmetric Hamiltonians—finite matrices, the unit-spacing harmonic oscillator and hydrogenic shells—together with the gap–frequency relation.",
+    "symbols": [
+      {
+        "sym": "E_{0}",
+        "zh": "基态能量（单位能级间距）",
+        "en": "ground energy (unit level spacing)"
+      },
+      {
+        "sym": "\\Delta E",
+        "zh": "跃迁能隙",
+        "en": "transition energy gap"
+      },
+      {
+        "sym": "h",
+        "zh": "普朗克常数",
+        "en": "Planck constant"
+      },
+      {
+        "sym": "\\nu",
+        "zh": "玻尔跃迁频率",
+        "en": "Bohr transition frequency"
+      },
+      {
+        "sym": "n",
+        "zh": "谐振子能级序号",
+        "en": "oscillator level index"
+      },
+      {
+        "sym": "E_{n}",
+        "zh": "第 n 个氢原子壳层能量",
+        "en": "hydrogenic shell energy at index n"
+      }
+    ],
+    "assumptions_zh": [
+      "对称算符作用在稠密定义域上，归一化态上的二次型有下界。",
+      "谐振子能级间距取为单位能量量子，基态为半个量子。",
+      "氢原子壳层模型每个主壳层只保留一个能级坐标，不含磁简并与连续态。",
+      "跃迁能隙定义为末态与初态瑞利商之差，玻尔频率为能隙除以普朗克常数。"
+    ],
+    "assumptions_en": [
+      "Symmetric operators act on dense domains and the quadratic form is bounded below on normalized states.",
+      "The oscillator level spacing is one energy quantum and the ground energy is half a quantum.",
+      "The hydrogenic shell model keeps one energy coordinate per principal shell, without magnetic degeneracy or continuum states.",
+      "The transition gap is the difference of final and initial Rayleigh quotients, and the Bohr frequency is the gap over the Planck constant."
+    ],
+    "limitations_zh": [
+      "有限矩阵模型只覆盖有限维空间，不涉及连续谱。",
+      "壳层模型不含角动量简并、精细结构或连续谱。",
+      "有界演化下瑞利商不变，因而不会产生非零玻尔频率。"
+    ],
+    "limitations_en": [
+      "The finite-matrix model covers only finite-dimensional spaces and not the continuous spectrum.",
+      "The shell model omits angular-momentum degeneracy, fine structure and the continuum.",
+      "A bounded realization preserves the Rayleigh quotient along its orbit and therefore produces no nonzero Bohr frequency."
+    ],
+    "review_questions_zh": [
+      "为什么单位能级间距的谐振子基态能量是 1/2 而不是 0？",
+      "跃迁能隙与玻尔频率之间的量纲关系是什么？",
+      "氢原子壳层模型中相邻主量子数能级的频率是否与里德伯公式一致？"
+    ],
+    "review_questions_en": [
+      "Why is the ground energy of the unit-spacing oscillator 1/2 rather than 0?",
+      "What is the dimensional relation between the transition gap and the Bohr frequency?",
+      "In the hydrogenic shell model, are the frequencies between adjacent principal levels consistent with the Rydberg formula?"
+    ]
+  },
+  "CORE-QUANT-14": {
+    "one_liner_zh": "当相对界斜率小于 1 时，对称算符加上相对有界对称扰动仍保持图闭性，并在阈值 b/(1−a) 之外保持两个虚轴位移的满射性。",
+    "one_liner_en": "For relative-bound slope below one, adding a relatively bounded symmetric perturbation preserves graph closedness and keeps both imaginary shifts surjective beyond the threshold b/(1 − a).",
+    "symbols": [
+      {
+        "sym": "a",
+        "zh": "相对界斜率",
+        "en": "relative bound slope"
+      },
+      {
+        "sym": "b",
+        "zh": "相对界截距",
+        "en": "relative bound intercept"
+      },
+      {
+        "sym": "A",
+        "zh": "未扰动对称算符",
+        "en": "unperturbed symmetric operator"
+      },
+      {
+        "sym": "B",
+        "zh": "相对有界扰动算符",
+        "en": "relatively bounded perturbation"
+      },
+      {
+        "sym": "\\mu",
+        "zh": "虚轴位移大小",
+        "en": "imaginary shift magnitude"
+      },
+      {
+        "sym": "z",
+        "zh": "复位移参数",
+        "en": "complex shift parameter"
+      }
+    ],
+    "assumptions_zh": [
+      "扰动在未扰动算符的定义域上给出相对估计，斜率 a 在 [0,1) 内，截距 b 非负。",
+      "对称算符作用在复希尔伯特空间的稠密定义域上。",
+      "仅在 A 于 ±iμ 处两个位移满射的前提下传递满射性，不在此处判定自伴性。"
+    ],
+    "assumptions_en": [
+      "The perturbation satisfies a relative estimate on the unperturbed domain, with slope a in [0,1) and nonnegative intercept b.",
+      "Symmetric operators act on dense domains in a complex Hilbert space.",
+      "Surjectivity is transferred only when both shifts of A at ±iμ are surjective; self-adjointness is not established here."
+    ],
+    "limitations_zh": [
+      "结果不识别伴随算符的定义域，也不单独推出自伴性。",
+      "斜率等于 1 时反向图估计失去正的分母，论证失效。",
+      "位移范数恒等式只用到对称性，不依赖相对界。"
+    ],
+    "limitations_en": [
+      "The results do not identify adjoint domains or establish self-adjointness on their own.",
+      "At slope one the reverse graph estimate loses its positive denominator and the argument fails.",
+      "The shift norm identity uses symmetry alone and does not depend on the relative bound."
+    ],
+    "review_questions_zh": [
+      "相对界条件中为什么要求斜率严格小于 1，等于 1 时反向图估计会失去什么？",
+      "阈值 b/(1−a) 的物理含义是什么，为什么位移必须超过它？",
+      "Kato–Rellich 判据为何需要同时检验 +iμ 与 −iμ 两个位移？"
+    ],
+    "review_questions_en": [
+      "Why must the relative-bound slope be strictly below one, and what does the reverse graph estimate lose at slope one?",
+      "What is the physical meaning of the threshold b/(1 − a), and why must the shift exceed it?",
+      "Why does the Kato–Rellich criterion need to test both shifts +iμ and −iμ?"
+    ]
+  },
+  "CORE-QUANT-15": {
+    "one_liner_zh": "给出能隙与光谱观测量的关系：自旋–轨道朗德间隔、多极修正的径向缩放、跃迁功率以及闭合跃迁回路的频率相加为零。",
+    "one_liner_en": "Energy gaps and spectroscopic observables: the spin–orbit Landé interval, radial scaling of multipole corrections, transition power, and the zero-sum frequency of a closed transition loop.",
+    "symbols": [
+      {
+        "sym": "A",
+        "zh": "自旋–轨道耦合常数",
+        "en": "spin–orbit coupling constant"
+      },
+      {
+        "sym": "u",
+        "zh": "上能级角动量量子数",
+        "en": "upper-level angular momentum quantum number"
+      },
+      {
+        "sym": "l",
+        "zh": "下能级角动量量子数",
+        "en": "lower-level angular momentum quantum number"
+      },
+      {
+        "sym": "h",
+        "zh": "普朗克常数",
+        "en": "Planck constant"
+      },
+      {
+        "sym": "\\nu",
+        "zh": "玻尔跃迁频率",
+        "en": "Bohr transition frequency"
+      },
+      {
+        "sym": "\\frac{r}{R}",
+        "zh": "多极修正的径向比",
+        "en": "radial ratio of the multipole correction"
+      },
+      {
+        "sym": "P",
+        "zh": "跃迁功率",
+        "en": "transition power"
+      }
+    ],
+    "assumptions_zh": [
+      "跃迁能隙取末态与初态瑞利商之差，玻尔频率为能隙除以普朗克常数。",
+      "朗德间隔只针对自旋–轨道相邻能级 u = l + 2。",
+      "多极修正的强度逐级按径向比缩放，径向长度采用一致单位。",
+      "Kramers 简并下时间反演伙伴正交，平方重叠耦合为零。"
+    ],
+    "assumptions_en": [
+      "The transition gap is the difference of final and initial Rayleigh quotients, and the Bohr frequency is the gap over the Planck constant.",
+      "The Landé interval applies only to adjacent spin–orbit levels u = l + 2.",
+      "Successive multipole corrections scale by the radial ratio, with radial lengths in consistent units.",
+      "Under Kramers degeneracy the time-reversal partner is orthogonal, so the squared-overlap coupling vanishes."
+    ],
+    "limitations_zh": [
+      "只给出频率、功率与选择定则的恒等式，不计算具体原子的精细结构常数。",
+      "选择定则依赖对称性与耦合张量的张量分量，不覆盖非微扰强场。",
+      "转子暗跃迁仅排除相邻分支之外的强度正比耦合。"
+    ],
+    "limitations_en": [
+      "Only frequency, power and selection-rule identities are given; no atom-specific fine-structure constant is computed.",
+      "Selection rules rely on symmetry and tensor components of the coupling and do not cover nonperturbative strong fields.",
+      "The dark-rotor statement excludes only strength-proportional coupling outside adjacent branches."
+    ],
+    "review_questions_zh": [
+      "朗德间隔公式中 u/2 来自哪里，为什么相邻自旋–轨道能级差正比于 u？",
+      "跃迁功率的符号如何区分吸收与受激发射，向下跃迁时能隙的符号是什么？",
+      "闭合三跃迁的频率和为零说明了什么组合原理？"
+    ],
+    "review_questions_en": [
+      "Where does u/2 come from in the Landé interval formula, and why is the adjacent spin–orbit splitting proportional to u?",
+      "How does the sign of the transition power distinguish absorption from stimulated emission, and what is the sign of the gap for a downward transition?",
+      "What combination principle is expressed by the zero frequency sum of a closed three-transition loop?"
+    ]
+  },
+  "CORE-QUANT-16": {
+    "one_liner_zh": "把离散谱与有限微扰的具体模型实例化：等距谐振子、两能级谱、Pauli–Zeeman 下能级、Fock 轨道矩阵、投影试验空间与简并微扰分支。",
+    "one_liner_en": "Concrete discrete-spectrum and finite-perturbation models are realized: the equally spaced oscillator, two-level spectra, the Pauli–Zeeman lower level, Fock orbital matrices, projected trial spaces and degenerate perturbation branches.",
+    "symbols": [
+      {
+        "sym": "\\hbar",
+        "zh": "约化普朗克常数",
+        "en": "reduced Planck constant"
+      },
+      {
+        "sym": "\\omega",
+        "zh": "角频率",
+        "en": "angular frequency"
+      },
+      {
+        "sym": "j",
+        "zh": "谐振子能级序号",
+        "en": "oscillator level index"
+      },
+      {
+        "sym": "A",
+        "zh": "两能级哈密顿矩阵",
+        "en": "two-level Hamiltonian matrix"
+      },
+      {
+        "sym": "r",
+        "zh": "两能级能量尺度",
+        "en": "two-level energy scale"
+      },
+      {
+        "sym": "F_{\\mathbb{C}}",
+        "zh": "复化后的 Fock 矩阵",
+        "en": "complexified Fock matrix"
+      },
+      {
+        "sym": "E_0",
+        "zh": "基态能（下界）",
+        "en": "ground energy (lower bound)"
+      }
+    ],
+    "assumptions_zh": [
+      "谐振子能级按约化普朗克常数乘角频率等距排列，基态为半个量子。",
+      "两能级哈密顿量迹为零、行列式为负 r 平方，从而本征值为正负 r。",
+      "Fock 矩阵来自占据与虚轨道两部分的实对称收缩，复嵌入后保持本征值。",
+      "投影试验空间的基态能不低于全空间基态能，激发能相对于下界非负。"
+    ],
+    "assumptions_en": [
+      "The oscillator ladder is equally spaced by reduced Planck constant times angular frequency, with half a quantum at the ground level.",
+      "The two-level Hamiltonian has zero trace and determinant minus r squared, so its eigenvalues are plus and minus r.",
+      "The Fock matrix comes from the real symmetric contraction of occupied and virtual orbitals and keeps its eigenvalues under complexification.",
+      "The ground energy of a projected trial space is not below the full-space ground energy, and excitation energy above the lower bound is nonnegative."
+    ],
+    "limitations_zh": [
+      "不处理连续谱或无限维算符的谱分解。",
+      "简并微扰分支只给出零耦合附近的本征分支存在性。",
+      "Fock 轨道模型采用有限基组，不含电子关联。"
+    ],
+    "limitations_en": [
+      "Continuous spectra and spectral decompositions of infinite-dimensional operators are not treated.",
+      "Degenerate perturbation branches only give existence of eigenbranches near zero coupling.",
+      "The Fock orbital model uses a finite basis and omits electron correlation."
+    ],
+    "review_questions_zh": [
+      "为什么谐振子基态能量是半个量子而不是零？",
+      "迹和行列式如何确定两能级哈密顿量的两个本征值？",
+      "投影试验空间的基态能为什么不会低于全空间基态能？"
+    ],
+    "review_questions_en": [
+      "Why is the oscillator ground energy half a quantum rather than zero?",
+      "How do trace and determinant fix the two eigenvalues of a two-level Hamiltonian?",
+      "Why can the ground energy of a projected trial space not fall below the full-space ground energy?"
+    ]
+  },
+  "CORE-QUANT-17": {
+    "one_liner_zh": "在相对有界扰动下证明自伴性保持：Kato–Rellich 给出扰动自伴且伴随定义域不变，形式下界下降至 c 减阈值，并给出低于基态能时位移算符的双射性。",
+    "one_liner_en": "Self-adjointness is preserved under relatively bounded perturbations: Kato–Rellich gives self-adjointness with unchanged adjoint domain, the quadratic-form lower bound drops to c minus a threshold, and shifts are bijective below the ground energy.",
+    "symbols": [
+      {
+        "sym": "A",
+        "zh": "未扰动自伴算符",
+        "en": "unperturbed self-adjoint operator"
+      },
+      {
+        "sym": "B",
+        "zh": "相对有界扰动",
+        "en": "relatively bounded perturbation"
+      },
+      {
+        "sym": "a",
+        "zh": "相对界斜率",
+        "en": "relative bound slope"
+      },
+      {
+        "sym": "b",
+        "zh": "相对界截距",
+        "en": "relative bound intercept"
+      },
+      {
+        "sym": "c",
+        "zh": "参考算符的二次型下界",
+        "en": "quadratic-form lower bound of the reference operator"
+      },
+      {
+        "sym": "\\mu",
+        "zh": "虚轴位移大小",
+        "en": "imaginary shift magnitude"
+      },
+      {
+        "sym": "E_0",
+        "zh": "基态能（下界）",
+        "en": "ground energy (lower bound)"
+      },
+      {
+        "sym": "\\operatorname{dom}",
+        "zh": "算符定义域",
+        "en": "operator domain"
+      }
+    ],
+    "assumptions_zh": [
+      "参考算符在稠密定义域上对称且自伴，二次型有下界 c。",
+      "扰动相对参考算符有界，斜率 a 在 [0,1) 内，截距 b 非负。",
+      "虚轴位移判据要求 μ 非零，位移满射性在 ±iμ 成对检验。"
+    ],
+    "assumptions_en": [
+      "The reference operator is symmetric and self-adjoint on a dense domain, with quadratic-form lower bound c.",
+      "The perturbation is relatively bounded by the reference operator, with slope a in [0,1) and nonnegative intercept b.",
+      "The imaginary-shift criterion requires nonzero mu and tests surjectivity at ±iμ in pairs."
+    ],
+    "limitations_zh": [
+      "只处理相对有界对称扰动，不覆盖奇异扰动或形式非对称扰动。",
+      "形式下界下降量为 max(b/(1−a), a|c| + b)，不声称最优。",
+      "实位移双射性只对严格低于下界的实位移成立。"
+    ],
+    "limitations_en": [
+      "Only relatively bounded symmetric perturbations are treated, not singular or formally non-symmetric perturbations.",
+      "The quadratic-form lower-bound drop is max(b/(1-a), a|c| + b), and optimality is not claimed.",
+      "Bijectivity of real shifts holds only for real shifts strictly below the lower bound."
+    ],
+    "review_questions_zh": [
+      "为什么自伴算符在 ±iμ 两个位移都满射就足以判定自伴？",
+      "Kato–Rellich 形式下界为什么减去 max(b/(1−a), a|c| + b)？",
+      "低于基态能时位移算符为何处处双射？"
+    ],
+    "review_questions_en": [
+      "Why does surjectivity of both ±iμ shifts suffice to conclude self-adjointness?",
+      "Why does the Kato–Rellich quadratic-form lower bound subtract max(b/(1-a), a|c| + b)?",
+      "Why is the shift operator everywhere bijective below the ground energy?"
+    ]
+  },
   "CORE-SPEC-01": {
     "one_liner_zh": "给出量纲一致的光谱基本关系：光子能量由普朗克常数与频率或波长给出，角频率与光谱频率按循环数换算，并涵盖刚性转子、谐振子零点能与热—光能量尺度之比。",
     "one_liner_en": "A dimensionally consistent set of spectroscopic relations gives photon energy from Planck's constant and frequency or wavelength, converts angular frequency to spectral frequency per cycle, and covers rigid rotors, oscillator zero-point energy and the thermal-to-photon energy ratio.",
@@ -3933,6 +7051,74 @@
       "In the dipole forbiddenness criterion (sum over group elements of final character times trace of inverse element times initial character of inverse element equals zero), is the trace of the inverse element the polar-vector character, and is the test sufficient rather than necessary?",
       "Is the zero character inner product criterion consistent with no coupling between inequivalent irreps, and can equivalent representations couple?",
       "Parity can forbid some matrix elements but cannot guarantee nonzero intensity; what does this limitation mean for Laporte's rule in centrosymmetric molecules?"
+    ]
+  },
+  "CORE-SPEC-03": {
+    "one_liner_zh": "用群特征构造对称适配轨道投影算符，证明其幂等、不同不可约表示正交、哈密顿量在对称块间无耦合，并给出宇称选择定则。",
+    "one_liner_en": "Group characters build the symmetry-adapted orbital projector, which is idempotent, orthogonal across inequivalent irreducibles, leaves no inter-block Hamiltonian coupling, and yields parity selection rules.",
+    "symbols": [
+      {
+        "sym": "P_{\\alpha}",
+        "zh": "对称适配轨道投影算符（SALC 投影）",
+        "en": "symmetry-adapted orbital projector (SALC projector)"
+      },
+      {
+        "sym": "w_{\\alpha}(g)",
+        "zh": "群元 g 的投影权重",
+        "en": "projector weight of group element g"
+      },
+      {
+        "sym": "\\chi_{\\alpha}",
+        "zh": "不可约表示 α 的特征标",
+        "en": "character of irreducible representation alpha"
+      },
+      {
+        "sym": "\\rho",
+        "zh": "轨道表示",
+        "en": "orbital representation"
+      },
+      {
+        "sym": "H",
+        "zh": "对称哈密顿量",
+        "en": "symmetry-invariant Hamiltonian"
+      },
+      {
+        "sym": "T",
+        "zh": "偶极型跃迁算符",
+        "en": "dipole-type transition operator"
+      }
+    ],
+    "assumptions_zh": [
+      "有限群在有限维复轨道空间上的表示，群阶在复数中可逆。",
+      "哈密顿量与群作用对易，跃迁偶极矩取宇称奇算符。",
+      "内积在群作用下不变，从而不同对称块的耦合矩阵元为零。",
+      "普朗克定律用任意相干单位表示，频率与波数通过光速换算。"
+    ],
+    "assumptions_en": [
+      "A finite group is represented on a finite-dimensional complex orbital space, with group order invertible in the complex numbers.",
+      "The Hamiltonian commutes with the group action and the transition dipole is parity-odd.",
+      "The inner product is invariant under the group action, so coupling matrix elements between distinct symmetry blocks vanish.",
+      "Planck's law is written in arbitrary coherent units, with frequency and wavenumber related by the speed of light."
+    ],
+    "limitations_zh": [
+      "不处理自旋–轨道耦合引起的双群表示或非对称哈密顿量。",
+      "宇称选择定则只排除同宇称间的偶极跃迁，不给出强度绝对值。",
+      "只给出表示论与量纲层面的关系，不含具体基组积分。"
+    ],
+    "limitations_en": [
+      "Double-group representations from spin–orbit coupling and non-symmetric Hamiltonians are not treated.",
+      "The parity selection rule only excludes same-parity dipole transitions and gives no absolute intensity.",
+      "Only representation-theoretic and dimensional relations are given, without basis-set integrals."
+    ],
+    "review_questions_zh": [
+      "为什么投影算符的权重包含表示维数除以群阶？",
+      "两个不等价不可约表示为何正交，这对哈密顿量分块有何含义？",
+      "拉波特定则中为什么同宇称态之间的偶极跃迁矩阵元为零？"
+    ],
+    "review_questions_en": [
+      "Why does the projector weight contain the representation dimension divided by the group order?",
+      "Why are two inequivalent irreducible representations orthogonal, and what does that imply for Hamiltonian block structure?",
+      "Why does the Laporte rule force the dipole matrix element between same-parity states to vanish?"
     ]
   },
   "CORE-STATMECH-01": {
@@ -4267,6 +7453,429 @@
       "Why does a linear stability bound rule out collapse of a subadditive extensive quantity?",
       "Which occupancy states do the terms 1, 2e^μ and e^{2μ−J} of the dimer partition function represent?",
       "How do the upper and lower bounds on the free-energy density sandwich the thermodynamic limit?"
+    ]
+  },
+  "CORE-STATMECH-06": {
+    "one_liner_zh": "在平均场自洽方程中由外场选出唯一全局极小，并在有限方形格子上用 Peierls 轮廓注入估计给出低温下的均匀正磁化下界。",
+    "one_liner_en": "The external field selects a unique global minimum of the mean-field free energy, and Peierls contour injection gives a uniform positive magnetization bound in finite square boxes at low temperature.",
+    "symbols": [
+      {
+        "sym": "\\beta",
+        "zh": "逆温度参数（1/(kT)）",
+        "en": "inverse temperature parameter (1/(kT))"
+      },
+      {
+        "sym": "J",
+        "zh": "铁磁交换能（每键）",
+        "en": "ferromagnetic exchange energy per bond"
+      },
+      {
+        "sym": "K",
+        "zh": "平均场耦合参数",
+        "en": "mean-field coupling parameter"
+      },
+      {
+        "sym": "h",
+        "zh": "外磁场参数",
+        "en": "external field parameter"
+      },
+      {
+        "sym": "m",
+        "zh": "平均场磁化强度",
+        "en": "mean-field magnetization"
+      },
+      {
+        "sym": "x",
+        "zh": "轮廓周长超出量（周长 n+4）",
+        "en": "perimeter offset (perimeter n+4)"
+      },
+      {
+        "sym": "\\beta J",
+        "zh": "无量纲耦合",
+        "en": "dimensionless coupling"
+      }
+    ],
+    "assumptions_zh": [
+      "平均场磁化满足自洽方程 m = tanh(β(K m + h))，临界点由 βK = 1 划分。",
+      "Peierls 估计针对带加号外边界的有限方形格子。",
+      "轮廓族需显式满足周长等于切口键数、计数上界 (n+4)3 的 n+4 次方与覆盖假设。",
+      "低温条件为 3 exp(−2βJ) < 1/4，此时 1 − 2 倍周长尾项之和为正。"
+    ],
+    "assumptions_en": [
+      "The mean-field magnetization satisfies m = tanh(beta (K m + h)), with criticality at beta K = 1.",
+      "Peierls estimates apply to finite square boxes with a plus exterior boundary.",
+      "The contour family must satisfy the perimeter-equals-cut-size, the count bound (n+4) 3^(n+4), and the cover hypotheses.",
+      "The cold condition is 3 exp(-2 beta J) < 1/4, which makes 1 minus twice the perimeter tail positive."
+    ],
+    "limitations_zh": [
+      "任意方格的轮廓提取未在此构造，需作为假设提供轮廓族。",
+      "仅给出 L = 1 的轮廓族存在性见证，不覆盖大盒子的完整几何证明。",
+      "一维链的零场自发磁化在正温度下为零，不出现有限温相变。"
+    ],
+    "limitations_en": [
+      "Contour extraction for arbitrary boxes is not constructed here; the contour family is supplied as a hypothesis.",
+      "Only a witness contour family for L = 1 is supplied, not a full geometric proof for large boxes.",
+      "The one-dimensional chain has zero spontaneous magnetization at positive temperature and no finite-temperature phase transition."
+    ],
+    "review_questions_zh": [
+      "平均场自洽方程在 h 非零时为什么有唯一全局极小值，且与 h 同号？",
+      "Peierls 注入估计中能量差为什么等于 2J 乘切口键数？",
+      "低温条件 3 exp(−2βJ) < 1/4 对应怎样的 βJ 阈值，与 log 12 / 2 的关系是什么？"
+    ],
+    "review_questions_en": [
+      "Why does the mean-field self-consistency equation have a unique global minimum for nonzero h, with the same sign as h?",
+      "Why does the energy drop in the Peierls injection estimate equal 2J times the number of cut bonds?",
+      "What beta J threshold does the cold condition 3 exp(-2 beta J) < 1/4 correspond to, and how does it relate to log 12 / 2?"
+    ]
+  },
+  "CORE-STATMECH-07": {
+    "one_liner_zh": "对开放端有限程晶格气体证明 Ruelle 稳定性、对数配分函数的表面修正有界，并由此得到无限体积约化压强与单位格点巨势的存在性、单调性与凸性。",
+    "one_liner_en": "For an open-end finite-range lattice gas, Ruelle stability and a bounded surface correction of the log partition function yield existence, monotonicity and convexity of the infinite-volume reduced pressure and grand potential per site.",
+    "symbols": [
+      {
+        "sym": "\\varphi(d)",
+        "zh": "距离 d 处的对势能",
+        "en": "pair potential at distance d"
+      },
+      {
+        "sym": "R",
+        "zh": "相互作用最大程长",
+        "en": "maximum interaction range"
+      },
+      {
+        "sym": "B",
+        "zh": "Ruelle 常数（键能绝对值之和）",
+        "en": "Ruelle constant (sum of absolute bond energies)"
+      },
+      {
+        "sym": "n_i",
+        "zh": "格点 i 的占据数（0 或 1）",
+        "en": "occupation of site i (0 or 1)"
+      },
+      {
+        "sym": "\\beta",
+        "zh": "逆温度",
+        "en": "inverse temperature"
+      },
+      {
+        "sym": "\\mu",
+        "zh": "化学势",
+        "en": "chemical potential"
+      },
+      {
+        "sym": "Z_{n}",
+        "zh": "有限体积巨配分函数",
+        "en": "finite-volume grand partition function"
+      },
+      {
+        "sym": "p",
+        "zh": "无限体积约化压强",
+        "en": "infinite-volume reduced pressure"
+      }
+    ],
+    "assumptions_zh": [
+      "对势平移不变、具有有限截断 R 且键能有统一界 M。",
+      "采用开放链边界，占据数取 0 或 1，能量按每对键在左端点计数一次。",
+      "化学势与对势以 RT 约化，约化压强与单位格点巨势在正逆温度下取极限。"
+    ],
+    "assumptions_en": [
+      "The pair potential is translation-invariant, has a hard cutoff R and a uniform bond-energy bound M.",
+      "Boundaries are open, occupations are 0 or 1, and each pair bond is counted once at its left endpoint.",
+      "Chemical potential and pair energies are reduced by RT; the reduced pressure and grand potential per site are taken in the positive-inverse-temperature limit."
+    ],
+    "limitations_zh": [
+      "不涉及长程相互作用或周期边界条件。",
+      "压强单调性与凸性只对化学势给出，不含相变点存在性。",
+      "巨势极限只覆盖有限体积密度收敛，不构造无限体积吉布斯测度。"
+    ],
+    "limitations_en": [
+      "Long-range interactions and periodic boundary conditions are not covered.",
+      "Monotonicity and convexity of the pressure are given only in the chemical potential and do not establish a phase transition.",
+      "The grand-potential limit covers only finite-volume density convergence and does not construct an infinite-volume Gibbs measure."
+    ],
+    "review_questions_zh": [
+      "Ruelle 稳定性界 −Bn 如何由对势绝对值的和给出？",
+      "为什么对数配分函数的表面修正上界是 βRB？",
+      "约化压强对化学势单调且凸，这对应巨势的什么热力学性质？"
+    ],
+    "review_questions_en": [
+      "How does the Ruelle stability bound -Bn follow from the sum of absolute pair-potential values?",
+      "Why is the surface-correction bound of the log partition function beta R B?",
+      "What thermodynamic property of the grand potential corresponds to the reduced pressure being monotone and convex in the chemical potential?"
+    ]
+  },
+  "CORE-STATMECH-08": {
+    "one_liner_zh": "把平均场交换能、配位数与玻尔兹曼常数组合成有量纲的居里温度，并证明临界热能等于 zJ、控制参数 βzJ 等于居里温度比。",
+    "one_liner_en": "Mean-field exchange energy, coordination number and Boltzmann constant combine into a dimensioned Curie temperature; the critical thermal energy equals zJ and the control parameter beta zJ equals the Curie temperature ratio.",
+    "symbols": [
+      {
+        "sym": "J",
+        "zh": "每键交换能",
+        "en": "exchange energy per bond"
+      },
+      {
+        "sym": "z",
+        "zh": "单个自旋的配位数",
+        "en": "coordination number of one spin"
+      },
+      {
+        "sym": "k_{\\mathrm{B}}",
+        "zh": "玻尔兹曼常数",
+        "en": "Boltzmann constant"
+      },
+      {
+        "sym": "T_{\\mathrm{c}}",
+        "zh": "居里温度",
+        "en": "Curie temperature"
+      },
+      {
+        "sym": "T",
+        "zh": "热力学温度",
+        "en": "thermodynamic temperature"
+      },
+      {
+        "sym": "\\beta",
+        "zh": "逆温度参数",
+        "en": "inverse temperature parameter"
+      }
+    ],
+    "assumptions_zh": [
+      "交换能以每条键计，配位数统计单个自旋的近邻数。",
+      "居里点取平均场标度 Tc = zJ/kB，其中 J 为正、z 为正整数。",
+      "约化交换能使用每个粒子的热能 kB T 作为标度。"
+    ],
+    "assumptions_en": [
+      "The exchange energy is counted per bond, and the coordination number counts the neighbours of one spin.",
+      "The Curie point uses the mean-field scale Tc = zJ/kB, with positive J and positive integer z.",
+      "The reduced exchange energy uses the per-particle thermal energy kB T as its scale."
+    ],
+    "limitations_zh": [
+      "只给出居里温度与约化耦合的量纲关系，不推导平均场方程的解。",
+      "不包含涨落、晶格几何各向异性或配位数随温度的变化。"
+    ],
+    "limitations_en": [
+      "Only dimensional relations for the Curie temperature and reduced coupling are given; the mean-field equation is not solved.",
+      "Fluctuations, lattice-geometry anisotropy and temperature-dependent coordination are omitted."
+    ],
+    "review_questions_zh": [
+      "为什么临界点处热能 kB 乘 Tc 等于 zJ 而不是 J？",
+      "把 J、kB、T 换到另一套相干单位后 βJ 为什么保持不变？",
+      "控制参数 βzJ = Tc/T 在 T 大于 Tc 与 T 小于 Tc 时分别意味着什么？"
+    ],
+    "review_questions_en": [
+      "Why does the critical thermal energy kB times Tc equal zJ rather than J?",
+      "Why is beta J unchanged when J, kB and T are expressed in another coherent unit system?",
+      "What do the control parameter beta zJ = Tc/T regimes T > Tc and T < Tc signify?"
+    ]
+  },
+  "CORE-STATMECH-09": {
+    "one_liner_zh": "综合相自由能与系综结果：自由能超出参考值含机械功，非零能量涨落迫使正等压热容，单能量壳层热容为零，并统一平均场与 Ising 的临界温度判据。",
+    "one_liner_en": "Phase free energy and ensemble results are combined: the excess over a reference includes mechanical work, nonzero energy fluctuations force positive isobaric capacity, a single energy shell has zero capacity, and the mean-field and Ising critical-temperature criteria agree.",
+    "symbols": [
+      {
+        "sym": "g",
+        "zh": "摩尔吉布斯能",
+        "en": "molar Gibbs energy"
+      },
+      {
+        "sym": "f",
+        "zh": "摩尔亥姆霍兹能",
+        "en": "molar Helmholtz energy"
+      },
+      {
+        "sym": "P",
+        "zh": "绝对压强",
+        "en": "absolute pressure"
+      },
+      {
+        "sym": "V_{\\mathrm{m}}",
+        "zh": "摩尔体积",
+        "en": "molar volume"
+      },
+      {
+        "sym": "C_P",
+        "zh": "等压摩尔热容",
+        "en": "isobaric molar heat capacity"
+      },
+      {
+        "sym": "C_V",
+        "zh": "等容摩尔热容",
+        "en": "isochoric molar heat capacity"
+      },
+      {
+        "sym": "\\operatorname{Var}(E)",
+        "zh": "能量方差",
+        "en": "energy variance"
+      },
+      {
+        "sym": "T_{\\mathrm{c}}",
+        "zh": "临界温度",
+        "en": "critical temperature"
+      }
+    ],
+    "assumptions_zh": [
+      "相的自由能与机械功读数采用同一均匀相的摩尔量，并与正则系综一一对应。",
+      "涨落–响应关系使用等容热容与能量方差的恒等式。",
+      "单壳层条件化把微观样本限制在固定能量面上。",
+      "平均场交换能按每键计，配位数 z 与 Ising 耦合 zJ 对应。"
+    ],
+    "assumptions_en": [
+      "Phase free energy and mechanical-work readings use molar quantities of one homogeneous phase and correspond one-to-one with a canonical ensemble state.",
+      "The fluctuation–response relation uses the identity between isochoric heat capacity and energy variance.",
+      "Single-shell conditioning restricts the microscopic sample to a fixed energy surface.",
+      "The mean-field exchange energy is per bond, and the coordination number z matches the Ising coupling zJ."
+    ],
+    "limitations_zh": [
+      "只覆盖局部稳定性与单一能量壳层，不处理多壳层混合。",
+      "非零热容的结论依赖 Ornstein–Uhlenbeck 方差为正的显式前提。",
+      "Peierls 轮廓层与长程序只适用于低温条件。"
+    ],
+    "limitations_en": [
+      "Only local stability and a single energy shell are covered; multi-shell mixing is not treated.",
+      "The positive-capacity conclusion relies on the explicit premise that the Ornstein–Uhlenbeck variance is positive.",
+      "Peierls contour layers and long-range order apply only in the cold regime."
+    ],
+    "review_questions_zh": [
+      "为什么单能量壳层上的热容恰好为零？",
+      "非零能量方差如何通过涨落–响应关系推出正等压热容？",
+      "平均场判据与 Ising 居里温度比较为何在交换能按 zJ 计入时等价？"
+    ],
+    "review_questions_en": [
+      "Why is the heat capacity exactly zero on a single energy shell?",
+      "How does nonzero energy variance yield positive isobaric heat capacity through the fluctuation–response relation?",
+      "Why do the mean-field criterion and the Ising Curie-temperature comparison agree when the exchange energy is counted as zJ?"
+    ]
+  },
+  "CORE-STATMECH-10": {
+    "one_liner_zh": "在有限方形格子上建立填充负自旋团簇与对偶格点的对应：模二切口、偶度条件、离散分部求和恢复切口，证明填充团簇的切口无真欧拉子轮廓。",
+    "one_liner_en": "Filled minus-spin clusters on a finite square grid are tied to dual corners: mod-two cuts, even-degree conditions and discrete summation by parts recover the cut, and a filled cluster has no proper Eulerian subcontour.",
+    "symbols": [
+      {
+        "sym": "A",
+        "zh": "轮廓内部格点集合",
+        "en": "set of contour-interior sites"
+      },
+      {
+        "sym": "\\mathrm{cut}(A)",
+        "zh": "内部 A 的切口键集合",
+        "en": "bond cut of interior A"
+      },
+      {
+        "sym": "\\mathrm{restore}(B)",
+        "zh": "由模二边界恢复的格点集合",
+        "en": "site set recovered from a mod-two boundary"
+      },
+      {
+        "sym": "\\mathrm{Eulerian}(B)",
+        "zh": "欧拉条件（每顶点偶度）",
+        "en": "Eulerian condition (even degree at every corner)"
+      },
+      {
+        "sym": "\\mathrm{cols}(A),\\ \\mathrm{rows}(A)",
+        "zh": "占据列数与行数",
+        "en": "number of occupied columns and rows"
+      },
+      {
+        "sym": "L",
+        "zh": "方格边长",
+        "en": "square side length"
+      }
+    ],
+    "assumptions_zh": [
+      "方格坐标第一分量向东、第二分量向北；flag 为 false 的键横跨垂直对偶边。",
+      "外部区域为单个外加号顶点，所有外边界键计入切口。",
+      "对偶格点度数为 0、2 或 4，模二边界在每条线上求和得到离散分部求和。"
+    ],
+    "assumptions_en": [
+      "The first grid coordinate increases eastward and the second northward; a bond with flag false crosses a vertical dual edge.",
+      "The exterior is a single plus vertex, and all exterior boundary bonds are included in the cut.",
+      "Dual corner degrees are 0, 2 or 4, and summing the mod-two boundary along each line gives discrete summation by parts."
+    ],
+    "limitations_zh": [
+      "只处理有限方形格子与模二边界，不涉及加权或非平面图。",
+      "不构造任意盒子的轮廓族，只给出填充团簇的几何性质。",
+      "不直接给出热力学极限下的磁化估计。"
+    ],
+    "limitations_en": [
+      "Only finite square grids and mod-two boundaries are treated; weighted or nonplanar graphs are not covered.",
+      "No contour family for arbitrary boxes is constructed; only geometric properties of filled clusters are given.",
+      "No magnetization estimate in the thermodynamic limit is given directly."
+    ],
+    "review_questions_zh": [
+      "为什么切口能唯一决定内部格点集合？",
+      "为什么填充团簇的切口不能包含非空真欧拉子轮廓？",
+      "模二恢复映射 restore 为什么能把所有偶度边界还原为切口？"
+    ],
+    "review_questions_en": [
+      "Why does the cut uniquely determine the interior site set?",
+      "Why can the cut of a filled cluster not contain a nonempty proper Eulerian subcontour?",
+      "Why does the mod-two restoration map restore every even-degree boundary to a cut?"
+    ]
+  },
+  "CORE-STATMECH-11": {
+    "one_liner_zh": "在任意有限方格中构造根化 Peierls 轮廓行走：沿定向边界走到首次重复边即耗尽最小切口，并用根位置与非回溯转向字给出 (n+4)3 的 n+4 次方的轮廓计数上界，从而证明低温下均匀正磁化。",
+    "one_liner_en": "A rooted Peierls contour walk in any finite square follows the oriented boundary to the first repeated edge, exhausting the minimal cut; root position and a non-backtracking turn word give the contour count bound (n+4) 3^(n+4), yielding uniform positive magnetization at low temperature.",
+    "symbols": [
+      {
+        "sym": "o",
+        "zh": "被标记的负自旋格点",
+        "en": "marked minus-spin site"
+      },
+      {
+        "sym": "n",
+        "zh": "轮廓周长超出量（周长 n+4）",
+        "en": "perimeter offset (perimeter n+4)"
+      },
+      {
+        "sym": "\\mathcal{L}(o,n)",
+        "zh": "包围 o 且周长为 n+4 的轮廓内部族",
+        "en": "family of contour interiors enclosing o with perimeter n+4"
+      },
+      {
+        "sym": "\\beta J",
+        "zh": "无量纲耦合",
+        "en": "dimensionless coupling"
+      },
+      {
+        "sym": "m(\\beta J,o)",
+        "zh": "标记格点的平均符号自旋（磁化）",
+        "en": "mean signed spin (magnetization) at the marked site"
+      },
+      {
+        "sym": "\\mathrm{term}",
+        "zh": "周长尾项",
+        "en": "perimeter tail term"
+      }
+    ],
+    "assumptions_zh": [
+      "有限方形格子采用加号外边界，格点坐标第一分量向东、第二分量向北。",
+      "轮廓族由填充的负自旋团簇给出，并满足周长、计数与覆盖假设。",
+      "低温条件为 3 exp(−2βJ) < 1/4，等价于 βJ 大于 log 12 / 2 的一个充分阈值。"
+    ],
+    "assumptions_en": [
+      "The finite square uses a plus exterior boundary, with the first coordinate eastward and the second northward.",
+      "The contour family consists of filled minus-spin clusters and satisfies the perimeter, count and cover hypotheses.",
+      "The cold condition is 3 exp(-2 beta J) < 1/4, a sufficient threshold equivalent to beta J above log 12 / 2."
+    ],
+    "limitations_zh": [
+      "只证明充分低温区的长程序，不刻画临界温度。",
+      "计数上界依赖根位置与转向字编码的单射性，不给出精确计数。",
+      "不构造连续极限或相变处的临界行为。"
+    ],
+    "limitations_en": [
+      "Only long-range order in a sufficiently cold regime is proved; the critical temperature is not characterized.",
+      "The count bound relies on injectivity of the root-position and turn-word encoding and is not an exact count.",
+      "No continuum limit or critical behaviour at the transition is constructed."
+    ],
+    "review_questions_zh": [
+      "为什么根化行走首次重复边后得到的闭合段恰好耗尽整个切口？",
+      "轮廓计数为什么是 (n+4) 乘 3 的 n+4 次方而不是指数更小的形式？",
+      "低温条件 3 exp(−2βJ) < 1/4 如何保证 1 减 2 倍周长尾项之和为正？"
+    ],
+    "review_questions_en": [
+      "Why does the closed segment obtained at the first repeated edge exhaust the entire cut?",
+      "Why is the contour count (n+4) times 3^(n+4) rather than a smaller exponential form?",
+      "How does the cold condition 3 exp(-2 beta J) < 1/4 ensure that 1 minus twice the perimeter tail is positive?"
     ]
   },
   "CORE-STRUCT-01": {
@@ -4726,6 +8335,67 @@
       "If the molecular graph is disconnected, is ignoring cross-component atom pairs still appropriate for intramolecular distance?"
     ]
   },
+  "CORE-STRUCT-09": {
+    "one_liner_zh": "把拓扑共振能定义为 π 电子能量与匹配多项式根绝对值之和的差，再乘以能量标度；对无环图该差值恒为零。",
+    "one_liner_en": "Topological resonance energy is the difference between the pi-electron energy and the sum of absolute matching-polynomial roots, multiplied by an energy scale; for acyclic graphs the difference vanishes.",
+    "symbols": [
+      {
+        "sym": "E_{\\mathrm{res}}",
+        "zh": "拓扑共振能",
+        "en": "topological resonance energy"
+      },
+      {
+        "sym": "\\mathrm{PE}(G)",
+        "zh": "图的 π 电子能量",
+        "en": "pi-electron energy of the graph"
+      },
+      {
+        "sym": "M_G",
+        "zh": "图的匹配多项式",
+        "en": "matching polynomial of the graph"
+      },
+      {
+        "sym": "\\beta",
+        "zh": "能量标度（每单位无量纲能量）",
+        "en": "energy scale per unit dimensionless energy"
+      },
+      {
+        "sym": "r",
+        "zh": "匹配多项式的根",
+        "en": "root of the matching polynomial"
+      }
+    ],
+    "assumptions_zh": [
+      "分子共轭骨架用有限简单图表示，π 电子能量由匹配多项式的根给出。",
+      "拓扑共振能以匹配多项式根的绝对值之和作为参考能量。",
+      "能量标度 β 以能量量纲给出，无量纲系数乘以 β 得到能量。"
+    ],
+    "assumptions_en": [
+      "The conjugated molecular skeleton is a finite simple graph, and the pi-electron energy is read from the matching-polynomial roots.",
+      "Topological resonance energy uses the sum of absolute matching-polynomial roots as reference energy.",
+      "The energy scale beta has energy dimension, and the dimensionless coefficient times beta gives an energy."
+    ],
+    "limitations_zh": [
+      "只给出定义与无环图退化为零的结论，不计算具体分子的数值共振能。",
+      "参考能量取根绝对值之和，不同于其他经验共振能定义。",
+      "不涉及电子关联或非简单图的加权结构。"
+    ],
+    "limitations_en": [
+      "Only the definition and the acyclic-graph vanishing are given; no numerical resonance energy for a specific molecule is computed.",
+      "The reference energy is the sum of absolute roots, different from other empirical resonance-energy definitions.",
+      "Electron correlation and weighted non-simple graphs are not covered."
+    ],
+    "review_questions_zh": [
+      "为什么拓扑共振能要减去匹配多项式根绝对值之和？",
+      "无环图的匹配多项式为何等于特征多项式，从而使共振能为零？",
+      "系数 π 电子能量减去根绝对值和可能取负值吗，这对应什么化学含义？"
+    ],
+    "review_questions_en": [
+      "Why is the sum of absolute matching-polynomial roots subtracted in topological resonance energy?",
+      "Why does the matching polynomial of an acyclic graph equal the characteristic polynomial, making the resonance energy zero?",
+      "Can the coefficient pi-electron energy minus the sum of absolute roots be negative, and what would that mean chemically?"
+    ]
+  },
   "CORE-SURF-01": {
     "one_liner_zh": "给出吸附等温线的通用覆盖度关系，包括解离吸附的平方根形式、占据与空位之比等于平衡常数乘分压，以及双组分竞争吸附的覆盖度表达式。",
     "one_liner_en": "Gives generic adsorption-isotherm coverage laws, including the square-root form for dissociative adsorption, the occupancy-to-vacancy ratio equal to equilibrium constant times pressure, and two-species competitive coverage.",
@@ -5036,6 +8706,150 @@
       "Because an m-site ensemble needs all m sites empty, residual activity scales as (1-theta)^m rather than 1-theta; does this exponent match the experimentally measured order?",
       "Why are reactant-occupied sites still counted as accessible under competitive adsorption?",
       "Why must electronic promotion be compared separately from geometric blocking?"
+    ]
+  },
+  "CORE-SURF-06": {
+    "one_liner_zh": "综合位点可用性、热活化与负载型催化剂：最优竞争吸附处达到半覆盖，半饱和使质量速率按每个空位需求折半，活化周转在覆盖度低于饱和时为正，升温加速表面扩散。",
+    "one_liner_en": "Site availability, thermal activation and supported catalysis: optimal competitive adsorption reaches half coverage, half saturation halves the mass rate per required free site, activated turnover is positive below saturation, and heating accelerates surface diffusion.",
+    "symbols": [
+      {
+        "sym": "\\theta",
+        "zh": "表面覆盖度",
+        "en": "surface coverage"
+      },
+      {
+        "sym": "k",
+        "zh": "反应速率常数",
+        "en": "reaction rate constant"
+      },
+      {
+        "sym": "n",
+        "zh": "每个转化所需的自由位点数",
+        "en": "number of free sites required per turnover"
+      },
+      {
+        "sym": "D_{\\mathrm{act}}",
+        "zh": "活化表面扩散系数",
+        "en": "activated surface diffusivity"
+      },
+      {
+        "sym": "T",
+        "zh": "绝对温度",
+        "en": "absolute temperature"
+      },
+      {
+        "sym": "\\beta",
+        "zh": "升温速率",
+        "en": "heating rate"
+      },
+      {
+        "sym": "J_i",
+        "zh": "通道 i 的质量作用通量",
+        "en": "mass-action flux of channel i"
+      }
+    ],
+    "assumptions_zh": [
+      "竞争 Langmuir 吸附采用正参数 a、b、p，最优分压处覆盖度为 1/2。",
+      "位点阻塞下速率按 (1/2) 的 n 次方缩放，n 为每次转化所需自由位点数。",
+      "质量速率使用临界直径、摩尔质量与阿伏伽德罗常数的量纲换算。",
+      "表面扩散服从 Arrhenius 活化，升温使扩散系数严格增大。"
+    ],
+    "assumptions_en": [
+      "Competitive Langmuir adsorption uses positive a, b, p and reaches coverage 1/2 at the optimal pressure.",
+      "Under site blocking the rate scales by (1/2)^n, where n is the number of free sites required per turnover.",
+      "The mass rate uses the dimensional conversion with critical diameter, molar mass and Avogadro constant.",
+      "Surface diffusion follows Arrhenius activation, so heating strictly increases the diffusivity."
+    ],
+    "limitations_zh": [
+      "半饱和结论针对理想位点模型，不含侧向相互作用或位点异质性。",
+      "通道选择性结论只针对同一源络合物的分支，且要求正浓度。",
+      "不涉及失活、积碳或传质限制对表观速率的影响。"
+    ],
+    "limitations_en": [
+      "The half-saturation result assumes an ideal-site model without lateral interactions or site heterogeneity.",
+      "The channel-selectivity result applies only to branches from a common source complex at positive concentrations.",
+      "Deactivation, coking and mass-transfer limitations on apparent rates are not covered."
+    ],
+    "review_questions_zh": [
+      "竞争 Langmuir 吸附在什么分压下覆盖度达到 1/2？",
+      "为什么半饱和时每多需要一个自由位点，质量速率就多乘一个 1/2？",
+      "活化周转速率在覆盖度趋近饱和时为何趋于零？"
+    ],
+    "review_questions_en": [
+      "At what pressure does competitive Langmuir adsorption reach coverage 1/2?",
+      "Why does half saturation multiply the mass rate by an extra 1/2 for each required free site?",
+      "Why does the activated turnover rate tend to zero as coverage approaches saturation?"
+    ]
+  },
+  "CORE-SURF-07": {
+    "one_liner_zh": "在相干单位下给出线性升温曲线、一级 Polanyi–Wigner 脱附速率、Redhead 峰温能量估计及其在 E/(RT) 位于 [25,40] 内的 2% 误差界。",
+    "one_liner_en": "Coherent-unit linear ramp, first-order Polanyi–Wigner desorption rate, Redhead peak-temperature energy estimate, and its 2% error bound for E/(RT) in [25,40].",
+    "symbols": [
+      {
+        "sym": "T_0",
+        "zh": "初始温度",
+        "en": "initial temperature"
+      },
+      {
+        "sym": "\\beta",
+        "zh": "线性升温速率",
+        "en": "linear heating rate"
+      },
+      {
+        "sym": "\\nu",
+        "zh": "脱附指前因子（尝试频率）",
+        "en": "desorption attempt frequency"
+      },
+      {
+        "sym": "E",
+        "zh": "脱附活化能（摩尔）",
+        "en": "molar desorption activation energy"
+      },
+      {
+        "sym": "R",
+        "zh": "摩尔气体常数",
+        "en": "molar gas constant"
+      },
+      {
+        "sym": "T",
+        "zh": "绝对温度",
+        "en": "absolute temperature"
+      },
+      {
+        "sym": "\\theta",
+        "zh": "瞬时覆盖度",
+        "en": "instantaneous coverage"
+      }
+    ],
+    "assumptions_zh": [
+      "升温为线性斜坡 T(t) = T0 + βt，初始温度与升温速率为正。",
+      "脱附为一级 Polanyi–Wigner 过程，速率正比于覆盖度并含 Arrhenius 指数。",
+      "Redhead 估计采用经验常数 3.64，仅在 E/(RT) 位于 [25,40] 且处于脱附峰时保证 2% 误差。"
+    ],
+    "assumptions_en": [
+      "The ramp is linear, T(t) = T0 + beta t, with positive initial temperature and heating rate.",
+      "Desorption is a first-order Polanyi–Wigner process, proportional to coverage with an Arrhenius exponential.",
+      "The Redhead estimate uses the empirical constant 3.64 and guarantees 2% error only at a desorption peak with E/(RT) in [25,40]."
+    ],
+    "limitations_zh": [
+      "Redhead 2% 误差界只在 E/(RT) 位于 [25,40] 的峰条件内成立。",
+      "一级脱附模型不含再吸附、侧向相互作用或分布活化能。",
+      "未覆盖非线性的程序升温或变升温速率。"
+    ],
+    "limitations_en": [
+      "The Redhead 2% error bound holds only under the peak condition E/(RT) in [25,40].",
+      "The first-order desorption model excludes readsorption, lateral interactions and distributed activation energies.",
+      "Nonlinear temperature programs and varying heating rates are not covered."
+    ],
+    "review_questions_zh": [
+      "Polanyi–Wigner 脱附速率对覆盖度为什么是一级，指数项的量纲如何抵消？",
+      "Redhead 估计中经验常数 3.64 的来源与适用范围是什么？",
+      "为什么峰温方程在正参数下存在唯一的正温度解？"
+    ],
+    "review_questions_en": [
+      "Why is the Polanyi–Wigner desorption rate first order in coverage, and how are the dimensions of the exponential balanced?",
+      "What is the origin and range of validity of the empirical constant 3.64 in the Redhead estimate?",
+      "Why does the peak-temperature equation have a unique positive solution for positive parameters?"
     ]
   },
   "CORE-THERMO-01": {
@@ -5667,6 +9481,412 @@
       "At what molar volume do attraction and excluded volume cancel exactly so the compressibility factor equals one?",
       "Can the limits a=0 or b=0 genuinely describe a fluid with only one correction?",
       "Why does applying the pressure law outside the positive-parameter regime of the critical-point model need separate justification?"
+    ]
+  },
+  "CORE-THERMO-11": {
+    "one_liner_zh": "定义稳定均相的热力学相，证明吉布斯能等于亥姆霍兹能加压力功、吉布斯能减焓等于负的温度乘熵、吉布斯能为组成加权化学势之和，并刻画相共存条件。",
+    "one_liner_en": "A stable homogeneous thermodynamic phase is defined; Gibbs energy equals Helmholtz energy plus pressure work, Gibbs minus enthalpy equals minus temperature times entropy, Gibbs energy is the composition-weighted sum of chemical potentials, and phase coexistence is characterized.",
+    "symbols": [
+      {
+        "sym": "G",
+        "zh": "摩尔吉布斯能",
+        "en": "molar Gibbs energy"
+      },
+      {
+        "sym": "A",
+        "zh": "摩尔亥姆霍兹能",
+        "en": "molar Helmholtz energy"
+      },
+      {
+        "sym": "H",
+        "zh": "摩尔焓",
+        "en": "molar enthalpy"
+      },
+      {
+        "sym": "U",
+        "zh": "摩尔内能",
+        "en": "molar internal energy"
+      },
+      {
+        "sym": "T",
+        "zh": "绝对温度",
+        "en": "absolute temperature"
+      },
+      {
+        "sym": "P",
+        "zh": "绝对压强",
+        "en": "absolute pressure"
+      },
+      {
+        "sym": "V_{\\mathrm{m}}",
+        "zh": "摩尔体积",
+        "en": "molar volume"
+      },
+      {
+        "sym": "x_i",
+        "zh": "组分 i 的摩尔分数",
+        "en": "mole fraction of component i"
+      },
+      {
+        "sym": "\\mu_i",
+        "zh": "组分 i 的化学势",
+        "en": "chemical potential of component i"
+      }
+    ],
+    "assumptions_zh": [
+      "所有热力学势指同一均匀相，并以摩尔量计。",
+      "共存比较同一载体上的状态，共享物种参考态。",
+      "稳定性只作局部假设，等温压缩率与等容热容非负且等压热容不小于等容热容。",
+      "压力功为压强乘摩尔体积，熵项为温度乘摩尔熵。"
+    ],
+    "assumptions_en": [
+      "All thermodynamic potentials refer to the same homogeneous phase and are molar.",
+      "Coexistence compares states on one carrier with shared species references.",
+      "Stability is assumed locally: isothermal compressibility and isochoric heat capacity are nonnegative, and isobaric capacity is at least isochoric capacity.",
+      "Pressure work is pressure times molar volume, and the entropy term is temperature times molar entropy."
+    ],
+    "limitations_zh": [
+      "不推导全局稳定性或相图，只给出局部热力学恒等式。",
+      "共存关系是定义性的温度、压强与化学势相等，不证明共存态存在。",
+      "未包含界面、非均匀相或外场效应。"
+    ],
+    "limitations_en": [
+      "Global stability and phase diagrams are not derived; only local thermodynamic identities are given.",
+      "Coexistence is defined by equal temperature, pressure and chemical potentials; existence of coexisting states is not proved.",
+      "Interfaces, inhomogeneous phases and external fields are not included."
+    ],
+    "review_questions_zh": [
+      "为什么吉布斯能等于亥姆霍兹能加压力功，而吉布斯能又等于焓减温度乘熵？",
+      "相共存时为什么要求温度、压强和每个组分的化学势都相等？",
+      "反应亲和力在共存的两相中为何相同？"
+    ],
+    "review_questions_en": [
+      "Why does Gibbs energy equal Helmholtz energy plus pressure work, and also enthalpy minus temperature times entropy?",
+      "Why does phase coexistence require equal temperature, pressure and chemical potential of every component?",
+      "Why is the reaction affinity the same in two coexisting phases?"
+    ]
+  },
+  "CORE-THERMO-12": {
+    "one_liner_zh": "在化学样品上构造稳定均相：样品固定摩尔吉布斯能，熵与压力功决定其余热力学势，响应系数只描述局部稳定性，并给出潜热与状态方程一致性。",
+    "one_liner_en": "A stable homogeneous phase over a chemical sample: the sample fixes molar Gibbs energy, entropy and pressure work determine the remaining potentials, response coefficients describe local stability only, and latent heat and equation-of-state consistency are given.",
+    "symbols": [
+      {
+        "sym": "G",
+        "zh": "摩尔吉布斯能",
+        "en": "molar Gibbs energy"
+      },
+      {
+        "sym": "H",
+        "zh": "摩尔焓",
+        "en": "molar enthalpy"
+      },
+      {
+        "sym": "U",
+        "zh": "摩尔内能",
+        "en": "molar internal energy"
+      },
+      {
+        "sym": "S",
+        "zh": "摩尔熵",
+        "en": "molar entropy"
+      },
+      {
+        "sym": "T",
+        "zh": "绝对温度",
+        "en": "absolute temperature"
+      },
+      {
+        "sym": "P",
+        "zh": "绝对压强",
+        "en": "absolute pressure"
+      },
+      {
+        "sym": "V",
+        "zh": "摩尔体积",
+        "en": "molar volume"
+      },
+      {
+        "sym": "Z",
+        "zh": "压缩因子",
+        "en": "compressibility factor"
+      }
+    ],
+    "assumptions_zh": [
+      "样品固定摩尔吉布斯能，熵与压力功据此决定内能、焓与亥姆霍兹能。",
+      "响应系数（压缩率、等容与等压热容）只描述局部稳定性。",
+      "与状态方程或可微能量图的一致性作为显式前提给出。",
+      "理想溶液与非理想活度模型通过化学势实例接入同一相类。"
+    ],
+    "assumptions_en": [
+      "The sample fixes molar Gibbs energy; entropy and pressure work then determine internal energy, enthalpy and Helmholtz energy.",
+      "Response coefficients (compressibility, isochoric and isobaric heat capacities) describe local stability only.",
+      "Agreement with an equation of state or a differentiable energy chart is given as an explicit premise.",
+      "Ideal solutions and nonideal activity models enter the same phase class through chemical-potential instances."
+    ],
+    "limitations_zh": [
+      "不构造完整相图或全局稳定性，仅给出单点热力学量。",
+      "状态方程功公式只在压强匹配且摩尔体积高于最小体积时成立。",
+      "潜热公式只针对温度相同、吉布斯能相等的两相。"
+    ],
+    "limitations_en": [
+      "No full phase diagram or global stability is constructed; only single-point thermodynamic quantities are given.",
+      "The equation-of-state work formula holds only when pressure matches and molar volume exceeds the minimum volume.",
+      "The latent-heat formula applies only to two phases with equal temperature and equal Gibbs energy."
+    ],
+    "review_questions_zh": [
+      "为什么样品只固定吉布斯能，其余势由熵与压力功确定？",
+      "等温等压相变的潜热为什么等于温度乘熵变？",
+      "状态方程一致性条件 H − U = ZRT 在什么前提下成立？"
+    ],
+    "review_questions_en": [
+      "Why does the sample fix only the Gibbs energy, with the remaining potentials determined by entropy and pressure work?",
+      "Why does the latent heat of an isothermal isobaric transition equal temperature times the entropy change?",
+      "Under what premises does the equation-of-state consistency condition H - U = ZRT hold?"
+    ]
+  },
+  "CORE-THERMO-13": {
+    "one_liner_zh": "综合热、机械功与化学功率：Clausius 零积分对应绝热可达，自由能可判定压强阈值与熵的符号，正向放能反应逆向吸能。",
+    "one_liner_en": "Heat, mechanical work and chemical power: a zero Clausius integral yields adiabatic accessibility, free energies test pressure thresholds and the sign of entropy, and a downhill forward reaction is uphill in reverse.",
+    "symbols": [
+      {
+        "sym": "T",
+        "zh": "绝对温度",
+        "en": "absolute temperature"
+      },
+      {
+        "sym": "\\delta Q",
+        "zh": "微小热量",
+        "en": "infinitesimal heat"
+      },
+      {
+        "sym": "P",
+        "zh": "绝对压强",
+        "en": "absolute pressure"
+      },
+      {
+        "sym": "V_{\\mathrm{m}}",
+        "zh": "摩尔体积",
+        "en": "molar volume"
+      },
+      {
+        "sym": "G",
+        "zh": "摩尔吉布斯能",
+        "en": "molar Gibbs energy"
+      },
+      {
+        "sym": "A",
+        "zh": "摩尔亥姆霍兹能",
+        "en": "molar Helmholtz energy"
+      },
+      {
+        "sym": "S",
+        "zh": "摩尔熵",
+        "en": "molar entropy"
+      },
+      {
+        "sym": "\\Delta_{\\mathrm{r}} G",
+        "zh": "反应吉布斯能",
+        "en": "reaction Gibbs energy"
+      },
+      {
+        "sym": "\\nu",
+        "zh": "化学计量向量",
+        "en": "stoichiometric vector"
+      }
+    ],
+    "assumptions_zh": [
+      "沿路径的规范熵导数等于热流率除以温度，且过程满足第一定律。",
+      "热力学势均取同一均匀相的摩尔量，等容热容与压缩率为正。",
+      "反应化学计量向量带符号，负向量表示逆反应。"
+    ],
+    "assumptions_en": [
+      "The canonical entropy derivative along the path equals heat rate over temperature, and the process satisfies the first law.",
+      "Thermodynamic potentials are molar quantities of one homogeneous phase, with positive isochoric capacity and compressibility.",
+      "The stoichiometric vector is signed, and its negative represents the reverse reaction."
+    ],
+    "limitations_zh": [
+      "不构造一般绝热可达性的完整公理体系，只给出 Clausius 积分判据。",
+      "电化学功率结论限定在约化功率与亲和力功率的换算关系。",
+      "范德瓦耳斯循环功比较只针对固定扫掠体积的两个特定压力取值。"
+    ],
+    "limitations_en": [
+      "No full axiomatic theory of adiabatic accessibility is built; only the Clausius integral criterion is given.",
+      "The electrochemical power result is limited to the conversion between reduced power and affinity power.",
+      "The van der Waals cycle-work comparison covers only two specific pressure values at fixed swept volume."
+    ],
+    "review_questions_zh": [
+      "Clausius 积分为零为什么意味着两个端点互为绝热可达？",
+      "压强阈值判据 b 小于 P 如何等价于 b 乘摩尔体积小于 G 减 A？",
+      "为什么正向放能反应的逆向一定吸能？"
+    ],
+    "review_questions_en": [
+      "Why does a zero Clausius integral imply that the two endpoints are mutually adiabatically accessible?",
+      "How is the pressure threshold b < P equivalent to b times molar volume < G - A?",
+      "Why must the reverse of a downhill forward reaction be uphill?"
+    ]
+  },
+  "CORE-THERMO-14": {
+    "one_liner_zh": "在稳定状态方程分支上构造单组分纯相：样品给定吉布斯参考与熵，压力功与勒让德变换给出其余热力学势，并对理想气体、Noble–Abel、范德瓦耳斯、第二维里、Redlich–Kwong、Berthelot 与理想蒸气给出显式响应系数。",
+    "one_liner_en": "Single-component pure phases are built on stable equation-of-state branches: Gibbs reference and entropy are point data, pressure work and Legendre transforms give the remaining potentials, and explicit response coefficients are given for ideal gas, Noble–Abel, van der Waals, second virial, Redlich–Kwong, Berthelot and ideal vapour.",
+    "symbols": [
+      {
+        "sym": "G",
+        "zh": "摩尔吉布斯能",
+        "en": "molar Gibbs energy"
+      },
+      {
+        "sym": "A",
+        "zh": "摩尔亥姆霍兹能",
+        "en": "molar Helmholtz energy"
+      },
+      {
+        "sym": "H",
+        "zh": "摩尔焓",
+        "en": "molar enthalpy"
+      },
+      {
+        "sym": "S",
+        "zh": "摩尔熵",
+        "en": "molar entropy"
+      },
+      {
+        "sym": "P",
+        "zh": "绝对压强",
+        "en": "absolute pressure"
+      },
+      {
+        "sym": "V_{\\mathrm{m}}",
+        "zh": "摩尔体积",
+        "en": "molar volume"
+      },
+      {
+        "sym": "C_P",
+        "zh": "等压摩尔热容",
+        "en": "isobaric molar heat capacity"
+      },
+      {
+        "sym": "C_V",
+        "zh": "等容摩尔热容",
+        "en": "isochoric molar heat capacity"
+      },
+      {
+        "sym": "\\kappa",
+        "zh": "等温压缩率",
+        "en": "isothermal compressibility"
+      }
+    ],
+    "assumptions_zh": [
+      "吉布斯参考能与熵作为单点数据给出，其余势由勒让德变换确定。",
+      "非理想气体的热容增量独立给出，不假设可微的热容状态方程。",
+      "各状态方程分支要求自由体积为正、压强为正且稳定性判据成立。"
+    ],
+    "assumptions_en": [
+      "Gibbs reference energy and entropy are point data, and the remaining potentials follow from Legendre transforms.",
+      "For nonideal gases the heat-capacity increment is supplied independently, without assuming a differentiable caloric equation of state.",
+      "Each equation-of-state branch requires positive free volume, positive pressure and a stability criterion."
+    ],
+    "limitations_zh": [
+      "只覆盖稳定分支上的单点热力学量，不构造相平衡或临界点。",
+      "不推导状态方程本身，只验证给定状态方程下的响应系数。",
+      "热容增量作为输入，不计算温度依赖。"
+    ],
+    "limitations_en": [
+      "Only single-point thermodynamic quantities on stable branches are covered; phase equilibrium and critical points are not constructed.",
+      "The equation of state itself is not derived; only response coefficients under a given equation of state are checked.",
+      "The heat-capacity increment is an input and its temperature dependence is not computed."
+    ],
+    "review_questions_zh": [
+      "为什么由自由能可以恢复压强 P = (G − A) 除以摩尔体积 Vm？",
+      "等压热容为什么总不小于等容热容？",
+      "范德瓦耳斯稳定分支的稳定性判据 2a(v−b)² < RTv³ 对应什么物理条件？"
+    ],
+    "review_questions_en": [
+      "Why can pressure be recovered from free energies as P = (G - A) divided by molar volume Vm?",
+      "Why is the isobaric heat capacity always at least the isochoric heat capacity?",
+      "What physical condition corresponds to the van der Waals stability criterion 2a(v-b)^2 < R T v^3?"
+    ]
+  },
+  "CORE-THERMO-15": {
+    "one_liner_zh": "把 Margules 二元溶液、开放储库混合物、逸度活度、理想气体混合物与标准反应态统一到活度框架，给出过量能、Dalton 分压加和、活度反解与逆反应能变号。",
+    "one_liner_en": "Margules binary solutions, open reservoir mixtures, fugacity activities, ideal gas mixtures and standard reaction states are unified in the activity framework, with excess energy, Dalton summation, activity recovery and sign reversal of the reverse reaction energy.",
+    "symbols": [
+      {
+        "sym": "x",
+        "zh": "第一组分的摩尔分数",
+        "en": "mole fraction of the first component"
+      },
+      {
+        "sym": "\\gamma_i",
+        "zh": "组分 i 的活度系数",
+        "en": "activity coefficient of component i"
+      },
+      {
+        "sym": "g^{\\mathrm{E}}",
+        "zh": "约化过量吉布斯能",
+        "en": "reduced excess Gibbs energy"
+      },
+      {
+        "sym": "A",
+        "zh": "Margules 约化参数",
+        "en": "reduced Margules parameter"
+      },
+      {
+        "sym": "p_i",
+        "zh": "组分 i 的分压",
+        "en": "partial pressure of component i"
+      },
+      {
+        "sym": "V",
+        "zh": "体系体积",
+        "en": "system volume"
+      },
+      {
+        "sym": "a_i",
+        "zh": "组分 i 的活度",
+        "en": "activity of component i"
+      },
+      {
+        "sym": "\\mu_i",
+        "zh": "组分 i 的化学势",
+        "en": "chemical potential of component i"
+      },
+      {
+        "sym": "\\Delta_{\\mathrm{r}} G",
+        "zh": "反应吉布斯能",
+        "en": "reaction Gibbs energy"
+      }
+    ],
+    "assumptions_zh": [
+      "Margules 系数使用约化过量能，二元组分下标 0 为第一组分。",
+      "开放储库的活度以平衡参考势为基准反演化学势律。",
+      "气体分压在同一体积与共同温度下按理想气体计算。",
+      "标准反应态以单位反应商定义，活度均相对于标准态。"
+    ],
+    "assumptions_en": [
+      "Margules coefficients use reduced excess energy, with binary index 0 denoting the first component.",
+      "Open-reservoir activities invert the chemical-potential law relative to the equilibrium reference.",
+      "Gas partial pressures are computed as ideal gas at the same volume and common temperature.",
+      "The standard reaction state is defined by unit reaction quotient, with activities relative to standard states."
+    ],
+    "limitations_zh": [
+      "Margules 模型只保留二元对称相互作用，不覆盖多元或高阶项。",
+      "理想气体混合物忽略分子间相互作用与体积修正。",
+      "开放储库活度反演要求浓度处于动力学定义域内。"
+    ],
+    "limitations_en": [
+      "The Margules model keeps only binary symmetric interactions and omits multicomponent or higher-order terms.",
+      "The ideal gas mixture neglects intermolecular interactions and volume corrections.",
+      "Open-reservoir activity inversion requires concentrations in the kinetic domain."
+    ],
+    "review_questions_zh": [
+      "为什么 Margules 加权对数活度系数之和等于约化过量能？",
+      "Dalton 分压加和为什么等于总摩尔数乘 RT 除以体积？",
+      "逆反应的吉布斯能为什么恰好变号？"
+    ],
+    "review_questions_en": [
+      "Why does the weighted sum of Margules log activity coefficients equal the reduced excess energy?",
+      "Why does the Dalton partial-pressure sum equal total moles times RT divided by volume?",
+      "Why does the reverse reaction Gibbs energy change sign exactly?"
     ]
   },
   "Electrochemistry-TafelIdentifiability": {
