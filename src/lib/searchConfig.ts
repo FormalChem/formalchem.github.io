@@ -120,3 +120,103 @@ export function normalizeFormulaText(text: string): string {
     .replace(GREEK_LATEX_RE, (match, name: string) => GREEK_LATEX_TO_UNICODE[name] ?? match)
     .toLowerCase()
 }
+
+/** Fold Greek LaTeX commands to Unicode while preserving letter case. */
+export function normalizeSymbolText(text: string): string {
+  return text.replace(GREEK_LATEX_RE, (match, name: string) => GREEK_LATEX_TO_UNICODE[name] ?? match)
+}
+
+/** True when the trimmed query is a single physical-symbol character. */
+export function isSingleCharQuery(raw: string): boolean {
+  const q = raw.trim()
+  return q.length > 0 && [...q].length === 1
+}
+
+/**
+ * Split a symbol expression into case-sensitive Latin/Greek tokens.
+ * LaTeX command names are dropped so `\operatorname{Var}(f)` yields `Var`
+ * rather than matching a bare `V`; Greek macros fold to Unicode first.
+ */
+export function symbolTokens(text: string): string[] {
+  const folded = normalizeSymbolText(text).replace(/\\[A-Za-z]+/g, " ")
+  const matches = folded.match(/[A-Za-z\u0370-\u03FF]+/g)
+  return matches ?? []
+}
+
+/**
+ * Match a single-character physical-symbol query against exact symbol tokens.
+ * Latin and Greek case is preserved (`G` never matches `g`, `Ω` never matches
+ * `ω`); a symbol's meaning text only matches on an exact token too, so prose
+ * words cannot turn a one-letter query into a full-library substring search.
+ */
+export function matchesSingleCharSymbol(
+  query: string,
+  ...texts: Array<string | null | undefined>
+): boolean {
+  const q = query.trim()
+  if (!q) return false
+  const queryTokens = symbolTokens(q)
+  if (queryTokens.length !== 1) return false
+  const target = queryTokens[0]
+  for (const text of texts) {
+    if (!text) continue
+    if (symbolTokens(text).includes(target)) return true
+  }
+  return false
+}
+
+/** Validate a `#formula-<idx>` anchor against a unit's formula count. */
+export function validFormulaIndex(
+  raw: number | null | undefined,
+  formulaCount: number,
+): number | null {
+  if (raw === null || raw === undefined) return null
+  if (!Number.isInteger(raw) || raw < 0 || raw >= formulaCount) return null
+  return raw
+}
+
+export type ReviewUrlState = {
+  tier: string
+  domain: string
+  repo: string
+  verdict: string
+  status: string
+  query: string
+  expanded: string | null
+  formulaCount?: number
+  clearFormulaHash?: boolean
+}
+
+/**
+ * Build the shareable expert-review URL. The active `?q=` query is always
+ * preserved; a `#formula-<idx>` anchor is kept only when it is valid for the
+ * expanded unit's formula count and the caller did not switch units.
+ */
+export function buildReviewUrl(href: string, state: ReviewUrlState): string {
+  const url = new URL(href)
+  const params = url.searchParams
+  const setOrDelete = (key: string, value: string, fallback: string) => {
+    if (value && value !== fallback) params.set(key, value)
+    else params.delete(key)
+  }
+  setOrDelete("tier", state.tier, "all")
+  setOrDelete("domain", state.domain, "all")
+  setOrDelete("repo", state.repo, "all")
+  setOrDelete("verdict", state.verdict, "all")
+  setOrDelete("status", state.status, "all")
+  setOrDelete("q", state.query.trim(), "")
+  setOrDelete("unit", state.expanded ?? "", "")
+  if (/^#formula-\d+$/.test(url.hash)) {
+    if (state.clearFormulaHash) {
+      url.hash = ""
+    } else {
+      const match = /^#formula-(\d+)$/.exec(url.hash)
+      const index = match ? Number(match[1]) : null
+      if (!state.expanded || validFormulaIndex(index, state.formulaCount ?? 0) === null) {
+        url.hash = ""
+      }
+    }
+  }
+  url.search = params.toString()
+  return url.toString()
+}

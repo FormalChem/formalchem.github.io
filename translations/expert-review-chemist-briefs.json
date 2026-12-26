@@ -1700,13 +1700,13 @@
       "Coordinates and potential values use SI units in the dimensional statements; the underlying D-series wrappers are built on a bare real-valued potential and carry no unit content."
     ],
     "limitations_zh": [
-      "带 D 后缀的量纲包装在无量纲裸实数势能上断言维数类型，只是维数多态的再导出，可能被误读为带单位内容。",
-      "19 个导出声明中有 5 个是无内容的 API 桥接（三维与笛卡尔 API 的定义等同），有效定理数为 14。",
+      "带 D 后缀的量纲包装在无量纲裸实数势能上断言维数类型，只是维数多态的重复表述，可能被误读为带单位内容。",
+      "19 个所列结果中有 5 个没有独立内容，只是三维与笛卡尔表述之间的定义等同，因此有效结果数为 14。",
       "结果只涉及势能梯度给出的静力与力矩平衡，不涉及动力学演化或显式势能模型。"
     ],
     "limitations_en": [
-      "The D-suffixed dimensional wrappers assert dimension typing over an undimensioned bare-real potential and are dimension-polymorphic re-exports rather than physically dimensioned statements.",
-      "Five of the 19 exported declarations are content-free API bridges (definitional agreements with the three-dimensional Cartesian API), so the effective count of proved results is 14.",
+      "The D-suffixed dimensional wrappers assert dimension typing over an undimensioned bare-real potential and are dimension-polymorphic restatements rather than physically dimensioned statements.",
+      "Five of the 19 stated results are content-free definitional bridges (the three-dimensional Cartesian forms agree by definition), so the effective number of substantive results is 14.",
       "The results cover only static force and torque balance from the potential gradient, not dynamical evolution or an explicit potential model."
     ],
     "review_questions_zh": [
@@ -2150,8 +2150,8 @@
     ]
   },
   "CORE-DYN-07": {
-    "one_liner_zh": "矩形盒上的尖锐 Neumann 能隙：对有限余弦展开的多项式，最小轴向特征值乘以方差不超过 Dirichlet 能量，最长边上的第一轴向模态取到等号；在反应扩散前向模型中，该能隙给出涨落以两倍最慢扩散速率衰减以及方差趋于零的结论，前提是满足余弦剖面等正则性假设。",
-    "one_liner_en": "Sharp Neumann gap on a rectangular box: for polynomials with a finite cosine expansion, the smallest axial eigenvalue times the variance is at most the Dirichlet energy, with equality attained by the first axial mode on a longest side; in the forward reaction-diffusion model this gap gives fluctuation decay at twice the slowest diffusive rate and vanishing variance, subject to cosine-profile regularity assumptions.",
+    "one_liner_zh": "矩形盒上的尖锐 Neumann 能隙：对有限余弦展开的多项式，最小轴向特征值乘以方差不超过 Dirichlet 能量，最长边上的第一轴向模态取到等号；在反应扩散前向模型中，该能隙给出涨落以两倍最慢扩散速率衰减，并在最慢扩散系数严格为正时方差趋于零，前提是满足余弦剖面等正则性假设。",
+    "one_liner_en": "Sharp Neumann gap on a rectangular box: for polynomials with a finite cosine expansion, the smallest axial eigenvalue times the variance is at most the Dirichlet energy, with equality attained by the first axial mode on a longest side; in the forward reaction-diffusion model this gap gives fluctuation decay at twice the slowest diffusive rate, and vanishing variance when the slowest diffusivity is strictly positive, subject to cosine-profile regularity assumptions.",
     "symbols": [
       {
         "sym": "L_j",
@@ -2207,12 +2207,12 @@
     "limitations_zh": [
       "不等式只对有限张量积余弦展开证明，不是盒上任意 H¹ 函数的 Poincaré–Wirtinger 不等式；有限余弦剖面假设很强，不应被当作通用谱隙假设。",
       "空间能隙、涨落衰减与方差趋零都以特定的前向模型假设为条件，并未证明一般反应扩散解满足这些假设。",
-      "衰减速率公式要求扩散系数非负；尖锐等号由最长边上的轴向模态取到。一般 Neumann 定理虽已证明，但并未用于空间能隙的推导。"
+      "衰减速率公式要求扩散系数非负；尖锐等号由最长边上的轴向模态取到。方差趋于零要求最慢扩散系数严格为正，扩散系数为零不能推出衰减。一般 Neumann 结果虽已建立，但并未用于空间能隙的推导。"
     ],
     "limitations_en": [
       "The inequality is proved only for finite tensor-product cosine expansions, not a Poincare-Wirtinger inequality for arbitrary H1 functions on the box; the finite cosine-profile assumption is very strong and should not be read as a generic spectral-gap assumption.",
       "The spatial gap, fluctuation decay and vanishing-variance results are conditional on specific forward-model hypotheses; they do not prove that a general reaction-diffusion solution satisfies them.",
-      "The decay-rate formula requires a nonnegative diffusivity, and equality is attained by an axial mode on a longest side. The general Neumann result is proved but is not used in deriving the spatial gap."
+      "The decay-rate formula requires a nonnegative diffusivity, and equality is attained by an axial mode on a longest side. Vanishing variance requires the slowest diffusivity to be strictly positive; zero diffusion cannot imply decay. The general Neumann result is established but is not used in deriving the spatial gap."
     ],
     "review_questions_zh": [
       "为什么有限余弦展开上能隙乘以方差不超过 Dirichlet 能量？等号为何由最长边上的第一轴向模态取到？",
@@ -2226,8 +2226,8 @@
     ]
   },
   "CORE-DYN-08": {
-    "one_liner_zh": "含时反应系统的积分轨道：前向 Carathéodory 解在初始时刻之后连续、速度局部可积并满足积分方程，因而几乎处处恢复微分方程；速率可测有界时速度区间可积，任意在正时间几乎处处与速度正交的线性可观测量在轨道上守恒。",
-    "one_liner_en": "Integral trajectories of time-dependent reaction systems: a forward Caratheodory solution is continuous after the initial time, has locally integrable velocity and satisfies the integral equation, so it recovers the differential equation almost everywhere; measurable bounded rates make the velocity interval-integrable, and any linear observable orthogonal to the velocity almost everywhere on positive time is conserved.",
+    "one_liner_zh": "含时反应系统的积分轨道：前向 Carathéodory 解在非负半轴上连续、速度局部可积并满足积分方程，因而几乎处处恢复微分方程；速率可测有界时，沿给定连续轨道的速度区间可积，任意在正时间几乎处处与速度正交的线性可观测量在轨道上守恒。",
+    "one_liner_en": "Integral trajectories of time-dependent reaction systems: a forward Caratheodory solution is continuous on the nonnegative half-line, has locally integrable velocity and satisfies the integral equation, so it recovers the differential equation almost everywhere; measurable bounded rates make the velocity interval-integrable along a given continuous trajectory, and any linear observable orthogonal to the velocity almost everywhere on positive time is conserved.",
     "symbols": [
       {
         "sym": "x(t)",
@@ -2276,24 +2276,24 @@
       "For a time-dependent mass-action field, rates are measurable in time with a uniform positive lower bound and a finite upper bound."
     ],
     "limitations_zh": [
-      "模块没有记录物理适用范围或建模假设小节。",
-      "解的定义在积分方程之外还要求正半轴连续，因此严格强于通常的绝对连续 Carathéodory 解；几乎处处导数恢复只对更窄的解类证明。",
+      "该理论没有记录物理适用范围或建模假设小节。",
+      "解的定义在积分方程之外还要求非负半轴连续；绝对连续函数本来就连续，因此这一要求并不使解类比通常的绝对连续 Carathéodory 解更窄，几乎处处导数恢复是对这一标准类成立的。需注意：可测有界速率下的速度区间可积性（第 142 行）是沿给定连续轨道证明的，并不断言轨迹本身存在。",
       "速率正下界只用于在速率界中消去绝对值，并未承担实质作用；初始时刻之前的值被忽略。"
     ],
     "limitations_en": [
-      "The module records no physical-scope or model-assumptions section.",
-      "Beyond the integral equation, the solution definition also requires continuity on the nonnegative half-line, making it strictly stronger than the usual absolutely continuous Caratheodory solution; almost-everywhere derivative recovery is proved only for this narrower class.",
+      "The development records no physical-scope or model-assumptions section.",
+      "The integral equation together with continuity on the nonnegative half-line does not narrow the class of absolutely continuous Caratheodory solutions, since absolute continuity already implies continuity; almost-everywhere derivative recovery is proved for this standard class. The interval-integrability result for measurable bounded rates (line 142) applies along a given continuous trajectory; it does not assert existence of a trajectory.",
       "The positive rate lower bound is used only to drop an absolute value in the rate bound and does no substantive work; values before the initial time are ignored."
     ],
     "review_questions_zh": [
-      "为什么仅有积分方程还不足以得到几乎处处微分方程？连续性的附加要求起了什么作用？",
+      "为什么仅有积分方程还不足以得到几乎处处微分方程？连续性要求与绝对连续性有什么关系？",
       "线性可观测量的守恒只需要它在几乎处处与速度正交吗？若这一条件只在部分时间成立会怎样？",
-      "含时质量作用速率只需满足哪些可测性与有界性条件，轨道就会存在且速度区间可积？"
+      "含时质量作用速率只需满足哪些可测性与有界性条件，给定连续轨道上的速度就区间可积？"
     ],
     "review_questions_en": [
-      "Why is the integral equation alone not enough to obtain the differential equation almost everywhere, and what role does the extra continuity requirement play?",
+      "Why is the integral equation alone not enough to obtain the differential equation almost everywhere, and how does continuity interact with absolute continuity of the solution?",
       "Is almost-everywhere orthogonality to the velocity enough for a linear observable to be conserved, and what happens if this holds only on part of the time interval?",
-      "Which measurability and boundedness conditions on time-dependent mass-action rates ensure that the trajectory exists and the velocity is interval-integrable?"
+      "Which measurability and boundedness conditions on time-dependent mass-action rates ensure that the velocity is interval-integrable along a given continuous trajectory?"
     ]
   },
   "CORE-DYN-09": {
@@ -2349,7 +2349,7 @@
     "limitations_zh": [
       "只适用于自然数化学计量的网络；采用实数指数的模型可能失去该性质，例如速度负 1 除以 x 的汇在有限时间内到达边界。",
       "没有证明弱解推广；积分下界与初始切锥成员只在正时间界 T 下成立。",
-      "名为“排空面”的引理只是一行恒等式展开，并不是正性不变性结果；不应据此声称被动移除律保持正性。"
+      "名为“排空面”的结果只是一行恒等式展开，并不是正性不变性结果；不应据此声称被动移除律保持正性。"
     ],
     "limitations_en": [
       "The results apply only to networks with natural-number stoichiometry; models with real exponents can lose the property, for example a sink with velocity minus one over x reaches the boundary in finite time.",
@@ -3648,12 +3648,12 @@
     "limitations_zh": [
       "矩阵树恒等式对任意实边权都成立；树权为正与归一化平稳分布唯一性需要强连通与非负速率，不能外推到一般有符号权重。",
       "树平衡陈述是未归一化的树权平衡（平稳律乘速率），不是归一化平稳分布下的原始跳转速率平衡。",
-      "文件从另一个模块重新打开既有命名空间，模块边界与命名空间边界不一致，属于维护隐患。"
+      "图论结果扩展了别处引入的框架，而不是定义独立的图结构，这在交叉引用时可能带来维护隐患。"
     ],
     "limitations_en": [
       "The matrix-tree identity holds for arbitrary real edge weights; positivity of tree weights and uniqueness of the normalized stationary distribution require strong connectivity and nonnegative rates and do not extend to general signed weights.",
       "The tree-balance statement is an unnormalized tree-weight balance (stationary law times rate), not a raw jump-rate balance under the normalized stationary distribution.",
-      "The file reopens an existing namespace from another module, so the module and namespace boundaries disagree, a maintenance hazard."
+      "The graph-theoretic results extend a framework introduced elsewhere rather than defining an independent graph structure, which can complicate cross-referencing."
     ],
     "review_questions_zh": [
       "为什么沿标记边形成的唯一环移动标记不会改变生成树乘积的总和？自环与平行通道为什么也被涵盖？",
@@ -5215,12 +5215,12 @@
     ],
     "limitations_zh": [
       "平衡与守恒允许带符号通量；非负性需要额外给定非负见证。",
-      "信号流图的平衡可实现性是条件性质：对每个输入输出信号存在平衡通量；文件证明的是串联复合与改写下的封闭性，而非某个原始图自动满足。",
+      "信号流图的平衡可实现性是条件性质：对每个输入输出信号存在平衡通量；所得结论给出的是串联复合与改写下的封闭性，而非某个原始图自动满足。",
       "稳态通量锥不包含速率律信息；复平衡结论才把质量作用通量与稳态通量联系起来，激发量公式只是单位记账恒等式。"
     ],
     "limitations_en": [
       "Balance and conservation allow signed fluxes; nonnegativity requires an additional nonnegative witness.",
-      "Balance realizability of a signal-flow diagram is a conditional property: for every input-output signal there exists a balancing flux; the file proves closure under serial composition and rewriting, not that any particular primitive diagram satisfies it.",
+      "Balance realizability of a signal-flow diagram is a conditional property: for every input-output signal there exists a balancing flux; the results establish closure under serial composition and rewriting, not that any particular primitive diagram satisfies it.",
       "The steady flux cone carries no rate-law information; only the complex-balance result ties mass-action fluxes to steady fluxes, and the firing-amount formula is only a unit-bookkeeping identity."
     ],
     "review_questions_zh": [
@@ -5362,7 +5362,7 @@
     ],
     "limitations_zh": [
       "只是对非负稳态的限制，不证明动力学收敛、持续存在时间或一致下界。",
-      "浓度持续性定理要求 W 之外的浓度为正；通量正性定理要求通道源复类在最大虹吸上的各分量为零。",
+      "浓度持续性结论要求 W 之外的浓度为正；通量正性结论要求通道源复类在最大虹吸上的各分量为零。",
       "若物种集 W 为空或虹吸为空，只说明该条件下所有通道通量都为正，并不说明轨道行为。"
     ],
     "limitations_en": [
@@ -6440,8 +6440,8 @@
     ]
   },
   "CORE-META-13": {
-    "one_liner_zh": "有限化学反应网络的证书：亏格为零可由关联映射与复合映射的秩下界或复类映射的单射性直接认证，反向通道的化学计量向量互相抵消，这些证书可由自动策略在有限求值与核、秩见证之间选择。",
-    "one_liner_en": "Certificates for finite chemical reaction networks: zero deficiency is certified directly by a rank lower bound on the incidence map versus the composite map or by injectivity of the complex map, reverse channels have cancelling stoichiometric vectors, and an automatic strategy selects among finite evaluation and kernel or rank witnesses.",
+    "one_liner_zh": "有限化学反应网络的证书：亏格为零等价于关联映射与复合映射的秩相等，也可由复类映射的单射性推出；反向通道的化学计量向量互相抵消；平衡与虹吸判据可由有限求值、核与秩见证认证。",
+    "one_liner_en": "Certificates for finite chemical reaction networks: zero deficiency is equivalent to the rank equality between the incidence map and the composite map, and is also implied by injectivity of the complex map; reverse channels have cancelling stoichiometric vectors; finite evaluation, kernel and rank witnesses certify the balance and siphon predicates.",
     "symbols": [
       {
         "sym": "\\delta",
@@ -6490,13 +6490,13 @@
       "The reverse-channel certificate requires only that the two channels have interchanged sources and targets."
     ],
     "limitations_zh": [
-      "秩证书与单射性证书是充分条件而非必要条件：亏格为零时未必满足其中任一条件，此时需直接计算维数。",
-      "该模块只提供证书引理与自动策略，不枚举所有有限网络的秩条件。",
+      "亏格为零等价于关联映射像的维数等于复合映射像的维数；复类映射单射是充分而非必要的捷径，两者都不适用时需直接计算维数。",
+      "这里只给出证书判据，不枚举所有有限网络的秩条件。",
       "反向通道恒等式要求两条通道的源与目标复类精确互换。"
     ],
     "limitations_en": [
-      "The rank and injectivity certificates are sufficient rather than necessary: a network of zero deficiency need not satisfy either, in which case the dimension must be computed directly.",
-      "The module provides only certificate results and an automatic strategy; it does not enumerate rank conditions for all finite networks.",
+      "Zero deficiency is equivalent to the rank equality between the incidence-map range and the composite-map range; injectivity of the complex map is a sufficient but not necessary shortcut, and when neither certificate applies the dimension must be computed directly.",
+      "Only certificate criteria are provided; rank conditions for all finite networks are not enumerated.",
       "The reverse-channel identity requires the source and target complexes of the two channels to be interchanged exactly."
     ],
     "review_questions_zh": [
@@ -6563,20 +6563,20 @@
     "limitations_zh": [
       "没有从 C²（Schwarz）正则性推出混合偏导相等；混合偏导对称性直接从见证得到。",
       "导数函数不带可微性假设，负号法则依赖全除导数定义。",
-      "偏导改写策略只在上下文存在混合偏导见证时生效；2x2 雅可比是标量偏导数的代数行列式，不是一般雅可比矩阵。"
+      "偏导改写规则只在假设中存在混合偏导见证时生效；2x2 雅可比是标量偏导数的代数行列式，不是一般雅可比矩阵。"
     ],
     "limitations_en": [
       "Equality of mixed partials is not derived from twice continuous differentiability (Schwarz); the symmetry result follows directly from the witness.",
       "The derivative functions carry no differentiability hypotheses, and the minus-sign rule relies on the totalized derivative definition.",
-      "The partial-derivative rewriting strategy applies only when a mixed-partial witness is present in context; the two-by-two Jacobian is an algebraic determinant of scalar partials, not a general Jacobian matrix."
+      "The partial-derivative rewriting rule applies only when a mixed-partial witness is present in the hypotheses; the two-by-two Jacobian is an algebraic determinant of scalar partials, not a general Jacobian matrix."
     ],
     "review_questions_zh": [
-      "为什么交换两个混合偏导数的次序需要一个专门的见证，而不能仅凭形式化定义自动得到？",
+      "为什么交换两个混合偏导数的次序需要一个专门的见证，而不能仅凭偏导数的定义自动得到？",
       "负势能在第一或第二坐标求导时为什么带出负号？这对共轭势的符号约定意味着什么？",
       "2x2 雅可比行列式的自消、反序相消与复合乘积律分别对应哪些代数恒等式？"
     ],
     "review_questions_en": [
-      "Why does exchanging the order of two mixed partial derivatives need a dedicated witness rather than following automatically from the formal definition?",
+      "Why does exchanging the order of two mixed partial derivatives need a dedicated witness rather than following automatically from the definition of the partial derivatives?",
       "Why does differentiating a negated potential in the first or second coordinate pull out a minus sign, and what does this mean for the sign convention of conjugate potentials?",
       "Which algebraic identities correspond to self-cancellation, reverse-order cancellation and the composition product rule for two-by-two Jacobian determinants?"
     ]
@@ -6625,13 +6625,13 @@
     ],
     "limitations_zh": [
       "原子单位标度未固定玻尔半径与 Hartree 能量的 SI 2019 数值，因此不能用来认证原子单位与 SI 之间的换算。",
-      "该模块没有物理适用范围或模型假设章节，内容只涉及单位读数的换算。",
-      "换算的验证依赖代数与数值证明步骤，不存在跳过内核的捷径。"
+      "这里没有记录物理适用范围或模型假设章节，内容只涉及单位读数的换算。",
+      "换算由代数与数值恒等式验证，每一步都有依据，不存在跳过检查的捷径。"
     ],
     "limitations_en": [
       "The atomic-unit scale does not pin the SI 2019 numerical values of the Bohr radius and Hartree energy, so it cannot certify conversions between atomic units and SI units.",
-      "The module has no physical scope or model-assumptions section; its content is limited to unit-reading conversions.",
-      "The conversion verification relies on algebraic and numerical proof steps, with no kernel-skipping shortcut."
+      "No physical scope or model-assumptions section is recorded; the content is limited to unit-reading conversions.",
+      "The conversions are verified by algebraic and numerical identities, with no step skipped."
     ],
     "review_questions_zh": [
       "为什么电子伏特在自身标度下读数恰为 1？",
@@ -8112,8 +8112,8 @@
     ]
   },
   "CORE-QUANT-19": {
-    "one_liner_zh": "正交变换沿逆坐标拉回作用于复平方可积分子波函数，保持范数与内积；若拉回保持哈密顿量定义域并与之交换，则保持本征值，并在有限维本征空间中带来至少二重简并。",
-    "one_liner_en": "Orthogonal transformations act on complex square-integrable molecular wavefunctions by pullback along the inverse coordinate map, preserving norms and inner products; if the pullback preserves the Hamiltonian domain and commutes with it, it preserves eigenvalues and yields at least two-fold degeneracy in a finite-dimensional eigenspace.",
+    "one_liner_zh": "正交变换沿逆坐标拉回作用于复平方可积分子波函数，保持范数与内积；若拉回保持哈密顿量定义域并与之交换，则保持本征值，并在波函数与其对称伙伴线性无关时于有限维本征空间中带来至少二重简并。",
+    "one_liner_en": "Orthogonal transformations act on complex square-integrable molecular wavefunctions by pullback along the inverse coordinate map, preserving norms and inner products; if the pullback preserves the Hamiltonian domain and commutes with it, it preserves eigenvalues and yields at least two-fold degeneracy in a finite-dimensional eigenspace when the wavefunction and its symmetry partner are linearly independent.",
     "symbols": [
       {
         "sym": "g",
@@ -8180,8 +8180,8 @@
     ]
   },
   "CORE-QUANT-20": {
-    "one_liner_zh": "实约化径向振幅满足常数 4 的 Hardy 不等式；结合动能插值，Coulomb 势 Z/r 对自由算子具有任意斜率小于 1 的相对界，因此由 Kato–Rellich 定理得到自伴性与显式能量下界。",
-    "one_liner_en": "A real reduced radial amplitude obeys Hardy's inequality with constant 4; combined with kinetic interpolation, the Coulomb potential Z/r is relatively bounded with respect to the free operator with any slope below one, so the Kato–Rellich criterion gives self-adjointness and an explicit lower energy bound.",
+    "one_liner_zh": "实约化径向振幅满足常数 4 的 Hardy 不等式；结合动能插值，Coulomb 势 Z/r 对自由算子具有任意斜率小于 1 的相对界，前提是每个算子定义域向量都有范数匹配的径向代表；因此由 Kato–Rellich 定理得到自伴性与显式能量下界。",
+    "one_liner_en": "A real reduced radial amplitude obeys Hardy's inequality with constant 4; combined with kinetic interpolation, the Coulomb potential Z/r is relatively bounded with respect to the free operator with any slope below one, provided each operator-domain vector has a radial representative with matching norms; the Kato–Rellich criterion then gives self-adjointness and an explicit lower energy bound.",
     "symbols": [
       {
         "sym": "u",
@@ -8222,25 +8222,25 @@
     "assumptions_zh": [
       "约化径向振幅 u 在正半轴上平方可积，u/r、u′ 与 u″ 均平方可积，且 u²/r 在 0 与无穷远处趋于 0。",
       "相对界估计要求 u 二阶连续可微且二阶导数平方可积。",
-      "算子结论假设自由算子自伴，且微扰定义域包含自由定义域；三维中自由 −Δ 的极大自伴性需另行提供。",
+      "算子结论假设自由算子自伴，且微扰定义域包含自由定义域；把径向估计传递到算子还要求每个算子定义域向量都有范数匹配的径向代表；三维中自由 −Δ 的极大自伴性需另行提供。",
       "相对界参数满足 a < 1 且 b ≥ 0。"
     ],
     "assumptions_en": [
       "The reduced radial amplitude u is square-integrable on the positive half-line, u/r, u′ and u″ are square-integrable, and u²/r tends to 0 at 0 and at infinity.",
       "The relative bound estimate requires u to be twice continuously differentiable with square-integrable second derivative.",
-      "The operator conclusion assumes a self-adjoint free operator and a perturbation domain containing the free domain; in three dimensions the maximal self-adjointness of the free Laplacian must be supplied separately.",
+      "The operator conclusion assumes a self-adjoint free operator and a perturbation domain containing the free domain; transferring the radial estimate requires a norm-matching radial representative for each operator-domain vector; in three dimensions the maximal self-adjointness of the free Laplacian must be supplied separately.",
       "The relative-bound parameters satisfy a < 1 and b ≥ 0."
     ],
     "limitations_zh": [
-      "自由 −Δ 在三维上的极大自伴性未在本模块证明，必须作为假设提供。",
+      "自由 −Δ 在三维上的极大自伴性未在这里证明，必须作为假设提供。",
       "径向 Hardy 不等式使用一维常数 4，而非三维常数，引用到三维前需注意约化方式。",
-      "模块传递的是抽象 Kato–Rellich 结论，而非新证明的 Coulomb 定理；Coulomb 特定内容都位于假设中。",
+      "这里传递的是抽象 Kato–Rellich 结论，而非新证明的 Coulomb 定理；Coulomb 特定内容都位于假设中。",
       "径向计算不识别算子定义域或所有角动量扇区。"
     ],
     "limitations_en": [
       "The maximal self-adjointness of the free Laplacian in three dimensions is not proved here and must be supplied as an assumption.",
       "The radial Hardy inequality uses the one-dimensional constant 4 rather than the three-dimensional constant, so the reduction must be read carefully before quoting it in three dimensions.",
-      "The module transfers the abstract Kato–Rellich result rather than proving a new Coulomb result; all Coulomb-specific content sits in the hypotheses.",
+      "The development transfers the abstract Kato–Rellich result rather than proving a new Coulomb result; all Coulomb-specific content sits in the hypotheses.",
       "The radial calculation does not identify the operator domain or all angular-momentum sectors."
     ],
     "review_questions_zh": [
@@ -8293,20 +8293,20 @@
       "每个扇区有自己的内积空间、稠定对称算子与形式下界；下界不必被达到。",
       "扇区能量取归一化定义域态上 Rayleigh 商的下确界，可能严格高于形式下界。",
       "电离能隙带符号，放热移除电子时为负。",
-      "两侧试探界要求归一化试探态与扇区形式下界，且不断言下确界达到。",
+      "两侧试探界要求分别属于相应算子定义域的归一化非零试探态与扇区形式下界，且不断言下确界达到。",
       "阈值频率为带符号频率，等于能隙除以普朗克常数。"
     ],
     "assumptions_en": [
       "Each sector has its own inner-product space, densely defined symmetric operator and form lower bound; the bound need not be attained.",
       "The sector energy is the infimum of Rayleigh quotients over normalized domain states and may lie strictly above the form lower bound.",
       "The ionization gap is signed and is negative for exothermic electron removal.",
-      "The two-sided trial bounds require normalized trial states and the sector form lower bounds, and do not assert attainment of the infima.",
+      "The two-sided trial bounds require normalized nonzero trial states in the respective operator domains and the sector form lower bounds, and do not assert attainment of the infima.",
       "The threshold frequency is a signed frequency equal to the gap divided by the Planck constant."
     ],
     "limitations_zh": [
-      "形式下界由公理化设定给出，不保证等于真实基态能量。",
+      "形式下界由公设给出，不保证等于真实基态能量。",
       "若某扇区没有单位向量，下确界按约定为 0，定义会退化。",
-      "电离能隙不编码两个扇区的电子数，类型上不排除同电子数扇区之间的能隙。",
+      "电离能隙不编码两个扇区的电子数，表述上不排除同电子数扇区之间的能隙。",
       "矩阵族需要每个扇区非空有限基；最小值依赖有限维达到性。"
     ],
     "limitations_en": [
@@ -9268,8 +9268,8 @@
     ]
   },
   "CORE-STATMECH-12": {
-    "one_liner_zh": "在中心正方形盒子中，正负边界条件下原点自旋的期望被 Peierls 磁化间隙分开；局域 DLR 核只依赖盒外自旋，并在 Λ 严格位于盒内时保持有限体积 Gibbs 期望不变。",
-    "one_liner_en": "In a centered square box, the origin-spin expectations under plus and minus boundary conditions are separated by the Peierls magnetization gap; the local DLR kernel depends only on spins outside the box and preserves finite-volume Gibbs expectations whenever the region lies strictly inside the box.",
+    "one_liner_zh": "在中心正方形盒子中，正负边界条件下原点自旋的期望被 Peierls 磁化间隙分开；局域 DLR 核只依赖区域 Λ 外的自旋（包括盒内但在 Λ 之外的自旋），并在 Λ 严格位于盒内时保持有限体积 Gibbs 期望不变。",
+    "one_liner_en": "In a centered square box, the origin-spin expectations under plus and minus boundary conditions are separated by the Peierls magnetization gap; the local DLR kernel depends only on spins outside the region Λ (including spins inside the box but outside Λ) and preserves finite-volume Gibbs expectations whenever Λ lies strictly inside the box.",
     "symbols": [
       {
         "sym": "\\beta",
@@ -9336,13 +9336,13 @@
     ],
     "review_questions_zh": [
       "为什么 3 exp(−2βJ) < 1/4 只是充分低温条件而不是尖锐临界值？",
-      "局域 DLR 核为何只需依赖盒外自旋，盒内自旋翻转如何被求和？",
-      "Peierls 间隙与精确磁化强度相差多少，能否在本形式化中改进？"
+      "局域 DLR 核为何只依赖 Λ 外的自旋（包括盒内但在 Λ 之外的自旋），Λ 内自旋翻转如何被求和？",
+      "Peierls 间隙与精确磁化强度相差多少，能否在本理论中改进？"
     ],
     "review_questions_en": [
       "Why is 3 exp(−2βJ) < 1/4 only a sufficient low-temperature condition rather than the sharp critical value?",
-      "Why does the local DLR kernel depend only on exterior spins, and how are the interior spin flips summed?",
-      "How far is the Peierls gap from the exact magnetization, and can it be improved in this formalization?"
+      "Why does the local DLR kernel depend only on spins outside Λ (including spins inside the box but outside Λ), and how are the interior spin flips summed?",
+      "How far is the Peierls gap from the exact magnetization, and can it be improved within this theory?"
     ]
   },
   "CORE-STATMECH-13": {
@@ -9424,8 +9424,8 @@
     ]
   },
   "CORE-STATMECH-14": {
-    "one_liner_zh": "对 Z^d 上平移不变、有限程且有界位点能的格点相互作用，用边长为 m 的立方体铺砌可显式控制体积 L 的配分函数与 q^d 个小块配分函数乘积之间的误差，从而证明还原压力存在热力学极限，并继承对化学势的单调性与凸性。",
-    "one_liner_en": "For translation-invariant, finite-range lattice interactions on Z^d with bounded site energy, tiling by cubes of side m gives an explicit error between the volume-L partition function and the product of q^d small-box partition functions; this proves that the reduced pressure has a thermodynamic limit with monotonicity and convexity in chemical potential.",
+    "one_liner_zh": "对 Z^d 上平移不变、有限程且有界位点能的格点相互作用，在边长为 L（含 Lᵈ 个格点）的立方体中用边长为 m 的立方体铺砌，可显式控制体积 L 的配分函数与 q^d 个小块配分函数乘积之间的误差，从而证明还原压力存在热力学极限，并继承对化学势的单调性与凸性。",
+    "one_liner_en": "For translation-invariant, finite-range lattice interactions on Z^d with bounded site energy, tiling a cube of side length L (containing Lᵈ lattice sites) by cubes of side m gives an explicit error between the volume-L partition function and the product of q^d small-box partition functions; this proves that the reduced pressure has a thermodynamic limit with monotonicity and convexity in chemical potential.",
     "symbols": [
       {
         "sym": "d",
@@ -9477,13 +9477,15 @@
       "相互作用是 Z^d 上平移不变、有限程的格点相互作用，可包含多体项。",
       "位点能量一致有界（|Φ| ≤ B），单点占据 occ 非负。",
       "每个格点对应一个胞体积 V，化学势以分子热能 kT 为单位。",
-      "铺砌由 q^d 个边长为 m 的块组成，并留下宽度小于 m 的壳层。"
+      "铺砌由 q^d 个边长为 m 的块组成，并留下宽度小于 m 的壳层。",
+      "L 为立方体边长，因此立方体含 Lᵈ 个格点。"
     ],
     "assumptions_en": [
       "The interaction is a translation-invariant, finite-range lattice interaction on Z^d and may include many-body terms.",
       "The site energy is uniformly bounded (|Φ| ≤ B) and the single-site occupation occ is nonnegative.",
       "Each lattice site carries one cell of volume V, and the chemical potential is measured in units of the molecular thermal energy kT.",
-      "The tiling consists of q^d blocks of side m and leaves a shell of width less than m."
+      "The tiling consists of q^d blocks of side m and leaves a shell of width less than m.",
+      "L is the cube side length, so the cube contains Lᵈ lattice sites."
     ],
     "limitations_zh": [
       "连续空间或长程模型（如 Lennard-Jones 结晶）不在范围内。",
@@ -42545,7 +42547,7 @@
     ],
     "assumptions_zh": [
       "N 个等权点散射体，波矢采用角单位。",
-      "结构因子为单一位形的相干强度模平方除以 N，保留自项与前向峰。",
+      "结构因子为单一位形的相干振幅模平方除以 N，保留自项与前向峰。",
       "不做系综平均、连续近似或热力学极限。",
       "A₂ 峰计算要求位置在原胞基下具有整数坐标；允许任意有限格点选择与重复位点。"
     ],
@@ -42556,7 +42558,7 @@
       "The A₂ peak calculation requires positions with integer coordinates in the primitive basis and allows any finite set of sites, including repeated sites."
     ],
     "limitations_zh": [
-      "这是单一位形相干强度，不是系综平均的静态结构因子，不能与含关联函数变换的版本混同。",
+      "这是单一位形相干振幅模平方除以 N 得到的强度，不是系综平均的静态结构因子，不能与含关联函数变换的版本混同。",
       "只含单位点散射体，没有原子形状因子、Debye–Waller 因子与吸收。",
       "不处理超晶格或非周期结构，也没有连续近似与热力学极限。"
     ],

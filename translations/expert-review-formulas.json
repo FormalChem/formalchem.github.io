@@ -1224,8 +1224,8 @@
       "label_zh": "正物种的指数下界",
       "label_en": "Exponential lower bound for a positive species",
       "latex": "x_i(0)\\,e^{-K t} \\le x_i(t)",
-      "conditions_zh": "前提：x(i,0) > 0，速率非负，x 为全局古典前向解，t ∈ [0, T]，板带 |x(t)| ≤ B，K 为板带上的 Lipschitz 常数",
-      "conditions_en": "Premises: x(i,0) is positive, rates are nonnegative, x is a global classical forward solution, t lies in [0, T], the slab bound is |x(t)| at most B, and K is a Lipschitz constant on the slab"
+      "conditions_zh": "前提：所有初始浓度非负，x(i,0) > 0，速率非负，x 为全局古典前向解，t ∈ [0, T]，板带 |x(t)| ≤ B，K 为板带上的 Lipschitz 常数",
+      "conditions_en": "Premises: all initial concentrations are nonnegative, x(i,0) is positive, rates are nonnegative, x is a global classical forward solution, t lies in [0, T], the slab bound is |x(t)| at most B, and K is a Lipschitz constant on the slab"
     },
     {
       "decl": "Chemlib.Dynamics.PositiveInvariance.integral_and_tangent",
@@ -2824,8 +2824,8 @@
       "label_zh": "反应物完全位于最大虹吸之外的通道具有正通量",
       "label_en": "Channels whose source vanishes on the greatest siphon have positive flux",
       "latex": "\\alpha_{r,i} = 0\\ (i \\in \\mathrm{GS}(W)) \\implies v_r(c) > 0",
-      "conditions_zh": "前提：c 逐分量非负，W 之外 c(i) > 0，c 为稳态浓度，通道 r 的源复类在最大虹吸上各分量为零",
-      "conditions_en": "Premises: c is componentwise nonnegative, c(i) is positive outside W, c is a stationary concentration, and the source complex of channel r has zero components on the greatest siphon"
+      "conditions_zh": "前提：所有速率常数 k(r) > 0，c 逐分量非负，W 之外 c(i) > 0，c 为稳态浓度，通道 r 的源复类在最大虹吸上各分量为零",
+      "conditions_en": "Premises: all rate constants k(r) are positive, c is componentwise nonnegative, c(i) is positive outside W, c is a stationary concentration, and the source complex of channel r has zero components on the greatest siphon"
     },
     {
       "decl": "Chemlib.Kinetics.ReactionNetwork.greatestSiphon_isGreatest",
@@ -4278,8 +4278,8 @@
       "label_zh": "有限维本征空间中的对称伙伴导致简并",
       "label_en": "Independent symmetry partners force degeneracy in a finite-dimensional eigenspace",
       "latex": "2 \\le \\dim_{\\mathbb{C}}\\,\\mathrm{energyEigenspace}(A,E)",
-      "conditions_zh": "前提：能量本征空间有限维，ψ 属于该空间，且 ψ 与其对称伙伴线性无关",
-      "conditions_en": "Premises: the energy eigenspace is finite-dimensional, ψ lies in it, and ψ and its symmetry partner are linearly independent"
+      "conditions_zh": "前提：拉回保持哈密顿量定义域并与哈密顿量交换，能量本征空间有限维，ψ 属于该空间，且 ψ 与其对称伙伴线性无关",
+      "conditions_en": "Premises: the pullback preserves the Hamiltonian domain and commutes with the Hamiltonian, the energy eigenspace is finite-dimensional, ψ lies in it, and ψ and its symmetry partner are linearly independent"
     }
   ],
   "CORE-QUANT-20": [
@@ -4289,8 +4289,8 @@
       "label_zh": "径向 Hardy 不等式",
       "label_en": "Radial Hardy inequality",
       "latex": "\\int_{0}^{\\infty} \\frac{|u(r)|^{2}}{r^{2}}\\,dr \\le 4\\int_{0}^{\\infty} |u'(r)|^{2}\\,dr",
-      "conditions_zh": "前提：u 在正半轴上平方可积，u/r 与 u′ 平方可积，且 u²/r 在 0 与无穷远处趋于 0",
-      "conditions_en": "Premises: u is square-integrable on the positive half-line, u/r and u′ are square-integrable, and u²/r tends to 0 at 0 and at infinity"
+      "conditions_zh": "前提：u 为实约化径向振幅（RadialWavefunction）：u、u/r 与 u′ 在开半轴 (0, ∞) 上平方可积（关于 dr 测度），u 在 (0, ∞) 上连续可微，且 u²/r 在 0 与无穷远处趋于 0",
+      "conditions_en": "Premises: u is a real reduced radial amplitude (RadialWavefunction): u, u/r and u′ are square-integrable on the open half-line (0, ∞) with respect to dr, u is continuously differentiable on (0, ∞), and u²/r tends to 0 at 0 and at infinity"
     },
     {
       "decl": "Chemlib.QuantumChemistry.Operators.RadialWavefunction.kinetic_interpolation",
@@ -4298,8 +4298,8 @@
       "label_zh": "动能插值不等式",
       "label_en": "Kinetic interpolation inequality",
       "latex": "\\left\\|u'\\right\\|_{2}^{2} \\le \\left\\|u\\right\\|_{2}\\,\\left\\|u''\\right\\|_{2}",
-      "conditions_zh": "前提：u 二阶连续可微且 u″ 平方可积",
-      "conditions_en": "Premises: u is twice continuously differentiable and u″ is square-integrable"
+      "conditions_zh": "前提：u 为实约化径向振幅：u、u/r 与 u′ 在开半轴 (0, ∞) 上平方可积（关于 dr 测度），u 在 (0, ∞) 上连续可微且二阶连续可微，u²/r 在 0 与无穷远处趋于 0，且 u″ 在 (0, ∞) 上平方可积",
+      "conditions_en": "Premises: u is a real reduced radial amplitude: u, u/r and u′ are square-integrable on the open half-line (0, ∞) with respect to dr, u is continuously and twice continuously differentiable on (0, ∞), u²/r tends to 0 at 0 and at infinity, and u″ is square-integrable on (0, ∞)"
     },
     {
       "decl": "Chemlib.QuantumChemistry.Operators.RadialWavefunction.coulomb_relative_bound",
@@ -4307,8 +4307,8 @@
       "label_zh": "Coulomb 势的相对界",
       "label_en": "Relative bound for the Coulomb potential",
       "latex": "\\left\\|\\frac{Z\\,u}{r}\\right\\|_{2} \\le \\varepsilon\\,\\left\\|u''\\right\\|_{2} + \\frac{Z^{2}}{\\varepsilon}\\,\\left\\|u\\right\\|_{2}",
-      "conditions_zh": "前提：ε > 0，u 二阶连续可微且 u″ 平方可积",
-      "conditions_en": "Premises: ε > 0 and u is twice continuously differentiable with square-integrable u″"
+      "conditions_zh": "前提：u 为实约化径向振幅：u、u/r 与 u′ 在开半轴 (0, ∞) 上平方可积（关于 dr 测度），u 在 (0, ∞) 上连续可微且二阶连续可微，u²/r 在 0 与无穷远处趋于 0，u″ 在 (0, ∞) 上平方可积，且 ε > 0",
+      "conditions_en": "Premises: u is a real reduced radial amplitude: u, u/r and u′ are square-integrable on the open half-line (0, ∞) with respect to dr, u is continuously and twice continuously differentiable on (0, ∞), u²/r tends to 0 at 0 and at infinity, u″ is square-integrable on (0, ∞), and ε > 0"
     },
     {
       "decl": "Chemlib.QuantumChemistry.Operators.DenselyDefinedSymmetricOp.coulomb_selfAdjoint_lower_bound",
@@ -4316,8 +4316,8 @@
       "label_zh": "Kato–Rellich 微扰的自伴性与能量下界",
       "label_en": "Self-adjointness and lower bound of the Kato–Rellich perturbation",
       "latex": "c_{\\mathrm{low}} = c - \\max\\left(\\frac{b}{1-a},\\ a|c| + b\\right)",
-      "conditions_zh": "前提：A 自伴且在 c 下方有界，B 关于 A 相对有界，参数满足 a < 1 与 b ≥ 0",
-      "conditions_en": "Premises: A is self-adjoint and bounded below by c, B is relatively bounded by A with a < 1 and b ≥ 0"
+      "conditions_zh": "前提：A 自伴且在 c 下方有界，B 为对称微扰，A 的定义域包含于 B 的定义域，且 B 关于 A 的相对界参数满足 0 ≤ a < 1 与 b ≥ 0",
+      "conditions_en": "Premises: A is self-adjoint and bounded below by c, B is a symmetric perturbation, the domain of A is contained in the domain of B, and the relative-bound parameters of B with respect to A satisfy 0 ≤ a < 1 and b ≥ 0"
     }
   ],
   "CORE-QUANT-21": [
@@ -4336,8 +4336,8 @@
       "label_zh": "电离能隙的下界",
       "label_en": "Lower bound for the ionization gap",
       "latex": "l - u \\le \\Delta E_{\\mathrm{ion}}",
-      "conditions_zh": "前提：l 不超过离子扇区的能量，中性扇区试探态 ψ 的 Rayleigh 商不超过 u",
-      "conditions_en": "Premises: l is at most the ion-sector energy and the neutral trial state ψ has Rayleigh quotient at most u"
+      "conditions_zh": "前提：试探态 ψ 属于中性扇区算子定义域且非零，l 不超过离子扇区的能量，ψ 的 Rayleigh 商不超过 u",
+      "conditions_en": "Premises: the trial state ψ lies in the operator domain of the neutral sector and is nonzero, l is at most the ion-sector energy, and the Rayleigh quotient of ψ is at most u"
     },
     {
       "decl": "Chemlib.QuantumChemistry.Operators.QuantumHamiltonianSystemFamily.ionization_gap_upper_bound",
@@ -4345,8 +4345,8 @@
       "label_zh": "电离能隙的上界",
       "label_en": "Upper bound for the ionization gap",
       "latex": "\\Delta E_{\\mathrm{ion}} \\le u - l",
-      "conditions_zh": "前提：l 不超过中性扇区的能量，离子扇区试探态 ψ 的 Rayleigh 商不超过 u",
-      "conditions_en": "Premises: l is at most the neutral-sector energy and the ion trial state ψ has Rayleigh quotient at most u"
+      "conditions_zh": "前提：试探态 ψ 属于离子扇区算子定义域且非零，l 不超过中性扇区的能量，ψ 的 Rayleigh 商不超过 u",
+      "conditions_en": "Premises: the trial state ψ lies in the operator domain of the ion sector and is nonzero, l is at most the neutral-sector energy, and the Rayleigh quotient of ψ is at most u"
     },
     {
       "decl": "Chemlib.QuantumChemistry.Operators.QuantumHamiltonianSystemFamily.toUnits_ionization_gap_of_trials",
@@ -4354,8 +4354,8 @@
       "label_zh": "两个归一化试探态在任意单位制下夹逼电离能隙",
       "label_en": "Two normalized trial states enclose the ionization gap in every unit system",
       "latex": "\\mathrm{toUnits}(s,\\ E_{0}^{\\mathrm{ion}} - R_{\\mathrm{neutral}}(x)) \\le \\mathrm{toUnits}(s,\\ \\Delta E_{\\mathrm{ion}}) \\le \\mathrm{toUnits}(s,\\ R_{\\mathrm{ion}}(y) - E_{0}^{\\mathrm{neutral}})",
-      "conditions_zh": "前提：x、y 分别为中性扇区与离子扇区的归一化试探态",
-      "conditions_en": "Premises: x and y are normalized trial states in the neutral and ion sectors"
+      "conditions_zh": "前提：x、y 分别为中性扇区与离子扇区算子定义域中的单位向量（范数为 1）",
+      "conditions_en": "Premises: x and y are unit vectors (norm 1) in the operator domains of the neutral and ion sectors"
     }
   ],
   "CORE-SPEC-01": [
@@ -5529,8 +5529,8 @@
       "label_zh": "稳态 Christiansen 周转公式",
       "label_en": "Steady-state Christiansen turnover formula",
       "latex": "r = L\\,\\mathrm{unicyclicNetFlux}(f,b)",
-      "conditions_zh": "前提：所有 f(i) > 0 且 b(i) > 0，总负载 Σ x(i) = L，且对每个 i 有 f(i) x(i) − b(i) x(i+1) = r",
-      "conditions_en": "Premises: f(i) > 0 and b(i) > 0 for all i, total loading Σ x(i) = L, and f(i) x(i) − b(i) x(i+1) = r for every i"
+      "conditions_zh": "前提：环大小 m ≥ 2，所有 f(i) > 0 且 b(i) > 0，总负载 Σ x(i) = L，且对每个 i 有 f(i) x(i) − b(i) x(i+1) = r",
+      "conditions_en": "Premises: the ring size satisfies m ≥ 2, f(i) > 0 and b(i) > 0 for all i, total loading Σ x(i) = L, and f(i) x(i) − b(i) x(i+1) = r for every i"
     },
     {
       "decl": "Chemlib.SurfaceAndCatalysis.UnicyclicCatalyticCycle.thermodynamic_cycle",
@@ -6155,8 +6155,8 @@
       "label_zh": "相对内点处包络与切平面稳定性的等价",
       "label_en": "At a relative interior point, the envelope touches the energy exactly when the tangent plane test passes",
       "latex": "\\mathrm{env}(g)(x) = g(x) \\iff \\forall z \\in \\Delta,\\ \\mathrm{tpd}(g,x,z) \\ge 0",
-      "conditions_zh": "前提：x 位于单纯形的相对内点（各分量严格为正），且 g 在 x 处可微",
-      "conditions_en": "Premises: x lies in the relative interior of the simplex (all components strictly positive) and g is differentiable at x"
+      "conditions_zh": "前提：g 在闭单纯形上连续，x 位于单纯形的相对内点（各分量严格为正），且 g 在 x 处可微",
+      "conditions_en": "Premises: g is continuous on the closed simplex, x lies in the relative interior of the simplex (all components strictly positive), and g is differentiable at x"
     }
   ],
   "Electrochemistry-TafelIdentifiability": [

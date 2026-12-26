@@ -8,6 +8,8 @@ import { entryPath, localePath, withBase } from "../lib/paths"
 import {
   SEARCH_SUGGESTIONS,
   expandQuery,
+  isSingleCharQuery,
+  matchesSingleCharSymbol,
   normalizeFormulaText,
 } from "../lib/searchConfig"
 import { taskSummary, taskTitle } from "../lib/taskTranslations"
@@ -362,6 +364,7 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
   const q = query.trim()
   const needles = useMemo(() => expandQuery(q), [q])
   const qLower = q.toLowerCase()
+  const singleCharQuery = isSingleCharQuery(q)
 
   const entryMap = useMemo(() => {
     const map = new Map<string, IndexEntry>()
@@ -370,7 +373,7 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
   }, [entries])
 
   const proofResults = useMemo<ResultItem[]>(() => {
-    if (!q || !entries) return []
+    if (!q || !entries || singleCharQuery) return []
     const out: ResultItem[] = []
     const seen = new Set<string>()
     const makeItem = (entry: IndexEntry, matchedDecl?: string): ResultItem => {
@@ -425,10 +428,10 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
       }
     }
     return out
-  }, [q, qLower, entries, decls, needles, entryMap, lang, base, domainLabel])
+  }, [q, qLower, singleCharQuery, entries, decls, needles, entryMap, lang, base, domainLabel])
 
   const researchResults = useMemo<ResultItem[]>(() => {
-    if (!q) return []
+    if (!q || singleCharQuery) return []
     const out: ResultItem[] = []
     conjectures.forEach((c, index) => {
       const domainsText = (c.domains?.length ? c.domains : [c.domain]).map(domainLabel).join(" ")
@@ -481,12 +484,12 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
       }
     }
     return out
-  }, [q, conjectures, research, needles, lang, domainLabel, researchHref])
+  }, [q, singleCharQuery, conjectures, research, needles, lang, domainLabel, researchHref])
 
-  const formulaResults = useMemo<ResultItem[]>(() => {
-    if (!q || !formulaUnits) return []
+  const formulaResults = useMemo<{ items: ResultItem[]; total: number }>(() => {
+    if (!q || !formulaUnits) return { items: [], total: 0 }
     const qNorm = normalizeFormulaText(q)
-    const singleChar = q.length === 1
+    const singleChar = singleCharQuery
     const rawNeedles = [...new Set(needles.map((n) => n.toLowerCase()).filter(Boolean))]
     const normNeedles = [...new Set(rawNeedles.map(normalizeFormulaText).filter(Boolean))]
     const rawHayMatches = (rawHay: string, normHay: string) =>
@@ -503,28 +506,33 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
         const label = lang === "zh"
           ? formula.label_zh || formula.label || formula.decl
           : formula.label || formula.label_zh || formula.decl
-        const fields = singleChar
-          ? [formula.label, formula.label_zh, formula.decl, formula.latex]
-          : [
-              formula.label,
-              formula.label_zh,
-              formula.decl,
-              formula.latex,
-              formula.conditions ?? "",
-              formula.conditions_zh ?? "",
-            ]
-        const rawHay = fields.join(" ").toLowerCase()
-        const normHay = fields.map(normalizeFormulaText).join(" ")
-        if (!rawHayMatches(rawHay, normHay)) continue
-        const labelRaw = `${formula.label} ${formula.label_zh}`.toLowerCase()
-        const labelNorm = normalizeFormulaText(`${formula.label} ${formula.label_zh}`)
-        const declRaw = formula.decl.toLowerCase()
-        const latexRaw = formula.latex.toLowerCase()
-        const latexNorm = normalizeFormulaText(formula.latex)
         let score = 5
-        if (labelRaw.includes(qLower) || labelNorm.includes(qNorm)) score = 2
-        else if (declRaw.includes(qLower)) score = 3
-        else if (latexRaw.includes(qLower) || latexNorm.includes(qNorm)) score = 4
+        if (singleChar) {
+          // One-character queries match exact physical-symbol tokens only.
+          if (matchesSingleCharSymbol(q, formula.latex)) score = 3
+          else if (matchesSingleCharSymbol(q, formula.label, formula.label_zh)) score = 4
+          else continue
+        } else {
+          const fields = [
+            formula.label,
+            formula.label_zh,
+            formula.decl,
+            formula.latex,
+            formula.conditions ?? "",
+            formula.conditions_zh ?? "",
+          ]
+          const rawHay = fields.join(" ").toLowerCase()
+          const normHay = fields.map(normalizeFormulaText).join(" ")
+          if (!rawHayMatches(rawHay, normHay)) continue
+          const labelRaw = `${formula.label} ${formula.label_zh}`.toLowerCase()
+          const labelNorm = normalizeFormulaText(`${formula.label} ${formula.label_zh}`)
+          const declRaw = formula.decl.toLowerCase()
+          const latexRaw = formula.latex.toLowerCase()
+          const latexNorm = normalizeFormulaText(formula.latex)
+          if (labelRaw.includes(qLower) || labelNorm.includes(qNorm)) score = 2
+          else if (declRaw.includes(qLower)) score = 3
+          else if (latexRaw.includes(qLower) || latexNorm.includes(qNorm)) score = 4
+        }
         const formulaIndex = formula.formulaIndex
         candidates.push({
           score,
@@ -543,16 +551,22 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
         const symbol = unit.symbols[symbolIndex]
         const sym = (symbol.sym ?? "").trim()
         if (!sym) continue
-        const fields = singleChar
-          ? [symbol.sym]
-          : [symbol.sym, symbol.meaning, symbol.meaning_zh]
-        const rawHay = fields.join(" ").toLowerCase()
-        const normHay = fields.map(normalizeFormulaText).join(" ")
-        if (!rawHayMatches(rawHay, normHay)) continue
-        const symNorm = normalizeFormulaText(sym)
-        const exact = symNorm === qNorm || sym.toLowerCase() === qLower
-        const prefix = symNorm.startsWith(qNorm)
-        const score = exact ? 0 : prefix ? 1 : 2
+        let score: number
+        if (singleChar) {
+          const symExact = matchesSingleCharSymbol(q, sym)
+          const meaningExact = matchesSingleCharSymbol(q, symbol.meaning, symbol.meaning_zh)
+          if (!symExact && !meaningExact) continue
+          score = symExact ? 0 : 2
+        } else {
+          const fields = [symbol.sym, symbol.meaning, symbol.meaning_zh]
+          const rawHay = fields.join(" ").toLowerCase()
+          const normHay = fields.map(normalizeFormulaText).join(" ")
+          if (!rawHayMatches(rawHay, normHay)) continue
+          const symNorm = normalizeFormulaText(sym)
+          const exact = symNorm === qNorm || sym.toLowerCase() === qLower
+          const prefix = symNorm.startsWith(qNorm)
+          score = exact ? 0 : prefix ? 1 : 2
+        }
         const meaning = lang === "zh"
           ? symbol.meaning_zh || symbol.meaning
           : symbol.meaning || symbol.meaning_zh
@@ -590,11 +604,14 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
       }
     }
     candidates.sort((a, b) => a.score - b.score || a.order.localeCompare(b.order))
-    return candidates.slice(0, 60).map((candidate) => candidate.item)
-  }, [q, qLower, formulaUnits, needles, lang, domainLabel, expertReviewHref])
+    return {
+      items: candidates.slice(0, 60).map((candidate) => candidate.item),
+      total: candidates.length,
+    }
+  }, [q, qLower, singleCharQuery, formulaUnits, needles, lang, domainLabel, expertReviewHref])
 
   const taskResults = useMemo<ResultItem[]>(() => {
-    if (!q || !tasks) return []
+    if (!q || !tasks || singleCharQuery) return []
     const out: ResultItem[] = []
     for (const task of tasks) {
       const hay = [
@@ -618,15 +635,15 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
       })
     }
     return out
-  }, [q, tasks, needles, lang, domainLabel, tasksHref])
+  }, [q, singleCharQuery, tasks, needles, lang, domainLabel, tasksHref])
 
   const groups = useMemo<ResultGroup[]>(() => {
     const list: ResultGroup[] = [
       {
         id: "formulas",
         label: t(lang, "search.group.formulas"),
-        items: formulaResults.slice(0, GROUP_LIMIT),
-        total: formulaResults.length,
+        items: formulaResults.items.slice(0, GROUP_LIMIT),
+        total: formulaResults.total,
         moreHref: `${expertReviewHref}?q=${encodeURIComponent(q)}`,
       },
       {
@@ -792,7 +809,14 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
               <div key={group.id} className="gs-group">
                 <div className="gs-group-head">
                   <span>{group.label}</span>
-                  <span className="gs-group-count">{group.total}</span>
+                  <span className="gs-group-count">
+                    {group.items.length < group.total
+                      ? t(lang, "search.showingCount", {
+                          shown: group.items.length,
+                          total: group.total,
+                        })
+                      : group.total}
+                  </span>
                 </div>
                 {group.items.map((item) => {
                   const index = flat.indexOf(item)
