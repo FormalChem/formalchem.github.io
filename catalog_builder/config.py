@@ -61,6 +61,21 @@ PAPER_ZENODO_DOIS: dict[str, str] = {
     "Conjectures/Mohar": "10.5281/zenodo.25106438",
 }
 
+# Only exact study-to-deposit matches. MorseAnd2DLJ covers just part of the v4 monograph.
+STUDY_ZENODO_SUITES = {
+    "perdew-sun-exact-exchange": "Conjectures/PerdewSunFx",
+    "muller-q2-atomic": "Conjectures/MullerQ2Atomic",
+    "universal-ionization-67": "Conjectures/UniversalIonization",
+    "be-ionization": "Conjectures/BeIonization",
+    "lj8-global-optimality": "Conjectures/LJ8GlobalMin",
+    "mohar-median-eigenvalues": "Conjectures/Mohar",
+    "lower-endotactic-persistence": "Conjectures/LowerEndotacticPersistence",
+    "catalysis-hopf-erk": "Conjectures/CatalysisHopfERK",
+    "electrocatalysis-limits": "Conjectures/ElectrocatalysisGlobalLimits",
+    "fancher-horowitz-tur": "Conjectures/FancherHorowitz",
+    "phase-eq-nrtl": "Conjectures/PhaseEqThermo",
+}
+
 INFRASTRUCTURE = {"Megatheorems", "Meta"}
 
 # Curated showcase declarations rendered on the portal with verbatim Lean 4

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from collections import Counter
 from pathlib import Path
@@ -14,11 +15,13 @@ from .config import (
     PAPER_ZENODO_DOIS,
     PUBLISH_COMPANION_PAPERS,
     REPO_URL,
+    STUDY_ZENODO_SUITES,
     _COMPANION_PAPER_ACTIVITY_RE,
     board_of,
 )
+from .expert_workbench import _mask_lean
 from .sources import _github_url, _normalize_https_repo_url, _resolve_commit_sha, git
-from .validation import _UniqueKeyLoader, _nonempty
+from .validation import _UniqueKeyLoader, _nonempty, _unique_json_object
 
 
 def undisclosed_axioms(core_src: Path, core_root: str) -> int:
@@ -189,6 +192,127 @@ def load_open_tasks(src: Path, repo_url: str = REPO_URL) -> list[dict]:
     return tasks
 
 
+_LEAN_PROOF = re.compile(
+    r"^[ \t]*(?:@\[[^\]]*\][ \t]*)*"
+    r"(?:(?:private|protected|public|noncomputable|unsafe)\s+)*"
+    r"(?:theorem|lemma)\s+(«[^»]+»|[^\s:({\[]+)",
+    re.MULTILINE,
+)
+
+
+def _inside(root: Path, value: str, *prefixes: Path) -> bool:
+    if not _nonempty(value):
+        return False
+    path = Path(value)
+    if path.is_absolute() or ".." in path.parts:
+        return False
+    resolved = (root / path).resolve()
+    root = root.resolve()
+    return any(
+        path.is_relative_to(prefix) and resolved.is_relative_to(root / prefix)
+        for prefix in prefixes
+    )
+
+
+def _study_declarations(root: Path, targets: list[str]) -> list[dict]:
+    """Count overlapping targets once, using the outermost workspace as module root."""
+    files = {}
+    for target in sorted(map(Path, targets), key=lambda p: len(p.parts)):
+        base = root / ("lean" if target.parts[0] == "lean" else target)
+        for file in (root / target).rglob("*.lean"):
+            if file.is_symlink() and not file.resolve().is_relative_to(root.resolve()):
+                raise RuntimeError(f"Lean file outside research checkout: {file}")
+            files.setdefault(file, base)
+    blocks = []
+    for file in sorted(files):
+        names = _LEAN_PROOF.findall(_mask_lean(file.read_text(encoding="utf-8")))
+        if names:
+            module = ".".join(file.relative_to(files[file]).with_suffix("").parts)
+            blocks.append({"module": module, "declarations": names})
+    return blocks
+
+
+def _study_entries(root: Path, registry: Path, doc: dict) -> list[dict]:
+    """Join v2 study metadata to the audit registry before rendering the archive."""
+    if doc.get("source_project") != "FormalChemResearch":
+        raise RuntimeError(f"{registry}: expected source_project FormalChemResearch")
+    audits = {}
+    for audit in doc["entries"]:
+        if not isinstance(audit, dict) or not all(
+            _nonempty(audit.get(k)) for k in ("id", "path", "audit_module", "axioms")
+        ):
+            raise RuntimeError(f"{registry}: invalid audit entry {audit!r}")
+        eid = audit["id"]
+        if eid in audits:
+            raise RuntimeError(f"{registry}: duplicate audit id {eid!r}")
+        audit_path = "lean/" + audit["audit_module"].replace(".", "/") + ".lean"
+        if audit["path"] != audit_path or not (root / audit_path).is_file():
+            raise RuntimeError(f"{registry}: invalid audit path for {eid!r}")
+        audits[eid] = audit
+
+    path = registry.with_name("studies.json")
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique_json_object)
+    except (OSError, ValueError) as exc:
+        raise RuntimeError(f"Unable to read/parse study registry {path}: {exc}") from exc
+    if not isinstance(data, dict) or type(data.get("schema_version")) is not int or data["schema_version"] != 2:
+        raise RuntimeError(f"{path}: expected schema_version 2")
+    studies = data.get("studies")
+    if not isinstance(studies, list) or not studies:
+        raise RuntimeError(f"{path}: expected a non-empty studies list")
+
+    entries = []
+    seen = set()
+    for study in studies:
+        if not isinstance(study, dict):
+            raise RuntimeError(f"{path}: study must be a mapping")
+        for field in ("slug", "title", "domain", "summary", "audit_module", "lean_root",
+                      "verification_level", "verify_cmd", "paper_pdf"):
+            if not _nonempty(study.get(field)):
+                raise RuntimeError(f"{path}: study missing non-empty {field!r}")
+        slug = study["slug"]
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or slug in seen:
+            raise RuntimeError(f"{path}: invalid or duplicate study slug {slug!r}")
+        seen.add(slug)
+        audit = audits.get(slug)
+        if not audit or audit["audit_module"] != study["audit_module"]:
+            raise RuntimeError(f"{path}: no matching audit for {slug!r}")
+        if audit["axioms"] != "standard_only":
+            raise RuntimeError(f"{registry}: expected standard_only axioms for {slug!r}")
+        suite = Path("studies") / slug
+        targets = study.get("lean_targets")
+        if not isinstance(targets, list) or not targets:
+            raise RuntimeError(f"{path}: missing lean_targets for {slug!r}")
+        for target in targets:
+            if not _inside(root, target, Path("lean"), suite) or not (root / target).is_dir():
+                raise RuntimeError(f"{path}: invalid lean target for {slug!r}: {target!r}")
+        if not any(Path(target) in Path(audit["path"]).parents for target in targets):
+            raise RuntimeError(f"{path}: audit outside lean_targets for {slug!r}")
+        pdf = study["paper_pdf"]
+        if not _inside(root, pdf, suite) or not pdf.endswith(".pdf") or not (root / pdf).is_file():
+            raise RuntimeError(f"{path}: invalid paper_pdf for {slug!r}")
+        guide = study.get("zh_guide")
+        if "zh_guide" in study and (not _inside(root, guide, suite) or not (root / guide).is_file()):
+            raise RuntimeError(f"{path}: invalid zh_guide for {slug!r}")
+        for field in ("tier", "paper_pages"):
+            value = study.get(field)
+            if field == "paper_pages" and value is None:
+                continue
+            if type(value) is not int or value <= 0:
+                raise RuntimeError(f"{path}: invalid {field} for {slug!r}")
+        entries.append({
+            "id": slug, "path": targets[0], "title": study["title"], "domain": study["domain"],
+            "kind": "paper", "status": "proved", "axioms": audit["axioms"],
+            "notes": study["summary"], "paper_pdf": pdf, "paper_pages": study.get("paper_pages"),
+            "zh_guide": guide,
+            "verified_declarations": _study_declarations(root, targets),
+        })
+    missing = audits.keys() - seen - {"upstream-audit", "common"}
+    if missing:
+        raise RuntimeError(f"{path}: missing studies for {sorted(missing)}")
+    return entries
+
+
 def load_research_archive(
     research_src: Path,
     research_repo_url: str,
@@ -213,11 +337,15 @@ def load_research_archive(
     if not isinstance(doc, dict) or not isinstance(doc.get("entries"), list):
         raise RuntimeError(f"{registry}: expected mapping with an entries list")
 
+    version = doc.get("schema_version", 1)
+    if type(version) is not int or version not in (1, 2):
+        raise RuntimeError(f"{registry}: unsupported schema_version {version!r}")
+    raw_entries = _study_entries(research_src, registry, doc) if version == 2 else doc["entries"]
     entries: list[dict] = []
     seen_ids: set[str] = set()
     matched_pdfs: set[str] = set()
     matched_dois: set[str] = set()
-    for raw in doc["entries"]:
+    for raw in raw_entries:
         if not isinstance(raw, dict):
             raise RuntimeError(f"{registry}: entries must be mappings")
         for field in ("id", "title", "domain", "kind", "path", "status", "axioms"):
@@ -271,19 +399,34 @@ def load_research_archive(
         if zh.get("notes"):
             record["notes_zh"] = zh["notes"]
 
-        if entry_fs.is_dir():
+        suite = research_src / "studies" / eid if version == 2 else entry_fs
+        if suite.is_dir():
             for field, filename in (
                 ("suite_readme_url", "README.md"),
                 ("suite_readme_zh_url", "README.zh-CN.md"),
                 ("derivation_url", "DERIVATION.md"),
             ):
-                candidate = entry_fs / filename
+                candidate = suite / filename
                 if candidate.is_file():
                     record[field] = _github_url(
                         repo_url, full_sha, "blob", candidate.relative_to(research_src).as_posix()
                     )
 
-        if include_companion_papers:
+        if version == 2 and raw["zh_guide"]:
+            record["suite_readme_zh_url"] = _github_url(repo_url, full_sha, "blob", raw["zh_guide"])
+
+        if include_companion_papers and version == 2:
+            record["paper_pdf_url"] = _github_url(repo_url, full_sha, "blob", raw["paper_pdf"])
+            if (pages := raw["paper_pages"]) is not None:
+                record["paper_pages"] = pages
+            if eid in STUDY_ZENODO_SUITES:
+                doi = PAPER_ZENODO_DOIS.get(STUDY_ZENODO_SUITES[eid])
+                if not _nonempty(doi):
+                    raise RuntimeError(f"Missing Zenodo DOI for {eid!r}")
+                matched_dois.add(eid)
+                record["paper_doi"] = doi
+                record["paper_doi_url"] = f"https://doi.org/{doi}"
+        elif include_companion_papers:
             # PAPER_PDF_ASSETS / PAPER_ZENODO_DOIS are keyed on repository-relative
             # suite paths (e.g. "Conjectures/Mohar"); research entries live under lean/.
             norm_path = path[len("lean/"):] if path.startswith("lean/") else path
@@ -302,7 +445,12 @@ def load_research_archive(
 
         entries.append(record)
 
-    if include_companion_papers:
+    if include_companion_papers and version == 2:
+        missing_dois = sorted(STUDY_ZENODO_SUITES.keys() - matched_dois)
+        if missing_dois:
+            raise RuntimeError("Unmatched STUDY_ZENODO_SUITES: " + ", ".join(missing_dois))
+
+    if include_companion_papers and version == 1:
         missing_pdfs = sorted(set(PAPER_PDF_ASSETS) - matched_pdfs)
         if missing_pdfs:
             raise RuntimeError(
@@ -319,7 +467,7 @@ def load_research_archive(
     kinds = Counter(e["kind"] for e in entries)
     statuses = Counter(e["status"] for e in entries)
     summary = {
-        "schema_version": 1,
+        "schema_version": version,
         "repo": "FormalChem/FormalChem-Research",
         "repo_url": repo_url,
         "commit": full_sha,
