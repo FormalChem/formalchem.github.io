@@ -642,7 +642,7 @@
   },
   "CORE-KIN-19": {
     "title_zh": "正相容类中的缺额零存在性",
-    "doc_summary_zh": "正相容类中的缺额零存在性——Birch 定理保证每个正相容类含复平衡态，缺额零定理保证速率全正、弱可逆且缺额为零时每个正相容类有唯一正平衡，且 Horn–Jackson 能量沿正轨道耗散。",
+    "doc_summary_zh": "正相容类中的缺额零存在性——Birch 定理保证每个正相容类含复平衡态，缺额零定理保证速率全正、弱可逆且缺额为零时每个正相容类内有唯一正平衡，且 Horn–Jackson 能量沿正轨道耗散。",
     "model_assumptions_zh": [],
     "caveats_zh": [],
     "expert_rationale_zh": null
@@ -809,7 +809,7 @@
   },
   "CORE-META-10": {
     "title_zh": "化学的符号、单位与代数策略",
-    "doc_summary_zh": "化学的符号、单位与代数策略——chemlib_pos 使局部前提记录中的符号见证可供正性策略使用。",
+    "doc_summary_zh": "化学的符号、单位与代数策略——chemlib_pos 使局部前提记录中的符号见证可供正性策略使用；chemlib_units 强制量纲一致性检查，正性与非零分母仍需显式物理前提。",
     "model_assumptions_zh": [],
     "caveats_zh": [],
     "expert_rationale_zh": null

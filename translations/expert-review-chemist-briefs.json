@@ -1913,8 +1913,8 @@
     ]
   },
   "CORE-DYN-06": {
-    "one_liner_zh": "在反射 Neumann 边界下建立多物种正向反应–扩散流，证明空间涨落方差按 2l 乘最小扩散系数指数衰减，并构造两物种可逆反应–扩散显式解，给出 L² 距离的指数收敛。",
-    "one_liner_en": "A multi-species forward reaction–diffusion flow is built with reflecting Neumann boundaries, the spatial fluctuation variance decays exponentially at rate 2l times the slowest diffusivity, and an explicit two-species reversible solution yields exponential convergence in L2 distance.",
+    "one_liner_zh": "在反射 Neumann 边界下建立多物种正向反应–扩散流，证明空间涨落方差按 2l 乘最小扩散系数指数衰减，并构造两物种可逆反应–扩散显式解，给出 L² 距离以速率 min{D(π/L)², kf + kb} 指数收敛。",
+    "one_liner_en": "A multi-species forward reaction–diffusion flow is built with reflecting Neumann boundaries, the spatial fluctuation variance decays exponentially at rate 2l times the slowest diffusivity, and an explicit two-species reversible solution yields exponential convergence in L2 distance at rate min{D(pi/L)^2, kf + kb}.",
     "symbols": [
       {
         "sym": "D",
@@ -1976,12 +1976,12 @@
     ],
     "limitations_zh": [
       "正向净涨落功为正时方差衰减估计可能失效。",
-      "收敛速度取空间间隙与均匀模反应间隙的较小者，不覆盖非线性反应。",
+      "收敛速度是 min{D(π/L)², kf + kb}（单位 s⁻¹），即扩散弛豫率与均匀模反应速率之和的较小者；不覆盖非线性反应。",
       "两物种解只含均匀分量与第一余弦模态，不含高阶模态。"
     ],
     "limitations_en": [
       "Positive net fluctuation work can invalidate the variance-decay estimate.",
-      "The convergence rate is the smaller of the spatial gap and the uniform-mode reaction gap, and nonlinear reactions are not covered.",
+      "The convergence rate is min{D(pi/L)^2, kf + kb} (units s⁻¹), the smaller of the diffusive relaxation rate and the uniform-mode reaction rate sum, and nonlinear reactions are not covered.",
       "The two-species solution contains only the uniform component and the first cosine mode, not higher modes."
     ],
     "review_questions_zh": [
@@ -4330,12 +4330,12 @@
       }
     ],
     "assumptions_zh": [
-      "有向生成树以汇点络合物为根，每个顶点沿有向边可达根且根的出边唯一。",
+      "有向生成树以汇点络合物为根：根没有出边，同一联动类中每个其余顶点恰有一条指向根的有向出边。",
       "平行反应通道作为独立标签计入树的枚举。",
       "速率常数全为正且网络弱可逆，保证每个根存在生成树。"
     ],
     "assumptions_en": [
-      "A directed spanning tree is rooted at its sink complex; every vertex reaches the root along directed edges and the root has no outgoing edge.",
+      "A directed spanning tree is rooted at its sink complex: the root has no outgoing edge, and every other vertex in the same linkage class has a unique outgoing edge directed toward the root.",
       "Parallel reaction channels are counted as independent labels in the tree enumeration.",
       "All rate constants are positive and the network is weakly reversible, ensuring a tree exists for every root."
     ],
@@ -4397,21 +4397,21 @@
     ],
     "assumptions_zh": [
       "速率常数全为正，网络缺额为零且弱可逆。",
-      "初始态 x0 位于正相容类中，质量作用动力学保持相容类不变。",
-      "Horn–Jackson 能量以正参考态 b 为基准，且在正浓度处可微。"
+      "初始态 x0 位于正相容类中，质量作用动力学保持相容类不变，唯一性在过 x0 的正相容类内成立。",
+      "Horn–Jackson 能量以与 x0 同处一个正相容类的正参考态 b 为基准，且在正浓度处可微。"
     ],
     "assumptions_en": [
       "All rate constants are positive, the network has zero deficiency and is weakly reversible.",
-      "The initial state x0 lies in a positive compatibility class, and mass-action dynamics preserves the class.",
-      "The Horn–Jackson energy is referenced to a positive state b and is differentiable at positive concentrations."
+      "The initial state x0 lies in a positive compatibility class, mass-action dynamics preserves the class, and uniqueness holds within the positive compatibility class through x0.",
+      "The Horn–Jackson energy is referenced to a positive state b in the same positive compatibility class as x0 and is differentiable at positive concentrations."
     ],
     "limitations_zh": [
-      "缺额零定理只保证正平衡的唯一存在，不给出显式解析式。",
+      "缺额零定理只保证每个正相容类内正平衡的唯一存在，不给出显式解析式。",
       "耗散结论只沿正轨道成立，边界上的浓度需另行处理。",
       "不覆盖缺额非零或非弱可逆网络的稳定性。"
     ],
     "limitations_en": [
-      "The deficiency-zero result guarantees unique existence of a positive equilibrium but gives no explicit closed form.",
+      "The deficiency-zero result guarantees a unique positive equilibrium within each positive compatibility class but gives no explicit closed form.",
       "The dissipation result holds only along positive trajectories; boundary concentrations require separate treatment.",
       "Stability of networks with nonzero deficiency or without weak reversibility is not covered."
     ],
@@ -5357,13 +5357,13 @@
     ]
   },
   "CORE-META-10": {
-    "one_liner_zh": "把局部前提中的正性条件转为可用的符号证据，并给出摩尔热能 RT 与分子热能 kB T 两种标度。",
-    "one_liner_en": "Local positivity hypotheses become usable sign evidence, and two thermal scales are provided: the molar thermal energy RT and the molecular thermal energy kB T.",
+    "one_liner_zh": "把局部前提中的正性条件转为可用的符号证据，并给出摩尔热能 RT 与分子热能 kB T 两种热能标度。",
+    "one_liner_en": "Local positivity hypotheses become usable sign evidence, and two thermal energy scales are provided: the molar thermal energy RT and the molecular thermal energy kB T.",
     "symbols": [
       {
         "sym": "E_{\\mathrm{m}}",
-        "zh": "摩尔热能",
-        "en": "molar thermal energy"
+        "zh": "摩尔热能标度",
+        "en": "molar thermal energy scale"
       },
       {
         "sym": "R",
@@ -5377,8 +5377,8 @@
       },
       {
         "sym": "E_{\\mathrm{mol}}",
-        "zh": "单个分子的平均热能",
-        "en": "average thermal energy per molecule"
+        "zh": "分子热能标度 kB T",
+        "en": "thermal energy scale kB T"
       },
       {
         "sym": "k_B",
@@ -5388,19 +5388,19 @@
     ],
     "assumptions_zh": [
       "符号前提局部于每个表达式，温度与常数严格为正。",
-      "摩尔热能与分子热能通过阿伏伽德罗常数相互换算。"
+      "关系 R = NA kB 是外部物理背景，本模块未在两个热能坐标定理之间证明该关系。"
     ],
     "assumptions_en": [
       "Sign hypotheses are local to each expression, and temperatures and constants are strictly positive.",
-      "Molar and molecular thermal energies are interconverted through Avogadro's number."
+      "The relation R = NA kB is external physical background; it is not proved between the two thermal-energy coordinate theorems in this module."
     ],
     "limitations_zh": [
       "零温度或零常数下正性结论失效。",
-      "只处理标量符号与代数，不涉及量纲一致性检查本身。"
+      "量纲一致性由 chemlib 的单位检查策略强制检查；正性与非零分母仍需显式的物理前提。"
     ],
     "limitations_en": [
       "Positivity conclusions fail at zero temperature or zero constants.",
-      "Only scalar signs and algebra are handled; dimensional consistency checking itself is not covered."
+      "Dimensional consistency is enforced by the chemlib unit-checking tactic, while positivity and nonzero denominators still require explicit physical hypotheses."
     ],
     "review_questions_zh": [
       "摩尔热能 RT 与分子热能 kB T 在数值上相差哪个常数？",
@@ -6373,8 +6373,8 @@
     ]
   },
   "CORE-QUANT-10": {
-    "one_liner_zh": "类氢原子束缚态：约化径向波函数为 r^(l+1) 乘 exp(−Zr/(n a₀)) 再乘缔合 Laguerre 多项式；能级为 −Z² 乘 Rydberg 能量除以 n²，其中 Rydberg 能量等于动能系数除以 Bohr 半径平方；从 m 到 n 的发射光子能量为 Z²(1/n² − 1/m²) 乘 Rydberg 能量；固定角动量下不同主量子数的径向波函数正交；库仑维里关系给出平均动能为 −E，平均势能为 2E；第 n 壳层的磁多重度之和为 n²，计入自旋后为 2n²。",
-    "one_liner_en": "Hydrogenic bound states: the reduced radial wave function is r^(l+1) times exp(−Zr/(n a₀)) times an associated Laguerre polynomial; the energy level is −Z² times the Rydberg energy over n², where the Rydberg energy is the kinetic coefficient over the Bohr radius squared; the emission photon energy from m to n is Z²(1/n² − 1/m²) times the Rydberg energy; radial wave functions with different principal quantum numbers at fixed angular momentum are orthogonal; the Coulomb virial relation gives average kinetic energy −E and average potential energy 2E; the magnetic multiplicities in shell n sum to n², or 2n² with spin doubling.",
+    "one_liner_zh": "类氢原子束缚态：约化径向波函数为 r^(l+1) 乘 exp(−Zr/(n a₀)) 再乘缔合 Laguerre 多项式；能级为 −Z² 乘 Rydberg 能量除以 n²，其中 Rydberg 能量等于动能系数除以 Bohr 半径平方；从高能级 m 到低能级 n（m > n ≥ 1）的发射光子能量为 Z²(1/n² − 1/m²) 乘 Rydberg 能量，且 E(m) − E(n) > 0；固定角动量下不同主量子数的径向波函数正交；库仑维里关系给出平均动能为 −E，平均势能为 2E；第 n 壳层的磁多重度之和为 n²，计入自旋后为 2n²。",
+    "one_liner_en": "Hydrogenic bound states: the reduced radial wave function is r^(l+1) times exp(−Zr/(n a₀)) times an associated Laguerre polynomial; the energy level is −Z² times the Rydberg energy over n², where the Rydberg energy is the kinetic coefficient over the Bohr radius squared; the emission photon energy from higher level m to lower level n with m > n ≥ 1 is Z²(1/n² − 1/m²) times the Rydberg energy and is positive, E(m) − E(n) > 0; radial wave functions with different principal quantum numbers at fixed angular momentum are orthogonal; the Coulomb virial relation gives average kinetic energy −E and average potential energy 2E; the magnetic multiplicities in shell n sum to n², or 2n² with spin doubling.",
     "symbols": [
       {
         "sym": "u_{nl}(r)",
@@ -6407,22 +6407,24 @@
         "en": "associated Laguerre polynomial"
       },
       {
-        "sym": "\\Delta E_{n \\to m}",
-        "zh": "n 到 m 的跃迁能",
-        "en": "transition energy from n to m"
+        "sym": "\\Delta E_{m \\to n}",
+        "zh": "从高能级 m 到低能级 n 的发射光子能量",
+        "en": "emission photon energy from upper level m to lower level n"
       }
     ],
     "assumptions_zh": [
       "约化三维径向方程采用测度 dr 与原点正则边界条件。",
       "核电荷、Bohr 半径与动能系数均为正；物理束缚态要求 n ≥ 1。",
       "只构造非相对论离散本征族，不包含连续散射态。",
-      "壳层计数使用磁多重度 2l+1，并可选乘自旋 2。"
+      "壳层计数使用磁多重度 2l+1，并可选乘自旋 2。",
+      "发射跃迁方向为 m → n（m > n ≥ 1），光子能量 E(m) − E(n) 为正。"
     ],
     "assumptions_en": [
       "The reduced three-dimensional radial equation uses the measure dr and the regular boundary condition at the origin.",
       "Nuclear charge, Bohr radius and kinetic coefficient are positive; physical bound states require n ≥ 1.",
       "Only the nonrelativistic discrete eigenfamily is constructed, without continuum scattering states.",
-      "Shell counting uses magnetic multiplicities 2l+1 and optionally multiplies by the spin factor 2."
+      "Shell counting uses magnetic multiplicities 2l+1 and optionally multiplies by the spin factor 2.",
+      "Emission transitions run from m to n with m > n >= 1, giving positive photon energy E(m) - E(n)."
     ],
     "limitations_zh": [
       "完备性、算符定义域分类与连续散射态不在范围内。",
@@ -6908,32 +6910,32 @@
     ],
     "assumptions_zh": [
       "参考算符在稠密定义域上对称且自伴，二次型有下界 c。",
-      "扰动相对参考算符有界，斜率 a 在 [0,1) 内，截距 b 非负。",
+      "扰动 B 为稠密定义对称算符，定义域包含参考算符定义域，且相对参考算符有界，斜率 a 在 [0,1) 内，截距 b 非负。",
       "虚轴位移判据要求 μ 非零，位移满射性在 ±iμ 成对检验。"
     ],
     "assumptions_en": [
       "The reference operator is symmetric and self-adjoint on a dense domain, with quadratic-form lower bound c.",
-      "The perturbation is relatively bounded by the reference operator, with slope a in [0,1) and nonnegative intercept b.",
+      "The perturbation B is densely defined and symmetric with domain containing the reference domain, and is relatively bounded by the reference operator with slope a in [0,1) and nonnegative intercept b.",
       "The imaginary-shift criterion requires nonzero mu and tests surjectivity at ±iμ in pairs."
     ],
     "limitations_zh": [
       "只处理相对有界对称扰动，不覆盖奇异扰动或形式非对称扰动。",
-      "形式下界下降量为 max(b/(1−a), a|c| + b)，不声称最优。",
+      "形式下界 c − max(b/(1−a), a|c| + b) 是 Kato–Rellich 判据给出的充分下界，不是必要条件，也不声称最优。",
       "实位移双射性只对严格低于下界的实位移成立。"
     ],
     "limitations_en": [
       "Only relatively bounded symmetric perturbations are treated, not singular or formally non-symmetric perturbations.",
-      "The quadratic-form lower-bound drop is max(b/(1-a), a|c| + b), and optimality is not claimed.",
+      "The quadratic-form lower bound c - max(b/(1-a), a|c| + b) is a certified sufficient lower bound from the Kato–Rellich criterion, not a necessary condition, and is not claimed to be sharp.",
       "Bijectivity of real shifts holds only for real shifts strictly below the lower bound."
     ],
     "review_questions_zh": [
       "为什么自伴算符在 ±iμ 两个位移都满射就足以判定自伴？",
-      "Kato–Rellich 形式下界为什么减去 max(b/(1−a), a|c| + b)？",
+      "Kato–Rellich 形式下界为什么是减去 max(b/(1−a), a|c| + b) 的充分下界，而非必要条件？",
       "低于基态能时位移算符为何处处双射？"
     ],
     "review_questions_en": [
       "Why does surjectivity of both ±iμ shifts suffice to conclude self-adjointness?",
-      "Why does the Kato–Rellich quadratic-form lower bound subtract max(b/(1-a), a|c| + b)?",
+      "Why is the Kato–Rellich quadratic-form lower bound a sufficient bound obtained by subtracting max(b/(1-a), a|c| + b), rather than a necessary condition?",
       "Why is the shift operator everywhere bijective below the ground energy?"
     ]
   },

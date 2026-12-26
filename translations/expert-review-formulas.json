@@ -2329,18 +2329,18 @@
       "kind": "theorem",
       "label_zh": "缺额零定理：每个正相容类有唯一正平衡",
       "label_en": "Deficiency-zero theorem: unique positive equilibrium in every positive class",
-      "latex": "\\delta = 0,\\ \\text{weakly reversible} \\;\\Rightarrow\\; \\exists!\\,x > 0:\\ \\mathrm{complexBalanced}(x)",
-      "conditions_zh": "前提：速率常数全正、网络缺额为零且弱可逆，初始态 x0 为正",
-      "conditions_en": "Premises: positive rates, zero deficiency, weak reversibility and positive initial state x0"
+      "latex": "\\delta = 0,\\ \\text{weakly reversible} \\;\\Rightarrow\\; \\exists!\\,x > 0:\\ x \\in \\mathcal{C}_+(x_0),\\ \\mathrm{complexBalanced}(x)",
+      "conditions_zh": "前提：速率常数全正、网络缺额为零且弱可逆，初始态 x0 为正；唯一性限制在过 x0 的正化学计量相容类中",
+      "conditions_en": "Premises: positive rates, zero deficiency, weak reversibility and positive initial state x0; uniqueness is within the positive stoichiometric compatibility class through x0"
     },
     {
       "decl": "deficiency_zero_dissipation",
       "kind": "theorem",
       "label_zh": "相对复平衡态的 Horn–Jackson 能量沿正轨道耗散",
       "label_en": "Horn–Jackson energy relative to a complex-balanced state dissipates along positive trajectories",
-      "latex": "\\frac{d}{dt} E_b(u(t)) \\le 0,\\quad \\frac{d}{dt} E_b(u(t)) = 0 \\iff \\mathrm{complexBalanced}(u(t))",
-      "conditions_zh": "前提：正浓度处的全局正向质量作用轨道",
-      "conditions_en": "Premises: global forward mass-action trajectory at positive concentrations"
+      "latex": "\\exists\\,b:\\ b \\in \\mathcal{C}_+(x_0),\\ \\mathrm{complexBalanced}(b),\\quad \\forall t > 0,\\ \\frac{d}{dt}E_b(u(t)) \\le 0,\\quad \\frac{d}{dt}E_b(u(t)) = 0 \\iff \\mathrm{complexBalanced}(u(t))",
+      "conditions_zh": "前提：速率常数全正、网络缺额为零且弱可逆，初始态 x0 为正，u 为正浓度处的全局正向质量作用轨道；t > 0 且 u(t) 为正，参考态 b 位于过 x0 的同一正相容类",
+      "conditions_en": "Premises: positive rates, zero deficiency, weak reversibility, positive initial state x0, and a global forward mass-action trajectory u at positive concentrations; t > 0 with u(t) positive, and reference state b in the same positive compatibility class through x0"
     }
   ],
   "CORE-KIN-20": [
@@ -3374,9 +3374,9 @@
       "kind": "theorem",
       "label_zh": "Rydberg–Balmer 跃迁能",
       "label_en": "Rydberg–Balmer transition energy",
-      "latex": "\\Delta E_{n \\to m} = Z^2\\left(\\frac{1}{n^2} - \\frac{1}{m^2}\\right) R_y",
-      "conditions_zh": "前提：发射要求 m > n ≥ 1（上能级 m，下能级 n）",
-      "conditions_en": "Premises: emission requires m > n ≥ 1 (upper level m, lower level n)"
+      "latex": "\\Delta E_{m \\to n} = E_m - E_n = Z^2\\left(\\frac{1}{n^2} - \\frac{1}{m^2}\\right) R_y > 0,\\qquad m > n \\ge 1",
+      "conditions_zh": "前提：发射方向为 m → n（上能级 m，下能级 n），要求 m > n ≥ 1 且光子能量 E_m − E_n > 0",
+      "conditions_en": "Premises: emission is m -> n (upper level m, lower level n), requiring m > n >= 1 and positive photon energy E_m - E_n > 0"
     },
     {
       "decl": "virial",
@@ -3631,9 +3631,9 @@
       "kind": "theorem",
       "label_zh": "Kato–Rellich 自伴性保持",
       "label_en": "Kato–Rellich preservation of self-adjointness",
-      "latex": "A = A^{*},\\ a < 1 \\;\\Rightarrow\\; (A+B)^{*} = A+B,\\quad \\operatorname{dom}(A+B)^{*} = \\operatorname{dom} A",
-      "conditions_zh": "前提：B 相对 A 有界，斜率 a < 1，截距 b ≥ 0",
-      "conditions_en": "Premises: B relatively bounded by A with slope a < 1 and intercept b >= 0"
+      "latex": "A = A^{*},\\ B \\subseteq B^{*},\\ \\operatorname{dom} A \\subseteq \\operatorname{dom} B,\\ a < 1 \\;\\Rightarrow\\; (A+B)^{*} = A+B,\\quad \\operatorname{dom}(A+B)^{*} = \\operatorname{dom} A",
+      "conditions_zh": "前提：A 自伴；B 为稠密定义对称算符，D(A) ⊆ D(B)，B 相对 A 有界且斜率 a < 1、截距 b ≥ 0",
+      "conditions_en": "Premises: A self-adjoint; B densely defined and symmetric with D(A) subset of D(B), relatively bounded by A with slope a < 1 and intercept b >= 0"
     },
     {
       "decl": "kato_rellich_lower_bound",
@@ -3641,8 +3641,8 @@
       "label_zh": "Kato–Rellich 形式下界",
       "label_en": "Kato–Rellich quadratic-form lower bound",
       "latex": "\\inf_{x \\neq 0} \\frac{\\langle x, (A+B)x\\rangle}{\\|x\\|^{2}} \\ge c - \\max\\!\\left(\\frac{b}{1-a},\\, a|c| + b\\right)",
-      "conditions_zh": "前提：A 自伴且有二次型下界 c，B 相对 A 有界（a < 1）",
-      "conditions_en": "Premises: A self-adjoint with quadratic-form lower bound c, B relatively bounded by A (a < 1)"
+      "conditions_zh": "前提：A 自伴且有二次型下界 c；B 为稠密定义对称算符且相对 A 有界（斜率 a < 1，截距 b ≥ 0）；所得下界是充分下界，不声称最优",
+      "conditions_en": "Premises: A self-adjoint with quadratic-form lower bound c; B densely defined and symmetric, relatively bounded by A (slope a < 1, intercept b >= 0); the resulting bound is sufficient and not claimed sharp"
     },
     {
       "decl": "bijective_below_ground",
