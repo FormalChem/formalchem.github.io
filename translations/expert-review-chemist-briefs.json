@@ -655,73 +655,6 @@
       "After irreversible decay the peak rate at optimal pH stays below the intrinsic rate; how does the peak change as the decay rate constant increases?"
     ]
   },
-  "CORE-BRIDGE-01": {
-    "one_liner_zh": "把渗透压、一级反应半衰期与热电压等不同分支的定律统一到量纲一致的标量形式，并保持量纲不变。",
-    "one_liner_en": "Laws from different branches—osmotic pressure, first-order half-life and thermal voltage—are unified in dimensionally consistent scalar form.",
-    "symbols": [
-      {
-        "sym": "\\Pi",
-        "zh": "渗透压",
-        "en": "osmotic pressure"
-      },
-      {
-        "sym": "R",
-        "zh": "摩尔气体常数",
-        "en": "molar gas constant"
-      },
-      {
-        "sym": "T",
-        "zh": "热力学温度",
-        "en": "thermodynamic temperature"
-      },
-      {
-        "sym": "V",
-        "zh": "溶液体积",
-        "en": "solution volume"
-      },
-      {
-        "sym": "t_{1/2}",
-        "zh": "一级反应半衰期",
-        "en": "first-order half-life"
-      },
-      {
-        "sym": "k",
-        "zh": "一级速率常数",
-        "en": "first-order rate constant"
-      },
-      {
-        "sym": "V_T",
-        "zh": "热电压",
-        "en": "thermal voltage"
-      }
-    ],
-    "assumptions_zh": [
-      "各标量模型使用国际单位制的常数取值，量纲等式保持量纲一致。",
-      "物理读数要求速率、温度、频率与分母均为正。"
-    ],
-    "assumptions_en": [
-      "The scalar models use SI values of their constants, and the equalities preserve dimensions.",
-      "Physical readings require positive rates, temperatures, frequencies and denominators."
-    ],
-    "limitations_zh": [
-      "代数恒等式在分母为零时按形式运算延拓，不对应物理读数。",
-      "只统一命名与量纲，不引入新的动力学或热力学机制。"
-    ],
-    "limitations_en": [
-      "Algebraic identities extend through formal division at zero denominators and do not correspond to physical readings.",
-      "Only naming and dimensions are unified; no new kinetic or thermodynamic mechanism is introduced."
-    ],
-    "review_questions_zh": [
-      "渗透压公式与理想气体压强公式形式相同，物理来源有何不同？",
-      "热电压 RT/F 的量纲是什么，298 K 时约为多少？",
-      "一级反应半衰期与速率常数成反比，量纲是否自洽？"
-    ],
-    "review_questions_en": [
-      "The osmotic-pressure formula has the same form as the ideal-gas pressure; how do their physical origins differ?",
-      "What is the dimension of the thermal voltage RT/F, and approximately what value does it take at 298 K?",
-      "The first-order half-life is inversely proportional to the rate constant; are the dimensions consistent?"
-    ]
-  },
   "CORE-BRIDGE-02": {
     "one_liner_zh": "证明 Boltzmann 分布是对称转移矩阵的平稳分布，给出缔合平衡常数与混合平衡的摩尔能量形式，并说明由端点组成反推配比的唯一条件。",
     "one_liner_en": "The Boltzmann distribution is stationary for a symmetric transition matrix, association equilibria are expressed with molar energies and RT, and mixture fractions are recoverable only when endpoint compositions differ.",
@@ -5985,8 +5918,8 @@
     ]
   },
   "CORE-META-14": {
-    "one_liner_zh": "固定组成下的 Maxwell 关系：在两个自然坐标与物质量坐标下，若混合偏导数存在且相等，则二阶混合偏导可交换次序；负势能求导带出负号，2x2 雅可比行列式满足自消、反序相消与复合乘积律，功变换与逆热变换恢复焓。",
-    "one_liner_en": "Maxwell relations at fixed composition: in two natural coordinates and an amount coordinate, if the mixed partial derivatives exist and agree then second-order mixed partials commute; differentiating a negated potential pulls out a minus sign, two-by-two Jacobian determinants satisfy self-cancellation, reverse-order cancellation and the composition product rule, and a work transform followed by the inverse heat transform recovers enthalpy.",
+    "one_liner_zh": "固定组成下的 Maxwell 关系：若势函数在切片上二阶连续可微，Schwarz 定理给出二阶混合偏导可交换次序；负势能求导带出负号，2x2 雅可比行列式满足自消、反序相消与复合乘积律，功变换与逆热变换恢复焓。",
+    "one_liner_en": "Maxwell relations at fixed composition: if the potential is twice continuously differentiable on the slice, Schwarz's theorem gives equality of the mixed second partials; differentiating a negated potential pulls out a minus sign, two-by-two Jacobian determinants satisfy self-cancellation, reverse-order cancellation and the composition product rule, and a work transform followed by the inverse heat transform recovers enthalpy.",
     "symbols": [
       {
         "sym": "f",
@@ -6025,34 +5958,34 @@
       }
     ],
     "assumptions_zh": [
-      "混合偏导数的存在与相等作为假设（混合偏导见证）给出，而不是从二阶连续可微推出。",
+      "混合偏导数的对称性由切片上的二阶连续可微性（Schwarz 定理）推出，而不是作为独立假设给出。",
       "两个一阶偏导函数通过实数导数定义，没有附加可微性假设。",
-      "交换混合偏导次序只在同一坐标点的见证下有效。"
+      "交换混合偏导次序要求在同一坐标点的光滑切片见证。"
     ],
     "assumptions_en": [
-      "The existence and equality of the mixed partial derivatives are given as a hypothesis (a mixed-partial witness), not derived from twice continuous differentiability.",
+      "Symmetry of mixed partial derivatives follows from twice continuous differentiability on the slice (Schwarz's theorem) rather than being assumed independently.",
       "The two first-order partial derivative functions are defined through the real derivative, with no extra differentiability hypothesis.",
-      "Exchanging the order of mixed partials is valid only with a witness at the same coordinate point."
+      "Exchanging the order of mixed partials requires a smooth-slice witness at the same coordinate point."
     ],
     "limitations_zh": [
-      "没有从 C²（Schwarz）正则性推出混合偏导相等；混合偏导对称性直接从见证得到。",
+      "光滑切片条件（二阶连续可微）比混合偏导存在且相等更强，将适用范围收窄到光滑切片。",
       "导数函数不带可微性假设，负号法则依赖全除导数定义。",
-      "偏导改写规则只在假设中存在混合偏导见证时生效；2x2 雅可比是标量偏导数的代数行列式，不是一般雅可比矩阵。"
+      "偏导改写规则只在假设中存在光滑切片见证时生效；2x2 雅可比是标量偏导数的代数行列式，不是一般雅可比矩阵。"
     ],
     "limitations_en": [
-      "Equality of mixed partials is not derived from twice continuous differentiability (Schwarz); the symmetry result follows directly from the witness.",
+      "The smooth-slice condition (twice continuous differentiability) is strictly stronger than assuming the mixed partials exist and agree, narrowing the scope to smooth slices.",
       "The derivative functions carry no differentiability hypotheses, and the minus-sign rule relies on the totalized derivative definition.",
-      "The partial-derivative rewriting rule applies only when a mixed-partial witness is present in the hypotheses; the two-by-two Jacobian is an algebraic determinant of scalar partials, not a general Jacobian matrix."
+      "The partial-derivative rewriting rule applies only when a smooth-slice witness is present in the hypotheses; the two-by-two Jacobian is an algebraic determinant of scalar partials, not a general Jacobian matrix."
     ],
     "review_questions_zh": [
-      "为什么交换两个混合偏导数的次序需要一个专门的见证，而不能仅凭偏导数的定义自动得到？",
+      "为什么切片上二阶连续可微就足以由 Schwarz 定理推出混合偏导相等，而不必把它单独作为假设？",
       "负势能在第一或第二坐标求导时为什么带出负号？这对共轭势的符号约定意味着什么？",
       "2x2 雅可比行列式的自消、反序相消与复合乘积律分别对应哪些代数恒等式？"
     ],
     "review_questions_en": [
-      "Why does exchanging the order of two mixed partial derivatives need a dedicated witness rather than following automatically from the definition of the partial derivatives?",
-      "Why does differentiating a negated potential in the first or second coordinate pull out a minus sign, and what does this mean for the sign convention of conjugate potentials?",
-      "Which algebraic identities correspond to self-cancellation, reverse-order cancellation and the composition product rule for two-by-two Jacobian determinants?"
+      "Why does twice continuous differentiability on the slice suffice for Schwarz's theorem to give equality of mixed partials without assuming it separately?",
+      "Why does differentiating a negated potential in the first or second coordinate pull out a minus sign, and what does this mean for the conjugate-potential sign convention?",
+      "Which algebraic identities do self-cancellation, reverse-order cancellation and the composition product rule of the two-by-two Jacobian determinant correspond to?"
     ]
   },
   "CORE-META-15": {
@@ -6512,69 +6445,69 @@
     ]
   },
   "CORE-QUANT-03": {
-    "one_liner_zh": "Pauli 与 Rabi 算符的对称性：三个 Pauli 矩阵与两能级 Rabi 哈密顿量生成对称线性算子；对归一化试验态，Pauli 哈密顿量的物理 Rayleigh 能量等于相应的二次型能量。",
-    "one_liner_en": "Symmetry of the Pauli and Rabi operators: the three Pauli matrices and the two-level Rabi Hamiltonian generate symmetric linear operators; for a normalized trial state, the physical Rayleigh energy of a Pauli Hamiltonian equals the corresponding quadratic-form energy.",
+    "one_liner_zh": "对称量子可观测量：在算子定义域上形式自伴的算符给出实数期望值，不同本征值的本征向量正交；对称线性算符、自伴算符与 Hermitian 矩阵都满足相应的实谱与正交性质，并给出二次型能量的标度与线性读出。",
+    "one_liner_en": "Symmetric quantum observables: a formally self-adjoint operator on its domain has real expectation values and eigenvectors with distinct eigenvalues are orthogonal; symmetric linear operators, self-adjoint operators and Hermitian matrices satisfy the corresponding real-spectrum and orthogonality properties, with quadratic-form energy scaling and linear readout.",
     "symbols": [
       {
-        "sym": "k",
-        "zh": "Pauli 矩阵指标（Fin 3）",
-        "en": "Pauli matrix index (Fin 3)"
+        "sym": "A",
+        "zh": "对称或形式自伴线性算子",
+        "en": "symmetric or formally self-adjoint linear operator"
       },
       {
-        "sym": "Ω",
-        "zh": "Rabi 耦合强度",
-        "en": "Rabi coupling strength"
+        "sym": "x, y",
+        "zh": "定义域中的向量",
+        "en": "vectors in the domain"
       },
       {
-        "sym": "Δ",
-        "zh": "Rabi 失谐",
-        "en": "Rabi detuning"
+        "sym": "a, b",
+        "zh": "本征值",
+        "en": "eigenvalues"
       },
       {
-        "sym": "q",
-        "zh": "量子哈密顿量系统实例",
-        "en": "quantum Hamiltonian system instance"
-      },
-      {
-        "sym": "x",
-        "zh": "归一化试验态（‖x‖ = 1）",
-        "en": "normalized trial state (‖x‖ = 1)"
+        "sym": "M",
+        "zh": "Hermitian 矩阵",
+        "en": "Hermitian matrix"
       },
       {
         "sym": "e",
-        "zh": "能量单位",
-        "en": "energy unit"
+        "zh": "能量标度",
+        "en": "energy scale"
+      },
+      {
+        "sym": "J",
+        "zh": "线性读出映射",
+        "en": "linear readout map"
       }
     ],
     "assumptions_zh": [
-      "Pauli 矩阵 σ_k（k ∈ Fin 3）为 Hermitian 矩阵，因此其欧氏空间线性算子对称。",
-      "两能级 Rabi 哈密顿量对任意实耦合 Ω 与实失谐 Δ 为 Hermitian，因此其线性算子对称。",
-      "Pauli 试验能量结论要求状态空间为 EuclideanSpace ℂ (Fin 2)，x 属于算符定义域且 ‖x‖ = 1，并且 (op q) x = pauli(k) x。"
+      "算符在其定义域上形式自伴，因此任意定义域向量的二次型期望值为实数。",
+      "对称线性算符的不同本征值对应本征向量在环境空间中正交；自伴算符与 Hermitian 矩阵继承相同性质。",
+      "二次型能量以给定能量标度缩放，其数值等于实二次型乘以能量标度；线性读出通过能量标度因子化。"
     ],
     "assumptions_en": [
-      "The Pauli matrices σ_k (k ∈ Fin 3) are Hermitian, so their Euclidean-space linear operators are symmetric.",
-      "The two-level Rabi Hamiltonian is Hermitian for all real couplings Ω and real detunings Δ, so its linear operator is symmetric.",
-      "The Pauli trial-energy result requires the state space EuclideanSpace ℂ (Fin 2), x in the operator domain with ‖x‖ = 1, and (op q) x = pauli(k) x."
+      "The operator is formally self-adjoint on its domain, so the quadratic-form expectation of every domain vector is real.",
+      "Eigenvectors of a symmetric linear operator with distinct eigenvalues are orthogonal in the ambient space; self-adjoint operators and Hermitian matrices inherit the same properties.",
+      "Quadratic-form energy is scaled by a given energy unit, with its value equal to the real quadratic form times that scale; a linear readout factors through the energy scale."
     ],
     "limitations_zh": [
-      "本模块只证明 Pauli 与 Rabi 算符的对称性以及归一化 Pauli 试验能量的等式；一般对称算符的期望值与不同本征值对应的本征向量正交等结论位于导入的 `SymmetricCore` 模块中。",
-      "试验能量结论只对归一化态（‖x‖ = 1）成立，且要求 (op q) x = pauli(k) x。",
-      "不包含时间演化、测量公设或一般算符代数关系。"
+      "形式伴随对称性足以保证期望值为实数与本征向量正交，但不蕴含自伴性，也不要求稠密定义域。",
+      "不包含时间演化、测量公设或一般算符代数关系。",
+      "本征值实性与正交性只针对定义域内非零本征向量或对称线性算符的本征空间成立。"
     ],
     "limitations_en": [
-      "This module proves only the symmetry of the Pauli and Rabi operators and the normalized Pauli trial-energy identity; general symmetric-operator results such as real expectations and orthogonality of eigenvectors for distinct eigenvalues live in the imported `SymmetricCore` module.",
-      "The trial-energy result holds only for normalized states (‖x‖ = 1) and requires (op q) x = pauli(k) x.",
-      "Time evolution, measurement postulates and general operator algebra relations are not included."
+      "Formal-adjoint symmetry suffices for real expectations and eigenvector orthogonality but does not imply self-adjointness or require a dense domain.",
+      "Time evolution, measurement postulates and general operator algebra relations are not included.",
+      "Reality of eigenvalues and orthogonality apply only to nonzero domain eigenvectors or eigenspaces of symmetric linear operators."
     ],
     "review_questions_zh": [
-      "为什么 Pauli 矩阵与 Rabi 哈密顿量的 Hermitian 性可以直接推出相应线性算子的对称性？",
-      "归一化条件 ‖x‖ = 1 在把物理 Rayleigh 能量写成二次型能量时起什么作用？",
-      "`pauli_trialEnergy` 为什么需要假设 (op q) x = pauli(k) x，而不对任意哈密顿量成立？"
+      "为什么算符在定义域上形式自伴就能保证期望值为实数，而不需要稠密定义域？",
+      "不同本征值的本征向量为什么必然正交？自伴算符与 Hermitian 矩阵如何继承这一结论？",
+      "二次型能量的数值为何等于实二次型乘以能量标度，线性读出为何能通过能量标度因子化？"
     ],
     "review_questions_en": [
-      "Why does the Hermitian property of the Pauli matrices and the Rabi Hamiltonian directly imply symmetry of the corresponding linear operators?",
-      "What role does the normalization ‖x‖ = 1 play when rewriting the physical Rayleigh energy as a quadratic-form energy?",
-      "Why does `pauli_trialEnergy` require (op q) x = pauli(k) x rather than holding for an arbitrary Hamiltonian?"
+      "Why does formal self-adjointness on the operator domain guarantee real expectation values without requiring a dense domain?",
+      "Why are eigenvectors with distinct eigenvalues necessarily orthogonal, and how do self-adjoint operators and Hermitian matrices inherit this?",
+      "Why does the value of quadratic-form energy equal the real quadratic form times the energy scale, and why does a linear readout factor through that scale?"
     ]
   },
   "CORE-QUANT-04": {
@@ -7087,8 +7020,8 @@
     ]
   },
   "CORE-QUANT-12": {
-    "one_liner_zh": "有下界的量子哈密顿量：在稠密定义域上对称且具有二次型下界的哈密顿量，任意非零试探态的 Rayleigh 商（⟨x, Ĥx⟩ 的实部除以范数平方）都不低于基态能量估计；本征态上的 Rayleigh 商等于本征值，不同本征值的本征态正交；跃迁能量定义为末态与初态 Rayleigh 商之差，本征态上等于谱隙，且满足 Bohr 关系：跃迁能量等于普朗克常数乘频率，向上跃迁对应正频率。",
-    "one_liner_en": "Lower-bounded quantum Hamiltonians: for a Hamiltonian symmetric on a dense domain with a quadratic-form lower bound, the Rayleigh quotient of any nonzero trial state (real part of ⟨x, Ĥx⟩ over the squared norm) is at least the ground-energy estimate; on an eigenstate the Rayleigh quotient equals the eigenvalue, and eigenstates with distinct eigenvalues are orthogonal; transition energy is the difference of final and initial Rayleigh quotients, equals the spectral gap on eigenstates, and obeys the Bohr relation: transition energy equals Planck's constant times frequency, with positive frequency for upward transitions.",
+    "one_liner_zh": "有下界的量子哈密顿量：在稠密定义域上对称且具有二次型下界的哈密顿量，任意非零试探态的 Rayleigh 商（⟨x, Ĥx⟩ 的实部除以范数平方）都不低于能量下界估计；本征态上的 Rayleigh 商等于本征值，不同本征值的本征态正交；跃迁能量定义为末态与初态 Rayleigh 商之差，本征态上等于谱隙，且满足 Bohr 关系：跃迁能量等于普朗克常数乘频率，向上跃迁对应正频率。",
+    "one_liner_en": "Lower-bounded quantum Hamiltonians: for a Hamiltonian symmetric on a dense domain with a quadratic-form lower bound, the Rayleigh quotient of any nonzero trial state (real part of ⟨x, Ĥx⟩ over the squared norm) is at least the energy lower-bound estimate; on an eigenstate the Rayleigh quotient equals the eigenvalue, and eigenstates with distinct eigenvalues are orthogonal; transition energy is the difference of final and initial Rayleigh quotients, equals the spectral gap on eigenstates, and obeys the Bohr relation: transition energy equals Planck's constant times frequency, with positive frequency for upward transitions.",
     "symbols": [
       {
         "sym": "\\hat{H}",
@@ -7128,25 +7061,27 @@
     ],
     "assumptions_zh": [
       "哈密顿量在稠密定义域上对称，并具有给定的二次型下界。",
-      "基态能量估计是下界，不要求被某个态取到。",
-      "频率带符号，向上跃迁取正值。",
-      "只有非零本征态才通过 Rayleigh 商给出谱线。"
+      "能量下界估计是给定的下界，不要求被某个态取到。",
+      "频率带符号，向上跃迁取正值；阈值频率是带符号的跃迁频率。",
+      "只有非零本征态才通过 Rayleigh 商给出谱线；每个扇区需要非空有限基。"
     ],
     "assumptions_en": [
       "The Hamiltonian is symmetric on a dense domain and has a given quadratic-form lower bound.",
-      "The ground-energy estimate is a lower bound and need not be attained by any state.",
-      "Frequencies are signed, with positive values for upward transitions.",
-      "Only nonzero eigenstates yield spectral lines through their Rayleigh quotients."
+      "The energy lower-bound estimate is a given lower bound and need not be attained by any state.",
+      "Frequencies are signed, with positive values for upward transitions; the threshold frequency is a signed transition frequency.",
+      "Only nonzero eigenstates yield spectral lines through their Rayleigh quotients; each sector requires a nonempty finite basis."
     ],
     "limitations_zh": [
       "仅假设二次型下界，不提供本质自伴性或完备谱分解。",
-      "基态能量不必被取到，变分界可能不是紧的。",
-      "跃迁能量只对非零本征态精确等于谱隙。"
+      "能量下界不必被取到，变分界可能不是紧的；扇区能量是归一化定义域态 Rayleigh 商的下确界，可能严格高于能量下界。",
+      "跃迁能量只对非零本征态精确等于谱隙；电离隙是带符号的扇区能量差，且不编码两个扇区的电子数。",
+      "扇区能量定义本身对没有单位向量的扇区按约定返回零，模块内每次使用都提供见证。"
     ],
     "limitations_en": [
       "Only a quadratic-form lower bound is assumed; essential self-adjointness or a complete spectral decomposition is not provided.",
-      "The ground energy need not be attained, so the variational bound may not be tight.",
-      "Transition energy equals the spectral gap exactly only on nonzero eigenstates."
+      "The energy lower bound need not be attained, so the variational bound may not be tight; sector energy is the infimum of Rayleigh quotients over normalized domain states and may lie strictly above the energy lower bound.",
+      "Transition energy equals the spectral gap exactly only on nonzero eigenstates; the ionization gap is a signed difference of sector energies that does not encode electron counts.",
+      "The sector-energy definition silently returns zero for a sector without unit vectors, although every in-module use supplies a witness."
     ],
     "review_questions_zh": [
       "为什么对称性加二次型下界就能给出变分下界？若下界不被取到会怎样？",
@@ -7663,78 +7598,6 @@
       "Why is the constant in the radial Hardy inequality 4, and how does it relate to the three-dimensional radial problem?",
       "Why can the relative-bound slope ε take any positive value below one, with the intercept Z²/ε adjusting accordingly?",
       "Does the lower-bound conclusion for the Coulomb perturbation still hold if self-adjointness of the free operator is not provided?"
-    ]
-  },
-  "CORE-QUANT-21": {
-    "one_liner_zh": "不同扇区可以有各自的粒子数与希尔伯特空间；每个扇区的能量由其形式下界与归一化试探态的 Rayleigh 商夹逼，两个扇区能量之差给出带符号的电离能隙，并在任意相干单位制下由两个归一化试探态从两侧包围。",
-    "one_liner_en": "Sectors may have different particle numbers and Hilbert spaces; each sector's energy is bracketed by its form lower bound and Rayleigh quotients of normalized trial states, the difference of the two sector energies gives a signed ionization gap, and two normalized trial states enclose it from both sides in every coherent unit system.",
-    "symbols": [
-      {
-        "sym": "E_{0}",
-        "zh": "扇区形式下界",
-        "en": "form lower bound of a sector"
-      },
-      {
-        "sym": "E_{\\mathrm{sector}}",
-        "zh": "扇区能量的下确界",
-        "en": "infimum of the sector energy"
-      },
-      {
-        "sym": "\\Delta E_{\\mathrm{ion}}",
-        "zh": "电离能隙",
-        "en": "ionization gap"
-      },
-      {
-        "sym": "R_{q}(x)",
-        "zh": "扇区 q 中试探态的 Rayleigh 商",
-        "en": "Rayleigh quotient of a trial state in sector q"
-      },
-      {
-        "sym": "x",
-        "zh": "非零试探态",
-        "en": "nonzero trial state"
-      },
-      {
-        "sym": "h",
-        "zh": "普朗克常数",
-        "en": "Planck constant"
-      }
-    ],
-    "assumptions_zh": [
-      "每个扇区有自己的内积空间、稠定对称算子与形式下界；下界不必被达到。",
-      "扇区能量取归一化定义域态上 Rayleigh 商的下确界，可能严格高于形式下界。",
-      "电离能隙带符号，放热移除电子时为负。",
-      "两侧试探界要求分别属于相应算子定义域的归一化非零试探态与扇区形式下界，且不断言下确界达到。",
-      "阈值频率为带符号频率，等于能隙除以普朗克常数。"
-    ],
-    "assumptions_en": [
-      "Each sector has its own inner-product space, densely defined symmetric operator and form lower bound; the bound need not be attained.",
-      "The sector energy is the infimum of Rayleigh quotients over normalized domain states and may lie strictly above the form lower bound.",
-      "The ionization gap is signed and is negative for exothermic electron removal.",
-      "The two-sided trial bounds require normalized nonzero trial states in the respective operator domains and the sector form lower bounds, and do not assert attainment of the infima.",
-      "The threshold frequency is a signed frequency equal to the gap divided by the Planck constant."
-    ],
-    "limitations_zh": [
-      "形式下界由公设给出，不保证等于真实基态能量。",
-      "若某扇区没有单位向量，下确界按约定为 0，定义会退化。",
-      "电离能隙不编码两个扇区的电子数，表述上不排除同电子数扇区之间的能隙。",
-      "矩阵族需要每个扇区非空有限基；最小值依赖有限维达到性。"
-    ],
-    "limitations_en": [
-      "The form lower bound is given axiomatically and is not guaranteed to equal the true ground-state energy.",
-      "If a sector has no unit vector, the infimum is zero by convention and the definition degenerates.",
-      "The ionization gap does not encode the electron counts of the two sectors, so a gap between sectors with the same electron number is not excluded by the formulation.",
-      "The matrix family needs a nonempty finite basis in each sector, and its minimum relies on finite-dimensional attainment."
-    ],
-    "review_questions_zh": [
-      "为什么电离能隙的定义不区分两个扇区的电子数，这会带来什么风险？",
-      "扇区没有单位态时，按约定取零的下确界为什么失去变分意义？",
-      "两侧试探界为何只要求归一化试探态而不要求下确界达到？"
-    ],
-    "review_questions_en": [
-      "Why does the definition of the ionization gap not distinguish the electron counts of the two sectors, and what risk does this create?",
-      "When a sector has no unit state, why does the infimum set to zero by convention lose its variational meaning?",
-      "Why do the two-sided trial bounds need only normalized trial states and not attainment of the infima?"
     ]
   },
   "CORE-SPEC-01": {
@@ -10975,12 +10838,12 @@
       }
     ],
     "assumptions_zh": [
-      "`flow : M → ℝ → State → State` 作为全函数定义在整个 `ℝ × State` 上；公理只约束非负时间与指定不变集内的状态，因此非负时间与不变集限制的是公理的适用范围，而不是函数的定义域。",
+      "流映射在全状态空间上是全函数；公理只约束非负时间与指定不变集内的状态，因此非负时间与不变集限制的是公理的适用范围，而不是函数的定义域。",
       "能量沿前向轨道不增，但不要求连续、严格耗散或逆向演化。",
       "状态以给定步长反复演化时，步长非负且每一步都保持在不变集内。"
     ],
     "assumptions_en": [
-      "The flow function `flow : M → ℝ → State → State` is total on all of `ℝ × State`; the axioms constrain only nonnegative times and states in the specified invariant set, so nonnegative time and the invariant set restrict the applicability of the axioms rather than the domain of the function.",
+      "The flow map is total on the whole state space; the axioms constrain only nonnegative times and states in the specified invariant set, so nonnegative time and the invariant set restrict the applicability of the axioms rather than the domain of the function.",
       "Energy is nonincreasing along forward orbits, but continuity, strict dissipation and backward evolution are not assumed.",
       "When a state is evolved repeatedly with a fixed step, the step is nonnegative and each iterate stays in the invariant set."
     ],
@@ -21826,24 +21689,26 @@
       }
     ],
     "assumptions_zh": [
-      "三维自由电子气在低温下满足热能远小于费米能，费米–狄拉克分布按低阶索末菲展开。",
-      "固定密度分支决定化学势与热容。",
-      "零温简并压与温度无关；气体常数在物质的量为一摩尔时等于摩尔气体常数。"
+      "Sommerfeld 参数确定正的参考密度与体积；自由电子在固定粒子数下具有二次色散。",
+      "压力定律在正体积下使用零温能量；冷压忽略热修正与相互作用，适用于热能远小于费米能的低温区。",
+      "固定密度分支决定化学势与热容；零温简并压与温度无关，气体常数在物质的量为一摩尔时等于摩尔气体常数。"
     ],
     "assumptions_en": [
-      "The three-dimensional free-electron gas is in the low-temperature regime where thermal energy is far below the Fermi energy, so the Sommerfeld expansion applies.",
-      "The fixed-density branch determines the chemical potential and heat capacity.",
-      "The zero-temperature degeneracy pressure is independent of temperature; the gas constant equals the molar gas constant at one mole."
+      "The Sommerfeld parameters fix a positive reference density and volume; the free electrons have quadratic dispersion at fixed particle count.",
+      "The pressure law uses the zero-temperature energy at positive volume; cold pressure omits thermal corrections and interactions and applies in the low-temperature regime where thermal energy is far below the Fermi energy.",
+      "The fixed-density branch determines the chemical potential and heat capacity; the zero-temperature degeneracy pressure is independent of temperature, and the gas constant equals the molar gas constant at one mole."
     ],
     "limitations_zh": [
       "低温展开只保留温度的二次项，高温或简并破坏时失效。",
       "自由电子模型忽略周期势、能带结构与电子–电子、电子–声子相互作用。",
-      "三维态密度假设各向同性抛物线色散。"
+      "三维态密度假设各向同性抛物线色散。",
+      "约化压力定义要求正的参考温度；零温下压力保持为正。"
     ],
     "limitations_en": [
       "The low-temperature expansion keeps only the quadratic term in temperature and fails at high temperature or when degeneracy breaks down.",
       "The free-electron model ignores periodic potential, band structure and electron-electron or electron-phonon interactions.",
-      "The three-dimensional density of states assumes isotropic parabolic dispersion."
+      "The three-dimensional density of states assumes isotropic parabolic dispersion.",
+      "The reduced pressure requires a positive reference temperature; pressure stays positive at zero temperature."
     ],
     "review_questions_zh": [
       "为什么化学势的低温修正是负的 −π²/12 倍热能比费米能的平方？",
@@ -27760,67 +27625,6 @@
       "What role do the level degeneracies play in the Einstein relation g₁B₁₂ = g₂B₂₁?"
     ]
   },
-  "M4-W9-EinsteinHeatCapacity": {
-    "one_liner_zh": "用单一频率的量子谐振子描述原子晶格振动，由配分函数对逆温度求导得平均能量，再对温度求导得到爱因斯坦定容热容及零点能贡献。",
-    "one_liner_en": "Models lattice vibrations as quantum harmonic oscillators of a single frequency, obtains mean energy by differentiating the partition function with respect to inverse temperature, and differentiates with respect to temperature to obtain the Einstein heat capacity including zero-point energy.",
-    "symbols": [
-      {
-        "sym": "Z",
-        "zh": "单个量子谐振子的配分函数",
-        "en": "partition function of a single quantum harmonic oscillator"
-      },
-      {
-        "sym": "C_V",
-        "zh": "固体的定容热容",
-        "en": "constant-volume heat capacity of the solid"
-      },
-      {
-        "sym": "e",
-        "zh": "相邻振动能级的能量间隔（普朗克常数乘频率）",
-        "en": "energy spacing between adjacent vibrational levels (Planck constant times frequency)"
-      },
-      {
-        "sym": "\\beta",
-        "zh": "逆温度",
-        "en": "inverse temperature"
-      },
-      {
-        "sym": "\\theta",
-        "zh": "特征爱因斯坦温度（能级间隔除以玻尔兹曼常数）",
-        "en": "characteristic Einstein temperature (level spacing divided by Boltzmann constant)"
-      }
-    ],
-    "assumptions_zh": [
-      "固体由若干原子组成，每个原子有三个独立的简谐振子模，且所有模共享同一频率。",
-      "能谱包含零点能，能级等间距，无频率色散也无非谐性。",
-      "正则能量由对数配分函数对逆温度求导得到，热容再对温度求导，且求导时模频率保持固定。"
-    ],
-    "assumptions_en": [
-      "The solid consists of atoms, each with three independent harmonic-oscillator modes, and all modes share the same frequency.",
-      "The spectrum includes zero-point energy with equally spaced levels, and has neither dispersion nor anharmonicity.",
-      "The canonical energy is the derivative of the log partition function with respect to inverse temperature, heat capacity is then differentiated with respect to temperature, and the mode frequency is held fixed."
-    ],
-    "limitations_zh": [
-      "频率为零时能级权重全为一，单模配分级数不收敛；频率必须为正。",
-      "单一频率假设忽略了声子色散和声学支；实际低温热容按德拜模型的温度立方律变化，而本模型给出指数衰减。",
-      "不考虑非谐性引起的热膨胀、金属中的电子热容以及磁性或相变贡献。"
-    ],
-    "limitations_en": [
-      "At zero frequency all level weights equal one and the single-mode partition series does not converge, so the frequency must be positive.",
-      "The single-frequency assumption omits phonon dispersion and acoustic branches; real low-temperature heat capacity follows Debye's cubic temperature law whereas this model gives exponential decay.",
-      "Anharmonic thermal expansion, electronic heat capacity in metals, and magnetic or phase-transition contributions are not included."
-    ],
-    "review_questions_zh": [
-      "为什么爱因斯坦热容在低温下按指数衰减，而实验测得的绝缘体低温热容与温度的立方成正比？",
-      "配分函数中的零点能项对平均能量有贡献，但它对热容有什么影响？",
-      "当固体由多种不同质量或键强的原子组成时，单一特征温度应如何替换为哪些振动模的加权组合？"
-    ],
-    "review_questions_en": [
-      "Why does the Einstein heat capacity decay exponentially at low temperature while measured low-temperature heat capacities of insulators are proportional to the cube of temperature?",
-      "The zero-point energy term in the partition function contributes to the mean energy; what effect does it have on heat capacity?",
-      "When a solid contains atoms of different masses or bond strengths, how should the single characteristic temperature be replaced by a weighted combination of vibrational modes?"
-    ]
-  },
   "M4-W9-FreelyJointedChain": {
     "one_liner_zh": "用独立且等概率选取六个坐标方向的链段描述理想高分子，推出末端距均方根与链段数和键长有关，并在链段数很大时取联合高斯极限。",
     "one_liner_en": "Models an ideal polymer as independent bonds choosing among six signed coordinate directions, derives the root-mean-square end-to-end distance, and takes the joint Gaussian limit for large segment counts.",
@@ -28482,12 +28286,12 @@
     "assumptions_zh": [
       "分子处于平衡构型，势能对核坐标二阶可导且 Hessian 半正定。",
       "所有原子质量为正，平动与转动自由度已与振动分离。",
-      "谐近似下势能只保留二次项，且体系无外场、具欧氏对称性。"
+      "谐近似下势能只保留二次项；欧氏对称性假设平衡点处梯度为零并具有平移与真旋转对称性，局部版本只要求开邻域内满足。"
     ],
     "assumptions_en": [
-      "The molecule sits at an equilibrium geometry; the potential is twice differentiable in nuclear coordinates and its Hessian is positive semidefinite.",
-      "All atomic masses are positive and translational and rotational motion is separated from vibration.",
-      "In the harmonic approximation the potential keeps only quadratic terms, and the system has no external field and full Euclidean symmetry."
+      "The molecule is at an equilibrium configuration, the potential is twice differentiable in nuclear coordinates and the Hessian is positive semidefinite.",
+      "All atomic masses are positive, and translational and rotational degrees of freedom are separated from vibrations.",
+      "In the harmonic approximation only quadratic terms are kept; Euclidean symmetry assumes the gradient vanishes at equilibrium with translation and proper-rotation invariance, and the local version requires this only on an open neighborhood."
     ],
     "limitations_zh": [
       "零质量会使质量度量退化，无法定义质量加权坐标。",
@@ -29592,14 +29396,14 @@
       }
     ],
     "assumptions_zh": [
-      "固体中每个原子有三个独立的一维简谐振子，所有振子频率相同。",
-      "振子间无耦合，能量量子为约化普朗克常数乘角频率，服从量子统计。",
+      "固体中每个原子有三个独立的一维简谐振子，所有振子频率相同；普通频率 ν 与角频率 ω 给出相同的能级间距 hν = ℏω。",
+      "振子间无耦合，服从量子统计；绝对配分函数包含零点能，平移后的配分函数省略零点能。",
       "体积固定，热容为定容热容，温度为正。",
       "微正则熵按总能量壳层内的占据方式数计数。"
     ],
     "assumptions_en": [
-      "Each atom contributes three independent one-dimensional harmonic oscillators, all with the same frequency.",
-      "Oscillators are uncoupled, with energy quantum equal to hbar times omega and quantum statistics.",
+      "Each atom contributes three independent one-dimensional harmonic oscillators with a common frequency; ordinary frequency ν and angular frequency ω give the same level spacing hν = ℏω.",
+      "Oscillators are uncoupled and follow quantum statistics; the absolute partition includes the zero-point energy while the shifted partition omits it.",
       "The volume is fixed, the heat capacity is at constant volume, and temperature is positive.",
       "The microcanonical entropy counts occupation configurations within the energy shell."
     ],
@@ -34854,15 +34658,15 @@
     ],
     "assumptions_zh": [
       "分子骨架用有限简单无向图表示，每条边代表一根键，与键级无关。",
-      "π电子能量按休克尔近似由占据轨道特征值绝对值求和给出。",
+      "π电子能量按休克尔近似由占据轨道特征值绝对值求和给出；轨道模型假设均匀位点能、负跃迁、仿射轨道能级以及关于零对称的谱。",
       "基本图由互不相交的边和长度至少为三的环组成。",
       "特征多项式按邻接矩阵的行列式定义，系数为整数。"
     ],
     "assumptions_en": [
-      "The molecular skeleton is a finite simple undirected graph, each edge representing one bond irrespective of bond order.",
-      "The pi-electron energy is the sum of the absolute values of occupied orbital eigenvalues in the Hückel approximation.",
-      "Elementary figures consist of disjoint edges and cycles of length at least three.",
-      "The characteristic polynomial is defined as the determinant of x times identity minus the adjacency matrix, with integer coefficients."
+      "The molecular skeleton is a finite simple undirected graph whose edges represent bonds, independent of bond order.",
+      "π-electron energy is given in the Hückel approximation by the sum of absolute occupied orbital eigenvalues; the orbital model assumes a uniform site energy, negative hopping, affine orbital levels and a spectrum symmetric about zero.",
+      "Elementary figures are disjoint unions of edges and cycles of length at least three.",
+      "The characteristic polynomial is defined as the determinant of the adjacency matrix, with integer coefficients."
     ],
     "limitations_zh": [
       "休克尔近似忽略电子排斥、键级与杂原子参数。",
@@ -37367,20 +37171,20 @@
     "assumptions_zh": [
       "平面自治常微分方程具有对时间与初值的联合连续可微依赖。",
       "轨道正向前紧，极限集非空、紧且无平衡点。",
-      "横截几何通过截面上的分离条件给出，避免轨道与截面相切。"
+      "横截几何通过显式的平面 Jordan 分离谓词进入，而非固定的截面。"
     ],
     "assumptions_en": [
-      "The planar autonomous equation has joint continuously differentiable dependence on time and initial state.",
-      "The orbit is forward precompact and its limit set is nonempty, compact and free of equilibria.",
-      "Transversality is encoded by a separation condition on a section, excluding tangency."
+      "Planar autonomous ODEs have joint continuous differentiability in time and initial state.",
+      "Orbits are forward precompact and the limit set is nonempty, compact and free of equilibria.",
+      "Transversal geometry enters through the explicit planar Jordan separation predicate rather than a fixed section."
     ],
     "limitations_zh": [
       "仅适用于二维平面流，高维非线性动力学不在范围。",
-      "横截性假定排除轨道与截面相切的情形。"
+      "横截性由平面 Jordan 分离谓词刻画，擦碰接触被排除。"
     ],
     "limitations_en": [
       "Only two-dimensional planar flows are covered; higher-dimensional nonlinear dynamics are outside scope.",
-      "The transversality assumption excludes grazing contact between an orbit and the section."
+      "Transversality is expressed through the planar Jordan separation predicate, and grazing contact is excluded."
     ],
     "review_questions_zh": [
       "螺旋示例中半径平方的极限为一是否说明单位圆是吸引极限环？",
@@ -43190,61 +42994,6 @@
       "Why does the degeneracy conclusion need only two linearly independent orbit vectors rather than a classification of irreducible representations of the point group?",
       "What requirement does proving Hamiltonian invariance on the common domain impose on the potential term compared with proving it on the whole Hilbert space?",
       "For a collinear molecule, how does the existence of a continuous stabilizer affect the scope of sector invariance under a finite point group?"
-    ]
-  },
-  "QuantumChemistry-SymmetricCore": {
-    "one_liner_zh": "对定义域上形式对称的量子可观测量：二次型期望的虚部为零，本征值为实数，不同本征值的本征向量彼此正交，对称算子的能量二次型可以交换两个槽位；这些结论不需要定义域稠密，也不蕴含自伴性。",
-    "one_liner_en": "For a formally symmetric quantum observable on its domain: the imaginary part of the quadratic expectation vanishes, eigenvalues are real, eigenvectors of distinct eigenvalues are orthogonal, and the energy quadratic form of a symmetric operator can swap its two slots; none of this requires a dense domain or implies self-adjointness.",
-    "symbols": [
-      {
-        "sym": "A",
-        "zh": "量子可观测量（算子）",
-        "en": "quantum observable (operator)"
-      },
-      {
-        "sym": "x",
-        "zh": "算子定义域中的波函数",
-        "en": "wave function in the operator domain"
-      },
-      {
-        "sym": "a",
-        "zh": "本征值",
-        "en": "eigenvalue"
-      },
-      {
-        "sym": "\\langle x, A x \\rangle",
-        "zh": "二次型期望值",
-        "en": "quadratic expectation value"
-      },
-      {
-        "sym": "e",
-        "zh": "能量单位标度",
-        "en": "energy scale"
-      }
-    ],
-    "assumptions_zh": [
-      "算子在定义域上与自身的形式伴随一致，即形式对称。",
-      "不要求定义域稠密，也不假设算子自伴。"
-    ],
-    "assumptions_en": [
-      "The operator agrees with its own formal adjoint on its domain, that is, it is formally symmetric.",
-      "The domain is not required to be dense, and the operator is not assumed to be self-adjoint."
-    ],
-    "limitations_zh": [
-      "形式对称不足以推出自伴性，因此不能直接套用需要自伴性的谱定理。",
-      "结论只针对定义域内的向量与本征方程，不涉及连续谱或算子延拓。"
-    ],
-    "limitations_en": [
-      "Formal symmetry is not enough to imply self-adjointness, so spectral theorems that require self-adjointness cannot be applied directly.",
-      "The results concern vectors and eigen-equations inside the domain only and do not address continuous spectrum or operator extensions."
-    ],
-    "review_questions_zh": [
-      "为什么二次型期望为实数只需要形式对称，而不需要自伴性？",
-      "在定义域不稠密的情形下，不同本征值的本征向量正交的证明中哪一步仍然成立？"
-    ],
-    "review_questions_en": [
-      "Why does the reality of the quadratic expectation require only formal symmetry rather than self-adjointness?",
-      "When the domain is not dense, which step in the proof of orthogonality of eigenvectors for distinct eigenvalues still holds?"
     ]
   },
   "Structure-StructureClass": {

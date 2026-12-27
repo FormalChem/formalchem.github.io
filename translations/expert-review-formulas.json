@@ -379,35 +379,6 @@
       "conditions_en": "Premises: a > 0, b > 0, V > 0, k ≥ 0, t ≥ 0"
     }
   ],
-  "CORE-BRIDGE-01": [
-    {
-      "decl": "Chemlib.Bridges.DimensionalCrossDomain.osmoticPressure_eq_idealGasPressure",
-      "kind": "theorem",
-      "label_zh": "渗透压等于理想气体压强",
-      "label_en": "Osmotic pressure equals ideal-gas pressure",
-      "latex": "\\Pi = \\frac{n\\,R\\,T}{V}",
-      "conditions_zh": "",
-      "conditions_en": ""
-    },
-    {
-      "decl": "Chemlib.Bridges.DimensionalCrossDomain.halfLife_eq",
-      "kind": "theorem",
-      "label_zh": "一级反应半衰期",
-      "label_en": "First-order half-life",
-      "latex": "t_{1/2} = \\frac{\\ln 2}{k}",
-      "conditions_zh": "",
-      "conditions_en": ""
-    },
-    {
-      "decl": "Chemlib.Bridges.DimensionalCrossDomain.thermalVoltage_eq",
-      "kind": "theorem",
-      "label_zh": "热电压",
-      "label_en": "Thermal voltage",
-      "latex": "V_T = \\frac{R\\,T}{F}",
-      "conditions_zh": "",
-      "conditions_en": ""
-    }
-  ],
   "CORE-BRIDGE-02": [
     {
       "decl": "Chemlib.Bridges.ThermodynamicCrossDomain.boltz_stationary",
@@ -1421,7 +1392,7 @@
     },
     {
       "decl": "Chemlib.Foundations.QuantityBridge.Reading",
-      "kind": "theorem",
+      "kind": "structure",
       "label_zh": "读数换算回原始数值",
       "label_en": "Coherent reading converts back to raw value",
       "latex": "\\mathrm{toUnits}(u,\\, r_{\\mathrm{si}}) = r_{\\mathrm{raw}}",
@@ -1458,13 +1429,13 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.Foundations.StoichiometricSystem.change_openNetwork",
+      "decl": "Chemlib.Foundations.StoichiometricSystem.openNetwork_balance",
       "kind": "theorem",
-      "label_zh": "开放反应网络物种变化率",
-      "label_en": "Species rate of change in an open reaction network",
-      "latex": "\\mathrm{change}(v)_i = \\sum_r \\big(\\nu^{\\mathrm{out}}_{r,i} - \\nu^{\\mathrm{in}}_{r,i}\\big)\\,v_r",
-      "conditions_zh": "",
-      "conditions_en": ""
+      "label_zh": "开放反应网络的化学计量平衡",
+      "label_en": "Stoichiometric balance of an open reaction network",
+      "latex": "\\bigl((S^{\\mathrm{out}} - S^{\\mathrm{in}}) v\\bigr)_i = \\sum_r \\bigl(\\nu^{\\mathrm{out}}_{r,i} - \\nu^{\\mathrm{in}}_{r,i}\\bigr) v_r",
+      "conditions_zh": "前提：有限转移网络，v 为各通道速率，i 为位点",
+      "conditions_en": "Premises: finite transition network, v channel rates, i a place"
     }
   ],
   "CORE-FOUND-09": [
@@ -3104,15 +3075,6 @@
   ],
   "CORE-META-14": [
     {
-      "decl": "Chemlib.Meta.MaxwellTactics.MixedPartials.symmetry",
-      "kind": "theorem",
-      "label_zh": "混合偏导数对称性",
-      "label_en": "Symmetry of mixed partial derivatives",
-      "latex": "\\partial_y \\partial_x f = \\partial_x \\partial_y f",
-      "conditions_zh": "前提：在 (x, y, n) 处两个二阶混合偏导数存在且相等（混合偏导见证）",
-      "conditions_en": "Premises: at (x, y, n) both second-order mixed partial derivatives exist and agree (mixed-partial witness)"
-    },
-    {
       "decl": "Chemlib.Meta.MaxwellTactics.dX_neg",
       "kind": "theorem",
       "label_zh": "负势能对第一坐标的偏导",
@@ -3138,6 +3100,15 @@
       "latex": "U - TS + pV + TS = U + pV",
       "conditions_zh": "前提：U, T, S, p, V 为实数",
       "conditions_en": "Premises: U, T, S, p and V are real numbers"
+    },
+    {
+      "decl": "Chemlib.Meta.MaxwellTactics.SliceC2.symmetry",
+      "kind": "theorem",
+      "label_zh": "光滑切片上的混合偏导数对称性（Schwarz）",
+      "label_en": "Mixed-partial symmetry on a smooth slice (Schwarz)",
+      "latex": "\\partial_y \\partial_x f = \\partial_x \\partial_y f",
+      "conditions_zh": "前提：势函数在 (x, y) 处的切片二阶连续可微（SliceC2 见证）",
+      "conditions_en": "Premise: the potential is twice continuously differentiable on the slice at (x, y) (SliceC2 witness)"
     }
   ],
   "CORE-META-15": [
@@ -3381,31 +3352,31 @@
   ],
   "CORE-QUANT-03": [
     {
-      "decl": "Chemlib.QuantumChemistry.Operators.pauli_symmetric",
+      "decl": "Chemlib.QuantumChemistry.Operators.expectation_im",
       "kind": "theorem",
-      "label_zh": "泡利矩阵生成对称线性算子",
-      "label_en": "Pauli matrices generate symmetric operators",
-      "latex": "\\operatorname{IsSymmetric}\\bigl(\\operatorname{pauli}(k)\\bigr)",
-      "conditions_zh": "前提：k ∈ Fin 3",
-      "conditions_en": "Premises: k ∈ Fin 3"
+      "label_zh": "对称算符的期望值为实数",
+      "label_en": "Symmetric operator expectation is real",
+      "latex": "\\operatorname{Im}\\langle x, A x\\rangle = 0",
+      "conditions_zh": "前提：A 在定义域上形式自伴，x 属于 A 的定义域",
+      "conditions_en": "Premises: A is formally self-adjoint on its domain and x lies in the domain of A"
     },
     {
-      "decl": "Chemlib.QuantumChemistry.Operators.rabi_symmetric",
+      "decl": "Chemlib.QuantumChemistry.Operators.symmetric_orthogonal",
       "kind": "theorem",
-      "label_zh": "两能级 Rabi 哈密顿量对称",
-      "label_en": "The two-level Rabi Hamiltonian is symmetric",
-      "latex": "\\operatorname{IsSymmetric}\\bigl(H_{\\mathrm{Rabi}}(\\Omega,\\Delta)\\bigr)",
-      "conditions_zh": "前提：Ω、Δ ∈ ℝ",
-      "conditions_en": "Premises: Ω, Δ ∈ ℝ"
+      "label_zh": "不同本征值的本征向量正交",
+      "label_en": "Eigenvectors with distinct eigenvalues are orthogonal",
+      "latex": "A x = a x,\\ A y = b y,\\ a \\neq b \\implies \\langle x, y\\rangle = 0",
+      "conditions_zh": "前提：A 为对称线性算子，a ≠ b，x、y 分别为本征值 a、b 的本征向量",
+      "conditions_en": "Premises: A is a symmetric linear operator, a ≠ b, and x, y are eigenvectors with eigenvalues a, b"
     },
     {
-      "decl": "Chemlib.QuantumChemistry.Operators.pauli_trialEnergy",
+      "decl": "Chemlib.QuantumChemistry.Operators.quadraticEnergy_value",
       "kind": "theorem",
-      "label_zh": "泡利哈密顿量的试验能量",
-      "label_en": "Trial energy of a Pauli Hamiltonian",
-      "latex": "\\mathrm{rayleigh}(q,x)\\, e = \\mathrm{quadraticEnergy}(\\mathrm{pauli}(k), x, e)",
-      "conditions_zh": "前提：‖x‖ = 1 且 (op q) x = pauli(k) x",
-      "conditions_en": "Premises: ‖x‖ = 1 and (op q) x = pauli(k) x"
+      "label_zh": "二次型能量的数值等于实二次型乘能量标度",
+      "label_en": "Quadratic-form energy value equals the real quadratic form times the energy scale",
+      "latex": "\\mathrm{quadraticEnergy}(A,x,e) = \\operatorname{Re}\\langle x, A x\\rangle \\cdot e",
+      "conditions_zh": "前提：A 为线性算子，x 为向量，e 为能量量",
+      "conditions_en": "Premises: A a linear operator, x a vector, e an energy quantity"
     }
   ],
   "CORE-QUANT-04": [
@@ -3716,8 +3687,8 @@
     {
       "decl": "Chemlib.QuantumChemistry.Operators.QuantumHamiltonianSystem.rayleigh_lower_bound",
       "kind": "theorem",
-      "label_zh": "非零试探态给出基态估计的上界",
-      "label_en": "Every nonzero trial state bounds the ground estimate from above",
+      "label_zh": "非零试探态给出能量下界估计的上界",
+      "label_en": "Every nonzero trial state bounds the energy lower-bound estimate from above",
       "latex": "E_{\\mathrm{gs}} \\le E_{\\mathrm{R}}[x]",
       "conditions_zh": "前提：x ≠ 0 且在算符定义域内",
       "conditions_en": "Premises: x ≠ 0 and in the operator domain"
@@ -3875,13 +3846,13 @@
       "conditions_en": "Premises: A self-adjoint with quadratic-form lower bound c; B densely defined and symmetric, relatively bounded by A (slope a < 1, intercept b >= 0); the resulting bound is sufficient and not claimed sharp"
     },
     {
-      "decl": "Chemlib.QuantumChemistry.Operators.QuantumHamiltonianSystem.bijective_below_ground",
+      "decl": "Chemlib.QuantumChemistry.Operators.QuantumHamiltonianSystem.bijective_below_energyLowerBound",
       "kind": "theorem",
-      "label_zh": "低于基态能时位移算符双射",
-      "label_en": "Shift operator is bijective below the ground energy",
-      "latex": "t < E_0 \\implies (A - t)\\ \\text{is bijective}",
-      "conditions_zh": "前提：A 自伴，t 严格小于基态能",
-      "conditions_en": "Premises: A self-adjoint and t strictly below the ground energy"
+      "label_zh": "低于能量下界时位移算符双射",
+      "label_en": "Shift operator is bijective below the energy lower bound",
+      "latex": "t < E_{\\mathrm{lb}} \\implies (A - t)\\ \\text{is bijective}",
+      "conditions_zh": "前提：A 自伴，t 严格小于能量下界 energyLowerBound",
+      "conditions_en": "Premises: A self-adjoint and t strictly below the energy lower bound energyLowerBound"
     }
   ],
   "CORE-QUANT-18": [
@@ -3996,44 +3967,6 @@
       "latex": "c_{\\mathrm{low}} = c - \\max\\left(\\frac{b}{1-a},\\ a|c| + b\\right)",
       "conditions_zh": "前提：A 自伴且在 c 下方有界，B 为对称微扰，A 的定义域包含于 B 的定义域，且 B 关于 A 的相对界参数满足 0 ≤ a < 1 与 b ≥ 0",
       "conditions_en": "Premises: A is self-adjoint and bounded below by c, B is a symmetric perturbation, the domain of A is contained in the domain of B, and the relative-bound parameters of B with respect to A satisfy 0 ≤ a < 1 and b ≥ 0"
-    }
-  ],
-  "CORE-QUANT-21": [
-    {
-      "decl": "Chemlib.QuantumChemistry.Operators.QuantumHamiltonianSystemFamily.rayleigh_lower_bound",
-      "kind": "theorem",
-      "label_zh": "Rayleigh 商给出扇区下界之上的上界",
-      "label_en": "The Rayleigh quotient is bounded below by the sector lower bound",
-      "latex": "E_{0}(q) \\le \\frac{\\langle x, H_{q}\\,x\\rangle}{\\|x\\|^{2}}",
-      "conditions_zh": "前提：x 非零且属于扇区 q 的算子定义域",
-      "conditions_en": "Premises: x is nonzero and lies in the operator domain of sector q"
-    },
-    {
-      "decl": "Chemlib.QuantumChemistry.Operators.QuantumHamiltonianSystemFamily.ionization_gap_lower_bound",
-      "kind": "theorem",
-      "label_zh": "电离能隙的下界",
-      "label_en": "Lower bound for the ionization gap",
-      "latex": "l - u \\le \\Delta E_{\\mathrm{ion}}",
-      "conditions_zh": "前提：试探态 ψ 属于中性扇区算子定义域且非零，l 不超过离子扇区的能量，ψ 的 Rayleigh 商不超过 u",
-      "conditions_en": "Premises: the trial state ψ lies in the operator domain of the neutral sector and is nonzero, l is at most the ion-sector energy, and the Rayleigh quotient of ψ is at most u"
-    },
-    {
-      "decl": "Chemlib.QuantumChemistry.Operators.QuantumHamiltonianSystemFamily.ionization_gap_upper_bound",
-      "kind": "theorem",
-      "label_zh": "电离能隙的上界",
-      "label_en": "Upper bound for the ionization gap",
-      "latex": "\\Delta E_{\\mathrm{ion}} \\le u - l",
-      "conditions_zh": "前提：试探态 ψ 属于离子扇区算子定义域且非零，l 不超过中性扇区的能量，ψ 的 Rayleigh 商不超过 u",
-      "conditions_en": "Premises: the trial state ψ lies in the operator domain of the ion sector and is nonzero, l is at most the neutral-sector energy, and the Rayleigh quotient of ψ is at most u"
-    },
-    {
-      "decl": "Chemlib.QuantumChemistry.Operators.QuantumHamiltonianSystemFamily.toUnits_ionization_gap_of_trials",
-      "kind": "theorem",
-      "label_zh": "两个归一化试探态在任意单位制下夹逼电离能隙",
-      "label_en": "Two normalized trial states enclose the ionization gap in every unit system",
-      "latex": "\\mathrm{toUnits}(s,\\ E_{0}^{\\mathrm{ion}} - R_{\\mathrm{neutral}}(x)) \\le \\mathrm{toUnits}(s,\\ \\Delta E_{\\mathrm{ion}}) \\le \\mathrm{toUnits}(s,\\ R_{\\mathrm{ion}}(y) - E_{0}^{\\mathrm{neutral}})",
-      "conditions_zh": "前提：x、y 分别为中性扇区与离子扇区算子定义域中的单位向量（范数为 1）",
-      "conditions_en": "Premises: x and y are unit vectors (norm 1) in the operator domains of the neutral and ion sectors"
     }
   ],
   "CORE-SPEC-01": [
@@ -5763,7 +5696,7 @@
   ],
   "Dynamics-FlowClass": [
     {
-      "decl": "Chemlib.Dynamics.DynamicalFlowSystem.energy_monotone_antitoneOn",
+      "decl": "Chemlib.Dynamics.DynamicalFlow.energy_monotone_antitoneOn",
       "kind": "theorem",
       "label_zh": "能量沿前向轨道随时间单调不增",
       "label_en": "Energy is antitone along forward orbits",
@@ -5772,7 +5705,7 @@
       "conditions_en": "Premises: x lies in the admissible invariant set, 0 ≤ s ≤ t"
     },
     {
-      "decl": "Chemlib.Dynamics.DynamicalFlowSystem.energy_le_initial",
+      "decl": "Chemlib.Dynamics.DynamicalFlow.energy_le_initial",
       "kind": "theorem",
       "label_zh": "初始能量界定以后所有时刻",
       "label_en": "Initial energy bounds every later observation",
@@ -5781,7 +5714,7 @@
       "conditions_en": "Premises: x lies in the admissible invariant set, t ≥ 0"
     },
     {
-      "decl": "Chemlib.Dynamics.DynamicalFlowSystem.sublevel_forward_invariant",
+      "decl": "Chemlib.Dynamics.DynamicalFlow.sublevel_forward_invariant",
       "kind": "theorem",
       "label_zh": "能量下水平集保持前向不变",
       "label_en": "Energy sublevel sets are forward invariant",
@@ -5790,7 +5723,7 @@
       "conditions_en": "Premises: x lies in the admissible invariant set, t ≥ 0"
     },
     {
-      "decl": "Chemlib.Dynamics.DynamicalFlowSystem.energy_eq_of_periodic",
+      "decl": "Chemlib.Dynamics.DynamicalFlow.energy_eq_of_periodic",
       "kind": "theorem",
       "label_zh": "正周期轨道上能量恒定",
       "label_en": "Energy is constant on a positive-period orbit",
@@ -5922,20 +5855,10 @@
       "conditions_en": "For target values 1/2, 1, 3/2, 2 and any ε > 0, two distinct mechanisms have apparent transfer coefficients within ε of the target."
     }
   ],
-  "INFRA-CHEMLIB-DimEq": [
-    {
-      "decl": "dimEq",
-      "kind": "syntax",
-      "label_zh": "量纲指数逐分量相等判定策略",
-      "label_en": "Component-wise dimensional exponent equality tactic",
-      "latex": "d_1 = d_2 \\iff \\forall b \\in \\{\\mathrm{L},\\mathrm{M},\\mathrm{T},\\mathrm{I},\\Theta,\\mathrm{N},\\mathrm{J}\\},\\; d_1(b) = d_2(b)",
-      "conditions_zh": "对七个 SI 基本量纲指数做线性整数环化简，纯机械核验工具",
-      "conditions_en": "Decides equality of 7-component SI dimension exponent vectors via integer ring arithmetic."
-    }
-  ],
+  "INFRA-CHEMLIB-DimEq": [],
   "INFRA-CHEMLIB-Premises": [
     {
-      "decl": "Chemlib.Foundations.Premises.FluidState",
+      "decl": "Chemlib.Foundations.Premises.FluidState.idealPressure_pos",
       "kind": "theorem",
       "label_zh": "理想气体压强为正",
       "label_en": "Positivity of ideal-gas pressure",
@@ -5944,26 +5867,7 @@
       "conditions_en": "Premises: R, T, V > 0"
     }
   ],
-  "INFRA-CHEMLIB-SimpSets": [
-    {
-      "decl": "chemlib_dim",
-      "kind": "command",
-      "label_zh": "量纲化简规则集合（基础设施注册）",
-      "label_en": "Dimensional simplification rule set (infrastructure registration)",
-      "latex": "\\mathrm{dim}(q_1 \\cdot q_2) = \\mathrm{dim}(q_1) + \\mathrm{dim}(q_2),\\quad \\mathrm{dim}(q_1 / q_2) = \\mathrm{dim}(q_1) - \\mathrm{dim}(q_2)",
-      "conditions_zh": "底层量纲代数化简规则表，供各学科模块自动核验量纲一致性使用",
-      "conditions_en": "Infrastructure simp-set used by domain modules for dimensional-algebra simplification."
-    },
-    {
-      "decl": "chemlib_simp",
-      "kind": "command",
-      "label_zh": "化学常量与代数化简规则集合（基础设施注册）",
-      "label_en": "Chemistry constant & algebra simplification rule set",
-      "latex": "\\mathcal{S}_{\\text{chemlib}} \\subseteq \\text{proved equalities}",
-      "conditions_zh": "仅收录已由内核证明的等式，不引入额外公理",
-      "conditions_en": "Collects only kernel-proved equalities; introduces no axioms."
-    }
-  ],
+  "INFRA-CHEMLIB-SimpSets": [],
   "M1-A3": [
     {
       "decl": "Chemlib.Thermodynamics.stoichPotential",
@@ -6099,7 +6003,7 @@
     },
     {
       "decl": "Chemlib.Kinetics.ReactionNetwork.massActionVF_apply",
-      "kind": "def",
+      "kind": "theorem",
       "label_zh": "质量作用动力学向量场（物种 i 的净生成速率）",
       "label_en": "Mass-action vector field (net rate of species i)",
       "latex": "\\dot{x}_i = \\sum_r k_r \\left(\\prod_j x_j^{\\alpha_{rj}}\\right)\\nu_{ri}",
@@ -11009,7 +10913,7 @@
   "M4-W16-PinchAnalysis": [
     {
       "decl": "FormalChem.ChemicalEngineering.PinchAnalysis.Stream",
-      "kind": "def",
+      "kind": "structure",
       "label_zh": "物流在温度以上的热负荷",
       "label_en": "Stream heat duty above temperature t",
       "latex": "Q_{\\mathrm{above}}(t) = \\mathrm{duty}\\cdot\\max\\!\\left(0,\\min\\!\\left(1,\\frac{T_{\\mathrm{low}} + \\Delta T - t}{\\Delta T}\\right)\\right)",
@@ -14605,35 +14509,6 @@
       "latex": "g_1 B_{12} = g_2 B_{21},\\quad \\frac{A_{21}}{B_{21}} = \\frac{8\\pi h\\,\\nu^3}{c^3}",
       "conditions_zh": "前提：T₁, T₂ > 0, T₁ ≠ T₂, B₁₂ > 0",
       "conditions_en": "Premises: T₁, T₂ > 0, T₁ ≠ T₂, B₁₂ > 0"
-    }
-  ],
-  "M4-W9-EinsteinHeatCapacity": [
-    {
-      "decl": "Chemlib.MaterialsAndSolidState.EinsteinHeatCapacity.heatCapacity_eq",
-      "kind": "theorem",
-      "label_zh": "爱因斯坦固体热容",
-      "label_en": "Einstein solid heat capacity",
-      "latex": "C_V = 3 N k_B \\left(\\frac{\\theta}{T}\\right)^{2} \\frac{e^{\\theta/T}}{\\left(e^{\\theta/T} - 1\\right)^{2}}",
-      "conditions_zh": "前提：T > 0",
-      "conditions_en": "Premises: T > 0"
-    },
-    {
-      "decl": "Chemlib.MaterialsAndSolidState.EinsteinHeatCapacity.partition_eq",
-      "kind": "theorem",
-      "label_zh": "量子谐振子配分函数",
-      "label_en": "Quantum harmonic oscillator partition function",
-      "latex": "Z = \\frac{e^{-\\beta e/2}}{1 - e^{-\\beta e}}",
-      "conditions_zh": "前提：e, β > 0",
-      "conditions_en": "Premises: e, β > 0"
-    },
-    {
-      "decl": "Chemlib.MaterialsAndSolidState.EinsteinHeatCapacity.oscillatorEnergy_eq",
-      "kind": "theorem",
-      "label_zh": "量子谐振子平均能量",
-      "label_en": "Mean energy of a quantum harmonic oscillator",
-      "latex": "\\langle E \\rangle = e\\left(\\frac{1}{2} + \\frac{1}{e^{\\beta e} - 1}\\right)",
-      "conditions_zh": "前提：e, β > 0",
-      "conditions_en": "Premises: e, β > 0"
     }
   ],
   "M4-W9-FreelyJointedChain": [
@@ -18431,7 +18306,7 @@
   "M5-W27-LeChatelierBraun": [
     {
       "decl": "Chemlib.Thermodynamics.LeChatelierBraun.schur",
-      "kind": "def",
+      "kind": "abbrev",
       "label_zh": "Schur 补",
       "label_en": "Schur complement",
       "latex": "S = A - B D^{-1} B^{\\mathsf{T}}",
@@ -20465,13 +20340,13 @@
       "conditions_en": "Premises: A Hermitian"
     },
     {
-      "decl": "Chemlib.Structure.CoulsonFormula.occupation",
-      "kind": "def",
-      "label_zh": "π 轨道占据数",
-      "label_en": "π-orbital occupation number",
-      "latex": "\\mathrm{occ}(x) = \\begin{cases}2 & x>0\\\\ 1 & x=0\\\\ 0 & x<0\\end{cases}",
-      "conditions_zh": "",
-      "conditions_en": ""
+      "decl": "Chemlib.Structure.CoulsonFormula.occupied_energy_coulson",
+      "kind": "theorem",
+      "label_zh": "半填充占电子能等于 Coulson 积分",
+      "label_en": "Half-filled occupied energy equals the Coulson integral",
+      "latex": "\\frac{\\sum_j n(\\lambda_j)\\,(\\varepsilon_0 - E_j)}{|\\beta|} = \\frac{1}{2\\pi}\\int_{\\mathbb{R}} \\frac{\\ln\\det\\!\\left(I + y^2 A^2\\right)}{y^2}\\,dy",
+      "conditions_zh": "前提：模型假设成立（均匀位点能、负跃迁、谱关于零对称）",
+      "conditions_en": "Premises: model assumptions hold (uniform site energy, negative hopping, spectrum symmetric about zero)"
     }
   ],
   "M5-W34-DeDonderAffinity": [
@@ -21920,15 +21795,6 @@
   ],
   "M6-W2-StoichCore": [
     {
-      "decl": "Chemlib.Kinetics.StoichCore.intStoich",
-      "kind": "def",
-      "label_zh": "整数化学计量系数",
-      "label_en": "Integer stoichiometric coefficient",
-      "latex": "\\nu_{i,r}=n_{t(r),i}-n_{s(r),i}",
-      "conditions_zh": "前提：i 为物种，r 为反应",
-      "conditions_en": "Premises: i species, r reaction"
-    },
-    {
       "decl": "Chemlib.Kinetics.StoichCore.reversibleMassAction_entropyProduction_nonneg",
       "kind": "theorem",
       "label_zh": "熵产非负性",
@@ -21945,6 +21811,15 @@
       "latex": "\\dot\\Sigma(x)=0\\iff\\forall r,\\ k_r^{f}\\prod_i x_i^{\\nu_{s(r),i}}=k_r^{r}\\prod_i x_i^{\\nu_{t(r),i}}",
       "conditions_zh": "前提：x > 0",
       "conditions_en": "Premises: x > 0"
+    },
+    {
+      "decl": "Chemlib.Kinetics.StoichCore.reversibleMassAction_flux_ratio",
+      "kind": "theorem",
+      "label_zh": "可逆质量作用正逆通量比",
+      "label_en": "Forward-to-reverse flux ratio of reversible mass action",
+      "latex": "\\frac{J_r^{+}(x)}{J_r^{-}(x)} = \\frac{k_r^{f}}{k_r^{r}} \\bigl(Q_r(x)\\bigr)^{-1}",
+      "conditions_zh": "前提：x 各分量严格为正，r 为反应通道",
+      "conditions_en": "Premises: x is strictly positive componentwise and r a reaction channel"
     }
   ],
   "M6-W3-GrandCanonical": [
@@ -22119,7 +21994,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.QuantumChemistry.Operators.FockOperatorSystem.orbital_eigenvalue",
+      "decl": "Chemlib.QuantumChemistry.ElectronicStructureCore.FiniteBasisSystem.orbital_eigenvalue",
       "kind": "theorem",
       "label_zh": "实 Fock 矩阵的本征值在复嵌入下仍有非零本征向量",
       "label_en": "Every real Fock eigenvalue has a nonzero complex eigenvector after complexification",
@@ -22282,7 +22157,7 @@
       "conditions_en": "Premises: u lies in the H² domain of the free Hamiltonian"
     },
     {
-      "decl": "Chemlib.QuantumChemistry.Operators.CoulombModel.rayleigh_bound",
+      "decl": "Chemlib.QuantumChemistry.Operators.coulombHamiltonianL2.rayleigh_bound",
       "kind": "theorem",
       "label_zh": "变分 Rayleigh 商不低于能量下界",
       "label_en": "The Rayleigh quotient is bounded below by the energy lower bound",
@@ -22367,56 +22242,9 @@
       "conditions_en": "Premises: each determinant expansion term is square-integrable"
     }
   ],
-  "QuantumChemistry-SymmetricCore": [
-    {
-      "decl": "Chemlib.QuantumChemistry.Operators.expectation_im",
-      "kind": "theorem",
-      "label_zh": "定义域向量的二次型期望为实数",
-      "label_en": "The quadratic expectation of a domain vector is real",
-      "latex": "\\operatorname{Im}\\langle x, A x \\rangle = 0",
-      "conditions_zh": "前提：A 与其形式伴随一致，x 属于 A 的定义域",
-      "conditions_en": "Premises: A agrees with its formal adjoint and x lies in the domain of A"
-    },
-    {
-      "decl": "Chemlib.QuantumChemistry.Operators.eigenvalue_im",
-      "kind": "theorem",
-      "label_zh": "对称算子的本征值为实数",
-      "label_en": "Eigenvalues of a symmetric operator are real",
-      "latex": "A x = a x,\\ x \\ne 0 \\implies \\operatorname{Im} a = 0",
-      "conditions_zh": "前提：A 为形式对称，x 非零且属于定义域",
-      "conditions_en": "Premises: A is formally symmetric, and x is nonzero and in the domain"
-    },
-    {
-      "decl": "Chemlib.QuantumChemistry.Operators.conj_eigenvalue",
-      "kind": "theorem",
-      "label_zh": "实本征值",
-      "label_en": "Real eigenvalue",
-      "latex": "A x = a\\,x,\\ x \\ne 0 \\implies \\bar a = a",
-      "conditions_zh": "前提：A 与其形式伴随一致（形式对称），x 属于 A 的定义域且 x ≠ 0，A x = a x",
-      "conditions_en": "Premises: A agrees with its formal adjoint (formal symmetry), x lies in the domain of A with x ≠ 0, and A x = a x"
-    },
-    {
-      "decl": "Chemlib.QuantumChemistry.Operators.orthogonal_eigenvectors",
-      "kind": "theorem",
-      "label_zh": "不同本征值的本征向量正交",
-      "label_en": "Eigenvectors of distinct eigenvalues are orthogonal",
-      "latex": "A x = a x,\\ A y = b y,\\ a \\ne b \\implies \\langle x, y \\rangle = 0",
-      "conditions_zh": "前提：A 为形式对称，x 与 y 属于定义域",
-      "conditions_en": "Premises: A is formally symmetric and x, y lie in the domain"
-    },
-    {
-      "decl": "Chemlib.QuantumChemistry.Operators.quadraticEnergy_symmetric",
-      "kind": "theorem",
-      "label_zh": "对称算子的能量二次型可交换两个槽位",
-      "label_en": "The energy quadratic form of a symmetric operator can swap its two slots",
-      "latex": "\\operatorname{Re}\\langle x, A x \\rangle = \\operatorname{Re}\\langle A x, x \\rangle",
-      "conditions_zh": "前提：A 为对称算子",
-      "conditions_en": "Premises: A is a symmetric operator"
-    }
-  ],
   "Structure-StructureClass": [
     {
-      "decl": "Chemlib.Structure.MolecularStructureSystem.orbit_stabilizer",
+      "decl": "Chemlib.Structure.MolecularStructure.orbit_stabilizer",
       "kind": "theorem",
       "label_zh": "轨道大小与稳定子大小的乘积等于群阶",
       "label_en": "Orbit size times stabilizer size equals the group order",
@@ -22425,7 +22253,7 @@
       "conditions_en": "Premises: the symmetry group is finite"
     },
     {
-      "decl": "Chemlib.Structure.MolecularStructureSystem.degree_invariant",
+      "decl": "Chemlib.Structure.MolecularStructure.degree_invariant",
       "kind": "theorem",
       "label_zh": "对称变换保持配位数",
       "label_en": "Symmetries preserve coordination number",
@@ -22434,7 +22262,7 @@
       "conditions_en": "Premises: g is an element of the symmetry action chosen by the model"
     },
     {
-      "decl": "Chemlib.Structure.MolecularStructureSystem.sum_degrees",
+      "decl": "Chemlib.Structure.MolecularStructure.sum_degrees",
       "kind": "theorem",
       "label_zh": "所有位点配位数之和等于键数的两倍",
       "label_en": "The sum of degrees equals twice the number of bonds",
@@ -22443,7 +22271,7 @@
       "conditions_en": "Premises: finite simple graph with a bond relation of no multiplicity"
     },
     {
-      "decl": "Chemlib.Structure.MolecularStructureSystem.incidentEnergy_orbit",
+      "decl": "Chemlib.Structure.MolecularStructure.incidentEnergy_orbit",
       "kind": "theorem",
       "label_zh": "轨道等价位点的入射键能相等",
       "label_en": "Symmetry-equivalent sites have equal incident bond energy",

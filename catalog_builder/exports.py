@@ -439,9 +439,25 @@ def write_exports(
             "summary": research["summary"],
             "entries": research["entries"],
         }
-        research_size = write_pretty(
-            public_data_dir / "research-catalog.json", research_export
-        )
+    else:
+        research_export = {
+            "schema_version": 1,
+            "repo": "FormalChem/FormalChem-Research",
+            "repo_url": "https://github.com/FormalChem/FormalChem-Research",
+            "source_commit": "",
+            "source_commit_full": "",
+            "generated": catalog["generated"],
+            "summary": {
+                "entries_count": 0,
+                "proved_count": 0,
+                "statement_audited_count": 0,
+                "declarations_count": 0,
+            },
+            "entries": [],
+        }
+    research_size = write_pretty(
+        public_data_dir / "research-catalog.json", research_export
+    )
     open_tasks_export = {
         "schema_version": 1,
         "repo": "FormalChem/FormalChem",

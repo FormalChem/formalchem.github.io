@@ -134,6 +134,9 @@ function invalidQuery(): ParsedTypeQuery {
 /** Parse a Loogle-style query (`Hyp1, Hyp2 |- ConclHead` or free constants). */
 export function parseTypeQuery(raw: string): ParsedTypeQuery {
   const text = raw.trim().replace(/⊢/g, "|-")
+  // Mirror upstream search_theorems.py: a trailing turnstile or arrow leaves
+  // the conclusion empty. `->` preceded by `<` is the `<->` token, not an arrow.
+  if (/(?:\|-|(?<!<)->|→)$/.test(text)) return invalidQuery()
   const turnstileIndex = text.indexOf("|-")
   if (turnstileIndex < 0) {
     const required: string[] = []
