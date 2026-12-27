@@ -13,6 +13,13 @@ import {
   normalizeFormulaText,
 } from "../lib/searchConfig"
 import { taskSummary, taskTitle } from "../lib/taskTranslations"
+import {
+  TYPE_SEARCH_EXAMPLES,
+  decodeTypeIndex,
+  hasTurnstile,
+  searchTypeIndex,
+  type TypeIndex,
+} from "../lib/typeSearch"
 import type { Lang } from "../lib/types"
 
 export type SearchDomain = {
@@ -120,26 +127,46 @@ type FormulaUnit = {
   brief?: Record<string, string | string[] | undefined>
 }
 
+type ResultTypeInfo = {
+  repoId: string
+  repoLabel: string
+  kind: string
+  module: string
+  fullName: string
+  head: string | null
+  hyps: string[]
+  classes: string[]
+  entryId: string | null
+  sourceUrl: string
+}
+
 type ResultItem = {
   key: string
   title: string
   subtitle: string
   href: string
+  typeInfo?: ResultTypeInfo
 }
 
 type ResultGroup = {
-  id: "proofs" | "formulas" | "research" | "tasks"
+  id: "types" | "proofs" | "formulas" | "research" | "tasks"
   label: string
   items: ResultItem[]
   total: number
-  moreHref: string
+  moreHref?: string
+  onShowMore?: () => void
 }
 
+type SearchScope = "all" | "types"
+
 const GROUP_LIMIT = 8
+const TYPE_PAGE_SIZE = 20
+const TYPE_RESULT_LIMIT = 200
 
 export default function GlobalSearch({ lang, base, domains, conjectures }: Props) {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState("")
+  const [scope, setScope] = useState<SearchScope>("all")
   const [activeIndex, setActiveIndex] = useState(0)
 
   const [entries, setEntries] = useState<IndexEntry[] | null>(null)
@@ -151,10 +178,15 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
   const [declStatus, setDeclStatus] = useState<"idle" | "loading" | "ready" | "error">("idle")
   const [formulaUnits, setFormulaUnits] = useState<FormulaUnit[] | null>(null)
   const [formulaStatus, setFormulaStatus] = useState<"idle" | "loading" | "ready" | "error">("idle")
+  const [typeIndex, setTypeIndex] = useState<TypeIndex | null>(null)
+  const [typeStatus, setTypeStatus] = useState<"idle" | "loading" | "ready" | "error">("idle")
+  const [typeVisible, setTypeVisible] = useState(GROUP_LIMIT)
 
   const inputRef = useRef<HTMLInputElement | null>(null)
   const previousFocusRef = useRef<HTMLElement | null>(null)
   const dataStartedRef = useRef(false)
+  const allTabRef = useRef<HTMLButtonElement | null>(null)
+  const typesTabRef = useRef<HTMLButtonElement | null>(null)
 
   const domainMap = useMemo(() => {
     const map: Record<string, SearchDomain> = {}
@@ -219,7 +251,9 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
   const closeSearch = useCallback(() => {
     setOpen(false)
     setQuery("")
+    setScope("all")
     setActiveIndex(0)
+    setTypeStatus((status) => (status === "error" ? "idle" : status))
     const previous = previousFocusRef.current
     previousFocusRef.current = null
     if (previous && typeof previous.focus === "function") {
@@ -365,6 +399,29 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
   const needles = useMemo(() => expandQuery(q), [q])
   const qLower = q.toLowerCase()
   const singleCharQuery = isSingleCharQuery(q)
+  const turnstileQuery = hasTurnstile(q)
+  const wantsTypes = scope === "types" || turnstileQuery
+
+  // Lazily fetch the Loogle-style type-signature index. This fetch is fully
+  // isolated from the text, declaration, formula and symbol indexes so a
+  // failed or slow response can never degrade those searches.
+  useEffect(() => {
+    if (!open) return
+    if (!wantsTypes) return
+    if (typeStatus !== "idle") return
+    setTypeStatus("loading")
+    fetch(withBase("data/search-types.json", base))
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
+        return res.json()
+      })
+      .then((data: unknown) => {
+        const index = decodeTypeIndex(data)
+        setTypeIndex(index)
+        setTypeStatus("ready")
+      })
+      .catch(() => setTypeStatus("error"))
+  }, [open, wantsTypes, typeStatus, base])
 
   const entryMap = useMemo(() => {
     const map = new Map<string, IndexEntry>()
@@ -637,8 +694,57 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
     return out
   }, [q, singleCharQuery, tasks, needles, lang, domainLabel, tasksHref])
 
+  const typeResults = useMemo<{ items: ResultItem[]; total: number }>(() => {
+    if (!q || !typeIndex) return { items: [], total: 0 }
+    if (scope !== "types" && !turnstileQuery) return { items: [], total: 0 }
+    const result = searchTypeIndex(typeIndex, q, TYPE_RESULT_LIMIT)
+    const items: ResultItem[] = result.items.map((hit) => {
+      const href = hit.entryId
+        ? withBase(entryPath(lang, hit.entryId), base)
+        : hit.sourceUrl
+      return {
+        key: hit.key,
+        title: hit.shortName,
+        subtitle: hit.fullName,
+        href,
+        typeInfo: {
+          repoId: hit.repoId,
+          repoLabel: hit.repoLabel,
+          kind: hit.kind,
+          module: hit.module,
+          fullName: hit.fullName,
+          head: hit.head,
+          hyps: hit.hyps,
+          classes: hit.classes,
+          entryId: hit.entryId,
+          sourceUrl: hit.sourceUrl,
+        },
+      }
+    })
+    return { items, total: result.total }
+  }, [q, typeIndex, scope, turnstileQuery, lang, base])
+
   const groups = useMemo<ResultGroup[]>(() => {
+    const typeItems =
+      scope === "types"
+        ? typeResults.items.slice(0, typeVisible)
+        : typeResults.items.slice(0, GROUP_LIMIT)
+    const typeGroup: ResultGroup | null =
+      typeResults.items.length > 0
+        ? {
+            id: "types",
+            label: t(lang, "search.group.types"),
+            items: typeItems,
+            total: typeResults.total,
+            onShowMore:
+              scope === "types" && typeVisible < typeResults.items.length
+                ? () => setTypeVisible((visible) => visible + TYPE_PAGE_SIZE)
+                : undefined,
+          }
+        : null
+    if (scope === "types") return typeGroup ? [typeGroup] : []
     const list: ResultGroup[] = [
+      ...(typeGroup ? [typeGroup] : []),
       {
         id: "formulas",
         label: t(lang, "search.group.formulas"),
@@ -670,6 +776,9 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
     ]
     return list.filter((group) => group.items.length > 0)
   }, [
+    typeResults,
+    typeVisible,
+    scope,
     formulaResults,
     proofResults,
     researchResults,
@@ -686,7 +795,11 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
 
   useEffect(() => {
     setActiveIndex(0)
-  }, [q, groups.length])
+  }, [q, scope, groups.length])
+
+  useEffect(() => {
+    setTypeVisible(GROUP_LIMIT)
+  }, [q, scope])
 
   useEffect(() => {
     if (!open) return
@@ -699,6 +812,38 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
   function go(href: string) {
     closeSearch()
     window.location.href = href
+  }
+
+  function selectScope(next: SearchScope, focusTab = false) {
+    setScope(next)
+    setActiveIndex(0)
+    setTypeVisible(GROUP_LIMIT)
+    if (focusTab) {
+      window.setTimeout(() => {
+        ;(next === "types" ? typesTabRef.current : allTabRef.current)?.focus()
+      }, 0)
+    }
+  }
+
+  function onScopeKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (
+      event.key !== "ArrowLeft" &&
+      event.key !== "ArrowRight" &&
+      event.key !== "Home" &&
+      event.key !== "End"
+    ) {
+      return
+    }
+    event.preventDefault()
+    const next: SearchScope =
+      event.key === "Home"
+        ? "all"
+        : event.key === "End"
+          ? "types"
+          : scope === "all"
+            ? "types"
+            : "all"
+    selectScope(next, true)
   }
 
   function onInputKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
@@ -722,11 +867,15 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
   }
 
   const hasQuery = q.length > 0
+  const isTypesScope = scope === "types"
   const formulaPending = hasQuery && formulaStatus !== "ready" && formulaStatus !== "error"
-  const busy =
-    loading ||
-    formulaPending ||
-    (hasQuery && proofResults.length === 0 && declStatus === "loading")
+  const typePending =
+    wantsTypes && hasQuery && typeStatus !== "ready" && typeStatus !== "error"
+  const busy = isTypesScope
+    ? typePending
+    : loading ||
+      formulaPending ||
+      (hasQuery && proofResults.length === 0 && declStatus === "loading")
 
   return (
     <div
@@ -762,7 +911,9 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={onInputKeyDown}
-            placeholder={t(lang, "search.placeholder")}
+            placeholder={
+              isTypesScope ? t(lang, "search.typePlaceholder") : t(lang, "search.placeholder")
+            }
             aria-label={t(lang, "search.dialogLabel")}
             autoComplete="off"
             spellCheck={false}
@@ -772,9 +923,54 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
           </button>
         </div>
 
+        <div
+          className="gs-scope"
+          role="tablist"
+          aria-label={t(lang, "search.scope.label")}
+          onKeyDown={onScopeKeyDown}
+        >
+          <button
+            ref={allTabRef}
+            id="gs-tab-all"
+            type="button"
+            role="tab"
+            aria-selected={scope === "all"}
+            aria-controls="gs-results"
+            tabIndex={scope === "all" ? 0 : -1}
+            className={`gs-scope-tab${scope === "all" ? " is-active" : ""}`}
+            onClick={() => selectScope("all")}
+          >
+            {t(lang, "search.scope.all")}
+          </button>
+          <button
+            ref={typesTabRef}
+            id="gs-tab-types"
+            type="button"
+            role="tab"
+            aria-selected={scope === "types"}
+            aria-controls="gs-results"
+            tabIndex={scope === "types" ? 0 : -1}
+            className={`gs-scope-tab${scope === "types" ? " is-active" : ""}`}
+            onClick={() => selectScope("types")}
+          >
+            {t(lang, "search.scope.types")}
+          </button>
+          {isTypesScope && typeStatus === "ready" && typeIndex ? (
+            <span className="gs-scope-count">
+              {t(lang, "search.typeScopeCount", {
+                n: (typeIndex.counts?.declarations ?? typeIndex.rows.length).toLocaleString(
+                  lang === "zh" ? "zh-CN" : "en-US",
+                ),
+              })}
+            </span>
+          ) : null}
+        </div>
+
         <div className="gs-suggest">
-          <span className="gs-suggest-label">{t(lang, "search.suggestionLabel")}</span>
-          {SEARCH_SUGGESTIONS[lang].map((term) => (
+          <span className="gs-suggest-label">
+            {isTypesScope ? t(lang, "search.typeExamples") : t(lang, "search.suggestionLabel")}
+          </span>
+          {(isTypesScope ? TYPE_SEARCH_EXAMPLES : SEARCH_SUGGESTIONS[lang]).map((term) => (
             <button
               key={term}
               type="button"
@@ -789,21 +985,36 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
           ))}
         </div>
 
-        <div className="gs-results" role="listbox" aria-label={t(lang, "search.dialogLabel")}>
+        <div
+          id="gs-results"
+          className="gs-results"
+          role="listbox"
+          aria-label={t(lang, "search.dialogLabel")}
+        >
           {error ? (
             <p className="gs-state is-error">{t(lang, "search.error")}</p>
           ) : !hasQuery ? (
-            <p className="gs-state">{t(lang, "search.hint")}</p>
-          ) : busy && groups.length === 0 ? (
             <p className="gs-state">
-              {loading
-                ? t(lang, "search.loading")
-                : formulaPending
-                  ? t(lang, "search.loadingFormulas")
-                  : t(lang, "search.loadingDecls")}
+              {isTypesScope ? t(lang, "search.typeHint") : t(lang, "search.hint")}
             </p>
+          ) : isTypesScope && typeStatus === "error" ? (
+            <p className="gs-state is-error">{t(lang, "search.typeError")}</p>
+          ) : (isTypesScope ? typePending : busy) && groups.length === 0 ? (
+            <p className="gs-state">
+              {typePending && (isTypesScope || turnstileQuery)
+                ? t(lang, "search.loadingTypes")
+                : loading
+                  ? t(lang, "search.loading")
+                  : formulaPending
+                    ? t(lang, "search.loadingFormulas")
+                    : t(lang, "search.loadingDecls")}
+            </p>
+          ) : turnstileQuery && typeStatus === "error" && groups.length === 0 ? (
+            <p className="gs-state is-error">{t(lang, "search.typeError")}</p>
           ) : groups.length === 0 ? (
-            <p className="gs-state">{t(lang, "search.empty")}</p>
+            <p className="gs-state">
+              {isTypesScope ? t(lang, "search.typeEmpty") : t(lang, "search.empty")}
+            </p>
           ) : (
             groups.map((group) => (
               <div key={group.id} className="gs-group">
@@ -824,7 +1035,9 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
                     <a
                       key={item.key}
                       href={item.href}
-                      className={`gs-item${index === activeIndex ? " is-active" : ""}`}
+                      className={`gs-item${item.typeInfo ? " is-type" : ""}${
+                        index === activeIndex ? " is-active" : ""
+                      }`}
                       role="option"
                       aria-selected={index === activeIndex}
                       onMouseEnter={() => setActiveIndex(index)}
@@ -833,22 +1046,92 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
                         go(item.href)
                       }}
                     >
-                      <span className="gs-item-title">{item.title}</span>
-                      <span className="gs-item-sub">{item.subtitle}</span>
+                      {item.typeInfo ? (
+                        <>
+                          <span className="gs-item-title gs-type-title">
+                            <span className="gs-type-name">{item.title}</span>
+                            <span className="gs-type-badges">
+                              <span
+                                className={`gs-badge gs-badge-repo gs-repo-${item.typeInfo.repoId}`}
+                              >
+                                {item.typeInfo.repoLabel}
+                              </span>
+                              <span className="gs-badge gs-badge-kind">
+                                {item.typeInfo.kind}
+                              </span>
+                              {item.typeInfo.entryId && (
+                                <span className="gs-badge gs-badge-entry">
+                                  {item.typeInfo.entryId}
+                                </span>
+                              )}
+                              <span className="gs-badge gs-badge-module">
+                                {item.typeInfo.module}
+                              </span>
+                            </span>
+                          </span>
+                          <span className="gs-item-sub gs-type-full">
+                            {item.typeInfo.fullName}
+                          </span>
+                          <span className="gs-type-sig">
+                            {item.typeInfo.head && (
+                              <span className="gs-sig-badge gs-sig-head">
+                                <span className="gs-sig-label">
+                                  {t(lang, "search.typeHead")}
+                                </span>
+                                {item.typeInfo.head}
+                              </span>
+                            )}
+                            {item.typeInfo.classes.map((name, i) => (
+                              <span
+                                key={`class-${i}`}
+                                className="gs-sig-badge gs-sig-class"
+                              >
+                                <span className="gs-sig-label">
+                                  {t(lang, "search.typeClasses")}
+                                </span>
+                                {name}
+                              </span>
+                            ))}
+                            {item.typeInfo.hyps.slice(0, 6).map((name, i) => (
+                              <span key={`hyp-${i}`} className="gs-sig-badge gs-sig-hyp">
+                                <span className="gs-sig-label">
+                                  {t(lang, "search.typeHyps")}
+                                </span>
+                                {name}
+                              </span>
+                            ))}
+                            {item.typeInfo.hyps.length > 6 && (
+                              <span className="gs-sig-more">
+                                +{item.typeInfo.hyps.length - 6}
+                              </span>
+                            )}
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <span className="gs-item-title">{item.title}</span>
+                          <span className="gs-item-sub">{item.subtitle}</span>
+                        </>
+                      )}
                     </a>
                   )
                 })}
-                {group.total > group.items.length && (
+                {group.total > group.items.length && group.moreHref && (
                   <a
                     className="gs-more"
                     href={group.moreHref}
                     onClick={(event) => {
                       event.preventDefault()
-                      go(group.moreHref)
+                      go(group.moreHref as string)
                     }}
                   >
                     {t(lang, "search.more", { n: group.total })} →
                   </a>
+                )}
+                {group.onShowMore && (
+                  <button type="button" className="gs-more" onClick={group.onShowMore}>
+                    {t(lang, "search.showMore")}
+                  </button>
                 )}
               </div>
             ))
@@ -857,11 +1140,19 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
 
         <div className="gs-footer">
           <span>{t(lang, "search.footer")}</span>
-          {declStatus === "loading" && <span>{t(lang, "search.loadingDecls")}</span>}
-          {formulaStatus === "loading" && <span>{t(lang, "search.loadingFormulas")}</span>}
-          {(declStatus === "error" || formulaStatus === "error") && (
-            <span>{t(lang, "search.error")}</span>
-          )}
+          <span className="gs-footer-status">
+            {declStatus === "loading" && <span>{t(lang, "search.loadingDecls")}</span>}
+            {formulaStatus === "loading" && <span>{t(lang, "search.loadingFormulas")}</span>}
+            {wantsTypes && hasQuery && typeStatus === "loading" && (
+              <span>{t(lang, "search.loadingTypes")}</span>
+            )}
+            {(declStatus === "error" || formulaStatus === "error") && (
+              <span>{t(lang, "search.error")}</span>
+            )}
+            {wantsTypes && hasQuery && typeStatus === "error" && (
+              <span>{t(lang, "search.typeError")}</span>
+            )}
+          </span>
         </div>
       </div>
     </div>

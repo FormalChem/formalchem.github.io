@@ -1006,318 +1006,6 @@
       "The isochoric heat capacity equals the molar gas constant times β² times the energy variance; why does this guarantee a nonnegative heat capacity?"
     ]
   },
-  "CORE-BRIDGE-06": {
-    "one_liner_zh": "把连续反应、Brusselator、Lotka–Volterra、Langmuir–Hinshelwood 与 Eley–Rideal 机理写成质量作用反应网络，证明净通量与各自动力学场一致，并给出分支比与通道抵消性质。",
-    "one_liner_en": "Consecutive reactions, Brusselator, Lotka–Volterra, Langmuir–Hinshelwood and Eley–Rideal mechanisms are written as mass-action reaction networks, their net fluxes match the corresponding kinetic fields, and branching ratios and channel cancellation are established.",
-    "symbols": [
-      {
-        "sym": "k_1",
-        "zh": "第一步速率常数",
-        "en": "first-step rate constant"
-      },
-      {
-        "sym": "k_2",
-        "zh": "第二步速率常数",
-        "en": "second-step rate constant"
-      },
-      {
-        "sym": "A",
-        "zh": "Brusselator 进料参数",
-        "en": "Brusselator feed parameter"
-      },
-      {
-        "sym": "B",
-        "zh": "Brusselator 参数",
-        "en": "Brusselator parameter"
-      },
-      {
-        "sym": "J_i",
-        "zh": "通道 i 的质量作用通量",
-        "en": "mass-action flux of channel i"
-      },
-      {
-        "sym": "k_i",
-        "zh": "通道 i 的速率常数",
-        "en": "rate constant of channel i"
-      },
-      {
-        "sym": "\\nu_i",
-        "zh": "通道 i 的化学计量向量",
-        "en": "stoichiometric vector of channel i"
-      }
-    ],
-    "assumptions_zh": [
-      "所有速率常数取正值，质量作用通量按反应物浓度幂次乘积给出。",
-      "Brusselator 与 Lotka–Volterra 把外部进料和损失写成外加络合物的开系统通道。",
-      "Langmuir–Hinshelwood 与 Eley–Rideal 的位点平衡归一化覆盖度与空位之和为 1。",
-      "同一源络合物的两个分支共享浓度因子，故分支比只取决于速率常数。"
-    ],
-    "assumptions_en": [
-      "All rate constants are positive, and mass-action fluxes are products of reactant concentration powers.",
-      "Brusselator and Lotka–Volterra write external feed and loss as open-system channels with an added complex.",
-      "Langmuir–Hinshelwood and Eley–Rideal site balance normalizes coverage plus vacancies to 1.",
-      "Two branches from a common source complex share the concentration factor, so the branching ratio depends only on rate constants."
-    ],
-    "limitations_zh": [
-      "只验证网络净通量与既有动力学场一致，不分析稳定性或分岔。",
-      "表面机理的约化在吸附准平衡与位点归一化下成立。",
-      "Lotka–Volterra 与 Brusselator 的动力学行为只作为已知场引用。"
-    ],
-    "limitations_en": [
-      "Only agreement of net fluxes with the existing kinetic fields is checked; stability and bifurcations are not analysed.",
-      "Reduction of surface mechanisms holds under adsorption quasi-equilibrium and site normalization.",
-      "The dynamical behaviour of Lotka–Volterra and Brusselator is cited as known fields."
-    ],
-    "review_questions_zh": [
-      "连续反应 A → B → C 的净通量为什么是三个方程的耦合形式？",
-      "同一源络合物的两个分支为何分支比与浓度无关？",
-      "Langmuir–Hinshelwood 与 Eley–Rideal 的吸附准平衡条件有何区别？"
-    ],
-    "review_questions_en": [
-      "Why is the net flux of the consecutive reaction A -> B -> C a coupled system of three equations?",
-      "Why is the branching ratio of two branches from a common source complex independent of concentration?",
-      "How do the adsorption quasi-equilibrium conditions differ between Langmuir–Hinshelwood and Eley–Rideal?"
-    ]
-  },
-  "CORE-BRIDGE-07": {
-    "one_liner_zh": "把正则与巨正则理想气体、Flory–Huggins 与渗透维里溶液相以及 Sommerfeld 冷费米相实例化为热力学相，并给出过量压强与浴压修正关系。",
-    "one_liner_en": "Canonical and grand-canonical ideal gases, Flory–Huggins and osmotic-virial solution phases, and the Sommerfeld cold Fermi phase are realized as thermodynamic phases, with excess-pressure and bath-pressure corrections.",
-    "symbols": [
-      {
-        "sym": "N_{\\mathrm{A}}",
-        "zh": "阿伏伽德罗常数",
-        "en": "Avogadro constant"
-      },
-      {
-        "sym": "V_{\\mathrm{m}}",
-        "zh": "摩尔体积",
-        "en": "molar volume"
-      },
-      {
-        "sym": "R",
-        "zh": "摩尔气体常数",
-        "en": "molar gas constant"
-      },
-      {
-        "sym": "T",
-        "zh": "绝对温度",
-        "en": "absolute temperature"
-      },
-      {
-        "sym": "P_{\\mathrm{bath}}",
-        "zh": "溶剂浴压强",
-        "en": "solvent bath pressure"
-      },
-      {
-        "sym": "B_2",
-        "zh": "第二维里系数",
-        "en": "second virial coefficient"
-      },
-      {
-        "sym": "\\phi",
-        "zh": "聚合物体积分数",
-        "en": "polymer volume fraction"
-      },
-      {
-        "sym": "\\gamma",
-        "zh": "Sommerfeld 电子热容系数",
-        "en": "Sommerfeld electronic heat-capacity coefficient"
-      },
-      {
-        "sym": "v",
-        "zh": "摩尔体积（按链摩尔计）",
-        "en": "molar volume (per mole of chains)"
-      }
-    ],
-    "assumptions_zh": [
-      "溶液相采用每个链摩尔一个有效组分，溶剂浴贡献恒定压强。",
-      "冷曲线忽略热压强，只保留最低阶电子热容。",
-      "理想气体相的粒子数与体积为正，气体常数等于阿伏伽德罗常数乘玻尔兹曼常数。",
-      "Flory–Huggins 与渗透维里溶液相要求稳定性导数与堆积分数条件成立。"
-    ],
-    "assumptions_en": [
-      "Solution phases use one effective component per mole of chains, and the solvent bath contributes constant pressure.",
-      "The cold curve neglects thermal pressure and keeps only the leading electronic heat capacity.",
-      "Ideal-gas phases have positive particle number and volume, and the gas constant equals the Avogadro constant times the Boltzmann constant.",
-      "The Flory–Huggins and osmotic-virial solution phases require a positive stability derivative and packing-fraction condition."
-    ],
-    "limitations_zh": [
-      "溶液相只保留单有效组分，不描述多分散性或链构象细节。",
-      "Sommerfeld 模型只保留费米面附近的电子热容线性项。",
-      "相实例只给出局部热力学响应，不构造相图或相变。"
-    ],
-    "limitations_en": [
-      "Solution phases keep a single effective component and do not describe polydispersity or chain conformations.",
-      "The Sommerfeld model keeps only the linear electronic heat capacity near the Fermi surface.",
-      "The phase instances give local thermodynamic responses only, without phase diagrams or transitions."
-    ],
-    "review_questions_zh": [
-      "为什么正则理想气体的摩尔体积等于总体积除以摩尔数？",
-      "渗透维里溶液相的过量压强公式中 B₂ 的符号如何影响稳定性？",
-      "Sommerfeld 电子热容为什么在低温下与温度成正比？"
-    ],
-    "review_questions_en": [
-      "Why does the molar volume of a canonical ideal gas equal total volume divided by moles?",
-      "How does the sign of B₂ affect stability in the osmotic-virial excess-pressure formula?",
-      "Why is the Sommerfeld electronic heat capacity proportional to temperature at low temperature?"
-    ]
-  },
-  "CORE-BRIDGE-08": {
-    "one_liner_zh": "把电化学 Nernst 对、Debye–Hückel 电解质、Henry 稀溶液、Raoult 汽液平衡、酸碱缓冲液、Flory–Huggins 聚合物与渗透稀溶液统一到活度框架，并给出相应的平衡定律。",
-    "one_liner_en": "Electrochemical Nernst pairs, Debye–Hückel electrolytes, Henry dilute solutions, Raoult vapour–liquid equilibrium, acid–base buffers, Flory–Huggins polymers and osmotic dilute solutions are unified in the activity framework with their equilibrium laws.",
-    "symbols": [
-      {
-        "sym": "a_i",
-        "zh": "组分 i 的活度",
-        "en": "activity of component i"
-      },
-      {
-        "sym": "Q",
-        "zh": "反应商",
-        "en": "reaction quotient"
-      },
-      {
-        "sym": "\\mathrm{pH}",
-        "zh": "溶液 pH",
-        "en": "solution pH"
-      },
-      {
-        "sym": "\\mathrm{p}K_{\\mathrm{a}}",
-        "zh": "酸解离常数负对数",
-        "en": "negative log acid dissociation constant"
-      },
-      {
-        "sym": "R",
-        "zh": "摩尔气体常数",
-        "en": "molar gas constant"
-      },
-      {
-        "sym": "T",
-        "zh": "绝对温度",
-        "en": "absolute temperature"
-      },
-      {
-        "sym": "\\mu_i",
-        "zh": "组分 i 的化学势",
-        "en": "chemical potential of component i"
-      },
-      {
-        "sym": "p",
-        "zh": "气相分压",
-        "en": "gas partial pressure"
-      },
-      {
-        "sym": "\\Pi",
-        "zh": "渗透压",
-        "en": "osmotic pressure"
-      }
-    ],
-    "assumptions_zh": [
-      "二元组分的下标顺序按氧化剂/还原剂、酸/碱或溶剂/溶质排列。",
-      "活度表达式中的浓度与质量摩尔浓度均相对于单位标准态。",
-      "Debye–Hückel 活度系数取极限律指数形式，离子强度与介电常数满足正性条件。",
-      "缓冲液在质量作用平衡下满足氢离子浓度乘共轭碱浓度等于 Ka 乘酸浓度。"
-    ],
-    "assumptions_en": [
-      "Binary indices follow the order oxidant/reductant, acid/base or solvent/solute.",
-      "Concentrations and molalities in activity expressions are relative to unit standards.",
-      "The Debye–Hückel activity coefficient uses the limiting-law exponential, with positive ionic strength and permittivity.",
-      "The buffer obeys mass-action equilibrium: hydrogen-ion concentration times conjugate-base concentration equals Ka times acid concentration."
-    ],
-    "limitations_zh": [
-      "Debye–Hückel 使用极限律，不包含扩展项或高离子强度偏离。",
-      "Henry 与 Raoult 定律分别假设稀溶液与理想液相。",
-      "未涉及活度系数的实验测定或非理想混合热力学模型细节。"
-    ],
-    "limitations_en": [
-      "Debye–Hückel uses the limiting law and omits extended terms or high-ionic-strength deviations.",
-      "Henry's and Raoult's laws assume dilute solutions and ideal liquid phases respectively.",
-      "Experimental activity-coefficient measurements and nonideal mixing model details are not covered."
-    ],
-    "review_questions_zh": [
-      "Henderson–Hasselbalch 方程中活度比如何从质量作用平衡推出？",
-      "Debye–Hückel 极限律中活度系数为何随离子强度平方根指数衰减？",
-      "氧化还原反应商 Q 与 Nernst 电池商为何一致？"
-    ],
-    "review_questions_en": [
-      "How is the activity ratio in the Henderson–Hasselbalch equation derived from mass-action equilibrium?",
-      "Why does the Debye–Hückel limiting-law activity coefficient decay exponentially with the square root of ionic strength?",
-      "Why does the redox reaction quotient Q agree with the Nernst cell quotient?"
-    ]
-  },
-  "CORE-BRIDGE-09": {
-    "one_liner_zh": "把刚性转子、驱动两能级 Rabi 模型与对称分块哈密顿量实例化为谱学哈密顿量，并给出能隙、对称选择定则与跃迁频率组合律。",
-    "one_liner_en": "Rigid rotors, the driven two-level Rabi model and symmetry-block Hamiltonians are realized as spectroscopic Hamiltonians, with energy gaps, symmetry selection rules and the frequency combination law.",
-    "symbols": [
-      {
-        "sym": "B",
-        "zh": "转动能量常数",
-        "en": "rotational energy constant"
-      },
-      {
-        "sym": "j",
-        "zh": "转动角动量量子数",
-        "en": "rotational angular momentum quantum number"
-      },
-      {
-        "sym": "\\Omega",
-        "zh": "Rabi 耦合强度",
-        "en": "Rabi coupling strength"
-      },
-      {
-        "sym": "\\Delta",
-        "zh": "激光失谐",
-        "en": "laser detuning"
-      },
-      {
-        "sym": "\\Omega_{\\mathrm{eff}}",
-        "zh": "广义有效角频率（缀饰能级间距）",
-        "en": "effective generalized angular frequency (dressed-level splitting)"
-      },
-      {
-        "sym": "H",
-        "zh": "对称哈密顿量",
-        "en": "symmetry-invariant Hamiltonian"
-      },
-      {
-        "sym": "\\nu",
-        "zh": "玻尔跃迁频率",
-        "en": "Bohr transition frequency"
-      }
-    ],
-    "assumptions_zh": [
-      "刚性转子每个转动量子数只保留一个能级坐标，不含磁简并。",
-      "两能级 Rabi 模型在旋转坐标系中以约化普朗克作用为单位，失谐带符号、耦合为正。",
-      "有限群对称作用保持内积并与哈密顿量对易，偶极算符宇称奇。",
-      "跃迁频率定义为末态与初态瑞利商之差除以普朗克常数。"
-    ],
-    "assumptions_en": [
-      "The rigid rotor keeps one energy coordinate per rotational quantum number, without magnetic degeneracy.",
-      "The two-level Rabi model is in the rotating frame in units of reduced Planck action, with signed detuning and positive coupling.",
-      "The finite-group symmetry action preserves the inner product and commutes with the Hamiltonian; the dipole operator is parity-odd.",
-      "The transition frequency is the difference of final and initial Rayleigh quotients over the Planck constant."
-    ],
-    "limitations_zh": [
-      "不包含转动–振动耦合、离心畸变或磁场简并。",
-      "Rabi 模型只含两个缀饰能级，不含自发辐射或退相干。",
-      "选择定则只给出零耦合的对称性排除，不给强度绝对值。"
-    ],
-    "limitations_en": [
-      "Rotation–vibration coupling, centrifugal distortion and magnetic degeneracy are not included.",
-      "The Rabi model has only two dressed levels and no spontaneous emission or decoherence.",
-      "Selection rules only exclude coupling by symmetry and give no absolute intensity."
-    ],
-    "review_questions_zh": [
-      "为什么刚性转子零角动量态的能量为零？",
-      "Rabi 缀饰能级间距为什么等于有效频率，在零失谐时是多少？",
-      "里茨组合原理中三个跃迁频率为何满足 ν(x→y) 加 ν(y→z) 等于 ν(x→z)？"
-    ],
-    "review_questions_en": [
-      "Why does the zero-angular-momentum state of a rigid rotor have zero energy?",
-      "Why does the Rabi dressed-level splitting equal the effective frequency, and what is it at zero detuning?",
-      "Why do three transition frequencies in the Ritz combination principle satisfy nu(x->y) + nu(y->z) = nu(x->z)?"
-    ]
-  },
   "CORE-CHEMENG-01": {
     "one_liner_zh": "在一致量纲下给出 Fick 扩散通量、Péclet 数、Poiseuille 流量标度、停留时间与 Sherwood 数的正量表达式。",
     "one_liner_en": "Dimensionally consistent positive expressions are given for Fickian diffusion flux, the Péclet number, a Poiseuille flow scale, residence time and the Sherwood number.",
@@ -2484,84 +2172,6 @@
       "Over what concentration range can analytical concentrations be inserted directly into the reaction quotient without losing Nernst accuracy, and how does the equation deviate at high ionic strength?",
       "How is the sign convention for reduction potentials embodied in the formula, and which term changes if the reaction direction is reversed?",
       "If the standard cell potential varies with temperature, what additional thermodynamic data are needed to compute the electrode potential at a given temperature?"
-    ]
-  },
-  "CORE-ECHEM-03": {
-    "one_liner_zh": "可逆电化学综合：交换液接电势两端点后 Henderson 校正相互抵消，平均读数等于 Nernst 电位；两相共存时同一自发反应的亲和势相等，故正电压在任一相上都成立；固定可逆电压下 Levich 极限电流密度随转速增大，功率密度也随之增大；两种可区分的 Tafel 机理仍可能具有相同的名义传递系数与相同的 Tafel 斜率。",
-    "one_liner_en": "Reversible electrochemistry: swapping the two endpoints of the liquid-junction potential cancels the Henderson corrections, so the mean reading equals the Nernst potential; at phase coexistence the same downhill reaction has equal affinity on both phases, so positive voltage holds on either phase; at fixed reversible voltage the Levich limiting current density and hence the power density grow with rotation speed; two distinguishable Tafel mechanisms can still share the same nominal transfer coefficient and the same Tafel slope.",
-    "symbols": [
-      {
-        "sym": "E_N",
-        "zh": "Nernst 电位",
-        "en": "Nernst potential"
-      },
-      {
-        "sym": "E_H",
-        "zh": "Henderson 液接电势",
-        "en": "Henderson liquid-junction potential"
-      },
-      {
-        "sym": "E_{\\mathrm{cell}}",
-        "zh": "可逆电池电压",
-        "en": "reversible cell voltage"
-      },
-      {
-        "sym": "\\Delta_r G",
-        "zh": "反应 Gibbs 能变",
-        "en": "reaction Gibbs energy change"
-      },
-      {
-        "sym": "j",
-        "zh": "极限电流密度",
-        "en": "limiting current density"
-      },
-      {
-        "sym": "\\omega",
-        "zh": "旋转角速度",
-        "en": "angular rotation speed"
-      },
-      {
-        "sym": "b_{\\mathrm{T}}",
-        "zh": "Tafel 斜率",
-        "en": "Tafel slope"
-      },
-      {
-        "sym": "\\alpha_{\\mathrm{nom}}",
-        "zh": "名义传递系数",
-        "en": "nominal transfer coefficient"
-      }
-    ],
-    "assumptions_zh": [
-      "液接电势端点组成均为正，Henderson 公式在交换端点后变号。",
-      "正电池电压要求反应 Gibbs 能小于零且转移电荷为正。",
-      "Levich 极限电流模型要求动力学与输运参数（a、D、ν、n、c）均为正。",
-      "Tafel 比较在正的逆电压尺度下进行，机理的可观测量向量彼此不同。"
-    ],
-    "assumptions_en": [
-      "Both endpoint compositions of the liquid junction are positive, and the Henderson formula flips sign when the endpoints are swapped.",
-      "Positive cell voltage requires a negative reaction Gibbs energy and positive transferred charge.",
-      "The Levich limiting-current model requires positive kinetic and transport parameters (a, D, ν, n, c).",
-      "The Tafel comparison is made at a positive inverse voltage scale, and the mechanisms have distinct observable vectors."
-    ],
-    "limitations_zh": [
-      "采用约化的 Nernst、Levich、Tafel 与液接模型，各自假设仍然有效。",
-      "正电压结论依赖下坡反应 Gibbs 能，吸能反应不适用。",
-      "机理可区分性针对给定协议下的可观测向量，不保证任意测量协议都能辨识。"
-    ],
-    "limitations_en": [
-      "Reduced Nernst, Levich, Tafel and liquid-junction models are used, and each model's assumptions remain in force.",
-      "The positive-voltage result relies on a downhill reaction Gibbs energy and does not apply to uphill reactions.",
-      "Mechanism distinguishability refers to the observable vectors under a given protocol and does not guarantee identifiability under arbitrary measurement protocols."
-    ],
-    "review_questions_zh": [
-      "为什么交换液接电势的两个端点后平均读数恰好等于 Nernst 电位？若两端点组成不对称会怎样？",
-      "Levich 电流密度为什么随转速的平方根增大？固定电压下功率密度随之增大的条件是什么？",
-      "两种可区分机理为什么能给出相同的 Tafel 斜率？还需要哪些观测量才能区分它们？"
-    ],
-    "review_questions_en": [
-      "Why does swapping the two liquid-junction endpoints make the mean reading equal the Nernst potential, and what changes if the endpoint compositions are asymmetric?",
-      "Why does the Levich current density grow with the square root of rotation speed, and what conditions make the power density grow at fixed voltage?",
-      "Why can two distinguishable mechanisms share the same Tafel slope, and which additional observables would separate them?"
     ]
   },
   "CORE-ECHEM-04": {
@@ -4755,79 +4365,6 @@
       "Why is the Horn–Jackson relative entropy zero only at the reference concentration, and what makes a complex-balanced reference special?"
     ]
   },
-  "CORE-KIN-17": {
-    "one_liner_zh": "有限质量作用实现：带速率网络把复合物数、反应数与正速率系数固定为有限标签；可逆一级交换的净速度为 kf 乘 A 浓度减 kr 乘 B 浓度；冻结通量的通道步给出浓度增量等于通道通量乘时间步，且对正浓度与正时间严格为正；亏格零时正定态在相容类内唯一，且正定态见证强制网络弱可逆；守恒权重湮灭每个浓度处的净速度。",
-    "one_liner_en": "Finite mass-action realizations: rated networks fix finite label counts of complexes, reactions and positive rate coefficients; the net velocity of reversible first-order exchange is kf times the A concentration minus kr times the B concentration; a frozen-flux channel step gives a concentration increment equal to channel flux times time step and is strictly positive at positive concentrations and positive time; at zero deficiency the positive steady state is unique within its compatibility class, and a positive steady-state witness forces weak reversibility; a conserved weight annihilates the net velocity at every concentration.",
-    "symbols": [
-      {
-        "sym": "k_f",
-        "zh": "正向速率常数",
-        "en": "forward rate constant"
-      },
-      {
-        "sym": "k_r",
-        "zh": "逆向速率常数",
-        "en": "reverse rate constant"
-      },
-      {
-        "sym": "c_A",
-        "zh": "物种 A 的浓度",
-        "en": "concentration of species A"
-      },
-      {
-        "sym": "J_r(x)",
-        "zh": "通道 r 的质量作用通量",
-        "en": "mass-action flux of channel r"
-      },
-      {
-        "sym": "\\Delta t",
-        "zh": "时间步长",
-        "en": "time step"
-      },
-      {
-        "sym": "\\delta",
-        "zh": "网络亏格",
-        "en": "network deficiency"
-      },
-      {
-        "sym": "\\mathcal{S}",
-        "zh": "化学计量子空间",
-        "en": "stoichiometric subspace"
-      }
-    ],
-    "assumptions_zh": [
-      "速率与浓度使用固定相干 SI 坐标，所有通道速率系数严格为正。",
-      "通道步在一个时间步内保持入射通量不变，而不是对非线性轨迹积分。",
-      "亏格零唯一性需要正定态见证与同类稳态。",
-      "可逆一级交换把物种顺序固定为 A、B，两通道互为逆向。"
-    ],
-    "assumptions_en": [
-      "Rates and concentrations use fixed coherent SI coordinates, and every channel rate coefficient is strictly positive.",
-      "A channel step holds its incoming flux fixed over one time step rather than integrating a nonlinear trajectory.",
-      "Zero-deficiency uniqueness requires a positive steady-state witness and a same-class steady state.",
-      "Reversible first-order exchange fixes the species order as A, B, with the two channels reverse to each other."
-    ],
-    "limitations_zh": [
-      "通道步冻结通量，因此只是非线性轨迹的一阶近似。",
-      "亏格零唯一性仍需正定态见证，不由网络本身单独给出。",
-      "实现限于有限标签与正速率，边界速率或无限网络不在范围内。"
-    ],
-    "limitations_en": [
-      "Channel steps freeze the flux, so they are only a first-order approximation to the nonlinear trajectory.",
-      "Zero-deficiency uniqueness still needs a positive steady-state witness and is not supplied by the network alone.",
-      "The realization is limited to finite labels and positive rates; boundary rates or infinite networks are out of scope."
-    ],
-    "review_questions_zh": [
-      "可逆一级交换的净速度为什么是 kf 乘 A 浓度减 kr 乘 B 浓度？平衡时两者满足什么关系？",
-      "冻结通量的通道步与积分的非线性轨迹有什么区别？时间步很小时近似如何改善？",
-      "亏格零下为什么同类正定态唯一？正定态见证在推理中起什么作用？"
-    ],
-    "review_questions_en": [
-      "Why is the net velocity of reversible first-order exchange kf times the A concentration minus kr times the B concentration, and what relation holds at equilibrium?",
-      "How does a frozen-flux channel step differ from an integrated nonlinear trajectory, and how does the approximation improve as the time step shrinks?",
-      "Why is the positive steady state unique within its class at zero deficiency, and what role does the positive steady-state witness play?"
-    ]
-  },
   "CORE-KIN-18": {
     "one_liner_zh": "用 Kirchhoff 有向生成树权重刻画网络拉普拉斯核，并在缺额为零时把该核提升为复平衡浓度，从而得到复平衡态的存在性。",
     "one_liner_en": "Kirchhoff directed spanning-tree weights characterize the kernel of the network Laplacian, and zero deficiency lifts this kernel to complex-balanced concentrations, yielding existence of a complex-balanced state.",
@@ -4958,69 +4495,6 @@
       "Why does the Horn–Jackson energy attain a minimum on a positive compatibility class, with all concentrations positive at the minimum?",
       "How does Birch's result deduce complex balance from the orthogonality condition at the minimum?",
       "Why do zero deficiency and weak reversibility together guarantee uniqueness of the positive equilibrium?"
-    ]
-  },
-  "CORE-KIN-20": {
-    "one_liner_zh": "把一级衰变、平行分支、Lindemann 单分子反应、自催化与成对可逆机理写成质量作用反应网络，验证其净通量与物种速度公式，并给出稳态与成对平衡的等价条件。",
-    "one_liner_en": "First-order decay, parallel branching, the Lindemann unimolecular mechanism, autocatalysis and paired reversible mechanisms are written as mass-action reaction networks; their net fluxes match species velocity formulas, and stationarity is equivalent to pairwise balance given a detailed-balanced reference.",
-    "symbols": [
-      {
-        "sym": "k",
-        "zh": "速率常数",
-        "en": "rate constant"
-      },
-      {
-        "sym": "k_1,\\ k_2",
-        "zh": "分支或基元步骤的速率常数",
-        "en": "rate constants of branching or elementary steps"
-      },
-      {
-        "sym": "x_A",
-        "zh": "物种 A 的浓度",
-        "en": "concentration of species A"
-      },
-      {
-        "sym": "J_j",
-        "zh": "通道 j 的质量作用通量",
-        "en": "mass-action flux of channel j"
-      },
-      {
-        "sym": "\\nu_{ji}",
-        "zh": "通道 j 对物种 i 的化学计量系数",
-        "en": "stoichiometric coefficient of species i in channel j"
-      }
-    ],
-    "assumptions_zh": [
-      "所有速率常数取正值，质量作用通量按反应物浓度幂次乘积计算。",
-      "Lindemann 机理把浴气体 M 视为守恒组分，其净通量为零。",
-      "自催化机理 A 加 B 生成 2B 保持 A 与 B 的总浓度不变。",
-      "成对可逆机理为每个可逆对选择一个方向，平行对作为独立标签处理。"
-    ],
-    "assumptions_en": [
-      "All rate constants are positive, and mass-action fluxes are products of reactant concentration powers.",
-      "The Lindemann mechanism treats the bath gas M as a conserved species with zero net flux.",
-      "The autocatalytic mechanism A + B -> 2B conserves the sum of A and B concentrations.",
-      "The paired reversible mechanism chooses one orientation per reversible pair, with parallel pairs treated as independent labels."
-    ],
-    "limitations_zh": [
-      "只验证网络通量与既有动力学方程一致，不分析分岔或稳定性。",
-      "Lindemann 机理只含单中间体激发态，不含多步碰撞能量转移。",
-      "成对可逆的稳态等价性要求预先给定成对平衡参考态。"
-    ],
-    "limitations_en": [
-      "Only agreement of network fluxes with the existing kinetic equations is checked; bifurcations and stability are not analysed.",
-      "The Lindemann mechanism has a single excited intermediate and no multi-step collisional energy transfer.",
-      "Stationarity equivalence for paired reversible networks requires a given pairwise-balanced reference state."
-    ],
-    "review_questions_zh": [
-      "一级衰变与平行分支的净通量为何分别对应单指数与双指数衰减？",
-      "自催化反应为什么保持两个物种的浓度之和守恒？",
-      "有成对详细平衡参考态时，为什么零净通量等价于成对平衡？"
-    ],
-    "review_questions_en": [
-      "Why do the net fluxes of first-order decay and parallel branching correspond to single-exponential and bi-exponential decay?",
-      "Why does the autocatalytic reaction conserve the sum of the two species concentrations?",
-      "With a detailed-balanced reference, why is zero net flux equivalent to pairwise balance?"
     ]
   },
   "CORE-KIN-21": {
@@ -7038,64 +6512,69 @@
     ]
   },
   "CORE-QUANT-03": {
-    "one_liner_zh": "对对称量子可观测量证明不同本征值的本征向量相互正交、期望值为实数、本征值实部等于自身；对称性足以保证实谱与正交性，但不要求稠密定义域或自伴性。",
-    "one_liner_en": "For symmetric quantum observables, proves eigenvectors of distinct eigenvalues are orthogonal, expectations are real, and eigenvalues are real; symmetry suffices without requiring a dense domain or self-adjointness.",
+    "one_liner_zh": "Pauli 与 Rabi 算符的对称性：三个 Pauli 矩阵与两能级 Rabi 哈密顿量生成对称线性算子；对归一化试验态，Pauli 哈密顿量的物理 Rayleigh 能量等于相应的二次型能量。",
+    "one_liner_en": "Symmetry of the Pauli and Rabi operators: the three Pauli matrices and the two-level Rabi Hamiltonian generate symmetric linear operators; for a normalized trial state, the physical Rayleigh energy of a Pauli Hamiltonian equals the corresponding quadratic-form energy.",
     "symbols": [
       {
-        "sym": "A",
-        "zh": "对称可观测量算符",
-        "en": "symmetric observable operator"
+        "sym": "k",
+        "zh": "Pauli 矩阵指标（Fin 3）",
+        "en": "Pauli matrix index (Fin 3)"
+      },
+      {
+        "sym": "Ω",
+        "zh": "Rabi 耦合强度",
+        "en": "Rabi coupling strength"
+      },
+      {
+        "sym": "Δ",
+        "zh": "Rabi 失谐",
+        "en": "Rabi detuning"
+      },
+      {
+        "sym": "q",
+        "zh": "量子哈密顿量系统实例",
+        "en": "quantum Hamiltonian system instance"
       },
       {
         "sym": "x",
-        "zh": "本征向量",
-        "en": "eigenvector"
+        "zh": "归一化试验态（‖x‖ = 1）",
+        "en": "normalized trial state (‖x‖ = 1)"
       },
       {
-        "sym": "y",
-        "zh": "另一个本征向量",
-        "en": "second eigenvector"
-      },
-      {
-        "sym": "a",
-        "zh": "x 对应的本征值",
-        "en": "eigenvalue for x"
-      },
-      {
-        "sym": "b",
-        "zh": "y 对应的本征值",
-        "en": "eigenvalue for y"
+        "sym": "e",
+        "zh": "能量单位",
+        "en": "energy unit"
       }
     ],
     "assumptions_zh": [
-      "可观测量在其定义域上对称，即内积对第二个变量作用算符等于对第一个变量作用算符后再取内积。",
-      "本征向量非零，不同本征值的两个本征向量对应不同的特征值。",
-      "状态空间为复希尔伯特空间，内积对其第一个变量线性。"
+      "Pauli 矩阵 σ_k（k ∈ Fin 3）为 Hermitian 矩阵，因此其欧氏空间线性算子对称。",
+      "两能级 Rabi 哈密顿量对任意实耦合 Ω 与实失谐 Δ 为 Hermitian，因此其线性算子对称。",
+      "Pauli 试验能量结论要求状态空间为 EuclideanSpace ℂ (Fin 2)，x 属于算符定义域且 ‖x‖ = 1，并且 (op q) x = pauli(k) x。"
     ],
     "assumptions_en": [
-      "The observable is symmetric on its domain, so the inner product of x with A acting on y equals the inner product of A acting on x with y.",
-      "Eigenvectors are nonzero, and two eigenvectors with distinct eigenvalues correspond to different eigenvalues.",
-      "The state space is a complex Hilbert space with the inner product linear in its first argument."
+      "The Pauli matrices σ_k (k ∈ Fin 3) are Hermitian, so their Euclidean-space linear operators are symmetric.",
+      "The two-level Rabi Hamiltonian is Hermitian for all real couplings Ω and real detunings Δ, so its linear operator is symmetric.",
+      "The Pauli trial-energy result requires the state space EuclideanSpace ℂ (Fin 2), x in the operator domain with ‖x‖ = 1, and (op q) x = pauli(k) x."
     ],
     "limitations_zh": [
-      "对称性不蕴含自伴性，也不要求定义域稠密，因此谱定理与完备本征基不在本模型结论之内。",
-      "只证明实谱与正交性，不保证本征向量构成完备基或本征值离散。",
-      "不包含时间演化、测量公设或算符的代数关系。"
+      "本模块只证明 Pauli 与 Rabi 算符的对称性以及归一化 Pauli 试验能量的等式；一般对称算符的期望值与不同本征值对应的本征向量正交等结论位于导入的 `SymmetricCore` 模块中。",
+      "试验能量结论只对归一化态（‖x‖ = 1）成立，且要求 (op q) x = pauli(k) x。",
+      "不包含时间演化、测量公设或一般算符代数关系。"
     ],
     "limitations_en": [
-      "Symmetry does not imply self-adjointness and does not require a dense domain, so the spectral theorem and a complete eigenbasis are outside the conclusions.",
-      "Only real spectra and orthogonality are proved; completeness of eigenvectors and discreteness of eigenvalues are not guaranteed.",
-      "Time evolution, measurement postulates and operator algebra relations are not included."
+      "This module proves only the symmetry of the Pauli and Rabi operators and the normalized Pauli trial-energy identity; general symmetric-operator results such as real expectations and orthogonality of eigenvectors for distinct eigenvalues live in the imported `SymmetricCore` module.",
+      "The trial-energy result holds only for normalized states (‖x‖ = 1) and requires (op q) x = pauli(k) x.",
+      "Time evolution, measurement postulates and general operator algebra relations are not included."
     ],
     "review_questions_zh": [
-      "不同本征值的本征向量正交这一结论，是否依赖算符对称且内积对第一个变量线性，而没有用到定义域稠密或自伴性？",
-      "对称算符的期望值为实数是否要求该向量属于算符定义域，且非零本征向量对应的本征值确实为实数？",
-      "只假设对称性而不假设自伴性，是否足以排除连续谱或非正交本征向量带来的物理问题？"
+      "为什么 Pauli 矩阵与 Rabi 哈密顿量的 Hermitian 性可以直接推出相应线性算子的对称性？",
+      "归一化条件 ‖x‖ = 1 在把物理 Rayleigh 能量写成二次型能量时起什么作用？",
+      "`pauli_trialEnergy` 为什么需要假设 (op q) x = pauli(k) x，而不对任意哈密顿量成立？"
     ],
     "review_questions_en": [
-      "Does orthogonality of eigenvectors for distinct eigenvalues rely only on symmetry and linearity in the first argument, without domain density or self-adjointness?",
-      "Does reality of the expectation value require the vector to lie in the operator domain, and are eigenvalues corresponding to nonzero eigenvectors indeed real?",
-      "Is symmetry alone, without self-adjointness, enough to rule out physical problems from continuous spectra or nonorthogonal eigenvectors?"
+      "Why does the Hermitian property of the Pauli matrices and the Rabi Hamiltonian directly imply symmetry of the corresponding linear operators?",
+      "What role does the normalization ‖x‖ = 1 play when rewriting the physical Rayleigh energy as a quadratic-form energy?",
+      "Why does `pauli_trialEnergy` require (op q) x = pauli(k) x rather than holding for an arbitrary Hamiltonian?"
     ]
   },
   "CORE-QUANT-04": {
@@ -7678,74 +7157,6 @@
       "Why do symmetry plus a quadratic-form lower bound suffice for a variational lower bound, and what happens if the bound is not attained?",
       "Why must eigenstates with distinct eigenvalues be orthogonal, and why does the Rayleigh quotient equal the eigenvalue on an eigenstate?",
       "Why does the Bohr relation give transition energy equal to Planck's constant times frequency, and why is the frequency positive for an upward transition?"
-    ]
-  },
-  "CORE-QUANT-13": {
-    "one_liner_zh": "在具体模型上实现有下界的对称哈密顿量：有限矩阵、单位能级间距的谐振子与氢原子壳层，并给出跃迁能隙与玻尔频率的关系。",
-    "one_liner_en": "Concrete realizations of lower-bounded symmetric Hamiltonians—finite matrices, the unit-spacing harmonic oscillator and hydrogenic shells—together with the gap–frequency relation.",
-    "symbols": [
-      {
-        "sym": "E_{0}",
-        "zh": "基态能量（单位能级间距）",
-        "en": "ground energy (unit level spacing)"
-      },
-      {
-        "sym": "\\Delta E",
-        "zh": "跃迁能隙",
-        "en": "transition energy gap"
-      },
-      {
-        "sym": "h",
-        "zh": "普朗克常数",
-        "en": "Planck constant"
-      },
-      {
-        "sym": "\\nu",
-        "zh": "玻尔跃迁频率",
-        "en": "Bohr transition frequency"
-      },
-      {
-        "sym": "n",
-        "zh": "谐振子能级序号",
-        "en": "oscillator level index"
-      },
-      {
-        "sym": "E_{n}",
-        "zh": "第 n 个氢原子壳层能量",
-        "en": "hydrogenic shell energy at index n"
-      }
-    ],
-    "assumptions_zh": [
-      "对称算符作用在稠密定义域上，归一化态上的二次型有下界。",
-      "谐振子能级间距取为单位能量量子，基态为半个量子。",
-      "氢原子壳层模型每个主壳层只保留一个能级坐标，不含磁简并与连续态。",
-      "跃迁能隙定义为末态与初态瑞利商之差，玻尔频率为能隙除以普朗克常数。"
-    ],
-    "assumptions_en": [
-      "Symmetric operators act on dense domains and the quadratic form is bounded below on normalized states.",
-      "The oscillator level spacing is one energy quantum and the ground energy is half a quantum.",
-      "The hydrogenic shell model keeps one energy coordinate per principal shell, without magnetic degeneracy or continuum states.",
-      "The transition gap is the difference of final and initial Rayleigh quotients, and the Bohr frequency is the gap over the Planck constant."
-    ],
-    "limitations_zh": [
-      "有限矩阵模型只覆盖有限维空间，不涉及连续谱。",
-      "壳层模型不含角动量简并、精细结构或连续谱。",
-      "有界演化下瑞利商不变，因而不会产生非零玻尔频率。"
-    ],
-    "limitations_en": [
-      "The finite-matrix model covers only finite-dimensional spaces and not the continuous spectrum.",
-      "The shell model omits angular-momentum degeneracy, fine structure and the continuum.",
-      "A bounded realization preserves the Rayleigh quotient along its orbit and therefore produces no nonzero Bohr frequency."
-    ],
-    "review_questions_zh": [
-      "为什么单位能级间距的谐振子基态能量是 1/2 而不是 0？",
-      "跃迁能隙与玻尔频率之间的量纲关系是什么？",
-      "氢原子壳层模型中相邻主量子数能级的频率是否与里德伯公式一致？"
-    ],
-    "review_questions_en": [
-      "Why is the ground energy of the unit-spacing oscillator 1/2 rather than 0?",
-      "What is the dimensional relation between the transition gap and the Bohr frequency?",
-      "In the hydrogenic shell model, are the frequencies between adjacent principal levels consistent with the Rydberg formula?"
     ]
   },
   "CORE-QUANT-14": {
@@ -8715,69 +8126,6 @@
       "Combining the entropy definition with the log partition-function relation gives entropy equal to inverse temperature times mean energy plus log partition function; are the dimensions consistent when the Boltzmann constant is set to one?",
       "Molar heat capacity equals gas constant times per-particle heat capacity; if the latter is already constant-volume, does multiplying by the gas constant give joules per mole per kelvin?",
       "Does the exponential free-energy–partition-function relation require a finite partition function as inverse temperature approaches zero, and does it implicitly assume fixed volume?"
-    ]
-  },
-  "CORE-STATMECH-04": {
-    "one_liner_zh": "有限非空状态空间且能级固定时，正则系综平均能量对温度导数等于能量方差除以温度平方，配分函数对倒易温度的一阶与二阶对数导数分别给出负平均能量与能量方差。",
-    "one_liner_en": "For a finite nonempty state space with fixed energy levels, the derivative of the canonical mean energy with respect to temperature equals the energy variance over temperature squared; first and second derivatives of the log partition function with respect to reciprocal temperature give minus the mean energy and the energy variance.",
-    "symbols": [
-      {
-        "sym": "\\langle E\\rangle",
-        "zh": "正则系综平均能量",
-        "en": "canonical mean energy"
-      },
-      {
-        "sym": "Z(u)",
-        "zh": "以倒易温度为自变量的配分函数",
-        "en": "partition function as a function of inverse temperature"
-      },
-      {
-        "sym": "\\operatorname{Var}(E)",
-        "zh": "能量方差",
-        "en": "energy variance"
-      },
-      {
-        "sym": "C",
-        "zh": "热容",
-        "en": "heat capacity"
-      },
-      {
-        "sym": "T",
-        "zh": "温度",
-        "en": "temperature"
-      }
-    ],
-    "assumptions_zh": [
-      "能级和可及态固定，不随温度变化。",
-      "温度用能量单位表示，玻尔兹曼常数取为一。",
-      "热容定义为平均能量对温度的导数。",
-      "状态空间有限且非空。"
-    ],
-    "assumptions_en": [
-      "Energy levels and accessible states are fixed and do not vary with temperature.",
-      "Temperature is in energy units with the Boltzmann constant set to one.",
-      "Heat capacity is defined as the temperature derivative of mean energy.",
-      "The state space is finite and nonempty."
-    ],
-    "limitations_zh": [
-      "只处理有限状态空间，不声称热力学极限存在。",
-      "不含能级随温度变化的情形，如非谐性或电子激发能级的移动。",
-      "未区分定容与定压热容，也未包含相变时的潜热。"
-    ],
-    "limitations_en": [
-      "Only finite state spaces are treated, with no claim about a thermodynamic limit.",
-      "Temperature-dependent energy levels, as in anharmonicity or shifting electronic levels, are not included.",
-      "Constant-volume and constant-pressure heat capacities are not distinguished, and latent heat at phase transitions is absent."
-    ],
-    "review_questions_zh": [
-      "为什么平均能量对温度的导数等于能量方差除以温度平方，这如何保证热容非负？",
-      "配分函数对数对倒易温度的二阶导数为什么是能量方差而不是平均能量的平方？",
-      "把玻尔兹曼常数取为一后，温度的量纲变成能量，这对热容的量纲有何影响？"
-    ],
-    "review_questions_en": [
-      "Why does the derivative of mean energy with respect to temperature equal the energy variance over temperature squared, and how does this guarantee a nonnegative heat capacity?",
-      "Why is the second derivative of the log partition function with respect to reciprocal temperature the energy variance rather than the square of the mean energy?",
-      "With the Boltzmann constant set to one, temperature has dimensions of energy; how does this affect the dimensions of heat capacity?"
     ]
   },
   "CORE-STATMECH-05": {
@@ -11281,84 +10629,6 @@
       "Why is the reaction affinity the same in two coexisting phases?"
     ]
   },
-  "CORE-THERMO-12": {
-    "one_liner_zh": "在化学样品上构造稳定均相：样品固定摩尔吉布斯能，熵与压力功决定其余热力学势，响应系数只描述局部稳定性，并给出潜热与状态方程一致性。",
-    "one_liner_en": "A stable homogeneous phase over a chemical sample: the sample fixes molar Gibbs energy, entropy and pressure work determine the remaining potentials, response coefficients describe local stability only, and latent heat and equation-of-state consistency are given.",
-    "symbols": [
-      {
-        "sym": "G",
-        "zh": "摩尔吉布斯能",
-        "en": "molar Gibbs energy"
-      },
-      {
-        "sym": "H",
-        "zh": "摩尔焓",
-        "en": "molar enthalpy"
-      },
-      {
-        "sym": "U",
-        "zh": "摩尔内能",
-        "en": "molar internal energy"
-      },
-      {
-        "sym": "S",
-        "zh": "摩尔熵",
-        "en": "molar entropy"
-      },
-      {
-        "sym": "T",
-        "zh": "绝对温度",
-        "en": "absolute temperature"
-      },
-      {
-        "sym": "P",
-        "zh": "绝对压强",
-        "en": "absolute pressure"
-      },
-      {
-        "sym": "V",
-        "zh": "摩尔体积",
-        "en": "molar volume"
-      },
-      {
-        "sym": "Z",
-        "zh": "压缩因子",
-        "en": "compressibility factor"
-      }
-    ],
-    "assumptions_zh": [
-      "样品固定摩尔吉布斯能，熵与压力功据此决定内能、焓与亥姆霍兹能。",
-      "响应系数（压缩率、等容与等压热容）只描述局部稳定性。",
-      "与状态方程或可微能量图的一致性作为显式前提给出。",
-      "理想溶液与非理想活度模型通过化学势实例接入同一相类。"
-    ],
-    "assumptions_en": [
-      "The sample fixes molar Gibbs energy; entropy and pressure work then determine internal energy, enthalpy and Helmholtz energy.",
-      "Response coefficients (compressibility, isochoric and isobaric heat capacities) describe local stability only.",
-      "Agreement with an equation of state or a differentiable energy chart is given as an explicit premise.",
-      "Ideal solutions and nonideal activity models enter the same phase class through chemical-potential instances."
-    ],
-    "limitations_zh": [
-      "不构造完整相图或全局稳定性，仅给出单点热力学量。",
-      "状态方程功公式只在压强匹配且摩尔体积高于最小体积时成立。",
-      "潜热公式只针对温度相同、吉布斯能相等的两相。"
-    ],
-    "limitations_en": [
-      "No full phase diagram or global stability is constructed; only single-point thermodynamic quantities are given.",
-      "The equation-of-state work formula holds only when pressure matches and molar volume exceeds the minimum volume.",
-      "The latent-heat formula applies only to two phases with equal temperature and equal Gibbs energy."
-    ],
-    "review_questions_zh": [
-      "为什么样品只固定吉布斯能，其余势由熵与压力功确定？",
-      "等温等压相变的潜热为什么等于温度乘熵变？",
-      "状态方程一致性条件 H − U = ZRT 在什么前提下成立？"
-    ],
-    "review_questions_en": [
-      "Why does the sample fix only the Gibbs energy, with the remaining potentials determined by entropy and pressure work?",
-      "Why does the latent heat of an isothermal isobaric transition equal temperature times the entropy change?",
-      "Under what premises does the equation-of-state consistency condition H - U = ZRT hold?"
-    ]
-  },
   "CORE-THERMO-13": {
     "one_liner_zh": "综合热、机械功与化学功率：Clausius 零积分对应绝热可达，自由能可判定压强阈值与熵的符号，正向放能反应逆向吸能。",
     "one_liner_en": "Heat, mechanical work and chemical power: a zero Clausius integral yields adiabatic accessibility, free energies test pressure thresholds and the sign of entropy, and a downhill forward reaction is uphill in reverse.",
@@ -11677,6 +10947,191 @@
       "Why does a global minimum at a boundary composition not necessarily satisfy the tangent-plane stability criterion?",
       "How do the Euler identity and the Gibbs–Duhem relation connect activity coefficients to the excess Gibbs energy?",
       "Why can the convex envelope represent the lowest energy after phase separation while direct minimization of the original energy cannot?"
+    ]
+  },
+  "Dynamics-FlowClass": {
+    "one_liner_zh": "在非负时间上演化的前向流系统：沿任一容许轨道能量随时间单调不增，初始能量界定以后所有时刻，能量下水平集保持前向不变，正周期轨道上能量恒定。",
+    "one_liner_en": "A forward flow system on nonnegative time: along every admissible orbit the energy is nonincreasing, the initial energy bounds all later times, energy sublevel sets stay forward invariant, and energy is constant on a positive-period orbit.",
+    "symbols": [
+      {
+        "sym": "\\varphi_t x",
+        "zh": "经时间 t 演化后的状态",
+        "en": "state evolved for time t"
+      },
+      {
+        "sym": "E",
+        "zh": "状态的能量函数",
+        "en": "energy function of a state"
+      },
+      {
+        "sym": "\\mathcal{I}",
+        "zh": "容许状态组成的不变集",
+        "en": "invariant set of admissible states"
+      },
+      {
+        "sym": "c",
+        "zh": "能量截断阈值",
+        "en": "energy cutoff level"
+      }
+    ],
+    "assumptions_zh": [
+      "`flow : M → ℝ → State → State` 作为全函数定义在整个 `ℝ × State` 上；公理只约束非负时间与指定不变集内的状态，因此非负时间与不变集限制的是公理的适用范围，而不是函数的定义域。",
+      "能量沿前向轨道不增，但不要求连续、严格耗散或逆向演化。",
+      "状态以给定步长反复演化时，步长非负且每一步都保持在不变集内。"
+    ],
+    "assumptions_en": [
+      "The flow function `flow : M → ℝ → State → State` is total on all of `ℝ × State`; the axioms constrain only nonnegative times and states in the specified invariant set, so nonnegative time and the invariant set restrict the applicability of the axioms rather than the domain of the function.",
+      "Energy is nonincreasing along forward orbits, but continuity, strict dissipation and backward evolution are not assumed.",
+      "When a state is evolved repeatedly with a fixed step, the step is nonnegative and each iterate stays in the invariant set."
+    ],
+    "limitations_zh": [
+      "结论只涉及能量不增与不变性，不给出收敛速率或唯一平衡点。",
+      "若轨道回到初值或具有正周期，只能推出能量恒定，不能推出轨道是平衡点。",
+      "系统是公理化的，未包含连续性或严格耗散假设，因此不能由本单元单独推出渐近稳定。"
+    ],
+    "limitations_en": [
+      "The results concern only energy nonincrease and invariance; they give no convergence rate or unique equilibrium.",
+      "If an orbit returns to its initial state or has a positive period, only constancy of energy follows, not that the orbit is an equilibrium.",
+      "The system is specified by abstract laws and includes no continuity or strict dissipation assumption, so asymptotic stability does not follow from this unit alone."
+    ],
+    "review_questions_zh": [
+      "在化学反应网络的能量分析中，为什么只需在非负时间上验证能量不增，而不必要求逆向演化？",
+      "把容许集与能量下水平集取交集后仍然前向不变，这对构造吸引域有什么用处？",
+      "若观测到周期轨道上能量恒定，这能否排除耗散机制的存在？"
+    ],
+    "review_questions_en": [
+      "In energy analysis of chemical reaction networks, why is it enough to verify energy nonincrease on nonnegative time without requiring backward evolution?",
+      "How does the forward invariance of the intersection of the admissible set with an energy sublevel set help construct basins of attraction?",
+      "If energy is observed to be constant on a periodic orbit, can that rule out a dissipative mechanism?"
+    ]
+  },
+  "Dynamics-PicardPositiveFlow": {
+    "one_liner_zh": "对质量作用动力学：带非负反应速率与非负初值时局部解存在且非负唯一，守恒权重把解限制在公共盒子内从而得到全局非负解并保持加权质量，最后给出仅用非负时间的前向 LaSalle 不变性原理。",
+    "one_liner_en": "For mass-action kinetics with nonnegative rates and nonnegative initial state, a local solution exists and is nonnegative and unique; a conserved positive weight confines solutions to a common box, yielding a global nonnegative solution preserving weighted mass; finally a forward LaSalle invariance principle uses only nonnegative time.",
+    "symbols": [
+      {
+        "sym": "x(t)",
+        "zh": "t 时刻各物种的浓度向量",
+        "en": "concentration vector of all species at time t"
+      },
+      {
+        "sym": "F",
+        "zh": "质量作用向量场",
+        "en": "mass-action vector field"
+      },
+      {
+        "sym": "k_r",
+        "zh": "反应 r 的速率常数",
+        "en": "rate constant of reaction r"
+      },
+      {
+        "sym": "w",
+        "zh": "守恒权重向量",
+        "en": "conserved weight vector"
+      },
+      {
+        "sym": "\\omega(z)",
+        "zh": "轨道 z 的欧米伽极限集",
+        "en": "omega-limit set of the orbit from z"
+      },
+      {
+        "sym": "V",
+        "zh": "Lyapunov 函数",
+        "en": "Lyapunov function"
+      }
+    ],
+    "assumptions_zh": [
+      "反应速率常数与初始浓度均非负。",
+      "非负性论证使用带权指数最小值方法，适用于闭时间区间段，并依赖局部 Lipschitz 与盒内 Lipschitz 条件。",
+      "全局存在性证明使用一个充分条件：存在严格为正的守恒权重（即网络守恒）；有限时间区间上的非负性只需非负速率与非负初值，不依赖守恒性。"
+    ],
+    "assumptions_en": [
+      "Rate constants and initial concentrations are nonnegative.",
+      "The nonnegativity argument uses a weighted-exponential minimum method valid on closed time segments and relies on locally Lipschitz and box Lipschitz conditions.",
+      "The global-existence proof uses a sufficient condition: the network admits a strictly positive conserved weight (it is conservative); nonnegativity on finite time intervals needs only nonnegative rates and nonnegative initial values, not conservation."
+    ],
+    "limitations_zh": [
+      "全局存在性只对存在正守恒权重的守恒网络这一充分条件成立，非守恒网络不在本模块全局存在性结论的范围内；有限时间区间上的非负性不依赖守恒假设。",
+      "前向 LaSalle 结论只说明极限集停留在能量等于极限值的集合内，不保证收敛到单个平衡点。",
+      "结论只涉及非负时间，不提供逆向演化或严格耗散。"
+    ],
+    "limitations_en": [
+      "Global existence holds only under the sufficient condition of a positive conserved weight (conservative networks); nonconservative networks are outside the global-existence conclusion. Nonnegativity on finite intervals does not rely on conservation.",
+      "The forward LaSalle conclusion says only that the limit set lies in the level where the Lyapunov function equals its limit; it does not guarantee convergence to a single equilibrium.",
+      "The results concern nonnegative time only and provide neither backward evolution nor strict dissipation."
+    ],
+    "review_questions_zh": [
+      "为什么单侧最小值论证能够在局部解的最后时刻仍给出非负性，而普通的边界比较方法却不行？",
+      "对守恒反应网络，如何从反应的化学计量关系出发找到满足条件的正守恒权重？",
+      "前向 LaSalle 原理给出的极限集不变性，在判断反应网络是否存在非平衡周期轨道时能提供什么信息？"
+    ],
+    "review_questions_en": [
+      "Why does a one-sided minimum argument still yield nonnegativity at the final time of a local solution, while a standard boundary comparison argument does not?",
+      "For a conservative reaction network, how does one find a positive conserved weight satisfying the condition from the stoichiometry of the reactions?",
+      "What information does the limit-set invariance from the forward LaSalle principle provide when deciding whether a reaction network admits a non-equilibrium periodic orbit?"
+    ]
+  },
+  "Dynamics-SobolevWeakPDE": {
+    "one_liner_zh": "在全空间加权 Fourier 坐标中研究线性反应扩散方程弱形式：扩散项与零阶线性反应项组成对称双线性形式，其强制常数为扩散系数与反应系数的较小者，由此得到弱解的稳定性估计以及 Lax–Milgram 意义下弱解的存在唯一性。",
+    "one_liner_en": "Linear reaction-diffusion in weak form on whole space in weighted Fourier coordinates: the diffusion term and zeroth-order linear reaction term form a symmetric bilinear form whose coercivity constant is the smaller of the diffusion and reaction coefficients, yielding a stability estimate for weak solutions and existence and uniqueness of the weak solution by Lax-Milgram.",
+    "symbols": [
+      {
+        "sym": "D",
+        "zh": "扩散系数",
+        "en": "diffusion coefficient"
+      },
+      {
+        "sym": "\\lambda",
+        "zh": "线性反应系数",
+        "en": "linear reaction coefficient"
+      },
+      {
+        "sym": "a(u,v)",
+        "zh": "弱形式双线性型",
+        "en": "weak-form bilinear form"
+      },
+      {
+        "sym": "\\|u\\|",
+        "zh": "加权 H¹ 范数",
+        "en": "weighted H¹ norm"
+      },
+      {
+        "sym": "f",
+        "zh": "右端数据（实平方可积频谱）",
+        "en": "right-hand datum (real square-integrable spectrum)"
+      }
+    ],
+    "assumptions_zh": [
+      "采用固定参考单位下的全空间加权 Fourier 坐标表述，所有配对均为实数。",
+      "物理场由逆 Plancherel 变换恢复，弱形式直接在频率空间检验。",
+      "反应项是线性的零阶项，对应负扩散系数乘拉普拉斯算子加上线性反应系数。",
+      "求解弱解时需要扩散系数与反应系数均为正，数据为实平方可积频谱。"
+    ],
+    "assumptions_en": [
+      "The formulation uses whole-space weighted Fourier coordinates in fixed reference units, and all pairings are real.",
+      "The physical field is recovered by the inverse Plancherel transform, and the weak form is tested directly in frequency space.",
+      "The reaction term is linear and of zeroth order, corresponding to minus the diffusion coefficient times the Laplacian plus the linear reaction coefficient.",
+      "Solving for a weak solution requires the diffusion and reaction coefficients to be positive and the datum to be a real square-integrable spectrum."
+    ],
+    "limitations_zh": [
+      "只处理线性反应扩散，不涵盖非线性反应项。",
+      "H¹ 空间是加权频谱模型，只证明了到分布意义 Sobolev 空间的前向嵌入与单射性，没有证明满射或等价定理。",
+      "弱形式下界与稳定性估计不需要系数符号假设，但强制性与存在唯一性需要系数为正。"
+    ],
+    "limitations_en": [
+      "Only linear reaction-diffusion is treated; nonlinear reaction terms are not covered.",
+      "The H¹ space is a weighted-spectrum model; only the forward embedding into the distributional Sobolev space and injectivity are proved, with no surjectivity or equivalence theorem.",
+      "The lower bound and stability estimate need no sign assumption on the coefficients, but coercivity and existence-uniqueness require positive coefficients."
+    ],
+    "review_questions_zh": [
+      "为什么弱形式可以在频率空间直接检验，而不必回到物理坐标中的分部积分？",
+      "强制常数取扩散系数与反应系数的较小者，这一界在什么情形下是紧的？",
+      "若要推广到非线性反应项，现有弱形式的哪些性质会失效？"
+    ],
+    "review_questions_en": [
+      "Why can the weak form be tested directly in frequency space rather than returning to integration by parts in physical coordinates?",
+      "The coercivity constant is the smaller of the diffusion and reaction coefficients; in what situation is this bound sharp?",
+      "Which properties of the present weak form would fail if one extended it to a nonlinear reaction term?"
     ]
   },
   "Electrochemistry-TafelIdentifiability": {
@@ -43542,6 +42997,392 @@
       "Why does the Zwanzig identity express the free-energy difference as an exponential average over Boltzmann weights?",
       "How is the direction of the Gibbs–Bogoliubov free-energy bound determined for an arbitrary trial distribution?",
       "Why is a nonempty state space necessary for positivity of the partition function?"
+    ]
+  },
+  "QuantumChemistry-CoulombSelfAdjointL2": {
+    "one_liner_zh": "在三维空间中，单中心库仑哈密顿量（负拉普拉斯算子减去 Z 除以到原点距离）在 H² 定义域上自伴；通过加权 Fourier 反演与单位半径处拆分势能证明势能具有任意小的正相对界，从而得到显式能量下界，任意非零试探态的 Rayleigh 商都不低于该下界。",
+    "one_liner_en": "In three dimensions the single-centre Coulomb Hamiltonian (minus the Laplacian minus Z divided by the distance to the origin) is self-adjoint on the H² domain; weighted Fourier inversion and splitting the potential at unit radius show the potential has an arbitrarily small positive relative bound, giving an explicit energy lower bound below which no Rayleigh quotient of a nonzero trial state falls.",
+    "symbols": [
+      {
+        "sym": "Z",
+        "zh": "核电荷（任意实数，负值表示排斥）",
+        "en": "nuclear charge (any real number; negative gives repulsion)"
+      },
+      {
+        "sym": "-\\Delta",
+        "zh": "负拉普拉斯算子",
+        "en": "negative Laplacian"
+      },
+      {
+        "sym": "H",
+        "zh": "单中心库仑哈密顿量",
+        "en": "single-centre Coulomb Hamiltonian"
+      },
+      {
+        "sym": "E_0",
+        "zh": "显式能量下界",
+        "en": "explicit energy lower bound"
+      },
+      {
+        "sym": "a",
+        "zh": "相对有界性中的相对斜率",
+        "en": "relative slope in the relative boundedness estimate"
+      },
+      {
+        "sym": "\\|x\\|",
+        "zh": "电子到原点的距离",
+        "en": "distance from the electron to the origin"
+      }
+    ],
+    "assumptions_zh": [
+      "库仑势取负 Z 除以到原点距离的形式，Z 可为任意实数，负 Z 对应排斥势。",
+      "动能系数归一化为 1，采用每单位长度周期的 Fourier 约定。",
+      "原点处的约定除法几乎处处无影响，定义域取自由哈密顿量的 H² 定义域。"
+    ],
+    "assumptions_en": [
+      "The Coulomb potential is minus Z divided by the distance to the origin, with Z any real number; negative Z gives a repulsive potential.",
+      "The kinetic coefficient is normalized to one, with the Fourier convention of cycles per unit length.",
+      "Conventional division at the origin is harmless almost everywhere, and the domain is the H² domain of the free Hamiltonian."
+    ],
+    "limitations_zh": [
+      "只处理单中心库仑势，不涵盖多中心分子哈密顿量。",
+      "相对有界性给出的是任意小的正相对斜率，而非势能本身有界。",
+      "下界是显式但粗糙的 Kato–Rellich 型估计；本模块只证明该显式下界，不证明其最优性或与真实基态能量相等。"
+    ],
+    "limitations_en": [
+      "Only a single-centre Coulomb potential is treated; multi-centre molecular Hamiltonians are not covered.",
+      "Relative boundedness gives an arbitrarily small positive relative slope, not boundedness of the potential itself.",
+      "The lower bound is an explicit but coarse Kato-Rellich type estimate; the module proves this explicit lower bound and does not prove its optimality or equality with the true ground-state energy."
+    ],
+    "review_questions_zh": [
+      "为什么拆分势能在单位半径处进行，就可以把奇异部分控制在平方可积空间内？",
+      "相对斜率可以取得任意小，这对证明自伴性的 Kato–Rellich 定理为什么关键？",
+      "当 Z 取负值（排斥库仑势）时，显式能量下界和自伴性结论是否仍然成立？"
+    ],
+    "review_questions_en": [
+      "Why does splitting the potential at unit radius keep the singular part inside the square-integrable space?",
+      "Why is the ability to make the relative slope arbitrarily small essential to the Kato-Rellich theorem for self-adjointness?",
+      "Do the explicit energy lower bound and self-adjointness still hold when Z is negative (a repulsive Coulomb potential)?"
+    ]
+  },
+  "QuantumChemistry-FreeLaplacianL2": {
+    "one_liner_zh": "在每单位长度周期的 Fourier 约定下，自由拉普拉斯算子在欧氏空间上的符号为 4π² 乘以波矢范数的平方，其最大乘子定义域恰为 H²；该算子在 H² 上自伴，动能期望实且非负，正移位预解式范数不超过移位量的倒数，任意非零自由试探态的 Rayleigh 商非负。",
+    "one_liner_en": "Under the cycles-per-unit-length Fourier convention the free Laplacian on Euclidean space has symbol 4π² times the squared wave-vector norm, and its maximal multiplier domain is exactly H²; the operator is self-adjoint on H², its kinetic expectation is real and nonnegative, the positive-shift resolvent has norm at most the inverse shift, and every nonzero free trial state has nonnegative Rayleigh quotient.",
+    "symbols": [
+      {
+        "sym": "\\xi",
+        "zh": "频率（波矢）",
+        "en": "frequency (wave vector)"
+      },
+      {
+        "sym": "-\\Delta",
+        "zh": "自由拉普拉斯算子",
+        "en": "free Laplacian"
+      },
+      {
+        "sym": "H^2",
+        "zh": "二阶非齐次 Sobolev 空间",
+        "en": "second-order inhomogeneous Sobolev space"
+      },
+      {
+        "sym": "\\lambda",
+        "zh": "正移位参数",
+        "en": "positive shift parameter"
+      },
+      {
+        "sym": "\\hat{u}",
+        "zh": "波函数的 Fourier 变换",
+        "en": "Fourier transform of the wave function"
+      }
+    ],
+    "assumptions_zh": [
+      "Fourier 变换采用每单位长度周期的约定，动能为 4π² 乘以波矢范数的平方。",
+      "动能系数固定为 1，对应 ℏ²/(2m) = 1 的单位制。",
+      "定义域取最大乘子定义域，即加权 Fourier 变换仍平方可积的波函数集合。"
+    ],
+    "assumptions_en": [
+      "The Fourier transform uses the cycles-per-unit-length convention, so the kinetic symbol is 4π² times the squared wave-vector norm.",
+      "The kinetic coefficient is fixed to one, corresponding to units with ℏ²/(2m) = 1.",
+      "The domain is the maximal multiplier domain, namely wave functions whose weighted Fourier transform is still square-integrable."
+    ],
+    "limitations_zh": [
+      "结论只针对无势的自由粒子，不包含外势或相互作用。",
+      "频率截断逼近只说明 H² 定义域的稠密性，不给出逼近阶。",
+      "预解式界仅针对正移位，不能直接用于零移位的谱性质。"
+    ],
+    "limitations_en": [
+      "The results concern only a free particle without potential and include no external potential or interaction.",
+      "The frequency-cutoff approximation shows density of the H² domain only and gives no approximation rate.",
+      "The resolvent bound covers positive shifts only and does not directly address spectral properties at zero shift."
+    ],
+    "review_questions_zh": [
+      "为什么每单位长度周期的 Fourier 约定会让动能符号出现 4π² 因子？",
+      "最大乘子定义域与 H² 的等价性是如何由加权 Fourier 变换的平方可积性得到的？",
+      "为什么只验证虚轴平移的可逆性就足以推出自由拉普拉斯算子自伴？"
+    ],
+    "review_questions_en": [
+      "Why does the cycles-per-unit-length Fourier convention produce the factor 4π² in the kinetic symbol?",
+      "How does the equivalence between the maximal multiplier domain and H² follow from square-integrability of the weighted Fourier transform?",
+      "Why does surjectivity at purely imaginary shifts suffice to conclude that the free Laplacian is self-adjoint?"
+    ]
+  },
+  "QuantumChemistry-MolecularPointGroupL2": {
+    "one_liner_zh": "在费米子希尔伯特空间上，分子哈密顿量在公共定义域上与核构型的正交对称性及电子置换对易；每个有限点群保持费米子反对称性与各能量扇区不变，若轨道矢量线性无关则能级至少二重简并，Slater 行列式给出反对称态。",
+    "one_liner_en": "On the fermionic Hilbert space, the molecular Hamiltonian commutes on its common domain with orthogonal symmetries of the nuclear geometry and with electron permutations; every finite point group preserves fermionic antisymmetry and each energy sector, linearly independent orbit vectors force at least double degeneracy, and Slater determinants provide antisymmetric states.",
+    "symbols": [
+      {
+        "sym": "R",
+        "zh": "物理空间的正交变换",
+        "en": "orthogonal transformation of physical space"
+      },
+      {
+        "sym": "\\pi",
+        "zh": "与对称变换相容的核标号置换",
+        "en": "nuclear relabeling compatible with the symmetry"
+      },
+      {
+        "sym": "U_R",
+        "zh": "由空间变换诱导的酉作用",
+        "en": "unitary action induced by the spatial transformation"
+      },
+      {
+        "sym": "\\sigma",
+        "zh": "电子置换",
+        "en": "electron permutation"
+      },
+      {
+        "sym": "\\mathcal{H}_e",
+        "zh": "能量 e 的费米子扇区",
+        "en": "fermionic sector of energy e"
+      },
+      {
+        "sym": "\\Psi",
+        "zh": "多电子波函数或 Slater 行列式",
+        "en": "many-electron wave function or Slater determinant"
+      }
+    ],
+    "assumptions_zh": [
+      "构型用正交的三维分块坐标表示，电子坐标为三维欧氏空间中的向量。",
+      "哈密顿量的公共定义域取 H² 与分子势最大乘子定义域的交集，不假设 3N 维空间中 H² 函数的统一有界性。",
+      "点群是核构型稳定子群的有限子群，每个群元素都伴随一个保持核电荷的核标号置换。"
+    ],
+    "assumptions_en": [
+      "Configurations are expressed in orthonormal three-dimensional blocks, with electron coordinates as vectors in three-dimensional Euclidean space.",
+      "The common domain of the Hamiltonian is the intersection of H² with the maximal multiplication domain of the molecular potential, with no uniform bound assumed for H² functions in dimension 3N.",
+      "The point group is a finite subgroup of the stabilizer of the nuclear geometry, and each group element comes with a nuclear relabeling that preserves nuclear charges."
+    ],
+    "limitations_zh": [
+      "不声称一般的 N 电子自伴性或谱定理，只给出公共定义域上的对称性与扇区不变性。",
+      "Slater 行列式需要对每个展开项显式假设乘积平方可积。",
+      "共线几何的稳定子群可能是连续的，有限性只对所选子群成立。"
+    ],
+    "limitations_en": [
+      "No general N-electron self-adjointness or spectral theorem is claimed; only symmetry and sector invariance on the common domain are given.",
+      "Slater determinants require an explicit square-integrability assumption for each product term.",
+      "The stabilizer of a collinear geometry may be continuous; finiteness holds only for the chosen subgroup."
+    ],
+    "review_questions_zh": [
+      "为什么简并性结论只需要两个线性无关的轨道矢量，而不要求点群不可约表示的分类？",
+      "在公共定义域上证明哈密顿量不变，相比在整个希尔伯特空间上证明，对势能项提出了什么要求？",
+      "对共线分子，连续稳定子群的存在会如何影响有限点群下扇区不变性的适用范围？"
+    ],
+    "review_questions_en": [
+      "Why does the degeneracy conclusion need only two linearly independent orbit vectors rather than a classification of irreducible representations of the point group?",
+      "What requirement does proving Hamiltonian invariance on the common domain impose on the potential term compared with proving it on the whole Hilbert space?",
+      "For a collinear molecule, how does the existence of a continuous stabilizer affect the scope of sector invariance under a finite point group?"
+    ]
+  },
+  "QuantumChemistry-SymmetricCore": {
+    "one_liner_zh": "对定义域上形式对称的量子可观测量：二次型期望的虚部为零，本征值为实数，不同本征值的本征向量彼此正交，对称算子的能量二次型可以交换两个槽位；这些结论不需要定义域稠密，也不蕴含自伴性。",
+    "one_liner_en": "For a formally symmetric quantum observable on its domain: the imaginary part of the quadratic expectation vanishes, eigenvalues are real, eigenvectors of distinct eigenvalues are orthogonal, and the energy quadratic form of a symmetric operator can swap its two slots; none of this requires a dense domain or implies self-adjointness.",
+    "symbols": [
+      {
+        "sym": "A",
+        "zh": "量子可观测量（算子）",
+        "en": "quantum observable (operator)"
+      },
+      {
+        "sym": "x",
+        "zh": "算子定义域中的波函数",
+        "en": "wave function in the operator domain"
+      },
+      {
+        "sym": "a",
+        "zh": "本征值",
+        "en": "eigenvalue"
+      },
+      {
+        "sym": "\\langle x, A x \\rangle",
+        "zh": "二次型期望值",
+        "en": "quadratic expectation value"
+      },
+      {
+        "sym": "e",
+        "zh": "能量单位标度",
+        "en": "energy scale"
+      }
+    ],
+    "assumptions_zh": [
+      "算子在定义域上与自身的形式伴随一致，即形式对称。",
+      "不要求定义域稠密，也不假设算子自伴。"
+    ],
+    "assumptions_en": [
+      "The operator agrees with its own formal adjoint on its domain, that is, it is formally symmetric.",
+      "The domain is not required to be dense, and the operator is not assumed to be self-adjoint."
+    ],
+    "limitations_zh": [
+      "形式对称不足以推出自伴性，因此不能直接套用需要自伴性的谱定理。",
+      "结论只针对定义域内的向量与本征方程，不涉及连续谱或算子延拓。"
+    ],
+    "limitations_en": [
+      "Formal symmetry is not enough to imply self-adjointness, so spectral theorems that require self-adjointness cannot be applied directly.",
+      "The results concern vectors and eigen-equations inside the domain only and do not address continuous spectrum or operator extensions."
+    ],
+    "review_questions_zh": [
+      "为什么二次型期望为实数只需要形式对称，而不需要自伴性？",
+      "在定义域不稠密的情形下，不同本征值的本征向量正交的证明中哪一步仍然成立？"
+    ],
+    "review_questions_en": [
+      "Why does the reality of the quadratic expectation require only formal symmetry rather than self-adjointness?",
+      "When the domain is not dense, which step in the proof of orthogonality of eigenvectors for distinct eigenvalues still holds?"
+    ]
+  },
+  "Structure-StructureClass": {
+    "one_liner_zh": "对有限分子位点与无重数无向键关系，模型为同一对称群选择位点作用：对称变换保持邻接关系与配位数，轨道等价位点具有相同配位数和入射键能，轨道大小乘以稳定子大小等于群阶，因而轨道大小整除群阶，全部配位数之和等于键数的两倍。",
+    "one_liner_en": "For finite molecular sites with an undirected bond relation without multiplicity, a model chooses an action of a common symmetry group on the sites: symmetries preserve adjacency and coordination number, symmetry-equivalent sites share degree and incident bond energy, orbit size times stabilizer size equals the group order so orbit sizes divide it, and the sum of all degrees equals twice the number of bonds.",
+    "symbols": [
+      {
+        "sym": "g",
+        "zh": "对称群元素",
+        "en": "element of the symmetry group"
+      },
+      {
+        "sym": "u",
+        "zh": "分子位点",
+        "en": "molecular site"
+      },
+      {
+        "sym": "\\operatorname{deg}(u)",
+        "zh": "位点 u 的配位数",
+        "en": "coordination number of site u"
+      },
+      {
+        "sym": "G \\cdot u",
+        "zh": "位点 u 的轨道",
+        "en": "orbit of site u"
+      },
+      {
+        "sym": "\\operatorname{Stab}(u)",
+        "zh": "位点 u 的稳定子群",
+        "en": "stabilizer subgroup of site u"
+      },
+      {
+        "sym": "|E|",
+        "zh": "无向键的总数",
+        "en": "total number of undirected bonds"
+      }
+    ],
+    "assumptions_zh": [
+      "邻接关系记录无重数的无向简单键，每个位点不与自身成键。",
+      "每个模型为同一对称群选择在位点上的一个作用，该作用保持并反映键关系。",
+      "该作用不必忠实或传递，稳定子群与轨道按所选模型作用计算。"
+    ],
+    "assumptions_en": [
+      "Adjacency records an undirected simple bond without multiplicity, and no site is bonded to itself.",
+      "Each model chooses an action of the same symmetry group on the sites that preserves and reflects the bond relation.",
+      "The action need not be faithful or transitive, and stabilizers and orbits are computed with the chosen model action."
+    ],
+    "limitations_zh": [
+      "邻接关系不含键级或多重键信息，无法区分单键、双键等。",
+      "作用不必忠实或传递，因此轨道结构依赖于模型的具体选择。",
+      "群阶有限的结论要求对称群有限，只对有限点群成立。"
+    ],
+    "limitations_en": [
+      "Adjacency carries no bond order or multiplicity, so single, double and other multiple bonds cannot be distinguished.",
+      "The action need not be faithful or transitive, so the orbit structure depends on the particular model choice.",
+      "Results involving the group order require a finite symmetry group and hold only for finite point groups."
+    ],
+    "review_questions_zh": [
+      "为什么轨道大小乘以稳定子大小等于群阶的结论只依赖群作用和有限性，而与分子几何细节无关？",
+      "如果模型所选作用不忠实，稳定子群和轨道结构会发生什么变化？",
+      "把邻接关系推广到带键级的多重键时，配位数与轨道不变性需要如何修改？"
+    ],
+    "review_questions_en": [
+      "Why does the identity orbit size times stabilizer size equals group order depend only on the group action and finiteness, not on geometric details of the molecule?",
+      "If the model action is not faithful, how do stabilizers and orbit structure change?",
+      "When adjacency is extended to multiple bonds with bond order, how must coordination number and orbit invariance be modified?"
+    ]
+  },
+  "Thermodynamics-GibbsConvexHull": {
+    "one_liner_zh": "在固定温度与压力下，混合自由能的下凸包由混合物凸包沿组成方向的垂直纤维最小值定义；闭单纯形上的连续性保证下凸包在凸包内达到、等于所有仿射下界函数的上确界且为凸函数，且存在一个至多含 n 个相的最优表示；在相对内部组成处存在一个公切平面支撑下凸包并接触每个最优相中权重为正的相，且下凸包等于均匀相自由能等价于全局切线平面距离非负。",
+    "one_liner_en": "At fixed temperature and pressure the lower convex hull of the mixing free energy is the vertical-fibre minimum of the mixture hull; continuity on the closed simplex guarantees the hull is attained in the hull, equals the supremum of affine minorants, is convex, and there exists an optimal representation using at most n phases; at relative-interior compositions a common tangent plane supports the hull and touches every positively weighted phase of every optimal split, and the hull equals the homogeneous free energy exactly when the global tangent-plane distance is nonnegative.",
+    "symbols": [
+      {
+        "sym": "g",
+        "zh": "均匀相的摩尔 Gibbs 自由能",
+        "en": "molar Gibbs free energy of the homogeneous phase"
+      },
+      {
+        "sym": "x",
+        "zh": "组成（摩尔分数向量）",
+        "en": "composition (mole-fraction vector)"
+      },
+      {
+        "sym": "g^{\\mathrm{hull}}",
+        "zh": "下 Gibbs 凸包",
+        "en": "lower Gibbs convex hull"
+      },
+      {
+        "sym": "\\mu",
+        "zh": "公切平面的化学势向量",
+        "en": "chemical-potential vector of the common tangent plane"
+      },
+      {
+        "sym": "w_i",
+        "zh": "相分解中的相分数",
+        "en": "phase fraction in a phase split"
+      },
+      {
+        "sym": "\\operatorname{tpd}(x,y)",
+        "zh": "在 x 处切平面到 y 的切线平面距离",
+        "en": "tangent-plane distance from x to y"
+      }
+    ],
+    "assumptions_zh": [
+      "温度与压力固定，均匀相摩尔 Gibbs 自由能是组成单纯形上的连续函数。",
+      "组成用闭单纯形上的摩尔分数向量表示，混合物能量由有限凸组合给出。",
+      "公切平面支撑结论要求组成处于相对内部，即所有摩尔分数严格为正。",
+      "稳定性与切线平面距离的等价性还要求自由能在该组成处可微。"
+    ],
+    "assumptions_en": [
+      "Temperature and pressure are fixed, and the molar Gibbs free energy of the homogeneous phase is continuous on the composition simplex.",
+      "Composition is a mole-fraction vector in the closed simplex, and mixture energy is given by finite convex combinations.",
+      "The common-tangent plane support result requires the composition to lie in the relative interior, that is, all mole fractions strictly positive.",
+      "Equivalence of stability with nonnegative tangent-plane distance also requires the free energy to be differentiable at that composition."
+    ],
+    "limitations_zh": [
+      "在组成单纯形的边界接触处只有单侧法锥不等式，公切平面接触条件可能失效。",
+      "接触性只针对权重严格为正的相，接触集的大小不受限制；相数上界只断言存在一个至多含 n 个相的最优表示，不限制每个最优分解的相数。",
+      "下凸包只描述平衡能量，不给出相分离的动力学或界面效应。",
+      "边界处的切线平面距离判据可能需要额外条件，相关反例见 ExcessGibbsPhaseEq。"
+    ],
+    "limitations_en": [
+      "At boundary contacts of the composition simplex only a one-sided normal-cone inequality is available, and the common-tangent contact condition can fail.",
+      "Contact holds for positively weighted phases only, and the contact set is not bounded in size. The phase bound asserts only the existence of an optimal representation with at most n phases; it does not bound the number of phases of every optimal split.",
+      "The lower convex hull describes equilibrium energy only and gives no phase-separation kinetics or interfacial effects.",
+      "The tangent-plane distance criterion at boundaries may need extra conditions; a related counterexample is in ExcessGibbsPhaseEq."
+    ],
+    "review_questions_zh": [
+      "为什么存在一个至多含 n 个相的最优表示，而且上界是组分数 n 而不是接触集的大小？",
+      "在相对内部组成处，公切平面的化学势向量为什么能同时接触每个最优分解中权重为正的相？",
+      "下凸包等于均匀相自由能与全局切线平面距离非负的等价性，在边界组成处为什么可能失效？",
+      "如果均匀相自由能在组成单纯形上不连续，凸包的可达性与闭性结论会如何改变？"
+    ],
+    "review_questions_en": [
+      "Why does there exist an optimal representation with at most n phases, with the bound given by the number of components n rather than the size of the contact set?",
+      "At a relative-interior composition, why does the chemical-potential vector of the common tangent plane touch every positively weighted phase of every optimal split?",
+      "Why can the equivalence between the hull equalling the homogeneous free energy and globally nonnegative tangent-plane distance fail at boundary compositions?",
+      "If the homogeneous free energy is not continuous on the composition simplex, how do attainability and closedness of the convex hull change?"
     ]
   }
 }

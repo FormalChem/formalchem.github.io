@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 import re
 import subprocess
@@ -55,6 +56,305 @@ def _nonempty(value: object) -> bool:
 
 def _valid_caveats(value: object) -> bool:
     return isinstance(value, list) and all(_nonempty(item) for item in value)
+
+
+# Compact encoding for the per-row constant-index lists in search-types.json.
+# The ``consts`` table is ordered by descending occurrence frequency, so the
+# most frequently referenced constants receive the shortest codes. Codes are
+# prefix-free base64url strings: a first character with alphabet index < 56
+# starts a two-character code (values 0..3583), index 56..59 a three-character
+# code (3584..19967) and index 60..63 a four-character code (19968..1068543).
+# A list is the concatenation of its codes with no separator; "" is empty.
+TYPE_INDEX_CODEC = "compact-base64url-v1"
+_TYPE_INDEX_ALPHABET = (
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+)
+_TYPE_INDEX_CHAR_INDEX = {ch: i for i, ch in enumerate(_TYPE_INDEX_ALPHABET)}
+_TYPE_INDEX_TWO_CHAR_LIMIT = 56 * 64
+_TYPE_INDEX_THREE_CHAR_LIMIT = _TYPE_INDEX_TWO_CHAR_LIMIT + 4 * 64 * 64
+_TYPE_INDEX_FOUR_CHAR_LIMIT = _TYPE_INDEX_THREE_CHAR_LIMIT + 4 * 64**3
+
+
+def encode_type_index_list(indices: list[int]) -> str:
+    """Encode constant-table indices with the compact search-types list codec."""
+    alphabet = _TYPE_INDEX_ALPHABET
+    parts: list[str] = []
+    for value in indices:
+        if type(value) is not int or not 0 <= value < _TYPE_INDEX_FOUR_CHAR_LIMIT:
+            raise ValueError(f"type index constant index out of range: {value!r}")
+        if value < _TYPE_INDEX_TWO_CHAR_LIMIT:
+            parts.append(alphabet[value // 64] + alphabet[value % 64])
+        elif value < _TYPE_INDEX_THREE_CHAR_LIMIT:
+            w = value - _TYPE_INDEX_TWO_CHAR_LIMIT
+            parts.append(
+                alphabet[56 + w // 4096]
+                + alphabet[(w // 64) % 64]
+                + alphabet[w % 64]
+            )
+        else:
+            w = value - _TYPE_INDEX_THREE_CHAR_LIMIT
+            parts.append(
+                alphabet[60 + w // (64**3)]
+                + alphabet[(w // 4096) % 64]
+                + alphabet[(w // 64) % 64]
+                + alphabet[w % 64]
+            )
+    return "".join(parts)
+
+
+def decode_type_index_list(text: object, *, limit: int, where: str) -> list[int]:
+    """Decode and bounds-check a compact search-types constant-index list."""
+    if not isinstance(text, str):
+        raise RuntimeError(f"{where}: expected a compact index string")
+    out: list[int] = []
+    i = 0
+    n = len(text)
+    while i < n:
+        a = _TYPE_INDEX_CHAR_INDEX.get(text[i])
+        if a is None:
+            raise RuntimeError(f"{where}: invalid codec character at offset {i}")
+        if a < 56:
+            if i + 1 >= n:
+                raise RuntimeError(f"{where}: truncated 2-character code at offset {i}")
+            b = _TYPE_INDEX_CHAR_INDEX.get(text[i + 1])
+            if b is None:
+                raise RuntimeError(f"{where}: invalid codec character at offset {i + 1}")
+            value = a * 64 + b
+            i += 2
+        elif a < 60:
+            if i + 2 >= n:
+                raise RuntimeError(f"{where}: truncated 3-character code at offset {i}")
+            b = _TYPE_INDEX_CHAR_INDEX.get(text[i + 1])
+            c = _TYPE_INDEX_CHAR_INDEX.get(text[i + 2])
+            if b is None or c is None:
+                raise RuntimeError(f"{where}: invalid codec character at offset {i}")
+            value = _TYPE_INDEX_TWO_CHAR_LIMIT + (a - 56) * 4096 + b * 64 + c
+            i += 3
+        else:
+            if i + 3 >= n:
+                raise RuntimeError(f"{where}: truncated 4-character code at offset {i}")
+            b = _TYPE_INDEX_CHAR_INDEX.get(text[i + 1])
+            c = _TYPE_INDEX_CHAR_INDEX.get(text[i + 2])
+            d = _TYPE_INDEX_CHAR_INDEX.get(text[i + 3])
+            if b is None or c is None or d is None:
+                raise RuntimeError(f"{where}: invalid codec character at offset {i}")
+            value = (
+                _TYPE_INDEX_THREE_CHAR_LIMIT
+                + (a - 60) * (64**3)
+                + b * 4096
+                + c * 64
+                + d
+            )
+            i += 4
+        if not 0 <= value < limit:
+            raise RuntimeError(f"{where}: constant index {value} out of range")
+        out.append(value)
+    return out
+
+
+def load_type_index(path: Path, repo: str) -> list[dict]:
+    """Load and validate ``catalog/type_index.json.gz`` for one repository.
+
+    A missing index is an older fixture and yields no declarations; a present
+    but malformed index fails closed with the offending path and row. Every
+    declaration must carry ``concl_head``, ``concl_consts``, ``hyps`` and
+    ``classes``: only ``concl_head`` may be null, the other three must be
+    string lists.
+    """
+    if not path.is_file():
+        return []
+    try:
+        with gzip.open(path, "rt", encoding="utf-8") as stream:
+            doc = json.load(stream, object_pairs_hook=_unique_json_object)
+    except (OSError, EOFError, ValueError, UnicodeDecodeError) as exc:
+        raise RuntimeError(f"Invalid type index {path} ({repo}): {exc}") from exc
+    if not isinstance(doc, dict):
+        raise RuntimeError(f"Invalid type index {path} ({repo}): expected a JSON object")
+    if type(doc.get("schema_version")) is not int or doc["schema_version"] != 1:
+        raise RuntimeError(
+            f"Invalid type index {path} ({repo}): expected schema_version 1"
+        )
+    rows = doc.get("declarations")
+    if not isinstance(rows, list):
+        raise RuntimeError(
+            f"Invalid type index {path} ({repo}): declarations must be a list"
+        )
+    if type(doc.get("declaration_count")) is not int or doc["declaration_count"] != len(rows):
+        raise RuntimeError(
+            f"Invalid type index {path} ({repo}): declaration_count "
+            f"{doc.get('declaration_count')!r} does not match {len(rows)} declarations"
+        )
+    out: list[dict] = []
+    seen: set[str] = set()
+    for index, row in enumerate(rows):
+        where = f"{path} ({repo}) declarations[{index}]"
+        if not isinstance(row, dict):
+            raise RuntimeError(f"Invalid type index {where}: expected an object")
+        name = row.get("name")
+        module = row.get("module")
+        kind = row.get("kind")
+        if not (_nonempty(name) and _nonempty(module) and _nonempty(kind)):
+            raise RuntimeError(
+                f"Invalid type index {where}: name, module and kind must be nonempty strings"
+            )
+        for field in ("concl_head", "concl_consts", "hyps", "classes"):
+            if field not in row:
+                raise RuntimeError(
+                    f"Invalid type index {where}: missing required field {field!r}"
+                )
+        head = row["concl_head"]
+        if head is not None and not _nonempty(head):
+            raise RuntimeError(
+                f"Invalid type index {where}: concl_head must be a nonempty string or null"
+            )
+        for field in ("concl_consts", "hyps", "classes"):
+            value = row[field]
+            if not isinstance(value, list) or not all(_nonempty(item) for item in value):
+                raise RuntimeError(
+                    f"Invalid type index {where}: {field} must be a list of nonempty strings"
+                )
+        if "all_consts" in row:
+            all_consts = row["all_consts"]
+            if not isinstance(all_consts, list) or not all(
+                _nonempty(item) for item in all_consts
+            ):
+                raise RuntimeError(
+                    f"Invalid type index {where}: all_consts must be a list of nonempty strings"
+                )
+        else:
+            all_consts = None
+        if name in seen:
+            raise RuntimeError(
+                f"Invalid type index {where}: duplicate declaration name {name!r}"
+            )
+        seen.add(name)
+        out.append(
+            {
+                "name": name,
+                "module": module,
+                "kind": kind,
+                "concl_head": head,
+                "concl_consts": list(row["concl_consts"]),
+                "hyps": list(row["hyps"]),
+                "classes": list(row["classes"]),
+                "all_consts": list(all_consts) if all_consts is not None else None,
+            }
+        )
+    return out
+
+
+def validate_search_types_index(index: dict) -> None:
+    """Fail-closed structural validation of the compact public type index."""
+    if (
+        not isinstance(index, dict)
+        or type(index.get("schema_version")) is not int
+        or index["schema_version"] != 1
+    ):
+        raise RuntimeError("search-types.json: expected schema_version 1")
+    if index.get("list_codec") != TYPE_INDEX_CODEC:
+        raise RuntimeError(
+            f"search-types.json: expected list_codec {TYPE_INDEX_CODEC!r}"
+        )
+    repos = index.get("repos")
+    kinds = index.get("kinds")
+    modules = index.get("modules")
+    consts = index.get("consts")
+    entry_ids = index.get("entry_ids")
+    rows = index.get("rows")
+    if not (
+        isinstance(repos, list)
+        and isinstance(kinds, list)
+        and isinstance(modules, list)
+        and isinstance(consts, list)
+        and isinstance(entry_ids, list)
+        and isinstance(rows, list)
+    ):
+        raise RuntimeError("search-types.json: missing or malformed string tables")
+    if not repos:
+        raise RuntimeError("search-types.json: repos must be nonempty")
+    for repo in repos:
+        if (
+            not isinstance(repo, dict)
+            or not _nonempty(repo.get("id"))
+            or not _nonempty(repo.get("label"))
+            or not _nonempty(repo.get("repo_url"))
+            or not isinstance(repo.get("commit"), str)
+            or type(repo.get("declarations")) is not int
+        ):
+            raise RuntimeError("search-types.json: malformed repo descriptor")
+    if not all(_nonempty(item) for item in [*kinds, *modules, *consts, *entry_ids]):
+        raise RuntimeError("search-types.json: string tables must hold nonempty strings")
+    counts = index.get("counts")
+    if not isinstance(counts, dict) or type(counts.get("declarations")) is not int:
+        raise RuntimeError("search-types.json: missing declaration count")
+    if counts["declarations"] != len(rows):
+        raise RuntimeError(
+            "search-types.json: declaration count does not match row count"
+        )
+    prefix = str(index.get("relative_name_prefix") or ".")
+    order: list[tuple[int, str, str]] = []
+    for row_index, row in enumerate(rows):
+        where = f"search-types.json rows[{row_index}]"
+        if not isinstance(row, list) or len(row) != 9:
+            raise RuntimeError(f"{where}: expected a 9-element row")
+        repo_i, module_i, kind_i, name, head_i, hyps, classes, concl_consts, entry_i = row
+        if not (
+            type(repo_i) is int and 0 <= repo_i < len(repos)
+            and type(module_i) is int and 0 <= module_i < len(modules)
+            and type(kind_i) is int and 0 <= kind_i < len(kinds)
+            and isinstance(name, str) and name
+            and type(head_i) is int and (head_i == -1 or 0 <= head_i < len(consts))
+            and isinstance(hyps, str)
+            and isinstance(classes, str)
+            and isinstance(concl_consts, str)
+            and type(entry_i) is int and (entry_i == -1 or 0 <= entry_i < len(entry_ids))
+        ):
+            raise RuntimeError(f"{where}: invalid index or field type")
+        for field, encoded in (
+            ("hyps", hyps),
+            ("classes", classes),
+            ("concl_consts", concl_consts),
+        ):
+            decode_type_index_list(
+                encoded, limit=len(consts), where=f"{where}.{field}"
+            )
+        module = modules[module_i]
+        full_name = module + name if name.startswith(prefix) else name
+        if not full_name:
+            raise RuntimeError(f"{where}: invalid declaration name {name!r}")
+        order.append((repo_i, module, full_name))
+    if order != sorted(order):
+        raise RuntimeError("search-types.json: rows are not in deterministic sorted order")
+    extra_consts = index.get("extra_consts")
+    if not isinstance(extra_consts, dict):
+        raise RuntimeError("search-types.json: missing or malformed extra_consts")
+    for key, encoded in extra_consts.items():
+        if not (
+            isinstance(key, str)
+            and key.isascii()
+            and key.isdigit()
+            and (key == "0" or not key.startswith("0"))
+        ):
+            raise RuntimeError(
+                f"search-types.json extra_consts: invalid row key {key!r}"
+            )
+        row_index = int(key)
+        if not 0 <= row_index < len(rows):
+            raise RuntimeError(
+                f"search-types.json extra_consts: row key {key!r} out of range"
+            )
+        decode_type_index_list(
+            encoded,
+            limit=len(consts),
+            where=f"search-types.json extra_consts[{key!r}]",
+        )
+    for repo in repos:
+        repo_i = next(i for i, r in enumerate(repos) if r["id"] == repo["id"])
+        actual = sum(1 for row in rows if row[0] == repo_i)
+        if actual != repo["declarations"]:
+            raise RuntimeError(
+                f"search-types.json: repo {repo['id']!r} count mismatch"
+            )
 
 def verify_payload(
     catalog: dict,
