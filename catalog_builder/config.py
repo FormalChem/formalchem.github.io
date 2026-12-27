@@ -130,7 +130,7 @@ ROADMAP = [
 # namespaces and the catalog enumeration stay untouched; this only orders the
 # portal's domain overview.
 GROUPS = {
-    "foundations": ["Foundations", "Dynamics", "Composition", "Megatheorems", "Meta"],
+    "foundations": ["Foundations", "Bridges", "Dynamics", "Composition", "Megatheorems", "Meta"],
     "physical": [
         "Structure", "QuantumChemistry", "Thermodynamics", "StatisticalMechanics",
         "Kinetics", "SpectroscopyAndPhotochemistry",
@@ -148,6 +148,7 @@ GROUPS = {
 # One-line scope blurbs, taken from the directory annotations in README.md.
 DOMAIN_SCOPE = {
     "Foundations": "Stoichiometry, conservation laws, SI and CODATA units",
+    "Bridges": "Cross-domain dimensional, transport and stoichiometric bridges",
     "Structure": "Molecular graphs, bonding, stereochemistry, point and space groups",
     "QuantumChemistry": "Born–Oppenheimer bridges, orbital symmetry, DFT/RDM interface bounds",
     "Thermodynamics": "Axiomatic entropy, state functions, phase rule, dissipation",
@@ -196,12 +197,13 @@ LABEL_ZH = {
     "PolymerAndSoftMatter": "高分子与软物质", "ChemicalEngineering": "化学工程",
     "SpectroscopyAndPhotochemistry": "光谱与光化学", "NuclearAndRadiochemistry": "核与放射化学",
     "ComputationalChemistry": "计算化学", "EnvironmentalAndGeochemistry": "环境与地球化学",
-    "Composition": "机制组合",
+    "Composition": "机制组合", "Bridges": "跨域桥接",
     "Megatheorems": "Megatheorems", "Meta": "元数据",
 }
 
 SCOPE_ZH = {
     "Foundations": "化学计量、守恒律、SI 与 CODATA 单位",
+    "Bridges": "跨领域量纲、输运与化学计量桥接",
     "Structure": "分子图、成键、立体化学、点群与空间群",
     "QuantumChemistry": "Born–Oppenheimer 桥接、轨道对称性、DFT/RDM 接口界",
     "Thermodynamics": "公理化熵、状态函数、相律、耗散",
@@ -230,7 +232,7 @@ MONOGRAM = {
     "Thermodynamics": "Td", "StatisticalMechanics": "Sm", "Kinetics": "Ki",
     "SurfaceAndCatalysis": "Su", "Electrochemistry": "El", "MaterialsAndSolidState": "Ma",
     "OrganicAndInorganic": "Oi", "Biochemistry": "Bi", "Dynamics": "Dy",
-    "Composition": "Co",
+    "Composition": "Co", "Bridges": "Br",
     "AnalyticalChemistry": "Ac", "PolymerAndSoftMatter": "Po", "ChemicalEngineering": "Ce",
     "SpectroscopyAndPhotochemistry": "Sp", "NuclearAndRadiochemistry": "Nu",
     "ComputationalChemistry": "Cc", "EnvironmentalAndGeochemistry": "Eg",
