@@ -662,13 +662,13 @@
     "expert_rationale_zh": null
   },
   "CORE-KIN-14": {
-    "title_zh": "亏格零与复平衡",
-    "doc_summary_zh": "亏格零与复平衡——亏格由复合物映射限制在关联通量上的秩亏定义；亏格为零时正定态必为复平衡（无需可逆性假设）；Horn–Jackson 能量在正正交象限严格凸，沿质量作用轨迹单调耗散，零点条件刻画复平衡；每个正周期轨道必为常值；复平衡蕴含弱可逆性；正定态存在性以见证形式给出，故在亏格零下得到复平衡、弱可逆性与相容类内唯一性。",
+    "title_zh": "亏度零与复平衡",
+    "doc_summary_zh": "亏度零与复平衡——亏度由复合物映射限制在关联通量上的秩亏定义；亏度为零时正定态必为复平衡（无需可逆性假设）；Horn–Jackson 能量在正正交象限严格凸，沿质量作用轨迹单调耗散，零点条件刻画复平衡；每个正周期轨道必为常值；复平衡蕴含弱可逆性；正定态存在性以见证形式给出，故在亏度零下得到复平衡、弱可逆性与相容类内唯一性。",
     "model_assumptions_zh": [],
     "caveats_zh": [
-      "正定态存在性以见证形式提供；本模块证明平衡、弱可逆性、耗散与类内唯一性，而不是亏格零理论的存在性部分。",
-      "带速率网络实例是精确的；亏格零唯一性仍需正定态见证，且 `channelStep` 在一个时间步内保持通道通量不变，而不是对非线性轨迹积分。",
-      "使用正的固定相干单位速率；`unique_steady` 需要亏格零与同类稳态见证，通道步使用冻结通量。"
+      "正定态存在性以见证形式提供；本模块证明平衡、弱可逆性、耗散与类内唯一性，而不是亏度零理论的存在性部分。",
+      "带速率网络实例是精确的；亏度零唯一性仍需正定态见证，且 `channelStep` 在一个时间步内保持通道通量不变，而不是对非线性轨迹积分。",
+      "使用正的固定相干单位速率；`unique_steady` 需要亏度零与同类稳态见证，通道步使用冻结通量。"
     ],
     "expert_rationale_zh": null
   },
@@ -957,10 +957,10 @@
     "model_assumptions_zh": [],
     "caveats_zh": [
       "MixedPartials 把两个混合偏导数的存在与相等编码为假设，而不是从 C²（Schwarz）正则性推出；因此 MixedPartials.symmetry 直接从见证得到。",
-      "偏导数函数是不带可微性假设的裸全除导数函数；负导数由导数的全除性成立。",
+      "偏导数函数是不带可微性假设的裸全函数化导数函数；负导数由导数的全除性成立。",
       "Maxwell 改写只在上下文中存在混合偏导见证时才适用（由自动检查中的失败示例验证）；雅可比是标量偏导数的 2x2 代数行列式，不是一般雅可比矩阵。",
       "`MixedPartials` 把两个混合偏导数的存在与相等编码为假设，而不是推出 Schwarz 正则性；对称性随后可直接由见证得到（保留原有注意事项）。",
-      "`dX`、`dY`、`dN` 与 `Potential` 是不带可微性假设的全除导数函数；负导数引理由导数的全除性成立（保留原有注意事项）。",
+      "`dX`、`dY`、`dN` 与 `Potential` 是不带可微性假设的全函数化导数函数；负导数引理由导数的全除性成立（保留原有注意事项）。",
       "`jacobian` 是 2×2 标量行列式，斜率与循环规则要求按函数与点匹配的 `HasDerivAt` 及非零导数见证；缺失或不匹配的见证会被 `fail_if_success` 示例拒绝。",
       "范围说明：`MixedPartials` 打包了 `mixed : ∃ m, HasDerivAt (fun t => dX f x t n) m y ∧ HasDerivAt (fun t => dY f t y n) m x`，即它假设两个混合偏导数存在且相等，而不是从 C² 正则性推出 Schwarz 对称性。因此 `MixedPartials.symmetry` 只是简短的推论，而非 Schwarz 定理。文档字符串已说明这一点（“两个混合偏导数均存在且相等，图表与复合对两者相同”），所以没有夸大。",
       "范围说明：`Chart`、`Internal`、`Enthalpy`、`Helmholtz`、`Gibbs` 是断言 Legendre 等同关系的假设结构（例如 `Internal U T P μ := Chart U T (-P) μ`）。Maxwell 关系以这些等同关系加上 `MixedPartials` 为条件。六条关系的符号均已核对正确：内能 (∂T/∂V)ₛ = −(∂P/∂S)ᵥ，焓 (∂T/∂P)ₛ = (∂V/∂S)ₚ，Helmholtz (∂S/∂V)ₜ = (∂P/∂T)ᵥ，Gibbs (∂S/∂P)ₜ = −(∂V/∂T)ₚ，`gibbs_volume` (∂μ/∂P)ₜ = V̄，`gibbs_entropy` (∂μ/∂T)ₚ = −S̄。",
@@ -1047,11 +1047,11 @@
     "expert_rationale_zh": null
   },
   "CORE-QUANT-03": {
-    "title_zh": "对称量子可观测量",
-    "doc_summary_zh": "对称量子可观测量——算符定义域上的对称性已足以保证期望值为实数以及不同能级的正交性。它不要求定义域稠密，也不蕴含自伴性。",
+    "title_zh": "Pauli 与 Rabi 算符的对称性",
+    "doc_summary_zh": "Pauli 与 Rabi 算符的对称性——三个 Pauli 矩阵与两能级 Rabi 哈密顿量生成对称线性算子；对归一化试验态，Pauli 哈密顿量的物理 Rayleigh 能量等于相应的二次型能量。模块以 `public import` 引入 `SymmetricCore` 中的一般对称算符结论。",
     "model_assumptions_zh": [],
     "caveats_zh": [
-      "SA-CORE-QUANT-03-v5 所列 14 条声明中的 12 条（`expectation_im`、`conj_eigenvalue`、`eigenvalue_im`、`orthogonal_eigenvectors`、`symmetric_eigenvalue_im`、`symmetric_orthogonal`、`selfAdjoint_eigenvalue_im`、`selfAdjoint_orthogonal`、`matrix_symmetric`、`quadraticEnergy`、`quadraticEnergy_value`、`quadraticEnergy_units`、`quadraticEnergy_symmetric`）已原样迁至新模块 `Chemlib/QuantumChemistry/Operators/SymmetricCore.lean`，全限定名、签名、文档字符串与 `@[chemlib_simp]` 属性保持不变。`Symmetric.lean` 现以 `public import` 引入 `SymmetricCore`，因此导入方不受影响；但审计记录的 `audited_declarations` 不再全部位于所列模块中（仅剩 `pauli_symmetric`、`rabi_symmetric` 与新增的 `pauli_trialEnergy`）。"
+      "本模块只证明 Pauli 与 Rabi 算符的对称性以及归一化 Pauli 试验能量的等式，不声称一般对称算符的实谱或完备本征基；一般对称算符的期望值与不同本征值对应的本征向量正交等结论位于导入的 `SymmetricCore` 模块。"
     ],
     "expert_rationale_zh": null
   },
@@ -1766,7 +1766,7 @@
     "doc_summary_zh": "正 Picard 轨道与前向 LaSalle 不变性——单侧最小值论证在局部解的末端时刻同样适用；守恒量把每个这样的解限制在公共盒子内，从该盒子出发的 Picard 步长有一致时长，Gronwall 唯一性保证重叠区间一致；最终结论只用到非负实数时间。",
     "model_assumptions_zh": [],
     "caveats_zh": [
-      "闭区间段上的非负性采用带权指数的最小值论证，该论证在末端时刻同样成立，并需要局部 Lipschitz 与盒内 Lipschitz 假设；全局存在性要求存在严格为正的守恒权重（即守恒网络）。"
+      "闭区间段上的非负性采用带权指数的最小值论证，该论证在末端时刻同样成立，并需要局部 Lipschitz 与盒内 Lipschitz 假设；全局存在性在存在严格为正的守恒权重（即守恒网络）这一充分条件下得到，有限时间区间上的非负性不依赖守恒性。"
     ],
     "expert_rationale_zh": null
   },
@@ -8106,12 +8106,12 @@
   },
   "QuantumChemistry-SymmetricCore": {
     "title_zh": "对称量子可观测量",
-    "doc_summary_zh": "对称量子可观测量——算子定义域上的对称性足以保证期望为实数以及不同能级的本征向量正交，不需要定义域稠密，也不蕴含自伴性。",
+    "doc_summary_zh": "对称量子可观测量——算子定义域上的对称性足以保证期望为实数以及不同本征值对应的本征向量正交，不需要定义域稠密，也不蕴含自伴性。",
     "model_assumptions_zh": [
-      "算子定义域上的对称性足以保证期望为实数以及不同能级的本征向量正交，不需要定义域稠密，也不蕴含自伴性。"
+      "算子定义域上的对称性足以保证期望为实数以及不同本征值对应的本征向量正交，不需要定义域稠密，也不蕴含自伴性。"
     ],
     "caveats_zh": [
-      "形式伴随意义下的对称性足以推出期望为实数与不同本征向量正交，但不蕴含自伴性，也不要求定义域稠密（文档已明确说明）。"
+      "形式伴随意义下的对称性足以推出期望为实数与不同本征值对应的本征向量正交，但不蕴含自伴性，也不要求定义域稠密（文档已明确说明）。"
     ],
     "expert_rationale_zh": null
   },
@@ -8130,7 +8130,7 @@
     "model_assumptions_zh": [],
     "caveats_zh": [
       "公切平面的支撑性只在相对内部组成（所有摩尔分数严格为正）下证明；在边界接触处只能得到单侧法锥不等式，边界处切线平面距离判据的接触条件可能失效（相关反例见 ExcessGibbsPhaseEq）。",
-      "接触性对所有最优分解中权重严格为正的相成立；接触集的大小不受界限制，只有表示所用的相数不超过组分数。",
+      "接触性对所有最优分解中权重严格为正的相成立；接触集的大小不受界限制，相数上界只断言存在一个至多含组分数个相的最优表示。",
       "适用范围说明见文档字符串，但该新条目的语义元数据中注意事项为空（属元数据缺口）。"
     ],
     "expert_rationale_zh": null

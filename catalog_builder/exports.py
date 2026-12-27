@@ -8,7 +8,12 @@ from pathlib import Path
 from .atlas import build_indexes
 from .config import CHEMLIB_REPO_URL, PUBLISH_COMPANION_PAPERS, REPO_URL
 from .expert_workbench import write_expert_review_pack
-from .validation import load_type_index, validate_search_types_index
+from .validation import (
+    TYPE_INDEX_CODEC,
+    encode_type_index_list,
+    load_type_index,
+    validate_search_types_index,
+)
 
 
 def build_public_exports(
@@ -242,12 +247,20 @@ def build_search_types_index(
 ) -> dict:
     """Build the compact Loogle-style declaration type index.
 
-    Each row is ``[repo, module, kind, name, head, hyps, classes, entry]``.
-    ``name`` is stored relative to its module with a leading ``.`` when the
-    declaration is defined inside that module's namespace; every other field
-    indexes a string table. ``entry`` indexes ``entry_ids`` and is ``-1`` when
-    the defining module belongs to no catalog entry; the client derives the
-    GitHub source URL from the repo descriptor and the module path.
+    Each row is ``[repo, module, kind, name, head, hyps, classes, concl_consts,
+    entry]``. ``name`` is stored relative to its module with a leading ``.``
+    when the declaration is defined inside that module's namespace. ``head`` and
+    ``entry`` index their string tables (``-1`` when absent); ``hyps``,
+    ``classes`` and ``concl_consts`` are compact ``list_codec``-encoded lists of
+    ``consts`` indices. The ``consts`` table is ordered by descending occurrence
+    frequency so the shortest list codes cover the most frequent constants.
+    ``extra_consts`` maps row indices (as decimal strings) to encoded lists of
+    the constants present in the full signature (``all_consts``) but absent
+    from the union of head, hypotheses, classes and conclusion constants, so
+    the client can reproduce upstream free-token search exactly.
+    ``entry`` is ``-1`` when the defining module belongs to no catalog entry;
+    the client derives the GitHub source URL from the repo descriptor and the
+    module path.
     """
     repo_specs: list[dict] = []
     if chemlib is not None:
@@ -289,17 +302,35 @@ def build_search_types_index(
     ]
     kinds = sorted({row["kind"] for _, rows in loaded for row in rows})
     modules = sorted({row["module"] for _, rows in loaded for row in rows})
+
+    ordered: list[tuple[int, dict, str, list[str]]] = []
+    for repo_index, (_spec, rows) in enumerate(loaded):
+        for row in sorted(rows, key=lambda item: (item["module"], item["name"])):
+            module = row["module"]
+            name = row["name"]
+            if name.startswith(module + "."):
+                name = "." + name[len(module) + 1 :]
+            union = set(row["hyps"]) | set(row["classes"]) | set(row["concl_consts"])
+            if row["concl_head"]:
+                union.add(row["concl_head"])
+            all_consts = row.get("all_consts")
+            extra = sorted(set(all_consts) - union) if all_consts is not None else []
+            ordered.append((repo_index, row, name, extra))
+
+    const_frequency: dict[str, int] = {}
+    const_names: set[str] = set()
+    for _repo_index, row, _name, extra in ordered:
+        if row["concl_head"]:
+            const_names.add(row["concl_head"])
+        for field in ("hyps", "classes", "concl_consts"):
+            for value in row[field]:
+                const_names.add(value)
+                const_frequency[value] = const_frequency.get(value, 0) + 1
+        for value in extra:
+            const_names.add(value)
+            const_frequency[value] = const_frequency.get(value, 0) + 1
     consts = sorted(
-        {
-            name
-            for _, rows in loaded
-            for row in rows
-            for name in (
-                ([row["concl_head"]] if row["concl_head"] else [])
-                + row["hyps"]
-                + row["classes"]
-            )
-        }
+        const_names, key=lambda name: (-const_frequency.get(name, 0), name)
     )
     entry_ids = sorted(
         {
@@ -315,31 +346,36 @@ def build_search_types_index(
     entry_idx = {value: i for i, value in enumerate(entry_ids)}
 
     out_rows: list[list] = []
-    for repo_index, (_spec, rows) in enumerate(loaded):
-        for row in sorted(rows, key=lambda item: (item["module"], item["name"])):
-            module = row["module"]
-            name = row["name"]
-            if name.startswith(module + "."):
-                name = "." + name[len(module) + 1 :]
-            head = row["concl_head"]
-            entry_id = module_entries.get(module)
-            out_rows.append(
-                [
-                    repo_index,
-                    module_idx[module],
-                    kind_idx[row["kind"]],
-                    name,
-                    const_idx[head] if head else -1,
-                    [const_idx[item] for item in row["hyps"]],
-                    [const_idx[item] for item in row["classes"]],
-                    entry_idx[entry_id] if entry_id else -1,
-                ]
+    extra_consts: dict[str, str] = {}
+    for row_index, (repo_index, row, name, extra) in enumerate(ordered):
+        module = row["module"]
+        head = row["concl_head"]
+        entry_id = module_entries.get(module)
+        out_rows.append(
+            [
+                repo_index,
+                module_idx[module],
+                kind_idx[row["kind"]],
+                name,
+                const_idx[head] if head else -1,
+                encode_type_index_list([const_idx[item] for item in row["hyps"]]),
+                encode_type_index_list([const_idx[item] for item in row["classes"]]),
+                encode_type_index_list(
+                    [const_idx[item] for item in row["concl_consts"]]
+                ),
+                entry_idx[entry_id] if entry_id else -1,
+            ]
+        )
+        if extra:
+            extra_consts[str(row_index)] = encode_type_index_list(
+                [const_idx[item] for item in extra]
             )
 
     index = {
         "schema_version": 1,
         "generated": catalog.get("generated"),
         "relative_name_prefix": ".",
+        "list_codec": TYPE_INDEX_CODEC,
         "repos": [
             {
                 "id": spec["id"],
@@ -354,6 +390,7 @@ def build_search_types_index(
         "modules": modules,
         "consts": consts,
         "entry_ids": entry_ids,
+        "extra_consts": extra_consts,
         "rows": out_rows,
         "counts": {
             "declarations": len(out_rows),

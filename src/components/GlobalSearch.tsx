@@ -154,11 +154,14 @@ type ResultGroup = {
   items: ResultItem[]
   total: number
   moreHref?: string
+  onShowMore?: () => void
 }
 
 type SearchScope = "all" | "types"
 
 const GROUP_LIMIT = 8
+const TYPE_PAGE_SIZE = 20
+const TYPE_RESULT_LIMIT = 200
 
 export default function GlobalSearch({ lang, base, domains, conjectures }: Props) {
   const [open, setOpen] = useState(false)
@@ -177,10 +180,13 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
   const [formulaStatus, setFormulaStatus] = useState<"idle" | "loading" | "ready" | "error">("idle")
   const [typeIndex, setTypeIndex] = useState<TypeIndex | null>(null)
   const [typeStatus, setTypeStatus] = useState<"idle" | "loading" | "ready" | "error">("idle")
+  const [typeVisible, setTypeVisible] = useState(GROUP_LIMIT)
 
   const inputRef = useRef<HTMLInputElement | null>(null)
   const previousFocusRef = useRef<HTMLElement | null>(null)
   const dataStartedRef = useRef(false)
+  const allTabRef = useRef<HTMLButtonElement | null>(null)
+  const typesTabRef = useRef<HTMLButtonElement | null>(null)
 
   const domainMap = useMemo(() => {
     const map: Record<string, SearchDomain> = {}
@@ -691,7 +697,7 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
   const typeResults = useMemo<{ items: ResultItem[]; total: number }>(() => {
     if (!q || !typeIndex) return { items: [], total: 0 }
     if (scope !== "types" && !turnstileQuery) return { items: [], total: 0 }
-    const result = searchTypeIndex(typeIndex, q, 60)
+    const result = searchTypeIndex(typeIndex, q, TYPE_RESULT_LIMIT)
     const items: ResultItem[] = result.items.map((hit) => {
       const href = hit.entryId
         ? withBase(entryPath(lang, hit.entryId), base)
@@ -719,13 +725,21 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
   }, [q, typeIndex, scope, turnstileQuery, lang, base])
 
   const groups = useMemo<ResultGroup[]>(() => {
+    const typeItems =
+      scope === "types"
+        ? typeResults.items.slice(0, typeVisible)
+        : typeResults.items.slice(0, GROUP_LIMIT)
     const typeGroup: ResultGroup | null =
       typeResults.items.length > 0
         ? {
             id: "types",
             label: t(lang, "search.group.types"),
-            items: typeResults.items.slice(0, GROUP_LIMIT),
+            items: typeItems,
             total: typeResults.total,
+            onShowMore:
+              scope === "types" && typeVisible < typeResults.items.length
+                ? () => setTypeVisible((visible) => visible + TYPE_PAGE_SIZE)
+                : undefined,
           }
         : null
     if (scope === "types") return typeGroup ? [typeGroup] : []
@@ -763,6 +777,7 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
     return list.filter((group) => group.items.length > 0)
   }, [
     typeResults,
+    typeVisible,
     scope,
     formulaResults,
     proofResults,
@@ -783,6 +798,10 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
   }, [q, scope, groups.length])
 
   useEffect(() => {
+    setTypeVisible(GROUP_LIMIT)
+  }, [q, scope])
+
+  useEffect(() => {
     if (!open) return
     const node = document.querySelector(".gs-item.is-active")
     if (node && typeof (node as HTMLElement).scrollIntoView === "function") {
@@ -793,6 +812,38 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
   function go(href: string) {
     closeSearch()
     window.location.href = href
+  }
+
+  function selectScope(next: SearchScope, focusTab = false) {
+    setScope(next)
+    setActiveIndex(0)
+    setTypeVisible(GROUP_LIMIT)
+    if (focusTab) {
+      window.setTimeout(() => {
+        ;(next === "types" ? typesTabRef.current : allTabRef.current)?.focus()
+      }, 0)
+    }
+  }
+
+  function onScopeKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (
+      event.key !== "ArrowLeft" &&
+      event.key !== "ArrowRight" &&
+      event.key !== "Home" &&
+      event.key !== "End"
+    ) {
+      return
+    }
+    event.preventDefault()
+    const next: SearchScope =
+      event.key === "Home"
+        ? "all"
+        : event.key === "End"
+          ? "types"
+          : scope === "all"
+            ? "types"
+            : "all"
+    selectScope(next, true)
   }
 
   function onInputKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
@@ -872,28 +923,35 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
           </button>
         </div>
 
-        <div className="gs-scope" role="tablist" aria-label={t(lang, "search.scope.label")}>
+        <div
+          className="gs-scope"
+          role="tablist"
+          aria-label={t(lang, "search.scope.label")}
+          onKeyDown={onScopeKeyDown}
+        >
           <button
+            ref={allTabRef}
+            id="gs-tab-all"
             type="button"
             role="tab"
             aria-selected={scope === "all"}
+            aria-controls="gs-results"
+            tabIndex={scope === "all" ? 0 : -1}
             className={`gs-scope-tab${scope === "all" ? " is-active" : ""}`}
-            onClick={() => {
-              setScope("all")
-              setActiveIndex(0)
-            }}
+            onClick={() => selectScope("all")}
           >
             {t(lang, "search.scope.all")}
           </button>
           <button
+            ref={typesTabRef}
+            id="gs-tab-types"
             type="button"
             role="tab"
             aria-selected={scope === "types"}
+            aria-controls="gs-results"
+            tabIndex={scope === "types" ? 0 : -1}
             className={`gs-scope-tab${scope === "types" ? " is-active" : ""}`}
-            onClick={() => {
-              setScope("types")
-              setActiveIndex(0)
-            }}
+            onClick={() => selectScope("types")}
           >
             {t(lang, "search.scope.types")}
           </button>
@@ -927,7 +985,12 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
           ))}
         </div>
 
-        <div className="gs-results" role="listbox" aria-label={t(lang, "search.dialogLabel")}>
+        <div
+          id="gs-results"
+          className="gs-results"
+          role="listbox"
+          aria-label={t(lang, "search.dialogLabel")}
+        >
           {error ? (
             <p className="gs-state is-error">{t(lang, "search.error")}</p>
           ) : !hasQuery ? (
@@ -1064,6 +1127,11 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
                   >
                     {t(lang, "search.more", { n: group.total })} →
                   </a>
+                )}
+                {group.onShowMore && (
+                  <button type="button" className="gs-more" onClick={group.onShowMore}>
+                    {t(lang, "search.showMore")}
+                  </button>
                 )}
               </div>
             ))

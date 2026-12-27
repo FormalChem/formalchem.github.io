@@ -5924,7 +5924,7 @@
   ],
   "INFRA-CHEMLIB-DimEq": [
     {
-      "decl": "Chemlib.Meta.DimEq.dimEq",
+      "decl": "dimEq",
       "kind": "syntax",
       "label_zh": "量纲指数逐分量相等判定策略",
       "label_en": "Component-wise dimensional exponent equality tactic",
@@ -5946,7 +5946,7 @@
   ],
   "INFRA-CHEMLIB-SimpSets": [
     {
-      "decl": "Chemlib.Meta.SimpSets.chemlib_dim",
+      "decl": "chemlib_dim",
       "kind": "command",
       "label_zh": "量纲化简规则集合（基础设施注册）",
       "label_en": "Dimensional simplification rule set (infrastructure registration)",
@@ -5955,7 +5955,7 @@
       "conditions_en": "Infrastructure simp-set used by domain modules for dimensional-algebra simplification."
     },
     {
-      "decl": "Chemlib.Meta.SimpSets.chemlib_simp",
+      "decl": "chemlib_simp",
       "kind": "command",
       "label_zh": "化学常量与代数化简规则集合（基础设施注册）",
       "label_en": "Chemistry constant & algebra simplification rule set",
@@ -22345,8 +22345,8 @@
       "label_zh": "轨道矢量线性无关推出能级简并",
       "label_en": "Linearly independent orbit vectors force degeneracy",
       "latex": "\\dim_{\\mathbb{C}} \\mathcal{H}_e \\ge 2",
-      "conditions_zh": "前提：u 与 R 作用后的 u 线性无关",
-      "conditions_en": "Premises: u and the image of u under R are linearly independent"
+      "conditions_zh": "前提：G 为有限点群，R 属于 G，u 属于能量 e 的扇区，且 u 与 R 作用后的 u 线性无关",
+      "conditions_en": "Premises: G is a finite point group, R lies in G, u lies in the sector of energy e, and u and the image of u under R are linearly independent"
     },
     {
       "decl": "Chemlib.QuantumChemistry.MolecularPointGroupL2.diag_H_mol",
@@ -22392,8 +22392,8 @@
       "label_zh": "实本征值",
       "label_en": "Real eigenvalue",
       "latex": "A x = a\\,x,\\ x \\ne 0 \\implies \\bar a = a",
-      "conditions_zh": "",
-      "conditions_en": ""
+      "conditions_zh": "前提：A 与其形式伴随一致（形式对称），x 属于 A 的定义域且 x ≠ 0，A x = a x",
+      "conditions_en": "Premises: A agrees with its formal adjoint (formal symmetry), x lies in the domain of A with x ≠ 0, and A x = a x"
     },
     {
       "decl": "Chemlib.QuantumChemistry.Operators.orthogonal_eigenvectors",
@@ -22456,8 +22456,8 @@
     {
       "decl": "Chemlib.Thermodynamics.GibbsConvexHull.gibbs_caratheodory_phase_bound",
       "kind": "theorem",
-      "label_zh": "最优相分解至多使用 n 个相",
-      "label_en": "An optimal phase split uses at most n phases",
+      "label_zh": "存在至多使用 n 个相的最优相分解",
+      "label_en": "There exists an optimal phase split using at most n phases",
       "latex": "x = \\sum_{i=1}^{k} w_i z_i,\\quad k \\le n,\\quad w_i > 0,\\quad \\sum_i w_i = 1,\\quad \\sum_i w_i g(z_i) = g^{\\mathrm{hull}}(x)",
       "conditions_zh": "前提：g 在闭单纯形上连续，x 为组成单纯形中的一点",
       "conditions_en": "Premises: g is continuous on the closed simplex and x lies in the composition simplex"

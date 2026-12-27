@@ -6512,64 +6512,69 @@
     ]
   },
   "CORE-QUANT-03": {
-    "one_liner_zh": "对对称量子可观测量证明不同本征值的本征向量相互正交、期望值为实数、本征值实部等于自身；对称性足以保证实谱与正交性，但不要求稠密定义域或自伴性。",
-    "one_liner_en": "For symmetric quantum observables, proves eigenvectors of distinct eigenvalues are orthogonal, expectations are real, and eigenvalues are real; symmetry suffices without requiring a dense domain or self-adjointness.",
+    "one_liner_zh": "Pauli 与 Rabi 算符的对称性：三个 Pauli 矩阵与两能级 Rabi 哈密顿量生成对称线性算子；对归一化试验态，Pauli 哈密顿量的物理 Rayleigh 能量等于相应的二次型能量。",
+    "one_liner_en": "Symmetry of the Pauli and Rabi operators: the three Pauli matrices and the two-level Rabi Hamiltonian generate symmetric linear operators; for a normalized trial state, the physical Rayleigh energy of a Pauli Hamiltonian equals the corresponding quadratic-form energy.",
     "symbols": [
       {
-        "sym": "A",
-        "zh": "对称可观测量算符",
-        "en": "symmetric observable operator"
+        "sym": "k",
+        "zh": "Pauli 矩阵指标（Fin 3）",
+        "en": "Pauli matrix index (Fin 3)"
+      },
+      {
+        "sym": "Ω",
+        "zh": "Rabi 耦合强度",
+        "en": "Rabi coupling strength"
+      },
+      {
+        "sym": "Δ",
+        "zh": "Rabi 失谐",
+        "en": "Rabi detuning"
+      },
+      {
+        "sym": "q",
+        "zh": "量子哈密顿量系统实例",
+        "en": "quantum Hamiltonian system instance"
       },
       {
         "sym": "x",
-        "zh": "本征向量",
-        "en": "eigenvector"
+        "zh": "归一化试验态（‖x‖ = 1）",
+        "en": "normalized trial state (‖x‖ = 1)"
       },
       {
-        "sym": "y",
-        "zh": "另一个本征向量",
-        "en": "second eigenvector"
-      },
-      {
-        "sym": "a",
-        "zh": "x 对应的本征值",
-        "en": "eigenvalue for x"
-      },
-      {
-        "sym": "b",
-        "zh": "y 对应的本征值",
-        "en": "eigenvalue for y"
+        "sym": "e",
+        "zh": "能量单位",
+        "en": "energy unit"
       }
     ],
     "assumptions_zh": [
-      "可观测量在其定义域上对称，即内积对第二个变量作用算符等于对第一个变量作用算符后再取内积。",
-      "本征向量非零，不同本征值的两个本征向量对应不同的特征值。",
-      "状态空间为复希尔伯特空间，内积对其第一个变量线性。"
+      "Pauli 矩阵 σ_k（k ∈ Fin 3）为 Hermitian 矩阵，因此其欧氏空间线性算子对称。",
+      "两能级 Rabi 哈密顿量对任意实耦合 Ω 与实失谐 Δ 为 Hermitian，因此其线性算子对称。",
+      "Pauli 试验能量结论要求状态空间为 EuclideanSpace ℂ (Fin 2)，x 属于算符定义域且 ‖x‖ = 1，并且 (op q) x = pauli(k) x。"
     ],
     "assumptions_en": [
-      "The observable is symmetric on its domain, so the inner product of x with A acting on y equals the inner product of A acting on x with y.",
-      "Eigenvectors are nonzero, and two eigenvectors with distinct eigenvalues correspond to different eigenvalues.",
-      "The state space is a complex Hilbert space with the inner product linear in its first argument."
+      "The Pauli matrices σ_k (k ∈ Fin 3) are Hermitian, so their Euclidean-space linear operators are symmetric.",
+      "The two-level Rabi Hamiltonian is Hermitian for all real couplings Ω and real detunings Δ, so its linear operator is symmetric.",
+      "The Pauli trial-energy result requires the state space EuclideanSpace ℂ (Fin 2), x in the operator domain with ‖x‖ = 1, and (op q) x = pauli(k) x."
     ],
     "limitations_zh": [
-      "对称性不蕴含自伴性，也不要求定义域稠密，因此谱定理与完备本征基不在本模型结论之内。",
-      "只证明实谱与正交性，不保证本征向量构成完备基或本征值离散。",
-      "不包含时间演化、测量公设或算符的代数关系。"
+      "本模块只证明 Pauli 与 Rabi 算符的对称性以及归一化 Pauli 试验能量的等式；一般对称算符的期望值与不同本征值对应的本征向量正交等结论位于导入的 `SymmetricCore` 模块中。",
+      "试验能量结论只对归一化态（‖x‖ = 1）成立，且要求 (op q) x = pauli(k) x。",
+      "不包含时间演化、测量公设或一般算符代数关系。"
     ],
     "limitations_en": [
-      "Symmetry does not imply self-adjointness and does not require a dense domain, so the spectral theorem and a complete eigenbasis are outside the conclusions.",
-      "Only real spectra and orthogonality are proved; completeness of eigenvectors and discreteness of eigenvalues are not guaranteed.",
-      "Time evolution, measurement postulates and operator algebra relations are not included."
+      "This module proves only the symmetry of the Pauli and Rabi operators and the normalized Pauli trial-energy identity; general symmetric-operator results such as real expectations and orthogonality of eigenvectors for distinct eigenvalues live in the imported `SymmetricCore` module.",
+      "The trial-energy result holds only for normalized states (‖x‖ = 1) and requires (op q) x = pauli(k) x.",
+      "Time evolution, measurement postulates and general operator algebra relations are not included."
     ],
     "review_questions_zh": [
-      "不同本征值的本征向量正交这一结论，是否依赖算符对称且内积对第一个变量线性，而没有用到定义域稠密或自伴性？",
-      "对称算符的期望值为实数是否要求该向量属于算符定义域，且非零本征向量对应的本征值确实为实数？",
-      "只假设对称性而不假设自伴性，是否足以排除连续谱或非正交本征向量带来的物理问题？"
+      "为什么 Pauli 矩阵与 Rabi 哈密顿量的 Hermitian 性可以直接推出相应线性算子的对称性？",
+      "归一化条件 ‖x‖ = 1 在把物理 Rayleigh 能量写成二次型能量时起什么作用？",
+      "`pauli_trialEnergy` 为什么需要假设 (op q) x = pauli(k) x，而不对任意哈密顿量成立？"
     ],
     "review_questions_en": [
-      "Does orthogonality of eigenvectors for distinct eigenvalues rely only on symmetry and linearity in the first argument, without domain density or self-adjointness?",
-      "Does reality of the expectation value require the vector to lie in the operator domain, and are eigenvalues corresponding to nonzero eigenvectors indeed real?",
-      "Is symmetry alone, without self-adjointness, enough to rule out physical problems from continuous spectra or nonorthogonal eigenvectors?"
+      "Why does the Hermitian property of the Pauli matrices and the Rabi Hamiltonian directly imply symmetry of the corresponding linear operators?",
+      "What role does the normalization ‖x‖ = 1 play when rewriting the physical Rayleigh energy as a quadratic-form energy?",
+      "Why does `pauli_trialEnergy` require (op q) x = pauli(k) x rather than holding for an arbitrary Hamiltonian?"
     ]
   },
   "CORE-QUANT-04": {
@@ -10970,12 +10975,12 @@
       }
     ],
     "assumptions_zh": [
-      "时间只取非负值，动力学只对指定不变集内的状态定义。",
+      "`flow : M → ℝ → State → State` 作为全函数定义在整个 `ℝ × State` 上；公理只约束非负时间与指定不变集内的状态，因此非负时间与不变集限制的是公理的适用范围，而不是函数的定义域。",
       "能量沿前向轨道不增，但不要求连续、严格耗散或逆向演化。",
       "状态以给定步长反复演化时，步长非负且每一步都保持在不变集内。"
     ],
     "assumptions_en": [
-      "Time is nonnegative only, and the dynamics are defined only on states in the specified invariant set.",
+      "The flow function `flow : M → ℝ → State → State` is total on all of `ℝ × State`; the axioms constrain only nonnegative times and states in the specified invariant set, so nonnegative time and the invariant set restrict the applicability of the axioms rather than the domain of the function.",
       "Energy is nonincreasing along forward orbits, but continuity, strict dissipation and backward evolution are not assumed.",
       "When a state is evolved repeatedly with a fixed step, the step is nonnegative and each iterate stays in the invariant set."
     ],
@@ -11038,20 +11043,20 @@
     "assumptions_zh": [
       "反应速率常数与初始浓度均非负。",
       "非负性论证使用带权指数最小值方法，适用于闭时间区间段，并依赖局部 Lipschitz 与盒内 Lipschitz 条件。",
-      "全局存在性要求存在严格为正的守恒权重，即网络是守恒的。"
+      "全局存在性证明使用一个充分条件：存在严格为正的守恒权重（即网络守恒）；有限时间区间上的非负性只需非负速率与非负初值，不依赖守恒性。"
     ],
     "assumptions_en": [
       "Rate constants and initial concentrations are nonnegative.",
       "The nonnegativity argument uses a weighted-exponential minimum method valid on closed time segments and relies on locally Lipschitz and box Lipschitz conditions.",
-      "Global existence requires a strictly positive conserved weight, that is, the network is conservative."
+      "The global-existence proof uses a sufficient condition: the network admits a strictly positive conserved weight (it is conservative); nonnegativity on finite time intervals needs only nonnegative rates and nonnegative initial values, not conservation."
     ],
     "limitations_zh": [
-      "全局存在性只对存在正守恒权重的守恒网络成立；非守恒网络可能爆破或失去非负性。",
+      "全局存在性只对存在正守恒权重的守恒网络这一充分条件成立，非守恒网络不在本模块全局存在性结论的范围内；有限时间区间上的非负性不依赖守恒假设。",
       "前向 LaSalle 结论只说明极限集停留在能量等于极限值的集合内，不保证收敛到单个平衡点。",
       "结论只涉及非负时间，不提供逆向演化或严格耗散。"
     ],
     "limitations_en": [
-      "Global existence holds only for conservative networks that admit a positive conserved weight; nonconservative networks may blow up or lose nonnegativity.",
+      "Global existence holds only under the sufficient condition of a positive conserved weight (conservative networks); nonconservative networks are outside the global-existence conclusion. Nonnegativity on finite intervals does not rely on conservation.",
       "The forward LaSalle conclusion says only that the limit set lies in the level where the Lyapunov function equals its limit; it does not guarantee convergence to a single equilibrium.",
       "The results concern nonnegative time only and provide neither backward evolution nor strict dissipation."
     ],
@@ -43042,12 +43047,12 @@
     "limitations_zh": [
       "只处理单中心库仑势，不涵盖多中心分子哈密顿量。",
       "相对有界性给出的是任意小的正相对斜率，而非势能本身有界。",
-      "下界是显式但粗糙的 Kato–Rellich 型估计，并不等于真实基态能量。"
+      "下界是显式但粗糙的 Kato–Rellich 型估计；本模块只证明该显式下界，不证明其最优性或与真实基态能量相等。"
     ],
     "limitations_en": [
       "Only a single-centre Coulomb potential is treated; multi-centre molecular Hamiltonians are not covered.",
       "Relative boundedness gives an arbitrarily small positive relative slope, not boundedness of the potential itself.",
-      "The lower bound is an explicit but coarse Kato-Rellich type estimate and does not equal the true ground-state energy."
+      "The lower bound is an explicit but coarse Kato-Rellich type estimate; the module proves this explicit lower bound and does not prove its optimality or equality with the true ground-state energy."
     ],
     "review_questions_zh": [
       "为什么拆分势能在单位半径处进行，就可以把奇异部分控制在平方可积空间内？",
@@ -43309,8 +43314,8 @@
     ]
   },
   "Thermodynamics-GibbsConvexHull": {
-    "one_liner_zh": "在固定温度与压力下，混合自由能的下凸包由混合物凸包沿组成方向的垂直纤维最小值定义；闭单纯形上的连续性保证下凸包在凸包内达到、等于所有仿射下界函数的上确界且为凸函数，每个最优相分解至多使用 n 个相；在相对内部组成处存在一个公切平面支撑下凸包并接触每个最优相中权重为正的相，且下凸包等于均匀相自由能等价于全局切线平面距离非负。",
-    "one_liner_en": "At fixed temperature and pressure the lower convex hull of the mixing free energy is the vertical-fibre minimum of the mixture hull; continuity on the closed simplex guarantees the hull is attained in the hull, equals the supremum of affine minorants, is convex, and every optimal phase split uses at most n phases; at relative-interior compositions a common tangent plane supports the hull and touches every positively weighted phase of every optimal split, and the hull equals the homogeneous free energy exactly when the global tangent-plane distance is nonnegative.",
+    "one_liner_zh": "在固定温度与压力下，混合自由能的下凸包由混合物凸包沿组成方向的垂直纤维最小值定义；闭单纯形上的连续性保证下凸包在凸包内达到、等于所有仿射下界函数的上确界且为凸函数，且存在一个至多含 n 个相的最优表示；在相对内部组成处存在一个公切平面支撑下凸包并接触每个最优相中权重为正的相，且下凸包等于均匀相自由能等价于全局切线平面距离非负。",
+    "one_liner_en": "At fixed temperature and pressure the lower convex hull of the mixing free energy is the vertical-fibre minimum of the mixture hull; continuity on the closed simplex guarantees the hull is attained in the hull, equals the supremum of affine minorants, is convex, and there exists an optimal representation using at most n phases; at relative-interior compositions a common tangent plane supports the hull and touches every positively weighted phase of every optimal split, and the hull equals the homogeneous free energy exactly when the global tangent-plane distance is nonnegative.",
     "symbols": [
       {
         "sym": "g",
@@ -43357,24 +43362,24 @@
     ],
     "limitations_zh": [
       "在组成单纯形的边界接触处只有单侧法锥不等式，公切平面接触条件可能失效。",
-      "接触性只针对权重严格为正的相，接触集的大小不受限制，只限制表示相数不超过组分数。",
+      "接触性只针对权重严格为正的相，接触集的大小不受限制；相数上界只断言存在一个至多含 n 个相的最优表示，不限制每个最优分解的相数。",
       "下凸包只描述平衡能量，不给出相分离的动力学或界面效应。",
       "边界处的切线平面距离判据可能需要额外条件，相关反例见 ExcessGibbsPhaseEq。"
     ],
     "limitations_en": [
       "At boundary contacts of the composition simplex only a one-sided normal-cone inequality is available, and the common-tangent contact condition can fail.",
-      "Contact holds for positively weighted phases only; the contact set is not bounded in size, only the number of phases in a representation is bounded by the number of components.",
+      "Contact holds for positively weighted phases only, and the contact set is not bounded in size. The phase bound asserts only the existence of an optimal representation with at most n phases; it does not bound the number of phases of every optimal split.",
       "The lower convex hull describes equilibrium energy only and gives no phase-separation kinetics or interfacial effects.",
       "The tangent-plane distance criterion at boundaries may need extra conditions; a related counterexample is in ExcessGibbsPhaseEq."
     ],
     "review_questions_zh": [
-      "为什么最优相分解的相数上界是组分数 n，而不是接触集的大小？",
+      "为什么存在一个至多含 n 个相的最优表示，而且上界是组分数 n 而不是接触集的大小？",
       "在相对内部组成处，公切平面的化学势向量为什么能同时接触每个最优分解中权重为正的相？",
       "下凸包等于均匀相自由能与全局切线平面距离非负的等价性，在边界组成处为什么可能失效？",
       "如果均匀相自由能在组成单纯形上不连续，凸包的可达性与闭性结论会如何改变？"
     ],
     "review_questions_en": [
-      "Why is the phase-count bound of an optimal split the number of components n rather than the size of the contact set?",
+      "Why does there exist an optimal representation with at most n phases, with the bound given by the number of components n rather than the size of the contact set?",
       "At a relative-interior composition, why does the chemical-potential vector of the common tangent plane touch every positively weighted phase of every optimal split?",
       "Why can the equivalence between the hull equalling the homogeneous free energy and globally nonnegative tangent-plane distance fail at boundary compositions?",
       "If the homogeneous free energy is not continuous on the composition simplex, how do attainability and closedness of the convex hull change?"
