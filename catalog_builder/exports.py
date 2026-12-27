@@ -6,8 +6,9 @@ import json
 from pathlib import Path
 
 from .atlas import build_indexes
-from .config import PUBLISH_COMPANION_PAPERS
+from .config import CHEMLIB_REPO_URL, PUBLISH_COMPANION_PAPERS, REPO_URL
 from .expert_workbench import write_expert_review_pack
+from .validation import load_type_index, validate_search_types_index
 
 
 def build_public_exports(
@@ -236,6 +237,148 @@ def write_search_formulas_index(pack: dict, public_data_dir: Path) -> int:
     return size
 
 
+def build_search_types_index(
+    catalog: dict, *, source: Path, chemlib: Path | None
+) -> dict:
+    """Build the compact Loogle-style declaration type index.
+
+    Each row is ``[repo, module, kind, name, head, hyps, classes, entry]``.
+    ``name`` is stored relative to its module with a leading ``.`` when the
+    declaration is defined inside that module's namespace; every other field
+    indexes a string table. ``entry`` indexes ``entry_ids`` and is ``-1`` when
+    the defining module belongs to no catalog entry; the client derives the
+    GitHub source URL from the repo descriptor and the module path.
+    """
+    repo_specs: list[dict] = []
+    if chemlib is not None:
+        upstream = catalog.get("upstream_core") or {}
+        repo_specs.append(
+            {
+                "id": "chemlib",
+                "label": "chemlib",
+                "repo_url": upstream.get("repo") or CHEMLIB_REPO_URL,
+                "commit": str(upstream.get("commit_full") or ""),
+                "path": chemlib / "catalog" / "type_index.json.gz",
+            }
+        )
+    repo_specs.append(
+        {
+            "id": "formalchem",
+            "label": "FormalChem",
+            "repo_url": catalog.get("repo") or REPO_URL,
+            "commit": str(catalog.get("source_commit_full") or ""),
+            "path": source / "catalog" / "type_index.json.gz",
+        }
+    )
+
+    module_entries: dict[str, str] = {}
+    for entry in catalog.get("entries") or []:
+        entry_id = entry.get("id")
+        if not isinstance(entry_id, str) or not entry_id:
+            continue
+        for block in entry.get("declarations") or []:
+            module = block.get("module")
+            if isinstance(module, str) and module:
+                module_entries.setdefault(module, entry_id)
+        path = str(entry.get("path") or "")
+        if path.endswith(".lean"):
+            module_entries.setdefault(path[:-5].replace("/", "."), entry_id)
+
+    loaded: list[tuple[dict, list[dict]]] = [
+        (spec, load_type_index(spec["path"], spec["id"])) for spec in repo_specs
+    ]
+    kinds = sorted({row["kind"] for _, rows in loaded for row in rows})
+    modules = sorted({row["module"] for _, rows in loaded for row in rows})
+    consts = sorted(
+        {
+            name
+            for _, rows in loaded
+            for row in rows
+            for name in (
+                ([row["concl_head"]] if row["concl_head"] else [])
+                + row["hyps"]
+                + row["classes"]
+            )
+        }
+    )
+    entry_ids = sorted(
+        {
+            module_entries[row["module"]]
+            for _, rows in loaded
+            for row in rows
+            if row["module"] in module_entries
+        }
+    )
+    kind_idx = {value: i for i, value in enumerate(kinds)}
+    module_idx = {value: i for i, value in enumerate(modules)}
+    const_idx = {value: i for i, value in enumerate(consts)}
+    entry_idx = {value: i for i, value in enumerate(entry_ids)}
+
+    out_rows: list[list] = []
+    for repo_index, (_spec, rows) in enumerate(loaded):
+        for row in sorted(rows, key=lambda item: (item["module"], item["name"])):
+            module = row["module"]
+            name = row["name"]
+            if name.startswith(module + "."):
+                name = "." + name[len(module) + 1 :]
+            head = row["concl_head"]
+            entry_id = module_entries.get(module)
+            out_rows.append(
+                [
+                    repo_index,
+                    module_idx[module],
+                    kind_idx[row["kind"]],
+                    name,
+                    const_idx[head] if head else -1,
+                    [const_idx[item] for item in row["hyps"]],
+                    [const_idx[item] for item in row["classes"]],
+                    entry_idx[entry_id] if entry_id else -1,
+                ]
+            )
+
+    index = {
+        "schema_version": 1,
+        "generated": catalog.get("generated"),
+        "relative_name_prefix": ".",
+        "repos": [
+            {
+                "id": spec["id"],
+                "label": spec["label"],
+                "repo_url": spec["repo_url"],
+                "commit": spec["commit"],
+                "declarations": len(rows),
+            }
+            for spec, rows in loaded
+        ],
+        "kinds": kinds,
+        "modules": modules,
+        "consts": consts,
+        "entry_ids": entry_ids,
+        "rows": out_rows,
+        "counts": {
+            "declarations": len(out_rows),
+            "by_repo": {spec["id"]: len(rows) for spec, rows in loaded},
+        },
+    }
+    validate_search_types_index(index)
+    return index
+
+
+def write_search_types_index(
+    catalog: dict, *, source: Path, chemlib: Path | None, public_data_dir: Path
+) -> int:
+    """Write ``search-types.json`` and return its byte size."""
+    index = build_search_types_index(catalog, source=source, chemlib=chemlib)
+    size = write(public_data_dir / "search-types.json", index)
+    counts = index["counts"]
+    by_repo = " ".join(f"{key}={value}" for key, value in counts["by_repo"].items())
+    print(
+        f"wrote {public_data_dir / 'search-types.json'} ({size / 1024:.1f} KB, "
+        f"declarations={counts['declarations']} {by_repo})"
+    )
+    return size
+
+
 def write_exports(
     catalog: dict, *, source: Path, chemlib: Path | None, out: Path, site: Path, public_data_dir: Path,
     include_papers: bool, research: dict | None, evidence_summary: dict,
@@ -298,6 +441,9 @@ def write_exports(
         catalog, source=source, chemlib=chemlib, public_data_dir=public_data_dir
     )
     write_search_formulas_index(pack, public_data_dir)
+    write_search_types_index(
+        catalog, source=source, chemlib=chemlib, public_data_dir=public_data_dir
+    )
     payload = dict(catalog, companion_repos=summary_export.get("companion_repos", {}))
     if legacy:
         for lang, mapping in statements.items():

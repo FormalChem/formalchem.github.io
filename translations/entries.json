@@ -1636,7 +1636,6 @@
   "CORE-STATMECH-01": "统一的离散与可数正则系综",
   "CORE-STATMECH-02": "正则系综恒等式与热容单位",
   "CORE-STATMECH-03": "纯 CanonicalEnsemble 类型类接口与通用涨落定律",
-  "CORE-STATMECH-04": "由微观能级决定的有限正则响应",
   "CORE-STATMECH-05": "次可加热力学极限",
   "CORE-STRUCT-01": "元素标记的分子图、价态与化学计量守恒",
   "CORE-STRUCT-02": "四面体取向、手性符号与配体轨道对称性",
@@ -1701,5 +1700,32 @@
   "M6-W4-EnsembleBridge": "统一统计力学系综、热导数与化学平衡桥接",
   "M6-W4-MolecularCore": "统一分子图、不饱和度与四面体手性核心",
   "M6-W4-OpenStoichiometryBridge": "开放储库化学计量、Petri 网与幺半群桥接",
-  "M6-W5-FinsetEnsemble": "有限集正则 Boltzmann 系综、Zwanzig/Gibbs-Bogoliubov 界与 kT 构象平均"
+  "M6-W5-FinsetEnsemble": "有限集正则 Boltzmann 系综、Zwanzig/Gibbs-Bogoliubov 界与 kT 构象平均",
+  "Dynamics-FlowClass": {
+    "title": "能量不增的前向动力流"
+  },
+  "Dynamics-PicardPositiveFlow": {
+    "title": "正 Picard 轨道与前向 LaSalle 不变性"
+  },
+  "Dynamics-SobolevWeakPDE": {
+    "title": "全空间弱形式反应扩散"
+  },
+  "QuantumChemistry-MolecularPointGroupL2": {
+    "title": "费米子希尔伯特空间上的分子对称性"
+  },
+  "QuantumChemistry-CoulombSelfAdjointL2": {
+    "title": "三维库仑哈密顿量"
+  },
+  "QuantumChemistry-FreeLaplacianL2": {
+    "title": "欧氏空间上的自由拉普拉斯算子"
+  },
+  "QuantumChemistry-SymmetricCore": {
+    "title": "对称量子可观测量"
+  },
+  "Structure-StructureClass": {
+    "title": "有限分子位点与依赖模型的对称作用"
+  },
+  "Thermodynamics-GibbsConvexHull": {
+    "title": "固定温度与压力下的下 Gibbs 凸包"
+  }
 }

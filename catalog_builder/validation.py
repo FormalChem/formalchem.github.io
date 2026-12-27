@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 import re
 import subprocess
@@ -55,6 +56,157 @@ def _nonempty(value: object) -> bool:
 
 def _valid_caveats(value: object) -> bool:
     return isinstance(value, list) and all(_nonempty(item) for item in value)
+
+
+def load_type_index(path: Path, repo: str) -> list[dict]:
+    """Load and validate ``catalog/type_index.json.gz`` for one repository.
+
+    A missing index is an older fixture and yields no declarations; a present
+    but malformed index fails closed with the offending path and row.
+    """
+    if not path.is_file():
+        return []
+    try:
+        with gzip.open(path, "rt", encoding="utf-8") as stream:
+            doc = json.load(stream, object_pairs_hook=_unique_json_object)
+    except (OSError, EOFError, ValueError, UnicodeDecodeError) as exc:
+        raise RuntimeError(f"Invalid type index {path} ({repo}): {exc}") from exc
+    if not isinstance(doc, dict):
+        raise RuntimeError(f"Invalid type index {path} ({repo}): expected a JSON object")
+    if type(doc.get("schema_version")) is not int or doc["schema_version"] != 1:
+        raise RuntimeError(
+            f"Invalid type index {path} ({repo}): expected schema_version 1"
+        )
+    rows = doc.get("declarations")
+    if not isinstance(rows, list):
+        raise RuntimeError(
+            f"Invalid type index {path} ({repo}): declarations must be a list"
+        )
+    if type(doc.get("declaration_count")) is not int or doc["declaration_count"] != len(rows):
+        raise RuntimeError(
+            f"Invalid type index {path} ({repo}): declaration_count "
+            f"{doc.get('declaration_count')!r} does not match {len(rows)} declarations"
+        )
+    out: list[dict] = []
+    seen: set[str] = set()
+    for index, row in enumerate(rows):
+        where = f"{path} ({repo}) declarations[{index}]"
+        if not isinstance(row, dict):
+            raise RuntimeError(f"Invalid type index {where}: expected an object")
+        name = row.get("name")
+        module = row.get("module")
+        kind = row.get("kind")
+        if not (_nonempty(name) and _nonempty(module) and _nonempty(kind)):
+            raise RuntimeError(
+                f"Invalid type index {where}: name, module and kind must be nonempty strings"
+            )
+        head = row.get("concl_head")
+        if head is not None and not _nonempty(head):
+            raise RuntimeError(
+                f"Invalid type index {where}: concl_head must be a nonempty string or null"
+            )
+        for field in ("hyps", "classes"):
+            value = row.get(field)
+            if value is None:
+                continue
+            if not isinstance(value, list) or not all(_nonempty(item) for item in value):
+                raise RuntimeError(
+                    f"Invalid type index {where}: {field} must be a list of nonempty strings"
+                )
+        if name in seen:
+            raise RuntimeError(
+                f"Invalid type index {where}: duplicate declaration name {name!r}"
+            )
+        seen.add(name)
+        out.append(
+            {
+                "name": name,
+                "module": module,
+                "kind": kind,
+                "concl_head": head,
+                "hyps": list(row.get("hyps") or []),
+                "classes": list(row.get("classes") or []),
+            }
+        )
+    return out
+
+
+def validate_search_types_index(index: dict) -> None:
+    """Fail-closed structural validation of the compact public type index."""
+    if (
+        not isinstance(index, dict)
+        or type(index.get("schema_version")) is not int
+        or index["schema_version"] != 1
+    ):
+        raise RuntimeError("search-types.json: expected schema_version 1")
+    repos = index.get("repos")
+    kinds = index.get("kinds")
+    modules = index.get("modules")
+    consts = index.get("consts")
+    entry_ids = index.get("entry_ids")
+    rows = index.get("rows")
+    if not (
+        isinstance(repos, list)
+        and isinstance(kinds, list)
+        and isinstance(modules, list)
+        and isinstance(consts, list)
+        and isinstance(entry_ids, list)
+        and isinstance(rows, list)
+    ):
+        raise RuntimeError("search-types.json: missing or malformed string tables")
+    if not repos:
+        raise RuntimeError("search-types.json: repos must be nonempty")
+    for repo in repos:
+        if (
+            not isinstance(repo, dict)
+            or not _nonempty(repo.get("id"))
+            or not _nonempty(repo.get("label"))
+            or not _nonempty(repo.get("repo_url"))
+            or not isinstance(repo.get("commit"), str)
+            or type(repo.get("declarations")) is not int
+        ):
+            raise RuntimeError("search-types.json: malformed repo descriptor")
+    if not all(_nonempty(item) for item in [*kinds, *modules, *consts, *entry_ids]):
+        raise RuntimeError("search-types.json: string tables must hold nonempty strings")
+    counts = index.get("counts")
+    if not isinstance(counts, dict) or type(counts.get("declarations")) is not int:
+        raise RuntimeError("search-types.json: missing declaration count")
+    if counts["declarations"] != len(rows):
+        raise RuntimeError(
+            "search-types.json: declaration count does not match row count"
+        )
+    prefix = str(index.get("relative_name_prefix") or ".")
+    order: list[tuple[int, str, str]] = []
+    for row_index, row in enumerate(rows):
+        where = f"search-types.json rows[{row_index}]"
+        if not isinstance(row, list) or len(row) != 8:
+            raise RuntimeError(f"{where}: expected an 8-element row")
+        repo_i, module_i, kind_i, name, head_i, hyps, classes, entry_i = row
+        if not (
+            type(repo_i) is int and 0 <= repo_i < len(repos)
+            and type(module_i) is int and 0 <= module_i < len(modules)
+            and type(kind_i) is int and 0 <= kind_i < len(kinds)
+            and isinstance(name, str) and name
+            and type(head_i) is int and (head_i == -1 or 0 <= head_i < len(consts))
+            and isinstance(hyps, list) and all(type(v) is int and 0 <= v < len(consts) for v in hyps)
+            and isinstance(classes, list) and all(type(v) is int and 0 <= v < len(consts) for v in classes)
+            and type(entry_i) is int and (entry_i == -1 or 0 <= entry_i < len(entry_ids))
+        ):
+            raise RuntimeError(f"{where}: invalid index or field type")
+        module = modules[module_i]
+        full_name = module + name if name.startswith(prefix) else name
+        if not full_name:
+            raise RuntimeError(f"{where}: invalid declaration name {name!r}")
+        order.append((repo_i, module, full_name))
+    if order != sorted(order):
+        raise RuntimeError("search-types.json: rows are not in deterministic sorted order")
+    for repo in repos:
+        repo_i = next(i for i, r in enumerate(repos) if r["id"] == repo["id"])
+        actual = sum(1 for row in rows if row[0] == repo_i)
+        if actual != repo["declarations"]:
+            raise RuntimeError(
+                f"search-types.json: repo {repo['id']!r} count mismatch"
+            )
 
 def verify_payload(
     catalog: dict,
