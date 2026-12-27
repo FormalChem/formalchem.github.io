@@ -218,10 +218,9 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         return res.json()
       }),
-      fetch(withBase("data/research-catalog.json", base)).then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`)
-        return res.json()
-      }),
+      fetch(withBase("data/research-catalog.json", base))
+        .then((res) => (res.ok ? res.json() : { entries: [] }))
+        .catch(() => ({ entries: [] })),
       fetch(withBase("data/open-tasks.json", base)).then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         return res.json()

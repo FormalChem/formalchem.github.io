@@ -2,6 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro"
 import ExpertReviewWorkbench from "../components/ExpertReviewWorkbench"
 import { currentBase } from "../lib/paths"
+import { SITE } from "../lib/site"
+import { formatNumber } from "../lib/format"
 import type { Lang } from "../lib/types"
 import katex from "katex"
 import "../styles/expert-review.css"
@@ -119,8 +121,8 @@ const exampleChecks = zh
   }
   description={
     zh
-      ? "686 个化学专题的数学推导已由计算机逐行核对。您无需懂编程：选熟悉的学科，直接看卡片上的化学公式、符号、前提与已知局限，勾选判断并写意见即可。"
-      : "The derivations of 686 chemistry topics have been machine-checked line by line. No programming needed: pick your field, read the formulas, symbols, assumptions and limitations, tick your judgement and comment."
+      ? `${formatNumber(SITE.stats.entries + 3)} 个化学单元的数学推导已由计算机逐行核对。您无需懂编程：选熟悉的学科，直接看卡片上的化学公式、符号、前提与已知局限，勾选判断并写意见即可。`
+      : `The derivations of ${formatNumber(SITE.stats.entries + 3)} chemistry units have been machine-checked line by line. No programming needed: pick your field, read the formulas, symbols, assumptions and limitations, tick your judgement and comment.`
   }
   activeNav="library"
 >

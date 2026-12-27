@@ -5855,20 +5855,10 @@
       "conditions_en": "For target values 1/2, 1, 3/2, 2 and any ε > 0, two distinct mechanisms have apparent transfer coefficients within ε of the target."
     }
   ],
-  "INFRA-CHEMLIB-DimEq": [
-    {
-      "decl": "dimEq",
-      "kind": "syntax",
-      "label_zh": "量纲指数逐分量相等判定策略",
-      "label_en": "Component-wise dimensional exponent equality tactic",
-      "latex": "d_1 = d_2 \\iff \\forall b \\in \\{\\mathrm{L},\\mathrm{M},\\mathrm{T},\\mathrm{I},\\Theta,\\mathrm{N},\\mathrm{J}\\},\\; d_1(b) = d_2(b)",
-      "conditions_zh": "对七个 SI 基本量纲指数做线性整数环化简，纯机械核验工具",
-      "conditions_en": "Decides equality of 7-component SI dimension exponent vectors via integer ring arithmetic."
-    }
-  ],
+  "INFRA-CHEMLIB-DimEq": [],
   "INFRA-CHEMLIB-Premises": [
     {
-      "decl": "Chemlib.Foundations.Premises.FluidState",
+      "decl": "Chemlib.Foundations.Premises.FluidState.idealPressure_pos",
       "kind": "theorem",
       "label_zh": "理想气体压强为正",
       "label_en": "Positivity of ideal-gas pressure",
@@ -5877,26 +5867,7 @@
       "conditions_en": "Premises: R, T, V > 0"
     }
   ],
-  "INFRA-CHEMLIB-SimpSets": [
-    {
-      "decl": "chemlib_dim",
-      "kind": "command",
-      "label_zh": "量纲化简规则集合（基础设施注册）",
-      "label_en": "Dimensional simplification rule set (infrastructure registration)",
-      "latex": "\\mathrm{dim}(q_1 \\cdot q_2) = \\mathrm{dim}(q_1) + \\mathrm{dim}(q_2),\\quad \\mathrm{dim}(q_1 / q_2) = \\mathrm{dim}(q_1) - \\mathrm{dim}(q_2)",
-      "conditions_zh": "底层量纲代数化简规则表，供各学科模块自动核验量纲一致性使用",
-      "conditions_en": "Infrastructure simp-set used by domain modules for dimensional-algebra simplification."
-    },
-    {
-      "decl": "chemlib_simp",
-      "kind": "command",
-      "label_zh": "化学常量与代数化简规则集合（基础设施注册）",
-      "label_en": "Chemistry constant & algebra simplification rule set",
-      "latex": "\\mathcal{S}_{\\text{chemlib}} \\subseteq \\text{proved equalities}",
-      "conditions_zh": "仅收录已由内核证明的等式，不引入额外公理",
-      "conditions_en": "Collects only kernel-proved equalities; introduces no axioms."
-    }
-  ],
+  "INFRA-CHEMLIB-SimpSets": [],
   "M1-A3": [
     {
       "decl": "Chemlib.Thermodynamics.stoichPotential",
