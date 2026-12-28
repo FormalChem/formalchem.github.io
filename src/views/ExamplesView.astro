@@ -95,11 +95,11 @@ const countTemplate = zh
 <BaseLayout
   lang={lang}
   path={path}
-  title={zh ? "20 学科精选示例 — FormalChem" : "Curated examples — FormalChem"}
+  title={zh ? `${scientificDomains.length} 学科精选示例 — FormalChem` : "Curated examples — FormalChem"}
   description={
     zh
-      ? "每个科学领域一个代表性已证条目：覆盖 FormalChem 与 chemlib 全部 20 个化学与数学基础学科，含真实 Lean 4 陈述与自然语言解释。"
-      : "One representative proved result from each of the 20 scientific domains in FormalChem and chemlib, with real Lean 4 statements and plain-language explanations."
+      ? `每个科学领域一个代表性已证条目：覆盖 FormalChem 与 chemlib 全部 ${scientificDomains.length} 个化学与数学基础学科，含真实 Lean 4 陈述与自然语言解释。`
+      : `One representative proved result from each of the ${scientificDomains.length} scientific domains in FormalChem and chemlib, with real Lean 4 statements and plain-language explanations.`
   }
   activeNav="library"
 >

@@ -92,7 +92,7 @@ const COPY = {
     submitReview: "Submit expert review (GitHub Issue template)",
     expertIssueTitle: "Expert review: {id}",
     expertIssueBody:
-      "## Entry\n\n- ID: `{id}`\n- Title: {title}\n- Domain: `{domain}`\n- Repository: `{repo}`\n- Path: `{path}`\n- Audited commit: `{commit}`\n- Audit registry: {audit}\n\n## Review scope\n\n- [ ] Statement fidelity to the intended chemistry or physics\n- [ ] `ModelAssumptions` boundary and validity regime\n- [ ] Recorded caveats and applicability limits\n\n## Verdict\n\n- Expert verdict: `verified_faithful` / `verified_with_caveats` / `needs_revision`\n- Reviewer and affiliation:\n- Reviewed commit:\n- Notes:\n",
+      "## Entry\n\n- ID: `{id}`\n- Title: {title}\n- Domain: `{domain}`\n- Repository: `{repo}`\n- Path: `{path}`\n- Audited commit: `{commit}`\n- Audit registry: {audit}\n\n## Review scope\n\n- [ ] Statement fidelity to the intended chemistry or physics\n- [ ] Premise-structure boundary and validity regime\n- [ ] Recorded caveats and applicability limits\n\n## Verdict\n\n- Expert verdict: `verified_faithful` / `verified_with_caveats` / `needs_revision`\n- Reviewer and affiliation:\n- Reviewed commit:\n- Notes:\n",
     status: "entries",
     loadingShort: "Loading…",
   },
@@ -144,7 +144,7 @@ const COPY = {
     submitReview: "提交专家复核意见（GitHub Issue 预填模板）",
     expertIssueTitle: "专家复核：{id}",
     expertIssueBody:
-      "## 条目\n\n- ID：`{id}`\n- 标题：{title}\n- 领域：`{domain}`\n- 仓库：`{repo}`\n- 路径：`{path}`\n- 审计 commit：`{commit}`\n- 审计台账：{audit}\n\n## 复核范围\n\n- [ ] 形式化陈述与目标化学/物理含义的一致性\n- [ ] `ModelAssumptions` 边界与适用区间\n- [ ] 已记录的模型前提与适用边界说明\n\n## 结论\n\n- 专家结论：`verified_faithful` / `verified_with_caveats` / `needs_revision`\n- 复核人与单位：\n- 复核 commit：\n- 说明：\n",
+      "## 条目\n\n- ID：`{id}`\n- 标题：{title}\n- 领域：`{domain}`\n- 仓库：`{repo}`\n- 路径：`{path}`\n- 审计 commit：`{commit}`\n- 审计台账：{audit}\n\n## 复核范围\n\n- [ ] 形式化陈述与目标化学/物理含义的一致性\n- [ ] 前提结构边界与适用区间\n- [ ] 已记录的模型前提与适用边界说明\n\n## 结论\n\n- 专家结论：`verified_faithful` / `verified_with_caveats` / `needs_revision`\n- 复核人与单位：\n- 复核 commit：\n- 说明：\n",
     status: "条记录",
     loadingShort: "加载中…",
   },

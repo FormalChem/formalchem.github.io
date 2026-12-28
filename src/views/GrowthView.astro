@@ -226,7 +226,7 @@ function signed(value: number | null): string {
       <div class="kpi">
         <div class="kpi-label">{zh ? "覆盖科学域" : "Scientific domains"}</div>
         <div class="kpi-value">{formatNumber(latest.domains)}</div>
-        <div class="kpi-sub">{zh ? "全部 20 个科学领域均为 live" : "All 20 scientific domains are live"}</div>
+        <div class="kpi-sub">{zh ? `全部 ${latest.domains} 个科学领域均为 live` : `All ${latest.domains} scientific domains are live`}</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">{zh ? "历史快照" : "Historical snapshots"}</div>
