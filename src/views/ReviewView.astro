@@ -46,12 +46,12 @@ const aiPolicyUrl = SITE.community_docs.ai_policy_url
 const expertSteps = zh
   ? [
       "在下方浏览器中选择「人类专家待审队列」，展开条目查看已记录的适用边界说明、审计 schema 与审计 commit。",
-      "对照 Lean 源码与 SEMANTIC_AUDIT.md，核对形式化陈述、ModelAssumptions 边界与物理适用区间是否准确对应原意。",
+      "对照 Lean 源码与 SEMANTIC_AUDIT.md，核对形式化陈述、前提结构边界与物理适用区间是否准确对应原意。",
       "点击「提交专家复核意见（GitHub Issue 预填模板）」记录结论；维护者会在 catalog/expert_review_queue.yaml 中签署并更新状态。",
     ]
   : [
       "Select “Human expert queue” in the browser below and expand an entry to read its recorded caveats, audit schema, and audited commit.",
-      "Check the Lean source and SEMANTIC_AUDIT.md: whether the formal statement, ModelAssumptions boundary, and physical validity regime are faithful.",
+      "Check the Lean source and SEMANTIC_AUDIT.md: whether the formal statement, premise-structure boundary, and physical validity regime are faithful.",
       "Use “Submit expert review (GitHub Issue template)” to record your verdict; maintainers sign off and update catalog/expert_review_queue.yaml.",
     ]
 ---
@@ -97,7 +97,7 @@ const expertSteps = zh
           {zh ? "打开人类专家审稿工作台 →" : "Open the human expert review workbench →"}
         </a>
         <span class="small muted">
-          {zh ? "T0 地基必审 106 · T1 核心全量 317 · T2 旗舰入核 75 · T3 拓展全量 191" : "T0 foundation 106 · T1 core 317 · T2 flagship 75 · T3 domain 191"}
+          {zh ? "T0 地基必审 105 · T1 核心全量 317 · T2 旗舰入核 74 · T3 拓展全量 192" : "T0 foundation 105 · T1 core 317 · T2 flagship 74 · T3 domain 192"}
         </span>
       </div>
     </div>
@@ -216,8 +216,8 @@ const expertSteps = zh
       <h2>{zh ? `检索 ${formatNumber(SITE.stats.entries)} 条审计记录` : `Search all ${formatNumber(SITE.stats.entries)} audit records`}</h2>
       <p>
         {zh
-          ? "按审计结论、来源仓库、22 个学科或关键词筛选；点击条目可展开全部 caveats、审计元信息，并提交专家复核意见。"
-          : "Filter by verdict, source repository, any of the 22 domains, or keywords; expand a row for every caveat, audit metadata, and a prefilled expert-review issue."}
+          ? `按审计结论、来源仓库、${reviewDomains.length} 个学科或关键词筛选；点击条目可展开全部 caveats、审计元信息，并提交专家复核意见。`
+          : `Filter by verdict, source repository, any of the ${reviewDomains.length} domains, or keywords; expand a row for every caveat, audit metadata, and a prefilled expert-review issue.`}
       </p>
     </div>
     <ReviewBrowser client:load lang={lang} base={base} domains={reviewDomains} />

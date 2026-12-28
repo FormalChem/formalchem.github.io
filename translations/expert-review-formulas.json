@@ -1,7 +1,7 @@
 {
   "CORE-ANALYT-01": [
     {
-      "decl": "Chemlib.AnalyticalChemistry.DimensionalAnalytical.molarAbsorbance",
+      "decl": "Chemlib.AnalyticalChemistry.Units.molarAbsorbance",
       "kind": "def",
       "label_zh": "摩尔吸光度：朗伯-比尔定律",
       "label_en": "Molar absorbance (Lambert–Beer law)",
@@ -10,7 +10,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.AnalyticalChemistry.DimensionalAnalytical.retentionTime",
+      "decl": "Chemlib.AnalyticalChemistry.Units.retentionTime",
       "kind": "def",
       "label_zh": "保留时间等于柱长除流速",
       "label_en": "Retention time equals column length divided by velocity",
@@ -19,7 +19,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.AnalyticalChemistry.DimensionalAnalytical.plateHeight",
+      "decl": "Chemlib.AnalyticalChemistry.Units.plateHeight",
       "kind": "def",
       "label_zh": "塔板高度等于柱长除塔板数",
       "label_en": "Plate height equals column length divided by plate number",
@@ -28,7 +28,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.AnalyticalChemistry.DimensionalAnalytical.molarAbsorbance_pos",
+      "decl": "Chemlib.AnalyticalChemistry.Units.molarAbsorbance_pos",
       "kind": "theorem",
       "label_zh": "正参数下吸光度为正",
       "label_en": "Absorbance is positive for positive parameters",
@@ -77,7 +77,7 @@
   ],
   "CORE-BIOCHEM-01": [
     {
-      "decl": "Chemlib.Biochemistry.DimensionalBiochemistry.protonMotiveForce",
+      "decl": "Chemlib.Biochemistry.Units.protonMotiveForce",
       "kind": "def",
       "label_zh": "质子动力势定义式",
       "label_en": "Proton motive force definition",
@@ -86,7 +86,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.Biochemistry.DimensionalBiochemistry.osmoticPressure",
+      "decl": "Chemlib.Biochemistry.Units.osmoticPressure",
       "kind": "def",
       "label_zh": "渗透压公式",
       "label_en": "Osmotic pressure formula",
@@ -95,7 +95,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.Biochemistry.DimensionalBiochemistry.foldingEnergy_si",
+      "decl": "Chemlib.Biochemistry.Units.foldingEnergy_si",
       "kind": "theorem",
       "label_zh": "折叠自由能公式",
       "label_en": "Folding free-energy formula",
@@ -104,7 +104,7 @@
       "conditions_en": "Premises: T > 0"
     },
     {
-      "decl": "Chemlib.Biochemistry.DimensionalBiochemistry.catalyticEfficiency",
+      "decl": "Chemlib.Biochemistry.Units.catalyticEfficiency",
       "kind": "def",
       "label_zh": "催化效率常数",
       "label_en": "Catalytic efficiency constant",
@@ -1154,7 +1154,7 @@
   ],
   "CORE-ENV-01": [
     {
-      "decl": "Chemlib.EnvironmentalAndGeochemistry.DimensionalEnvironmental.darcyFlux_si",
+      "decl": "Chemlib.EnvironmentalAndGeochemistry.Units.darcyFlux_si",
       "kind": "theorem",
       "label_zh": "达西通量",
       "label_en": "Darcy flux",
@@ -1163,7 +1163,7 @@
       "conditions_en": "Premises: K, Δh, L > 0"
     },
     {
-      "decl": "Chemlib.EnvironmentalAndGeochemistry.DimensionalEnvironmental.seepageVelocity",
+      "decl": "Chemlib.EnvironmentalAndGeochemistry.Units.seepageVelocity",
       "kind": "def",
       "label_zh": "渗流速度",
       "label_en": "Seepage velocity",
@@ -1172,7 +1172,7 @@
       "conditions_en": "Premises: θ is porosity"
     },
     {
-      "decl": "Chemlib.EnvironmentalAndGeochemistry.DimensionalEnvironmental.retardedArrivalTime",
+      "decl": "Chemlib.EnvironmentalAndGeochemistry.Units.retardedArrivalTime",
       "kind": "def",
       "label_zh": "阻滞到达时间",
       "label_en": "Retarded arrival time",
@@ -2602,7 +2602,7 @@
   ],
   "CORE-MAT-03": [
     {
-      "decl": "Chemlib.MaterialsAndSolidState.DimensionalMaterials.dulongPetit",
+      "decl": "Chemlib.MaterialsAndSolidState.Units.dulongPetit",
       "kind": "def",
       "label_zh": "杜隆-珀蒂定律",
       "label_en": "Dulong–Petit law",
@@ -2611,7 +2611,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.MaterialsAndSolidState.DimensionalMaterials.latticeEnergy",
+      "decl": "Chemlib.MaterialsAndSolidState.Units.latticeEnergy",
       "kind": "def",
       "label_zh": "晶格能库仑公式",
       "label_en": "Coulomb lattice-energy formula",
@@ -2620,7 +2620,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.MaterialsAndSolidState.DimensionalMaterials.criticalRadius",
+      "decl": "Chemlib.MaterialsAndSolidState.Units.criticalRadius",
       "kind": "def",
       "label_zh": "成核临界半径",
       "label_en": "Critical nucleation radius",
@@ -2629,7 +2629,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.MaterialsAndSolidState.DimensionalMaterials.fermiEnergy_toUnits",
+      "decl": "Chemlib.MaterialsAndSolidState.Units.fermiEnergy_toUnits",
       "kind": "theorem",
       "label_zh": "费米能量公式",
       "label_en": "Fermi energy formula",
@@ -3142,7 +3142,7 @@
   ],
   "CORE-NUCLEAR-01": [
     {
-      "decl": "Chemlib.NuclearAndRadiochemistry.DimensionalNuclear.activity",
+      "decl": "Chemlib.NuclearAndRadiochemistry.Units.activity",
       "kind": "def",
       "label_zh": "放射性活度",
       "label_en": "Radioactive activity",
@@ -3151,7 +3151,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.NuclearAndRadiochemistry.DimensionalNuclear.meanLifetime",
+      "decl": "Chemlib.NuclearAndRadiochemistry.Units.meanLifetime",
       "kind": "def",
       "label_zh": "平均寿命",
       "label_en": "Mean lifetime",
@@ -3160,7 +3160,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.NuclearAndRadiochemistry.DimensionalNuclear.halfLife",
+      "decl": "Chemlib.NuclearAndRadiochemistry.Units.halfLife",
       "kind": "def",
       "label_zh": "放射性半衰期",
       "label_en": "Radioactive half-life",
@@ -3169,7 +3169,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.NuclearAndRadiochemistry.DimensionalNuclear.restEnergy_si",
+      "decl": "Chemlib.NuclearAndRadiochemistry.Units.restEnergy_si",
       "kind": "theorem",
       "label_zh": "质能方程",
       "label_en": "Mass–energy equivalence",
@@ -3218,7 +3218,7 @@
   ],
   "CORE-POLYMER-01": [
     {
-      "decl": "Chemlib.PolymerAndSoftMatter.DimensionalPolymer.springConstant",
+      "decl": "Chemlib.PolymerAndSoftMatter.Units.springConstant",
       "kind": "def",
       "label_zh": "熵弹性弹簧常数",
       "label_en": "Entropic spring constant",
@@ -3227,7 +3227,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.PolymerAndSoftMatter.DimensionalPolymer.osmoticPressure",
+      "decl": "Chemlib.PolymerAndSoftMatter.Units.osmoticPressure",
       "kind": "def",
       "label_zh": "聚合物渗透压",
       "label_en": "Polymer osmotic pressure",
@@ -3236,7 +3236,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.PolymerAndSoftMatter.DimensionalPolymer.capillaryPressure",
+      "decl": "Chemlib.PolymerAndSoftMatter.Units.capillaryPressure",
       "kind": "def",
       "label_zh": "毛细压力公式",
       "label_en": "Capillary pressure formula",
@@ -3245,7 +3245,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.PolymerAndSoftMatter.DimensionalPolymer.springConstant_pos",
+      "decl": "Chemlib.PolymerAndSoftMatter.Units.springConstant_pos",
       "kind": "theorem",
       "label_zh": "正参数下弹簧常数为正",
       "label_en": "Positive spring constant for positive parameters",
@@ -4067,7 +4067,7 @@
   ],
   "CORE-STATMECH-01": [
     {
-      "decl": "Chemlib.StatisticalMechanics.EnsembleCore.boltzmannWeight",
+      "decl": "Chemlib.StatisticalMechanics.Ensemble.boltzmannWeight",
       "kind": "def",
       "label_zh": "Boltzmann 权重",
       "label_en": "Boltzmann weight",
@@ -4076,7 +4076,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.StatisticalMechanics.EnsembleCore.SummableEnsemble.partitionZ",
+      "decl": "Chemlib.StatisticalMechanics.Ensemble.SummableEnsemble.partitionZ",
       "kind": "def",
       "label_zh": "正则配分函数",
       "label_en": "Canonical partition function",
@@ -4085,7 +4085,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.StatisticalMechanics.EnsembleCore.SummableEnsemble.prob",
+      "decl": "Chemlib.StatisticalMechanics.Ensemble.SummableEnsemble.prob",
       "kind": "def",
       "label_zh": "Boltzmann 概率",
       "label_en": "Boltzmann probability",
@@ -4094,7 +4094,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.StatisticalMechanics.EnsembleCore.SummableEnsemble.tsum_prob_eq_one",
+      "decl": "Chemlib.StatisticalMechanics.Ensemble.SummableEnsemble.tsum_prob_eq_one",
       "kind": "theorem",
       "label_zh": "概率归一化",
       "label_en": "Normalization of probabilities",
@@ -4916,7 +4916,7 @@
   ],
   "CORE-SURF-03": [
     {
-      "decl": "Chemlib.SurfaceAndCatalysis.DimensionalCatalysis.turnoverFrequency",
+      "decl": "Chemlib.SurfaceAndCatalysis.Units.turnoverFrequency",
       "kind": "def",
       "label_zh": "转换频率定义",
       "label_en": "Turnover frequency definition",
@@ -4925,7 +4925,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.SurfaceAndCatalysis.DimensionalCatalysis.langmuirExposure",
+      "decl": "Chemlib.SurfaceAndCatalysis.Units.langmuirExposure",
       "kind": "def",
       "label_zh": "朗缪尔吸附暴露量",
       "label_en": "Langmuir adsorption exposure",
@@ -4934,7 +4934,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.SurfaceAndCatalysis.DimensionalCatalysis.surfaceEnergy",
+      "decl": "Chemlib.SurfaceAndCatalysis.Units.surfaceEnergy",
       "kind": "def",
       "label_zh": "表面能等于表面张力乘面积",
       "label_en": "Surface energy equals surface tension times area",
@@ -4943,7 +4943,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.SurfaceAndCatalysis.DimensionalCatalysis.turnoverFrequency_pos",
+      "decl": "Chemlib.SurfaceAndCatalysis.Units.turnoverFrequency_pos",
       "kind": "theorem",
       "label_zh": "正参数下转换频率为正",
       "label_en": "Positive turnover frequency for positive parameters",
@@ -5059,7 +5059,7 @@
   ],
   "CORE-SURF-07": [
     {
-      "decl": "Chemlib.SurfaceAndCatalysis.ThermalDesorptionQuantity.ramp_value",
+      "decl": "Chemlib.SurfaceAndCatalysis.ThermalDesorption.ramp_value",
       "kind": "theorem",
       "label_zh": "线性升温曲线",
       "label_en": "Linear temperature ramp",
@@ -5068,7 +5068,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.SurfaceAndCatalysis.ThermalDesorptionQuantity.polanyiWigner",
+      "decl": "Chemlib.SurfaceAndCatalysis.ThermalDesorption.polanyiWigner",
       "kind": "def",
       "label_zh": "一级 Polanyi–Wigner 脱附速率",
       "label_en": "First-order Polanyi–Wigner desorption rate",
@@ -5077,7 +5077,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.SurfaceAndCatalysis.ThermalDesorptionQuantity.redheadEnergy",
+      "decl": "Chemlib.SurfaceAndCatalysis.ThermalDesorption.redheadEnergy",
       "kind": "def",
       "label_zh": "Redhead 峰温能量估计（经验对数修正 3.64）",
       "label_en": "Redhead peak-temperature energy estimate (empirical log correction 3.64)",
@@ -5086,7 +5086,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.SurfaceAndCatalysis.ThermalDesorptionQuantity.redhead_relative_error",
+      "decl": "Chemlib.SurfaceAndCatalysis.ThermalDesorption.redhead_relative_error",
       "kind": "theorem",
       "label_zh": "Redhead 估计在 E/(RT) 位于 [25,40] 时误差不超过 2%",
       "label_en": "Redhead estimate has relative error at most 2% for E/(RT) in [25,40]",
@@ -5254,11 +5254,38 @@
       "latex": "\\kappa_T = -\\frac{1}{V}\\left(\\frac{\\partial p}{\\partial V}\\right)_T^{-1}",
       "conditions_zh": "T > 0；与 K_T 互为倒数：κ_T·K_T = 1",
       "conditions_en": "T > 0; reciprocal of K_T: κ_T·K_T = 1."
+    },
+    {
+      "decl": "Chemlib.Thermodynamics.EquationOfStateClass.MolarState.zQ_value",
+      "kind": "theorem",
+      "label_zh": "压缩因子",
+      "label_en": "Compressibility factor",
+      "latex": "Z = \\frac{P\\,V}{R\\,T}",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "Chemlib.Thermodynamics.EquationOfStateClass.MolarState.ideal_reading",
+      "kind": "theorem",
+      "label_zh": "理想气体读数关系",
+      "label_en": "Ideal-gas reading relation",
+      "latex": "Z = 1 \\implies P = \\frac{R\\,T}{V}",
+      "conditions_zh": "",
+      "conditions_en": ""
+    },
+    {
+      "decl": "Chemlib.Thermodynamics.EquationOfStateClass.MolarState.pressure_eq_ideal",
+      "kind": "theorem",
+      "label_zh": "压缩因子为一时压强为理想值",
+      "label_en": "Pressure equals ideal value when Z = 1",
+      "latex": "Z = 1 \\implies P = P_{\\mathrm{ideal}}",
+      "conditions_zh": "",
+      "conditions_en": ""
     }
   ],
   "CORE-THERMO-04": [
     {
-      "decl": "Chemlib.Thermodynamics.DimensionalThermodynamics.idealGasPressure",
+      "decl": "Chemlib.Thermodynamics.Units.idealGasPressure",
       "kind": "def",
       "label_zh": "理想气体状态方程",
       "label_en": "Ideal-gas equation of state",
@@ -5267,7 +5294,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.Thermodynamics.DimensionalThermodynamics.gibbsEnergy",
+      "decl": "Chemlib.Thermodynamics.Units.gibbsEnergy",
       "kind": "def",
       "label_zh": "吉布斯自由能定义",
       "label_en": "Gibbs free-energy definition",
@@ -5276,7 +5303,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.Thermodynamics.DimensionalThermodynamics.isothermalWorkScale",
+      "decl": "Chemlib.Thermodynamics.Units.isothermalWorkScale",
       "kind": "def",
       "label_zh": "等温功的标度",
       "label_en": "Isothermal work scale",
@@ -5285,7 +5312,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.Thermodynamics.DimensionalThermodynamics.idealGasPressure_pos",
+      "decl": "Chemlib.Thermodynamics.Units.idealGasPressure_pos",
       "kind": "theorem",
       "label_zh": "正参数下理想气体压力为正",
       "label_en": "Positive ideal-gas pressure for positive parameters",
@@ -5321,35 +5348,6 @@
       "latex": "\\operatorname{CaratheodoryInaccessible}(\\omega,p)\\implies\\operatorname{frobeniusObstruction}(\\omega,p)=0",
       "conditions_zh": "前提：ω 在 p 处 C¹",
       "conditions_en": "Premises: ω is C¹ at p"
-    }
-  ],
-  "CORE-THERMO-06": [
-    {
-      "decl": "Chemlib.Thermodynamics.EquationOfStateQuantity.MolarState.zQ_value",
-      "kind": "theorem",
-      "label_zh": "压缩因子",
-      "label_en": "Compressibility factor",
-      "latex": "Z = \\frac{P\\,V}{R\\,T}",
-      "conditions_zh": "",
-      "conditions_en": ""
-    },
-    {
-      "decl": "Chemlib.Thermodynamics.EquationOfStateQuantity.MolarState.ideal_reading",
-      "kind": "theorem",
-      "label_zh": "理想气体读数关系",
-      "label_en": "Ideal-gas reading relation",
-      "latex": "Z = 1 \\implies P = \\frac{R\\,T}{V}",
-      "conditions_zh": "",
-      "conditions_en": ""
-    },
-    {
-      "decl": "Chemlib.Thermodynamics.EquationOfStateQuantity.MolarState.pressure_eq_ideal",
-      "kind": "theorem",
-      "label_zh": "压缩因子为一时压强为理想值",
-      "label_en": "Pressure equals ideal value when Z = 1",
-      "latex": "Z = 1 \\implies P = P_{\\mathrm{ideal}}",
-      "conditions_zh": "",
-      "conditions_en": ""
     }
   ],
   "CORE-THERMO-07": [
@@ -15205,7 +15203,7 @@
   ],
   "M5-W19-PerturbationSeries": [
     {
-      "decl": "Chemlib.QuantumChemistry.PerturbationSeries.ModelAssumptions.second_order",
+      "decl": "Chemlib.QuantumChemistry.PerturbationSeries.PerturbationModel.second_order",
       "kind": "theorem",
       "label_zh": "二阶微扰能量修正",
       "label_en": "Second-order perturbation energy correction",
@@ -15214,7 +15212,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.QuantumChemistry.PerturbationSeries.ModelAssumptions.eigenpair_iff",
+      "decl": "Chemlib.QuantumChemistry.PerturbationSeries.PerturbationModel.eigenpair_iff",
       "kind": "theorem",
       "label_zh": "非简并微扰特征方程",
       "label_en": "Nondegenerate perturbation eigenpair equations",
@@ -15223,7 +15221,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.QuantumChemistry.PerturbationSeries.ModelAssumptions.series_radius_lower_bound",
+      "decl": "Chemlib.QuantumChemistry.PerturbationSeries.PerturbationModel.series_radius_lower_bound",
       "kind": "theorem",
       "label_zh": "微扰级数收敛半径下界",
       "label_en": "Lower bound on perturbation series radius",
@@ -21793,9 +21791,9 @@
       "conditions_en": ""
     }
   ],
-  "M6-W2-StoichCore": [
+  "M6-W2-Stoich": [
     {
-      "decl": "Chemlib.Kinetics.StoichCore.reversibleMassAction_entropyProduction_nonneg",
+      "decl": "Chemlib.Kinetics.Stoich.reversibleMassAction_entropyProduction_nonneg",
       "kind": "theorem",
       "label_zh": "熵产非负性",
       "label_en": "Nonnegative entropy production",
@@ -21804,7 +21802,7 @@
       "conditions_en": "Premises: x > 0"
     },
     {
-      "decl": "Chemlib.Kinetics.StoichCore.reversibleMassAction_entropyProduction_eq_zero_iff",
+      "decl": "Chemlib.Kinetics.Stoich.reversibleMassAction_entropyProduction_eq_zero_iff",
       "kind": "theorem",
       "label_zh": "零熵产判据",
       "label_en": "Zero entropy production criterion",
@@ -21813,7 +21811,7 @@
       "conditions_en": "Premises: x > 0"
     },
     {
-      "decl": "Chemlib.Kinetics.StoichCore.reversibleMassAction_flux_ratio",
+      "decl": "Chemlib.Kinetics.Stoich.reversibleMassAction_flux_ratio",
       "kind": "theorem",
       "label_zh": "可逆质量作用正逆通量比",
       "label_en": "Forward-to-reverse flux ratio of reversible mass action",
@@ -21965,9 +21963,9 @@
       "conditions_en": ""
     }
   ],
-  "M6-W4-ElectronicStructureCore": [
+  "M6-W4-ElectronicStructure": [
     {
-      "decl": "Chemlib.QuantumChemistry.ElectronicStructureCore.referenceEnergy",
+      "decl": "Chemlib.QuantumChemistry.ElectronicStructure.referenceEnergy",
       "kind": "def",
       "label_zh": "参考态电子能量",
       "label_en": "Reference electronic energy",
@@ -21976,7 +21974,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.QuantumChemistry.ElectronicStructureCore.stationary_iff_zero_block",
+      "decl": "Chemlib.QuantumChemistry.ElectronicStructure.stationary_iff_zero_block",
       "kind": "theorem",
       "label_zh": "轨道驻点等价于 Fock 非对角块为零",
       "label_en": "Orbital stationarity iff occupied-virtual Fock block vanishes",
@@ -21985,7 +21983,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.QuantumChemistry.ElectronicStructureCore.rotation_response",
+      "decl": "Chemlib.QuantumChemistry.ElectronicStructure.rotation_response",
       "kind": "theorem",
       "label_zh": "轨道旋转响应",
       "label_en": "Orbital rotation response",
@@ -21994,7 +21992,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.QuantumChemistry.ElectronicStructureCore.FiniteBasisSystem.orbital_eigenvalue",
+      "decl": "Chemlib.QuantumChemistry.ElectronicStructure.FiniteBasisSystem.orbital_eigenvalue",
       "kind": "theorem",
       "label_zh": "实 Fock 矩阵的本征值在复嵌入下仍有非零本征向量",
       "label_en": "Every real Fock eigenvalue has a nonzero complex eigenvector after complexification",
@@ -22032,9 +22030,9 @@
       "conditions_en": "Premises: R > 0, T > 0"
     }
   ],
-  "M6-W4-MolecularCore": [
+  "M6-W4-Molecular": [
     {
-      "decl": "Chemlib.Structure.MolecularCore.organicBalance",
+      "decl": "Chemlib.Structure.Molecular.organicBalance",
       "kind": "theorem",
       "label_zh": "有机分子元素守恒式",
       "label_en": "Organic molecular element balance",
@@ -22043,7 +22041,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.Structure.MolecularCore.unsaturation",
+      "decl": "Chemlib.Structure.Molecular.unsaturation",
       "kind": "theorem",
       "label_zh": "不饱和度与总键级",
       "label_en": "Degree of unsaturation and total bond order",
@@ -22052,7 +22050,7 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.Structure.MolecularCore.carbonHydrogens",
+      "decl": "Chemlib.Structure.Molecular.carbonHydrogens",
       "kind": "theorem",
       "label_zh": "碳氢数关系",
       "label_en": "Carbon-hydrogen count relation",

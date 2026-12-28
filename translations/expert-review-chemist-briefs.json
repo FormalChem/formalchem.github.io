@@ -10084,68 +10084,6 @@
       "Is the statement of the inaccessibility postulate consistent with the definition of chains of adiabatic reachability?"
     ]
   },
-  "CORE-THERMO-06": {
-    "one_liner_zh": "在一致国际单位制下定义摩尔压缩因子 Z = PV/(RT)，并证明 Z = 1 时压强回到理想气体值。",
-    "one_liner_en": "In coherent SI units the molar compressibility factor Z = PV/(RT) is defined, and Z = 1 is shown to return the ideal-gas pressure.",
-    "symbols": [
-      {
-        "sym": "Z",
-        "zh": "压缩因子",
-        "en": "compressibility factor"
-      },
-      {
-        "sym": "P",
-        "zh": "压强",
-        "en": "pressure"
-      },
-      {
-        "sym": "V",
-        "zh": "摩尔体积",
-        "en": "molar volume"
-      },
-      {
-        "sym": "R",
-        "zh": "摩尔气体常数",
-        "en": "molar gas constant"
-      },
-      {
-        "sym": "T",
-        "zh": "热力学温度",
-        "en": "thermodynamic temperature"
-      },
-      {
-        "sym": "P_{\\mathrm{ideal}}",
-        "zh": "理想气体压强",
-        "en": "ideal-gas pressure"
-      }
-    ],
-    "assumptions_zh": [
-      "温度为正，摩尔体积大于模型排除体积，压强以帕斯卡返回。",
-      "导数定律要求所选状态处存在局部国际单位制导数。"
-    ],
-    "assumptions_en": [
-      "Temperature is positive, molar volume exceeds the model's excluded volume, and pressure is returned in pascals.",
-      "The derivative law requires a local SI derivative at the chosen state."
-    ],
-    "limitations_zh": [
-      "模型是摩尔归一化载体，与粒子尺度系综不同，不描述分子间势。",
-      "排除体积以下的体积无定义，不覆盖高压液相或固相状态方程。"
-    ],
-    "limitations_en": [
-      "The model is a molar-normalization carrier distinct from particle-scale ensembles and contains no intermolecular potential.",
-      "Volumes below the excluded volume are undefined, so high-pressure liquid or solid equations of state are not covered."
-    ],
-    "review_questions_zh": [
-      "压缩因子 Z = PV/(RT) 偏离 1 时反映哪些真实气体效应？",
-      "为何摩尔体积必须大于排除体积才能定义压强？",
-      "Z = 1 时压强回到理想气体压强值，这是定义推出的结果还是真实气体性质？"
-    ],
-    "review_questions_en": [
-      "Which real-gas effects are reflected when the compressibility factor Z = PV/(RT) deviates from 1?",
-      "Why must the molar volume exceed the excluded volume for pressure to be defined?",
-      "Is the pressure returning to the ideal-gas value at Z = 1 a definitional consequence or a real-gas property?"
-    ]
-  },
   "CORE-THERMO-07": {
     "one_liner_zh": "用约化化学势与约化自由能描述等温等压开放非理想溶液，把自由能变化分解为外驱动力与耗散项，并给出局部细致平衡的电化学形式。",
     "one_liner_en": "Reduced chemical potentials and reduced free energy describe an isothermal-isobaric open nonideal solution, splitting the free-energy change into external driving and dissipation, with an electrochemical form of local detailed balance.",
@@ -42177,7 +42115,7 @@
       "If an adsorbate occupies two sites, how should the competitive terms in the coverage formula be modified?"
     ]
   },
-  "M6-W2-StoichCore": {
+  "M6-W2-Stoich": {
     "one_liner_zh": "把有限反应网络写成化学计量矩阵，在理想质量作用动力学下证明封闭等温体系的熵产非负，熵产为零当且仅当每条通道的正逆通量相等，并说明守恒量保持不变。",
     "one_liner_en": "A finite reaction network written via complexes and stoichiometric coefficients obeys ideal mass action; in a closed isothermal system entropy production is nonnegative and vanishes exactly when every channel's forward and reverse fluxes balance, and conserved weights are preserved.",
     "symbols": [
@@ -42480,7 +42418,7 @@
       "The Stark convergence radius is the gap floor divided by eight; why does the analytic branch fail once the field exceeds this value?"
     ]
   },
-  "M6-W4-ElectronicStructureCore": {
+  "M6-W4-ElectronicStructure": {
     "one_liner_zh": "在有限自旋轨道基组中，电子波函数用占据轨道与虚轨道构成，参考态能量由单双电子积分给出，轨道驻点等价于占据与虚轨道之间的福克矩阵块为零。",
     "one_liner_en": "In a finite spin-orbital basis the many-electron wavefunction is built from occupied and virtual orbitals, the reference energy comes from one- and two-electron integrals, and orbital stationarity is equivalent to the occupied-virtual Fock block vanishing.",
     "symbols": [
@@ -42607,7 +42545,7 @@
       "What relation must hold between the Boltzmann constant and the molar gas constant in the per-particle and molar thermal derivative formulas?"
     ]
   },
-  "M6-W4-MolecularCore": {
+  "M6-W4-Molecular": {
     "one_liner_zh": "把有机分子看成带元素标签与键级的有限图，由碳、氢、卤素、氮数目得到不饱和度，总键级与顶点数满足图论恒等式，四面体手性由四个不同取代基的排列决定。",
     "one_liner_en": "Treating an organic molecule as a finite graph with element labels and bond orders, the degree of unsaturation follows from the carbon, hydrogen, halogen and nitrogen counts, total bond order satisfies a graph identity with vertex count and unsaturation, and tetrahedral chirality is fixed by the ordering of four distinct substituents.",
     "symbols": [
