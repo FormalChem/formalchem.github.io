@@ -161,6 +161,7 @@ def _proved_decls_at_commit(repo_src: Path, commit_sha: str) -> dict[str, frozen
 
 
 _YAML_FENCE_RE = re.compile(r"```(?:yaml|yml)\s*\n(.*?)\n```", flags=re.S | re.I)
+_ARCHIVE_YAML_BLOCK_RE = re.compile(r"^```ya?ml[ \t]*\n(.*?)^```[ \t]*$", re.M | re.S)
 _ARCHIVE_BEGIN = "<!-- generated:archive:begin -->"
 _ARCHIVE_END = "<!-- generated:archive:end -->"
 _ARCHIVE_DIGEST_RE = re.compile(r"^[0-9a-f]{64}$")
@@ -214,7 +215,7 @@ def _load_audit_ledger_text(repo_src: Path) -> str:
     actual = {p.name for p in archive_dir.glob("*.md")} if archive_dir.is_dir() else set()
     if actual != listed:
         raise RuntimeError(f"unlisted archive shards: {sorted(actual - listed)}")
-    blocks = _YAML_FENCE_RE.findall(before)
+    blocks = _ARCHIVE_YAML_BLOCK_RE.findall(before)
     if not blocks:
         raise RuntimeError(f"missing baseline record in {path}")
     baseline = "```yaml\n" + blocks[0] + "\n```\n"
