@@ -527,12 +527,12 @@
     "en": "When both the reservoir block and the electron row vanish, the internal columns of the element matrix balance every reaction.",
     "zh": "当储库分块与电子行都为零时，元素矩阵的内部列对每个反应都守恒。"
   },
-  "ChemPaperLib.Meta.isKernelVerified_proved_standard": {
-    "en": "A metadata entry whose proof status is proved and whose axioms are only the standard ones is kernel-verified.",
-    "zh": "证明状态为已证明且只使用标准公理的元数据条目，标记为内核验证通过。"
+  "ChemPaperLib.Meta.isDeclaredNonPending_proved_standard": {
+    "en": "A metadata entry whose proof status is proved and whose axioms are only the standard ones is declared non-pending (a metadata-only flag, not evidence of kernel execution).",
+    "zh": "证明状态为已证明且只使用标准公理的元数据条目，被标记为已声明非待定（仅为元数据标志，不构成内核执行证据）。"
   },
-  "ChemPaperLib.Meta.isKernelVerified_pending_false": {
-    "en": "A metadata entry whose axioms are still pending proof is not kernel-verified.",
-    "zh": "公理仍待证明的元数据条目，不标记为内核验证通过。"
+  "ChemPaperLib.Meta.isDeclaredNonPending_pending_false": {
+    "en": "A metadata entry whose axioms are still pending proof is not declared non-pending.",
+    "zh": "公理仍待证明的元数据条目，不被标记为已声明非待定。"
   }
 }

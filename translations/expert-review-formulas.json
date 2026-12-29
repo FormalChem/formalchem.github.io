@@ -2754,11 +2754,11 @@
       "conditions_en": ""
     },
     {
-      "decl": "Chemlib.Meta.isKernelVerified_proved_standard",
+      "decl": "Chemlib.Meta.isDeclaredNonPending_proved_standard",
       "kind": "theorem",
-      "label_zh": "内核验证通过条件",
-      "label_en": "Kernel-verification criterion",
-      "latex": "\\mathrm{status}(m) = \\mathrm{proved} \\wedge \\mathrm{axioms}(m) = \\mathrm{standardOnly} \\implies \\mathrm{isKernelVerified}(m) = \\mathrm{true}",
+      "label_zh": "已声明非待定条件",
+      "label_en": "Declared non-pending criterion",
+      "latex": "\\mathrm{status}(m) = \\mathrm{proved} \\wedge \\mathrm{axioms}(m) = \\mathrm{standardOnly} \\implies \\mathrm{isDeclaredNonPending}(m) = \\mathrm{true}",
       "conditions_zh": "",
       "conditions_en": ""
     }
