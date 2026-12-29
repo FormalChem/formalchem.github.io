@@ -5175,8 +5175,8 @@
     ]
   },
   "CORE-META-01": {
-    "one_liner_zh": "记录每条化学定理的编号、领域、类型、状态、公理与文献，并按状态与公理标签判定是否已通过证明检查。",
-    "one_liner_en": "Each chemistry theorem carries an identifier, domain, kind, proof status, axiom profile and reference, and a flag decides whether it has passed proof checking from the status and axiom tags.",
+    "one_liner_zh": "记录每条化学定理的编号、领域、类型、状态、公理与文献，并仅按状态与公理标签给出“已声明非待定”的元数据标志（不构成内核检查证据）。",
+    "one_liner_en": "Each chemistry theorem carries an identifier, domain, kind, proof status, axiom profile and reference, and a metadata-only flag marks it as declared non-pending from the status and axiom tags alone (no evidence of kernel checking).",
     "symbols": [
       {
         "sym": "m",
@@ -5203,20 +5203,20 @@
       "All combinations of the finite status and axiom tags are representable."
     ],
     "limitations_zh": [
-      "存在待证公理时，即使状态为已证明也不能标记为已验证。",
+      "存在待证公理时，即使状态为已证明也不能标记为已声明非待定。",
       "元数据不评价结果的物理正确性或适用范围。"
     ],
     "limitations_en": [
-      "With a pending axiom profile the entry cannot be flagged as verified even when the status is proved.",
+      "With a pending axiom profile the entry cannot be flagged as declared non-pending even when the status is proved.",
       "The metadata does not judge physical correctness or scope of applicability."
     ],
     "review_questions_zh": [
-      "为什么仅凭证明状态为已证明还不足以保证证明检查通过？",
+      "为什么仅凭证明状态为已证明还不足以被标记为已声明非待定？",
       "标准公理标签的含义是什么，它与额外公理有何区别？",
       "元数据分类对化学内容的把关起什么作用？"
     ],
     "review_questions_en": [
-      "Why is a proved status alone insufficient to guarantee that proof checking succeeds?",
+      "Why is a proved status alone insufficient for an entry to be flagged as declared non-pending?",
       "What does the standard-axiom tag mean, and how does it differ from an extra axiom?",
       "What role does metadata classification play in quality control of chemistry content?"
     ]

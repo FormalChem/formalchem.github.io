@@ -161,6 +161,66 @@ def _proved_decls_at_commit(repo_src: Path, commit_sha: str) -> dict[str, frozen
 
 
 _YAML_FENCE_RE = re.compile(r"```(?:yaml|yml)\s*\n(.*?)\n```", flags=re.S | re.I)
+_ARCHIVE_BEGIN = "<!-- generated:archive:begin -->"
+_ARCHIVE_END = "<!-- generated:archive:end -->"
+_ARCHIVE_DIGEST_RE = re.compile(r"^[0-9a-f]{64}$")
+
+
+def _load_audit_ledger_text(repo_src: Path) -> str:
+    """Return the full semantic-audit ledger text, resolving verified archive shards.
+
+    Mirrors ``chemlib/scripts/audit.py::load_ledger_text`` 1:1: ``""`` if the ledger
+    file is absent; the raw file if it carries no archive markers; otherwise
+    ``[baseline block] + [shards in sorted name order] + [remaining active blocks]``
+    after fail-closed verification of every manifest row (shard exists under
+    ``docs/audit_archive/``, SHA-256 matches byte-for-byte, no unlisted ``*.md``).
+    """
+    path = repo_src / "docs" / "SEMANTIC_AUDIT.md"
+    if not path.is_file():
+        return ""
+    text = path.read_text(encoding="utf-8")
+    if _ARCHIVE_BEGIN not in text:
+        return text
+    if text.count(_ARCHIVE_BEGIN) != 1 or text.count(_ARCHIVE_END) != 1:
+        raise RuntimeError(f"invalid archive markers in {path}")
+    before, rest = text.split(_ARCHIVE_BEGIN, 1)
+    if _ARCHIVE_END not in rest:
+        raise RuntimeError(f"invalid archive markers in {path}")
+    manifest, _after = rest.split(_ARCHIVE_END, 1)
+    archive_dir = repo_src / "docs" / "audit_archive"
+    archive_root = archive_dir.resolve()
+    rows: list[tuple[str, str]] = []
+    for line in manifest.splitlines():
+        if (
+            not line.startswith("|")
+            or "Shard" in line
+            or line.replace("|", "").replace("-", "").strip() == ""
+        ):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) != 3:
+            continue
+        rel, _count, digest = cells
+        if not _ARCHIVE_DIGEST_RE.fullmatch(digest):
+            raise RuntimeError(f"invalid archive shard digest: {rel}")
+        shard = archive_dir / rel
+        if not shard.is_file() or not shard.resolve().is_relative_to(archive_root):
+            raise RuntimeError(f"missing archive shard: {rel}")
+        data = shard.read_bytes()
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise RuntimeError(f"archive shard SHA-256 mismatch: {rel}")
+        rows.append((rel, data.decode("utf-8")))
+    listed = {rel for rel, _ in rows}
+    actual = {p.name for p in archive_dir.glob("*.md")} if archive_dir.is_dir() else set()
+    if actual != listed:
+        raise RuntimeError(f"unlisted archive shards: {sorted(actual - listed)}")
+    blocks = _YAML_FENCE_RE.findall(before)
+    if not blocks:
+        raise RuntimeError(f"missing baseline record in {path}")
+    baseline = "```yaml\n" + blocks[0] + "\n```\n"
+    active = "\n".join("```yaml\n" + block + "\n```" for block in blocks[1:])
+    shards = "\n".join(data for _, data in sorted(rows))
+    return baseline + shards + ("\n" + active if active else "")
 
 
 def _check_lineage(src: Path) -> None:
@@ -792,7 +852,7 @@ def _parse_semantic_audit_bulleted(
     ):
         return None
 
-    yaml_info = _parse_audit_yaml_records(text, repo_src)
+    yaml_info = _parse_audit_yaml_records(_load_audit_ledger_text(repo_src), repo_src)
     if yaml_info is None:
         return None
 
@@ -870,8 +930,9 @@ def _parse_semantic_audit_single(
         return None
     text = audit_path.read_text(encoding="utf-8")
 
-    if ledger is None and _COMPACT_BASELINE in text:
-        ledger = _parse_audit_yaml_records(text, repo_src)
+    full_text = _load_audit_ledger_text(repo_src)
+    if ledger is None and _COMPACT_BASELINE in full_text:
+        ledger = _parse_audit_yaml_records(full_text, repo_src)
         if ledger is None:
             return None
     if ledger and ledger["compact"]:
@@ -1484,7 +1545,8 @@ def parse_semantic_audit(
     if not is_dual_repo:
         audit_path = src / "docs" / "SEMANTIC_AUDIT.md"
         single_text = audit_path.read_text(encoding="utf-8") if audit_path.is_file() else ""
-        single_yaml = _parse_audit_yaml_records(single_text, src)
+        single_full_text = _load_audit_ledger_text(src)
+        single_yaml = _parse_audit_yaml_records(single_full_text, src)
         if (src / "catalog/lineage.yaml").exists() and not (single_yaml and single_yaml["compact"]):
             _check_lineage(src)
         if not audit_path.is_file():
@@ -1602,7 +1664,7 @@ def parse_semantic_audit(
             + ", ".join(overlap[:10])
         )
 
-    chemlib_text = (chemlib_src / "docs" / "SEMANTIC_AUDIT.md").read_text(encoding="utf-8")
+    chemlib_text = _load_audit_ledger_text(chemlib_src)
     chemlib_yaml = _parse_audit_yaml_records(chemlib_text, chemlib_src)
     if chemlib_yaml is None:
         raise RuntimeError(
@@ -1615,8 +1677,9 @@ def parse_semantic_audit(
                 f"chemlib SEMANTIC_AUDIT active catalog_entry {eid!r} is not in chemlib proved catalog"
             )
 
-    platform_text = (src / "docs" / "SEMANTIC_AUDIT.md").read_text(encoding="utf-8")
-    platform_yaml = _parse_audit_yaml_records(platform_text, src)
+    platform_raw = (src / "docs" / "SEMANTIC_AUDIT.md").read_text(encoding="utf-8")
+    platform_full = _load_audit_ledger_text(src)
+    platform_yaml = _parse_audit_yaml_records(platform_full, src)
     if platform_yaml is None:
         raise RuntimeError(
             f"Invalid or missing YAML audit records in {src / 'docs' / 'SEMANTIC_AUDIT.md'}"
@@ -1625,7 +1688,7 @@ def parse_semantic_audit(
         _check_lineage(src)
     platform_owned_records = _owned_audit_records(
         src,
-        platform_text,
+        platform_raw,
         platform_yaml,
         {"records_total": platform_yaml["records_total"]},
         platform_proved_ids,

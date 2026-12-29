@@ -27,10 +27,15 @@ from .validation import _UniqueKeyLoader, _nonempty, _unique_json_object
 def undisclosed_axioms(core_src: Path, core_root: str) -> int:
     """Axioms in the megatheorem registry that are still waiting to be discharged.
 
-    Fails closed (RuntimeError) if registry.yaml is missing, unreadable, invalid
-    YAML, not a mapping, or lacks a list-typed `megatheorems` field.
+    chemlib v0.34.0 deleted the legacy `Chemlib/Megatheorems/` directory outright; a
+    core checkout with no `Megatheorems/` directory has no pending axioms (returns 0).
+    Otherwise fails closed (RuntimeError) if registry.yaml is missing, unreadable,
+    invalid YAML, not a mapping, or lacks a list-typed `megatheorems` field.
     """
-    registry = core_src / core_root / "Megatheorems" / "registry.yaml"
+    legacy_dir = core_src / core_root / "Megatheorems"
+    if not legacy_dir.exists():
+        return 0
+    registry = legacy_dir / "registry.yaml"
     if not registry.is_file():
         raise RuntimeError(f"Missing required megatheorem registry: {registry}")
     try:
