@@ -200,6 +200,19 @@ def _zh_list(translation: dict, key: str) -> list[str]:
         return []
     return [item.strip() for item in value if isinstance(item, str) and item.strip()]
 
+
+def _checked_caveats_zh(
+    unit_id: str, caveats: list[str], translation: dict
+) -> list[str]:
+    """Return ``caveats_zh`` for ``unit_id``, failing closed on length drift."""
+    caveats_zh = _zh_list(translation, "caveats_zh")
+    if translation and len(caveats_zh) != len(caveats):
+        raise ValueError(
+            f"expert-review-zh.json caveat length mismatch for {unit_id}: "
+            f"len(caveats)={len(caveats)} != len(caveats_zh)={len(caveats_zh)}"
+        )
+    return caveats_zh
+
 _TIER_META: list[dict] = [
     {
         "id": "T0",
@@ -1386,6 +1399,8 @@ def build_expert_review_pack(
             source_url = f"{repo_url}/{kind}/{full_sha}/{path}"
 
         translation = expert_zh.get(entry["id"]) or {}
+        caveats = _merge_caveats(entry)
+        caveats_zh = _checked_caveats_zh(entry["id"], caveats, translation)
         declarations = _extract_unit_declarations(
             source, chemlib, repo, path, repo_url, full_sha
         )
@@ -1416,8 +1431,8 @@ def build_expert_review_pack(
                 "theorems": int(entry.get("theorems") or 0),
                 "depth": entry.get("derivation_depth"),
                 "verdict": verdict,
-                "caveats": _merge_caveats(entry),
-                "caveats_zh": _zh_list(translation, "caveats_zh"),
+                "caveats": caveats,
+                "caveats_zh": caveats_zh,
                 "audited_commit": audit.get("audited_commit"),
                 "primary_theorem": entry.get("primary_theorem"),
                 "declarations": _short_declarations(entry),
@@ -1465,6 +1480,10 @@ def build_expert_review_pack(
                 else []
             )
             translation = expert_zh.get(spec["id"]) or {}
+            infra_caveats = list(spec["caveats"])
+            infra_caveats_zh = _checked_caveats_zh(
+                spec["id"], infra_caveats, translation
+            )
             declarations = _extract_unit_declarations(
                 source, chemlib, "chemlib", spec["path"], chemlib_repo_url, chemlib_full_sha
             )
@@ -1492,8 +1511,8 @@ def build_expert_review_pack(
                     "theorems": spec["theorems"],
                     "depth": None,
                     "verdict": spec["verdict"],
-                    "caveats": list(spec["caveats"]),
-                    "caveats_zh": _zh_list(translation, "caveats_zh"),
+                    "caveats": infra_caveats,
+                    "caveats_zh": infra_caveats_zh,
                     "audited_commit": spec["audited_commit"],
                     "primary_theorem": spec["primary_theorem"],
                     "declarations": list(spec["declarations"]),
