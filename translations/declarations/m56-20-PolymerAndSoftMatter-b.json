@@ -123,25 +123,25 @@
     "en": "In the continuum Rouse polymer dynamics model at positive frequency ω and positive longest stress relaxation time s_R, integrating either the storage kernel or the loss kernel of ω s_R / p² over positive real mode coordinate p yields √ω √s_R · π / (2 √2).",
     "zh": "在连续劳斯聚合物动力学模型中，对正频率 ω 与正最长应力弛豫时间 s_R，将 ω s_R / p² 的储能核或损耗核在正实模态坐标 p 上积分，均得到 √ω √s_R · π / (2 √2)。"
   },
-  "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.modelAssumptions_nonempty": {
-    "en": "The RubberElasticity.ModelAssumptions parameter record for the affine network model of rubber elasticity is inhabited by at least one valid parameter set.",
-    "zh": "橡胶弹性仿射网络模型的 RubberElasticity.ModelAssumptions 参数记录至少存在一组满足全部正性前提的有效实例。"
+  "FormalChem.PolymerAndSoftMatter.RubberElasticity.RubberElasticityModel_nonempty": {
+    "en": "The RubberElasticity.RubberElasticityModel parameter record for the affine network model of rubber elasticity is inhabited by at least one valid parameter set.",
+    "zh": "橡胶弹性仿射网络模型的 RubberElasticity.RubberElasticityModel 参数记录至少存在一组满足全部正性前提的有效实例。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.shearModulus_pos": {
-    "en": "In the affine network model of rubber elasticity under RubberElasticity.ModelAssumptions M, the shear modulus ν k_B T is strictly positive at every strictly positive temperature T.",
-    "zh": "在满足 RubberElasticity.ModelAssumptions 参数 M 的橡胶弹性仿射网络模型中，对任意严格为正的温度 T，剪切模量 ν k_B T 严格为正。"
+    "en": "In the affine network model of rubber elasticity under RubberElasticity.RubberElasticityModel M, the shear modulus ν k_B T is strictly positive at every strictly positive temperature T.",
+    "zh": "在满足 RubberElasticity.RubberElasticityModel 参数 M 的橡胶弹性仿射网络模型中，对任意严格为正的温度 T，剪切模量 ν k_B T 严格为正。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.shearModulus_eq_molar": {
-    "en": "In the affine network model of rubber elasticity under RubberElasticity.ModelAssumptions M, the molecular shear modulus ν k_B T equals the molar shear modulus ρ R T / M_c at every real temperature T.",
-    "zh": "在满足 RubberElasticity.ModelAssumptions 参数 M 的橡胶弹性仿射网络模型中，对任意实温度 T，分子表达的剪切模量 ν k_B T 等于摩尔表达的剪切模量 ρ R T / M_c。"
+    "en": "In the affine network model of rubber elasticity under RubberElasticity.RubberElasticityModel M, the molecular shear modulus ν k_B T equals the molar shear modulus ρ R T / M_c at every real temperature T.",
+    "zh": "在满足 RubberElasticity.RubberElasticityModel 参数 M 的橡胶弹性仿射网络模型中，对任意实温度 T，分子表达的剪切模量 ν k_B T 等于摩尔表达的剪切模量 ρ R T / M_c。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.shearModulus_strictMono_density": {
     "en": "In the affine network model of rubber elasticity with positive k_B and positive temperature T, the shear modulus ν k_B T is strictly increasing in the elastically active strand number density ν.",
     "zh": "在玻尔兹曼常数 k_B 与温度 T 均为正的橡胶弹性仿射网络模型中，剪切模量 ν k_B T 随弹性活性链段数密度 ν 严格递增。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.networkEnergy_eq_neoHookean": {
-    "en": "In the affine network model of rubber elasticity under RubberElasticity.ModelAssumptions M, the ensemble-averaged Helmholtz free energy change per unit reference volume at principal stretches (a, b, c) equals the neo-Hookean energy (G / 2)(a² + b² + c² - 3) with G = ν k_B T.",
-    "zh": "在满足 RubberElasticity.ModelAssumptions 参数 M 的橡胶弹性仿射网络模型中，主伸长比为 (a, b, c) 时单位参考体积的系综平均亥姆霍兹自由能变化等于剪切模量为 G = ν k_B T 的新胡克能量 (G / 2)(a² + b² + c² - 3)。"
+    "en": "In the affine network model of rubber elasticity under RubberElasticity.RubberElasticityModel M, the ensemble-averaged Helmholtz free energy change per unit reference volume at principal stretches (a, b, c) equals the neo-Hookean energy (G / 2)(a² + b² + c² - 3) with G = ν k_B T.",
+    "zh": "在满足 RubberElasticity.RubberElasticityModel 参数 M 的橡胶弹性仿射网络模型中，主伸长比为 (a, b, c) 时单位参考体积的系综平均亥姆霍兹自由能变化等于剪切模量为 G = ν k_B T 的新胡克能量 (G / 2)(a² + b² + c² - 3)。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.neoHookean_nonneg": {
     "en": "In the affine network model of rubber elasticity with positive shear modulus G and positive volume-preserving principal stretches a, b, c satisfying a b c = 1, the neo-Hookean strain energy is nonnegative.",
@@ -152,8 +152,8 @@
     "zh": "在剪切模量 G 为正且正主伸长比满足 a b c = 1 的橡胶弹性仿射网络模型中，新胡克应变能等于 0 当且仅当 a = 1、b = 1 且 c = 1。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.networkEnergy_minimum": {
-    "en": "In the affine network model of rubber elasticity under RubberElasticity.ModelAssumptions M at positive temperature T and positive volume-preserving stretches a b c = 1, the network free energy change is nonnegative and vanishes if and only if a = b = c = 1.",
-    "zh": "在满足 RubberElasticity.ModelAssumptions 参数 M、正温度 T 及体积守恒正伸长比 a b c = 1 的橡胶弹性仿射网络模型中，网络自由能变化非负，且其为零当且仅当 a = b = c = 1。"
+    "en": "In the affine network model of rubber elasticity under RubberElasticity.RubberElasticityModel M at positive temperature T and positive volume-preserving stretches a b c = 1, the network free energy change is nonnegative and vanishes if and only if a = b = c = 1.",
+    "zh": "在满足 RubberElasticity.RubberElasticityModel 参数 M、正温度 T 及体积守恒正伸长比 a b c = 1 的橡胶弹性仿射网络模型中，网络自由能变化非负，且其为零当且仅当 a = b = c = 1。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.RubberElasticity.uniaxial_incompressible": {
     "en": "In the affine network model of rubber elasticity, for any positive axial stretch x, the transverse stretch 1 / √x is strictly positive and satisfies the incompressibility constraint x · (1 / √x)² = 1.",
@@ -399,17 +399,17 @@
     "en": "In the Flory excluded-volume polymer model under FloryExponent.ModelAssumptions M, for every positive chain length N, the ideal-radius energy ratio is strictly less than 1, equal to 1, or strictly greater than 1 if and only if N is strictly less than, equal to, or strictly greater than the crossover length respectively.",
     "zh": "在满足 FloryExponent.ModelAssumptions 参数 M 的弗洛里排除体积聚合物模型中，对任意正链长 N，理想半径能量比严格小于 1、等于 1 或严格大于 1，分别当且仅当 N 严格小于、等于或严格大于交叉长度。"
   },
-  "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.modelAssumptions_nonempty": {
-    "en": "The FloryRehnerSwelling.ModelAssumptions parameter record for the Flory-Rehner network swelling model is inhabited by at least one valid parameter set.",
-    "zh": "弗洛里-雷纳网络溶胀模型的 FloryRehnerSwelling.ModelAssumptions 参数记录至少存在一组满足全部正性前提的有效实例。"
+  "FormalChem.PolymerAndSoftMatter.FloryRehnerSwelling.FloryRehnerModel_nonempty": {
+    "en": "The FloryRehnerSwelling.FloryRehnerModel parameter record for the Flory-Rehner network swelling model is inhabited by at least one valid parameter set.",
+    "zh": "弗洛里-雷纳网络溶胀模型的 FloryRehnerSwelling.FloryRehnerModel 参数记录至少存在一组满足全部正性前提的有效实例。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.coupling_monomer_count": {
     "en": "In the Flory-Rehner network swelling model, for a strand of N monomers each of molar mass M₀, the dimensionless elastic coupling parameter V ρ / (N M₀) equals (V ρ / M₀) / N.",
     "zh": "在弗洛里-雷纳网络溶胀模型中，对于由 N 个摩尔质量为 M₀ 的单体组成的链段，无量纲弹性耦合参数 V ρ / (N M₀) 等于 (V ρ / M₀) / N。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.affine_energy_from_network": {
-    "en": "In the Flory-Rehner network swelling model, for any RubberElasticity.ModelAssumptions M and positive temperature T, normalizing the isotropic affine network energy at stretch (1 + n)^(1/3) by RT / V and subtracting the junction entropy term (a / 2) log(1 + n) reproduces the dimensionless Flory-Rehner elastic energy.",
-    "zh": "在弗洛里-雷纳网络溶胀模型中，对任意 RubberElasticity.ModelAssumptions 参数 M 与正温度 T，将各向同性伸长比 (1 + n)^(1/3) 处的仿射网络能量以 RT / V 无量纲化并减去交联点熵项 (a / 2) log(1 + n)，即得无量纲弗洛里-雷纳弹性能。"
+    "en": "In the Flory-Rehner network swelling model, for any RubberElasticity.RubberElasticityModel M and positive temperature T, normalizing the isotropic affine network energy at stretch (1 + n)^(1/3) by RT / V and subtracting the junction entropy term (a / 2) log(1 + n) reproduces the dimensionless Flory-Rehner elastic energy.",
+    "zh": "在弗洛里-雷纳网络溶胀模型中，对任意 RubberElasticity.RubberElasticityModel 参数 M 与正温度 T，将各向同性伸长比 (1 + n)^(1/3) 处的仿射网络能量以 RT / V 无量纲化并减去交联点熵项 (a / 2) log(1 + n)，即得无量纲弗洛里-雷纳弹性能。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.mixingEnergy_hasDerivAt": {
     "en": "In the Flory-Rehner network swelling model, at every positive dimensionless solvent uptake n, the derivative of the dimensionless mixing free energy with respect to n equals the mixing solvent chemical potential evaluated at polymer volume fraction (1 + n)⁻¹.",
@@ -432,8 +432,8 @@
     "zh": "在干网络体积 D、溶剂摩尔体积 V 与吸收溶剂摩尔数 n₁ 均为正的弗洛里-雷纳网络溶胀模型中，摩尔总自由能对 n₁ 的导数等于 RT 乘以聚合物体积分数 (1 + n₁ V / D)⁻¹ 处的弗洛里-雷纳残差。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.model_pressure_balance": {
-    "en": "In the Flory-Rehner network swelling model under FloryRehnerSwelling.ModelAssumptions M and positive absorbed solvent moles n₁, stationarity of the molar total free energy holds if and only if the mixing osmotic pressure and elastic osmotic pressure sum to 0.",
-    "zh": "在满足 FloryRehnerSwelling.ModelAssumptions 参数 M 且吸收溶剂摩尔数 n₁ 为正的弗洛里-雷纳网络溶胀模型中，摩尔总自由能驻定当且仅当混合渗透压与弹性渗透压之和为零。"
+    "en": "In the Flory-Rehner network swelling model under FloryRehnerSwelling.FloryRehnerModel M and positive absorbed solvent moles n₁, stationarity of the molar total free energy holds if and only if the mixing osmotic pressure and elastic osmotic pressure sum to 0.",
+    "zh": "在满足 FloryRehnerSwelling.FloryRehnerModel 参数 M 且吸收溶剂摩尔数 n₁ 为正的弗洛里-雷纳网络溶胀模型中，摩尔总自由能驻定当且仅当混合渗透压与弹性渗透压之和为零。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.FloryRehnerSwelling.mixingDensity_from_chains": {
     "en": "In the Flory-Rehner network swelling model, subtracting the free-chain translational entropy term (x / N) log x from the Flory-Huggins mixing free energy for any chain length N yields the network mixing free energy density independent of N.",

@@ -171,7 +171,7 @@
     "en": "Whenever the Irving-Williams model assumptions hold—positive contracting radii, positive attraction, stronger-than-water ligand, positive Jahn-Teller term, and both Ni-Cu and Cu-Zn margins—the full Irving-Williams stability ordering follows.",
     "zh": "只要 Irving-Williams 模型假设（正收缩半径、正静电吸引、强于水的配体、正 Jahn-Teller 项以及 Ni-Cu 与 Cu-Zn 裕度）成立，即可推出完整的 Irving-Williams 稳定度序列。"
   },
-  "ChemPaperLib.OrganicAndInorganic.IrvingWilliamsSeries.modelAssumptions_satisfiable": {
+  "FormalChem.OrganicAndInorganic.IrvingWilliamsSeries.IrvingWilliamsModel_satisfiable": {
     "en": "There exists an explicit parameter assignment satisfying all assumptions of the Irving-Williams octahedral exchange model.",
     "zh": "存在显式参数赋值满足 Irving-Williams 八面体配体交换模型的全部假设。"
   },

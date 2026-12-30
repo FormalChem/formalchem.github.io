@@ -124,12 +124,12 @@
     "zh": "在经典 Kubo 线性响应模型中，对任意幅值 a 与严格正衰减速率 g，将 Debye 损耗除以 ω 后在 (0, +∞) 上积分再乘以 2 / π，恰好恢复零频磁化率。"
   },
   "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.ou_mobility": {
-    "en": "In the classical Kubo linear-response model coupled to BrownianLangevin.ModelAssumptions p, the frequency-dependent mobility at frequency ω equals 1 / (p.m · (p.γ − i·ω)).",
-    "zh": "在结合 BrownianLangevin.ModelAssumptions 参数记录 p 的经典 Kubo 线性响应模型中，频率 ω 处的复迁移率等于 1 / (p.m · (p.γ − i·ω))。"
+    "en": "In the classical Kubo linear-response model coupled to BrownianLangevin.BrownianLangevinSystem p, the frequency-dependent mobility at frequency ω equals 1 / (p.m · (p.γ − i·ω)).",
+    "zh": "在结合 BrownianLangevin.BrownianLangevinSystem 参数记录 p 的经典 Kubo 线性响应模型中，频率 ω 处的复迁移率等于 1 / (p.m · (p.γ − i·ω))。"
   },
   "ChemPaperLib.StatisticalMechanics.KuboLinearResponse.einstein_kubo": {
-    "en": "In the classical Kubo linear-response model coupled to BrownianLangevin.ModelAssumptions p, the zero-frequency mobility equals β times the Brownian diffusivity, and both equal 1 / (p.m · p.γ).",
-    "zh": "在结合 BrownianLangevin.ModelAssumptions 参数记录 p 的经典 Kubo 线性响应模型中，零频迁移率等于逆温度 β 乘以 Brownian 扩散系数，且两者均等于 1 / (p.m · p.γ)。"
+    "en": "In the classical Kubo linear-response model coupled to BrownianLangevin.BrownianLangevinSystem p, the zero-frequency mobility equals β times the Brownian diffusivity, and both equal 1 / (p.m · p.γ).",
+    "zh": "在结合 BrownianLangevin.BrownianLangevinSystem 参数记录 p 的经典 Kubo 线性响应模型中，零频迁移率等于逆温度 β 乘以 Brownian 扩散系数，且两者均等于 1 / (p.m · p.γ)。"
   },
   "ChemPaperLib.StatisticalMechanics.FokkerPlanck.current_derivative": {
     "en": "In the one-dimensional Fokker-Planck diffusion model, if A·p and the derivative of B·p are differentiable at x, then the probability current has spatial derivative equal to minus the forward operator applied to p at x.",
@@ -412,8 +412,8 @@
     "zh": "在硬球 Percus-Yevick 流体模型中，若 σ 严格为正、η 严格小于 1、ρ·particleVolume(σ) = η、总关联函数可积且 g 与 Percus-Yevick 直接关联满足 Ornstein-Zernike 关系，则零波矢结构因子实部的倒数等于 (1 + 2η)² / (1 − η)⁴。"
   },
   "ChemPaperLib.StatisticalMechanics.HardSphereFluid.py_thermodynamic_compressibility": {
-    "en": "In the hard-sphere Percus-Yevick fluid model under StructureFactor.ModelAssumptions M, for strictly positive σ, η strictly less than 1, packing relation M.ρ·particleVolume(σ) = η, and the Ornstein-Zernike relation with the Percus-Yevick direct correlation, the inverse dimensionless isothermal compressibility 1 / (M.ρ·M.kB·M.T·M.κ) equals λ₁(η).",
-    "zh": "在满足 StructureFactor.ModelAssumptions 记录 M 的硬球 Percus-Yevick 流体模型中，对严格正 σ、严格小于 1 的 η、堆积关系 M.ρ·particleVolume(σ) = η 以及与 Percus-Yevick 直接关联的 Ornstein-Zernike 关系，无量纲等温压缩率的倒数 1 / (M.ρ·M.kB·M.T·M.κ) 等于 λ₁(η)。"
+    "en": "In the hard-sphere Percus-Yevick fluid model under StructureFactor.StructureFactorModel M, for strictly positive σ, η strictly less than 1, packing relation M.ρ·particleVolume(σ) = η, and the Ornstein-Zernike relation with the Percus-Yevick direct correlation, the inverse dimensionless isothermal compressibility 1 / (M.ρ·M.kB·M.T·M.κ) equals λ₁(η).",
+    "zh": "在满足 StructureFactor.StructureFactorModel 记录 M 的硬球 Percus-Yevick 流体模型中，对严格正 σ、严格小于 1 的 η、堆积关系 M.ρ·particleVolume(σ) = η 以及与 Percus-Yevick 直接关联的 Ornstein-Zernike 关系，无量纲等温压缩率的倒数 1 / (M.ρ·M.kB·M.T·M.κ) 等于 λ₁(η)。"
   },
   "ChemPaperLib.StatisticalMechanics.HardSphereFluid.py_virial_eos": {
     "en": "In the hard-sphere Percus-Yevick fluid model, for every packing fraction η strictly less than 1, the virial-route compressibility factor pyVirial(η) equals (1 + 2η + 3η²) / (1 − η)².",

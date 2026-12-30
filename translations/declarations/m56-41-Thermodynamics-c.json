@@ -284,8 +284,8 @@
     "zh": "在单热浴闭系最大功 Process 模型中，当温度 T 严格高于环境温度 T₀ 的热源在定容下以 ΔU = −Q、ΔS = −Q/T 提供严格正热量 Q 时，Carnot 功 Q (1 − T₀/T) 严格为正且是所有允许过程有用功中可达到的最大值。"
   },
   "ChemPaperLib.Thermodynamics.MaximumWork.carnot_heat_exergy": {
-    "en": "In the Keenan availability model coupled to a FirstLawCycle.ModelAssumptions two-reservoir Carnot cycle C absorbing strictly positive hot heat, the hot-reservoir availability drop equals hot heat times Carnot efficiency, the cycle's work output never exceeds this availability drop, and equality holds if and only if the cycle's entropy production is zero.",
-    "zh": "在结合 FirstLawCycle.ModelAssumptions 双热源 Carnot 循环 C（吸热严格为正）的 Keenan 可用能模型中，高温热源可用能降等于吸热量乘以 Carnot 效率，循环输出功不超过该可用能降，且取等当且仅当循环熵产生为零。"
+    "en": "In the Keenan availability model coupled to a FirstLawCycle.CyclicProcessLaw two-reservoir Carnot cycle C absorbing strictly positive hot heat, the hot-reservoir availability drop equals hot heat times Carnot efficiency, the cycle's work output never exceeds this availability drop, and equality holds if and only if the cycle's entropy production is zero.",
+    "zh": "在结合 FirstLawCycle.CyclicProcessLaw 双热源 Carnot 循环 C（吸热严格为正）的 Keenan 可用能模型中，高温热源可用能降等于吸热量乘以 Carnot 效率，循环输出功不超过该可用能降，且取等当且仅当循环熵产生为零。"
   },
   "ChemPaperLib.Thermodynamics.MaximumWork.rigid_ideal_gas_exergy_nonneg": {
     "en": "In the Keenan availability model for a unit-heat-capacity rigid ideal gas in a unit-temperature, unit-pressure environment, the exergy relative to the unit-temperature dead state is nonnegative for every strictly positive gas temperature T.",

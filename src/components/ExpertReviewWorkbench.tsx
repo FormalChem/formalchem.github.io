@@ -693,7 +693,6 @@ function statusOf(record: ReviewRecord | undefined): "unreviewed" | "draft" | Ex
 
 const DOMAIN_ZH_FALLBACK: Record<string, string> = {
   Bridges: "跨域桥接",
-  Megatheorems: "大定理",
 }
 
 function translateReason(reason: string, lang: Lang): string {

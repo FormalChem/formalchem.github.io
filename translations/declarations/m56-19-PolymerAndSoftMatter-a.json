@@ -120,20 +120,20 @@
     "zh": "在正键长 b 的离散自由连接链回转半径模型中，回转半径平方路径均值与均方端到端距离之比在键数 N 趋于无穷时收敛到 1/6。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.PersistenceLength.discrete_tangent_correlation": {
-    "en": "For a discrete wormlike-chain persistence-length ModelAssumptions record over a nonempty finite azimuth set with step cosine α, the expected tangent projection across Nat.dist i j bonds from any state q equals α^(Nat.dist i j).",
-    "zh": "对定义在非空有限方位角集上、单步夹角余弦为 α 的离散蠕虫状链持续长度 ModelAssumptions 记录，从任意状态 q 出发相隔 Nat.dist i j 个键的期望切向投影等于 α^(Nat.dist i j)。"
+    "en": "For a discrete wormlike-chain persistence-length PersistenceLengthModel record over a nonempty finite azimuth set with step cosine α, the expected tangent projection across Nat.dist i j bonds from any state q equals α^(Nat.dist i j).",
+    "zh": "对定义在非空有限方位角集上、单步夹角余弦为 α 的离散蠕虫状链持续长度 PersistenceLengthModel 记录，从任意状态 q 出发相隔 Nat.dist i j 个键的期望切向投影等于 α^(Nat.dist i j)。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.PersistenceLength.uniform_mesh_correlation": {
-    "en": "For a discrete wormlike-chain persistence-length ModelAssumptions record with positive step count n and exponential mesh cosine exp(−(L/n)/p), the expected tangent projection after n steps from any state q equals exp(−L/p).",
-    "zh": "对正步数 n 且采用指数网格余弦 exp(−(L/n)/p) 的离散蠕虫状链持续长度 ModelAssumptions 记录，从任意状态 q 出发经过 n 步后的期望切向投影等于 exp(−L/p)。"
+    "en": "For a discrete wormlike-chain persistence-length PersistenceLengthModel record with positive step count n and exponential mesh cosine exp(−(L/n)/p), the expected tangent projection after n steps from any state q equals exp(−L/p).",
+    "zh": "对正步数 n 且采用指数网格余弦 exp(−(L/n)/p) 的离散蠕虫状链持续长度 PersistenceLengthModel 记录，从任意状态 q 出发经过 n 步后的期望切向投影等于 exp(−L/p)。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.PersistenceLength.discrete_continuum_limit": {
     "en": "In the wormlike-chain persistence-length model, for any nonnegative contour separation s ≥ 0 and persistence length p, the discrete mesh correlation exp(−b/p)^(⌊s/b⌋) converges to exp(−s/p) as the bond length b approaches 0 from above.",
     "zh": "在蠕虫状链持续长度模型中，对任意非负轮廓间距 s ≥ 0 与持续长度 p，当键长 b 从上方趋于 0 时，离散网格关联 exp(−b/p)^(⌊s/b⌋) 收敛到 exp(−s/p)。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.PersistenceLength.chain_continuum_limit": {
-    "en": "Along any filter where bond lengths b_i approach 0 from above and each index carries a discrete wormlike-chain ModelAssumptions record with cosine exp(−b_i/p), the expected tangent projection over ⌊s/b_i⌋ steps converges to exp(−s/p) for any nonnegative s ≥ 0.",
-    "zh": "沿任意使键长 b_i 从上方趋于 0 的滤子，若每个指标配备余弦为 exp(−b_i/p) 的离散蠕虫状链 ModelAssumptions 记录，则对任意非负 s ≥ 0，跨越 ⌊s/b_i⌋ 步的期望切向投影收敛到 exp(−s/p)。"
+    "en": "Along any filter where bond lengths b_i approach 0 from above and each index carries a discrete wormlike-chain PersistenceLengthModel record with cosine exp(−b_i/p), the expected tangent projection over ⌊s/b_i⌋ steps converges to exp(−s/p) for any nonnegative s ≥ 0.",
+    "zh": "沿任意使键长 b_i 从上方趋于 0 的滤子，若每个指标配备余弦为 exp(−b_i/p) 的离散蠕虫状链 PersistenceLengthModel 记录，则对任意非负 s ≥ 0，跨越 ⌊s/b_i⌋ 步的期望切向投影收敛到 exp(−s/p)。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.PersistenceLength.linear_calibration_limit": {
     "en": "In the wormlike-chain persistence-length model, for any contour length L and persistence length p, the first-order calibrated uniform-mesh correlation (1 − (L/n)/p)^n converges to exp(−L/p) as n tends to infinity.",
@@ -187,9 +187,9 @@
     "en": "In the Kratky–Porod wormlike-chain model, for any positive persistence length p, the ratio of meanSquare(2Np, p) to the freely jointed chain mean-square endpoint length of N Kuhn segments of length 2p converges to 1 as N tends to infinity.",
     "zh": "在 Kratky–Porod 蠕虫状链模型中，对任意正持续长度 p，轮廓长度为 2Np 时的均方端到端距离与 N 个长度为 2p 的 Kuhn 链段自由连接链均方端到端距离之比在 N 趋于无穷时收敛到 1。"
   },
-  "ChemPaperLib.PolymerAndSoftMatter.PersistenceLength.modelAssumptions_nonempty": {
-    "en": "There exists at least one valid discrete wormlike-chain persistence-length ModelAssumptions record over ℝ with trivial azimuth type Unit and step cosine 1/2.",
-    "zh": "在 ℝ 上以平凡方位角类型 Unit 与单步余弦 1/2 构造的离散蠕虫状链持续长度 ModelAssumptions 记录至少存在一个。"
+  "FormalChem.PolymerAndSoftMatter.PersistenceLength.PersistenceLengthModel_nonempty": {
+    "en": "There exists at least one valid discrete wormlike-chain persistence-length PersistenceLengthModel record over ℝ with trivial azimuth type Unit and step cosine 1/2.",
+    "zh": "在 ℝ 上以平凡方位角类型 Unit 与单步余弦 1/2 构造的离散蠕虫状链持续长度 PersistenceLengthModel 记录至少存在一个。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.overlapVolume_eq_disk_integral": {
     "en": "In the Asakura–Oosawa depletion interaction model, for exclusion sphere radius a and center-to-center distance r ≤ 2a, the overlap volume equals twice the disk integral of π(a² − z²) from z = r/2 to a.",
@@ -208,8 +208,8 @@
     "zh": "在 Asakura–Oosawa 排空相互作用模型中，只要中心距满足 r ≥ 2a，排空球重叠体积即等于 0。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.pressure_eq_number_density": {
-    "en": "In the Asakura–Oosawa depletion interaction model under an OsmoticVirial.ModelAssumptions record m, the ideal depletant osmotic pressure at Avogadro constant N_A and number density n equals n · (m.R / N_A) · m.T.",
-    "zh": "在 OsmoticVirial.ModelAssumptions 记录 m 下的 Asakura–Oosawa 排空相互作用模型中，阿伏伽德罗常数为 N_A、数密度为 n 时的理想排空剂渗透压等于 n · (m.R / N_A) · m.T。"
+    "en": "In the Asakura–Oosawa depletion interaction model under an OsmoticVirial.OsmoticVirialModel record m, the ideal depletant osmotic pressure at Avogadro constant N_A and number density n equals n · (m.R / N_A) · m.T.",
+    "zh": "在 OsmoticVirial.OsmoticVirialModel 记录 m 下的 Asakura–Oosawa 排空相互作用模型中，阿伏伽德罗常数为 N_A、数密度为 n 时的理想排空剂渗透压等于 n · (m.R / N_A) · m.T。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.potential_neg": {
     "en": "In the Asakura–Oosawa depletion interaction model, for positive osmotic pressure p, positive colloid radius R, and separation r in the half-open interval [2R, 2(R + σ)), the depletion potential is strictly negative.",
@@ -236,28 +236,28 @@
     "zh": "在 Asakura–Oosawa 排空相互作用模型中，对正渗透压 p 与正胶体半径 R，排空势能在闭区间 [2R, 2(R + σ)] 上关于中心距严格递增。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.depth_strictMono_concentration": {
-    "en": "Under an OsmoticVirial.ModelAssumptions record m, for positive N_A, positive colloid radius R, and separation r in [2R, 2(R + σ)), the Asakura–Oosawa depletion well depth is strictly increasing in depletant number density n.",
-    "zh": "在 OsmoticVirial.ModelAssumptions 记录 m 下，对正的 N_A、正胶体半径 R 与 [2R, 2(R + σ)) 内的中心距 r，Asakura–Oosawa 排空势阱深度关于排空剂数密度 n 严格递增。"
+    "en": "Under an OsmoticVirial.OsmoticVirialModel record m, for positive N_A, positive colloid radius R, and separation r in [2R, 2(R + σ)), the Asakura–Oosawa depletion well depth is strictly increasing in depletant number density n.",
+    "zh": "在 OsmoticVirial.OsmoticVirialModel 记录 m 下，对正的 N_A、正胶体半径 R 与 [2R, 2(R + σ)) 内的中心距 r，Asakura–Oosawa 排空势阱深度关于排空剂数密度 n 严格递增。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.potential_strictAnti_concentration": {
-    "en": "Under an OsmoticVirial.ModelAssumptions record m, for positive N_A, positive colloid radius R, and separation r in [2R, 2(R + σ)), the Asakura–Oosawa depletion potential is strictly decreasing in depletant number density n.",
-    "zh": "在 OsmoticVirial.ModelAssumptions 记录 m 下，对正的 N_A、正胶体半径 R 与 [2R, 2(R + σ)) 内的中心距 r，Asakura–Oosawa 排空势能关于排空剂数密度 n 严格递减。"
+    "en": "Under an OsmoticVirial.OsmoticVirialModel record m, for positive N_A, positive colloid radius R, and separation r in [2R, 2(R + σ)), the Asakura–Oosawa depletion potential is strictly decreasing in depletant number density n.",
+    "zh": "在 OsmoticVirial.OsmoticVirialModel 记录 m 下，对正的 N_A、正胶体半径 R 与 [2R, 2(R + σ)) 内的中心距 r，Asakura–Oosawa 排空势能关于排空剂数密度 n 严格递减。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.depth_linear_concentration": {
-    "en": "Under an OsmoticVirial.ModelAssumptions record m, the Asakura–Oosawa depletion well depth scales linearly with depletant number density n as n times the unit-density depth.",
-    "zh": "在 OsmoticVirial.ModelAssumptions 记录 m 下，Asakura–Oosawa 排空势阱深度与排空剂数密度 n 成线性关系，等于 n 乘以单位数密度下的势阱深度。"
+    "en": "Under an OsmoticVirial.OsmoticVirialModel record m, the Asakura–Oosawa depletion well depth scales linearly with depletant number density n as n times the unit-density depth.",
+    "zh": "在 OsmoticVirial.OsmoticVirialModel 记录 m 下，Asakura–Oosawa 排空势阱深度与排空剂数密度 n 成线性关系，等于 n 乘以单位数密度下的势阱深度。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.attraction_range": {
     "en": "In the Asakura–Oosawa depletion interaction model, for positive osmotic pressure p and positive colloid radius R, the set of nonnegative surface gaps h where the depletion potential is nonzero equals the half-open interval [0, 2σ).",
     "zh": "在 Asakura–Oosawa 排空相互作用模型中，对正渗透压 p 与正胶体半径 R，使排空势能非零的非负表面间隙 h 的集合恰好等于半开区间 [0, 2σ)。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.ideal_attraction_range": {
-    "en": "Under an OsmoticVirial.ModelAssumptions record m with positive N_A, positive depletant number density n, and positive colloid radius R, the set of nonnegative surface gaps with nonzero Asakura–Oosawa depletion potential equals [0, 2σ).",
-    "zh": "在 OsmoticVirial.ModelAssumptions 记录 m 下，若 N_A、排空剂数密度 n 与胶体半径 R 均为正，则使 Asakura–Oosawa 排空势能非零的非负表面间隙集合等于 [0, 2σ)。"
+    "en": "Under an OsmoticVirial.OsmoticVirialModel record m with positive N_A, positive depletant number density n, and positive colloid radius R, the set of nonnegative surface gaps with nonzero Asakura–Oosawa depletion potential equals [0, 2σ).",
+    "zh": "在 OsmoticVirial.OsmoticVirialModel 记录 m 下，若 N_A、排空剂数密度 n 与胶体半径 R 均为正，则使 Asakura–Oosawa 排空势能非零的非负表面间隙集合等于 [0, 2σ)。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.range_from_diffusion": {
-    "en": "Under a StokesEinstein.ModelAssumptions record s with positive pressure p and positive colloid radius R, setting the Asakura–Oosawa depletant exclusion radius to s.a equates the nonzero attraction gap range to [0, 2 R_H), where R_H is the Einstein radius recovered from the Stokes–Einstein diffusion coefficient.",
-    "zh": "在 StokesEinstein.ModelAssumptions 记录 s 下，对正渗透压 p 与正胶体半径 R，将 Asakura–Oosawa 排空剂排空半径取为 s.a 时，非零排空吸引力的表面间隙范围等于 [0, 2 R_H)，其中 R_H 是由 Stokes–Einstein 扩散系数反推的爱因斯坦流体力学半径。"
+    "en": "Under a StokesEinstein.StokesEinsteinModel record s with positive pressure p and positive colloid radius R, setting the Asakura–Oosawa depletant exclusion radius to s.a equates the nonzero attraction gap range to [0, 2 R_H), where R_H is the Einstein radius recovered from the Stokes–Einstein diffusion coefficient.",
+    "zh": "在 StokesEinstein.StokesEinsteinModel 记录 s 下，对正渗透压 p 与正胶体半径 R，将 Asakura–Oosawa 排空剂排空半径取为 s.a 时，非零排空吸引力的表面间隙范围等于 [0, 2 R_H)，其中 R_H 是由 Stokes–Einstein 扩散系数反推的爱因斯坦流体力学半径。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.DepletionInteraction.contact_depth": {
     "en": "In the Asakura–Oosawa depletion interaction model, for any pressure p, colloid radius R, and nonnegative depletant radius σ ≥ 0, the depletion well depth at contact r = 2R equals 2pπσ²(R + 2σ/3).",

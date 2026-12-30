@@ -240,52 +240,52 @@
     "zh": "在中心对称分子的 Placzek 拉曼散射模型中，若极化率 α(g, u) 关于奇宇称坐标 u 为偶函数而偶极矩 μ(g, u) 关于 u 为奇函数，则沿 u 方向的平衡极化率导数与相邻拉曼矩阵元均为零，且沿偶宇称坐标 g 方向的平衡偶极矩导数亦为零（互斥规则）。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.population_geometric": {
-    "en": "Under the thermal RamanScattering.ModelAssumptions M, the thermal vibrational population of level v at temperature T equals the geometric distribution (1 − thermalFactor(M, T)) times thermalFactor(M, T) raised to the power v.",
-    "zh": "在热平衡拉曼散射 ModelAssumptions M 下，温度 T 时第 v 振动能级的热布居数等于几何分布 (1 − thermalFactor(M, T)) 乘以 thermalFactor(M, T) 的 v 次幂。"
+    "en": "Under the thermal RamanScattering.RamanScatteringModel M, the thermal vibrational population of level v at temperature T equals the geometric distribution (1 − thermalFactor(M, T)) times thermalFactor(M, T) raised to the power v.",
+    "zh": "在热平衡拉曼散射 RamanScatteringModel M 下，温度 T 时第 v 振动能级的热布居数等于几何分布 (1 − thermalFactor(M, T)) 乘以 thermalFactor(M, T) 的 v 次幂。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.population_normalized": {
-    "en": "Under the thermal RamanScattering.ModelAssumptions M at any strictly positive temperature T, the infinite series of thermal vibrational populations over all levels v sums to 1.",
-    "zh": "在热平衡拉曼散射 ModelAssumptions M 与任意严格为正的温度 T 下，对所有振动能级 v 的热布居数求无穷级数和等于 1。"
+    "en": "Under the thermal RamanScattering.RamanScatteringModel M at any strictly positive temperature T, the infinite series of thermal vibrational populations over all levels v sums to 1.",
+    "zh": "在热平衡拉曼散射 RamanScatteringModel M 与任意严格为正的温度 T 下，对所有振动能级 v 的热布居数求无穷级数和等于 1。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.adjacent_population_ratio": {
-    "en": "Under the thermal RamanScattering.ModelAssumptions M at any strictly positive temperature T, the population ratio between adjacent vibrational levels v + 1 and v equals the Boltzmann factor exp(−ℏω / (k_B T)).",
-    "zh": "在热平衡拉曼散射 ModelAssumptions M 与任意严格为正的温度 T 下，相邻振动能级 v + 1 与 v 的布居数之比等于 Boltzmann 因子 exp(−ℏω / (k_B T))。"
+    "en": "Under the thermal RamanScattering.RamanScatteringModel M at any strictly positive temperature T, the population ratio between adjacent vibrational levels v + 1 and v equals the Boltzmann factor exp(−ℏω / (k_B T)).",
+    "zh": "在热平衡拉曼散射 RamanScatteringModel M 与任意严格为正的温度 T 下，相邻振动能级 v + 1 与 v 的布居数之比等于 Boltzmann 因子 exp(−ℏω / (k_B T))。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.stokes_intensity_pos": {
-    "en": "Under the thermal RamanScattering.ModelAssumptions M at any strictly positive temperature T, the thermally summed Stokes line strength is strictly positive.",
-    "zh": "在热平衡拉曼散射 ModelAssumptions M 与任意严格为正的温度 T 下，按热布居求和的 Stokes 谱线强度严格为正。"
+    "en": "Under the thermal RamanScattering.RamanScatteringModel M at any strictly positive temperature T, the thermally summed Stokes line strength is strictly positive.",
+    "zh": "在热平衡拉曼散射 RamanScatteringModel M 与任意严格为正的温度 T 下，按热布居求和的 Stokes 谱线强度严格为正。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.intensity_ratio": {
-    "en": "Under the thermal RamanScattering.ModelAssumptions M at any strictly positive temperature T, the ratio of thermally summed anti-Stokes to Stokes line strengths equals exp(−ℏω / (k_B T)).",
-    "zh": "在热平衡拉曼散射 ModelAssumptions M 与任意严格为正的温度 T 下，经热布居求和的反 Stokes 与 Stokes 谱线强度之比等于 exp(−ℏω / (k_B T))。"
+    "en": "Under the thermal RamanScattering.RamanScatteringModel M at any strictly positive temperature T, the ratio of thermally summed anti-Stokes to Stokes line strengths equals exp(−ℏω / (k_B T)).",
+    "zh": "在热平衡拉曼散射 RamanScatteringModel M 与任意严格为正的温度 T 下，经热布居求和的反 Stokes 与 Stokes 谱线强度之比等于 exp(−ℏω / (k_B T))。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.matrix_element_intensity_ratio": {
-    "en": "Under the thermal RamanScattering.ModelAssumptions M with strictly positive zero-point displacement q, nonzero equilibrium polarizability derivative α'(0), and strictly positive temperature T, the ratio of population-weighted squared polarizability matrix elements for anti-Stokes versus Stokes transitions equals exp(−ℏω / (k_B T)).",
-    "zh": "在热平衡拉曼散射 ModelAssumptions M 下，当零点位移 q 严格为正、平衡极化率导数 α'(0) 非零且温度 T 严格为正时，反 Stokes 与 Stokes 跃迁按热布居加权的极化率矩阵元平方无穷和之比等于 exp(−ℏω / (k_B T))。"
+    "en": "Under the thermal RamanScattering.RamanScatteringModel M with strictly positive zero-point displacement q, nonzero equilibrium polarizability derivative α'(0), and strictly positive temperature T, the ratio of population-weighted squared polarizability matrix elements for anti-Stokes versus Stokes transitions equals exp(−ℏω / (k_B T)).",
+    "zh": "在热平衡拉曼散射 RamanScatteringModel M 下，当零点位移 q 严格为正、平衡极化率导数 α'(0) 非零且温度 T 严格为正时，反 Stokes 与 Stokes 跃迁按热布居加权的极化率矩阵元平方无穷和之比等于 exp(−ℏω / (k_B T))。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.antiStokes_lt_stokes": {
-    "en": "Under the thermal RamanScattering.ModelAssumptions M at any strictly positive temperature T, the thermally summed anti-Stokes line strength is strictly less than the Stokes line strength.",
-    "zh": "在热平衡拉曼散射 ModelAssumptions M 与任意严格为正的温度 T 下，经热布居求和的反 Stokes 谱线强度严格小于 Stokes 谱线强度。"
+    "en": "Under the thermal RamanScattering.RamanScatteringModel M at any strictly positive temperature T, the thermally summed anti-Stokes line strength is strictly less than the Stokes line strength.",
+    "zh": "在热平衡拉曼散射 RamanScatteringModel M 与任意严格为正的温度 T 下，经热布居求和的反 Stokes 谱线强度严格小于 Stokes 谱线强度。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.radiated_intensity_ratio": {
-    "en": "Under the thermal RamanScattering.ModelAssumptions M at strictly positive temperature T with incident laser angular frequency strictly greater than ω and energy-conserving Stokes and anti-Stokes frequencies s and a, the ratio of radiated dipole powers equals ((laser + ω) / (laser − ω))⁴ exp(−ℏω / (k_B T)).",
-    "zh": "在热平衡拉曼散射 ModelAssumptions M 下，当温度 T 严格为正、入射激光角频率严格大于 ω 且 s 与 a 分别为满足能量守恒的 Stokes 与反 Stokes 散射角频率时，反 Stokes 与 Stokes 辐射偶极功率之比等于 ((laser + ω) / (laser − ω))⁴ exp(−ℏω / (k_B T))。"
+    "en": "Under the thermal RamanScattering.RamanScatteringModel M at strictly positive temperature T with incident laser angular frequency strictly greater than ω and energy-conserving Stokes and anti-Stokes frequencies s and a, the ratio of radiated dipole powers equals ((laser + ω) / (laser − ω))⁴ exp(−ℏω / (k_B T)).",
+    "zh": "在热平衡拉曼散射 RamanScatteringModel M 下，当温度 T 严格为正、入射激光角频率严格大于 ω 且 s 与 a 分别为满足能量守恒的 Stokes 与反 Stokes 散射角频率时，反 Stokes 与 Stokes 辐射偶极功率之比等于 ((laser + ω) / (laser − ω))⁴ exp(−ℏω / (k_B T))。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.intensity_ratio_strictMonoOn": {
-    "en": "Under the thermal RamanScattering.ModelAssumptions M, the anti-Stokes to Stokes line-strength ratio is strictly increasing as a function of absolute temperature T on the open interval (0, +∞).",
-    "zh": "在热平衡拉曼散射 ModelAssumptions M 下，反 Stokes 与 Stokes 谱线强度之比在开区间 (0, +∞) 上关于绝对温度 T 严格单调递增。"
+    "en": "Under the thermal RamanScattering.RamanScatteringModel M, the anti-Stokes to Stokes line-strength ratio is strictly increasing as a function of absolute temperature T on the open interval (0, +∞).",
+    "zh": "在热平衡拉曼散射 RamanScatteringModel M 下，反 Stokes 与 Stokes 谱线强度之比在开区间 (0, +∞) 上关于绝对温度 T 严格单调递增。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.intensity_ratio_tendsto_zero": {
-    "en": "Under the thermal RamanScattering.ModelAssumptions M, the anti-Stokes to Stokes line-strength ratio converges to 0 as absolute temperature T approaches 0 from above.",
-    "zh": "在热平衡拉曼散射 ModelAssumptions M 下，当绝对温度 T 从右侧趋于 0 时，反 Stokes 与 Stokes 谱线强度之比收敛至 0。"
+    "en": "Under the thermal RamanScattering.RamanScatteringModel M, the anti-Stokes to Stokes line-strength ratio converges to 0 as absolute temperature T approaches 0 from above.",
+    "zh": "在热平衡拉曼散射 RamanScatteringModel M 下，当绝对温度 T 从右侧趋于 0 时，反 Stokes 与 Stokes 谱线强度之比收敛至 0。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.intensity_ratio_tendsto_one": {
-    "en": "Under the thermal RamanScattering.ModelAssumptions M, the anti-Stokes to Stokes line-strength ratio converges to 1 as absolute temperature T tends to +∞.",
-    "zh": "在热平衡拉曼散射 ModelAssumptions M 下，当绝对温度 T 趋于 +∞ 时，反 Stokes 与 Stokes 谱线强度之比收敛至 1。"
+    "en": "Under the thermal RamanScattering.RamanScatteringModel M, the anti-Stokes to Stokes line-strength ratio converges to 1 as absolute temperature T tends to +∞.",
+    "zh": "在热平衡拉曼散射 RamanScatteringModel M 下，当绝对温度 T 趋于 +∞ 时，反 Stokes 与 Stokes 谱线强度之比收敛至 1。"
   },
-  "ChemPaperLib.SpectroscopyAndPhotochemistry.RamanScattering.modelAssumptions_nonempty": {
-    "en": "The thermal RamanScattering.ModelAssumptions structure is nonempty, confirming that positive ℏ, vibrational frequency ω, and Boltzmann constant k_B are jointly satisfiable.",
-    "zh": "热平衡拉曼散射模型中的 ModelAssumptions 结构非空，表明正的 ℏ、振动角频率 ω 与 Boltzmann 常数 k_B 可同时满足。"
+  "FormalChem.SpectroscopyAndPhotochemistry.RamanScattering.RamanScatteringModel_nonempty": {
+    "en": "The thermal RamanScattering.RamanScatteringModel structure is nonempty, confirming that positive ℏ, vibrational frequency ω, and Boltzmann constant k_B are jointly satisfiable.",
+    "zh": "热平衡拉曼散射模型中的 RamanScatteringModel 结构非空，表明正的 ℏ、振动角频率 ω 与 Boltzmann 常数 k_B 可同时满足。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.FranckCondon.condon_factorization": {
     "en": "In the Born-Oppenheimer Franck-Condon transition model, the vibronic transition dipole matrix element between product states factors as the electronic dipole integral over electronic coordinates times the vibrational inner product of χf and χi.",
@@ -524,8 +524,8 @@
     "zh": "在圆二色性 RosenfeldAbsorption 前提记录且电跃迁偶极矩非零的条件下，Kuhn 不对称因子的绝对值不超过磁跃迁偶极矩范数与电跃迁偶极矩范数之比的 4 倍。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.CircularDichroism.einstein_absorption_balance": {
-    "en": "Combining the circular dichroism RosenfeldAbsorption record with EinsteinCoefficients.ModelAssumptions and Equilibrium when the absorption coefficient B₁₂ is calibrated to the mean polarized absorption, detailed balance equates lower · calibration · line.scale · ‖moment(μ, x, y)‖² · density with upper · (A + B₂₁ · density).",
-    "zh": "当圆二色性 RosenfeldAbsorption 记录与 EinsteinCoefficients.ModelAssumptions 及 Equilibrium 结合且吸收系数 B₁₂ 按平均圆偏振吸收标定时，细致平衡给出 lower · calibration · line.scale · ‖moment(μ, x, y)‖² · density 等于 upper · (A + B₂₁ · density)。"
+    "en": "Combining the circular dichroism RosenfeldAbsorption record with EinsteinCoefficients.EinsteinCoefficientSystem and Equilibrium when the absorption coefficient B₁₂ is calibrated to the mean polarized absorption, detailed balance equates lower · calibration · line.scale · ‖moment(μ, x, y)‖² · density with upper · (A + B₂₁ · density).",
+    "zh": "当圆二色性 RosenfeldAbsorption 记录与 EinsteinCoefficients.EinsteinCoefficientSystem 及 Equilibrium 结合且吸收系数 B₁₂ 按平均圆偏振吸收标定时，细致平衡给出 lower · calibration · line.scale · ‖moment(μ, x, y)‖² · density 等于 upper · (A + B₂₁ · density)。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.CircularDichroism.sum_rotationalStrength_eq": {
     "en": "In the finite-dimensional isotropic circular dichroism model, summing the Rosenfeld rotational strength from a state x to every vector b(k) of an orthonormal basis equals the imaginary part of the sum over Cartesian axes a of the expectation value of μₐ mₐ in state x.",

@@ -20,20 +20,20 @@
     "zh": "在固定管蠕动模型中，当管径 a 与缠结长度 Ne 均为正且满足 a² = Ne b² 时，标度更新时间 L² / D_t 等于第一模态更新时间 τ_d 的 π² 倍，且等于 ζ N³ b⁴ / (a² k_B T)。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.discrete_rouse_limit": {
-    "en": "In the fixed-tube reptation model, under GaussianChainSpring ModelAssumptions at positive temperature T and any bead friction ζ, the discrete first-mode Rouse relaxation time divided by N² converges as N tends to infinity to the unit-segment continuum Rouse time ζ b² / (3 π² k_B T).",
-    "zh": "在固定管蠕动模型中，在 GaussianChainSpring 的 ModelAssumptions 下对正温度 T 与任意珠子摩擦系数 ζ，离散第一模态劳斯弛豫时间除以 N² 在 N 趋于无穷时收敛到单链段连续劳斯时间 ζ b² / (3 π² k_B T)。"
+    "en": "In the fixed-tube reptation model, under GaussianChainSpring GaussianChainModel at positive temperature T and any bead friction ζ, the discrete first-mode Rouse relaxation time divided by N² converges as N tends to infinity to the unit-segment continuum Rouse time ζ b² / (3 π² k_B T).",
+    "zh": "在固定管蠕动模型中，在 GaussianChainSpring 的 GaussianChainModel 下对正温度 T 与任意珠子摩擦系数 ζ，离散第一模态劳斯弛豫时间除以 N² 在 N 趋于无穷时收敛到单链段连续劳斯时间 ζ b² / (3 π² k_B T)。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.renewal_eq_three_strands_rouse": {
     "en": "In the fixed-tube reptation model, given positive tube diameter a and positive entanglement length Ne with a² = Ne b², the tube renewal time τ_d equals 3 (N / Ne) times the continuum Rouse time of the N-segment chain.",
     "zh": "在固定管蠕动模型中，当管径 a 与缠结长度 Ne 均为正且满足 a² = Ne b² 时，管更新时间 τ_d 等于缠结链股数 N / Ne 的三倍乘以 N 链段链的连续劳斯时间。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.discrete_rouse_to_renewal": {
-    "en": "In the fixed-tube reptation model, under GaussianChainSpring ModelAssumptions with positive temperature T, entanglement length Ne, tube diameter a, and bead friction ζ satisfying a² = Ne b², the ratio of 3 (N / Ne) times the discrete first-mode Rouse relaxation time to the tube renewal time converges to 1 as N tends to infinity.",
-    "zh": "在固定管蠕动模型中，在 GaussianChainSpring 的 ModelAssumptions 下，当温度 T、缠结长度 Ne、管径 a 与珠子摩擦系数 ζ 均为正且满足 a² = Ne b² 时，3 (N / Ne) 倍离散第一模态劳斯弛豫时间与管更新时间之比在 N 趋于无穷时收敛于 1。"
+    "en": "In the fixed-tube reptation model, under GaussianChainSpring GaussianChainModel with positive temperature T, entanglement length Ne, tube diameter a, and bead friction ζ satisfying a² = Ne b², the ratio of 3 (N / Ne) times the discrete first-mode Rouse relaxation time to the tube renewal time converges to 1 as N tends to infinity.",
+    "zh": "在固定管蠕动模型中，在 GaussianChainSpring 的 GaussianChainModel 下，当温度 T、缠结长度 Ne、管径 a 与珠子摩擦系数 ζ 均为正且满足 a² = Ne b² 时，3 (N / Ne) 倍离散第一模态劳斯弛豫时间与管更新时间之比在 N 趋于无穷时收敛于 1。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.gaussian_step_diffusion": {
-    "en": "In the fixed-tube reptation model, under GaussianChainSpring ModelAssumptions for any renewal time τ, the three-dimensional step diffusivity evaluated with the radial second moment of the Gaussian end-to-end density equals the step diffusivity evaluated at mean-squared displacement N b².",
-    "zh": "在固定管蠕动模型中，在 GaussianChainSpring 的 ModelAssumptions 下对任意更新时间 τ，由高斯末端距径向分布二阶矩计算的三维步进扩散系数等于取均方位移 N b² 时的步进扩散系数。"
+    "en": "In the fixed-tube reptation model, under GaussianChainSpring GaussianChainModel for any renewal time τ, the three-dimensional step diffusivity evaluated with the radial second moment of the Gaussian end-to-end density equals the step diffusivity evaluated at mean-squared displacement N b².",
+    "zh": "在固定管蠕动模型中，在 GaussianChainSpring 的 GaussianChainModel 下对任意更新时间 τ，由高斯末端距径向分布二阶矩计算的三维步进扩散系数等于取均方位移 N b² 时的步进扩散系数。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.ReptationDynamics.terminal_step_diffusion": {
     "en": "In the fixed-tube reptation model, for positive N, b, a, and Ne with a² = Ne b², the three-dimensional center-of-mass step diffusivity over the first-mode renewal time τ_d equals (π² Ne k_B T / (6 ζ)) / N², scaling inversely with N².",
@@ -192,8 +192,8 @@
     "zh": "在稀溶液齐姆连续链模型中，对正链长 n 与严格小于 1 的弗洛里尺寸指数 ν，无量纲振幅为 A、链段长度为 b 的连续倒数流体力学半径的倒数等于 ((1 − ν)(2 − ν) / (2 A)) b n^ν。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.gaussian_inverse_distance": {
-    "en": "In the dilute-solution Zimm model, under GaussianChainSpring ModelAssumptions, the radial inverse-distance moment of the three-dimensional Gaussian end-to-end density equals √(6 / π) / (b √N).",
-    "zh": "在稀溶液齐姆模型中，在 GaussianChainSpring 的 ModelAssumptions 下，三维高斯末端距径向分布的倒数距离矩等于 √(6 / π) / (b √N)。"
+    "en": "In the dilute-solution Zimm model, under GaussianChainSpring ZimmDynamicsModel, the radial inverse-distance moment of the three-dimensional Gaussian end-to-end density equals √(6 / π) / (b √N).",
+    "zh": "在稀溶液齐姆模型中，在 GaussianChainSpring 的 ZimmDynamicsModel 下，三维高斯末端距径向分布的倒数距离矩等于 √(6 / π) / (b √N)。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.gaussian_radius_ratio": {
     "en": "In the dilute-solution Zimm continuum-chain model, for positive chain length n with theta-solvent exponent ν = 1/2 and Gaussian amplitude A = √(6 / π), the hydrodynamic radius equals (3 √π / 8) times the Gaussian radius of gyration b √(n / 6).",
@@ -227,41 +227,41 @@
     "en": "Under abstract ZimmModeAssumptions at size exponent ν, for every discrete Rouse cosine mode p of an N-bead chain, the Galerkin drift maps the zero translation mode to 0 and scales each positive cosine mode p by −1 / Z.lifetime(N, p).",
     "zh": "在尺寸指数为 ν 的抽象 ZimmModeAssumptions 下，对 N 珠链的每个离散劳斯余弦模态 p，伽辽金漂移算子将零平动模态映为 0，并将每个正余弦模态 p 缩放为 −1 / Z.lifetime(N, p) 倍。"
   },
-  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ModelAssumptions.zimm_spectrum": {
-    "en": "Under physical ZimmDynamics ModelAssumptions, for any real exponent ν, positive chain length n, and positive mode index p, the canonical Zimm mode relaxation time equals (M.timeFactor n^(3 ν)) p^(−3 ν).",
-    "zh": "在物理 ZimmDynamics 的 ModelAssumptions 下，对任意实指数 ν、正链长 n 与正模态序号 p，标准齐姆模态弛豫时间等于 (M.timeFactor n^(3 ν)) p^(−3 ν)。"
+  "FormalChem.PolymerAndSoftMatter.ZimmDynamics.ZimmDynamicsModel.zimm_spectrum": {
+    "en": "Under physical ZimmDynamics ZimmDynamicsModel, for any real exponent ν, positive chain length n, and positive mode index p, the canonical Zimm mode relaxation time equals (M.timeFactor n^(3 ν)) p^(−3 ν).",
+    "zh": "在物理 ZimmDynamics 的 ZimmDynamicsModel 下，对任意实指数 ν、正链长 n 与正模态序号 p，标准齐姆模态弛豫时间等于 (M.timeFactor n^(3 ν)) p^(−3 ν)。"
   },
-  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ModelAssumptions.cosine_mode_rate": {
-    "en": "Under physical ZimmDynamics ModelAssumptions, for any real exponent ν and discrete Rouse cosine mode p of an N-bead chain, the physical cosine drift annihilates the p = 0 translation mode and multiplies each positive mode p by −1 / M.modeTime(ν, N, p).",
-    "zh": "在物理 ZimmDynamics 的 ModelAssumptions 下，对任意实指数 ν 与 N 珠链的离散劳斯余弦模态 p，物理余弦漂移算子湮灭 p = 0 平动模态，并将每个正模态 p 乘以 −1 / M.modeTime(ν, N, p)。"
+  "FormalChem.PolymerAndSoftMatter.ZimmDynamics.ZimmDynamicsModel.cosine_mode_rate": {
+    "en": "Under physical ZimmDynamics ZimmDynamicsModel, for any real exponent ν and discrete Rouse cosine mode p of an N-bead chain, the physical cosine drift annihilates the p = 0 translation mode and multiplies each positive mode p by −1 / M.modeTime(ν, N, p).",
+    "zh": "在物理 ZimmDynamics 的 ZimmDynamicsModel 下，对任意实指数 ν 与 N 珠链的离散劳斯余弦模态 p，物理余弦漂移算子湮灭 p = 0 平动模态，并将每个正模态 p 乘以 −1 / M.modeTime(ν, N, p)。"
   },
-  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ModelAssumptions.longest_time_size": {
-    "en": "Under physical ZimmDynamics ModelAssumptions, for any real exponent ν and positive chain length n, the first-mode Zimm relaxation time equals dragFactor η R³ / (3 k_B T) in terms of the coil size R = b n^ν.",
-    "zh": "在物理 ZimmDynamics 的 ModelAssumptions 下，对任意实指数 ν 与正链长 n，第一模态齐姆弛豫时间按线团尺寸 R = b n^ν 表示为 dragFactor η R³ / (3 k_B T)。"
+  "FormalChem.PolymerAndSoftMatter.ZimmDynamics.ZimmDynamicsModel.longest_time_size": {
+    "en": "Under physical ZimmDynamics ZimmDynamicsModel, for any real exponent ν and positive chain length n, the first-mode Zimm relaxation time equals dragFactor η R³ / (3 k_B T) in terms of the coil size R = b n^ν.",
+    "zh": "在物理 ZimmDynamics 的 ZimmDynamicsModel 下，对任意实指数 ν 与正链长 n，第一模态齐姆弛豫时间按线团尺寸 R = b n^ν 表示为 dragFactor η R³ / (3 k_B T)。"
   },
-  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ModelAssumptions.longest_mode": {
-    "en": "Under physical ZimmDynamics ModelAssumptions, for any nonnegative exponent ν ≥ 0, positive chain length n, and mode index p ≥ 1, the p-th Zimm mode relaxation time is bounded above by the first-mode relaxation time at p = 1.",
-    "zh": "在物理 ZimmDynamics 的 ModelAssumptions 下，对任意非负指数 ν ≥ 0、正链长 n 与模态序号 p ≥ 1，第 p 阶齐姆模态弛豫时间不超过 p = 1 处的第一模态弛豫时间。"
+  "FormalChem.PolymerAndSoftMatter.ZimmDynamics.ZimmDynamicsModel.longest_mode": {
+    "en": "Under physical ZimmDynamics ZimmDynamicsModel, for any nonnegative exponent ν ≥ 0, positive chain length n, and mode index p ≥ 1, the p-th Zimm mode relaxation time is bounded above by the first-mode relaxation time at p = 1.",
+    "zh": "在物理 ZimmDynamics 的 ZimmDynamicsModel 下，对任意非负指数 ν ≥ 0、正链长 n 与模态序号 p ≥ 1，第 p 阶齐姆模态弛豫时间不超过 p = 1 处的第一模态弛豫时间。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ZimmModeAssumptions.rouse_ratio_scaling": {
-    "en": "For abstract ZimmModeAssumptions Z paired with physical ZimmDynamics ModelAssumptions M and positive bead friction ζ, the ratio of the first Zimm lifetime Z.lifetime(N, 1) to the discrete first Rouse relaxation time, divided by N^(3 ν − 2), converges as N tends to infinity to Z.timeFactor / (ζ b² / (3 π² k_B T)).",
-    "zh": "对抽象 ZimmModeAssumptions Z 配合 ZimmDynamics 的 ModelAssumptions M 与正珠子摩擦系数 ζ，第一齐姆寿命 Z.lifetime(N, 1) 与离散第一劳斯弛豫时间之比再除以 N^(3 ν − 2)，在 N 趋于无穷时收敛于 Z.timeFactor / (ζ b² / (3 π² k_B T))。"
+    "en": "For abstract ZimmModeAssumptions Z paired with physical ZimmDynamics ZimmDynamicsModel M and positive bead friction ζ, the ratio of the first Zimm lifetime Z.lifetime(N, 1) to the discrete first Rouse relaxation time, divided by N^(3 ν − 2), converges as N tends to infinity to Z.timeFactor / (ζ b² / (3 π² k_B T)).",
+    "zh": "对抽象 ZimmModeAssumptions Z 配合 ZimmDynamics 的 ZimmDynamicsModel M 与正珠子摩擦系数 ζ，第一齐姆寿命 Z.lifetime(N, 1) 与离散第一劳斯弛豫时间之比再除以 N^(3 ν − 2)，在 N 趋于无穷时收敛于 Z.timeFactor / (ζ b² / (3 π² k_B T))。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ZimmModeAssumptions.faster_than_rouse": {
-    "en": "For abstract ZimmModeAssumptions Z paired with ZimmDynamics ModelAssumptions M, when 3 ν is strictly less than 2 and bead friction ζ is positive, the ratio of the first Zimm lifetime Z.lifetime(N, 1) to the discrete first Rouse relaxation time converges to 0 as N tends to infinity.",
-    "zh": "对抽象 ZimmModeAssumptions Z 配合 ZimmDynamics 的 ModelAssumptions M，当 3 ν 严格小于 2 且珠子摩擦系数 ζ 为正时，第一齐姆寿命 Z.lifetime(N, 1) 与离散第一劳斯弛豫时间之比在 N 趋于无穷时收敛于 0。"
+    "en": "For abstract ZimmModeAssumptions Z paired with ZimmDynamics ZimmDynamicsModel M, when 3 ν is strictly less than 2 and bead friction ζ is positive, the ratio of the first Zimm lifetime Z.lifetime(N, 1) to the discrete first Rouse relaxation time converges to 0 as N tends to infinity.",
+    "zh": "对抽象 ZimmModeAssumptions Z 配合 ZimmDynamics 的 ZimmDynamicsModel M，当 3 ν 严格小于 2 且珠子摩擦系数 ζ 为正时，第一齐姆寿命 Z.lifetime(N, 1) 与离散第一劳斯弛豫时间之比在 N 趋于无穷时收敛于 0。"
   },
-  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ModelAssumptions.rouse_ratio_scaling": {
-    "en": "Under physical ZimmDynamics ModelAssumptions M with positive bead friction ζ and any real exponent ν, the ratio of the canonical first Zimm time M.modeTime(ν, N, 1) to the discrete first Rouse relaxation time, divided by N^(3 ν − 2), converges as N tends to infinity to M.timeFactor / (ζ b² / (3 π² k_B T)).",
-    "zh": "在物理 ZimmDynamics 的 ModelAssumptions M 下，对正珠子摩擦系数 ζ 与任意实指数 ν，标准第一齐姆时间 M.modeTime(ν, N, 1) 与离散第一劳斯弛豫时间之比再除以 N^(3 ν − 2)，在 N 趋于无穷时收敛于 M.timeFactor / (ζ b² / (3 π² k_B T))。"
+  "FormalChem.PolymerAndSoftMatter.ZimmDynamics.ZimmDynamicsModel.rouse_ratio_scaling": {
+    "en": "Under physical ZimmDynamics ZimmDynamicsModel M with positive bead friction ζ and any real exponent ν, the ratio of the canonical first Zimm time M.modeTime(ν, N, 1) to the discrete first Rouse relaxation time, divided by N^(3 ν − 2), converges as N tends to infinity to M.timeFactor / (ζ b² / (3 π² k_B T)).",
+    "zh": "在物理 ZimmDynamics 的 ZimmDynamicsModel M 下，对正珠子摩擦系数 ζ 与任意实指数 ν，标准第一齐姆时间 M.modeTime(ν, N, 1) 与离散第一劳斯弛豫时间之比再除以 N^(3 ν − 2)，在 N 趋于无穷时收敛于 M.timeFactor / (ζ b² / (3 π² k_B T))。"
   },
-  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ModelAssumptions.faster_than_rouse": {
-    "en": "Under physical ZimmDynamics ModelAssumptions M, whenever 3 ν is strictly less than 2 and bead friction ζ is positive, the ratio of the canonical first Zimm relaxation time to the discrete first Rouse relaxation time converges to 0 as N tends to infinity.",
-    "zh": "在物理 ZimmDynamics 的 ModelAssumptions M 下，当 3 ν 严格小于 2 且珠子摩擦系数 ζ 为正时，标准第一齐姆弛豫时间与离散第一劳斯弛豫时间之比在 N 趋于无穷时收敛于 0。"
+  "FormalChem.PolymerAndSoftMatter.ZimmDynamics.ZimmDynamicsModel.faster_than_rouse": {
+    "en": "Under physical ZimmDynamics ZimmDynamicsModel M, whenever 3 ν is strictly less than 2 and bead friction ζ is positive, the ratio of the canonical first Zimm relaxation time to the discrete first Rouse relaxation time converges to 0 as N tends to infinity.",
+    "zh": "在物理 ZimmDynamics 的 ZimmDynamicsModel M 下，当 3 ν 严格小于 2 且珠子摩擦系数 ζ 为正时，标准第一齐姆弛豫时间与离散第一劳斯弛豫时间之比在 N 趋于无穷时收敛于 0。"
   },
-  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ModelAssumptions.eventually_shorter": {
-    "en": "Under physical ZimmDynamics ModelAssumptions M, whenever 3 ν is strictly less than 2 and bead friction ζ is positive, the canonical first Zimm relaxation time is strictly shorter than the discrete first Rouse relaxation time for all sufficiently large chain lengths N.",
-    "zh": "在物理 ZimmDynamics 的 ModelAssumptions M 下，当 3 ν 严格小于 2 且珠子摩擦系数 ζ 为正时，对所有充分大的链长 N，标准第一齐姆弛豫时间严格短于离散第一劳斯弛豫时间。"
+  "FormalChem.PolymerAndSoftMatter.ZimmDynamics.ZimmDynamicsModel.eventually_shorter": {
+    "en": "Under physical ZimmDynamics ZimmDynamicsModel M, whenever 3 ν is strictly less than 2 and bead friction ζ is positive, the canonical first Zimm relaxation time is strictly shorter than the discrete first Rouse relaxation time for all sufficiently large chain lengths N.",
+    "zh": "在物理 ZimmDynamics 的 ZimmDynamicsModel M 下，当 3 ν 严格小于 2 且珠子摩擦系数 ζ 为正时，对所有充分大的链长 N，标准第一齐姆弛豫时间严格短于离散第一劳斯弛豫时间。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.mode_weights_summable": {
     "en": "In the dilute-solution Zimm viscoelastic spectrum, for every size exponent ν strictly exceeding 1/3, the positive-mode weight series (j + 1)^(−3 ν) over natural numbers j is summable.",
@@ -295,28 +295,28 @@
     "en": "Under ZimmViscoelasticAssumptions V on ZimmModeAssumptions Z with positive segment mass m, molar mass, solvent viscosity η, and ν strictly exceeding 1/3, setting n = mass / m yields a dilute intrinsic viscosity limit scaling as mass^(3 ν − 1) with mass-independent Mark–Houwink prefactor N_A k_B T Z.timeFactor zetaSum(ν) / (2 η m^(3 ν)).",
     "zh": "在基于 ZimmModeAssumptions Z 的 ZimmViscoelasticAssumptions V 下，当链段质量 m、摩尔质量、溶剂黏度 η 均为正且 ν 严格大于 1/3 时，取 n = mass / m 所得稀溶液特性黏度极限按 mass^(3 ν − 1) 标度，其与总质量无关的马克-豪温克前因子为 N_A k_B T Z.timeFactor zetaSum(ν) / (2 η m^(3 ν))。"
   },
-  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ModelAssumptions.floryFactor_pos": {
-    "en": "Under physical ZimmDynamics ModelAssumptions M, for positive Avogadro constant N_A and size exponent ν strictly exceeding 1/3, the continuum Flory–Fox factor N_A dragFactor zetaSum(ν) / 6 is strictly positive.",
-    "zh": "在物理 ZimmDynamics 的 ModelAssumptions M 下，对正阿伏伽德罗常数 N_A 与严格大于 1/3 的尺寸指数 ν，连续弗洛里-福克斯因子 N_A dragFactor zetaSum(ν) / 6 严格为正。"
+  "FormalChem.PolymerAndSoftMatter.ZimmDynamics.ZimmDynamicsModel.floryFactor_pos": {
+    "en": "Under physical ZimmDynamics ZimmDynamicsModel M, for positive Avogadro constant N_A and size exponent ν strictly exceeding 1/3, the continuum Flory–Fox factor N_A dragFactor zetaSum(ν) / 6 is strictly positive.",
+    "zh": "在物理 ZimmDynamics 的 ZimmDynamicsModel M 下，对正阿伏伽德罗常数 N_A 与严格大于 1/3 的尺寸指数 ν，连续弗洛里-福克斯因子 N_A dragFactor zetaSum(ν) / 6 严格为正。"
   },
-  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ModelAssumptions.flory_fox": {
-    "en": "Under physical ZimmDynamics ModelAssumptions M with ν strictly exceeding 1/3 and positive chain length n, the dilute intrinsic viscosity limit of the canonical Zimm solutionViscosity functional obeys the Flory–Fox relation M.floryFactor(N_A, ν) R³ / mass with coil size R = b n^ν.",
-    "zh": "在物理 ZimmDynamics 的 ModelAssumptions M 下，当 ν 严格大于 1/3 且链长 n 为正时，标准齐姆溶液黏度泛函的稀溶液特性黏度极限满足弗洛里-福克斯关系 M.floryFactor(N_A, ν) R³ / mass，其中线团尺寸 R = b n^ν。"
+  "FormalChem.PolymerAndSoftMatter.ZimmDynamics.ZimmDynamicsModel.flory_fox": {
+    "en": "Under physical ZimmDynamics ZimmDynamicsModel M with ν strictly exceeding 1/3 and positive chain length n, the dilute intrinsic viscosity limit of the canonical Zimm solutionViscosity functional obeys the Flory–Fox relation M.floryFactor(N_A, ν) R³ / mass with coil size R = b n^ν.",
+    "zh": "在物理 ZimmDynamics 的 ZimmDynamicsModel M 下，当 ν 严格大于 1/3 且链长 n 为正时，标准齐姆溶液黏度泛函的稀溶液特性黏度极限满足弗洛里-福克斯关系 M.floryFactor(N_A, ν) R³ / mass，其中线团尺寸 R = b n^ν。"
   },
-  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.ModelAssumptions.mark_houwink": {
-    "en": "Under physical ZimmDynamics ModelAssumptions M with ν strictly exceeding 1/3 and positive segment mass m and molar mass, the canonical Zimm dilute intrinsic viscosity at n = mass / m obeys the Mark–Houwink power law (M.floryFactor(N_A, ν) b³ / m^(3 ν)) mass^(3 ν − 1).",
-    "zh": "在物理 ZimmDynamics 的 ModelAssumptions M 下，当 ν 严格大于 1/3 且链段质量 m 与摩尔质量均为正时，取 n = mass / m 的标准齐姆稀溶液特性黏度满足马克-豪温克幂律 (M.floryFactor(N_A, ν) b³ / m^(3 ν)) mass^(3 ν − 1)。"
+  "FormalChem.PolymerAndSoftMatter.ZimmDynamics.ZimmDynamicsModel.mark_houwink": {
+    "en": "Under physical ZimmDynamics ZimmDynamicsModel M with ν strictly exceeding 1/3 and positive segment mass m and molar mass, the canonical Zimm dilute intrinsic viscosity at n = mass / m obeys the Mark–Houwink power law (M.floryFactor(N_A, ν) b³ / m^(3 ν)) mass^(3 ν − 1).",
+    "zh": "在物理 ZimmDynamics 的 ZimmDynamicsModel M 下，当 ν 严格大于 1/3 且链段质量 m 与摩尔质量均为正时，取 n = mass / m 的标准齐姆稀溶液特性黏度满足马克-豪温克幂律 (M.floryFactor(N_A, ν) b³ / m^(3 ν)) mass^(3 ν − 1)。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.solvent_exponents": {
     "en": "In the dilute-solution Zimm scaling model, a theta solvent (ν = 1/2) gives relaxation exponent 3/2 and Mark–Houwink exponent 1/2, a good solvent (ν = 3/5) gives relaxation exponent 9/5 and Mark–Houwink exponent 4/5, and both relaxation exponents are strictly below the Rouse exponent 2.",
     "zh": "在稀溶液齐姆标度模型中，西塔溶剂（ν = 1/2）给出弛豫指数 3/2 与马克-豪温克指数 1/2，良溶剂（ν = 3/5）给出弛豫指数 9/5 与马克-豪温克指数 4/5，且两种弛豫指数均严格小于劳斯指数 2。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.worked_example": {
-    "en": "In the dilute-solution Zimm model with unit chain, thermal, and solvent ModelAssumptions parameters, the first mode of a four-segment theta chain has lifetime 8/3, while two beads at unit separation have hydrodynamic radius 2 and short-time Kirkwood diffusivity 1/2 + 1 / (12 π).",
-    "zh": "在取单位链段、热力学与溶剂 ModelAssumptions 参数的稀溶液齐姆模型算例中，四链段西塔链的第一模态寿命为 8/3，单位间距双珠的流体力学半径为 2，且短时柯克伍德扩散系数为 1/2 + 1 / (12 π)。"
+    "en": "In the dilute-solution Zimm model with unit chain, thermal, and solvent ZimmDynamicsModel parameters, the first mode of a four-segment theta chain has lifetime 8/3, while two beads at unit separation have hydrodynamic radius 2 and short-time Kirkwood diffusivity 1/2 + 1 / (12 π).",
+    "zh": "在取单位链段、热力学与溶剂 ZimmDynamicsModel 参数的稀溶液齐姆模型算例中，四链段西塔链的第一模态寿命为 8/3，单位间距双珠的流体力学半径为 2，且短时柯克伍德扩散系数为 1/2 + 1 / (12 π)。"
   },
-  "ChemPaperLib.PolymerAndSoftMatter.ZimmDynamics.modelAssumptions_nonempty": {
-    "en": "In the dilute-solution Zimm model, the physical ZimmDynamics ModelAssumptions record is unconditionally inhabited, witnessed by unit chain and solvent parameters.",
-    "zh": "在稀溶液齐姆模型中，物理 ZimmDynamics 的 ModelAssumptions 记录无条件非空，可由单位链段与溶剂参数直接构造见证。"
+  "FormalChem.PolymerAndSoftMatter.ZimmDynamics.ZimmDynamicsModel_nonempty": {
+    "en": "In the dilute-solution Zimm model, the physical ZimmDynamics ZimmDynamicsModel record is unconditionally inhabited, witnessed by unit chain and solvent parameters.",
+    "zh": "在稀溶液齐姆模型中，物理 ZimmDynamics 的 ZimmDynamicsModel 记录无条件非空，可由单位链段与溶剂参数直接构造见证。"
   }
 }

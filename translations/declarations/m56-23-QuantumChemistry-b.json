@@ -24,7 +24,7 @@
     "zh": "在归一化本征态位力定理模型中，若对称哈密顿量 K + U 的动能与势能期望对所有正标度 a 分别按 a²T 与 a⁻ᵏV 标度，则实本征值 e 对应的单位范数本征态 u(1) 同时满足 2T = kV 与 e = T + V。"
   },
   "ChemPaperLib.QuantumChemistry.VirialTheorem.perturbation_commutator_stationary": {
-    "en": "In the virial theorem perturbation-series link, under PerturbationSeries ModelAssumptions, whenever the perturbation matrix equals the commutator of the unperturbed matrix with a matrix D, there exists a local eigenpair branch (e, w) around t = 0 with e(0) equal to the base energy and zero first derivative of e at t = 0.",
+    "en": "In the virial theorem perturbation-series link, under PerturbationSeries PerturbationModel, whenever the perturbation matrix equals the commutator of the unperturbed matrix with a matrix D, there exists a local eigenpair branch (e, w) around t = 0 with e(0) equal to the base energy and zero first derivative of e at t = 0.",
     "zh": "在位力定理与微扰级数的衔接模型中，在 PerturbationSeries 模型假设下，只要微扰矩阵等于未微扰矩阵与矩阵 D 的对易子，则在 t = 0 邻域内存在局部本征对分支 (e, w)，满足 e(0) 等于基态基准能量且 e 在 t = 0 处一阶导数为零。"
   },
   "ChemPaperLib.QuantumChemistry.VirialTheorem.coulomb_identities": {
@@ -124,11 +124,11 @@
     "zh": "在 Møller–Plesset 零阶哈密顿量模型中，只要存在正的占据-虚轨道能隙（PositiveGap），所有激发行列式的未微扰能级都严格高于参考行列式。"
   },
   "ChemPaperLib.QuantumChemistry.MollerPlesset.additive_fock_on_slater": {
-    "en": "In the Møller–Plesset ModelAssumptions setting, summing the single-electron Fock action over every electron slot of a Slater determinant ket x multiplies ket x by its unperturbed Fock energy level.",
+    "en": "In the Møller–Plesset MollerPlessetReferenceModel setting, summing the single-electron Fock action over every electron slot of a Slater determinant ket x multiplies ket x by its unperturbed Fock energy level.",
     "zh": "在 Møller–Plesset 模型假设下，将单电子 Fock 算符逐槽位作用于 Slater 行列式态 ket x 并求和，结果等于其未微扰 Fock 能级乘以 ket x。"
   },
   "ChemPaperLib.QuantumChemistry.MollerPlesset.partition": {
-    "en": "In the Møller–Plesset ModelAssumptions setting, the full electronic Hamiltonian matrix in the determinant basis decomposes exactly as the sum of the diagonal Fock operator and the fluctuation potential.",
+    "en": "In the Møller–Plesset MollerPlessetReferenceModel setting, the full electronic Hamiltonian matrix in the determinant basis decomposes exactly as the sum of the diagonal Fock operator and the fluctuation potential.",
     "zh": "在 Møller–Plesset 模型假设下，行列式基下的完整电子哈密顿矩阵精确分解为对角 Fock 算符与涨落势之和。"
   },
   "ChemPaperLib.QuantumChemistry.MollerPlesset.fock_reference_excited": {
@@ -136,43 +136,43 @@
     "zh": "在 Møller–Plesset 零阶哈密顿量模型中，对角 Fock 算符在参考行列式与任意激发行列式之间的矩阵元为零。"
   },
   "ChemPaperLib.QuantumChemistry.MollerPlesset.fluctuation_reference_excited": {
-    "en": "In the Møller–Plesset ModelAssumptions setting, the fluctuation-potential matrix element between the reference determinant and any excited determinant equals the corresponding full electronic Hamiltonian matrix element.",
+    "en": "In the Møller–Plesset MollerPlessetReferenceModel setting, the fluctuation-potential matrix element between the reference determinant and any excited determinant equals the corresponding full electronic Hamiltonian matrix element.",
     "zh": "在 Møller–Plesset 模型假设下，涨落势在参考行列式与任意激发行列式之间的矩阵元等于完整电子哈密顿量的对应矩阵元。"
   },
   "ChemPaperLib.QuantumChemistry.MollerPlesset.singles_vanish": {
-    "en": "In the Møller–Plesset ModelAssumptions setting (inheriting Brillouin's theorem), the fluctuation-potential coupling between the reference determinant and every singly excited determinant is zero.",
+    "en": "In the Møller–Plesset MollerPlessetReferenceModel setting (inheriting Brillouin's theorem), the fluctuation-potential coupling between the reference determinant and every singly excited determinant is zero.",
     "zh": "在 Møller–Plesset 模型假设（继承 Brillouin 定理）下，涨落势在参考行列式与任意单激发行列式之间的耦合矩阵元为零。"
   },
   "ChemPaperLib.QuantumChemistry.MollerPlesset.doubles_coupling": {
-    "en": "In the Møller–Plesset ModelAssumptions setting, the fluctuation-potential matrix element between the reference determinant and a doubly excited determinant equals the corresponding antisymmetrized two-electron integral.",
+    "en": "In the Møller–Plesset MollerPlessetReferenceModel setting, the fluctuation-potential matrix element between the reference determinant and a doubly excited determinant equals the corresponding antisymmetrized two-electron integral.",
     "zh": "在 Møller–Plesset 模型假设下，涨落势在参考行列式与双激发行列式之间的矩阵元等于相应的反对称化双电子积分。"
   },
   "ChemPaperLib.QuantumChemistry.MollerPlesset.higher_vanish": {
-    "en": "In the Møller–Plesset ModelAssumptions setting, the fluctuation-potential matrix element between the reference determinant and any triple or higher excited determinant vanishes.",
+    "en": "In the Møller–Plesset MollerPlessetReferenceModel setting, the fluctuation-potential matrix element between the reference determinant and any triple or higher excited determinant vanishes.",
     "zh": "在 Møller–Plesset 模型假设下，涨落势在参考行列式与任意三重及以上激发行列式之间的矩阵元为零。"
   },
   "ChemPaperLib.QuantumChemistry.MollerPlesset.series_matrices": {
-    "en": "In the Møller–Plesset perturbation-series bridge, under ModelAssumptions and nondegeneracy of all excited levels from the reference, the unperturbed and perturbation matrices of the perturbation series coincide entrywise with the real Fock and fluctuation matrices cast to complex numbers.",
+    "en": "In the Møller–Plesset perturbation-series bridge, under MollerPlessetReferenceModel and nondegeneracy of all excited levels from the reference, the unperturbed and perturbation matrices of the perturbation series coincide entrywise with the real Fock and fluctuation matrices cast to complex numbers.",
     "zh": "在 Møller–Plesset 微扰级数桥接模型中，在模型假设及所有激发态能级与参考态不简并的条件下，微扰级数的未微扰矩阵与微扰矩阵逐元素等于嵌入复数域的 Fock 矩阵与涨落矩阵。"
   },
   "ChemPaperLib.QuantumChemistry.MollerPlesset.zeroth_order": {
-    "en": "In the Møller–Plesset perturbation expansion under ModelAssumptions and nondegeneracy, any local eigenpair branch (e, w) around t = 0 has zeroth-order energy e(0) equal to the sum of the occupied orbital energies.",
+    "en": "In the Møller–Plesset perturbation expansion under MollerPlessetReferenceModel and nondegeneracy, any local eigenpair branch (e, w) around t = 0 has zeroth-order energy e(0) equal to the sum of the occupied orbital energies.",
     "zh": "在模型假设与非简并条件下的 Møller–Plesset 微扰展开中，t = 0 邻域内任意局部本征对分支 (e, w) 的零阶能量 e(0) 等于占据轨道能之和。"
   },
   "ChemPaperLib.QuantumChemistry.MollerPlesset.first_order_hartree_fock": {
-    "en": "In the Møller–Plesset perturbation expansion under ModelAssumptions, nondegeneracy, and an analytic state branch with w(0) = 0, the sum of zeroth- and first-order energies e(0) + e'(0) equals the Hartree–Fock expectation value of the electronic Hamiltonian on the reference determinant.",
+    "en": "In the Møller–Plesset perturbation expansion under MollerPlessetReferenceModel, nondegeneracy, and an analytic state branch with w(0) = 0, the sum of zeroth- and first-order energies e(0) + e'(0) equals the Hartree–Fock expectation value of the electronic Hamiltonian on the reference determinant.",
     "zh": "在模型假设、非简并及满足 w(0) = 0 的解析态分支条件下，Møller–Plesset 展开的零阶与一阶能量之和 e(0) + e'(0) 等于电子哈密顿量在参考行列式上的 Hartree–Fock 期望值。"
   },
   "ChemPaperLib.QuantumChemistry.MollerPlesset.correlation_integrals": {
-    "en": "In the Møller–Plesset ModelAssumptions setting, the MP2 correlation energy equals minus the sum over all double excitations of the squared two-electron integral divided by the virtual-minus-occupied orbital energy difference.",
+    "en": "In the Møller–Plesset MollerPlessetReferenceModel setting, the MP2 correlation energy equals minus the sum over all double excitations of the squared two-electron integral divided by the virtual-minus-occupied orbital energy difference.",
     "zh": "在 Møller–Plesset 模型假设下，MP2 关联能等于对全部双激发求和后取负号，每项为双电子积分平方除以虚轨道与占据轨道能量差。"
   },
   "ChemPaperLib.QuantumChemistry.MollerPlesset.inactive_second_order": {
-    "en": "In the Møller–Plesset ModelAssumptions setting, for any real denominator d, the squared fluctuation coupling divided by d vanishes for every single excitation and every triple or higher excitation.",
+    "en": "In the Møller–Plesset MollerPlessetReferenceModel setting, for any real denominator d, the squared fluctuation coupling divided by d vanishes for every single excitation and every triple or higher excitation.",
     "zh": "在 Møller–Plesset 模型假设下，对任意实数分母 d，所有单激发及三重以上激发的涨落耦合平方除以 d 均为零。"
   },
   "ChemPaperLib.QuantumChemistry.MollerPlesset.second_order_mp2": {
-    "en": "In the Møller–Plesset perturbation expansion under ModelAssumptions, nondegeneracy, and an analytic state branch with w(0) = 0, the second-order Taylor coefficient e''(0)/2 equals the MP2 correlation energy.",
+    "en": "In the Møller–Plesset perturbation expansion under MollerPlessetReferenceModel, nondegeneracy, and an analytic state branch with w(0) = 0, the second-order Taylor coefficient e''(0)/2 equals the MP2 correlation energy.",
     "zh": "在模型假设、非简并及满足 w(0) = 0 的解析态分支条件下，Møller–Plesset 展开的二阶泰勒系数 e''(0)/2 等于 MP2 关联能。"
   },
   "ChemPaperLib.QuantumChemistry.MollerPlesset.denominator_negative": {
@@ -180,15 +180,15 @@
     "zh": "在 Møller–Plesset 二阶模型中，在严格正的占据-虚轨道能隙（PositiveGap）条件下，每个双激发的占据减虚轨道能量分母均严格为负。"
   },
   "ChemPaperLib.QuantumChemistry.MollerPlesset.correlation_sign": {
-    "en": "In the Møller–Plesset ModelAssumptions setting with a positive occupied-virtual gap, the MP2 correlation energy is nonpositive, and it is strictly negative if and only if at least one double excitation has a nonzero Hamiltonian coupling to the reference.",
+    "en": "In the Møller–Plesset MollerPlessetReferenceModel setting with a positive occupied-virtual gap, the MP2 correlation energy is nonpositive, and it is strictly negative if and only if at least one double excitation has a nonzero Hamiltonian coupling to the reference.",
     "zh": "在满足正占据-虚轨道能隙的 Møller–Plesset 模型假设下，MP2 关联能非正，且其严格为负当且仅当至少存在一个与参考态哈密顿耦合非零的双激发。"
   },
   "ChemPaperLib.QuantumChemistry.MollerPlesset.mp_expansion": {
-    "en": "In the Møller–Plesset ModelAssumptions setting with a positive occupied-virtual gap, there exists an analytic eigenpair branch (e, w) around t = 0 whose zeroth-order, first-order sum, and second-order coefficients equal the Fock sum, the Hartree–Fock energy, and the MP2 correlation energy respectively.",
+    "en": "In the Møller–Plesset MollerPlessetReferenceModel setting with a positive occupied-virtual gap, there exists an analytic eigenpair branch (e, w) around t = 0 whose zeroth-order, first-order sum, and second-order coefficients equal the Fock sum, the Hartree–Fock energy, and the MP2 correlation energy respectively.",
     "zh": "在满足正占据-虚轨道能隙的 Møller–Plesset 模型假设下，存在 t = 0 邻域内的解析本征对分支 (e, w)，其零阶项、零一阶和与二阶系数分别等于 Fock 轨道能和、Hartree–Fock 能量与 MP2 关联能。"
   },
   "ChemPaperLib.QuantumChemistry.MollerPlesset.minimal_basis_witness": {
-    "en": "In the Møller–Plesset model, there exists an explicit two-electron, two-virtual-orbital ModelAssumptions witness with positive gap, occupied energies 0, virtual energies 1, unit double-excitation coupling, and strictly negative MP2 correlation energy −1/2.",
+    "en": "In the Møller–Plesset model, there exists an explicit two-electron, two-virtual-orbital MollerPlessetReferenceModel witness with positive gap, occupied energies 0, virtual energies 1, unit double-excitation coupling, and strictly negative MP2 correlation energy −1/2.",
     "zh": "在 Møller–Plesset 模型中，存在显式的双电子两虚轨道模型假设实例：其具有正能隙、占据能为 0、虚轨道能为 1、双激发耦合为 1，且 MP2 关联能为严格负值 −1/2。"
   },
   "ChemPaperLib.QuantumChemistry.DegeneratePerturbation.compression_symmetric": {
@@ -332,23 +332,23 @@
     "zh": "在满足 PairLaws 的 Koopmans 冻结轨道 Hartree–Fock 模型中，对任意包含占据轨道 k 冻结空穴行列式能量且有下界的容许阳离子能量集合，弛豫阳离子能量的下确界不高于冻结阳离子能量，且弛豫电离能不超过中性态轨道 k 轨道能的相反数。"
   },
   "ChemPaperLib.QuantumChemistry.Koopmans.fockMatrix_occupiedSet": {
-    "en": "In Koopmans' theorem bridge to BrillouinTheorem ModelAssumptions, the Fock matrix evaluated on the standard occupied index set coincides with the upstream BrillouinTheorem Fock matrix.",
+    "en": "In Koopmans' theorem bridge to BrillouinTheorem HartreeFockSystem, the Fock matrix evaluated on the standard occupied index set coincides with the upstream BrillouinTheorem Fock matrix.",
     "zh": "在 Koopmans 定理与 BrillouinTheorem 模型假设的衔接中，在标准占据轨道指标集上计算的 Fock 矩阵与上游 BrillouinTheorem 的 Fock 矩阵完全一致。"
   },
   "ChemPaperLib.QuantumChemistry.Koopmans.canonical_ionization_potential": {
-    "en": "In Koopmans' theorem under BrillouinTheorem ModelAssumptions and PairLaws, when the occupied block of the Fock matrix is diagonal with eigenvalues eps, the frozen ionization energy for occupied orbital k equals −eps(k).",
+    "en": "In Koopmans' theorem under BrillouinTheorem HartreeFockSystem and PairLaws, when the occupied block of the Fock matrix is diagonal with eigenvalues eps, the frozen ionization energy for occupied orbital k equals −eps(k).",
     "zh": "在 BrillouinTheorem 模型假设与 PairLaws 下，当 Fock 矩阵的占据块为以 eps 为对角元的对角阵时，移去占据轨道 k 的冻结电离能等于 −eps(k)。"
   },
   "ChemPaperLib.QuantumChemistry.Koopmans.fock_occupied_action": {
-    "en": "In Koopmans' theorem under BrillouinTheorem ModelAssumptions, extending an occupied coefficient vector u by zero on virtual orbitals is preserved in the occupied subspace under multiplication by the full Fock matrix.",
+    "en": "In Koopmans' theorem under BrillouinTheorem HartreeFockSystem, extending an occupied coefficient vector u by zero on virtual orbitals is preserved in the occupied subspace under multiplication by the full Fock matrix.",
     "zh": "在 BrillouinTheorem 模型假设下的 Koopmans 定理模型中，将占据轨道系数向量 u 在虚轨道上补零后，完整 Fock 矩阵作用于该向量仍保持在占据子空间内。"
   },
   "ChemPaperLib.QuantumChemistry.Koopmans.occupied_rayleigh_bounds": {
-    "en": "In Koopmans' theorem under BrillouinTheorem ModelAssumptions with canonical occupied orbital energies bounded between lo and hi, the Fock Rayleigh expectation of every real unit-norm vector supported on the occupied subspace lies in the closed interval from lo to hi.",
+    "en": "In Koopmans' theorem under BrillouinTheorem HartreeFockSystem with canonical occupied orbital energies bounded between lo and hi, the Fock Rayleigh expectation of every real unit-norm vector supported on the occupied subspace lies in the closed interval from lo to hi.",
     "zh": "在占据轨道正则能级介于 lo 与 hi 之间的 BrillouinTheorem 模型假设下，任意支集在占据子空间内的实单位范数向量的 Fock 期望值均落在闭区间 lo 到 hi 内。"
   },
   "ChemPaperLib.QuantumChemistry.Koopmans.single_hole_bracketing": {
-    "en": "In Koopmans' theorem under BrillouinTheorem ModelAssumptions and PairLaws with canonical occupied energies ordered between core and homo, minus the Fock expectation of any unit-norm occupied hole vector is bracketed between the HOMO and core frozen ionization energies.",
+    "en": "In Koopmans' theorem under BrillouinTheorem HartreeFockSystem and PairLaws with canonical occupied energies ordered between core and homo, minus the Fock expectation of any unit-norm occupied hole vector is bracketed between the HOMO and core frozen ionization energies.",
     "zh": "在满足正则占据能级介于 core 与 homo 之间的 BrillouinTheorem 模型假设与 PairLaws 下，任意单位范数占据空穴向量的负 Fock 期望值夹在 HOMO 与 core 的冻结电离能之间。"
   },
   "ChemPaperLib.QuantumChemistry.Koopmans.two_electron_witness": {
@@ -448,7 +448,7 @@
     "zh": "在满足 Cᵀ S C = I 的 Roothaan–Hall 自洽场模型（Model）中，能量驻定成立，当且仅当轨道可在各自占据与虚子空间内正交旋转为 F(P) 的广义 Roothaan–Hall 正则本征基。"
   },
   "ChemPaperLib.QuantumChemistry.RoothaanHall.brillouin_stationarity": {
-    "en": "In the Roothaan–Hall bridge to BrillouinTheorem ModelAssumptions, if the occupied-virtual entries of the molecular-orbital Fock matrix match those of a Brillouin-stationary determinant model, then the Roothaan–Hall orbital matrix C is stationary.",
+    "en": "In the Roothaan–Hall bridge to BrillouinTheorem HartreeFockSystem, if the occupied-virtual entries of the molecular-orbital Fock matrix match those of a Brillouin-stationary determinant model, then the Roothaan–Hall orbital matrix C is stationary.",
     "zh": "在 Roothaan–Hall 与 BrillouinTheorem 模型假设的衔接中，若分子轨道 Fock 矩阵的占据-虚轨道矩阵元与满足 Brillouin 定理的行列式模型一致，则该 Roothaan–Hall 轨道矩阵 C 是能量驻定的。"
   },
   "ChemPaperLib.QuantumChemistry.RoothaanHall.density_representation": {
@@ -492,7 +492,7 @@
     "zh": "在 Fermi 黄金规则含时微扰模型中，对任意固定的约化普朗克常数 h、时间 t 与常耦合 v，一阶跃迁概率是角频率失谐 w 的连续函数。"
   },
   "ChemPaperLib.QuantumChemistry.FermiGoldenRule.model_transition_probability": {
-    "en": "In the Fermi golden rule bridge to PerturbationSeries ModelAssumptions, the first-order transition probability from the reference state to excited level i at time t equals (‖M.coupling i‖² t² / h²) sinc²(((M.level i − M.base)/h) t / 2).",
+    "en": "In the Fermi golden rule bridge to PerturbationSeries PerturbationModel, the first-order transition probability from the reference state to excited level i at time t equals (‖M.coupling i‖² t² / h²) sinc²(((M.level i − M.base)/h) t / 2).",
     "zh": "在 Fermi 黄金规则与 PerturbationSeries 模型假设的衔接中，t 时刻从参考态到第 i 个激发能级的一阶跃迁概率等于 (‖M.coupling i‖² t² / h²) sinc²(((M.level i − M.base)/h) t / 2)。"
   },
   "ChemPaperLib.QuantumChemistry.FermiGoldenRule.harmonic_amplitude": {

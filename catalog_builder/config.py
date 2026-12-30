@@ -76,6 +76,9 @@ STUDY_ZENODO_SUITES = {
     "phase-eq-nrtl": "Conjectures/PhaseEqThermo",
 }
 
+# `Megatheorems` was retired in chemlib v0.34.0 / FormalChem v0.12.0; it stays
+# in INFRASTRUCTURE solely so parse_growth() excludes it when replaying
+# historical pre-v0.12.0 git snapshots.
 INFRASTRUCTURE = {"Megatheorems", "Meta"}
 
 # Curated showcase declarations rendered on the portal with verbatim Lean 4
@@ -126,11 +129,11 @@ ROADMAP = [
     },
 ]
 
-# Presentation grouping of the 22 namespaces into four layers. The Lean
-# namespaces and the catalog enumeration stay untouched; this only orders the
-# portal's domain overview.
+# Presentation grouping of the 22 active namespaces (21 scientific + Meta) into
+# four layers. The Lean namespaces and the catalog enumeration stay untouched;
+# this only orders the portal's domain overview.
 GROUPS = {
-    "foundations": ["Foundations", "Bridges", "Dynamics", "Composition", "Megatheorems", "Meta"],
+    "foundations": ["Foundations", "Bridges", "Dynamics", "Composition", "Meta"],
     "physical": [
         "Structure", "QuantumChemistry", "Thermodynamics", "StatisticalMechanics",
         "Kinetics", "SpectroscopyAndPhotochemistry",
@@ -168,7 +171,6 @@ DOMAIN_SCOPE = {
     "NuclearAndRadiochemistry": "Bateman decay chains, nuclear stability, isotope effects",
     "ComputationalChemistry": "Equivariant potentials, symplectic integrators, basis sets",
     "EnvironmentalAndGeochemistry": "Pourbaix diagrams, carbonate equilibria, box models",
-    "Megatheorems": "Audited textbook axioms pending discharge",
     "Meta": "Typed proof-status tags and formalization metadata",
 }
 
@@ -198,7 +200,7 @@ LABEL_ZH = {
     "SpectroscopyAndPhotochemistry": "光谱与光化学", "NuclearAndRadiochemistry": "核与放射化学",
     "ComputationalChemistry": "计算化学", "EnvironmentalAndGeochemistry": "环境与地球化学",
     "Composition": "机制组合", "Bridges": "跨域桥接",
-    "Megatheorems": "Megatheorems", "Meta": "元数据",
+    "Meta": "元数据",
 }
 
 SCOPE_ZH = {
@@ -223,7 +225,6 @@ SCOPE_ZH = {
     "NuclearAndRadiochemistry": "Bateman 衰变链、核稳定性、同位素效应",
     "ComputationalChemistry": "等变势能面、辛积分器、基组",
     "EnvironmentalAndGeochemistry": "Pourbaix 图、碳酸盐平衡、箱式模型",
-    "Megatheorems": "待消解的、经审计的教科书公理",
     "Meta": "带类型的证明状态标签与形式化元数据",
 }
 
@@ -236,7 +237,7 @@ MONOGRAM = {
     "AnalyticalChemistry": "Ac", "PolymerAndSoftMatter": "Po", "ChemicalEngineering": "Ce",
     "SpectroscopyAndPhotochemistry": "Sp", "NuclearAndRadiochemistry": "Nu",
     "ComputationalChemistry": "Cc", "EnvironmentalAndGeochemistry": "Eg",
-    "Megatheorems": "Mg", "Meta": "Me",
+    "Meta": "Me",
 }
 
 _AUDIT_VERDICT_SEVERITY: dict[str, int] = {

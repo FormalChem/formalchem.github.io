@@ -415,9 +415,9 @@
     "en": "For a half-filled p-shell or d-shell (n = 2 * l + 1), the high-spin Hund term has L = 0 and admits only the single doubled total angular momentum level j = 2 * l + 1 (that is, J = S).",
     "zh": "对半满的 p 或 d 亚层（n = 2 * l + 1），高自旋 Hund 谱项满足 L = 0，且仅允许唯一的二倍总角动量能级 j = 2 * l + 1（即 J = S）。"
   },
-  "ChemPaperLib.OrganicAndInorganic.HundsRulesTermSymbols.modelAssumptions_satisfiable": {
-    "en": "For every subshell l and electron count n, there exist a spin-orbit coupling constant a, an energy origin, and a level-energy function satisfying the LS-coupling ModelAssumptions.",
-    "zh": "对任意亚层 l 与电子数 n，总存在满足 LS 耦合模型假设 ModelAssumptions 的自旋-轨道耦合常数 a、能量零点与能级函数。"
+  "FormalChem.OrganicAndInorganic.HundsRulesTermSymbols.HundsRulesModel_satisfiable": {
+    "en": "For every subshell l and electron count n, there exist a spin-orbit coupling constant a, an energy origin, and a level-energy function satisfying the LS-coupling HundsRulesModel.",
+    "zh": "对任意亚层 l 与电子数 n，总存在满足 LS 耦合模型假设 HundsRulesModel 的自旋-轨道耦合常数 a、能量零点与能级函数。"
   },
   "ChemPaperLib.OrganicAndInorganic.KineticIsotopeEffect.harmonic_forceLaw": {
     "en": "For a shared harmonic potential with positive force constant k and positive isotope mass m, the second derivative of the potential equals k everywhere and the oscillator frequency satisfies m * frequency^2 = k.",

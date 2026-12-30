@@ -135,105 +135,105 @@
     "en": "In the two-film mass-transfer model, as the film-coefficient ratio r = kL / kG tends to +∞, the interfacial liquid coordinate ratioC converges to the bulk liquid concentration cL and the interfacial pressure converges to m × cL.",
     "zh": "在双膜传质理论模型中，当传质系数比 r = kL / kG 趋于正无穷时，界面液相坐标 ratioC 收敛于液相主体浓度 cL，界面分压收敛于 m × cL。"
   },
-  "ChemPaperLib.ChemicalEngineering.FilmTheory.modelAssumptions_nonempty": {
-    "en": "In the two-film mass-transfer model, the ModelAssumptions record is inhabited by a concrete steady two-film state.",
-    "zh": "在双膜传质理论模型中，模型假设记录 ModelAssumptions 非空，存在具体的稳态双膜传质实例。"
+  "FormalChem.ChemicalEngineering.FilmTheory.TwoFilmModel_nonempty": {
+    "en": "In the two-film mass-transfer model, the TwoFilmModel record is inhabited by a concrete steady two-film state.",
+    "zh": "在双膜传质理论模型中，模型假设记录 TwoFilmModel 非空，存在具体的稳态双膜传质实例。"
   },
   "ChemPaperLib.ChemicalEngineering.DryingKinetics.constantRate_pos": {
-    "en": "Under the convective drying-kinetics ModelAssumptions, the constant-rate drying flux constantRate(d, v) is strictly positive for every positive air velocity v.",
-    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，对任意正空气流速 v，恒速干燥通量 constantRate(d, v) 严格为正。"
+    "en": "Under the convective drying-kinetics DryingKineticsModel, the constant-rate drying flux constantRate(d, v) is strictly positive for every positive air velocity v.",
+    "zh": "在对流干燥动力学模型假设 DryingKineticsModel 下，对任意正空气流速 v，恒速干燥通量 constantRate(d, v) 严格为正。"
   },
   "ChemPaperLib.ChemicalEngineering.DryingKinetics.constantRate_of_surface_equilibrium": {
-    "en": "Under the convective drying-kinetics ModelAssumptions, if the wet-surface vapor pressure satisfies Henry-law equilibrium with positive surface activity at positive R, T, and reference pressure, then constantRate(d, v) equals d.transfer(v) × (henryConstant × activity − d.bulk).",
-    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，若湿表面蒸气压在正的 R、T 与参考压力处与正表面活度满足亨利定律平衡，则 constantRate(d, v) 等于 d.transfer(v) × (henryConstant × activity − d.bulk)。"
+    "en": "Under the convective drying-kinetics DryingKineticsModel, if the wet-surface vapor pressure satisfies Henry-law equilibrium with positive surface activity at positive R, T, and reference pressure, then constantRate(d, v) equals d.transfer(v) × (henryConstant × activity − d.bulk).",
+    "zh": "在对流干燥动力学模型假设 DryingKineticsModel 下，若湿表面蒸气压在正的 R、T 与参考压力处与正表面活度满足亨利定律平衡，则 constantRate(d, v) 等于 d.transfer(v) × (henryConstant × activity − d.bulk)。"
   },
   "ChemPaperLib.ChemicalEngineering.DryingKinetics.rate_of_critical_le": {
-    "en": "Under the convective drying-kinetics ModelAssumptions, for any moisture content x ≥ d.critical, the drying flux rate(d, v, x) equals the constant-rate value d.transfer(v) × (d.surface − d.bulk).",
-    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，对任意满足 x ≥ d.critical 的含湿量 x，干燥通量 rate(d, v, x) 等于恒速干燥通量 d.transfer(v) × (d.surface − d.bulk)。"
+    "en": "Under the convective drying-kinetics DryingKineticsModel, for any moisture content x ≥ d.critical, the drying flux rate(d, v, x) equals the constant-rate value d.transfer(v) × (d.surface − d.bulk).",
+    "zh": "在对流干燥动力学模型假设 DryingKineticsModel 下，对任意满足 x ≥ d.critical 的含湿量 x，干燥通量 rate(d, v, x) 等于恒速干燥通量 d.transfer(v) × (d.surface − d.bulk)。"
   },
   "ChemPaperLib.ChemicalEngineering.DryingKinetics.rate_of_le_critical": {
-    "en": "Under the convective drying-kinetics ModelAssumptions, for any moisture content x ≤ d.critical, the drying flux rate(d, v, x) scales linearly with free moisture as constantRate(d, v) × (x − d.equilibrium) / (d.critical − d.equilibrium).",
-    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，对任意满足 x ≤ d.critical 的含湿量 x，干燥通量 rate(d, v, x) 与自由含湿量成线性比例，等于 constantRate(d, v) × (x − d.equilibrium) / (d.critical − d.equilibrium)。"
+    "en": "Under the convective drying-kinetics DryingKineticsModel, for any moisture content x ≤ d.critical, the drying flux rate(d, v, x) scales linearly with free moisture as constantRate(d, v) × (x − d.equilibrium) / (d.critical − d.equilibrium).",
+    "zh": "在对流干燥动力学模型假设 DryingKineticsModel 下，对任意满足 x ≤ d.critical 的含湿量 x，干燥通量 rate(d, v, x) 与自由含湿量成线性比例，等于 constantRate(d, v) × (x − d.equilibrium) / (d.critical − d.equilibrium)。"
   },
   "ChemPaperLib.ChemicalEngineering.DryingKinetics.rate_continuous": {
-    "en": "Under the convective drying-kinetics ModelAssumptions, the piecewise drying-flux function rate(d, v) is continuous in moisture content everywhere on ℝ.",
-    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，分段干燥通量函数 rate(d, v) 在整个实数轴上关于含湿量连续。"
+    "en": "Under the convective drying-kinetics DryingKineticsModel, the piecewise drying-flux function rate(d, v) is continuous in moisture content everywhere on ℝ.",
+    "zh": "在对流干燥动力学模型假设 DryingKineticsModel 下，分段干燥通量函数 rate(d, v) 在整个实数轴上关于含湿量连续。"
   },
   "ChemPaperLib.ChemicalEngineering.DryingKinetics.rate_critical": {
-    "en": "Under the convective drying-kinetics ModelAssumptions, the drying flux evaluated at the critical moisture content d.critical equals constantRate(d, v).",
-    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，临界含湿量 d.critical 处的干燥通量等于恒速干燥通量 constantRate(d, v)。"
+    "en": "Under the convective drying-kinetics DryingKineticsModel, the drying flux evaluated at the critical moisture content d.critical equals constantRate(d, v).",
+    "zh": "在对流干燥动力学模型假设 DryingKineticsModel 下，临界含湿量 d.critical 处的干燥通量等于恒速干燥通量 constantRate(d, v)。"
   },
   "ChemPaperLib.ChemicalEngineering.DryingKinetics.rate_equilibrium": {
-    "en": "Under the convective drying-kinetics ModelAssumptions, the drying flux evaluated at the equilibrium moisture content d.equilibrium equals 0.",
-    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，平衡含湿量 d.equilibrium 处的干燥通量等于 0。"
+    "en": "Under the convective drying-kinetics DryingKineticsModel, the drying flux evaluated at the equilibrium moisture content d.equilibrium equals 0.",
+    "zh": "在对流干燥动力学模型假设 DryingKineticsModel 下，平衡含湿量 d.equilibrium 处的干燥通量等于 0。"
   },
   "ChemPaperLib.ChemicalEngineering.DryingKinetics.balance_iff_flux": {
-    "en": "Under the convective drying-kinetics ModelAssumptions, for a moisture trajectory X with time derivative u at t, the differential balance BalanceAt(d, v, X, t) holds if and only if −(d.mass / d.area) × u = rate(d, v, X(t)).",
-    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，若含湿量轨迹 X 在时刻 t 的时间导数为 u，则微分物料平衡 BalanceAt(d, v, X, t) 成立当且仅当 −(d.mass / d.area) × u = rate(d, v, X(t))。"
+    "en": "Under the convective drying-kinetics DryingKineticsModel, for a moisture trajectory X with time derivative u at t, the differential balance BalanceAt(d, v, X, t) holds if and only if −(d.mass / d.area) × u = rate(d, v, X(t)).",
+    "zh": "在对流干燥动力学模型假设 DryingKineticsModel 下，若含湿量轨迹 X 在时刻 t 的时间导数为 u，则微分物料平衡 BalanceAt(d, v, X, t) 成立当且仅当 −(d.mass / d.area) × u = rate(d, v, X(t))。"
   },
   "ChemPaperLib.ChemicalEngineering.DryingKinetics.linear_balance": {
-    "en": "Under the convective drying-kinetics ModelAssumptions, the linear moisture trajectory s ↦ x₀ − speed(d, v) × s satisfies BalanceAt at any time t where x₀ − speed(d, v) × t ≥ d.critical.",
-    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，线性含湿量轨迹 s ↦ x₀ − speed(d, v) × s 在任意满足 x₀ − speed(d, v) × t ≥ d.critical 的时刻 t 满足微分平衡 BalanceAt。"
+    "en": "Under the convective drying-kinetics DryingKineticsModel, the linear moisture trajectory s ↦ x₀ − speed(d, v) × s satisfies BalanceAt at any time t where x₀ − speed(d, v) × t ≥ d.critical.",
+    "zh": "在对流干燥动力学模型假设 DryingKineticsModel 下，线性含湿量轨迹 s ↦ x₀ − speed(d, v) × s 在任意满足 x₀ − speed(d, v) × t ≥ d.critical 的时刻 t 满足微分平衡 BalanceAt。"
   },
   "ChemPaperLib.ChemicalEngineering.DryingKinetics.constant_trajectory": {
-    "en": "Under the convective drying-kinetics ModelAssumptions, any moisture trajectory X that satisfies BalanceAt and remains at or above d.critical throughout the closed interval between 0 and t obeys X(t) = X(0) − speed(d, v) × t.",
-    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，若含湿量轨迹 X 在 0 与 t 之间的闭区间上处处满足 BalanceAt 且不低于临界含湿量 d.critical，则必有 X(t) = X(0) − speed(d, v) × t。"
+    "en": "Under the convective drying-kinetics DryingKineticsModel, any moisture trajectory X that satisfies BalanceAt and remains at or above d.critical throughout the closed interval between 0 and t obeys X(t) = X(0) − speed(d, v) × t.",
+    "zh": "在对流干燥动力学模型假设 DryingKineticsModel 下，若含湿量轨迹 X 在 0 与 t 之间的闭区间上处处满足 BalanceAt 且不低于临界含湿量 d.critical，则必有 X(t) = X(0) − speed(d, v) × t。"
   },
   "ChemPaperLib.ChemicalEngineering.DryingKinetics.exponential_balance": {
-    "en": "Under the convective drying-kinetics ModelAssumptions, for positive air velocity v and tc ≤ t, the exponentially decaying moisture curve s ↦ d.equilibrium + (d.critical − d.equilibrium) × exp(−decay(d, v) × (s − tc)) satisfies BalanceAt at time t.",
-    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，对正空气流速 v 与 tc ≤ t，指数衰减含湿量曲线 s ↦ d.equilibrium + (d.critical − d.equilibrium) × exp(−decay(d, v) × (s − tc)) 在时刻 t 满足微分平衡 BalanceAt。"
+    "en": "Under the convective drying-kinetics DryingKineticsModel, for positive air velocity v and tc ≤ t, the exponentially decaying moisture curve s ↦ d.equilibrium + (d.critical − d.equilibrium) × exp(−decay(d, v) × (s − tc)) satisfies BalanceAt at time t.",
+    "zh": "在对流干燥动力学模型假设 DryingKineticsModel 下，对正空气流速 v 与 tc ≤ t，指数衰减含湿量曲线 s ↦ d.equilibrium + (d.critical − d.equilibrium) × exp(−decay(d, v) × (s − tc)) 在时刻 t 满足微分平衡 BalanceAt。"
   },
   "ChemPaperLib.ChemicalEngineering.DryingKinetics.falling_trajectory": {
-    "en": "Under the convective drying-kinetics ModelAssumptions, any moisture trajectory X starting at X(tc) = d.critical that satisfies BalanceAt and stays at or below d.critical throughout the closed interval between tc and t has free moisture X(t) − d.equilibrium = (d.critical − d.equilibrium) × exp(−decay(d, v) × (t − tc)).",
-    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，若含湿量轨迹 X 满足 X(tc) = d.critical 并在 tc 与 t 之间的闭区间上处处满足 BalanceAt 且不超过 d.critical，则其自由含湿量满足 X(t) − d.equilibrium = (d.critical − d.equilibrium) × exp(−decay(d, v) × (t − tc))。"
+    "en": "Under the convective drying-kinetics DryingKineticsModel, any moisture trajectory X starting at X(tc) = d.critical that satisfies BalanceAt and stays at or below d.critical throughout the closed interval between tc and t has free moisture X(t) − d.equilibrium = (d.critical − d.equilibrium) × exp(−decay(d, v) × (t − tc)).",
+    "zh": "在对流干燥动力学模型假设 DryingKineticsModel 下，若含湿量轨迹 X 满足 X(tc) = d.critical 并在 tc 与 t 之间的闭区间上处处满足 BalanceAt 且不超过 d.critical，则其自由含湿量满足 X(t) − d.equilibrium = (d.critical − d.equilibrium) × exp(−decay(d, v) × (t − tc))。"
   },
   "ChemPaperLib.ChemicalEngineering.DryingKinetics.constantTime_eq": {
-    "en": "Under the convective drying-kinetics ModelAssumptions, for any initial moisture x₀ ≥ d.critical, the integral constant-rate drying duration constantTime(d, v, x₀) equals d.mass / (d.area × constantRate(d, v)) × (x₀ − d.critical).",
-    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，对任意满足 x₀ ≥ d.critical 的初始含湿量 x₀，恒速干燥时间积分 constantTime(d, v, x₀) 等于 d.mass / (d.area × constantRate(d, v)) × (x₀ − d.critical)。"
+    "en": "Under the convective drying-kinetics DryingKineticsModel, for any initial moisture x₀ ≥ d.critical, the integral constant-rate drying duration constantTime(d, v, x₀) equals d.mass / (d.area × constantRate(d, v)) × (x₀ − d.critical).",
+    "zh": "在对流干燥动力学模型假设 DryingKineticsModel 下，对任意满足 x₀ ≥ d.critical 的初始含湿量 x₀，恒速干燥时间积分 constantTime(d, v, x₀) 等于 d.mass / (d.area × constantRate(d, v)) × (x₀ − d.critical)。"
   },
   "ChemPaperLib.ChemicalEngineering.DryingKinetics.fallingTime_eq": {
-    "en": "Under the convective drying-kinetics ModelAssumptions, for any final moisture xf in the half-open interval (d.equilibrium, d.critical], the falling-rate drying duration fallingTime(d, v, xf) equals d.mass × (d.critical − d.equilibrium) / (d.area × constantRate(d, v)) × log((d.critical − d.equilibrium) / (xf − d.equilibrium)).",
-    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，对任意属于半开区间 (d.equilibrium, d.critical] 的终了含湿量 xf，降速干燥时间 fallingTime(d, v, xf) 等于 d.mass × (d.critical − d.equilibrium) / (d.area × constantRate(d, v)) × log((d.critical − d.equilibrium) / (xf − d.equilibrium))。"
+    "en": "Under the convective drying-kinetics DryingKineticsModel, for any final moisture xf in the half-open interval (d.equilibrium, d.critical], the falling-rate drying duration fallingTime(d, v, xf) equals d.mass × (d.critical − d.equilibrium) / (d.area × constantRate(d, v)) × log((d.critical − d.equilibrium) / (xf − d.equilibrium)).",
+    "zh": "在对流干燥动力学模型假设 DryingKineticsModel 下，对任意属于半开区间 (d.equilibrium, d.critical] 的终了含湿量 xf，降速干燥时间 fallingTime(d, v, xf) 等于 d.mass × (d.critical − d.equilibrium) / (d.area × constantRate(d, v)) × log((d.critical − d.equilibrium) / (xf − d.equilibrium))。"
   },
   "ChemPaperLib.ChemicalEngineering.DryingKinetics.constant_hitting_time": {
-    "en": "Under the convective drying-kinetics ModelAssumptions, for positive velocity v and a trajectory X starting at X(0) ≥ d.critical that satisfies BalanceAt and stays at or above d.critical on the closed interval between 0 and t, X(t) = d.critical holds if and only if t = constantTime(d, v, X(0)).",
-    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，对正流速 v 及满足 X(0) ≥ d.critical 且在 0 与 t 闭区间上满足 BalanceAt 并始终不低于 d.critical 的轨迹 X，X(t) = d.critical 当且仅当 t = constantTime(d, v, X(0))。"
+    "en": "Under the convective drying-kinetics DryingKineticsModel, for positive velocity v and a trajectory X starting at X(0) ≥ d.critical that satisfies BalanceAt and stays at or above d.critical on the closed interval between 0 and t, X(t) = d.critical holds if and only if t = constantTime(d, v, X(0)).",
+    "zh": "在对流干燥动力学模型假设 DryingKineticsModel 下，对正流速 v 及满足 X(0) ≥ d.critical 且在 0 与 t 闭区间上满足 BalanceAt 并始终不低于 d.critical 的轨迹 X，X(t) = d.critical 当且仅当 t = constantTime(d, v, X(0))。"
   },
   "ChemPaperLib.ChemicalEngineering.DryingKinetics.falling_hitting_time": {
-    "en": "Under the convective drying-kinetics ModelAssumptions, for positive velocity v, final moisture xf in (d.equilibrium, d.critical], and a trajectory X with X(tc) = d.critical obeying BalanceAt and staying at or below d.critical on the closed interval between tc and t, X(t) = xf holds if and only if t − tc = fallingTime(d, v, xf).",
-    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，对正流速 v、属于半开区间 (d.equilibrium, d.critical] 的终了含湿量 xf 以及满足 X(tc) = d.critical 并在 tc 与 t 闭区间上满足 BalanceAt 且不超过 d.critical 的轨迹 X，X(t) = xf 当且仅当 t − tc = fallingTime(d, v, xf)。"
+    "en": "Under the convective drying-kinetics DryingKineticsModel, for positive velocity v, final moisture xf in (d.equilibrium, d.critical], and a trajectory X with X(tc) = d.critical obeying BalanceAt and staying at or below d.critical on the closed interval between tc and t, X(t) = xf holds if and only if t − tc = fallingTime(d, v, xf).",
+    "zh": "在对流干燥动力学模型假设 DryingKineticsModel 下，对正流速 v、属于半开区间 (d.equilibrium, d.critical] 的终了含湿量 xf 以及满足 X(tc) = d.critical 并在 tc 与 t 闭区间上满足 BalanceAt 且不超过 d.critical 的轨迹 X，X(t) = xf 当且仅当 t − tc = fallingTime(d, v, xf)。"
   },
   "ChemPaperLib.ChemicalEngineering.DryingKinetics.totalTime_eq": {
-    "en": "Under the convective drying-kinetics ModelAssumptions, for initial moisture x₀ ≥ d.critical and final moisture xf in (d.equilibrium, d.critical], the total drying time totalTime(d, v, x₀, xf) equals d.mass / (d.area × d.transfer(v) × (d.surface − d.bulk)) times ((x₀ − d.critical) + (d.critical − d.equilibrium) × log((d.critical − d.equilibrium) / (xf − d.equilibrium))).",
-    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，对满足 x₀ ≥ d.critical 的初始含湿量与属于半开区间 (d.equilibrium, d.critical] 的终了含湿量 xf，总干燥时间 totalTime(d, v, x₀, xf) 等于 d.mass / (d.area × d.transfer(v) × (d.surface − d.bulk)) 乘以 ((x₀ − d.critical) + (d.critical − d.equilibrium) × log((d.critical − d.equilibrium) / (xf − d.equilibrium)))。"
+    "en": "Under the convective drying-kinetics DryingKineticsModel, for initial moisture x₀ ≥ d.critical and final moisture xf in (d.equilibrium, d.critical], the total drying time totalTime(d, v, x₀, xf) equals d.mass / (d.area × d.transfer(v) × (d.surface − d.bulk)) times ((x₀ − d.critical) + (d.critical − d.equilibrium) × log((d.critical − d.equilibrium) / (xf − d.equilibrium))).",
+    "zh": "在对流干燥动力学模型假设 DryingKineticsModel 下，对满足 x₀ ≥ d.critical 的初始含湿量与属于半开区间 (d.equilibrium, d.critical] 的终了含湿量 xf，总干燥时间 totalTime(d, v, x₀, xf) 等于 d.mass / (d.area × d.transfer(v) × (d.surface − d.bulk)) 乘以 ((x₀ − d.critical) + (d.critical − d.equilibrium) × log((d.critical − d.equilibrium) / (xf − d.equilibrium)))。"
   },
   "ChemPaperLib.ChemicalEngineering.DryingKinetics.totalTime_of_balance": {
-    "en": "Under the convective drying-kinetics ModelAssumptions, for positive velocity v and a trajectory X satisfying BalanceAt that stays at or above d.critical on the closed interval between 0 and tc, hits d.critical at tc, and stays at or below d.critical on the closed interval between tc and t with X(t) in (d.equilibrium, d.critical], the elapsed time t equals totalTime(d, v, X(0), X(t)).",
-    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，对正流速 v 及满足 BalanceAt 的含湿量轨迹 X，若其在 0 与 tc 闭区间上不低于 d.critical、在 tc 处达到 d.critical、并在 tc 与 t 闭区间上不超过 d.critical 且终值 X(t) 属于 (d.equilibrium, d.critical]，则总耗时 t 等于 totalTime(d, v, X(0), X(t))。"
+    "en": "Under the convective drying-kinetics DryingKineticsModel, for positive velocity v and a trajectory X satisfying BalanceAt that stays at or above d.critical on the closed interval between 0 and tc, hits d.critical at tc, and stays at or below d.critical on the closed interval between tc and t with X(t) in (d.equilibrium, d.critical], the elapsed time t equals totalTime(d, v, X(0), X(t)).",
+    "zh": "在对流干燥动力学模型假设 DryingKineticsModel 下，对正流速 v 及满足 BalanceAt 的含湿量轨迹 X，若其在 0 与 tc 闭区间上不低于 d.critical、在 tc 处达到 d.critical、并在 tc 与 t 闭区间上不超过 d.critical 且终值 X(t) 属于 (d.equilibrium, d.critical]，则总耗时 t 等于 totalTime(d, v, X(0), X(t))。"
   },
   "ChemPaperLib.ChemicalEngineering.DryingKinetics.totalTime_critical_self": {
-    "en": "Under the convective drying-kinetics ModelAssumptions, the total drying time from d.critical to d.critical at any velocity v equals 0.",
-    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，任意空气流速 v 下从临界含湿量 d.critical 干燥至 d.critical 的总时间为 0。"
+    "en": "Under the convective drying-kinetics DryingKineticsModel, the total drying time from d.critical to d.critical at any velocity v equals 0.",
+    "zh": "在对流干燥动力学模型假设 DryingKineticsModel 下，任意空气流速 v 下从临界含湿量 d.critical 干燥至 d.critical 的总时间为 0。"
   },
   "ChemPaperLib.ChemicalEngineering.DryingKinetics.totalTime_strictMono_initial": {
-    "en": "Under the convective drying-kinetics ModelAssumptions, for fixed positive velocity v and final moisture xf in (d.equilibrium, d.critical], totalTime(d, v, x₀, xf) is strictly increasing in the initial moisture x₀ on the closed ray [d.critical, +∞).",
-    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，固定正流速 v 与属于 (d.equilibrium, d.critical] 的终了含湿量 xf，总干燥时间 totalTime(d, v, x₀, xf) 在闭射线 [d.critical, +∞) 上关于初始含湿量 x₀ 严格单调递增。"
+    "en": "Under the convective drying-kinetics DryingKineticsModel, for fixed positive velocity v and final moisture xf in (d.equilibrium, d.critical], totalTime(d, v, x₀, xf) is strictly increasing in the initial moisture x₀ on the closed ray [d.critical, +∞).",
+    "zh": "在对流干燥动力学模型假设 DryingKineticsModel 下，固定正流速 v 与属于 (d.equilibrium, d.critical] 的终了含湿量 xf，总干燥时间 totalTime(d, v, x₀, xf) 在闭射线 [d.critical, +∞) 上关于初始含湿量 x₀ 严格单调递增。"
   },
   "ChemPaperLib.ChemicalEngineering.DryingKinetics.totalTime_strictAnti_final": {
-    "en": "Under the convective drying-kinetics ModelAssumptions, for fixed positive velocity v and initial moisture x₀ ≥ d.critical, totalTime(d, v, x₀, xf) is strictly decreasing in the final moisture xf on the half-open interval (d.equilibrium, d.critical].",
-    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，固定正流速 v 与不小于 d.critical 的初始含湿量 x₀，总干燥时间 totalTime(d, v, x₀, xf) 在半开区间 (d.equilibrium, d.critical] 上关于终了含湿量 xf 严格单调递减。"
+    "en": "Under the convective drying-kinetics DryingKineticsModel, for fixed positive velocity v and initial moisture x₀ ≥ d.critical, totalTime(d, v, x₀, xf) is strictly decreasing in the final moisture xf on the half-open interval (d.equilibrium, d.critical].",
+    "zh": "在对流干燥动力学模型假设 DryingKineticsModel 下，固定正流速 v 与不小于 d.critical 的初始含湿量 x₀，总干燥时间 totalTime(d, v, x₀, xf) 在半开区间 (d.equilibrium, d.critical] 上关于终了含湿量 xf 严格单调递减。"
   },
   "ChemPaperLib.ChemicalEngineering.DryingKinetics.totalTime_strictAnti_velocity": {
-    "en": "Under the convective drying-kinetics ModelAssumptions, when x₀ ≥ d.critical, xf lies in (d.equilibrium, d.critical], and xf is strictly less than x₀, the total drying time is strictly decreasing in the air velocity v on the open ray (0, +∞).",
-    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，当 x₀ ≥ d.critical、xf 属于 (d.equilibrium, d.critical] 且 xf 严格小于 x₀ 时，总干燥时间在开射线 (0, +∞) 上关于空气流速 v 严格单调递减。"
+    "en": "Under the convective drying-kinetics DryingKineticsModel, when x₀ ≥ d.critical, xf lies in (d.equilibrium, d.critical], and xf is strictly less than x₀, the total drying time is strictly decreasing in the air velocity v on the open ray (0, +∞).",
+    "zh": "在对流干燥动力学模型假设 DryingKineticsModel 下，当 x₀ ≥ d.critical、xf 属于 (d.equilibrium, d.critical] 且 xf 严格小于 x₀ 时，总干燥时间在开射线 (0, +∞) 上关于空气流速 v 严格单调递减。"
   },
   "ChemPaperLib.ChemicalEngineering.DryingKinetics.totalTime_tendsto_at_equilibrium": {
-    "en": "Under the convective drying-kinetics ModelAssumptions, for fixed positive velocity v and initial moisture x₀ ≥ d.critical, the total drying time totalTime(d, v, x₀, xf) diverges to +∞ as xf approaches d.equilibrium from above.",
-    "zh": "在对流干燥动力学模型假设 ModelAssumptions 下，固定正流速 v 与不小于 d.critical 的初始含湿量 x₀，当终了含湿量 xf 从右侧趋近于平衡含湿量 d.equilibrium 时，总干燥时间趋于正无穷。"
+    "en": "Under the convective drying-kinetics DryingKineticsModel, for fixed positive velocity v and initial moisture x₀ ≥ d.critical, the total drying time totalTime(d, v, x₀, xf) diverges to +∞ as xf approaches d.equilibrium from above.",
+    "zh": "在对流干燥动力学模型假设 DryingKineticsModel 下，固定正流速 v 与不小于 d.critical 的初始含湿量 x₀，当终了含湿量 xf 从右侧趋近于平衡含湿量 d.equilibrium 时，总干燥时间趋于正无穷。"
   },
-  "ChemPaperLib.ChemicalEngineering.DryingKinetics.modelAssumptions_nonempty": {
-    "en": "In the convective drying-kinetics model, the ModelAssumptions record is inhabited by a concrete physical parameter set.",
-    "zh": "在对流干燥动力学模型中，模型假设记录 ModelAssumptions 非空，存在具体的物理参数实例。"
+  "FormalChem.ChemicalEngineering.DryingKinetics.DryingKineticsModel_nonempty": {
+    "en": "In the convective drying-kinetics model, the DryingKineticsModel record is inhabited by a concrete physical parameter set.",
+    "zh": "在对流干燥动力学模型中，模型假设记录 DryingKineticsModel 非空，存在具体的物理参数实例。"
   },
   "ChemPaperLib.ChemicalEngineering.AdiabaticReactor.enthalpy_balance_iff": {
     "en": "In the lumped adiabatic reactor model with positive normalized feed heat capacity and zero reaction heat-capacity change ∑ ν_i × cp_i = 0, zero outlet-minus-inlet enthalpy flow holds if and only if T = T₀ + adiabaticRise(ΔH_ref, C_feed) × X.",

@@ -20865,8 +20865,8 @@
       "label_zh": "Sand 乘积 j√τ 与电流密度无关",
       "label_en": "Sand product j√τ independent of current density",
       "latex": "j\\sqrt{\\tau} = \\frac{nFc_b\\sqrt{\\pi D}}{2}",
-      "conditions_zh": "ModelAssumptions n F cb D j（各量为正）",
-      "conditions_en": "ModelAssumptions n F cb D j (all positive)."
+      "conditions_zh": "SandEquationModel n F cb D j（各量为正）",
+      "conditions_en": "SandEquationModel n F cb D j (all positive)."
     },
     {
       "decl": "FormalChem.Electrochemistry.SandEquation.sand_product_independent",

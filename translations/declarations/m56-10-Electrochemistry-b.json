@@ -268,20 +268,20 @@
     "zh": "在平面 Cottrell 电位阶跃模型中，当扩散系数 D 与时间 t 均严格为正时，乘积 I(t) √t 为常数，等于 Cottrell 系数 n F A c_b √D / √π。"
   },
   "ChemPaperLib.Electrochemistry.CottrellResponse.current_strictAntiOn": {
-    "en": "In the planar Cottrell potential-step model under its ModelAssumptions, the Faradaic current is strictly decreasing in time on the open half-line (0, +∞).",
-    "zh": "在平面 Cottrell 电位阶跃模型的 ModelAssumptions 条件下，法拉第电流在开半直线 (0, +∞) 上随时间严格单调递减。"
+    "en": "In the planar Cottrell potential-step model under its CottrellResponseModel, the Faradaic current is strictly decreasing in time on the open half-line (0, +∞).",
+    "zh": "在平面 Cottrell 电位阶跃模型的 CottrellResponseModel 条件下，法拉第电流在开半直线 (0, +∞) 上随时间严格单调递减。"
   },
   "ChemPaperLib.Electrochemistry.CottrellResponse.current_second_deriv_pos": {
-    "en": "In the planar Cottrell potential-step model under its ModelAssumptions, the second time derivative of the Faradaic current is strictly positive at every strictly positive time t.",
-    "zh": "在平面 Cottrell 电位阶跃模型的 ModelAssumptions 条件下，法拉第电流对时间的二阶导数在任意严格为正的时间 t 处均严格为正。"
+    "en": "In the planar Cottrell potential-step model under its CottrellResponseModel, the second time derivative of the Faradaic current is strictly positive at every strictly positive time t.",
+    "zh": "在平面 Cottrell 电位阶跃模型的 CottrellResponseModel 条件下，法拉第电流对时间的二阶导数在任意严格为正的时间 t 处均严格为正。"
   },
   "ChemPaperLib.Electrochemistry.CottrellResponse.current_strictConvexOn": {
-    "en": "In the planar Cottrell potential-step model under its ModelAssumptions, the Faradaic current is strictly convex as a function of time on the open half-line (0, +∞).",
-    "zh": "在平面 Cottrell 电位阶跃模型的 ModelAssumptions 条件下，法拉第电流在开半直线 (0, +∞) 上是关于时间的严格凸函数。"
+    "en": "In the planar Cottrell potential-step model under its CottrellResponseModel, the Faradaic current is strictly convex as a function of time on the open half-line (0, +∞).",
+    "zh": "在平面 Cottrell 电位阶跃模型的 CottrellResponseModel 条件下，法拉第电流在开半直线 (0, +∞) 上是关于时间的严格凸函数。"
   },
   "ChemPaperLib.Electrochemistry.CottrellResponse.current_tendsto_zero_time": {
-    "en": "In the planar Cottrell potential-step model under its ModelAssumptions, the Faradaic current diverges to +∞ as time t approaches 0 from above.",
-    "zh": "在平面 Cottrell 电位阶跃模型的 ModelAssumptions 条件下，当时间 t 从正侧趋于 0 时，法拉第电流发散到 +∞。"
+    "en": "In the planar Cottrell potential-step model under its CottrellResponseModel, the Faradaic current diverges to +∞ as time t approaches 0 from above.",
+    "zh": "在平面 Cottrell 电位阶跃模型的 CottrellResponseModel 条件下，当时间 t 从正侧趋于 0 时，法拉第电流发散到 +∞。"
   },
   "ChemPaperLib.Electrochemistry.CottrellResponse.current_tendsto_infty": {
     "en": "In the planar Cottrell potential-step model, for strictly positive diffusivity D, the Faradaic current converges to 0 as time t tends to +∞.",
@@ -300,12 +300,12 @@
     "zh": "在平面 Cottrell 电位阶跃模型中，当扩散系数 D 严格为正且时间 t ≥ 0 时，计时库仑累计电量等于 2 n F A c_b √(D t / π)。"
   },
   "ChemPaperLib.Electrochemistry.CottrellResponse.charge_strictMonoOn": {
-    "en": "In the planar Cottrell potential-step model under its ModelAssumptions, the cumulative Faradaic charge is strictly increasing in time on the closed half-line [0, +∞).",
-    "zh": "在平面 Cottrell 电位阶跃模型的 ModelAssumptions 条件下，累计法拉第电量在闭半直线 [0, +∞) 上随时间严格单调递增。"
+    "en": "In the planar Cottrell potential-step model under its CottrellResponseModel, the cumulative Faradaic charge is strictly increasing in time on the closed half-line [0, +∞).",
+    "zh": "在平面 Cottrell 电位阶跃模型的 CottrellResponseModel 条件下，累计法拉第电量在闭半直线 [0, +∞) 上随时间严格单调递增。"
   },
   "ChemPaperLib.Electrochemistry.CottrellResponse.charge_strictConcaveOn": {
-    "en": "In the planar Cottrell potential-step model under its ModelAssumptions, the cumulative Faradaic charge is strictly concave as a function of time on the closed half-line [0, +∞).",
-    "zh": "在平面 Cottrell 电位阶跃模型的 ModelAssumptions 条件下，累计法拉第电量在闭半直线 [0, +∞) 上是关于时间的严格凹函数。"
+    "en": "In the planar Cottrell potential-step model under its CottrellResponseModel, the cumulative Faradaic charge is strictly concave as a function of time on the closed half-line [0, +∞).",
+    "zh": "在平面 Cottrell 电位阶跃模型的 CottrellResponseModel 条件下，累计法拉第电量在闭半直线 [0, +∞) 上是关于时间的严格凹函数。"
   },
   "ChemPaperLib.Electrochemistry.CottrellResponse.current_eq_faraday_flux": {
     "en": "In the planar Cottrell potential-step model, the total current equals electrode area A times −n F times the zero-migration zero-convection outward-signed Nernst-Planck flux evaluated at the electrode surface.",
@@ -316,8 +316,8 @@
     "zh": "在平面 Cottrell 电位阶跃模型中，当扩散系数 D 与时间 t 均严格为正时，瞬时总电流等于电极面积 A 乘以在有效 Nernst 扩散层厚度 √(π D t) 下计算的稳态平面极限电流密度。"
   },
   "ChemPaperLib.Electrochemistry.CottrellResponse.worked_example": {
-    "en": "In the planar Cottrell potential-step model, setting n = 1, F = 1, A = 1, c_b = 1, and D = π satisfies ModelAssumptions and yields unit current I(1) = 1 and charge Q(1) = 2 at t = 1.",
-    "zh": "在平面 Cottrell 电位阶跃模型中，取 n = 1、F = 1、A = 1、c_b = 1 且 D = π 满足 ModelAssumptions，并在 t = 1 时刻给出电流 I(1) = 1 与电量 Q(1) = 2。"
+    "en": "In the planar Cottrell potential-step model, setting n = 1, F = 1, A = 1, c_b = 1, and D = π satisfies CottrellResponseModel and yields unit current I(1) = 1 and charge Q(1) = 2 at t = 1.",
+    "zh": "在平面 Cottrell 电位阶跃模型中，取 n = 1、F = 1、A = 1、c_b = 1 且 D = π 满足 CottrellResponseModel，并在 t = 1 时刻给出电流 I(1) = 1 与电量 Q(1) = 2。"
   },
   "ChemPaperLib.Electrochemistry.RotatingDisk.cubicIntegral_eq_gamma": {
     "en": "In the rotating disk electrode Levich model, the dimensionless cubic-exponential integral ∫₀^∞ exp(−z³) dz equals the Gamma function value Γ(4/3).",
@@ -444,59 +444,59 @@
     "zh": "在计时电位 Sand 方程模型中，当扩散系数 D 与时间 t 均严格为正时，显式恒流通量浓度剖面在任意实位置 x 处满足 Fick 第二定律 ∂c/∂t = D ∂²c/∂x²。"
   },
   "ChemPaperLib.Electrochemistry.SandEquation.concentration_surface": {
-    "en": "In the chronopotentiometry Sand equation model under its ModelAssumptions, the electrode surface concentration at x = 0 and any real time t equals c_b − 2 j √t / (n F √(π D)).",
-    "zh": "在计时电位 Sand 方程模型的 ModelAssumptions 条件下，电极表面 x = 0 处在任意实时间 t 的浓度等于 c_b − 2 j √t / (n F √(π D))。"
+    "en": "In the chronopotentiometry Sand equation model under its SandEquationModel, the electrode surface concentration at x = 0 and any real time t equals c_b − 2 j √t / (n F √(π D)).",
+    "zh": "在计时电位 Sand 方程模型的 SandEquationModel 条件下，电极表面 x = 0 处在任意实时间 t 的浓度等于 c_b − 2 j √t / (n F √(π D))。"
   },
   "ChemPaperLib.Electrochemistry.SandEquation.transitionTime_pos": {
-    "en": "In the chronopotentiometry Sand equation model under its ModelAssumptions, the Sand transition time τ = π D (n F c_b)² / (4 j²) is strictly positive.",
-    "zh": "在计时电位 Sand 方程模型的 ModelAssumptions 条件下，Sand 过渡时间 τ = π D (n F c_b)² / (4 j²) 严格为正。"
+    "en": "In the chronopotentiometry Sand equation model under its SandEquationModel, the Sand transition time τ = π D (n F c_b)² / (4 j²) is strictly positive.",
+    "zh": "在计时电位 Sand 方程模型的 SandEquationModel 条件下，Sand 过渡时间 τ = π D (n F c_b)² / (4 j²) 严格为正。"
   },
   "ChemPaperLib.Electrochemistry.SandEquation.sand_product": {
-    "en": "In the chronopotentiometry Sand equation model under its ModelAssumptions, the Sand product j √τ equals n F c_b √(π D) / 2.",
-    "zh": "在计时电位 Sand 方程模型的 ModelAssumptions 条件下，Sand 乘积 j √τ 等于 n F c_b √(π D) / 2。"
+    "en": "In the chronopotentiometry Sand equation model under its SandEquationModel, the Sand product j √τ equals n F c_b √(π D) / 2.",
+    "zh": "在计时电位 Sand 方程模型的 SandEquationModel 条件下，Sand 乘积 j √τ 等于 n F c_b √(π D) / 2。"
   },
   "ChemPaperLib.Electrochemistry.SandEquation.sand_total_current": {
-    "en": "In the chronopotentiometry Sand equation model under its ModelAssumptions, for any real electrode area A, the total-current Sand product (j A) √τ equals n F A c_b √(π D) / 2.",
-    "zh": "在计时电位 Sand 方程模型的 ModelAssumptions 条件下，对任意实电极面积 A，总电流形式的 Sand 乘积 (j A) √τ 等于 n F A c_b √(π D) / 2。"
+    "en": "In the chronopotentiometry Sand equation model under its SandEquationModel, for any real electrode area A, the total-current Sand product (j A) √τ equals n F A c_b √(π D) / 2.",
+    "zh": "在计时电位 Sand 方程模型的 SandEquationModel 条件下，对任意实电极面积 A，总电流形式的 Sand 乘积 (j A) √τ 等于 n F A c_b √(π D) / 2。"
   },
   "ChemPaperLib.Electrochemistry.SandEquation.sand_product_independent": {
-    "en": "In the chronopotentiometry Sand equation model under its ModelAssumptions, for any strictly positive alternative current density k, the Sand product j √τ(j) equals k √τ(k) and is therefore independent of the applied current density.",
-    "zh": "在计时电位 Sand 方程模型的 ModelAssumptions 条件下，对任意严格为正的电流密度 k，Sand 乘积 j √τ(j) 等于 k √τ(k)，即不随外加电流密度变化。"
+    "en": "In the chronopotentiometry Sand equation model under its SandEquationModel, for any strictly positive alternative current density k, the Sand product j √τ(j) equals k √τ(k) and is therefore independent of the applied current density.",
+    "zh": "在计时电位 Sand 方程模型的 SandEquationModel 条件下，对任意严格为正的电流密度 k，Sand 乘积 j √τ(j) 等于 k √τ(k)，即不随外加电流密度变化。"
   },
   "ChemPaperLib.Electrochemistry.SandEquation.identify_concentration_diffusivity": {
-    "en": "In the chronopotentiometry Sand equation model under its ModelAssumptions, for any real value p, the Sand product j √τ equals p if and only if c_b √D equals 2 p / (n F √π).",
-    "zh": "在计时电位 Sand 方程模型的 ModelAssumptions 条件下，对任意实数 p，Sand 乘积 j √τ 等于 p 当且仅当 c_b √D 等于 2 p / (n F √π)。"
+    "en": "In the chronopotentiometry Sand equation model under its SandEquationModel, for any real value p, the Sand product j √τ equals p if and only if c_b √D equals 2 p / (n F √π).",
+    "zh": "在计时电位 Sand 方程模型的 SandEquationModel 条件下，对任意实数 p，Sand 乘积 j √τ 等于 p 当且仅当 c_b √D 等于 2 p / (n F √π)。"
   },
   "ChemPaperLib.Electrochemistry.SandEquation.transitionTime_scaling": {
     "en": "In the chronopotentiometry Sand equation model, multiplying the current density j by any strictly positive factor k scales the Sand transition time by 1 / k².",
     "zh": "在计时电位 Sand 方程模型中，将电流密度 j 乘以任意严格为正的因子 k 会使 Sand 过渡时间缩放为原来的 1 / k²。"
   },
   "ChemPaperLib.Electrochemistry.SandEquation.sand_cottrell_ratio": {
-    "en": "In the chronopotentiometry Sand equation model under its ModelAssumptions, at any strictly positive time t and unit electrode area, the ratio of the Sand product j √τ to the Cottrell current-density product I_Cottrell(t) √t equals π / 2.",
-    "zh": "在计时电位 Sand 方程模型的 ModelAssumptions 条件下，在任意严格为正的时间 t 与单位电极面积下，Sand 乘积 j √τ 与 Cottrell 电流密度乘积 I_Cottrell(t) √t 之比等于 π / 2。"
+    "en": "In the chronopotentiometry Sand equation model under its SandEquationModel, at any strictly positive time t and unit electrode area, the ratio of the Sand product j √τ to the Cottrell current-density product I_Cottrell(t) √t equals π / 2.",
+    "zh": "在计时电位 Sand 方程模型的 SandEquationModel 条件下，在任意严格为正的时间 t 与单位电极面积下，Sand 乘积 j √τ 与 Cottrell 电流密度乘积 I_Cottrell(t) √t 之比等于 π / 2。"
   },
   "ChemPaperLib.Electrochemistry.SandEquation.surface_strictAntiOn": {
-    "en": "In the chronopotentiometry Sand equation model under its ModelAssumptions, the electrode surface concentration at x = 0 is strictly decreasing in time on the closed half-line [0, +∞).",
-    "zh": "在计时电位 Sand 方程模型的 ModelAssumptions 条件下，电极表面 x = 0 处的浓度在闭半直线 [0, +∞) 上随时间严格单调递减。"
+    "en": "In the chronopotentiometry Sand equation model under its SandEquationModel, the electrode surface concentration at x = 0 is strictly decreasing in time on the closed half-line [0, +∞).",
+    "zh": "在计时电位 Sand 方程模型的 SandEquationModel 条件下，电极表面 x = 0 处的浓度在闭半直线 [0, +∞) 上随时间严格单调递减。"
   },
   "ChemPaperLib.Electrochemistry.SandEquation.surface_at_transition": {
-    "en": "In the chronopotentiometry Sand equation model under its ModelAssumptions, the electrode surface concentration vanishes exactly at the Sand transition time τ.",
-    "zh": "在计时电位 Sand 方程模型的 ModelAssumptions 条件下，电极表面浓度恰好在 Sand 过渡时间 τ 处降为 0。"
+    "en": "In the chronopotentiometry Sand equation model under its SandEquationModel, the electrode surface concentration vanishes exactly at the Sand transition time τ.",
+    "zh": "在计时电位 Sand 方程模型的 SandEquationModel 条件下，电极表面浓度恰好在 Sand 过渡时间 τ 处降为 0。"
   },
   "ChemPaperLib.Electrochemistry.SandEquation.surface_pos_before": {
-    "en": "In the chronopotentiometry Sand equation model under its ModelAssumptions, the electrode surface concentration remains strictly positive for every time t satisfying 0 ≤ t and strictly less than the transition time τ.",
-    "zh": "在计时电位 Sand 方程模型的 ModelAssumptions 条件下，对所有满足 0 ≤ t 且严格小于过渡时间 τ 的时刻 t，电极表面浓度保持严格为正。"
+    "en": "In the chronopotentiometry Sand equation model under its SandEquationModel, the electrode surface concentration remains strictly positive for every time t satisfying 0 ≤ t and strictly less than the transition time τ.",
+    "zh": "在计时电位 Sand 方程模型的 SandEquationModel 条件下，对所有满足 0 ≤ t 且严格小于过渡时间 τ 的时刻 t，电极表面浓度保持严格为正。"
   },
   "ChemPaperLib.Electrochemistry.SandEquation.surface_neg_after": {
-    "en": "In the chronopotentiometry Sand equation model under its ModelAssumptions, the mathematical continuation of the surface concentration becomes strictly negative for every time t strictly greater than the transition time τ.",
-    "zh": "在计时电位 Sand 方程模型的 ModelAssumptions 条件下，对所有严格大于过渡时间 τ 的时刻 t，表面浓度公式的数学延拓值严格为负。"
+    "en": "In the chronopotentiometry Sand equation model under its SandEquationModel, the mathematical continuation of the surface concentration becomes strictly negative for every time t strictly greater than the transition time τ.",
+    "zh": "在计时电位 Sand 方程模型的 SandEquationModel 条件下，对所有严格大于过渡时间 τ 的时刻 t，表面浓度公式的数学延拓值严格为负。"
   },
   "ChemPaperLib.Electrochemistry.SandEquation.surface_zero_iff": {
-    "en": "In the chronopotentiometry Sand equation model under its ModelAssumptions, for every nonnegative time t ≥ 0, the electrode surface concentration equals 0 if and only if t equals the Sand transition time τ.",
-    "zh": "在计时电位 Sand 方程模型的 ModelAssumptions 条件下，对任意非负时刻 t ≥ 0，电极表面浓度等于 0 当且仅当 t 等于 Sand 过渡时间 τ。"
+    "en": "In the chronopotentiometry Sand equation model under its SandEquationModel, for every nonnegative time t ≥ 0, the electrode surface concentration equals 0 if and only if t equals the Sand transition time τ.",
+    "zh": "在计时电位 Sand 方程模型的 SandEquationModel 条件下，对任意非负时刻 t ≥ 0，电极表面浓度等于 0 当且仅当 t 等于 Sand 过渡时间 τ。"
   },
   "ChemPaperLib.Electrochemistry.SandEquation.worked_example": {
-    "en": "In the chronopotentiometry Sand equation model, unit parameters n = F = c_b = D = j = 1 satisfy ModelAssumptions, giving transition time π / 4 at j = 1 and π / 16 when the current density doubles to j = 2.",
-    "zh": "在计时电位 Sand 方程模型中，单位参数 n = F = c_b = D = j = 1 满足 ModelAssumptions，在 j = 1 时给出过渡时间 π / 4，在电流密度加倍至 j = 2 时给出过渡时间 π / 16。"
+    "en": "In the chronopotentiometry Sand equation model, unit parameters n = F = c_b = D = j = 1 satisfy SandEquationModel, giving transition time π / 4 at j = 1 and π / 16 when the current density doubles to j = 2.",
+    "zh": "在计时电位 Sand 方程模型中，单位参数 n = F = c_b = D = j = 1 满足 SandEquationModel，在 j = 1 时给出过渡时间 π / 4，在电流密度加倍至 j = 2 时给出过渡时间 π / 16。"
   }
 }

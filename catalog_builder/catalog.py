@@ -209,6 +209,9 @@ def entry_records(
             record["url"] = _github_url(repo_url, commit_sha, url_kind, path)
         if source_repo is not None:
             record["source_repo"] = source_repo
+        raw_canonical_id = raw.get("canonical_id")
+        if isinstance(raw_canonical_id, str) and raw_canonical_id.strip():
+            record["canonical_id"] = raw_canonical_id.strip()
         if raw.get("tier"):
             record["tier"] = raw["tier"]
         if zh.get("title"):

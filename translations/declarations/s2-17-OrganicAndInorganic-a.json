@@ -395,7 +395,7 @@
     "en": "Under the local prochiral centre model assumptions, there is a unique unordered pair of enantiotopic sites on the tetrahedral frame.",
     "zh": "在局部前手性中心模型假设下，该四面体骨架上存在唯一的无序对映异位位点对。"
   },
-  "ChemPaperLib.OrganicAndInorganic.ProchiralityAndStereotopicFaces.modelAssumptions_realized": {
+  "FormalChem.OrganicAndInorganic.ProchiralityAndStereotopicFaces.ProchiralityModel_realized": {
     "en": "A tetrahedral centre of type AABC under the full permutation group realizes both the parent-achirality and one-replacement-resolution model assumptions.",
     "zh": "全置换群下的 AABC 型四面体中心同时满足母体非手性与单取代可分辨两项模型假设。"
   },

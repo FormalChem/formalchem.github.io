@@ -1,7 +1,7 @@
 {
   "ChemPaperLib.Kinetics.OscillatoryInstability.positive_equilibrium_jacobian": {
-    "en": "Under the homogeneous Brusselator model assumptions (ModelAssumptions), a concentration state is a zero of the dimensionless vector field if and only if it equals the steady state (A, B/A), both steady-state concentrations are strictly positive, and the Fréchet derivative of the polynomial field at that steady state equals the steady-state Jacobian matrix.",
-    "zh": "在均相 Brusselator 模型假设（ModelAssumptions）下，浓度状态为无量纲向量场零点当且仅当它等于稳态 (A, B/A)，该稳态的两个物种浓度均严格为正，且多项式向量场在稳态处的 Fréchet 导数等于稳态 Jacobian 矩阵。"
+    "en": "Under the homogeneous Brusselator model assumptions (BrusselatorNormalFormModel), a concentration state is a zero of the dimensionless vector field if and only if it equals the steady state (A, B/A), both steady-state concentrations are strictly positive, and the Fréchet derivative of the polynomial field at that steady state equals the steady-state Jacobian matrix.",
+    "zh": "在均相 Brusselator 模型假设（BrusselatorNormalFormModel）下，浓度状态为无量纲向量场零点当且仅当它等于稳态 (A, B/A)，该稳态的两个物种浓度均严格为正，且多项式向量场在稳态处的 Fréchet 导数等于稳态 Jacobian 矩阵。"
   },
   "ChemPaperLib.Kinetics.OscillatoryInstability.dimensional_equilibrium": {
     "en": "In the dimensional Brusselator with positive rate constants k₁, k₂, k₃, k₄ and positive feeds A, B, a concentration pair (x, y) is a zero of the mass-action field if and only if x = (k₁/k₄)A and y = (k₂k₄B)/(k₁k₃A), and both equilibrium concentrations are strictly positive.",
@@ -16,8 +16,8 @@
     "zh": "在 k₂、k₃、k₄ 为正的有量纲 Brusselator 中，对任意实数 k₁、A、B，无量纲 Hopf 失稳裕度 k₂B/k₄ − (1 + (√(k₃/k₄)k₁A/k₄)²) 恒等于 (k₂/k₄) 乘以有量纲超额量 B − (k₄/k₂ + k₃k₁²A²/(k₂k₄²))。"
   },
   "ChemPaperLib.Kinetics.OscillatoryInstability.autocatalytic_slice": {
-    "en": "Under the autocatalysis model assumptions (Autocatalysis.ModelAssumptions), restricting the first component of the homogeneous Brusselator field at B = m.loss − 1 to the constant-total-concentration line y = m.gain − z yields a cubic whose derivative at any real x is −3(x − lowerFold m)(x − upperFold m).",
-    "zh": "在自催化模型假设（Autocatalysis.ModelAssumptions）下，将 B = m.loss − 1 处的均相 Brusselator 向量场第一分量限制在总浓度恒定直线 y = m.gain − z 上，所得三次曲线在任意实数 x 处的导数均为 −3(x − lowerFold m)(x − upperFold m)。"
+    "en": "Under the autocatalysis model assumptions (Autocatalysis.AutocatalysisModel), restricting the first component of the homogeneous Brusselator field at B = m.loss − 1 to the constant-total-concentration line y = m.gain − z yields a cubic whose derivative at any real x is −3(x − lowerFold m)(x − upperFold m).",
+    "zh": "在自催化模型假设（Autocatalysis.AutocatalysisModel）下，将 B = m.loss − 1 处的均相 Brusselator 向量场第一分量限制在总浓度恒定直线 y = m.gain − z 上，所得三次曲线在任意实数 x 处的导数均为 −3(x − lowerFold m)(x − upperFold m)。"
   },
   "ChemPaperLib.Kinetics.OscillatoryInstability.homogeneous_threshold": {
     "en": "For the homogeneous Brusselator with positive feed A and any real B, the steady-state Jacobian has trace B − (1 + A²) and strictly positive determinant A², the Hopf threshold 1 + A² is strictly below (1 + A)², the linearized system is locally asymptotically stable at the origin if and only if B is strictly less than 1 + A², and whenever B strictly exceeds 1 + A² it is not Lyapunov stable.",

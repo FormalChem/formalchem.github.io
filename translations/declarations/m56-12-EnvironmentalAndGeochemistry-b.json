@@ -416,12 +416,12 @@
     "zh": "在涡扩散系数 D 与风速 u 均严格为正的高斯烟羽扩散模型中，任意实下风向坐标 x 处的横向烟羽扩展标准差可分解为 √(2 · D / u) · √x。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume.freePlume_pde": {
-    "en": "Under the Gaussian plume dispersion ModelAssumptions record (positive emission rate Q, wind speed u, and diffusivities Ky, Kz), at every strictly positive downwind distance x and any real source height H and transverse coordinates y and z, the free-space plume satisfies the steady advection-diffusion equation u · ∂C/∂x = Ky · ∂²C/∂y² + Kz · ∂²C/∂z².",
-    "zh": "在高斯烟羽扩散模型的 ModelAssumptions 假设记录（排放率 Q、风速 u 及扩散系数 Ky、Kz 均严格为正）下，在任意严格正下风向距离 x 及任意实源高 H 与横向坐标 y、z 处，自由空间烟羽满足稳态平流-扩散偏微分方程 u · ∂C/∂x = Ky · ∂²C/∂y² + Kz · ∂²C/∂z²。"
+    "en": "Under the Gaussian plume dispersion GaussianPlumeModel record (positive emission rate Q, wind speed u, and diffusivities Ky, Kz), at every strictly positive downwind distance x and any real source height H and transverse coordinates y and z, the free-space plume satisfies the steady advection-diffusion equation u · ∂C/∂x = Ky · ∂²C/∂y² + Kz · ∂²C/∂z².",
+    "zh": "在高斯烟羽扩散模型的 GaussianPlumeModel 假设记录（排放率 Q、风速 u 及扩散系数 Ky、Kz 均严格为正）下，在任意严格正下风向距离 x 及任意实源高 H 与横向坐标 y、z 处，自由空间烟羽满足稳态平流-扩散偏微分方程 u · ∂C/∂x = Ky · ∂²C/∂y² + Kz · ∂²C/∂z²。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume.reflectedPlume_pde": {
-    "en": "Under the Gaussian plume dispersion ModelAssumptions record, at every strictly positive downwind distance x and any real source height H and transverse coordinates y and z, the ground-reflected image plume satisfies the same steady advection-diffusion equation u · ∂C/∂x = Ky · ∂²C/∂y² + Kz · ∂²C/∂z².",
-    "zh": "在高斯烟羽扩散模型的 ModelAssumptions 假设记录下，在任意严格正下风向距离 x 及任意实源高 H 与横向坐标 y、z 处，含镜像源的地面反射烟羽满足同一稳态平流-扩散偏微分方程 u · ∂C/∂x = Ky · ∂²C/∂y² + Kz · ∂²C/∂z²。"
+    "en": "Under the Gaussian plume dispersion GaussianPlumeModel record, at every strictly positive downwind distance x and any real source height H and transverse coordinates y and z, the ground-reflected image plume satisfies the same steady advection-diffusion equation u · ∂C/∂x = Ky · ∂²C/∂y² + Kz · ∂²C/∂z².",
+    "zh": "在高斯烟羽扩散模型的 GaussianPlumeModel 假设记录下，在任意严格正下风向距离 x 及任意实源高 H 与横向坐标 y、z 处，含镜像源的地面反射烟羽满足同一稳态平流-扩散偏微分方程 u · ∂C/∂x = Ky · ∂²C/∂y² + Kz · ∂²C/∂z²。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume.ground_zero_flux": {
     "en": "In the Gaussian plume dispersion model for any real parameters Q, u, Ky, Kz, H, x, and y, the vertical concentration derivative of the reflected plume vanishes identically on the ground plane z = 0.",
@@ -432,24 +432,24 @@
     "zh": "在扩散系数 D、风速 u 与下风向距离 x 均严格为正的高斯烟羽扩散模型中，偏移量为 a、坐标为 s 的迁移时间横向热核等于以 spread(D, u, x) 为标准差的归一化高斯密度。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume.centreline_ground": {
-    "en": "Under the Gaussian plume dispersion ModelAssumptions record, at every strictly positive downwind distance x and any real source height H, the ground-level centreline concentration of the reflected plume equals Q / (π · u · spread(Ky, u, x) · spread(Kz, u, x)) · exp(−H² / (2 · spread(Kz, u, x)²)).",
-    "zh": "在高斯烟羽扩散模型的 ModelAssumptions 假设记录下，在任意严格正下风向距离 x 与任意实源高 H 处，反射烟羽的地面中心线浓度等于 Q / (π · u · spread(Ky, u, x) · spread(Kz, u, x)) · exp(−H² / (2 · spread(Kz, u, x)²))。"
+    "en": "Under the Gaussian plume dispersion GaussianPlumeModel record, at every strictly positive downwind distance x and any real source height H, the ground-level centreline concentration of the reflected plume equals Q / (π · u · spread(Ky, u, x) · spread(Kz, u, x)) · exp(−H² / (2 · spread(Kz, u, x)²)).",
+    "zh": "在高斯烟羽扩散模型的 GaussianPlumeModel 假设记录下，在任意严格正下风向距离 x 与任意实源高 H 处，反射烟羽的地面中心线浓度等于 Q / (π · u · spread(Ky, u, x) · spread(Kz, u, x)) · exp(−H² / (2 · spread(Kz, u, x)²))。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume.centreline_ground_source": {
-    "en": "Under the Gaussian plume dispersion ModelAssumptions record for a ground-level source H = 0, at every strictly positive downwind distance x the ground-level centreline concentration equals Q / (π · u · spread(Ky, u, x) · spread(Kz, u, x)).",
-    "zh": "在高斯烟羽扩散模型的 ModelAssumptions 假设记录下，对于地面源 H = 0，任意严格正下风向距离 x 处的地面中心线浓度等于 Q / (π · u · spread(Ky, u, x) · spread(Kz, u, x))。"
+    "en": "Under the Gaussian plume dispersion GaussianPlumeModel record for a ground-level source H = 0, at every strictly positive downwind distance x the ground-level centreline concentration equals Q / (π · u · spread(Ky, u, x) · spread(Kz, u, x)).",
+    "zh": "在高斯烟羽扩散模型的 GaussianPlumeModel 假设记录下，对于地面源 H = 0，任意严格正下风向距离 x 处的地面中心线浓度等于 Q / (π · u · spread(Ky, u, x) · spread(Kz, u, x))。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume.centreline_pos": {
-    "en": "Under the Gaussian plume dispersion ModelAssumptions record, at every strictly positive downwind distance x and any real source height H, the ground-level centreline concentration of the reflected plume is strictly positive.",
-    "zh": "在高斯烟羽扩散模型的 ModelAssumptions 假设记录下，在任意严格正下风向距离 x 与任意实源高 H 处，反射烟羽的地面中心线浓度严格为正。"
+    "en": "Under the Gaussian plume dispersion GaussianPlumeModel record, at every strictly positive downwind distance x and any real source height H, the ground-level centreline concentration of the reflected plume is strictly positive.",
+    "zh": "在高斯烟羽扩散模型的 GaussianPlumeModel 假设记录下，在任意严格正下风向距离 x 与任意实源高 H 处，反射烟羽的地面中心线浓度严格为正。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume.crosswind_integral": {
-    "en": "Under the Gaussian plume dispersion ModelAssumptions record, at every strictly positive downwind distance x and any real source height H and height z, integrating the reflected plume over all crosswind coordinates y yields (Q / u) · (kernel(Kz, H, x / u, z) + kernel(Kz, −H, x / u, z)).",
-    "zh": "在高斯烟羽扩散模型的 ModelAssumptions 假设记录下，在任意严格正下风向距离 x 及任意实源高 H 与高度 z 处，将反射烟羽沿全部侧风坐标 y 积分得到 (Q / u) · (kernel(Kz, H, x / u, z) + kernel(Kz, −H, x / u, z))。"
+    "en": "Under the Gaussian plume dispersion GaussianPlumeModel record, at every strictly positive downwind distance x and any real source height H and height z, integrating the reflected plume over all crosswind coordinates y yields (Q / u) · (kernel(Kz, H, x / u, z) + kernel(Kz, −H, x / u, z)).",
+    "zh": "在高斯烟羽扩散模型的 GaussianPlumeModel 假设记录下，在任意严格正下风向距离 x 及任意实源高 H 与高度 z 处，将反射烟羽沿全部侧风坐标 y 积分得到 (Q / u) · (kernel(Kz, H, x / u, z) + kernel(Kz, −H, x / u, z))。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume.plane_flux": {
-    "en": "Under the Gaussian plume dispersion ModelAssumptions record, at every strictly positive downwind distance x and any real source height H, the total advective mass flux of the reflected plume integrated over the upper half-plane z ≥ 0 and all crosswind y equals the source emission rate Q.",
-    "zh": "在高斯烟羽扩散模型的 ModelAssumptions 假设记录下，在任意严格正下风向距离 x 与任意实源高 H 处，反射烟羽在上半平面 z ≥ 0 与全部侧风坐标 y 上的总平流质量通量等于源排放率 Q。"
+    "en": "Under the Gaussian plume dispersion GaussianPlumeModel record, at every strictly positive downwind distance x and any real source height H, the total advective mass flux of the reflected plume integrated over the upper half-plane z ≥ 0 and all crosswind y equals the source emission rate Q.",
+    "zh": "在高斯烟羽扩散模型的 GaussianPlumeModel 假设记录下，在任意严格正下风向距离 x 与任意实源高 H 处，反射烟羽在上半平面 z ≥ 0 与全部侧风坐标 y 上的总平流质量通量等于源排放率 Q。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume.spreads_proportional": {
     "en": "In the Gaussian plume dispersion model with strictly positive constant diffusivities Ky and Kz, the vertical spread equals √(Kz / Ky) times the crosswind spread for any real wind speed u and downwind coordinate x.",
@@ -460,11 +460,11 @@
     "zh": "在风速 u、垂向扩散系数 Kz、源高 H 与下风向距离 x 均严格为正的高斯烟羽扩散模型中，垂向扩展标准差等于 H / √2 当且仅当 x 等于峰值距离 H² · u / (4 · Kz)。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume.unique_downwind_maximum": {
-    "en": "Under the Gaussian plume dispersion ModelAssumptions record for a strictly positive source height H, the ground-level centreline concentration at any strictly positive downwind distance x ≠ peakDistance is strictly less than its value at peakDistance.",
-    "zh": "在高斯烟羽扩散模型的 ModelAssumptions 假设记录下，对严格正的源高 H，任意不同于峰值距离 peakDistance 的严格正下风向距离 x 处的地面中心线浓度均严格小于 peakDistance 处的浓度。"
+    "en": "Under the Gaussian plume dispersion GaussianPlumeModel record for a strictly positive source height H, the ground-level centreline concentration at any strictly positive downwind distance x ≠ peakDistance is strictly less than its value at peakDistance.",
+    "zh": "在高斯烟羽扩散模型的 GaussianPlumeModel 假设记录下，对严格正的源高 H，任意不同于峰值距离 peakDistance 的严格正下风向距离 x 处的地面中心线浓度均严格小于 peakDistance 处的浓度。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.GaussianPlume.unit_parameter_witness": {
-    "en": "In the Gaussian plume dispersion model, unit parameters Q = u = Ky = Kz = 1 with source height H = 2 satisfy ModelAssumptions, yield peak distance equal to 1, achieve a strict global maximum of ground-level centreline concentration at x = 1 over all strictly positive distances, and have upper half-plane integral equal to 1 at x = 1.",
-    "zh": "在高斯烟羽扩散模型中，单位参数 Q = u = Ky = Kz = 1 与源高 H = 2 满足 ModelAssumptions，其峰值距离为 1，在所有严格正下风向距离中于 x = 1 处取得地面中心线浓度的严格全局最大值，且在 x = 1 处的上半平面积分为 1。"
+    "en": "In the Gaussian plume dispersion model, unit parameters Q = u = Ky = Kz = 1 with source height H = 2 satisfy GaussianPlumeModel, yield peak distance equal to 1, achieve a strict global maximum of ground-level centreline concentration at x = 1 over all strictly positive distances, and have upper half-plane integral equal to 1 at x = 1.",
+    "zh": "在高斯烟羽扩散模型中，单位参数 Q = u = Ky = Kz = 1 与源高 H = 2 满足 GaussianPlumeModel，其峰值距离为 1，在所有严格正下风向距离中于 x = 1 处取得地面中心线浓度的严格全局最大值，且在 x = 1 处的上半平面积分为 1。"
   }
 }

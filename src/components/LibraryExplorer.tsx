@@ -32,6 +32,7 @@ interface Props {
 
 type IndexEntry = {
   id: string
+  canonical_id?: string | null
   title: string
   title_zh: string | null
   domain: string
@@ -311,6 +312,7 @@ export default function LibraryExplorer({ lang, base, domains, groups }: Props) 
       if (qLower) {
         const fields = [
           entry.id,
+          entry.canonical_id ?? "",
           entry.title,
           entry.title_zh ?? "",
           entry.path,

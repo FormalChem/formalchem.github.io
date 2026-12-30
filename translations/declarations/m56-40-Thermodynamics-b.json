@@ -27,21 +27,21 @@
     "en": "In the Joule-Thomson throttling model, if G is twice continuously differentiable at z, both temperature T and pressure p are nonzero, and pV = nRT holds locally in temperature on the isobar, then the isobaric thermal expansion derivative satisfies (∂V/∂T)_p = V/T.",
     "zh": "在 Joule-Thomson 节流模型中，若 G 在 z 处二阶连续可微、温度 T 与压强 p 均非零且 pV = nRT 在等压线上沿温度局部成立，则等压热膨胀导数满足 (∂V/∂T)_p = V/T。"
   },
-  "ChemPaperLib.Thermodynamics.JouleThomson.modelAssumptions_nonempty": {
-    "en": "In the Joule-Thomson throttling model, the ModelAssumptions record is non-vacuous, witnessed by the quadratic Gibbs potential G(T, p) = −T² and the constant unit-temperature isenthalp θ(p) = 1 on the pressure interval [1, 2] at enthalpy H₀ = 1.",
-    "zh": "在 Joule-Thomson 节流模型中，ModelAssumptions 前提记录非空，可由二次吉布斯势 G(T, p) = −T² 与压强闭区间 [1, 2] 上焓值为 H₀ = 1 的常单位温度等焓线 θ(p) = 1 给出具体实例。"
+  "FormalChem.Thermodynamics.JouleThomson.JouleThomsonModel_nonempty": {
+    "en": "In the Joule-Thomson throttling model, the JouleThomsonModel record is non-vacuous, witnessed by the quadratic Gibbs potential G(T, p) = −T² and the constant unit-temperature isenthalp θ(p) = 1 on the pressure interval [1, 2] at enthalpy H₀ = 1.",
+    "zh": "在 Joule-Thomson 节流模型中，JouleThomsonModel 前提记录非空，可由二次吉布斯势 G(T, p) = −T² 与压强闭区间 [1, 2] 上焓值为 H₀ = 1 的常单位温度等焓线 θ(p) = 1 给出具体实例。"
   },
   "ChemPaperLib.Thermodynamics.JouleThomson.pressureDrop_cools": {
-    "en": "In the Joule-Thomson throttling model, under ModelAssumptions on [lo, hi] with lo strictly less than hi, if the Joule-Thomson coefficient is strictly positive at every interior pressure in (lo, hi), then θ(lo) is strictly less than θ(hi), so throttling from hi to lo cools the fluid.",
-    "zh": "在 Joule-Thomson 节流模型中，在满足闭区间 [lo, hi]（其中 lo 严格小于 hi）上的 ModelAssumptions 条件下，若开区间 (lo, hi) 内每一点的 Joule-Thomson 系数都严格为正，则 θ(lo) 严格小于 θ(hi)，即从高压 hi 节流至低压 lo 使流体降温。"
+    "en": "In the Joule-Thomson throttling model, under JouleThomsonModel on [lo, hi] with lo strictly less than hi, if the Joule-Thomson coefficient is strictly positive at every interior pressure in (lo, hi), then θ(lo) is strictly less than θ(hi), so throttling from hi to lo cools the fluid.",
+    "zh": "在 Joule-Thomson 节流模型中，在满足闭区间 [lo, hi]（其中 lo 严格小于 hi）上的 JouleThomsonModel 条件下，若开区间 (lo, hi) 内每一点的 Joule-Thomson 系数都严格为正，则 θ(lo) 严格小于 θ(hi)，即从高压 hi 节流至低压 lo 使流体降温。"
   },
   "ChemPaperLib.Thermodynamics.JouleThomson.pressureDrop_heats": {
-    "en": "In the Joule-Thomson throttling model, under ModelAssumptions on [lo, hi] with lo strictly less than hi, if the Joule-Thomson coefficient is strictly negative at every interior pressure in (lo, hi), then θ(hi) is strictly less than θ(lo), so throttling from hi to lo heats the fluid.",
-    "zh": "在 Joule-Thomson 节流模型中，在满足闭区间 [lo, hi]（其中 lo 严格小于 hi）上的 ModelAssumptions 条件下，若开区间 (lo, hi) 内每一点的 Joule-Thomson 系数都严格为负，则 θ(hi) 严格小于 θ(lo)，即从高压 hi 节流至低压 lo 使流体升温。"
+    "en": "In the Joule-Thomson throttling model, under JouleThomsonModel on [lo, hi] with lo strictly less than hi, if the Joule-Thomson coefficient is strictly negative at every interior pressure in (lo, hi), then θ(hi) is strictly less than θ(lo), so throttling from hi to lo heats the fluid.",
+    "zh": "在 Joule-Thomson 节流模型中，在满足闭区间 [lo, hi]（其中 lo 严格小于 hi）上的 JouleThomsonModel 条件下，若开区间 (lo, hi) 内每一点的 Joule-Thomson 系数都严格为负，则 θ(hi) 严格小于 θ(lo)，即从高压 hi 节流至低压 lo 使流体升温。"
   },
   "ChemPaperLib.Thermodynamics.JouleThomson.idealGas_throttling": {
-    "en": "In the Joule-Thomson throttling model, under ModelAssumptions on [lo, hi] with strictly positive lo and a local ideal-gas equation of state pV = nRT at every pressure in [lo, hi], every pressure p in [lo, hi] preserves both temperature θ(p) = θ(lo) and internal energy H − pV = H₀ − nRθ(lo).",
-    "zh": "在 Joule-Thomson 节流模型中，在满足闭区间 [lo, hi]（其中 lo 严格为正）上的 ModelAssumptions 且每点局部满足理想气体方程 pV = nRT 时，[lo, hi] 内任意压强 p 处均保持温度 θ(p) = θ(lo) 且内能 H − pV = H₀ − nRθ(lo) 不变。"
+    "en": "In the Joule-Thomson throttling model, under JouleThomsonModel on [lo, hi] with strictly positive lo and a local ideal-gas equation of state pV = nRT at every pressure in [lo, hi], every pressure p in [lo, hi] preserves both temperature θ(p) = θ(lo) and internal energy H − pV = H₀ − nRθ(lo).",
+    "zh": "在 Joule-Thomson 节流模型中，在满足闭区间 [lo, hi]（其中 lo 严格为正）上的 JouleThomsonModel 且每点局部满足理想气体方程 pV = nRT 时，[lo, hi] 内任意压强 p 处均保持温度 θ(p) = θ(lo) 且内能 H − pV = H₀ − nRθ(lo) 不变。"
   },
   "ChemPaperLib.Thermodynamics.JouleThomson.virial_responses": {
     "en": "In the Joule-Thomson truncated-virial model, if G is twice continuously differentiable at z, the second virial coefficient B has derivative B' at T, C_p is nonzero, and V(t, p) = Rt/p + B(t) holds locally near T, then the Joule-Thomson coefficient equals (T B' − B(T)) / C_p and vanishes if and only if T B' = B(T).",
@@ -60,24 +60,24 @@
     "zh": "在 Joule-Thomson 节流模型中，若 G 在 z 处二阶连续可微且 C_p 非零，压强状态方程 P(T, V) 在 (T, V) 处可微、(∂P/∂T)_V 非零且在 T 附近局部满足 P(t, V(t, p)) = p，则 Joule-Thomson 系数为零当且仅当 T(∂P/∂T)_V + V(∂P/∂V)_T = 0。"
   },
   "ChemPaperLib.Thermodynamics.JouleThomson.vanDerWaals_inversion": {
-    "en": "In the Joule-Thomson van der Waals model, for twice continuously differentiable G with nonzero C_p, under VanDerWaals.ModelAssumptions a b R, volume V strictly exceeding b, and the local van der Waals equation of state along the isobar, the Joule-Thomson coefficient vanishes if and only if T equals inversionTemperature(a, b, R, V) and p equals inversionPressure(a, b, V).",
-    "zh": "在 Joule-Thomson 范德瓦尔斯模型中，若 G 二阶连续可微、C_p 非零，满足 VanDerWaals.ModelAssumptions a b R、体积 V 严格大于 b 且沿等压线局部满足范德瓦尔斯状态方程，则 Joule-Thomson 系数为零当且仅当温度 T 等于反转温度 inversionTemperature(a, b, R, V) 且压强 p 等于反转压强 inversionPressure(a, b, V)。"
+    "en": "In the Joule-Thomson van der Waals model, for twice continuously differentiable G with nonzero C_p, under VanDerWaals.JouleThomsonModel a b R, volume V strictly exceeding b, and the local van der Waals equation of state along the isobar, the Joule-Thomson coefficient vanishes if and only if T equals inversionTemperature(a, b, R, V) and p equals inversionPressure(a, b, V).",
+    "zh": "在 Joule-Thomson 范德瓦尔斯模型中，若 G 二阶连续可微、C_p 非零，满足 VanDerWaals.JouleThomsonModel a b R、体积 V 严格大于 b 且沿等压线局部满足范德瓦尔斯状态方程，则 Joule-Thomson 系数为零当且仅当温度 T 等于反转温度 inversionTemperature(a, b, R, V) 且压强 p 等于反转压强 inversionPressure(a, b, V)。"
   },
   "ChemPaperLib.Thermodynamics.JouleThomson.inversionPressure_maximum": {
-    "en": "In the Joule-Thomson van der Waals model, under VanDerWaals.ModelAssumptions a b R and for any volume V strictly exceeding b, the inversion pressure is at most a/(3b²) and attains this maximum if and only if V = 3b.",
-    "zh": "在 Joule-Thomson 范德瓦尔斯模型中，在 VanDerWaals.ModelAssumptions a b R 条件下，对任意严格大于 b 的体积 V，反转压强不超过 a/(3b²)，且取等号当且仅当 V = 3b。"
+    "en": "In the Joule-Thomson van der Waals model, under VanDerWaals.JouleThomsonModel a b R and for any volume V strictly exceeding b, the inversion pressure is at most a/(3b²) and attains this maximum if and only if V = 3b.",
+    "zh": "在 Joule-Thomson 范德瓦尔斯模型中，在 VanDerWaals.JouleThomsonModel a b R 条件下，对任意严格大于 b 的体积 V，反转压强不超过 a/(3b²)，且取等号当且仅当 V = 3b。"
   },
   "ChemPaperLib.Thermodynamics.JouleThomson.inversionPeak_critical_ratios": {
-    "en": "In the Joule-Thomson van der Waals model, under VanDerWaals.ModelAssumptions a b R and VanDerWaals.IsCritical a b R Tc Vc, at the peak inversion volume V = 3b the inversion pressure equals 9 times the critical pressure and the inversion temperature equals 8a/(9Rb) = 3Tc.",
-    "zh": "在 Joule-Thomson 范德瓦尔斯模型中，在 VanDerWaals.ModelAssumptions a b R 与临界条件 VanDerWaals.IsCritical a b R Tc Vc 下，峰值反转体积 V = 3b 处的反转压强等于临界压强的 9 倍，反转温度等于 8a/(9Rb)，即临界温度 Tc 的 3 倍。"
+    "en": "In the Joule-Thomson van der Waals model, under VanDerWaals.JouleThomsonModel a b R and VanDerWaals.IsCritical a b R Tc Vc, at the peak inversion volume V = 3b the inversion pressure equals 9 times the critical pressure and the inversion temperature equals 8a/(9Rb) = 3Tc.",
+    "zh": "在 Joule-Thomson 范德瓦尔斯模型中，在 VanDerWaals.JouleThomsonModel a b R 与临界条件 VanDerWaals.IsCritical a b R Tc Vc 下，峰值反转体积 V = 3b 处的反转压强等于临界压强的 9 倍，反转温度等于 8a/(9Rb)，即临界温度 Tc 的 3 倍。"
   },
   "ChemPaperLib.Thermodynamics.JouleThomson.inversionTemperature_dilute_limit": {
     "en": "In the Joule-Thomson van der Waals model, as molar volume V tends to +∞ along the dilute branch, the inversion temperature converges to the upper inversion limit 2a/(Rb) and the inversion pressure converges to 0.",
     "zh": "在 Joule-Thomson 范德瓦尔斯模型中，当摩尔体积 V 沿稀薄分支趋于 +∞ 时，反转温度收敛到上限反转温度 2a/(Rb)，同时反转压强收敛到 0。"
   },
   "ChemPaperLib.Thermodynamics.JouleThomson.inversionTemperature_lt_dilute_limit": {
-    "en": "In the Joule-Thomson van der Waals model, under VanDerWaals.ModelAssumptions a b R and for every volume V strictly exceeding b, the inversion temperature at V is strictly less than the dilute-limit upper inversion temperature 2a/(Rb).",
-    "zh": "在 Joule-Thomson 范德瓦尔斯模型中，在 VanDerWaals.ModelAssumptions a b R 条件下，对任意严格大于 b 的体积 V，该处的反转温度严格小于稀薄极限上限反转温度 2a/(Rb)。"
+    "en": "In the Joule-Thomson van der Waals model, under VanDerWaals.JouleThomsonModel a b R and for every volume V strictly exceeding b, the inversion temperature at V is strictly less than the dilute-limit upper inversion temperature 2a/(Rb).",
+    "zh": "在 Joule-Thomson 范德瓦尔斯模型中，在 VanDerWaals.JouleThomsonModel a b R 条件下，对任意严格大于 b 的体积 V，该处的反转温度严格小于稀薄极限上限反转温度 2a/(Rb)。"
   },
   "ChemPaperLib.Thermodynamics.CaratheodoryIntegrability.hasIntegratingFactor_univ_iff": {
     "en": "In the Carathéodory Pfaffian heat-form model, a one-form ω has an integrating factor (T, S) on the whole state space if and only if T is everywhere nonzero, S is everywhere differentiable, and ω(x) = T(x)·dS(x) at every state x.",
