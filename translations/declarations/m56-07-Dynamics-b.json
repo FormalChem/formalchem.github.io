@@ -292,8 +292,8 @@
     "zh": "若连续半流 S 存在紧吸收集 K 与严格 Lyapunov 函数 V，则其全局吸引子 setOmega(S, K) 等于 S 之平衡点集的不稳定集。"
   },
   "ChemPaperLib.Dynamics.GlobalAttractor.laSalle_nonincreasing": {
-    "en": "Under LaSalle.ModelAssumptions m for a vector field f, any differentiable function V whose orbital derivative along f is everywhere nonpositive satisfies V(forwardSemiflow m t x) ≤ V(x) for all t ∈ ℝ≥0 and all states x.",
-    "zh": "在向量场 f 满足 LaSalle.ModelAssumptions m 的前提下，任意沿 f 的轨道导数处处非正的可微函数 V 对所有 t ∈ ℝ≥0 及所有状态 x 均满足 V(forwardSemiflow m t x) ≤ V(x)。"
+    "en": "Under LaSalle.FlowModel m for a vector field f, any differentiable function V whose orbital derivative along f is everywhere nonpositive satisfies V(forwardSemiflow m t x) ≤ V(x) for all t ∈ ℝ≥0 and all states x.",
+    "zh": "在向量场 f 满足 LaSalle.FlowModel m 的前提下，任意沿 f 的轨道导数处处非正的可微函数 V 对所有 t ∈ ℝ≥0 及所有状态 x 均满足 V(forwardSemiflow m t x) ≤ V(x)。"
   },
   "ChemPaperLib.Dynamics.GlobalAttractor.decay_absorbing": {
     "en": "In the scalar exponential decay semiflow decaySemiflow, the closed unit ball centered at 0 is an absorbing set for all bounded subsets.",

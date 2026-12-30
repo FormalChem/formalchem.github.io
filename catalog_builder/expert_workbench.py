@@ -78,7 +78,6 @@ _FANIN_THRESHOLD = 6
 # catalog (or whose catalog label is still English).
 _DOMAIN_LABEL_ZH_FALLBACK = {
     "Bridges": "跨域桥接",
-    "Megatheorems": "大定理",
 }
 
 _BLUEPRINT_URLS = {

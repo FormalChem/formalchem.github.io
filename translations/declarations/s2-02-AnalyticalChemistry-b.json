@@ -351,7 +351,7 @@
     "en": "Under the polyprotic model assumptions, the derivative of required base concentration with respect to pH equals the full buffer capacity, which is strictly positive at every pH.",
     "zh": "在多元酸模型假设下，所需强碱浓度关于 pH 的导数等于总缓冲容量，且该缓冲容量在任意 pH 处严格为正。"
   },
-  "ChemPaperLib.AnalyticalChemistry.PolyproticSpeciationAndTitration.modelAssumptions_satisfiable": {
+  "FormalChem.AnalyticalChemistry.PolyproticSpeciationAndTitration.PolyproticSpeciationModel_satisfiable": {
     "en": "For every positive number of acidic protons n, there exist dissociation constants K, acid concentration Ca, and water ion product Kw satisfying the polyprotic speciation and titration model assumptions.",
     "zh": "对任意正质子数 n，都存在满足多元酸物种分布与滴定模型假设的解离常数 K、总酸浓度 Ca 与水的离子积 Kw。"
   },

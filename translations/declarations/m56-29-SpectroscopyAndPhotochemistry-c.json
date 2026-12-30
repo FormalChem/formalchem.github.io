@@ -508,12 +508,12 @@
     "zh": "在单核超精细结构模型中，对任意非零磁偶极常数 A，任意两组相邻磁偶极超精细能级间隔之比等于各自上能级总角动量之比 (f + 2) / (g + 2)。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.normalized_interval": {
-    "en": "In the single-nucleus hyperfine structure model under ModelAssumptions with 2J ≥ 2 and 2I ≥ 2, dividing the adjacent first-order hyperfine interval by its upper total spin F = (f + 2)/2 yields A + 3B (2F² + 1 − 2(J(J + 1) + I(I + 1))) / (2 · quadrupoleDenom(2J, 2I)).",
-    "zh": "在满足 2J ≥ 2 与 2I ≥ 2 的 ModelAssumptions 下的单核超精细结构模型中，将相邻一阶超精细能级间隔除以上能级总角动量 F = (f + 2)/2 得到 A + 3B (2F² + 1 − 2(J(J + 1) + I(I + 1))) / (2 · quadrupoleDenom(2J, 2I))。"
+    "en": "In the single-nucleus hyperfine structure model under HyperfineStructureModel with 2J ≥ 2 and 2I ≥ 2, dividing the adjacent first-order hyperfine interval by its upper total spin F = (f + 2)/2 yields A + 3B (2F² + 1 − 2(J(J + 1) + I(I + 1))) / (2 · quadrupoleDenom(2J, 2I)).",
+    "zh": "在满足 2J ≥ 2 与 2I ≥ 2 的 HyperfineStructureModel 下的单核超精细结构模型中，将相邻一阶超精细能级间隔除以上能级总角动量 F = (f + 2)/2 得到 A + 3B (2F² + 1 − 2(J(J + 1) + I(I + 1))) / (2 · quadrupoleDenom(2J, 2I))。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.quadrupole_breaks_interval_rule": {
-    "en": "In the single-nucleus hyperfine structure model under ModelAssumptions with 2J ≥ 2, 2I ≥ 2, and nonzero electric quadrupole constant B, any two distinct adjacent first-order hyperfine intervals violate the Landé interval rule in cross-multiplied form.",
-    "zh": "在满足 2J ≥ 2、2I ≥ 2 且电四极矩常数 B 非零的 ModelAssumptions 下的单核超精细结构模型中，任意两组不同的相邻一阶超精细能级间隔均以交叉相乘形式破坏 Landé 间隔定则。"
+    "en": "In the single-nucleus hyperfine structure model under HyperfineStructureModel with 2J ≥ 2, 2I ≥ 2, and nonzero electric quadrupole constant B, any two distinct adjacent first-order hyperfine intervals violate the Landé interval rule in cross-multiplied form.",
+    "zh": "在满足 2J ≥ 2、2I ≥ 2 且电四极矩常数 B 非零的 HyperfineStructureModel 下的单核超精细结构模型中，任意两组不同的相邻一阶超精细能级间隔均以交叉相乘形式破坏 Landé 间隔定则。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.dipole_center_of_gravity": {
     "en": "In the single-nucleus hyperfine structure model, the degeneracy-weighted sum of first-order magnetic-dipole hyperfine energies over all allowed F-levels is zero.",
@@ -540,16 +540,16 @@
     "zh": "在单核超精细结构模型中，标量算符 J·I 在每个耦合基矢上均呈对角作用，本征值为 (F(F + 1) − J(J + 1) − I(I + 1)) / 2。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.dipole_hamiltonian_eigenvalue": {
-    "en": "In the single-nucleus hyperfine structure model under ModelAssumptions, the magnetic-dipole Hamiltonian A J·I acts on every coupled basis ket as scalar multiplication by the first-order dipole energy of its F-multiplet.",
-    "zh": "在 ModelAssumptions 下的单核超精细结构模型中，磁偶极哈密顿量 A J·I 在每个耦合基矢上的作用等于乘以所属 F 多重态的一阶磁偶极能量。"
+    "en": "In the single-nucleus hyperfine structure model under HyperfineStructureModel, the magnetic-dipole Hamiltonian A J·I acts on every coupled basis ket as scalar multiplication by the first-order dipole energy of its F-multiplet.",
+    "zh": "在 HyperfineStructureModel 下的单核超精细结构模型中，磁偶极哈密顿量 A J·I 在每个耦合基矢上的作用等于乘以所属 F 多重态的一阶磁偶极能量。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.hyperfine_lande_projection": {
-    "en": "In the single-nucleus hyperfine structure model under ModelAssumptions, for any coupled basis ket with positive total spin F, the projected electronic magnetic-moment operator g_J (J·F) acts as multiplication by the hyperfine Landé factor g_F times F(F + 1).",
-    "zh": "在 ModelAssumptions 下的单核超精细结构模型中，对任意总自旋 F 为正的耦合基矢，投影电子磁矩算符 g_J (J·F) 的作用等于乘以超精细 Landé 因子 g_F 与 F(F + 1) 的乘积。"
+    "en": "In the single-nucleus hyperfine structure model under HyperfineStructureModel, for any coupled basis ket with positive total spin F, the projected electronic magnetic-moment operator g_J (J·F) acts as multiplication by the hyperfine Landé factor g_F times F(F + 1).",
+    "zh": "在 HyperfineStructureModel 下的单核超精细结构模型中，对任意总自旋 F 为正的耦合基矢，投影电子磁矩算符 g_J (J·F) 的作用等于乘以超精细 Landé 因子 g_F 与 F(F + 1) 的乘积。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.weak_field_spacing": {
-    "en": "In the single-nucleus hyperfine structure model under ModelAssumptions, for any allowed positive doubled total spin f and magnetic sublevel m strictly below f, a corresponding coupling channel exists with nonzero F(F + 1), m + 2 is an allowed sublevel, and the weak-field Zeeman energy difference between m + 2 and m equals g_F μ_B B.",
-    "zh": "在 ModelAssumptions 下的单核超精细结构模型中，对任意允许的正倍化总自旋 f 及严格小于 f 的磁子能级 m，存在对应耦合通道且 F(F + 1) 非零，m + 2 仍为允许磁子能级，且 m + 2 与 m 之间的弱场塞曼能量差等于 g_F μ_B B。"
+    "en": "In the single-nucleus hyperfine structure model under HyperfineStructureModel, for any allowed positive doubled total spin f and magnetic sublevel m strictly below f, a corresponding coupling channel exists with nonzero F(F + 1), m + 2 is an allowed sublevel, and the weak-field Zeeman energy difference between m + 2 and m equals g_F μ_B B.",
+    "zh": "在 HyperfineStructureModel 下的单核超精细结构模型中，对任意允许的正倍化总自旋 f 及严格小于 f 的磁子能级 m，存在对应耦合通道且 F(F + 1) 非零，m + 2 仍为允许磁子能级，且 m + 2 与 m 之间的弱场塞曼能量差等于 g_F μ_B B。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.nuclear_intertwining": {
     "en": "In the single-nucleus hyperfine structure model, lifting an electronic transition matrix by the identity on the nuclear spin space intertwines every nuclear observable.",
@@ -583,8 +583,8 @@
     "en": "In the single-nucleus hyperfine structure model, for sodium-23 ²P₃/₂ with any nonzero quadrupole constant B, the electric-quadrupole shifts for doubled F = 0, 2, 4, 6 equal 5B/4, B/4, −3B/4, and B/4 with zero degeneracy-weighted centroid, and the first two total intervals break the 2:1 Landé ratio.",
     "zh": "在单核超精细结构模型中，对电四极矩常数 B 非零的钠-23 ²P₃/₂ 能级，倍化总自旋 F = 0、2、4、6 对应的电四极位移依次为 5B/4、B/4、−3B/4 与 B/4，简并度加权重心为零，且前两个总能级间隔破坏 2:1 的 Landé 比例。"
   },
-  "ChemPaperLib.SpectroscopyAndPhotochemistry.HyperfineStructure.modelAssumptions_nonempty": {
-    "en": "In the single-nucleus hyperfine structure model, the ModelAssumptions parameter record is nonempty (inhabited by a valid instance).",
-    "zh": "在单核超精细结构模型中，ModelAssumptions 参数记录非空（存在有效实例）。"
+  "FormalChem.SpectroscopyAndPhotochemistry.HyperfineStructure.HyperfineStructureModel_nonempty": {
+    "en": "In the single-nucleus hyperfine structure model, the HyperfineStructureModel parameter record is nonempty (inhabited by a valid instance).",
+    "zh": "在单核超精细结构模型中，HyperfineStructureModel 参数记录非空（存在有效实例）。"
   }
 }

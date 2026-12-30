@@ -475,21 +475,21 @@
     "en": "For any strictly positive r and any initial state z strictly greater than −r in the supercritical saddle-node ODE x' = r² − x², the explicit branch orbit starts at z, solves the ODE for all t ≥ 0, and converges to the upper equilibrium r as t → ∞.",
     "zh": "在超临界鞍结方程 x' = r² − x² 中，对任意严格为正的 r 及严格大于 −r 的初值 z，显式分支轨道从 z 出发，对所有 t ≥ 0 均为解，且当 t → ∞ 时收敛于上支平衡点 r。"
   },
-  "ChemPaperLib.Dynamics.SaddleNodeBifurcation.field_modelAssumptions": {
-    "en": "The canonical scalar saddle-node family (x, μ) ↦ μ − x² satisfies the generic fold ModelAssumptions at (x₀, μ₀) = (0, 0) with quadratic coefficient a = −1 and parameter-transversality coefficient b = 1.",
-    "zh": "标准标量鞍结族 (x, μ) ↦ μ − x² 在 (x₀, μ₀) = (0, 0) 处满足一般折分岔的 ModelAssumptions，其中二次系数 a = −1、参数横截系数 b = 1。"
+  "FormalChem.Dynamics.SaddleNodeBifurcation.SaddleNodeModel_field": {
+    "en": "The canonical scalar saddle-node family (x, μ) ↦ μ − x² satisfies the generic fold SaddleNodeModel at (x₀, μ₀) = (0, 0) with quadratic coefficient a = −1 and parameter-transversality coefficient b = 1.",
+    "zh": "标准标量鞍结族 (x, μ) ↦ μ − x² 在 (x₀, μ₀) = (0, 0) 处满足一般折分岔的 SaddleNodeModel，其中二次系数 a = −1、参数横截系数 b = 1。"
   },
   "ChemPaperLib.Dynamics.SaddleNodeBifurcation.rescaled_solution": {
     "en": "For nonzero fold coefficients a and b, the affine time-and-state rescaling τ = |a|t, y(τ) = x(τ/|a|) − x₀, and ν = b(μ − μ₀)/|a| transforms any differentiable solution of x' = f(x, μ) into a solution of the rescaled saddle-node ODE.",
     "zh": "对非零折分岔系数 a 和 b，仿射时间与状态重标度 τ = |a|t、y(τ) = x(τ/|a|) − x₀ 与 ν = b(μ − μ₀)/|a| 将 x' = f(x, μ) 的任意可微解变换为重标度鞍结常微分方程的解。"
   },
   "ChemPaperLib.Dynamics.SaddleNodeBifurcation.generic_fold_reduction": {
-    "en": "Under the generic fold ModelAssumptions for a C² family f at (x₀, μ₀) with nonzero coefficients a and b, the normalized quadratic sign a/|a| is either −1 or 1, and the rescaled field differs from ν + (a/|a|)y² by a remainder that is little-o of |ν| + y² near (0, 0).",
-    "zh": "在 C² 族 f 于 (x₀, μ₀) 处满足非零系数 a、b 的一般折分岔 ModelAssumptions 下，归一化二次符号 a/|a| 为 −1 或 1，且重标度向量场与 ν + (a/|a|)y² 之差在 (0, 0) 附近为 |ν| + y² 的高阶无穷小。"
+    "en": "Under the generic fold SaddleNodeModel for a C² family f at (x₀, μ₀) with nonzero coefficients a and b, the normalized quadratic sign a/|a| is either −1 or 1, and the rescaled field differs from ν + (a/|a|)y² by a remainder that is little-o of |ν| + y² near (0, 0).",
+    "zh": "在 C² 族 f 于 (x₀, μ₀) 处满足非零系数 a、b 的一般折分岔 SaddleNodeModel 下，归一化二次符号 a/|a| 为 −1 或 1，且重标度向量场与 ν + (a/|a|)y² 之差在 (0, 0) 附近为 |ν| + y² 的高阶无穷小。"
   },
   "ChemPaperLib.Dynamics.SaddleNodeBifurcation.equilibrium_graph": {
-    "en": "Under the generic fold ModelAssumptions for a C² family f at (x₀, μ₀), there exists a function m that is C² at x₀ with m(x₀) = μ₀ such that near (x₀, μ₀), f(x, μ) = 0 holds if and only if μ = m(x).",
-    "zh": "在 C² 族 f 于 (x₀, μ₀) 处满足一般折分岔 ModelAssumptions 的条件下，存在在 x₀ 处 C² 且满足 m(x₀) = μ₀ 的函数 m，使得在 (x₀, μ₀) 的某邻域内 f(x, μ) = 0 当且仅当 μ = m(x)。"
+    "en": "Under the generic fold SaddleNodeModel for a C² family f at (x₀, μ₀), there exists a function m that is C² at x₀ with m(x₀) = μ₀ such that near (x₀, μ₀), f(x, μ) = 0 holds if and only if μ = m(x).",
+    "zh": "在 C² 族 f 于 (x₀, μ₀) 处满足一般折分岔 SaddleNodeModel 的条件下，存在在 x₀ 处 C² 且满足 m(x₀) = μ₀ 的函数 m，使得在 (x₀, μ₀) 的某邻域内 f(x, μ) = 0 当且仅当 μ = m(x)。"
   },
   "ChemPaperLib.Dynamics.LotkaVolterra.equilibrium_mem": {
     "en": "For any two-species Lotka–Volterra system with strictly positive Rates p = (α, β, γ, δ), the coexistence equilibrium (γ/δ, α/β) lies in the open positive population quadrant.",

@@ -395,25 +395,25 @@
     "en": "In the homogeneous fluid structure-factor model, under GrandDomain(Z, β, b) with μ strictly less than b and k_B T β = 1, the particle-number variance equals k_B T times the μ-derivative of the mean particle number.",
     "zh": "在均匀流体静态结构因子模型中，在 GrandDomain(Z, β, b)、μ 严格小于 b 且 k_B T β = 1 的条件下，粒子数方差等于 k_B T 乘以平均粒子数对 μ 的导数。"
   },
-  "ChemPaperLib.StatisticalMechanics.StructureFactor.modelAssumptions_nonempty": {
-    "en": "The homogeneous fluid structure-factor ModelAssumptions (combining positive temperature, Boltzmann constant, density, volume, a GrandDomain, integrable correlation, Gibbs-Duhem response, and the pair-count identity) are satisfiable.",
-    "zh": "均匀流体静态结构因子模型的 ModelAssumptions（包含正温度、玻尔兹曼常数、密度、体积、GrandDomain 条件、可积关联、吉布斯-杜亥姆响应与对计数恒等式）存在可满足的实例。"
+  "FormalChem.StatisticalMechanics.StructureFactor.StructureFactorModel_nonempty": {
+    "en": "The homogeneous fluid structure-factor StructureFactorModel (combining positive temperature, Boltzmann constant, density, volume, a GrandDomain, integrable correlation, Gibbs-Duhem response, and the pair-count identity) are satisfiable.",
+    "zh": "均匀流体静态结构因子模型的 StructureFactorModel（包含正温度、玻尔兹曼常数、密度、体积、GrandDomain 条件、可积关联、吉布斯-杜亥姆响应与对计数恒等式）存在可满足的实例。"
   },
   "ChemPaperLib.StatisticalMechanics.StructureFactor.compressibility_sum_rule": {
-    "en": "Under the homogeneous fluid structure-factor ModelAssumptions, S(0) equals the relative particle-number variance Var(N) / E[N] (as a complex number), and Var(N) / E[N] equals ρ k_B T κ.",
-    "zh": "在均匀流体静态结构因子模型的 ModelAssumptions 下，S(0) 等于相对粒子数方差 Var(N) / E[N]（嵌入复数），且 Var(N) / E[N] 等于 ρ k_B T κ。"
+    "en": "Under the homogeneous fluid structure-factor StructureFactorModel, S(0) equals the relative particle-number variance Var(N) / E[N] (as a complex number), and Var(N) / E[N] equals ρ k_B T κ.",
+    "zh": "在均匀流体静态结构因子模型的 StructureFactorModel 下，S(0) 等于相对粒子数方差 Var(N) / E[N]（嵌入复数），且 Var(N) / E[N] 等于 ρ k_B T κ。"
   },
   "ChemPaperLib.StatisticalMechanics.StructureFactor.compressibility_limit": {
-    "en": "Under the homogeneous fluid structure-factor ModelAssumptions, the static structure factor S(k) converges to the compressibility limit ρ k_B T κ as the wave vector k tends to 0.",
-    "zh": "在均匀流体静态结构因子模型的 ModelAssumptions 下，当波矢 k 趋于 0 时，静态结构因子 S(k) 收敛于等温压缩率极限 ρ k_B T κ。"
+    "en": "Under the homogeneous fluid structure-factor StructureFactorModel, the static structure factor S(k) converges to the compressibility limit ρ k_B T κ as the wave vector k tends to 0.",
+    "zh": "在均匀流体静态结构因子模型的 StructureFactorModel 下，当波矢 k 趋于 0 时，静态结构因子 S(k) 收敛于等温压缩率极限 ρ k_B T κ。"
   },
   "ChemPaperLib.StatisticalMechanics.StructureFactor.zeroWave_pos": {
-    "en": "Under the homogeneous fluid structure-factor ModelAssumptions, if the isothermal compressibility κ is strictly positive, then the real part of S(0) is strictly positive.",
-    "zh": "在均匀流体静态结构因子模型的 ModelAssumptions 下，若等温压缩率 κ 严格为正，则 S(0) 的实部严格为正。"
+    "en": "Under the homogeneous fluid structure-factor StructureFactorModel, if the isothermal compressibility κ is strictly positive, then the real part of S(0) is strictly positive.",
+    "zh": "在均匀流体静态结构因子模型的 StructureFactorModel 下，若等温压缩率 κ 严格为正，则 S(0) 的实部严格为正。"
   },
   "ChemPaperLib.StatisticalMechanics.StructureFactor.ideal_compressibility": {
-    "en": "Under the homogeneous fluid structure-factor ModelAssumptions, if the isothermal compressibility equals the ideal-gas value κ = 1 / (ρ k_B T), then S(0) = 1.",
-    "zh": "在均匀流体静态结构因子模型的 ModelAssumptions 下，若等温压缩率等于理想气体值 κ = 1 / (ρ k_B T)，则 S(0) = 1。"
+    "en": "Under the homogeneous fluid structure-factor StructureFactorModel, if the isothermal compressibility equals the ideal-gas value κ = 1 / (ρ k_B T), then S(0) = 1.",
+    "zh": "在均匀流体静态结构因子模型的 StructureFactorModel 下，若等温压缩率等于理想气体值 κ = 1 / (ρ k_B T)，则 S(0) = 1。"
   },
   "ChemPaperLib.StatisticalMechanics.StructureFactor.radial_integrable_iff": {
     "en": "In the homogeneous fluid structure-factor model, a radial function x ↦ h(‖x‖) is integrable on three-dimensional space if and only if r ↦ r² h(r) is integrable on (0, ∞).",

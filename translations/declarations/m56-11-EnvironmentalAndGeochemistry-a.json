@@ -100,28 +100,28 @@
     "zh": "在过渡态理论矿物溶解模型中，当摩尔热能 R * T、反应商 Q 与平衡常数 K 均为正时，饱和比 Q / K 等于 exp(-A / (R * T))，其中 A 为溶解亲和势。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.eyring_balance": {
-    "en": "In the transition-state theory mineral dissolution model, for positive Boltzmann constant kB, Planck constant h, gas constant R, and temperature T, Eyring forward and reverse rates sharing a common transition-state saddle satisfy ModelAssumptions with equilibrium constant exp(-(aqueous - solid) / (R * T)).",
-    "zh": "在过渡态理论矿物溶解模型中，当 Boltzmann 常数 kB、Planck 常数 h、气体常数 R 与温度 T 均为正时，共享同一过渡态鞍点的 Eyring 正逆速率满足 ModelAssumptions，其平衡常数为 exp(-(aqueous - solid) / (R * T))。"
+    "en": "In the transition-state theory mineral dissolution model, for positive Boltzmann constant kB, Planck constant h, gas constant R, and temperature T, Eyring forward and reverse rates sharing a common transition-state saddle satisfy MineralDissolutionModel with equilibrium constant exp(-(aqueous - solid) / (R * T)).",
+    "zh": "在过渡态理论矿物溶解模型中，当 Boltzmann 常数 kB、Planck 常数 h、气体常数 R 与温度 T 均为正时，共享同一过渡态鞍点的 Eyring 正逆速率满足 MineralDissolutionModel，其平衡常数为 exp(-(aqueous - solid) / (R * T))。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.eyring_balance_of_activationRatios": {
-    "en": "In the transition-state theory mineral dissolution model, for positive kB, h, R, T and positive activated-complex equilibrium ratios F and B, the corresponding Eyring Gibbs rates satisfy ModelAssumptions with equilibrium constant F / B.",
-    "zh": "在过渡态理论矿物溶解模型中，当 kB、h、R、T 以及正逆活化络合物平衡比 F 与 B 均为正时，对应的 Eyring 速率满足 ModelAssumptions，其平衡常数为 F / B。"
+    "en": "In the transition-state theory mineral dissolution model, for positive kB, h, R, T and positive activated-complex equilibrium ratios F and B, the corresponding Eyring Gibbs rates satisfy MineralDissolutionModel with equilibrium constant F / B.",
+    "zh": "在过渡态理论矿物溶解模型中，当 kB、h、R、T 以及正逆活化络合物平衡比 F 与 B 均为正时，对应的 Eyring 速率满足 MineralDissolutionModel，其平衡常数为 F / B。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.netRate_eq_saturation": {
-    "en": "Under the mineral dissolution ModelAssumptions, for any aqueous reaction quotient Q, the net dissolution rate kf - kr * Q equals kf * (1 - Q / K).",
-    "zh": "在矿物溶解模型的 ModelAssumptions 假设下，对任意水相反应商 Q，净溶解速率 kf - kr * Q 等于 kf * (1 - Q / K)。"
+    "en": "Under the mineral dissolution MineralDissolutionModel, for any aqueous reaction quotient Q, the net dissolution rate kf - kr * Q equals kf * (1 - Q / K).",
+    "zh": "在矿物溶解模型的 MineralDissolutionModel 假设下，对任意水相反应商 Q，净溶解速率 kf - kr * Q 等于 kf * (1 - Q / K)。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.affinityRate_eq": {
     "en": "In the transition-state theory mineral dissolution model, the affinity-form dissolution rate affinityRate(k, u, A) equals k * (1 - exp(-A / u)).",
     "zh": "在过渡态理论矿物溶解模型中，亲和势形式的溶解速率 affinityRate(k, u, A) 等于 k * (1 - exp(-A / u))。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.netRate_eq_affinityRate": {
-    "en": "Under the mineral dissolution ModelAssumptions, for positive molar thermal energy R * T and positive reaction quotient Q, the net dissolution rate equals affinityRate evaluated at forward constant kf, thermal energy R * T, and dissolution affinity A.",
-    "zh": "在矿物溶解模型的 ModelAssumptions 假设下，当摩尔热能 R * T 与反应商 Q 均为正时，净溶解速率等于以正向速率常数 kf、热能 R * T 与溶解亲和势 A 求值的 affinityRate。"
+    "en": "Under the mineral dissolution MineralDissolutionModel, for positive molar thermal energy R * T and positive reaction quotient Q, the net dissolution rate equals affinityRate evaluated at forward constant kf, thermal energy R * T, and dissolution affinity A.",
+    "zh": "在矿物溶解模型的 MineralDissolutionModel 假设下，当摩尔热能 R * T 与反应商 Q 均为正时，净溶解速率等于以正向速率常数 kf、热能 R * T 与溶解亲和势 A 求值的 affinityRate。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.netRate_eq_lasaga": {
-    "en": "Under the mineral dissolution ModelAssumptions, for positive molar thermal energy R * T and positive reaction quotient Q, the net dissolution rate equals the Lasaga law kf * (1 - exp(-A / (R * T))).",
-    "zh": "在矿物溶解模型的 ModelAssumptions 假设下，当摩尔热能 R * T 与反应商 Q 均为正时，净溶解速率满足 Lasaga 公式 kf * (1 - exp(-A / (R * T)))。"
+    "en": "Under the mineral dissolution MineralDissolutionModel, for positive molar thermal energy R * T and positive reaction quotient Q, the net dissolution rate equals the Lasaga law kf * (1 - exp(-A / (R * T))).",
+    "zh": "在矿物溶解模型的 MineralDissolutionModel 假设下，当摩尔热能 R * T 与反应商 Q 均为正时，净溶解速率满足 Lasaga 公式 kf * (1 - exp(-A / (R * T)))。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.affinityRate_hasDerivAt": {
     "en": "In the transition-state theory mineral dissolution model, the affinity-form dissolution rate has derivative (k / u) * exp(-A / u) with respect to affinity A at every real A.",
@@ -144,8 +144,8 @@
     "zh": "在过渡态理论矿物溶解模型中，当正向速率常数 k 与摩尔热能 u 均为正时，亲和势溶解速率在整个实数集上严格凹。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.netRate_sign": {
-    "en": "Under the mineral dissolution ModelAssumptions with positive molar thermal energy R * T and positive reaction quotient Q, the net dissolution rate is zero, strictly positive, or strictly negative if and only if the dissolution affinity is zero, strictly positive, or strictly negative, respectively.",
-    "zh": "在矿物溶解模型的 ModelAssumptions 假设下，当摩尔热能 R * T 与反应商 Q 为正时，净溶解速率为零、严格为正或严格为负分别当且仅当溶解亲和势为零、严格为正或严格为负。"
+    "en": "Under the mineral dissolution MineralDissolutionModel with positive molar thermal energy R * T and positive reaction quotient Q, the net dissolution rate is zero, strictly positive, or strictly negative if and only if the dissolution affinity is zero, strictly positive, or strictly negative, respectively.",
+    "zh": "在矿物溶解模型的 MineralDissolutionModel 假设下，当摩尔热能 R * T 与反应商 Q 为正时，净溶解速率为零、严格为正或严格为负分别当且仅当溶解亲和势为零、严格为正或严格为负。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.equilibrium_hasDerivAt": {
     "en": "In the transition-state theory mineral dissolution model, at zero affinity (equilibrium), the affinity-form dissolution rate has derivative k / u.",
@@ -187,9 +187,9 @@
     "en": "In the transition-state theory mineral dissolution model, for positive C, R, T, and activation energy E, the fixed-affinity temperature derivative of the dissolution rate at T is strictly positive for all sufficiently large affinities A.",
     "zh": "在过渡态理论矿物溶解模型中，当 C、R、T 与活化能 E 均为正时，对所有充分大的亲和势 A，固定亲和势下的溶解速率在 T 处对温度的导数都严格为正。"
   },
-  "ChemPaperLib.EnvironmentalAndGeochemistry.MineralDissolution.modelAssumptions_nonempty": {
-    "en": "The mineral dissolution ModelAssumptions record is satisfiable, witnessed by unit forward rate constant, reverse rate constant, and equilibrium constant (1, 1, 1).",
-    "zh": "矿物溶解模型的 ModelAssumptions 记录是可满足的，可由正向速率常数、逆向速率常数与平衡常数均为 1 的实例 (1, 1, 1) 见证。"
+  "FormalChem.EnvironmentalAndGeochemistry.MineralDissolution.MineralDissolutionModel_nonempty": {
+    "en": "The mineral dissolution MineralDissolutionModel record is satisfiable, witnessed by unit forward rate constant, reverse rate constant, and equilibrium constant (1, 1, 1).",
+    "zh": "矿物溶解模型的 MineralDissolutionModel 记录是可满足的，可由正向速率常数、逆向速率常数与平衡常数均为 1 的实例 (1, 1, 1) 见证。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.FugacityModel.fugacity_eq": {
     "en": "In the Level-I multimedia environmental fugacity partitioning model, for any EquilibriumState, every pair of compartments i and j shares the exact same equilibrium fugacity s.f(i) = s.f(j).",
@@ -396,12 +396,12 @@
     "zh": "在三阻力干沉降混合层模型中，干沉降 e 折寿命 H / velocity(ra, rb, rc) 等于 H * (ra + rb + rc)。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.DepositionVelocity.column_firstOrderLoss": {
-    "en": "Under the dry deposition mixed-layer ModelAssumptions, the bulk column concentration C satisfies the FirstOrderLoss equation with combined rate constant velocity(ra, rb, rc) / H + J.",
-    "zh": "在干沉降混合层模型的 ModelAssumptions 假设下，混合层柱平均浓度 C 满足总一级衰减常数等于 velocity(ra, rb, rc) / H + J 的 FirstOrderLoss 方程。"
+    "en": "Under the dry deposition mixed-layer DepositionVelocityModel, the bulk column concentration C satisfies the FirstOrderLoss equation with combined rate constant velocity(ra, rb, rc) / H + J.",
+    "zh": "在干沉降混合层模型的 DepositionVelocityModel 假设下，混合层柱平均浓度 C 满足总一级衰减常数等于 velocity(ra, rb, rc) / H + J 的 FirstOrderLoss 方程。"
   },
-  "ChemPaperLib.EnvironmentalAndGeochemistry.DepositionVelocity.modelAssumptions_bridge": {
-    "en": "Under the dry deposition mixed-layer ModelAssumptions, for every nonnegative time t ≥ 0, the bulk concentration decays exponentially as C(t) = C(0) * exp(-(velocity(ra, rb, rc) / H + J) * t).",
-    "zh": "在干沉降混合层模型的 ModelAssumptions 假设下，对任意非负时间 t ≥ 0，主体浓度按 C(t) = C(0) * exp(-(velocity(ra, rb, rc) / H + J) * t) 指数衰减。"
+  "FormalChem.EnvironmentalAndGeochemistry.DepositionVelocity.DepositionVelocityModel_bridge": {
+    "en": "Under the dry deposition mixed-layer DepositionVelocityModel, for every nonnegative time t ≥ 0, the bulk concentration decays exponentially as C(t) = C(0) * exp(-(velocity(ra, rb, rc) / H + J) * t).",
+    "zh": "在干沉降混合层模型的 DepositionVelocityModel 假设下，对任意非负时间 t ≥ 0，主体浓度按 C(t) = C(0) * exp(-(velocity(ra, rb, rc) / H + J) * t) 指数衰减。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.DepositionVelocity.exponential_hasDerivAt": {
     "en": "In the dry deposition mixed-layer removal model, the exponential decay function u ↦ C₀ * exp(-k * u) has derivative -k * (C₀ * exp(-k * t)) at every real time t.",
@@ -427,33 +427,33 @@
     "en": "In the dry deposition mixed-layer model coupled with spectral photolysis BandBalance and FirstOrderLoss at positive C(0), H, ra, rb, rc, and band photolysis frequency, for any t ≥ 0 the concentration reaches C(0) * exp(-1) if and only if t equals the total lifetime τtot, whose reciprocal equals 1 / lifetime(H, ra, rb, rc) + 1 / τJ.",
     "zh": "在耦合光谱光解 BandBalance 与 FirstOrderLoss 的干沉降混合层模型中，当 C(0)、H、ra、rb、rc 及波段光解频率均为正时，对任意 t ≥ 0，浓度达到 C(0) * exp(-1) 当且仅当 t 等于总寿命 τtot，且 1 / τtot = 1 / lifetime(H, ra, rb, rc) + 1 / τJ。"
   },
-  "ChemPaperLib.EnvironmentalAndGeochemistry.DepositionVelocity.modelAssumptions_nonempty": {
-    "en": "The dry deposition mixed-layer ModelAssumptions record is satisfiable, witnessed by H = ra = rb = rc = 1, J = 0, and identically zero concentration and flux functions.",
-    "zh": "干沉降混合层模型的 ModelAssumptions 记录是可满足的，可由 H = ra = rb = rc = 1、J = 0 以及恒为零的浓度与通量函数见证。"
+  "FormalChem.EnvironmentalAndGeochemistry.DepositionVelocity.DepositionVelocityModel_nonempty": {
+    "en": "The dry deposition mixed-layer DepositionVelocityModel record is satisfiable, witnessed by H = ra = rb = rc = 1, J = 0, and identically zero concentration and flux functions.",
+    "zh": "干沉降混合层模型的 DepositionVelocityModel 记录是可满足的，可由 H = ra = rb = rc = 1、J = 0 以及恒为零的浓度与通量函数见证。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.modified_raoult": {
-    "en": "Under the Pankow absorptive gas-particle partitioning ModelAssumptions, the gas-phase partial pressure of the semivolatile solute satisfies the modified Raoult law p = x * gamma * pL.",
-    "zh": "在 Pankow 吸收型气-粒分配模型的 ModelAssumptions 假设下，半挥发性溶质的气相分压满足修正 Raoult 定律 p = x * gamma * pL。"
+    "en": "Under the Pankow absorptive gas-particle partitioning GasParticlePartitioningModel, the gas-phase partial pressure of the semivolatile solute satisfies the modified Raoult law p = x * gamma * pL.",
+    "zh": "在 Pankow 吸收型气-粒分配模型的 GasParticlePartitioningModel 假设下，半挥发性溶质的气相分压满足修正 Raoult 定律 p = x * gamma * pL。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.partitionCoefficient_eq_pankow": {
-    "en": "Under the Pankow absorptive gas-particle partitioning ModelAssumptions, the observed partition coefficient (cp / tsp) / cg equals the Pankow coefficient R * T * f / (M * gamma * pL).",
-    "zh": "在 Pankow 吸收型气-粒分配模型的 ModelAssumptions 假设下，观测气-粒分配系数 (cp / tsp) / cg 等于 Pankow 系数 R * T * f / (M * gamma * pL)。"
+    "en": "Under the Pankow absorptive gas-particle partitioning GasParticlePartitioningModel, the observed partition coefficient (cp / tsp) / cg equals the Pankow coefficient R * T * f / (M * gamma * pL).",
+    "zh": "在 Pankow 吸收型气-粒分配模型的 GasParticlePartitioningModel 假设下，观测气-粒分配系数 (cp / tsp) / cg 等于 Pankow 系数 R * T * f / (M * gamma * pL)。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.partitionCoefficient_eq_density_form": {
-    "en": "Under the Pankow absorptive gas-particle partitioning ModelAssumptions, if the organic-phase mean molar mass satisfies M = rho * Vm, then the partition coefficient equals R * T * f / (rho * Vm * gamma * pL).",
-    "zh": "在 Pankow 吸收型气-粒分配模型的 ModelAssumptions 假设下，若有机相平均摩尔质量满足 M = rho * Vm，则气-粒分配系数等于 R * T * f / (rho * Vm * gamma * pL)。"
+    "en": "Under the Pankow absorptive gas-particle partitioning GasParticlePartitioningModel, if the organic-phase mean molar mass satisfies M = rho * Vm, then the partition coefficient equals R * T * f / (rho * Vm * gamma * pL).",
+    "zh": "在 Pankow 吸收型气-粒分配模型的 GasParticlePartitioningModel 假设下，若有机相平均摩尔质量满足 M = rho * Vm，则气-粒分配系数等于 R * T * f / (rho * Vm * gamma * pL)。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.partitionCoefficient_density_proportionality": {
-    "en": "Under the Pankow absorptive gas-particle partitioning ModelAssumptions with M = rho * Vm, the partition coefficient factors into the temperature-molar-volume prefactor (R * T / Vm) times f / (rho * gamma * pL).",
-    "zh": "在满足 M = rho * Vm 的 Pankow 吸收型气-粒分配模型 ModelAssumptions 假设下，气-粒分配系数可分解为前因子 (R * T / Vm) 与 f / (rho * gamma * pL) 的乘积。"
+    "en": "Under the Pankow absorptive gas-particle partitioning GasParticlePartitioningModel with M = rho * Vm, the partition coefficient factors into the temperature-molar-volume prefactor (R * T / Vm) times f / (rho * gamma * pL).",
+    "zh": "在满足 M = rho * Vm 的 Pankow 吸收型气-粒分配模型 GasParticlePartitioningModel 假设下，气-粒分配系数可分解为前因子 (R * T / Vm) 与 f / (rho * gamma * pL) 的乘积。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.fraction_of_mass_balance": {
     "en": "In the Pankow absorptive gas-particle partitioning model, when gas concentration cg is positive, total concentration equals cg + cp, and particle concentration satisfies cp = K * tsp * cg, the particle-bound fraction cp / total equals boundFraction(K, tsp) = K * tsp / (1 + K * tsp).",
     "zh": "在 Pankow 吸收型气-粒分配模型中，当气相浓度 cg 为正、总浓度满足 total = cg + cp 且颗粒相浓度满足 cp = K * tsp * cg 时，颗粒相占比 cp / total 等于 boundFraction(K, tsp) = K * tsp / (1 + K * tsp)。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.equilibrium_boundFraction": {
-    "en": "Under the Pankow absorptive gas-particle partitioning ModelAssumptions, when total solute concentration equals cg + cp, the equilibrium particle-bound fraction cp / total equals boundFraction evaluated at the Pankow coefficient and TSP.",
-    "zh": "在 Pankow 吸收型气-粒分配模型的 ModelAssumptions 假设下，当总浓度满足 total = cg + cp 时，平衡颗粒相占比 cp / total 等于以 Pankow 系数和总悬浮颗粒物浓度 tsp 求值的 boundFraction。"
+    "en": "Under the Pankow absorptive gas-particle partitioning GasParticlePartitioningModel, when total solute concentration equals cg + cp, the equilibrium particle-bound fraction cp / total equals boundFraction evaluated at the Pankow coefficient and TSP.",
+    "zh": "在 Pankow 吸收型气-粒分配模型的 GasParticlePartitioningModel 假设下，当总浓度满足 total = cg + cp 时，平衡颗粒相占比 cp / total 等于以 Pankow 系数和总悬浮颗粒物浓度 tsp 求值的 boundFraction。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.boundFraction_mem_Ioo": {
     "en": "In the Pankow absorptive gas-particle partitioning model, for positive partition coefficient K and positive suspended particle concentration tsp, the particle-bound fraction lies strictly in the open interval (0, 1).",
@@ -519,17 +519,17 @@
     "en": "In the Pankow absorptive gas-particle partitioning model with positive R, T, f, M, and gamma, the logarithm of the Pankow coefficient expressed as a function of log-vapor-pressure u = log(pL) has constant derivative -1 at every real u.",
     "zh": "在 R、T、f、M 与 gamma 均为正的 Pankow 吸收型气-粒分配模型中，以对数蒸气压 u = log(pL) 为自变量时，Pankow 系数对数在任意实数 u 处的导数恒等于 -1。"
   },
-  "ChemPaperLib.EnvironmentalAndGeochemistry.GasParticlePartitioning.modelAssumptions_nonempty": {
-    "en": "The Pankow absorptive gas-particle partitioning ModelAssumptions record is satisfiable, witnessed by an explicit equilibrium state with R = T = pRef = pL = gamma = tsp = M = 1, p = x = f = cg = 1/2, and cp = 1/4.",
-    "zh": "Pankow 吸收型气-粒分配模型的 ModelAssumptions 记录是可满足的，可由 R = T = pRef = pL = gamma = tsp = M = 1、p = x = f = cg = 1/2 且 cp = 1/4 的显式平衡态见证。"
+  "FormalChem.EnvironmentalAndGeochemistry.GasParticlePartitioning.GasParticlePartitioningModel_nonempty": {
+    "en": "The Pankow absorptive gas-particle partitioning GasParticlePartitioningModel record is satisfiable, witnessed by an explicit equilibrium state with R = T = pRef = pL = gamma = tsp = M = 1, p = x = f = cg = 1/2, and cp = 1/4.",
+    "zh": "Pankow 吸收型气-粒分配模型的 GasParticlePartitioningModel 记录是可满足的，可由 R = T = pRef = pL = gamma = tsp = M = 1、p = x = f = cg = 1/2 且 cp = 1/4 的显式平衡态见证。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.KohlerActivation.raoultLog_firstOrder": {
     "en": "In the Köhler cloud droplet activation model, the ideal Raoult log-activity q ↦ log(1 / (1 + q)) equals 0 at q = 0 and has first derivative -1 at q = 0.",
     "zh": "在 Köhler 云滴活化模型中，理想 Raoult 对数活度 q ↦ log(1 / (1 + q)) 在 q = 0 处取值为 0，且在 q = 0 处的一阶导数等于 -1。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.KohlerActivation.kohlerCurve": {
-    "en": "Under the Köhler cloud droplet activation ModelAssumptions, the Kelvin coefficient A and solute coefficient B are both strictly positive, kelvinFactor = exp(A / r), waterActivity = exp(-B / r³), saturationRatio = exp(A / r - B / r³), and log(saturationRatio) equals logSupersaturation(A, B, r).",
-    "zh": "在 Köhler 云滴活化模型的 ModelAssumptions 假设下，Kelvin 系数 A 与溶质系数 B 均严格为正，且满足 kelvinFactor = exp(A / r)、waterActivity = exp(-B / r³)、saturationRatio = exp(A / r - B / r³) 以及 log(saturationRatio) = logSupersaturation(A, B, r)。"
+    "en": "Under the Köhler cloud droplet activation KohlerActivationModel, the Kelvin coefficient A and solute coefficient B are both strictly positive, kelvinFactor = exp(A / r), waterActivity = exp(-B / r³), saturationRatio = exp(A / r - B / r³), and log(saturationRatio) equals logSupersaturation(A, B, r).",
+    "zh": "在 Köhler 云滴活化模型的 KohlerActivationModel 假设下，Kelvin 系数 A 与溶质系数 B 均严格为正，且满足 kelvinFactor = exp(A / r)、waterActivity = exp(-B / r³)、saturationRatio = exp(A / r - B / r³) 以及 log(saturationRatio) = logSupersaturation(A, B, r)。"
   },
   "ChemPaperLib.EnvironmentalAndGeochemistry.KohlerActivation.excessSaturation_firstOrder": {
     "en": "In the Köhler cloud droplet activation model, the excess saturation ratio s ↦ exp(s) - 1 has derivative 1 at s = 0.",
@@ -595,8 +595,8 @@
     "en": "In the Köhler cloud droplet activation model with positive A, B, G, supercritical ambient supersaturation, and positive initial radius, there exists a droplet radius trajectory r starting at that initial radius that solves the growth ODE for all t ≥ 0, satisfies the linear lower bound initial + G * (ambient - criticalSupersaturation(A, B)) * t ≤ r(t) for all t ≥ 0, and diverges to +∞ as t tends to +∞.",
     "zh": "在 A、B、G 为正、环境过饱和度超临界且初始半径为正的 Köhler 云滴活化模型中，存在从该初始半径出发的液滴半径轨迹 r，对所有 t ≥ 0 满足生长常微分方程及线性下界 initial + G * (ambient - criticalSupersaturation(A, B)) * t ≤ r(t)，并随 t 趋于 +∞ 而发散至 +∞。"
   },
-  "ChemPaperLib.EnvironmentalAndGeochemistry.KohlerActivation.modelAssumptions_nonempty": {
-    "en": "The Köhler cloud droplet activation ModelAssumptions record is satisfiable, witnessed by unit physical constants γ = M = ρ = R = T = i = n = r = 1, Laplace pressure dp = 2, and waterMoles = 4 * π / 3.",
-    "zh": "Köhler 云滴活化模型的 ModelAssumptions 记录是可满足的，可由单位物理常数 γ = M = ρ = R = T = i = n = r = 1、Laplace 压差 dp = 2 及 waterMoles = 4 * π / 3 的实例见证。"
+  "FormalChem.EnvironmentalAndGeochemistry.KohlerActivation.KohlerActivationModel_nonempty": {
+    "en": "The Köhler cloud droplet activation KohlerActivationModel record is satisfiable, witnessed by unit physical constants γ = M = ρ = R = T = i = n = r = 1, Laplace pressure dp = 2, and waterMoles = 4 * π / 3.",
+    "zh": "Köhler 云滴活化模型的 KohlerActivationModel 记录是可满足的，可由单位物理常数 γ = M = ρ = R = T = i = n = r = 1、Laplace 压差 dp = 2 及 waterMoles = 4 * π / 3 的实例见证。"
   }
 }

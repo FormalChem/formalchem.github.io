@@ -124,52 +124,52 @@
     "zh": "在卡诺循环热机模型中，对在温度 T_h 与 T_c 之间运行的任意双热源循环 Cycle C，hotHeat / T_h、coldHeat / T_c 与熵产生 entropyProduction(C) 之和等于 0。"
   },
   "ChemPaperLib.Thermodynamics.CarnotTheorems.work_eq_net_heat": {
-    "en": "In the cyclic Carnot engine model, under the first-law ModelAssumptions on process data P, the work delivered by a closed Cycle C equals the sum of its hot and cold signed heats.",
-    "zh": "在卡诺循环热机模型中，在过程数据 P 满足第一定律 ModelAssumptions 前提下，闭合循环 Cycle C 对外做的功等于其高温与低温有符号传热之和。"
+    "en": "In the cyclic Carnot engine model, under the first-law CyclicProcessLaw on process data P, the work delivered by a closed Cycle C equals the sum of its hot and cold signed heats.",
+    "zh": "在卡诺循环热机模型中，在过程数据 P 满足第一定律 CyclicProcessLaw 前提下，闭合循环 Cycle C 对外做的功等于其高温与低温有符号传热之和。"
   },
   "ChemPaperLib.Thermodynamics.CarnotTheorems.efficiency_decomposition": {
-    "en": "In the cyclic Carnot engine model, under ModelAssumptions on P and strictly positive hot heat intake, the engine efficiency equals the Carnot efficiency 1 − T_c / T_h minus (T_c / hotHeat) times the cycle entropy production.",
-    "zh": "在卡诺循环热机模型中，在 P 满足 ModelAssumptions 且高温吸热严格为正时，热机效率等于卡诺效率 1 − T_c / T_h 减去 (T_c / hotHeat) 与循环熵产生之积。"
+    "en": "In the cyclic Carnot engine model, under CyclicProcessLaw on P and strictly positive hot heat intake, the engine efficiency equals the Carnot efficiency 1 − T_c / T_h minus (T_c / hotHeat) times the cycle entropy production.",
+    "zh": "在卡诺循环热机模型中，在 P 满足 CyclicProcessLaw 且高温吸热严格为正时，热机效率等于卡诺效率 1 − T_c / T_h 减去 (T_c / hotHeat) 与循环熵产生之积。"
   },
   "ChemPaperLib.Thermodynamics.CarnotTheorems.efficiency_le_carnot": {
-    "en": "In the cyclic Carnot engine model, under ModelAssumptions on P and strictly positive hot heat intake, the cycle efficiency is ≤ the Carnot efficiency 1 − T_c / T_h.",
-    "zh": "在卡诺循环热机模型中，在 P 满足 ModelAssumptions 且高温吸热严格为正时，循环效率 ≤ 卡诺效率 1 − T_c / T_h。"
+    "en": "In the cyclic Carnot engine model, under CyclicProcessLaw on P and strictly positive hot heat intake, the cycle efficiency is ≤ the Carnot efficiency 1 − T_c / T_h.",
+    "zh": "在卡诺循环热机模型中，在 P 满足 CyclicProcessLaw 且高温吸热严格为正时，循环效率 ≤ 卡诺效率 1 − T_c / T_h。"
   },
   "ChemPaperLib.Thermodynamics.CarnotTheorems.work_le_carnot": {
-    "en": "In the cyclic Carnot engine model, under ModelAssumptions on P and strictly positive hot heat intake, the work delivered over the cycle is ≤ hotHeat times the Carnot efficiency.",
-    "zh": "在卡诺循环热机模型中，在 P 满足 ModelAssumptions 且高温吸热严格为正时，循环对外做的功 ≤ 高温吸热量与卡诺效率之积。"
+    "en": "In the cyclic Carnot engine model, under CyclicProcessLaw on P and strictly positive hot heat intake, the work delivered over the cycle is ≤ hotHeat times the Carnot efficiency.",
+    "zh": "在卡诺循环热机模型中，在 P 满足 CyclicProcessLaw 且高温吸热严格为正时，循环对外做的功 ≤ 高温吸热量与卡诺效率之积。"
   },
   "ChemPaperLib.Thermodynamics.CarnotTheorems.rejectedHeat_pos": {
     "en": "In the cyclic Carnot engine model, any two-reservoir Cycle C with strictly positive hot heat intake necessarily rejects strictly positive heat to the cold reservoir.",
     "zh": "在卡诺循环热机模型中，任意高温吸热严格为正的双热源循环 Cycle C 必然向低温热源放出严格为正的热量。"
   },
   "ChemPaperLib.Thermodynamics.CarnotTheorems.efficiency_lt_one": {
-    "en": "In the cyclic Carnot engine model, under ModelAssumptions on P and strictly positive hot heat intake, the cycle efficiency is strictly less than 1.",
-    "zh": "在卡诺循环热机模型中，在 P 满足 ModelAssumptions 且高温吸热严格为正时，循环效率严格小于 1。"
+    "en": "In the cyclic Carnot engine model, under CyclicProcessLaw on P and strictly positive hot heat intake, the cycle efficiency is strictly less than 1.",
+    "zh": "在卡诺循环热机模型中，在 P 满足 CyclicProcessLaw 且高温吸热严格为正时，循环效率严格小于 1。"
   },
   "ChemPaperLib.Thermodynamics.CarnotTheorems.efficiency_eq_carnot_iff": {
-    "en": "In the cyclic Carnot engine model, under ModelAssumptions on P and strictly positive hot heat intake, the cycle efficiency equals the Carnot efficiency if and only if its entropy production equals 0.",
-    "zh": "在卡诺循环热机模型中，在 P 满足 ModelAssumptions 且高温吸热严格为正时，循环效率等于卡诺效率当且仅当其熵产生等于 0。"
+    "en": "In the cyclic Carnot engine model, under CyclicProcessLaw on P and strictly positive hot heat intake, the cycle efficiency equals the Carnot efficiency if and only if its entropy production equals 0.",
+    "zh": "在卡诺循环热机模型中，在 P 满足 CyclicProcessLaw 且高温吸热严格为正时，循环效率等于卡诺效率当且仅当其熵产生等于 0。"
   },
   "ChemPaperLib.Thermodynamics.CarnotTheorems.efficiency_lt_carnot_iff": {
-    "en": "In the cyclic Carnot engine model, under ModelAssumptions on P and strictly positive hot heat intake, the cycle efficiency is strictly less than the Carnot efficiency if and only if its entropy production is strictly positive.",
-    "zh": "在卡诺循环热机模型中，在 P 满足 ModelAssumptions 且高温吸热严格为正时，循环效率严格小于卡诺效率当且仅当其熵产生严格为正。"
+    "en": "In the cyclic Carnot engine model, under CyclicProcessLaw on P and strictly positive hot heat intake, the cycle efficiency is strictly less than the Carnot efficiency if and only if its entropy production is strictly positive.",
+    "zh": "在卡诺循环热机模型中，在 P 满足 CyclicProcessLaw 且高温吸热严格为正时，循环效率严格小于卡诺效率当且仅当其熵产生严格为正。"
   },
   "ChemPaperLib.Thermodynamics.CarnotTheorems.reversible_efficiencies_eq": {
-    "en": "In the cyclic Carnot engine model, any two reversible cycles operating between the same reservoir temperatures T_h and T_c with strictly positive hot heat intake and ModelAssumptions on their possibly different state spaces and process data have equal efficiencies.",
-    "zh": "在卡诺循环热机模型中，在相同热源温度 T_h 与 T_c 之间运行、高温吸热均严格为正且各自状态空间与过程数据均满足 ModelAssumptions 的任意两个可逆循环具有相同的效率。"
+    "en": "In the cyclic Carnot engine model, any two reversible cycles operating between the same reservoir temperatures T_h and T_c with strictly positive hot heat intake and CyclicProcessLaw on their possibly different state spaces and process data have equal efficiencies.",
+    "zh": "在卡诺循环热机模型中，在相同热源温度 T_h 与 T_c 之间运行、高温吸热均严格为正且各自状态空间与过程数据均满足 CyclicProcessLaw 的任意两个可逆循环具有相同的效率。"
   },
   "ChemPaperLib.Thermodynamics.CarnotTheorems.refrigerator_work_pos": {
-    "en": "In the cyclic Carnot engine model, under ModelAssumptions on P, any two-reservoir cycle that extracts strictly positive heat from the cold reservoir necessarily consumes strictly positive work.",
-    "zh": "在卡诺循环热机模型中，在 P 满足 ModelAssumptions 前提下，任意从低温热源吸收严格为正热量的双热源循环必然消耗严格为正的功。"
+    "en": "In the cyclic Carnot engine model, under CyclicProcessLaw on P, any two-reservoir cycle that extracts strictly positive heat from the cold reservoir necessarily consumes strictly positive work.",
+    "zh": "在卡诺循环热机模型中，在 P 满足 CyclicProcessLaw 前提下，任意从低温热源吸收严格为正热量的双热源循环必然消耗严格为正的功。"
   },
   "ChemPaperLib.Thermodynamics.CarnotTheorems.refrigeratorCOP_le_carnot": {
-    "en": "In the cyclic Carnot engine model, under ModelAssumptions on P and strictly positive cold heat extraction, the refrigerator coefficient of performance is ≤ T_c / (T_h − T_c).",
-    "zh": "在卡诺循环热机模型中，在 P 满足 ModelAssumptions 且低温吸热严格为正时，制冷机的制冷系数 ≤ T_c / (T_h − T_c)。"
+    "en": "In the cyclic Carnot engine model, under CyclicProcessLaw on P and strictly positive cold heat extraction, the refrigerator coefficient of performance is ≤ T_c / (T_h − T_c).",
+    "zh": "在卡诺循环热机模型中，在 P 满足 CyclicProcessLaw 且低温吸热严格为正时，制冷机的制冷系数 ≤ T_c / (T_h − T_c)。"
   },
   "ChemPaperLib.Thermodynamics.CarnotTheorems.heatPumpCOP_le_carnot": {
-    "en": "In the cyclic Carnot engine model, under ModelAssumptions on P and strictly positive cold heat extraction, the heat-pump coefficient of performance is ≤ T_h / (T_h − T_c).",
-    "zh": "在卡诺循环热机模型中，在 P 满足 ModelAssumptions 且低温吸热严格为正时，热泵的制热系数 ≤ T_h / (T_h − T_c)。"
+    "en": "In the cyclic Carnot engine model, under CyclicProcessLaw on P and strictly positive cold heat extraction, the heat-pump coefficient of performance is ≤ T_h / (T_h − T_c).",
+    "zh": "在卡诺循环热机模型中，在 P 满足 CyclicProcessLaw 且低温吸热严格为正时，热泵的制热系数 ≤ T_h / (T_h − T_c)。"
   },
   "ChemPaperLib.Thermodynamics.CarnotTheorems.carnot_strictMonoOn_hot": {
     "en": "In the cyclic Carnot engine model, for any strictly positive cold temperature T_c, the Carnot efficiency 1 − T_c / t is strictly increasing as a function of the hot temperature t on the open interval (0, ∞).",
@@ -204,8 +204,8 @@
     "zh": "在卡诺循环热机模型中，对任意实数高温温度 T_h，当低温温度 t 从右侧趋近于 0 时，卡诺效率 1 − t / T_h 趋于 1。"
   },
   "ChemPaperLib.Thermodynamics.CarnotTheorems.exists_reversible_carnot_cycle": {
-    "en": "In the cyclic Carnot engine model, there exist process data D on ℝ × ℝ satisfying ModelAssumptions and a cycle E between 400 K and 300 K with hotHeat = 400, rejectedHeat = 300, delivered work = 100, entropy production = 0, and efficiency = 1/4.",
-    "zh": "在卡诺循环热机模型中，存在定义在 ℝ × ℝ 上且满足 ModelAssumptions 的过程数据 D 以及运行于 400 K 与 300 K 之间的循环 E，其高温吸热为 400、低温放热为 300、对外做功为 100、熵产生为 0 且效率为 1/4。"
+    "en": "In the cyclic Carnot engine model, there exist process data D on ℝ × ℝ satisfying CyclicProcessLaw and a cycle E between 400 K and 300 K with hotHeat = 400, rejectedHeat = 300, delivered work = 100, entropy production = 0, and efficiency = 1/4.",
+    "zh": "在卡诺循环热机模型中，存在定义在 ℝ × ℝ 上且满足 CyclicProcessLaw 的过程数据 D 以及运行于 400 K 与 300 K 之间的循环 E，其高温吸热为 400、低温放热为 300、对外做功为 100、熵产生为 0 且效率为 1/4。"
   },
   "ChemPaperLib.Thermodynamics.ColligativeProperties.idealSolventPotential": {
     "en": "In the ideal-solvent colligative-properties model, if chemical potential μ has derivative R · T / p for all strictly positive fugacity p, fugacities f and f_ref are strictly positive, solute mole fraction x is strictly less than 1, and the solvent activity coefficient at 1 − x equals 1, then μ(f) equals μ(f_ref) + R · T · ln(1 − x).",
@@ -544,12 +544,12 @@
     "zh": "在维里展开模型中，只要 0 ≤ b · ρ 且 b · ρ 严格小于 1，范德华压缩因子等于 1 + B₂ · ρ 加上无穷级数 ∑ b^(n+2) · ρ^(n+2)。"
   },
   "ChemPaperLib.Thermodynamics.VirialExpansion.vdwSecond_at_boyle": {
-    "en": "In the virial expansion model, under VanDerWaals ModelAssumptions on a, b, and R, the van der Waals second virial coefficient vanishes at the Boyle temperature a / (R · b).",
-    "zh": "在维里展开模型中，在参数 a、b、R 满足 VanDerWaals 的 ModelAssumptions 前提下，范德华第二维里系数在玻意耳温度 a / (R · b) 处为零。"
+    "en": "In the virial expansion model, under VanDerWaals VanDerWaalsParameters on a, b, and R, the van der Waals second virial coefficient vanishes at the Boyle temperature a / (R · b).",
+    "zh": "在维里展开模型中，在参数 a、b、R 满足 VanDerWaals 的 VanDerWaalsParameters 前提下，范德华第二维里系数在玻意耳温度 a / (R · b) 处为零。"
   },
   "ChemPaperLib.Thermodynamics.VirialExpansion.vdwSecond_sign": {
-    "en": "In the virial expansion model, under VanDerWaals ModelAssumptions on a, b, and R and strictly positive temperature T, the van der Waals second virial coefficient is strictly negative if and only if T is strictly below the Boyle temperature, and strictly positive if and only if T is strictly above the Boyle temperature.",
-    "zh": "在维里展开模型中，在参数 a、b、R 满足 VanDerWaals 的 ModelAssumptions 且温度 T 严格为正时，范德华第二维里系数严格为负当且仅当 T 严格低于玻意耳温度，严格为正当且仅当 T 严格高于玻意耳温度。"
+    "en": "In the virial expansion model, under VanDerWaals VanDerWaalsParameters on a, b, and R and strictly positive temperature T, the van der Waals second virial coefficient is strictly negative if and only if T is strictly below the Boyle temperature, and strictly positive if and only if T is strictly above the Boyle temperature.",
+    "zh": "在维里展开模型中，在参数 a、b、R 满足 VanDerWaals 的 VanDerWaalsParameters 且温度 T 严格为正时，范德华第二维里系数严格为负当且仅当 T 严格低于玻意耳温度，严格为正当且仅当 T 严格高于玻意耳温度。"
   },
   "ChemPaperLib.Thermodynamics.VirialExpansion.vdwAbsRemainder_eq": {
     "en": "In the virial expansion model, whenever b · ρ is strictly less than 1, the absolute value of the van der Waals first-order truncation remainder equals b² · ρ² / (1 − b · ρ).",

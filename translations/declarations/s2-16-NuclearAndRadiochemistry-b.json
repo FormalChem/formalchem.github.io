@@ -239,7 +239,7 @@
     "en": "There exist normalized light-fragment probabilities, independent yields, and branching fractions satisfying all fission-yield model assumptions with positive symmetric-split probability and strictly partial chain transfer.",
     "zh": "存在满足裂变产额模型全部假设的归一化轻碎片概率、独立产额与分支比配置，且其对称分裂概率为正、衰变链转移分支比严格介于零和一之间。"
   },
-  "ChemPaperLib.NuclearAndRadiochemistry.BetheWeizsackerMassFormula.modelAssumptions_satisfiable": {
+  "FormalChem.NuclearAndRadiochemistry.BetheWeizsackerMassFormula.BetheWeizsackerMassModel_satisfiable": {
     "en": "There exists an admissible set of Bethe-Weizsacker liquid-drop coefficients satisfying all model positivity assumptions.",
     "zh": "存在一组满足 Bethe-Weizsacker 液滴模型全部正性假设的合法系数。"
   },

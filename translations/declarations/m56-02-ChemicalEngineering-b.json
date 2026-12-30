@@ -97,7 +97,7 @@
   },
   "ChemPaperLib.ChemicalEngineering.McCabeThiele.yStar_eq_relativeVolatility_vapor": {
     "en": "Under the binary ideal Raoult-Dalton bubble-dew model assumptions with light liquid fraction in (0, 1), positive heavy vapor fraction, and saturation-pressure ratio α = P_sat(light)/P_sat(heavy) strictly greater than 1, the light vapor mole fraction equals the McCabe-Thiele constant-volatility curve yStar α evaluated at the light liquid mole fraction.",
-    "zh": "在满足二元理想 Raoult-Dalton 泡露点模型假设（BubbleDewPoint.ModelAssumptions Bool）、轻组分液相摩尔分数位于 (0, 1)、重组分气相摩尔分数为正且饱和蒸气压之比 α 严格大于 1 时，轻组分气相摩尔分数恰好等于 McCabe-Thiele 恒挥发度平衡曲线 yStar α 在轻组分液相摩尔分数处的取值。"
+    "zh": "在满足二元理想 Raoult-Dalton 泡露点模型假设（BubbleDewPoint.BubbleDewSystem Bool）、轻组分液相摩尔分数位于 (0, 1)、重组分气相摩尔分数为正且饱和蒸气压之比 α 严格大于 1 时，轻组分气相摩尔分数恰好等于 McCabe-Thiele 恒挥发度平衡曲线 yStar α 在轻组分液相摩尔分数处的取值。"
   },
   "ChemPaperLib.ChemicalEngineering.McCabeThiele.Column.rect_balance": {
     "en": "For a McCabe-Thiele binary distillation column with reflux ratio R ≥ 0 and any real composition x, the rectifying operating line evaluated at flow weight 1 / (R + 1) equals (R / (R + 1)) x + x_D / (R + 1).",
@@ -312,88 +312,88 @@
     "zh": "等温等压 Rachford-Rice 闪蒸模型的 ModelAssumptions 假设集合非空可实现，具体由进料组成为 (1/2, 1/2)、相平衡常数为 (2, 1/2) 的二元体系给出见证。"
   },
   "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.sum_strictMonoOn": {
-    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, for any nonnegative composition x with at least one strictly positive component, the Underwood rational sum is strictly increasing on the open key-volatility interval (α_heavy, α_light).",
-    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，对任意非负且至少含一个严格正分量的组成 x，Underwood 有理和函数在关键组分挥发度开区间 (α_heavy, α_light) 上严格单调递增。"
+    "en": "Under the multicomponent Underwood minimum-reflux UnderwoodRefluxModel, for any nonnegative composition x with at least one strictly positive component, the Underwood rational sum is strictly increasing on the open key-volatility interval (α_heavy, α_light).",
+    "zh": "在满足多组分 Underwood 最小回流 UnderwoodRefluxModel 时，对任意非负且至少含一个严格正分量的组成 x，Underwood 有理和函数在关键组分挥发度开区间 (α_heavy, α_light) 上严格单调递增。"
   },
   "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.feed_strictMonoOn": {
-    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, the feed Underwood rational sum is strictly increasing on the open key-volatility interval (α_heavy, α_light).",
-    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，进料 Underwood 有理和函数在关键组分挥发度开区间 (α_heavy, α_light) 上严格单调递增。"
+    "en": "Under the multicomponent Underwood minimum-reflux UnderwoodRefluxModel, the feed Underwood rational sum is strictly increasing on the open key-volatility interval (α_heavy, α_light).",
+    "zh": "在满足多组分 Underwood 最小回流 UnderwoodRefluxModel 时，进料 Underwood 有理和函数在关键组分挥发度开区间 (α_heavy, α_light) 上严格单调递增。"
   },
   "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.feed_tendsto_atBot": {
-    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, the feed Underwood rational sum diverges to −∞ as the root parameter approaches the heavy-key volatility α_heavy from above.",
-    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，当参数从右侧趋近于重关键组分挥发度 α_heavy 时，进料 Underwood 有理和函数趋于负无穷。"
+    "en": "Under the multicomponent Underwood minimum-reflux UnderwoodRefluxModel, the feed Underwood rational sum diverges to −∞ as the root parameter approaches the heavy-key volatility α_heavy from above.",
+    "zh": "在满足多组分 Underwood 最小回流 UnderwoodRefluxModel 时，当参数从右侧趋近于重关键组分挥发度 α_heavy 时，进料 Underwood 有理和函数趋于负无穷。"
   },
   "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.feed_tendsto_atTop": {
-    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, the feed Underwood rational sum diverges to +∞ as the root parameter approaches the light-key volatility α_light from below.",
-    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，当参数从左侧趋近于轻关键组分挥发度 α_light 时，进料 Underwood 有理和函数趋于正无穷。"
+    "en": "Under the multicomponent Underwood minimum-reflux UnderwoodRefluxModel, the feed Underwood rational sum diverges to +∞ as the root parameter approaches the light-key volatility α_light from below.",
+    "zh": "在满足多组分 Underwood 最小回流 UnderwoodRefluxModel 时，当参数从左侧趋近于轻关键组分挥发度 α_light 时，进料 Underwood 有理和函数趋于正无穷。"
   },
   "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.existsUnique_root": {
-    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, for every real feed thermal quality q, there exists a unique root t in the open key-volatility interval (α_heavy, α_light) satisfying the first Underwood equation underwoodSum m.vol m.feed t = 1 − q.",
-    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，对任意实数进料热状况参数 q，开区间 (α_heavy, α_light) 内存在唯一根 t 满足第一 Underwood 进料方程 underwoodSum m.vol m.feed t = 1 − q。"
+    "en": "Under the multicomponent Underwood minimum-reflux UnderwoodRefluxModel, for every real feed thermal quality q, there exists a unique root t in the open key-volatility interval (α_heavy, α_light) satisfying the first Underwood equation underwoodSum m.vol m.feed t = 1 − q.",
+    "zh": "在满足多组分 Underwood 最小回流 UnderwoodRefluxModel 时，对任意实数进料热状况参数 q，开区间 (α_heavy, α_light) 内存在唯一根 t 满足第一 Underwood 进料方程 underwoodSum m.vol m.feed t = 1 − q。"
   },
   "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.root_spec": {
-    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, for every real feed quality q, the selected root m q lies strictly inside the open interval (α_heavy, α_light) and satisfies underwoodSum m.vol m.feed (root m q) = 1 − q.",
-    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，对任意实数进料热状况参数 q，所选根 root m q 严格位于开区间 (α_heavy, α_light) 内且满足第一 Underwood 方程 underwoodSum m.vol m.feed (root m q) = 1 − q。"
+    "en": "Under the multicomponent Underwood minimum-reflux UnderwoodRefluxModel, for every real feed quality q, the selected root m q lies strictly inside the open interval (α_heavy, α_light) and satisfies underwoodSum m.vol m.feed (root m q) = 1 − q.",
+    "zh": "在满足多组分 Underwood 最小回流 UnderwoodRefluxModel 时，对任意实数进料热状况参数 q，所选根 root m q 严格位于开区间 (α_heavy, α_light) 内且满足第一 Underwood 方程 underwoodSum m.vol m.feed (root m q) = 1 − q。"
   },
   "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.root_strictAnti": {
-    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, the active Underwood root root m is strictly decreasing as a function of the feed thermal quality q.",
-    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，有效 Underwood 根 root m 关于进料热状况参数 q 严格单调递减。"
+    "en": "Under the multicomponent Underwood minimum-reflux UnderwoodRefluxModel, the active Underwood root root m is strictly decreasing as a function of the feed thermal quality q.",
+    "zh": "在满足多组分 Underwood 最小回流 UnderwoodRefluxModel 时，有效 Underwood 根 root m 关于进料热状况参数 q 严格单调递减。"
   },
   "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.polynomial_eq_zero_iff": {
     "en": "In the multicomponent Underwood minimum-reflux model, for any volatility vector a, feed vector z, feed quality q, and parameter t distinct from every volatility a_i, t is a root of the cleared-denominator feed polynomial if and only if underwoodSum a z t = 1 − q.",
     "zh": "在多组分 Underwood 最小回流模型中，对任意挥发度向量 a、进料向量 z、热状况参数 q 及与所有挥发度 a_i 均不相等的参数 t，去分母进料多项式在 t 处取零当且仅当 underwoodSum a z t = 1 − q。"
   },
   "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.reflux_equation": {
-    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, for any distillate composition x and real feed quality q, the algebraic minimum reflux satisfies the second Underwood equation minReflux m x q + 1 = underwoodSum m.vol x (root m q).",
-    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，对任意馏出液组成 x 和实数进料热状况参数 q，代数最小回流比满足第二 Underwood 方程 minReflux m x q + 1 = underwoodSum m.vol x (root m q)。"
+    "en": "Under the multicomponent Underwood minimum-reflux UnderwoodRefluxModel, for any distillate composition x and real feed quality q, the algebraic minimum reflux satisfies the second Underwood equation minReflux m x q + 1 = underwoodSum m.vol x (root m q).",
+    "zh": "在满足多组分 Underwood 最小回流 UnderwoodRefluxModel 时，对任意馏出液组成 x 和实数进料热状况参数 q，代数最小回流比满足第二 Underwood 方程 minReflux m x q + 1 = underwoodSum m.vol x (root m q)。"
   },
   "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.root_of_section_balances": {
-    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, if a parameter t in (α_heavy, α_light) is a common characteristic root of the rectifying and stripping section balances with normalized characteristic modes v and w, component split d + b = m.feed, and liquid jump L + q = S, then t equals the unique Underwood root root m q.",
-    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，若开区间 (α_heavy, α_light) 内的参数 t 是精馏段与提馏段在归一化特征模态 v、w，组分分配 d + b = m.feed 及液相流量跃变 L + q = S 下的公共特征根，则 t 必等于唯一 Underwood 根 root m q。"
+    "en": "Under the multicomponent Underwood minimum-reflux UnderwoodRefluxModel, if a parameter t in (α_heavy, α_light) is a common characteristic root of the rectifying and stripping section balances with normalized characteristic modes v and w, component split d + b = m.feed, and liquid jump L + q = S, then t equals the unique Underwood root root m q.",
+    "zh": "在满足多组分 Underwood 最小回流 UnderwoodRefluxModel 时，若开区间 (α_heavy, α_light) 内的参数 t 是精馏段与提馏段在归一化特征模态 v、w，组分分配 d + b = m.feed 及液相流量跃变 L + q = S 下的公共特征根，则 t 必等于唯一 Underwood 根 root m q。"
   },
   "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.reflux_of_rectifying_mode": {
-    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, for a normalized distillate composition x and normalized rectifying characteristic mode v satisfying k · root m q = R and k · α_i · v_i = R · v_i + x_i for all i, the reflux ratio R equals minReflux m x q.",
-    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，对归一化馏出液组成 x 与归一化精馏特征模态 v，若满足 k · root m q = R 且对所有组分成立 k · α_i · v_i = R · v_i + x_i，则回流比 R 精确等于 minReflux m x q。"
+    "en": "Under the multicomponent Underwood minimum-reflux UnderwoodRefluxModel, for a normalized distillate composition x and normalized rectifying characteristic mode v satisfying k · root m q = R and k · α_i · v_i = R · v_i + x_i for all i, the reflux ratio R equals minReflux m x q.",
+    "zh": "在满足多组分 Underwood 最小回流 UnderwoodRefluxModel 时，对归一化馏出液组成 x 与归一化精馏特征模态 v，若满足 k · root m q = R 且对所有组分成立 k · α_i · v_i = R · v_i + x_i，则回流比 R 精确等于 minReflux m x q。"
   },
   "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.physical_reflux_bound_iff": {
-    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions with strictly positive distillate rate D and vapor balances V_T = (R + 1)D and V_B = V_T − (1 − q)F, the combined lower bound max(max(minReflux m x q, (1 − q)F/D − 1), 0) ≤ R holds if and only if underwoodSum m.vol x (root m q) · D ≤ V_T, V_B ≥ 0, and R ≥ 0.",
-    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions、馏出液流量 D 严格为正且满足两段气相衡算 V_T = (R + 1)D 与 V_B = V_T − (1 − q)F 时，综合下界 max(max(minReflux m x q, (1 − q)F/D − 1), 0) ≤ R 成立，当且仅当同时满足有效根最小气相需求 underwoodSum m.vol x (root m q) · D ≤ V_T、提馏段气相流量 V_B ≥ 0 及回流比 R ≥ 0。"
+    "en": "Under the multicomponent Underwood minimum-reflux UnderwoodRefluxModel with strictly positive distillate rate D and vapor balances V_T = (R + 1)D and V_B = V_T − (1 − q)F, the combined lower bound max(max(minReflux m x q, (1 − q)F/D − 1), 0) ≤ R holds if and only if underwoodSum m.vol x (root m q) · D ≤ V_T, V_B ≥ 0, and R ≥ 0.",
+    "zh": "在满足多组分 Underwood 最小回流 UnderwoodRefluxModel、馏出液流量 D 严格为正且满足两段气相衡算 V_T = (R + 1)D 与 V_B = V_T − (1 − q)F 时，综合下界 max(max(minReflux m x q, (1 − q)F/D − 1), 0) ≤ R 成立，当且仅当同时满足有效根最小气相需求 underwoodSum m.vol x (root m q) · D ≤ V_T、提馏段气相流量 V_B ≥ 0 及回流比 R ≥ 0。"
   },
   "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.active_root_feasible": {
-    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions with D strictly positive, if minReflux m x q ≥ 0 and (1 − q)F ≤ (minReflux m x q + 1)D, then at R = minReflux m x q both rectifying vapor V_T and stripping vapor V_T − (1 − q)F are nonnegative and the combined physical reflux lower bound equals minReflux m x q.",
-    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 且 D 严格为正时，若 minReflux m x q ≥ 0 且 (1 − q)F ≤ (minReflux m x q + 1)D，则取 R = minReflux m x q 时精馏段与提馏段气相流量均非负，且综合回流比物理下界恰好等于 minReflux m x q。"
+    "en": "Under the multicomponent Underwood minimum-reflux UnderwoodRefluxModel with D strictly positive, if minReflux m x q ≥ 0 and (1 − q)F ≤ (minReflux m x q + 1)D, then at R = minReflux m x q both rectifying vapor V_T and stripping vapor V_T − (1 − q)F are nonnegative and the combined physical reflux lower bound equals minReflux m x q.",
+    "zh": "在满足多组分 Underwood 最小回流 UnderwoodRefluxModel 且 D 严格为正时，若 minReflux m x q ≥ 0 且 (1 − q)F ≤ (minReflux m x q + 1)D，则取 R = minReflux m x q 时精馏段与提馏段气相流量均非负，且综合回流比物理下界恰好等于 minReflux m x q。"
   },
   "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.stripping_vapor_nonneg_of_liquid_feed": {
     "en": "In the multicomponent Underwood minimum-reflux column balance, whenever the feed is a saturated or subcooled liquid (q ≥ 1) and the feed flow F, distillate flow D, and reflux ratio R are all nonnegative, the stripping-section vapor rate (R + 1)D − (1 − q)F is nonnegative.",
     "zh": "在多组分 Underwood 最小回流塔气相衡算中，只要进料为饱和液体或过冷液体（q ≥ 1）且进料流量 F、馏出液流量 D 与回流比 R 均非负，提馏段气相流量 (R + 1)D − (1 − q)F 恒非负。"
   },
   "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.minReflux_nonneg_iff": {
-    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions for a normalized distillate composition ∑_i x_i = 1 and real feed quality q, the algebraic minimum reflux satisfies minReflux m x q ≥ 0 if and only if ∑_i x_i / (α_i − root m q) ≥ 0.",
-    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 且馏出液组成归一化（∑_i x_i = 1）时，对任意实数进料热状况参数 q，代数最小回流比满足 minReflux m x q ≥ 0 当且仅当 ∑_i x_i / (α_i − root m q) ≥ 0。"
+    "en": "Under the multicomponent Underwood minimum-reflux UnderwoodRefluxModel for a normalized distillate composition ∑_i x_i = 1 and real feed quality q, the algebraic minimum reflux satisfies minReflux m x q ≥ 0 if and only if ∑_i x_i / (α_i − root m q) ≥ 0.",
+    "zh": "在满足多组分 Underwood 最小回流 UnderwoodRefluxModel 且馏出液组成归一化（∑_i x_i = 1）时，对任意实数进料热状况参数 q，代数最小回流比满足 minReflux m x q ≥ 0 当且仅当 ∑_i x_i / (α_i − root m q) ≥ 0。"
   },
   "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.sharp_split_nonneg": {
-    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, for any normalized nonnegative distillate composition x that vanishes on all components with volatility α_i ≤ α_heavy (a sharp split above the heavy key), the algebraic minimum reflux minReflux m x q is nonnegative for every real q.",
-    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，对任意归一化非负且在所有满足 α_i ≤ α_heavy 的重组分上为零的清晰分割馏出液组成 x，对任意实数 q 代数最小回流比 minReflux m x q 均非负。"
+    "en": "Under the multicomponent Underwood minimum-reflux UnderwoodRefluxModel, for any normalized nonnegative distillate composition x that vanishes on all components with volatility α_i ≤ α_heavy (a sharp split above the heavy key), the algebraic minimum reflux minReflux m x q is nonnegative for every real q.",
+    "zh": "在满足多组分 Underwood 最小回流 UnderwoodRefluxModel 时，对任意归一化非负且在所有满足 α_i ≤ α_heavy 的重组分上为零的清晰分割馏出液组成 x，对任意实数 q 代数最小回流比 minReflux m x q 均非负。"
   },
   "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.minReflux_strictAnti_quality": {
-    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, for any normalized nonnegative distillate composition x, the algebraic minimum reflux minReflux m x is strictly decreasing in the feed thermal quality q.",
-    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，对任意归一化非负馏出液组成 x，代数最小回流比 minReflux m x 关于进料热状况参数 q 严格单调递减。"
+    "en": "Under the multicomponent Underwood minimum-reflux UnderwoodRefluxModel, for any normalized nonnegative distillate composition x, the algebraic minimum reflux minReflux m x is strictly decreasing in the feed thermal quality q.",
+    "zh": "在满足多组分 Underwood 最小回流 UnderwoodRefluxModel 时，对任意归一化非负馏出液组成 x，代数最小回流比 minReflux m x 关于进料热状况参数 q 严格单调递减。"
   },
   "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.minReflux_enrich": {
-    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, transferring an amount p of distillate mole fraction from the heavy key to the light key shifts minReflux linearly by (α_light / (α_light − root m q) − α_heavy / (α_heavy − root m q)) · p.",
-    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，将馏出液中重关键组分的摩尔分数向轻关键组分转移量 p，会使最小回流比线性增加 (α_light / (α_light − root m q) − α_heavy / (α_heavy − root m q)) · p。"
+    "en": "Under the multicomponent Underwood minimum-reflux UnderwoodRefluxModel, transferring an amount p of distillate mole fraction from the heavy key to the light key shifts minReflux linearly by (α_light / (α_light − root m q) − α_heavy / (α_heavy − root m q)) · p.",
+    "zh": "在满足多组分 Underwood 最小回流 UnderwoodRefluxModel 时，将馏出液中重关键组分的摩尔分数向轻关键组分转移量 p，会使最小回流比线性增加 (α_light / (α_light − root m q) − α_heavy / (α_heavy − root m q)) · p。"
   },
   "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.minReflux_strictMono_purity": {
-    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, for any fixed distillate composition x and feed quality q, transferring distillate fraction p from the heavy key to the light key makes minReflux m (enrich m x p) q strictly increasing in p.",
-    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，对任意固定馏出液组成 x 与进料热状况参数 q，从重关键组分向轻关键组分转移份额 p 使最小回流比 minReflux m (enrich m x p) q 关于 p 严格单调递增。"
+    "en": "Under the multicomponent Underwood minimum-reflux UnderwoodRefluxModel, for any fixed distillate composition x and feed quality q, transferring distillate fraction p from the heavy key to the light key makes minReflux m (enrich m x p) q strictly increasing in p.",
+    "zh": "在满足多组分 Underwood 最小回流 UnderwoodRefluxModel 时，对任意固定馏出液组成 x 与进料热状况参数 q，从重关键组分向轻关键组分转移份额 p 使最小回流比 minReflux m (enrich m x p) q 关于 p 严格单调递增。"
   },
   "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.tendsto_minReflux_feed": {
-    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions, for every real feed quality q, as the distillate composition x approaches the feed composition m.feed, the algebraic minimum reflux minReflux m x q converges to −q.",
-    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 时，对任意实数进料热状况参数 q，当馏出液组成 x 趋近于进料组成 m.feed 时，代数最小回流比 minReflux m x q 收敛到 −q。"
+    "en": "Under the multicomponent Underwood minimum-reflux UnderwoodRefluxModel, for every real feed quality q, as the distillate composition x approaches the feed composition m.feed, the algebraic minimum reflux minReflux m x q converges to −q.",
+    "zh": "在满足多组分 Underwood 最小回流 UnderwoodRefluxModel 时，对任意实数进料热状况参数 q，当馏出液组成 x 趋近于进料组成 m.feed 时，代数最小回流比 minReflux m x q 收敛到 −q。"
   },
   "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.tendsto_physicalReflux_zero": {
-    "en": "Under the multicomponent Underwood minimum-reflux ModelAssumptions with nonnegative feed quality q ≥ 0, as the distillate composition x approaches the feed composition m.feed, the zero-clipped pinch reflux max(0, minReflux m x q) converges to 0.",
-    "zh": "在满足多组分 Underwood 最小回流 ModelAssumptions 且进料热状况参数 q ≥ 0 时，当馏出液组成 x 趋近于进料组成 m.feed 时，非负截断的夹点最小回流比 max(0, minReflux m x q) 收敛到 0。"
+    "en": "Under the multicomponent Underwood minimum-reflux UnderwoodRefluxModel with nonnegative feed quality q ≥ 0, as the distillate composition x approaches the feed composition m.feed, the zero-clipped pinch reflux max(0, minReflux m x q) converges to 0.",
+    "zh": "在满足多组分 Underwood 最小回流 UnderwoodRefluxModel 且进料热状况参数 q ≥ 0 时，当馏出液组成 x 趋近于进料组成 m.feed 时，非负截断的夹点最小回流比 max(0, minReflux m x q) 收敛到 0。"
   },
   "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.binary_root_liquid": {
     "en": "In the binary Underwood minimum-reflux model with relative volatility a strictly greater than 1 and light feed fraction z in (0, 1) at saturated liquid feed (q = 1), the unique Underwood root equals a / (1 + (a − 1)z).",
@@ -423,8 +423,8 @@
     "en": "In the worked ternary Underwood minimum-reflux example with volatilities (1, 2, 4), feed (16/27, 6/27, 5/27), saturated liquid feed (q = 1), and normalized nonnegative distributed distillate (0, 2/7, 5/7), the lower and upper active roots are 3/2 and 3 respectively, and both give the same positive minimum reflux 9/7.",
     "zh": "在挥发度为 (1, 2, 4)、进料为 (16/27, 6/27, 5/27)、饱和液体进料（q = 1）且归一化非负分布馏出液为 (0, 2/7, 5/7) 的三元 Underwood 最小回流算例中，下、上两个有效根分别为 3/2 与 3，且二者给出的最小回流比均为 9/7。"
   },
-  "ChemPaperLib.ChemicalEngineering.UnderwoodReflux.modelAssumptions_nonempty": {
-    "en": "The multicomponent Underwood minimum-reflux ModelAssumptions structure is satisfiable for three components, witnessing that the assumptions are nonvacuous.",
-    "zh": "三组分多组分 Underwood 最小回流模型的 ModelAssumptions 结构非空可实现，证明模型假设体系无矛盾且非空。"
+  "FormalChem.ChemicalEngineering.UnderwoodReflux.UnderwoodRefluxModel_nonempty": {
+    "en": "The multicomponent Underwood minimum-reflux UnderwoodRefluxModel structure is satisfiable for three components, witnessing that the assumptions are nonvacuous.",
+    "zh": "三组分多组分 Underwood 最小回流模型的 UnderwoodRefluxModel 结构非空可实现，证明模型假设体系无矛盾且非空。"
   }
 }

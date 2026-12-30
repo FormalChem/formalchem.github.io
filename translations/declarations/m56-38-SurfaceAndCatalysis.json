@@ -63,9 +63,9 @@
     "en": "Under the Bell-Evans-Polanyi model assumptions M with α ≠ 1, for all real β and y, when parameterized by the log reverse rate z, the log forward rate has derivative -α / (1 - α) at y.",
     "zh": "在贝尔-埃文斯-波拉尼模型假设 M 且 α ≠ 1 的条件下，对任意实数 β 和 y，以逆向速率自然对数 z 为自变量时，正向速率自然对数在 y 处的导数等于 -α / (1 - α)。"
   },
-  "ChemPaperLib.SurfaceAndCatalysis.BellEvansPolanyi.modelAssumptions_nonempty": {
-    "en": "The parameter record ModelAssumptions for the Bell-Evans-Polanyi linear free-energy relation is nonempty.",
-    "zh": "贝尔-埃文斯-波拉尼线性自由能关系的模型假设参数记录 ModelAssumptions 非空。"
+  "FormalChem.SurfaceAndCatalysis.BellEvansPolanyi.BellEvansPolanyiModel_nonempty": {
+    "en": "The parameter record BellEvansPolanyiModel for the Bell-Evans-Polanyi linear free-energy relation is nonempty.",
+    "zh": "贝尔-埃文斯-波拉尼线性自由能关系的模型假设参数记录 BellEvansPolanyiModel 非空。"
   },
   "ChemPaperLib.SurfaceAndCatalysis.SurfaceDiffusion.walk_mean_zero": {
     "en": "In the d-dimensional hypercubic-lattice surface diffusion random walk with positive dimension d, step length a, and hop count n, the vector of expected coordinates starting from the origin is identically zero.",

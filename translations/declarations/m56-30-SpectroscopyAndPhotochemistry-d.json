@@ -11,33 +11,33 @@
     "en": "In the Göppert-Mayer two-photon absorption model, for any nonzero inner angular detuning a and arbitrary real outer detuning b and time t, the time-ordered double phase integral from 0 to t evaluates exactly to (kernel(b + a, t) − kernel(b, t)) / (i a).",
     "zh": "在格佩特-迈耶双光子吸收模型中，对任意非零内层角失谐 a 及任意实外层失谐 b 与时间 t，从 0 到 t 的时间有序二重相位积分精确等于 (kernel(b + a, t) − kernel(b, t)) / (i a)。"
   },
-  "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoPhotonAbsorption.ModelAssumptions.dyson_eq": {
-    "en": "Under the single-ordering two-photon absorption model assumptions ModelAssumptions, for any real field amplitudes f, g, final energy E, and time t, the second-order time-ordered Dyson amplitude decomposes exactly as the secular resonance amplitude minus the switch-on transient amplitude.",
-    "zh": "在单时间序双光子吸收模型假设 ModelAssumptions 下，对任意实场振幅 f、g、末态能量 E 与时间 t，二阶时间有序戴森振幅精确分解为长期共振振幅减去开关瞬态振幅。"
+  "FormalChem.SpectroscopyAndPhotochemistry.TwoPhotonAbsorption.TwoPhotonAbsorptionModel.dyson_eq": {
+    "en": "Under the single-ordering two-photon absorption model assumptions TwoPhotonAbsorptionModel, for any real field amplitudes f, g, final energy E, and time t, the second-order time-ordered Dyson amplitude decomposes exactly as the secular resonance amplitude minus the switch-on transient amplitude.",
+    "zh": "在单时间序双光子吸收模型假设 TwoPhotonAbsorptionModel 下，对任意实场振幅 f、g、末态能量 E 与时间 t，二阶时间有序戴森振幅精确分解为长期共振振幅减去开关瞬态振幅。"
   },
-  "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoPhotonAbsorption.ModelAssumptions.transient_div_time_bound": {
-    "en": "Under ModelAssumptions and continuum BandAssumptions for two-photon absorption, at any final energy E with nonzero state density and any strictly positive time t, the norm of the switch-on transient amplitude divided by t is at most (‖prefactor(f, g)‖ · Σ_m ‖pathWeight(m)‖ · (2 / gap)) / t.",
-    "zh": "在双光子吸收的 ModelAssumptions 与连续带假设 BandAssumptions 下，对任意态密度非零的末态能量 E 及任意严格为正的时间 t，开关瞬态振幅除以 t 的范数至多为 (‖prefactor(f, g)‖ · Σ_m ‖pathWeight(m)‖ · (2 / gap)) / t。"
+  "FormalChem.SpectroscopyAndPhotochemistry.TwoPhotonAbsorption.TwoPhotonAbsorptionModel.transient_div_time_bound": {
+    "en": "Under TwoPhotonAbsorptionModel and continuum BandAssumptions for two-photon absorption, at any final energy E with nonzero state density and any strictly positive time t, the norm of the switch-on transient amplitude divided by t is at most (‖prefactor(f, g)‖ · Σ_m ‖pathWeight(m)‖ · (2 / gap)) / t.",
+    "zh": "在双光子吸收的 TwoPhotonAbsorptionModel 与连续带假设 BandAssumptions 下，对任意态密度非零的末态能量 E 及任意严格为正的时间 t，开关瞬态振幅除以 t 的范数至多为 (‖prefactor(f, g)‖ · Σ_m ‖pathWeight(m)‖ · (2 / gap)) / t。"
   },
-  "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoPhotonAbsorption.ModelAssumptions.transient_div_time_limit": {
-    "en": "Under ModelAssumptions and continuum BandAssumptions for two-photon absorption, at any final energy E with nonzero state density and any real field amplitudes f and g, the switch-on transient amplitude divided by t converges to 0 as t tends to +∞.",
-    "zh": "在双光子吸收的 ModelAssumptions 与连续带假设 BandAssumptions 下，对任意态密度非零的末态能量 E 及任意实场振幅 f、g，开关瞬态振幅除以 t 在 t 趋于正无穷时收敛于 0。"
+  "FormalChem.SpectroscopyAndPhotochemistry.TwoPhotonAbsorption.TwoPhotonAbsorptionModel.transient_div_time_limit": {
+    "en": "Under TwoPhotonAbsorptionModel and continuum BandAssumptions for two-photon absorption, at any final energy E with nonzero state density and any real field amplitudes f and g, the switch-on transient amplitude divided by t converges to 0 as t tends to +∞.",
+    "zh": "在双光子吸收的 TwoPhotonAbsorptionModel 与连续带假设 BandAssumptions 下，对任意态密度非零的末态能量 E 及任意实场振幅 f、g，开关瞬态振幅除以 t 在 t 趋于正无穷时收敛于 0。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoPhotonAbsorption.dyson_rate_limit": {
-    "en": "Under ModelAssumptions and BandAssumptions for single-ordering two-photon absorption, for any real field amplitudes f and g, the density-weighted integral of the squared Dyson amplitude divided by t converges as t tends to +∞ to (2π / ℏ) · (|f/2| · |g/2| · ‖matrixElement‖)² · density(center).",
-    "zh": "在单时间序双光子吸收的 ModelAssumptions 与 BandAssumptions 下，对任意实场振幅 f、g，戴森振幅模方按末态密度积分再除以 t 在 t 趋于正无穷时收敛于 (2π / ℏ) · (|f/2| · |g/2| · ‖matrixElement‖)² · density(center)。"
+    "en": "Under TwoPhotonAbsorptionModel and BandAssumptions for single-ordering two-photon absorption, for any real field amplitudes f and g, the density-weighted integral of the squared Dyson amplitude divided by t converges as t tends to +∞ to (2π / ℏ) · (|f/2| · |g/2| · ‖matrixElement‖)² · density(center).",
+    "zh": "在单时间序双光子吸收的 TwoPhotonAbsorptionModel 与 BandAssumptions 下，对任意实场振幅 f、g，戴森振幅模方按末态密度积分再除以 t 在 t 趋于正无穷时收敛于 (2π / ℏ) · (|f/2| · |g/2| · ‖matrixElement‖)² · density(center)。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoPhotonAbsorption.two_color_dyson": {
-    "en": "Under ModelAssumptions and SecondColorAssumptions for two-color two-photon absorption, for any real field amplitudes f, g, final energy E, and time t, the sum of the two time-ordered Dyson amplitudes equals the shared secular resonance term built from twoColorElement minus the sum of both switch-on transients.",
-    "zh": "在双色双光子吸收的 ModelAssumptions 与 SecondColorAssumptions 下，对任意实场振幅 f、g、末态能量 E 与时间 t，两种时间序的戴森振幅之和等于由双色矩阵元 twoColorElement 构成的共同长期共振项减去两种开关瞬态振幅之和。"
+    "en": "Under TwoPhotonAbsorptionModel and SecondColorAssumptions for two-color two-photon absorption, for any real field amplitudes f, g, final energy E, and time t, the sum of the two time-ordered Dyson amplitudes equals the shared secular resonance term built from twoColorElement minus the sum of both switch-on transients.",
+    "zh": "在双色双光子吸收的 TwoPhotonAbsorptionModel 与 SecondColorAssumptions 下，对任意实场振幅 f、g、末态能量 E 与时间 t，两种时间序的戴森振幅之和等于由双色矩阵元 twoColorElement 构成的共同长期共振项减去两种开关瞬态振幅之和。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoPhotonAbsorption.two_color_rate_limit": {
-    "en": "Under ModelAssumptions, SecondColorAssumptions, and TwoColorBandAssumptions for two-color two-photon absorption, for any real field amplitudes f and g, the continuum-integrated squared sum of both time-ordered Dyson amplitudes divided by t converges as t tends to +∞ to (2π / ℏ) · (|f/2| · |g/2| · ‖twoColorElement‖)² · density(center).",
-    "zh": "在双色双光子吸收的 ModelAssumptions、SecondColorAssumptions 与 TwoColorBandAssumptions 下，对任意实场振幅 f、g，两种时间序戴森振幅之和的模方按末态密度积分再除以 t 在 t 趋于正无穷时收敛于 (2π / ℏ) · (|f/2| · |g/2| · ‖twoColorElement‖)² · density(center)。"
+    "en": "Under TwoPhotonAbsorptionModel, SecondColorAssumptions, and TwoColorBandAssumptions for two-color two-photon absorption, for any real field amplitudes f and g, the continuum-integrated squared sum of both time-ordered Dyson amplitudes divided by t converges as t tends to +∞ to (2π / ℏ) · (|f/2| · |g/2| · ‖twoColorElement‖)² · density(center).",
+    "zh": "在双色双光子吸收的 TwoPhotonAbsorptionModel、SecondColorAssumptions 与 TwoColorBandAssumptions 下，对任意实场振幅 f、g，两种时间序戴森振幅之和的模方按末态密度积分再除以 t 在 t 趋于正无穷时收敛于 (2π / ℏ) · (|f/2| · |g/2| · ‖twoColorElement‖)² · density(center)。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoPhotonAbsorption.identical_color_reduction": {
-    "en": "Under ModelAssumptions and SecondColorAssumptions for two-photon absorption, when both photon frequencies coincide and the entrance and exit dipole couplings match between the two orderings, half of the two-color matrix element equals the single-ordering matrix element.",
-    "zh": "在双光子吸收的 ModelAssumptions 与 SecondColorAssumptions 下，当两束光子频率相等且两种时间序的入射与出射偶极耦合完全相同时，双色矩阵元的一半等于单时间序矩阵元。"
+    "en": "Under TwoPhotonAbsorptionModel and SecondColorAssumptions for two-photon absorption, when both photon frequencies coincide and the entrance and exit dipole couplings match between the two orderings, half of the two-color matrix element equals the single-ordering matrix element.",
+    "zh": "在双光子吸收的 TwoPhotonAbsorptionModel 与 SecondColorAssumptions 下，当两束光子频率相等且两种时间序的入射与出射偶极耦合完全相同时，双色矩阵元的一半等于单时间序矩阵元。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoPhotonAbsorption.BeamAssumptions.field_rate": {
     "en": "Under BeamAssumptions for two-photon absorption, for any real h, state density rho, electric-field amplitude field, and complex matrix element M, evaluating the two-photon absorption rate at the beam intensity of field yields (2π / h) · |field / 2|⁴ · ‖M‖² · rho.",
@@ -72,8 +72,8 @@
     "zh": "在双光子吸收的光束假设 BeamAssumptions 下，对任意实数 h、态密度 rho₂ 与 rho₁、比例因子 a、光强 J 及复耦合 M、d，将光强缩放为 a 倍会使双光子吸收速率与单光子吸收速率之比变为原来的 a 倍。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoPhotonAbsorption.monochromatic_rate_limit": {
-    "en": "Under ModelAssumptions, BandAssumptions, and BeamAssumptions for monochromatic two-photon absorption with equal photon frequencies, for any real field amplitude, the long-time limit of the density-integrated squared Dyson amplitude divided by t equals the intensity-parameterized two-photon rate evaluated at final energy initial + 2ℏω₁.",
-    "zh": "在两光子频率相等的单色双光子吸收模型假设 ModelAssumptions、BandAssumptions 与 BeamAssumptions 下，对任意实场振幅，戴森振幅模方按末态密度积分再除以 t 的长时间极限等于在末态能量 initial + 2ℏω₁ 处以光强参数化的双光子吸收速率。"
+    "en": "Under TwoPhotonAbsorptionModel, BandAssumptions, and BeamAssumptions for monochromatic two-photon absorption with equal photon frequencies, for any real field amplitude, the long-time limit of the density-integrated squared Dyson amplitude divided by t equals the intensity-parameterized two-photon rate evaluated at final energy initial + 2ℏω₁.",
+    "zh": "在两光子频率相等的单色双光子吸收模型假设 TwoPhotonAbsorptionModel、BandAssumptions 与 BeamAssumptions 下，对任意实场振幅，戴森振幅模方按末态密度积分再除以 t 的长时间极限等于在末态能量 initial + 2ℏω₁ 处以光强参数化的双光子吸收速率。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoPhotonAbsorption.parity_eigenvector": {
     "en": "In the parity-selection model for two-photon absorption, for any parity assignment even on a basis ι and any basis index j, the diagonal parity operator maps the j-th standard basis vector to itself scaled by its parity sign (+1 for gerade, −1 for ungerade).",
@@ -100,8 +100,8 @@
     "zh": "在双光子吸收模型中共享同一宇称本征基的两组宇称假设 ParityAssumptions P 与 Q 下，只要两步虚态路径乘积 Q.dipole(f, m) · P.dipole(m, i) 非零，中间态 m 就与初态 i 和末态 f 宇称相反，且初态 i 与末态 f 具有相同宇称。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoPhotonAbsorption.ParityAssumptions.two_photon_forbidden": {
-    "en": "Under ModelAssumptions and two ParityAssumptions P and Q sharing the same parity eigenbasis in the two-photon absorption model, if the entrance and exit couplings come from P and Q and the initial state i and final state f have opposite parity, then the total two-photon matrix element is zero.",
-    "zh": "在双光子吸收模型的 ModelAssumptions 及共享同一宇称本征基的两组 ParityAssumptions P 与 Q 下，若入射与出射耦合分别取自 P 与 Q 且初态 i 与末态 f 宇称相反，则总双光子矩阵元为零。"
+    "en": "Under TwoPhotonAbsorptionModel and two ParityAssumptions P and Q sharing the same parity eigenbasis in the two-photon absorption model, if the entrance and exit couplings come from P and Q and the initial state i and final state f have opposite parity, then the total two-photon matrix element is zero.",
+    "zh": "在双光子吸收模型的 TwoPhotonAbsorptionModel 及共享同一宇称本征基的两组 ParityAssumptions P 与 Q 下，若入射与出射耦合分别取自 P 与 Q 且初态 i 与末态 f 宇称相反，则总双光子矩阵元为零。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoPhotonAbsorption.ThreeLevelAssumptions.allowed_transition": {
     "en": "Under ThreeLevelAssumptions (a g-u-g three-level system with a detuned intermediate state) and BeamAssumptions for two-photon absorption, for any strictly positive state density rho and intensity J, the top level matches the two-photon resonance center, the direct 0-to-2 dipole vanishes, the two-photon matrix element equals upperDipole · lowerDipole / (middleEnergy − ℏω) and is nonzero, and the two-photon absorption rate is strictly positive.",
@@ -111,8 +111,8 @@
     "en": "Under BeamAssumptions for the concrete three-level two-photon absorption witness exampleLevels (ℏ = ω = 1, energies 0, 1/2, 2, unit adjacent dipoles), for any strictly positive state density rho and intensity J, the direct 0-to-2 dipole is 0, the two-photon matrix element equals −2, and the two-photon absorption rate is strictly positive.",
     "zh": "在双光子吸收的具体三能级见证模型 exampleLevels（ℏ = ω = 1，能级 0、1/2、2，相邻偶极元为 1）与光束假设 BeamAssumptions 下，对任意严格为正的态密度 rho 与光强 J，0 到 2 的直接偶极元为 0、双光子矩阵元等于 −2，且双光子吸收速率严格为正。"
   },
-  "ChemPaperLib.SpectroscopyAndPhotochemistry.TwoPhotonAbsorption.modelAssumptions_nonempty": {
-    "en": "The two-photon electric-dipole absorption premise record ModelAssumptions on a three-level index set Fin 3 is nonempty, witnessing consistency of the model assumptions.",
-    "zh": "三能级指标集 Fin 3 上的双光子电偶极吸收前提记录 ModelAssumptions 非空，证明了该模型假设的相容性。"
+  "FormalChem.SpectroscopyAndPhotochemistry.TwoPhotonAbsorption.TwoPhotonAbsorptionModel_nonempty": {
+    "en": "The two-photon electric-dipole absorption premise record TwoPhotonAbsorptionModel on a three-level index set Fin 3 is nonempty, witnessing consistency of the model assumptions.",
+    "zh": "三能级指标集 Fin 3 上的双光子电偶极吸收前提记录 TwoPhotonAbsorptionModel 非空，证明了该模型假设的相容性。"
   }
 }

@@ -1,31 +1,31 @@
 {
   "ChemPaperLib.Dynamics.CenterManifold.exists_centerGraph": {
-    "en": "Under CenterManifold.ModelAssumptions on complete normed center and stable spaces E and F, there exists a bounded continuous 1-Lipschitz map h from E to F forming a continuously differentiable, tangentially flat, flow-invariant center manifold graph.",
-    "zh": "在完备赋范中心空间 E 与稳定空间 F 上的 CenterManifold.ModelAssumptions 条件下，存在从 E 到 F 的有界连续 1-Lipschitz 映射 h，构成一阶连续可微、在原点相切且流不变的中心流形图。"
+    "en": "Under CenterManifold.CenterManifoldModel on complete normed center and stable spaces E and F, there exists a bounded continuous 1-Lipschitz map h from E to F forming a continuously differentiable, tangentially flat, flow-invariant center manifold graph.",
+    "zh": "在完备赋范中心空间 E 与稳定空间 F 上的 CenterManifold.CenterManifoldModel 条件下，存在从 E 到 F 的有界连续 1-Lipschitz 映射 h，构成一阶连续可微、在原点相切且流不变的中心流形图。"
   },
   "ChemPaperLib.Dynamics.CenterManifold.firstOrder_agreement": {
     "en": "Any two center manifold candidate graphs h₁ and h₂ that both vanish at zero with zero Fréchet derivative at zero agree in value and derivative at zero and differ by a little-o remainder of the base displacement near zero.",
     "zh": "任意两个在原点取零且 Fréchet 导数为零的中心流形候选图 h₁ 与 h₂，在原点处函数值与导数均相同，且其差在原点邻域内是中心坐标位移的高阶无穷小。"
   },
   "ChemPaperLib.Dynamics.CenterManifold.reducedFlow_solves": {
-    "en": "For a center manifold graph g under CenterManifold.ModelAssumptions, the reduced flow on the center space E has time derivative at every real t equal to the center component of the ambient vector field restricted to the graph.",
-    "zh": "在 CenterManifold.ModelAssumptions 下的中心流形图 g 上，中心空间 E 上的约化流在任意实时刻 t 的时间导数等于原系统向量场限制在该图上的中心分量。"
+    "en": "For a center manifold graph g under CenterManifold.CenterManifoldModel, the reduced flow on the center space E has time derivative at every real t equal to the center component of the ambient vector field restricted to the graph.",
+    "zh": "在 CenterManifold.CenterManifoldModel 下的中心流形图 g 上，中心空间 E 上的约化流在任意实时刻 t 的时间导数等于原系统向量场限制在该图上的中心分量。"
   },
   "ChemPaperLib.Dynamics.CenterManifold.exponential_attraction": {
-    "en": "Under CenterManifold.ModelAssumptions and RateAssumptions r with a 1-Lipschitz center manifold graph h, every forward orbit from z at any time t ≥ 0 has normal displacement from h bounded by exp(−(α − 2L)t) times its initial normal displacement.",
-    "zh": "在 CenterManifold.ModelAssumptions、RateAssumptions r 以及 1-Lipschitz 中心流形图 h 的条件下，从任意初值 z 出发的轨线在所有 t ≥ 0 时刻到图 h 的法向距离不超过初始法向距离的 exp(−(α − 2L)t) 倍。"
+    "en": "Under CenterManifold.CenterManifoldModel and RateAssumptions r with a 1-Lipschitz center manifold graph h, every forward orbit from z at any time t ≥ 0 has normal displacement from h bounded by exp(−(α − 2L)t) times its initial normal displacement.",
+    "zh": "在 CenterManifold.CenterManifoldModel、RateAssumptions r 以及 1-Lipschitz 中心流形图 h 的条件下，从任意初值 z 出发的轨线在所有 t ≥ 0 时刻到图 h 的法向距离不超过初始法向距离的 exp(−(α − 2L)t) 倍。"
   },
   "ChemPaperLib.Dynamics.CenterManifold.tracking": {
-    "en": "In a finite-dimensional center space X under CenterManifold.ModelAssumptions and RateAssumptions r with a 1-Lipschitz center manifold graph h, for every initial state z there exists a center point a whose reduced orbit stays within the full orbit's normal error to h for all t ≥ 0.",
-    "zh": "在有限维中心空间 X、CenterManifold.ModelAssumptions、RateAssumptions r 及 1-Lipschitz 中心流形图 h 条件下，对任意初态 z 均存在中心初值 a，使得其约化轨线在所有 t ≥ 0 时刻与原轨线中心坐标之差不超过原轨线到图 h 的法向误差。"
+    "en": "In a finite-dimensional center space X under CenterManifold.CenterManifoldModel and RateAssumptions r with a 1-Lipschitz center manifold graph h, for every initial state z there exists a center point a whose reduced orbit stays within the full orbit's normal error to h for all t ≥ 0.",
+    "zh": "在有限维中心空间 X、CenterManifold.CenterManifoldModel、RateAssumptions r 及 1-Lipschitz 中心流形图 h 条件下，对任意初态 z 均存在中心初值 a，使得其约化轨线在所有 t ≥ 0 时刻与原轨线中心坐标之差不超过原轨线到图 h 的法向误差。"
   },
   "ChemPaperLib.Dynamics.CenterManifold.reduction": {
-    "en": "In a finite-dimensional center space X under CenterManifold.ModelAssumptions and RateAssumptions r with a 1-Lipschitz center manifold graph h, Lyapunov stability at zero holds for the full flow if and only if it holds for the reduced flow, and local attraction holds for the full flow if and only if it holds for the reduced flow.",
-    "zh": "在有限维中心空间 X、CenterManifold.ModelAssumptions、RateAssumptions r 与 1-Lipschitz 中心流形图 h 下，原系统流在原点 Lyapunov 稳定当且仅当约化流在原点稳定，且原系统流局部吸引当且仅当约化流局部吸引。"
+    "en": "In a finite-dimensional center space X under CenterManifold.CenterManifoldModel and RateAssumptions r with a 1-Lipschitz center manifold graph h, Lyapunov stability at zero holds for the full flow if and only if it holds for the reduced flow, and local attraction holds for the full flow if and only if it holds for the reduced flow.",
+    "zh": "在有限维中心空间 X、CenterManifold.CenterManifoldModel、RateAssumptions r 与 1-Lipschitz 中心流形图 h 下，原系统流在原点 Lyapunov 稳定当且仅当约化流在原点稳定，且原系统流局部吸引当且仅当约化流局部吸引。"
   },
   "ChemPaperLib.Dynamics.CenterManifold.carr_approximation": {
-    "en": "Under CenterManifold.ModelAssumptions and RateAssumptions r on a finite-dimensional center space X, if a C¹ trial graph φ vanishes with zero derivative at zero and its invariance residual is O(‖x‖^p) near zero for some integer p ≥ 2, then the true 1-Lipschitz center manifold graph h differs from φ by O(‖x‖^p) near zero.",
-    "zh": "在有限维中心空间 X、CenterManifold.ModelAssumptions 与 RateAssumptions r 条件下，若 C¹ 试探图 φ 在原点为零且导数为零，且其不变性残差在原点附近为 O(‖x‖^p)（p ≥ 2），则真实 1-Lipschitz 中心流形图 h 与 φ 的差在原点附近也为 O(‖x‖^p)。"
+    "en": "Under CenterManifold.CenterManifoldModel and RateAssumptions r on a finite-dimensional center space X, if a C¹ trial graph φ vanishes with zero derivative at zero and its invariance residual is O(‖x‖^p) near zero for some integer p ≥ 2, then the true 1-Lipschitz center manifold graph h differs from φ by O(‖x‖^p) near zero.",
+    "zh": "在有限维中心空间 X、CenterManifold.CenterManifoldModel 与 RateAssumptions r 条件下，若 C¹ 试探图 φ 在原点为零且导数为零，且其不变性残差在原点附近为 O(‖x‖^p)（p ≥ 2），则真实 1-Lipschitz 中心流形图 h 与 φ 的差在原点附近也为 O(‖x‖^p)。"
   },
   "ChemPaperLib.Dynamics.CenterManifold.ode_centerManifold": {
     "en": "For a cutoff ODE satisfying ODEAssumptions and RateAssumptions on finite-dimensional spaces X and Y, there exists a bounded 1-Lipschitz center manifold graph h that simultaneously yields exponential normal attraction at rate α − 2L and biconditional Lyapunov stability and local attraction equivalence between the full and reduced flows.",
@@ -64,8 +64,8 @@
     "zh": "对平面系统 x′ = x y、y′ = −y + x²，二次试探图 u ↦ u² 的中心流形不变性残差在原点附近为 O(x⁴)。"
   },
   "ChemPaperLib.Dynamics.CenterManifold.quadratic_reduction": {
-    "en": "Under CenterManifold.ModelAssumptions and RateAssumptions for a cutoff system agreeing locally with x′ = x y, y′ = −y + x² near the origin, there exists a bounded center manifold graph h with h(x) − x² = O(x⁴) and reduced center velocity differing from x³ by O(x⁵), and both the reduced and full equilibria at zero are Lyapunov unstable.",
-    "zh": "在原点附近局部等于 x′ = x y、y′ = −y + x² 且满足 CenterManifold.ModelAssumptions 与 RateAssumptions 的截断系统中，存在有界中心流形图 h 满足 h(x) − x² = O(x⁴) 且约化中心速度与 x³ 之差为 O(x⁵)，并且约化系统与原系统在原点均 Lyapunov 不稳定。"
+    "en": "Under CenterManifold.CenterManifoldModel and RateAssumptions for a cutoff system agreeing locally with x′ = x y, y′ = −y + x² near the origin, there exists a bounded center manifold graph h with h(x) − x² = O(x⁴) and reduced center velocity differing from x³ by O(x⁵), and both the reduced and full equilibria at zero are Lyapunov unstable.",
+    "zh": "在原点附近局部等于 x′ = x y、y′ = −y + x² 且满足 CenterManifold.CenterManifoldModel 与 RateAssumptions 的截断系统中，存在有界中心流形图 h 满足 h(x) − x² = O(x⁴) 且约化中心速度与 x³ 之差为 O(x⁵)，并且约化系统与原系统在原点均 Lyapunov 不稳定。"
   },
   "ChemPaperLib.Dynamics.CenterManifold.triangular_approximation": {
     "en": "For the explicit triangular center-stable vector field, the exact invariant graph polynomialGraph(x) = x² + x⁴ vanishes with zero derivative at zero, differs from the quadratic trial graph x² by exactly x⁴, gives trial residual −x⁴ − 4x⁶, and induces the exact reduced center velocity x³.",
@@ -84,8 +84,8 @@
     "zh": "若连续线性算子 B 满足中心子空间次指数增长条件 SubexponentialCenter，且存在非零特征向量 v 对应严格正实特征值 μ，则 μ 必等于 1。"
   },
   "ChemPaperLib.Dynamics.CenterManifold.asymptoticallyStable_reduction": {
-    "en": "On finite-dimensional inner product spaces X and Y under CenterManifold.ModelAssumptions and RateAssumptions r with a 1-Lipschitz center manifold graph h, the full flow is asymptotically stable at zero if and only if the reduced flow on the center manifold is asymptotically stable at zero.",
-    "zh": "在有限维内积空间 X 与 Y、CenterManifold.ModelAssumptions、RateAssumptions r 与 1-Lipschitz 中心流形图 h 条件下，原系统流在原点渐近稳定当且仅当中心流形上的约化流在原点渐近稳定。"
+    "en": "On finite-dimensional inner product spaces X and Y under CenterManifold.CenterManifoldModel and RateAssumptions r with a 1-Lipschitz center manifold graph h, the full flow is asymptotically stable at zero if and only if the reduced flow on the center manifold is asymptotically stable at zero.",
+    "zh": "在有限维内积空间 X 与 Y、CenterManifold.CenterManifoldModel、RateAssumptions r 与 1-Lipschitz 中心流形图 h 条件下，原系统流在原点渐近稳定当且仅当中心流形上的约化流在原点渐近稳定。"
   },
   "ChemPaperLib.Dynamics.CenterManifold.local_cutoff_pullback": {
     "en": "Under ODEAssumptions o, if an original vector field agrees with the cutoff velocity on the closed ball of radius ρ, then any continuous right-differentiable solution p of the original ODE remaining in that closed ball on [0, T] coincides with the cutoff flow o.flow on [0, T] and lies on the center graph h at time t if and only if its initial point does.",
@@ -100,16 +100,16 @@
     "zh": "对任意实参数 a，标量向量场 flatVelocity a(x) = a x · expNegInvGlue(x²) 在 ℝ 上无穷次可微，且其在原点处的各阶导数全部为零。"
   },
   "ChemPaperLib.Dynamics.CenterManifold.leadingOrder_halfAxis": {
-    "en": "Under LaSalle.ModelAssumptions for a scalar ODE whose velocity V(x) differs from c x^k (with integer k ≥ 2 and c ≠ 0) by O(x^(k+1)) near zero, there exists a positive radius R such that on each signed half-axis σ ∈ (−1, 1) with σ² = 1, negative σ c σ^k yields monotone-bounded convergence to zero for 0 strictly less than σ x ≤ R, whereas positive σ c σ^k forces finite-time escape to σ · flow(t, x) ≥ R for 0 strictly less than σ x strictly less than R.",
-    "zh": "在满足 LaSalle.ModelAssumptions 且速度场 V(x) 在原点附近满足 V(x) − c x^k = O(x^(k+1))（k ≥ 2、c ≠ 0）的标量常微分方程中，存在正半径 R，使得在每个符号半轴 σ（σ² = 1）上，当 σ c σ^k 严格为负时所有 0 严格小于 σ x ≤ R 的初值单调受控并趋于零，而当 σ c σ^k 严格为正时所有 0 严格小于 σ x 严格小于 R 的初值都在有限非负时刻逃逸至 σ · flow(t, x) ≥ R。"
+    "en": "Under LaSalle.FlowModel for a scalar ODE whose velocity V(x) differs from c x^k (with integer k ≥ 2 and c ≠ 0) by O(x^(k+1)) near zero, there exists a positive radius R such that on each signed half-axis σ ∈ (−1, 1) with σ² = 1, negative σ c σ^k yields monotone-bounded convergence to zero for 0 strictly less than σ x ≤ R, whereas positive σ c σ^k forces finite-time escape to σ · flow(t, x) ≥ R for 0 strictly less than σ x strictly less than R.",
+    "zh": "在满足 LaSalle.FlowModel 且速度场 V(x) 在原点附近满足 V(x) − c x^k = O(x^(k+1))（k ≥ 2、c ≠ 0）的标量常微分方程中，存在正半径 R，使得在每个符号半轴 σ（σ² = 1）上，当 σ c σ^k 严格为负时所有 0 严格小于 σ x ≤ R 的初值单调受控并趋于零，而当 σ c σ^k 严格为正时所有 0 严格小于 σ x 严格小于 R 的初值都在有限非负时刻逃逸至 σ · flow(t, x) ≥ R。"
   },
   "ChemPaperLib.Dynamics.CenterManifold.leadingOrder_stability": {
-    "en": "Under LaSalle.ModelAssumptions for a scalar ODE with V(x) − c x^k = O(x^(k+1)) near zero (k ≥ 2, c ≠ 0), the origin is asymptotically stable if k is odd and c is strictly negative, and Lyapunov unstable if c is strictly positive or k is even.",
-    "zh": "在满足 LaSalle.ModelAssumptions 且在原点附近有 V(x) − c x^k = O(x^(k+1))（k ≥ 2、c ≠ 0）的标量常微分方程中，若 k 为奇数且 c 严格为负则原点渐近稳定，若 c 严格为正或 k 为偶数则原点 Lyapunov 不稳定。"
+    "en": "Under LaSalle.FlowModel for a scalar ODE with V(x) − c x^k = O(x^(k+1)) near zero (k ≥ 2, c ≠ 0), the origin is asymptotically stable if k is odd and c is strictly negative, and Lyapunov unstable if c is strictly positive or k is even.",
+    "zh": "在满足 LaSalle.FlowModel 且在原点附近有 V(x) − c x^k = O(x^(k+1))（k ≥ 2、c ≠ 0）的标量常微分方程中，若 k 为奇数且 c 严格为负则原点渐近稳定，若 c 严格为正或 k 为偶数则原点 Lyapunov 不稳定。"
   },
   "ChemPaperLib.Dynamics.CenterManifold.carr_finiteDeterminacy": {
-    "en": "Under CenterManifold.ModelAssumptions and RateAssumptions r for a 1-dimensional center space ℝ and finite-dimensional stable space Y, if a C¹ tangentially flat trial graph φ has invariance residual O(‖x‖^(k+1)) and reduced center velocity c x^k + O(x^(k+1)) near zero (k ≥ 2, c ≠ 0), then the full flow is asymptotically stable when k is odd and c is strictly negative, and Lyapunov unstable when c is strictly positive or k is even.",
-    "zh": "在一维中心空间 ℝ 与有限维稳定空间 Y 的 CenterManifold.ModelAssumptions 与 RateAssumptions r 条件下，若 C¹ 相切试探图 φ 在原点附近的不变性残差为 O(‖x‖^(k+1)) 且约化中心速度为 c x^k + O(x^(k+1))（k ≥ 2、c ≠ 0），则 k 为奇数且 c 严格为负时原系统流渐近稳定，c 严格为正或 k 为偶数时原系统流 Lyapunov 不稳定。"
+    "en": "Under CenterManifold.CenterManifoldModel and RateAssumptions r for a 1-dimensional center space ℝ and finite-dimensional stable space Y, if a C¹ tangentially flat trial graph φ has invariance residual O(‖x‖^(k+1)) and reduced center velocity c x^k + O(x^(k+1)) near zero (k ≥ 2, c ≠ 0), then the full flow is asymptotically stable when k is odd and c is strictly negative, and Lyapunov unstable when c is strictly positive or k is even.",
+    "zh": "在一维中心空间 ℝ 与有限维稳定空间 Y 的 CenterManifold.CenterManifoldModel 与 RateAssumptions r 条件下，若 C¹ 相切试探图 φ 在原点附近的不变性残差为 O(‖x‖^(k+1)) 且约化中心速度为 c x^k + O(x^(k+1))（k ≥ 2、c ≠ 0），则 k 为奇数且 c 严格为负时原系统流渐近稳定，c 严格为正或 k 为偶数时原系统流 Lyapunov 不稳定。"
   },
   "ChemPaperLib.Dynamics.CenterManifold.quadratic_solution_escape": {
     "en": "For any strictly positive x and ε, every solution p of the original polynomial ODE x′ = x y, y′ = −y + x² starting at (x, x²) and defined on the closed interval [0, 2ε / x³] has norm strictly exceeding ε at time 2ε / x³.",
@@ -128,8 +128,8 @@
     "zh": "对任意满足 x 严格为正且 ‖(x, x²)‖ 严格小于 ε 的参数，存在首次逃逸时刻 T 及从 (x, x²) 出发在 [0, T] 上到达范数 ε 的方程 x′ = x y、y′ = −y + x² 的解 p，使得从同一点出发在 [0, A] 上定义的任意解 q 在 [0, min(A, T)] 上均与 p 完全一致。"
   },
   "ChemPaperLib.Dynamics.CenterManifold.flatVelocity_counterexample": {
-    "en": "There exist complete flows under LaSalle.ModelAssumptions for flatVelocity(−1) and flatVelocity(1) whose vector fields share identical Taylor jets of all orders at zero, yet the inward flow is asymptotically stable while the outward flow is Lyapunov unstable with every positive-initial orbit strictly increasing to positive infinity.",
-    "zh": "存在分别对应 flatVelocity(−1) 与 flatVelocity(1) 且满足 LaSalle.ModelAssumptions 的完备流，二者向量场在原点各阶 Taylor 导数完全相同，但向内流渐近稳定，而向外流在原点 Lyapunov 不稳定且每条正初值轨线在 [0, ∞) 上严格递增并趋于正无穷。"
+    "en": "There exist complete flows under LaSalle.FlowModel for flatVelocity(−1) and flatVelocity(1) whose vector fields share identical Taylor jets of all orders at zero, yet the inward flow is asymptotically stable while the outward flow is Lyapunov unstable with every positive-initial orbit strictly increasing to positive infinity.",
+    "zh": "存在分别对应 flatVelocity(−1) 与 flatVelocity(1) 且满足 LaSalle.FlowModel 的完备流，二者向量场在原点各阶 Taylor 导数完全相同，但向内流渐近稳定，而向外流在原点 Lyapunov 不稳定且每条正初值轨线在 [0, ∞) 上严格递增并趋于正无穷。"
   },
   "ChemPaperLib.Dynamics.CenterManifold.threeBlock_linearization": {
     "en": "For any ThreeBlockCutoff system on center, stable, and unstable spaces E, S, and U, the time-minus-one derivatives of the reverse and forward flows at zero are block diagonal, the center block satisfies SubexponentialCenter, and both the stable and reverse-unstable linear blocks contract geometrically with rate factors strictly less than 1.",
@@ -143,9 +143,9 @@
     "en": "Given a ThreeBlockCutoff system on complete spaces E, S, U and an original vector field matching the cutoff velocity on the closed ball of radius ρ, there exist a positive radius r ≤ ρ and a tangentially flat C¹ local center graph h on the open ball of radius r such that any continuous right-differentiable original solution staying in the closed ball of radius r on [0, T] lies on h at time t if and only if its initial point lies on h.",
     "zh": "对完备空间 E、S、U 上的三块截断系统 ThreeBlockCutoff，若原向量场在半径 ρ 的闭球上与截断速度场一致，则存在正半径 r ≤ ρ 与半径 r 开球上的相切 C¹ 局部中心图 h，使得任意在 [0, T] 上停留于半径 r 闭球内的原方程连续右可微解在时刻 t 位于 h 上当且仅当其初值位于 h 上。"
   },
-  "ChemPaperLib.Dynamics.CenterManifold.modelAssumptions_nonempty": {
-    "en": "The premise structure CenterManifold.ModelAssumptions ℝ ℝ is nonempty, confirming consistency of the center manifold model axioms.",
-    "zh": "前提结构 CenterManifold.ModelAssumptions ℝ ℝ 非空，验证了中心流形模型公理体系的自洽性。"
+  "FormalChem.Dynamics.CenterManifold.CenterManifoldModel_nonempty": {
+    "en": "The premise structure CenterManifold.CenterManifoldModel ℝ ℝ is nonempty, confirming consistency of the center manifold model axioms.",
+    "zh": "前提结构 CenterManifold.CenterManifoldModel ℝ ℝ 非空，验证了中心流形模型公理体系的自洽性。"
   },
   "ChemPaperLib.Dynamics.HopfBifurcation.quadratic_homological": {
     "en": "For any nonzero rotation frequency w and quadratic planar vector field coefficients f and g, the explicit quadratic normal-form coordinate change H = quadraticChange w f g solves the homological Lie-bracket equation Dh(p)(rotation w p) − rotation w (h(p)) = quadraticField f g p at every planar point p.",
@@ -164,16 +164,16 @@
     "zh": "对任意非零频率 w 与平面二次、三次 Taylor 系数 f、g、u、v，经二次坐标变换 quadraticChange w f g 修正后的共振径向三次系数等于由偏导数给出的经典第一 Lyapunov 系数公式 firstLyapunov。"
   },
   "ChemPaperLib.Dynamics.HopfBifurcation.periodic_reduction": {
-    "en": "Under CenterManifold.ModelAssumptions M and RateAssumptions on complete normed spaces X and Y, there exists a bounded 1-Lipschitz center manifold graph h such that for every strictly positive period T and state z, M.flow T z = z holds if and only if z lies on the graph of h and its center projection is T-periodic under the reduced flow.",
-    "zh": "在完备赋范空间 X 与 Y 上的 CenterManifold.ModelAssumptions M 与 RateAssumptions 条件下，存在有界 1-Lipschitz 中心流形图 h，使得对任意严格正周期 T 与状态 z，M.flow T z = z 成立当且仅当 z 位于图 h 上且其中心分量在约化流下以 T 为周期。"
+    "en": "Under CenterManifold.CenterManifoldModel M and RateAssumptions on complete normed spaces X and Y, there exists a bounded 1-Lipschitz center manifold graph h such that for every strictly positive period T and state z, M.flow T z = z holds if and only if z lies on the graph of h and its center projection is T-periodic under the reduced flow.",
+    "zh": "在完备赋范空间 X 与 Y 上的 CenterManifold.CenterManifoldModel M 与 RateAssumptions 条件下，存在有界 1-Lipschitz 中心流形图 h，使得对任意严格正周期 T 与状态 z，M.flow T z = z 成立当且仅当 z 位于图 h 上且其中心分量在约化流下以 T 为周期。"
   },
   "ChemPaperLib.Dynamics.HopfBifurcation.orbital_stability_reduction": {
-    "en": "In a finite-dimensional center space X under CenterManifold.ModelAssumptions M and RateAssumptions with a 1-Lipschitz center manifold graph h, for any subset K of X, orbital stability of the lifted set on the graph under the full flow is equivalent to orbital stability of K under the reduced flow, and likewise for orbital attraction.",
-    "zh": "在有限维中心空间 X、CenterManifold.ModelAssumptions M、RateAssumptions 与 1-Lipschitz 中心流形图 h 条件下，对 X 的任意子集 K，图上提升集在原流下的轨道稳定性等价于 K 在约化流下的轨道稳定性，轨道吸引性亦双向等价。"
+    "en": "In a finite-dimensional center space X under CenterManifold.CenterManifoldModel M and RateAssumptions with a 1-Lipschitz center manifold graph h, for any subset K of X, orbital stability of the lifted set on the graph under the full flow is equivalent to orbital stability of K under the reduced flow, and likewise for orbital attraction.",
+    "zh": "在有限维中心空间 X、CenterManifold.CenterManifoldModel M、RateAssumptions 与 1-Lipschitz 中心流形图 h 条件下，对 X 的任意子集 K，图上提升集在原流下的轨道稳定性等价于 K 在约化流下的轨道稳定性，轨道吸引性亦双向等价。"
   },
   "ChemPaperLib.Dynamics.HopfBifurcation.fiber_stability_reduction": {
-    "en": "In a finite-dimensional center space X under CenterManifold.ModelAssumptions M, RateAssumptions, and a conserved linear parameter functional π, for any fixed parameter level μ and subset K of the μ-fiber, orbital stability and orbital attraction of the graph-lifted set in the full fiber flow are separately equivalent to those of K in the reduced fiber flow.",
-    "zh": "在有限维中心空间 X、CenterManifold.ModelAssumptions M、RateAssumptions 与守恒线性参数泛函 π 的条件下，对任意固定参数层 μ 与该层子集 K，图提升集在原系统纤维流中的轨道稳定性与轨道吸引性分别等价于 K 在约化纤维流中的对应性质。"
+    "en": "In a finite-dimensional center space X under CenterManifold.CenterManifoldModel M, RateAssumptions, and a conserved linear parameter functional π, for any fixed parameter level μ and subset K of the μ-fiber, orbital stability and orbital attraction of the graph-lifted set in the full fiber flow are separately equivalent to those of K in the reduced fiber flow.",
+    "zh": "在有限维中心空间 X、CenterManifold.CenterManifoldModel M、RateAssumptions 与守恒线性参数泛函 π 的条件下，对任意固定参数层 μ 与该层子集 K，图提升集在原系统纤维流中的轨道稳定性与轨道吸引性分别等价于 K 在约化纤维流中的对应性质。"
   },
   "ChemPaperLib.Dynamics.HopfBifurcation.radialFamily_cycle": {
     "en": "For any nonzero crossing speed d, strictly positive radius r, and parameters a, b, w, c with angular frequency w + c r² strictly positive, the circular orbit of radius r and frequency w + c r² is a nonconstant periodic orbit of the quintic radial Hopf normal form radialFamily at parameter branchParameter d a b r with period 2π / (w + c r²).",
@@ -232,8 +232,8 @@
     "zh": "在 HopfBifurcation.FlowAssumptions M 下，存在满足 q(0) = −a / d 的 C¹ 分岔函数 q、趋于 2π / w 的 C¹ 返回时间映射 T 与正 x 轴上的 Poincaré 返回映射 P，使对充分小的正 r 在 μ = r² q(r) 处产生周期为 T(r, q(r)) 的非常数周期轨，且 (P′(r) − 1) / r² 趋于 (4π / w) a，从而 a 严格为负时 |P′(r)| 严格小于 1，a 严格为正时 P′(r) 严格大于 1。"
   },
   "ChemPaperLib.Dynamics.HopfBifurcation.hopf_bifurcation": {
-    "en": "For any smooth planar vector field family F satisfying HopfBifurcation.ModelAssumptions M, there exists a nondegenerate HopfBranch structure certifying the local periodic orbit branch of the original ODE, its return section, and its transverse Floquet multipliers.",
-    "zh": "对满足 HopfBifurcation.ModelAssumptions M 的任意光滑平面向量场族 F，存在非退化分岔结构 HopfBranch，给出原常微分方程的局部周期轨分岔分支、返回截面及横截 Floquet 乘子。"
+    "en": "For any smooth planar vector field family F satisfying HopfBifurcation.HopfBifurcationModel M, there exists a nondegenerate HopfBranch structure certifying the local periodic orbit branch of the original ODE, its return section, and its transverse Floquet multipliers.",
+    "zh": "对满足 HopfBifurcation.HopfBifurcationModel M 的任意光滑平面向量场族 F，存在非退化分岔结构 HopfBranch，给出原常微分方程的局部周期轨分岔分支、返回截面及横截 Floquet 乘子。"
   },
   "ChemPaperLib.Dynamics.HopfBifurcation.branch_direction": {
     "en": "For any HopfBranch B of a planar jet J with nonzero crossing speed J.d and nonzero first Lyapunov coefficient J.a, as positive radius r approaches zero, the branch parameter r² B.q(r) has the same sign as −J.a / J.d for sufficiently small positive r and the scaled amplitude r / √|r² B.q(r)| converges to √|J.d / J.a|.",
@@ -252,8 +252,8 @@
     "zh": "具体亚临界五次 Hopf 模型 radialFamily 1 1 (−1) 1 0 存在非退化周期分岔结构 HopfBranch。"
   },
   "ChemPaperLib.Dynamics.HopfBifurcation.center_manifold_hopf": {
-    "en": "Under CenterManifold.ModelAssumptions M and RateAssumptions on a suspended center space isomorphic to ℝ × Plane whose reduced velocity on every 1-Lipschitz center graph satisfies HopfBifurcation.ModelAssumptions with frozen first coordinate, there exist a 1-Lipschitz center manifold graph h and a HopfBranch B such that all positive-period returns of M.flow lie on h and match reduced returns, and for sufficiently small positive r the lifted curves form nonconstant periodic full-flow orbits on h.",
-    "zh": "在中心空间同构于 ℝ × Plane 的 CenterManifold.ModelAssumptions M 与 RateAssumptions 条件下，若每个 1-Lipschitz 中心图上的约化速度均保持参数分量冻结并满足 HopfBifurcation.ModelAssumptions，则存在 1-Lipschitz 中心流形图 h 与 HopfBranch B，使 M.flow 的全部正周期返回点均位于 h 上并与约化返回一致，且对充分小的正 r，图上的提升曲线构成原流的非常数周期轨。"
+    "en": "Under CenterManifold.CenterManifoldModel M and RateAssumptions on a suspended center space isomorphic to ℝ × Plane whose reduced velocity on every 1-Lipschitz center graph satisfies HopfBifurcation.HopfBifurcationModel with frozen first coordinate, there exist a 1-Lipschitz center manifold graph h and a HopfBranch B such that all positive-period returns of M.flow lie on h and match reduced returns, and for sufficiently small positive r the lifted curves form nonconstant periodic full-flow orbits on h.",
+    "zh": "在中心空间同构于 ℝ × Plane 的 CenterManifold.CenterManifoldModel M 与 RateAssumptions 条件下，若每个 1-Lipschitz 中心图上的约化速度均保持参数分量冻结并满足 HopfBifurcation.HopfBifurcationModel，则存在 1-Lipschitz 中心流形图 h 与 HopfBranch B，使 M.flow 的全部正周期返回点均位于 h 上并与约化返回一致，且对充分小的正 r，图上的提升曲线构成原流的非常数周期轨。"
   },
   "ChemPaperLib.Dynamics.HopfBifurcation.stableGraphQuadratic_unique": {
     "en": "For any strictly positive normal damping rate γ, frequency w, and planar quadratic forms g and h, h satisfies the quadratic center-manifold invariance equation Dh(z)(rotation w z) + γ h(z) = g(z) for all planar z if and only if h equals the closed-form quadratic stableGraphQuadratic γ w g.",
@@ -284,12 +284,12 @@
     "zh": "在 HopfBifurcation.FlowAssumptions M 下，存在由 M.flow 实现的 HopfBranch B，其返回时间在 (0, −a / d) 处连续且等于 2π / M.w，并且对充分小的正 r，对应周期轨满足 FirstSectionHit，当 a 严格为负时轨道稳定且轨道吸引，当 a 严格为正时轨道不稳定。"
   },
   "ChemPaperLib.Dynamics.HopfBifurcation.local_branch_orbital_stability": {
-    "en": "Under HopfBifurcation.ModelAssumptions M for a local planar family F, there exist a HopfBranch B and a complete cutoff flow Φ solving F inside the open unit ball such that for sufficiently small positive r the branch orbits stay inside that ball and have continuous-time orbital stability and attraction for a strictly negative or instability for a strictly positive, both for Φ and for any complete flow Ψ solving the original ODE F μ.",
-    "zh": "对满足局部前提 HopfBifurcation.ModelAssumptions M 的平面向量场族 F，存在 HopfBranch B 与在单位开球内求解 F 的完备截断流 Φ，使对充分小的正 r，分岔周期轨位于该球内，且无论对 Φ 还是对原方程 F μ 的任意完备流 Ψ，当 a 严格为负时均轨道稳定且吸引，当 a 严格为正时均轨道不稳定。"
+    "en": "Under HopfBifurcation.HopfBifurcationModel M for a local planar family F, there exist a HopfBranch B and a complete cutoff flow Φ solving F inside the open unit ball such that for sufficiently small positive r the branch orbits stay inside that ball and have continuous-time orbital stability and attraction for a strictly negative or instability for a strictly positive, both for Φ and for any complete flow Ψ solving the original ODE F μ.",
+    "zh": "对满足局部前提 HopfBifurcation.HopfBifurcationModel M 的平面向量场族 F，存在 HopfBranch B 与在单位开球内求解 F 的完备截断流 Φ，使对充分小的正 r，分岔周期轨位于该球内，且无论对 Φ 还是对原方程 F μ 的任意完备流 Ψ，当 a 严格为负时均轨道稳定且吸引，当 a 严格为正时均轨道不稳定。"
   },
   "ChemPaperLib.Dynamics.HopfBifurcation.center_manifold_hopf_stability": {
-    "en": "Under CenterManifold.ModelAssumptions M, RateAssumptions, and a conserved parameter coordinate on a finite-dimensional suspended center space X isomorphic to ℝ × Plane whose reduced fields on 1-Lipschitz center graphs satisfy HopfBifurcation.ModelAssumptions, there exist a 1-Lipschitz center graph h and HopfBranch B whose lifted trajectories form nonconstant periodic orbits in the conserved parameter fiber flow that are orbitally stable and attracting for a strictly negative and orbitally unstable for a strictly positive.",
-    "zh": "在有限维悬置中心空间 X 同构于 ℝ × Plane、参数坐标守恒且 1-Lipschitz 中心图上约化场满足 HopfBifurcation.ModelAssumptions 的 CenterManifold.ModelAssumptions M 与 RateAssumptions 条件下，存在 1-Lipschitz 中心图 h 与 HopfBranch B，其提升轨线在守恒参数纤维流中构成非常数周期轨，当 a 严格为负时轨道稳定且吸引，当 a 严格为正时轨道不稳定。"
+    "en": "Under CenterManifold.CenterManifoldModel M, RateAssumptions, and a conserved parameter coordinate on a finite-dimensional suspended center space X isomorphic to ℝ × Plane whose reduced fields on 1-Lipschitz center graphs satisfy HopfBifurcation.HopfBifurcationModel, there exist a 1-Lipschitz center graph h and HopfBranch B whose lifted trajectories form nonconstant periodic orbits in the conserved parameter fiber flow that are orbitally stable and attracting for a strictly negative and orbitally unstable for a strictly positive.",
+    "zh": "在有限维悬置中心空间 X 同构于 ℝ × Plane、参数坐标守恒且 1-Lipschitz 中心图上约化场满足 HopfBifurcation.HopfBifurcationModel 的 CenterManifold.CenterManifoldModel M 与 RateAssumptions 条件下，存在 1-Lipschitz 中心图 h 与 HopfBranch B，其提升轨线在守恒参数纤维流中构成非常数周期轨，当 a 严格为负时轨道稳定且吸引，当 a 严格为正时轨道不稳定。"
   },
   "ChemPaperLib.Dynamics.HopfBifurcation.spatial_suspension_data": {
     "en": "For all sufficiently small positive cubic parameters a, there exists a concrete three-dimensional suspended ODE system satisfying ODEAssumptions and RateAssumptions whose parameter coordinate is conserved, whose center velocity matches spatialReduced a, and whose normal velocity is −y with exact normal flow exp(−t) y.",

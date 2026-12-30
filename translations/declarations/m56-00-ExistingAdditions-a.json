@@ -71,9 +71,9 @@
     "en": "The analytical method validation statistics ModelAssumptions record is satisfiable under a product of two-dimensional standard normal coordinate measures.",
     "zh": "分析方法确认统计模型的 ModelAssumptions 前提记录在二维标准正态坐标测度的乘积空间上可满足。"
   },
-  "ChemPaperLib.AnalyticalChemistry.PhotometricErrorPropagation.modelAssumptions_nonempty": {
-    "en": "The photometric error propagation ModelAssumptions record is satisfiable at unit path length, unit absorptivity, and transmittance 1/2.",
-    "zh": "光度误差传递与最佳透射比模型的 ModelAssumptions 前提记录在单位光程、单位吸光系数与透射比 1/2 处可满足。"
+  "FormalChem.AnalyticalChemistry.PhotometricErrorPropagation.PhotometricBeerLambertModel_nonempty": {
+    "en": "The photometric error propagation PhotometricBeerLambertModel record is satisfiable at unit path length, unit absorptivity, and transmittance 1/2.",
+    "zh": "光度误差传递与最佳透射比模型的 PhotometricBeerLambertModel 前提记录在单位光程、单位吸光系数与透射比 1/2 处可满足。"
   },
   "ChemPaperLib.AnalyticalChemistry.StandardAdditionAndInternalStandard.modelAssumptions_nonempty": {
     "en": "The standard addition and internal standardization ModelAssumptions record is satisfiable at unit positive analytical parameters.",
@@ -91,17 +91,17 @@
     "en": "The coulometric analysis and Faraday's law ModelAssumptions record is satisfiable for constant unit electrolysis current and zero background current.",
     "zh": "库仑分析与法拉第定律模型的 ModelAssumptions 前提记录在恒定单位电解电流与零背景电流下可满足。"
   },
-  "ChemPaperLib.AnalyticalChemistry.IonSelectiveElectrodeSelectivity.modelAssumptions_nonempty": {
-    "en": "The ion-selective electrode and Nikolsky-Eisenman selectivity ModelAssumptions record is satisfiable using the natural logarithm with unit slope and activity parameters.",
-    "zh": "离子选择性电极响应与 Nikolsky-Eisenman 选择性模型的 ModelAssumptions 前提记录在自然对数与单位斜率及活度参数下可满足。"
+  "FormalChem.AnalyticalChemistry.IonSelectiveElectrodeSelectivity.IonSelectiveElectrodeModel_nonempty": {
+    "en": "The ion-selective electrode and Nikolsky-Eisenman selectivity IonSelectiveElectrodeModel record is satisfiable using the natural logarithm with unit slope and activity parameters.",
+    "zh": "离子选择性电极响应与 Nikolsky-Eisenman 选择性模型的 IonSelectiveElectrodeModel 前提记录在自然对数与单位斜率及活度参数下可满足。"
   },
   "ChemPaperLib.AnalyticalChemistry.IsotopeDilutionMassSpectrometry.modelAssumptions_nonempty": {
     "en": "The isotope dilution mass spectrometry ModelAssumptions record is satisfiable, ensuring a valid sample-spike blend configuration exists.",
     "zh": "同位素稀释质谱法与最优混合比模型的 ModelAssumptions 前提记录可满足，确保存在有效的样品-稀释剂混合配置。"
   },
-  "ChemPaperLib.AnalyticalChemistry.SignalAveragingAndFiltering.modelAssumptions_nonempty": {
-    "en": "The signal averaging and matched-filter ModelAssumptions record is satisfiable for two independent standard Gaussian noise channels.",
-    "zh": "信号平均、滤波与匹配滤波器模型的 ModelAssumptions 前提记录在两个独立标准高斯噪声通道下可满足。"
+  "FormalChem.AnalyticalChemistry.SignalAveragingAndFiltering.SignalAveragingModel_nonempty": {
+    "en": "The signal averaging and matched-filter SignalAveragingModel record is satisfiable for two independent standard Gaussian noise channels.",
+    "zh": "信号平均、滤波与匹配滤波器模型的 SignalAveragingModel 前提记录在两个独立标准高斯噪声通道下可满足。"
   },
   "ChemPaperLib.AnalyticalChemistry.SolventExtractionDistribution.modelAssumptions_nonempty": {
     "en": "The solvent extraction and multistage distribution ModelAssumptions record is satisfiable at unit distribution ratio and unit phase volumes.",
@@ -111,9 +111,9 @@
     "en": "The analytical uncertainty propagation ModelAssumptions record is satisfiable, confirming that a valid derived-quantity covariance setup exists.",
     "zh": "分析量不确定度传递模型的 ModelAssumptions 前提记录可满足，确认存在有效的导出量方差-协方差配置。"
   },
-  "ChemPaperLib.AnalyticalChemistry.ConductometricTitration.modelAssumptions_nonempty": {
-    "en": "The conductometric titration and breakpoint identification ModelAssumptions record is satisfiable, guaranteeing a valid piecewise-linear conductance model.",
-    "zh": "电导滴定与拐点识别模型的 ModelAssumptions 前提记录可满足，保证存在有效的分段线性电导模型。"
+  "FormalChem.AnalyticalChemistry.ConductometricTitration.ConductometricTitrationModel_nonempty": {
+    "en": "The conductometric titration and breakpoint identification ConductometricTitrationModel record is satisfiable, guaranteeing a valid piecewise-linear conductance model.",
+    "zh": "电导滴定与拐点识别模型的 ConductometricTitrationModel 前提记录可满足，保证存在有效的分段线性电导模型。"
   },
   "ChemPaperLib.AnalyticalChemistry.DetectionLimitsFiguresOfMerit.modelAssumptions_nonempty": {
     "en": "The linear-calibration detection limits and figures-of-merit ModelAssumptions record is satisfiable, confirming nonvacuity of the calibration assumptions.",
@@ -127,9 +127,9 @@
     "en": "The statistical quality control chart ModelAssumptions record is satisfiable for a subgroup of two independent standard normal measurements.",
     "zh": "统计质量控制图模型的 ModelAssumptions 前提记录在由两个独立标准正态测量组成的子组下可满足。"
   },
-  "ChemPaperLib.AnalyticalChemistry.RedoxIndicatorTransition.modelAssumptions_nonempty": {
-    "en": "The redox indicator transition range and endpoint detection ModelAssumptions record is satisfiable, guaranteeing valid indicator potential parameters.",
-    "zh": "氧化还原指示剂变色范围与终点检测模型的 ModelAssumptions 前提记录可满足，保证存在有效的指示剂电位参数。"
+  "FormalChem.AnalyticalChemistry.RedoxIndicatorTransition.RedoxIndicatorTransitionModel_nonempty": {
+    "en": "The redox indicator transition range and endpoint detection RedoxIndicatorTransitionModel record is satisfiable, guaranteeing valid indicator potential parameters.",
+    "zh": "氧化还原指示剂变色范围与终点检测模型的 RedoxIndicatorTransitionModel 前提记录可满足，保证存在有效的指示剂电位参数。"
   },
   "ChemPaperLib.Biochemistry.HaldaneRelationReversibleKinetics.enzymeNetwork_enzyme_conservation": {
     "en": "For any elementary rate constants and species concentrations in the reversible single-substrate enzyme network, the mass-action rates of change of free enzyme E and enzyme-substrate complex ES sum to zero.",
@@ -207,9 +207,9 @@
     "en": "The degree-of-reduction balance and theoretical biomass yield ModelAssumptions record is satisfiable on a single-species substrate index.",
     "zh": "还原度平衡与理论生物量产率模型的 ModelAssumptions 前提记录在单物种底物索引上可满足。"
   },
-  "ChemPaperLib.Biochemistry.OsmoticVirial.modelAssumptions_nonempty": {
-    "en": "The protein-solution osmotic virial expansion ModelAssumptions record is satisfiable, confirming consistency of its solution parameters.",
-    "zh": "蛋白质溶液渗透维里展开模型的 ModelAssumptions 前提记录可满足，确认其溶液参数条件自洽。"
+  "FormalChem.Biochemistry.OsmoticVirial.OsmoticVirialEquationModel_nonempty": {
+    "en": "The protein-solution osmotic virial expansion OsmoticVirialEquationModel record is satisfiable, confirming consistency of its solution parameters.",
+    "zh": "蛋白质溶液渗透维里展开模型的 OsmoticVirialEquationModel 前提记录可满足，确认其溶液参数条件自洽。"
   },
   "ChemPaperLib.Biochemistry.ScatchardAnalysis.modelAssumptions_nonempty": {
     "en": "The Scatchard binding-isotherm transformation ModelAssumptions record is satisfiable, confirming nonvacuity of the ligand-binding hypotheses.",
@@ -283,9 +283,9 @@
     "en": "The Henry's law gas-liquid phase distribution ModelAssumptions record is satisfiable, confirming nonvacuity of the dilute-solubility premises.",
     "zh": "Henry 定律与气液相分配系数模型的 ModelAssumptions 前提记录可满足，确认稀溶液溶解度前提非空。"
   },
-  "ChemPaperLib.ChemicalEngineering.ReactionEnthalpy.modelAssumptions_nonempty": {
-    "en": "The Kirchhoff and Hess reaction-enthalpy ModelAssumptions record is satisfiable, confirming at least one valid thermochemical state configuration.",
-    "zh": "反应焓 Kirchhoff 定律与 Hess 定律模型的 ModelAssumptions 前提记录可满足，确认至少存在一组有效热化学状态配置。"
+  "FormalChem.ChemicalEngineering.ReactionEnthalpy.ReactionEnthalpyModel_nonempty": {
+    "en": "The Kirchhoff and Hess reaction-enthalpy ReactionEnthalpyModel record is satisfiable, confirming at least one valid thermochemical state configuration.",
+    "zh": "反应焓 Kirchhoff 定律与 Hess 定律模型的 ReactionEnthalpyModel 前提记录可满足，确认至少存在一组有效热化学状态配置。"
   },
   "ChemPaperLib.ChemicalEngineering.ConversionSelectivity.modelAssumptions_nonempty": {
     "en": "The conversion, yield, and selectivity ModelAssumptions record is satisfiable for a parallel reaction stoichiometry with initial reactant amount 4 and reaction extents [2, 1].",
@@ -315,9 +315,9 @@
     "en": "There exist a one-atom distance matrix D and distance bounds B satisfying the distance-geometry embedding and bound-smoothing ModelAssumptions.",
     "zh": "存在单原子距离矩阵 D 与距离界限 B，满足构象生成距离几何与界限平滑模型的 ModelAssumptions。"
   },
-  "ChemPaperLib.ComputationalChemistry.GeometryOptimization.modelAssumptions_nonempty": {
-    "en": "The potential-energy-surface optimization and Hessian classification ModelAssumptions record is satisfiable on the one-dimensional Euclidean coordinate space ℝ.",
-    "zh": "势能面优化与 Hessian 分类模型的 ModelAssumptions 前提记录在一维实数坐标空间 ℝ 上可满足。"
+  "FormalChem.ComputationalChemistry.GeometryOptimization.GeometryOptimizationModel_nonempty": {
+    "en": "The potential-energy-surface optimization and Hessian classification GeometryOptimizationModel record is satisfiable on the one-dimensional Euclidean coordinate space ℝ.",
+    "zh": "势能面优化与 Hessian 分类模型的 GeometryOptimizationModel 前提记录在一维实数坐标空间 ℝ 上可满足。"
   },
   "ChemPaperLib.ComputationalChemistry.GraphCanonicalization.modelAssumptions_nonempty": {
     "en": "There exists a two-atom molecular graph G such that the molecular graph canonicalization and color-refinement ModelAssumptions hold for the pair (G, G).",
@@ -331,9 +331,9 @@
     "en": "The Metropolis Monte Carlo sampling and detailed-balance ModelAssumptions record is satisfiable on a two-state Boolean configuration space.",
     "zh": "Metropolis 蒙特卡洛抽样与细致平衡模型的 ModelAssumptions 前提记录在二态布尔构型空间上可满足。"
   },
-  "ChemPaperLib.ComputationalChemistry.NormalModesThermochemistry.modelAssumptions_nonempty": {
-    "en": "There exist three-atom Cartesian coordinates r and a force-constant operator K satisfying the harmonic normal-modes and thermochemistry ModelAssumptions with unit masses and unit temperature.",
-    "zh": "存在三原子笛卡尔坐标 r 与力常数算子 K，在单位原子质量与单位温度下满足简正模与谐振热化学模型的 ModelAssumptions。"
+  "FormalChem.ComputationalChemistry.NormalModesThermochemistry.NormalModesThermochemistryModel_nonempty": {
+    "en": "There exist three-atom Cartesian coordinates r and a force-constant operator K satisfying the harmonic normal-modes and thermochemistry NormalModesThermochemistryModel with unit masses and unit temperature.",
+    "zh": "存在三原子笛卡尔坐标 r 与力常数算子 K，在单位原子质量与单位温度下满足简正模与谐振热化学模型的 NormalModesThermochemistryModel。"
   },
   "ChemPaperLib.ComputationalChemistry.NudgedElasticBand.modelAssumptions_nonempty": {
     "en": "The nudged elastic band and climbing-image transition-state ModelAssumptions record is satisfiable for the quadratic potential x² on [0, 1] with unit spring constant and 2 interior images.",
@@ -431,9 +431,9 @@
     "en": "The electrochemical voltage, faradaic, and energy efficiency ModelAssumptions record is satisfiable, guaranteeing valid operating-cell efficiency parameters.",
     "zh": "电化学池电压效率、法拉第效率与能量效率模型的 ModelAssumptions 前提记录可满足，保证存在有效的运行效率参数。"
   },
-  "ChemPaperLib.Electrochemistry.FaradayLaws.modelAssumptions_nonempty": {
-    "en": "The Faraday's laws of electrolysis ModelAssumptions record is satisfiable for unit molar mass, unit electron number, and constant current equal to the Faraday constant on [0, 1].",
-    "zh": "法拉第电解定律模型的 ModelAssumptions 前提记录在单位摩尔质量、单位电子转移数及区间 [0, 1] 上等于法拉第常数的恒定电流下可满足。"
+  "FormalChem.Electrochemistry.FaradayLaws.FaradayLawsModel_nonempty": {
+    "en": "The Faraday's laws of electrolysis FaradayLawsModel record is satisfiable for unit molar mass, unit electron number, and constant current equal to the Faraday constant on [0, 1].",
+    "zh": "法拉第电解定律模型的 FaradayLawsModel 前提记录在单位摩尔质量、单位电子转移数及区间 [0, 1] 上等于法拉第常数的恒定电流下可满足。"
   },
   "ChemPaperLib.Electrochemistry.DebyeHuckelActivity.modelAssumptions_nonempty": {
     "en": "The Debye-Huckel activity coefficient and ionic strength ModelAssumptions record is satisfiable for a concrete 1:1 electrolyte parameter set on two ion species.",

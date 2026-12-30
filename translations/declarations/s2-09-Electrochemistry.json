@@ -475,7 +475,7 @@
     "en": "For two positive scan rates v and w, the planar-diffusion peak-current ratio equals the surface-adsorption peak-current ratio if and only if w = v, distinguishing diffusion control from adsorption control.",
     "zh": "对两个正扫描速率 v 与 w，平面扩散峰电流比等于表面吸附峰电流比当且仅当 w = v，从而可通过改变扫描速率区分扩散控制与吸附控制。"
   },
-  "ChemPaperLib.Electrochemistry.RandlesSevcik.modelAssumptions_nonempty": {
+  "FormalChem.Electrochemistry.RandlesSevcik.RandlesSevcikModel_nonempty": {
     "en": "The Randles-Sevcik positive-parameter model assumptions structure is nonempty, confirming that its parameter positivity constraints are simultaneously satisfiable.",
     "zh": "Randles-Sevcik 模型的正参数假设结构非空，表明其各项参数正性约束可同时满足。"
   }

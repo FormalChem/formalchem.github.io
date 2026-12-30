@@ -19,9 +19,9 @@
     "en": "The premise record ModelAssumptions for the Griffith brittle fracture criterion is nonempty at unit parameters (1, 1, 1, 1), confirming that its elastic-energy and surface-energy assumptions are jointly satisfiable.",
     "zh": "脆性断裂格里菲斯判据在单位参数 (1, 1, 1, 1) 下的前提记录 ModelAssumptions 非空，确认其弹性能与表面能假设共同可满足。"
   },
-  "ChemPaperLib.MaterialsAndSolidState.VoigtReussBounds.modelAssumptions_nonempty": {
-    "en": "The premise record ModelAssumptions for the Voigt and Reuss elastic composite bounds is nonempty for a two-phase composite with volume fraction 1/2 and phase moduli 1 and 4.",
-    "zh": "弹性复合材料沃伊特与罗伊斯界的前提记录 ModelAssumptions 在体积分数为 1/2、两相模量分别为 1 和 4 的两相复合材料下非空。"
+  "FormalChem.MaterialsAndSolidState.VoigtReussBounds.VoigtReussBoundsModel_nonempty": {
+    "en": "The premise record VoigtReussBoundsModel for the Voigt and Reuss elastic composite bounds is nonempty for a two-phase composite with volume fraction 1/2 and phase moduli 1 and 4.",
+    "zh": "弹性复合材料沃伊特与罗伊斯界的前提记录 VoigtReussBoundsModel 在体积分数为 1/2、两相模量分别为 1 和 4 的两相复合材料下非空。"
   },
   "ChemPaperLib.MaterialsAndSolidState.CrystalPacking.modelAssumptions_nonempty": {
     "en": "The premise record ModelAssumptions for the cubic crystal structure packing-fraction model is nonempty, confirming that its geometric lattice assumptions are jointly satisfiable.",
@@ -39,9 +39,9 @@
     "en": "Exhibits a concrete instance of ModelAssumptions for the Einstein model of quantized lattice heat capacity at unit parameters (1, 1, 1, 1).",
     "zh": "给出了晶格热容爱因斯坦模型在单位参数 (1, 1, 1, 1) 下的 ModelAssumptions 具体实例。"
   },
-  "ChemPaperLib.NuclearAndRadiochemistry.BetaDecayEnergetics.modelAssumptions_nonempty": {
-    "en": "The premise record ModelAssumptions for beta-decay energetics and electron-capture competition is nonempty at concrete mass and energy parameters (5, 2, 1, 1).",
-    "zh": "β 衰变能量学及其与电子俘获竞争模型在具体参数 (5, 2, 1, 1) 下的前提记录 ModelAssumptions 非空。"
+  "FormalChem.NuclearAndRadiochemistry.BetaDecayEnergetics.BetaDecayEnergeticsModel_nonempty": {
+    "en": "The premise record BetaDecayEnergeticsModel for beta-decay energetics and electron-capture competition is nonempty at concrete mass and energy parameters (5, 2, 1, 1).",
+    "zh": "β 衰变能量学及其与电子俘获竞争模型在具体参数 (5, 2, 1, 1) 下的前提记录 BetaDecayEnergeticsModel 非空。"
   },
   "ChemPaperLib.NuclearAndRadiochemistry.ComptonScatteringKinematics.modelAssumptions_nonempty": {
     "en": "There exist kinematic variables s, u, px, and py for which the Compton scattering kinematics premise record ModelAssumptions with unit incident-energy and electron-mass parameters (1, 1) is nonempty.",
@@ -55,9 +55,9 @@
     "en": "The premise record ModelAssumptions for radioactive counting statistics and detector dead-time models is nonempty, confirming that its Poisson-counting and dead-time assumptions are jointly satisfiable.",
     "zh": "放射性测量计数统计与探测器死时间模型的前提记录 ModelAssumptions 非空，确认其泊松计数与死时间假设共同可满足。"
   },
-  "ChemPaperLib.NuclearAndRadiochemistry.DecayHeat.modelAssumptions_nonempty": {
-    "en": "There exists a single-nuclide inventory function N over Unit and time for which the post-shutdown decay-heat ModelAssumptions with unit decay constant and unit energy release is nonempty.",
-    "zh": "存在单核素随时间变化的存量函数 N，使得在单位衰变常数与单位释能下，停堆后衰变热模型的前提记录 ModelAssumptions 非空。"
+  "FormalChem.NuclearAndRadiochemistry.DecayHeat.DecayHeatModel_nonempty": {
+    "en": "There exists a single-nuclide inventory function N over Unit and time for which the post-shutdown decay-heat DecayHeatModel with unit decay constant and unit energy release is nonempty.",
+    "zh": "存在单核素随时间变化的存量函数 N，使得在单位衰变常数与单位释能下，停堆后衰变热模型的前提记录 DecayHeatModel 非空。"
   },
   "ChemPaperLib.NuclearAndRadiochemistry.IsochronDating.modelAssumptions_nonempty": {
     "en": "The premise record ModelAssumptions for isochron dating and isotope-ratio age extraction is nonempty when indexed over the natural numbers ℕ.",
@@ -87,13 +87,13 @@
     "en": "The premise record ModelAssumptions for exponential radiation attenuation, half-value layers, and mean free path is nonempty, confirming that its shielding-law assumptions are consistent.",
     "zh": "辐射指数衰减、半值层与平均自由程模型的前提记录 ModelAssumptions 非空，确认其屏蔽衰减假设相容。"
   },
-  "ChemPaperLib.NuclearAndRadiochemistry.RadiationDoseShielding.modelAssumptions_nonempty": {
-    "en": "The premise record ModelAssumptions for radiation dose quantities and shielding estimators is nonempty, confirming that its dosimetric and attenuation assumptions are jointly satisfiable.",
-    "zh": "辐射剂量量与屏蔽估计模型的前提记录 ModelAssumptions 非空，确认其剂量学与衰减假设共同可满足。"
+  "FormalChem.NuclearAndRadiochemistry.RadiationDoseShielding.RadiationDoseModel_nonempty": {
+    "en": "The premise record RadiationDoseModel for radiation dose quantities and shielding estimators is nonempty, confirming that its dosimetric and attenuation assumptions are jointly satisfiable.",
+    "zh": "辐射剂量量与屏蔽估计模型的前提记录 RadiationDoseModel 非空，确认其剂量学与衰减假设共同可满足。"
   },
-  "ChemPaperLib.NuclearAndRadiochemistry.RadiochemicalYield.modelAssumptions_nonempty": {
-    "en": "The premise record ModelAssumptions for radiochemical yield, carrier addition, and specific activity is nonempty, confirming that its mass-balance and activity assumptions are consistent.",
-    "zh": "放化回收率、载体与比活度模型的前提记录 ModelAssumptions 非空，确认其质量衡算与活度假设相容。"
+  "FormalChem.NuclearAndRadiochemistry.RadiochemicalYield.RadiochemicalYieldModel_nonempty": {
+    "en": "The premise record RadiochemicalYieldModel for radiochemical yield, carrier addition, and specific activity is nonempty, confirming that its mass-balance and activity assumptions are consistent.",
+    "zh": "放化回收率、载体与比活度模型的前提记录 RadiochemicalYieldModel 非空，确认其质量衡算与活度假设相容。"
   },
   "ChemPaperLib.OrganicAndInorganic.BellEvansPolanyiRelation.modelAssumptions_nonempty": {
     "en": "The premise record ModelAssumptions for the Bell-Evans-Polanyi local linear free-energy relation is nonempty, confirming that its activation-barrier and reaction-enthalpy assumptions are satisfiable.",
@@ -115,9 +115,9 @@
     "en": "The premise record ModelAssumptions for radical halogenation selectivity and the Hammond postulate is nonempty, confirming that its site-multiplicity and bond-dissociation assumptions are consistent.",
     "zh": "自由基卤化选择性与 Hammond 假设模型的前提记录 ModelAssumptions 非空，确认其位点多重度与键解离能假设相容。"
   },
-  "ChemPaperLib.OrganicAndInorganic.HundsRulesTermSymbols.modelAssumptions_nonempty": {
-    "en": "There exist angular-momentum parameters and an energy map for which the Hund's rules and microstate-counting term-symbol ModelAssumptions with unit scale parameters (1, 1) is nonempty.",
-    "zh": "存在角动量参数与能量映射，使得在单位标度参数 (1, 1) 下，Hund 规则与微观态计数谱项符号模型的前提记录 ModelAssumptions 非空。"
+  "FormalChem.OrganicAndInorganic.HundsRulesTermSymbols.HundsRulesModel_nonempty": {
+    "en": "There exist angular-momentum parameters and an energy map for which the Hund's rules and microstate-counting term-symbol HundsRulesModel with unit scale parameters (1, 1) is nonempty.",
+    "zh": "存在角动量参数与能量映射，使得在单位标度参数 (1, 1) 下，Hund 规则与微观态计数谱项符号模型的前提记录 HundsRulesModel 非空。"
   },
   "ChemPaperLib.OrganicAndInorganic.HammettEquation.modelAssumptions_nonempty": {
     "en": "The premise record ModelAssumptions for Hammett substituent constants and the linear free-energy relation is nonempty, confirming that its reference-reaction and substituent assumptions are consistent.",
@@ -139,9 +139,9 @@
     "en": "The premise record ModelAssumptions for carbocation stability, hyperconjugation, and substituent ordering is nonempty, confirming that its stabilization-energy assumptions are mutually consistent.",
     "zh": "碳正离子稳定性、超共轭与取代基排序模型的前提记录 ModelAssumptions 非空，确认其稳定化能假设彼此相容。"
   },
-  "ChemPaperLib.OrganicAndInorganic.VSEPRGeometryPrediction.modelAssumptions_nonempty": {
-    "en": "Exhibits a concrete instance of ModelAssumptions for VSEPR steric-number classification and lone-pair repulsion ordering with parameters (1, 2).",
-    "zh": "给出了价层电子对互斥理论位阻数分类与孤对电子排斥排序模型在参数 (1, 2) 下的 ModelAssumptions 具体实例。"
+  "FormalChem.OrganicAndInorganic.VSEPRGeometryPrediction.vseprGeometryModel_nonempty": {
+    "en": "Exhibits a concrete instance of VSEPRGeometryModel for VSEPR steric-number classification and lone-pair repulsion ordering with parameters (1, 2).",
+    "zh": "给出了价层电子对互斥理论位阻数分类与孤对电子排斥排序模型在参数 (1, 2) 下的 VSEPRGeometryModel 具体实例。"
   },
   "ChemPaperLib.PolymerAndSoftMatter.FloryHuggins.lattice_contact_enthalpy_per_site": {
     "en": "For any nonzero thermal energy kT, coordination number z, contact energies epsSS, epsPP, epsSP, and polymer volume fraction φ, subtracting the pure solvent and pure polymer lattice energies from the random-mixing contact energy per site yields χ · φ · (1 - φ), where χ is the Flory-Huggins interaction parameter derived from those contacts.",
@@ -255,9 +255,9 @@
     "en": "The premise record ModelAssumptions for the Young wetting equation and Laplace capillary pressure is nonempty, confirming that its interfacial-tension assumptions are mutually consistent.",
     "zh": "杨氏润湿方程与毛细压力模型的前提记录 ModelAssumptions 非空，确认其界面张力假设彼此相容。"
   },
-  "ChemPaperLib.PolymerAndSoftMatter.SedimentationEquilibrium.modelAssumptions_nonempty": {
-    "en": "The premise record ModelAssumptions for sedimentation equilibrium of colloidal suspensions is nonempty, confirming that its buoyancy and barometric-distribution assumptions are satisfiable.",
-    "zh": "胶体悬浮液沉降平衡模型的前提记录 ModelAssumptions 非空，确认其浮力与气压式高度分布假设可满足。"
+  "FormalChem.PolymerAndSoftMatter.SedimentationEquilibrium.SedimentationEquilibriumModel_nonempty": {
+    "en": "The premise record SedimentationEquilibriumModel for sedimentation equilibrium of colloidal suspensions is nonempty, confirming that its buoyancy and barometric-distribution assumptions are satisfiable.",
+    "zh": "胶体悬浮液沉降平衡模型的前提记录 SedimentationEquilibriumModel 非空，确认其浮力与气压式高度分布假设可满足。"
   },
   "ChemPaperLib.QuantumChemistry.SpinHalf.modelAssumptions_nonempty": {
     "en": "The premise record ModelAssumptions for the Pauli spin-half algebra, coordinate-axis spectra, and Bloch sphere surjection is nonempty, confirming that its two-level quantum assumptions are consistent.",
@@ -423,9 +423,9 @@
     "en": "The premise record ModelAssumptions for the van 't Hoff temperature dependence of adsorption equilibrium is nonempty, confirming that its adsorption-enthalpy and equilibrium-constant assumptions are satisfiable.",
     "zh": "吸附平衡温度依赖的范特霍夫关系模型前提记录 ModelAssumptions 非空，确认其吸附焓与平衡常数假设可满足。"
   },
-  "ChemPaperLib.SurfaceAndCatalysis.Deactivation.modelAssumptions_nonempty": {
-    "en": "The premise record ModelAssumptions for first-order catalyst deactivation and time on stream is nonempty at unit deactivation rate constant with the exponential activity decay t ↦ exp(-1 · t).",
-    "zh": "在单位失活速率常数与指数活性衰减曲线 t ↦ exp(-1 · t) 下，一阶催化剂失活与在线时间模型的前提记录 ModelAssumptions 非空。"
+  "FormalChem.SurfaceAndCatalysis.Deactivation.DeactivationModel_nonempty": {
+    "en": "The premise record DeactivationModel for first-order catalyst deactivation and time on stream is nonempty at unit deactivation rate constant with the exponential activity decay t ↦ exp(-1 · t).",
+    "zh": "在单位失活速率常数与指数活性衰减曲线 t ↦ exp(-1 · t) 下，一阶催化剂失活与在线时间模型的前提记录 DeactivationModel 非空。"
   },
   "ChemPaperLib.SurfaceAndCatalysis.SiteBlocking.modelAssumptions_nonempty": {
     "en": "The premise record ModelAssumptions for catalytic site blocking by poisons and promoters is nonempty, confirming that its active-site modulation assumptions are mutually consistent.",

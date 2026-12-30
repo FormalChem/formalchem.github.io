@@ -224,36 +224,36 @@
     "zh": "在 Coulson π 电子能量积分模型中，针对表示乙烯的 2 顶点路径图，ModelAssumptions 结构非空。"
   },
   "ChemPaperLib.Structure.StereoisomerCounting.mirror_fibre": {
-    "en": "In the stereoisomer orbit-counting model, under ModelAssumptions requiring that the proper-rotation subgroup H has index 2 in G, for any improper operation t ∉ H and configuration x, the fibre of forgetOrientation over the full G-orbit of x consists of the H-orbit of x and the H-orbit of t·x.",
-    "zh": "在立体异构体轨道计数模型中，在要求真旋转子群 H 在 G 中指数为 2 的 ModelAssumptions 条件下，对任意非真操作 t ∉ H 与构型 x，forgetOrientation 在 x 的全群 G-轨道上的纤维由 x 的 H-轨道和 t·x 的 H-轨道组成。"
+    "en": "In the stereoisomer orbit-counting model, under StereoisomerCountingModel requiring that the proper-rotation subgroup H has index 2 in G, for any improper operation t ∉ H and configuration x, the fibre of forgetOrientation over the full G-orbit of x consists of the H-orbit of x and the H-orbit of t·x.",
+    "zh": "在立体异构体轨道计数模型中，在要求真旋转子群 H 在 G 中指数为 2 的 StereoisomerCountingModel 条件下，对任意非真操作 t ∉ H 与构型 x，forgetOrientation 在 x 的全群 G-轨道上的纤维由 x 的 H-轨道和 t·x 的 H-轨道组成。"
   },
   "ChemPaperLib.Structure.StereoisomerCounting.mirror_eq_iff": {
-    "en": "In the stereoisomer orbit-counting model, under ModelAssumptions requiring H to have index 2 in G, for any improper operation t ∉ H and configuration x, the H-orbit of t·x equals the H-orbit of x if and only if there exists an improper operation g ∉ H fixing x.",
-    "zh": "在立体异构体轨道计数模型中，在要求 H 在 G 中指数为 2 的 ModelAssumptions 条件下，对任意非真操作 t ∉ H 与构型 x，t·x 的 H-轨道与 x 的 H-轨道重合当且仅当存在某个非真操作 g ∉ H 固定 x。"
+    "en": "In the stereoisomer orbit-counting model, under StereoisomerCountingModel requiring H to have index 2 in G, for any improper operation t ∉ H and configuration x, the H-orbit of t·x equals the H-orbit of x if and only if there exists an improper operation g ∉ H fixing x.",
+    "zh": "在立体异构体轨道计数模型中，在要求 H 在 G 中指数为 2 的 StereoisomerCountingModel 条件下，对任意非真操作 t ∉ H 与构型 x，t·x 的 H-轨道与 x 的 H-轨道重合当且仅当存在某个非真操作 g ∉ H 固定 x。"
   },
   "ChemPaperLib.Structure.StereoisomerCounting.mirror_multiplicity": {
-    "en": "In the stereoisomer orbit-counting model, under ModelAssumptions requiring H to have index 2 in G, the rotational fibre multiplicity above the full G-orbit of a configuration x equals 1 if some improper operation g ∉ H fixes x, and 2 otherwise.",
-    "zh": "在立体异构体轨道计数模型中，在要求 H 在 G 中指数为 2 的 ModelAssumptions 条件下，构型 x 的全群 G-轨道上方的旋转纤维重数在存在固定 x 的非真操作 g ∉ H 时为 1，否则为 2。"
+    "en": "In the stereoisomer orbit-counting model, under StereoisomerCountingModel requiring H to have index 2 in G, the rotational fibre multiplicity above the full G-orbit of a configuration x equals 1 if some improper operation g ∉ H fixes x, and 2 otherwise.",
+    "zh": "在立体异构体轨道计数模型中，在要求 H 在 G 中指数为 2 的 StereoisomerCountingModel 条件下，构型 x 的全群 G-轨道上方的旋转纤维重数在存在固定 x 的非真操作 g ∉ H 时为 1，否则为 2。"
   },
   "ChemPaperLib.Structure.StereoisomerCounting.orbit_decomposition": {
-    "en": "In the stereoisomer orbit-counting model, under ModelAssumptions requiring H to have index 2 in G, the number of H-orbits equals achiralCount plus twice pairCount, and the number of G-orbits equals achiralCount plus pairCount.",
-    "zh": "在立体异构体轨道计数模型中，在要求 H 在 G 中指数为 2 的 ModelAssumptions 条件下，H-轨道总数等于非手性构型数 achiralCount 加上 2 倍对映体对数 pairCount，且 G-轨道总数等于 achiralCount 加上 pairCount。"
+    "en": "In the stereoisomer orbit-counting model, under StereoisomerCountingModel requiring H to have index 2 in G, the number of H-orbits equals achiralCount plus twice pairCount, and the number of G-orbits equals achiralCount plus pairCount.",
+    "zh": "在立体异构体轨道计数模型中，在要求 H 在 G 中指数为 2 的 StereoisomerCountingModel 条件下，H-轨道总数等于非手性构型数 achiralCount 加上 2 倍对映体对数 pairCount，且 G-轨道总数等于 achiralCount 加上 pairCount。"
   },
   "ChemPaperLib.Structure.StereoisomerCounting.stereoisomer_counts": {
-    "en": "In the stereoisomer orbit-counting model, under ModelAssumptions requiring H to have index 2 in G, pairCount equals orbitCount(H) minus orbitCount(G), achiralCount equals twice orbitCount(G) minus orbitCount(H), and the count of chiral rotational isomers 2·pairCount equals 2·(orbitCount(H) - orbitCount(G)).",
-    "zh": "在立体异构体轨道计数模型中，在要求 H 在 G 中指数为 2 的 ModelAssumptions 条件下，对映体对数 pairCount 等于 H-轨道数减去 G-轨道数，非手性数 achiralCount 等于 2 倍 G-轨道数减去 H-轨道数，且手性旋转异构体总数 2·pairCount 等于 2·(H-轨道数 - G-轨道数)。"
+    "en": "In the stereoisomer orbit-counting model, under StereoisomerCountingModel requiring H to have index 2 in G, pairCount equals orbitCount(H) minus orbitCount(G), achiralCount equals twice orbitCount(G) minus orbitCount(H), and the count of chiral rotational isomers 2·pairCount equals 2·(orbitCount(H) - orbitCount(G)).",
+    "zh": "在立体异构体轨道计数模型中，在要求 H 在 G 中指数为 2 的 StereoisomerCountingModel 条件下，对映体对数 pairCount 等于 H-轨道数减去 G-轨道数，非手性数 achiralCount 等于 2 倍 G-轨道数减去 H-轨道数，且手性旋转异构体总数 2·pairCount 等于 2·(H-轨道数 - G-轨道数)。"
   },
   "ChemPaperLib.Structure.StereoisomerCounting.improper_burnside": {
-    "en": "In the stereoisomer orbit-counting model, under ModelAssumptions requiring H to have index 2 in G, the sum of fixed-point counts over all improper operations g ∉ H equals |H| times achiralCount, and achiralCount equals that sum divided by |H|.",
-    "zh": "在立体异构体轨道计数模型中，在要求 H 在 G 中指数为 2 的 ModelAssumptions 条件下，所有非真操作 g ∉ H 的不动点数之和等于 |H| 乘以非手性数 achiralCount，且 achiralCount 等于该总和除以 |H|。"
+    "en": "In the stereoisomer orbit-counting model, under StereoisomerCountingModel requiring H to have index 2 in G, the sum of fixed-point counts over all improper operations g ∉ H equals |H| times achiralCount, and achiralCount equals that sum divided by |H|.",
+    "zh": "在立体异构体轨道计数模型中，在要求 H 在 G 中指数为 2 的 StereoisomerCountingModel 条件下，所有非真操作 g ∉ H 的不动点数之和等于 |H| 乘以非手性数 achiralCount，且 achiralCount 等于该总和除以 |H|。"
   },
   "ChemPaperLib.Structure.StereoisomerCounting.chiral_stereoisomer_count": {
-    "en": "In the stereoisomer orbit-counting model, under ModelAssumptions requiring H to have index 2 in G, the number of rotational H-orbits whose full G-orbit has fibre multiplicity 2 equals 2·(orbitCount(H) - orbitCount(G)).",
-    "zh": "在立体异构体轨道计数模型中，在要求 H 在 G 中指数为 2 的 ModelAssumptions 条件下，其对应全群 G-轨道纤维重数为 2 的旋转 H-轨道总数等于 2·(H-轨道数 - G-轨道数)。"
+    "en": "In the stereoisomer orbit-counting model, under StereoisomerCountingModel requiring H to have index 2 in G, the number of rotational H-orbits whose full G-orbit has fibre multiplicity 2 equals 2·(orbitCount(H) - orbitCount(G)).",
+    "zh": "在立体异构体轨道计数模型中，在要求 H 在 G 中指数为 2 的 StereoisomerCountingModel 条件下，其对应全群 G-轨道纤维重数为 2 的旋转 H-轨道总数等于 2·(H-轨道数 - G-轨道数)。"
   },
   "ChemPaperLib.Structure.StereoisomerCounting.spatial_model": {
-    "en": "In the stereoisomer orbit-counting model, any spatial point group G inside O(3) that contains an improper operation of determinant -1 supplies ModelAssumptions for its subgroup of proper rotations.",
-    "zh": "在立体异构体轨道计数模型中，O(3) 中任意包含一个行列式为 -1 的非真操作的空间点群 G，其真旋转子群自动满足 ModelAssumptions。"
+    "en": "In the stereoisomer orbit-counting model, any spatial point group G inside O(3) that contains an improper operation of determinant -1 supplies StereoisomerCountingModel for its subgroup of proper rotations.",
+    "zh": "在立体异构体轨道计数模型中，O(3) 中任意包含一个行列式为 -1 的非真操作的空间点群 G，其真旋转子群自动满足 StereoisomerCountingModel。"
   },
   "ChemPaperLib.Structure.StereoisomerCounting.tetrahedral_achiral_iff": {
     "en": "In the stereoisomer orbit-counting model, a ligand labelling f of the four vertices of a regular tetrahedron is spatially achiral if and only if f is not injective (at least two ligands share a colour).",
@@ -280,8 +280,8 @@
     "zh": "在立体异构体轨道计数模型中，嵌入 S_6 的八面体旋转子群 octRotationGroup 的阶为 24。"
   },
   "ChemPaperLib.Structure.StereoisomerCounting.rotation_indices": {
-    "en": "In the stereoisomer orbit-counting model, both the tetrahedral rotation subgroup tetraRot and the octahedral rotation subgroup octRot satisfy ModelAssumptions (each has index 2 in its full symmetry group).",
-    "zh": "在立体异构体轨道计数模型中，四面体旋转子群 tetraRot 与八面体旋转子群 octRot 均满足 ModelAssumptions（在各自的全对称群中指数均为 2）。"
+    "en": "In the stereoisomer orbit-counting model, both the tetrahedral rotation subgroup tetraRot and the octahedral rotation subgroup octRot satisfy StereoisomerCountingModel (each has index 2 in its full symmetry group).",
+    "zh": "在立体异构体轨道计数模型中，四面体旋转子群 tetraRot 与八面体旋转子群 octRot 均满足 StereoisomerCountingModel（在各自的全对称群中指数均为 2）。"
   },
   "ChemPaperLib.Structure.StereoisomerCounting.tetra_rotation_index": {
     "en": "In the stereoisomer orbit-counting model, the cycle index of the tetrahedral rotation group on four sites equals (1/12)·(s_1⁴ + 8·s_1·s_3 + 3·s_2²).",
@@ -392,32 +392,32 @@
     "zh": "在线性时间标记树同构模型中，从有限图 G 到 H 的任意图同构 e 将 G 的重心有限集精确映为 H 的重心有限集。"
   },
   "ChemPaperLib.Structure.TreeIsomorphism.Pointed.iso_iff_rootedIso": {
-    "en": "In the linear-time labelled tree isomorphism model, two pointed finite k-labelled trees P and Q (carrying ModelAssumptions records) admit a root- and label-preserving graph isomorphism if and only if their unfolded rooted trees P.asTree and Q.asTree are rooted-isomorphic.",
-    "zh": "在线性时间标记树同构模型中，两棵带根有限 k-标记树 P 与 Q（携带 ModelAssumptions 记录）之间存在保根且保标记的图同构，当且仅当它们展开所得的有根树 P.asTree 与 Q.asTree 有根同构。"
+    "en": "In the linear-time labelled tree isomorphism model, two pointed finite k-labelled trees P and Q (carrying TreeIsomorphismModel records) admit a root- and label-preserving graph isomorphism if and only if their unfolded rooted trees P.asTree and Q.asTree are rooted-isomorphic.",
+    "zh": "在线性时间标记树同构模型中，两棵带根有限 k-标记树 P 与 Q（携带 TreeIsomorphismModel 记录）之间存在保根且保标记的图同构，当且仅当它们展开所得的有根树 P.asTree 与 Q.asTree 有根同构。"
   },
   "ChemPaperLib.Structure.TreeIsomorphism.centroid_iff_minimizes": {
     "en": "In the linear-time labelled tree isomorphism model, a vertex v of a finite tree G is a centroid if and only if v minimizes the maximum component size maxCompSize(G, v) among all vertices of G.",
     "zh": "在线性时间标记树同构模型中，有限树 G 的顶点 v 是重心当且仅当 v 在 G 的所有顶点中使删点后最大连通分量大小 maxCompSize(G, v) 达到最小。"
   },
   "ChemPaperLib.Structure.TreeIsomorphism.rootAt_size": {
-    "en": "In the linear-time labelled tree isomorphism model, for a finite k-labelled tree T satisfying ModelAssumptions and any root vertex r, the unfolded rooted tree rootAt(T, r) has size equal to the vertex count of T.",
-    "zh": "在线性时间标记树同构模型中，对满足 ModelAssumptions 的有限 k-标记树 T 及任意根顶点 r，展开得到的有根树 rootAt(T, r) 的大小等于 T 的顶点数。"
+    "en": "In the linear-time labelled tree isomorphism model, for a finite k-labelled tree T satisfying TreeIsomorphismModel and any root vertex r, the unfolded rooted tree rootAt(T, r) has size equal to the vertex count of T.",
+    "zh": "在线性时间标记树同构模型中，对满足 TreeIsomorphismModel 的有限 k-标记树 T 及任意根顶点 r，展开得到的有根树 rootAt(T, r) 的大小等于 T 的顶点数。"
   },
   "ChemPaperLib.Structure.TreeIsomorphism.rootAt_iso_iff": {
-    "en": "In the linear-time labelled tree isomorphism model, for two finite k-labelled trees T and U satisfying ModelAssumptions with roots r and s, rootAt(T, r) and rootAt(U, s) are rooted-isomorphic if and only if there is a label-preserving graph isomorphism from T to U sending r to s.",
-    "zh": "在线性时间标记树同构模型中，对满足 ModelAssumptions 的两棵有限 k-标记树 T、U 及其根 r、s，rootAt(T, r) 与 rootAt(U, s) 有根同构当且仅当存在将 r 映为 s 的保标记图同构。"
+    "en": "In the linear-time labelled tree isomorphism model, for two finite k-labelled trees T and U satisfying TreeIsomorphismModel with roots r and s, rootAt(T, r) and rootAt(U, s) are rooted-isomorphic if and only if there is a label-preserving graph isomorphism from T to U sending r to s.",
+    "zh": "在线性时间标记树同构模型中，对满足 TreeIsomorphismModel 的两棵有限 k-标记树 T、U 及其根 r、s，rootAt(T, r) 与 rootAt(U, s) 有根同构当且仅当存在将 r 映为 s 的保标记图同构。"
   },
   "ChemPaperLib.Structure.TreeIsomorphism.unrootedCanon_attained": {
-    "en": "In the linear-time labelled tree isomorphism model, for every finite k-labelled tree T satisfying ModelAssumptions, there exists a centroid r of T whose rooted canonical word canonString(rootAt(T, r)) attains the unrooted canonical word unrootedCanon(T).",
-    "zh": "在线性时间标记树同构模型中，对任意满足 ModelAssumptions 的有限 k-标记树 T，存在 T 的一个重心 r 使得以 r 为根的规范词 canonString(rootAt(T, r)) 达到无根规范词 unrootedCanon(T)。"
+    "en": "In the linear-time labelled tree isomorphism model, for every finite k-labelled tree T satisfying TreeIsomorphismModel, there exists a centroid r of T whose rooted canonical word canonString(rootAt(T, r)) attains the unrooted canonical word unrootedCanon(T).",
+    "zh": "在线性时间标记树同构模型中，对任意满足 TreeIsomorphismModel 的有限 k-标记树 T，存在 T 的一个重心 r 使得以 r 为根的规范词 canonString(rootAt(T, r)) 达到无根规范词 unrootedCanon(T)。"
   },
   "ChemPaperLib.Structure.TreeIsomorphism.labelledTreeIso_iff_unrootedCanon": {
-    "en": "In the linear-time labelled tree isomorphism model, two finite k-labelled trees T and U satisfying ModelAssumptions are label-preserving graph-isomorphic if and only if their unrooted canonical words unrootedCanon(T) and unrootedCanon(U) are equal.",
-    "zh": "在线性时间标记树同构模型中，满足 ModelAssumptions 的两棵有限 k-标记树 T 与 U 之间存在保标记图同构，当且仅当它们的无根规范词 unrootedCanon(T) 与 unrootedCanon(U) 相等。"
+    "en": "In the linear-time labelled tree isomorphism model, two finite k-labelled trees T and U satisfying TreeIsomorphismModel are label-preserving graph-isomorphic if and only if their unrooted canonical words unrootedCanon(T) and unrootedCanon(U) are equal.",
+    "zh": "在线性时间标记树同构模型中，满足 TreeIsomorphismModel 的两棵有限 k-标记树 T 与 U 之间存在保标记图同构，当且仅当它们的无根规范词 unrootedCanon(T) 与 unrootedCanon(U) 相等。"
   },
   "ChemPaperLib.Structure.TreeIsomorphism.refinement_of_equal_words": {
-    "en": "In the linear-time labelled tree isomorphism model, if two finite k-labelled trees T and U satisfying ModelAssumptions have equal unrooted canonical words, then their underlying graphs produce identical 1-WL colour-refinement histograms at every round.",
-    "zh": "在线性时间标记树同构模型中，若满足 ModelAssumptions 的两棵有限 k-标记树 T 与 U 具有相同的无根规范词，则它们的底层图在每一轮 1-WL 颜色细化中产生完全相同的直方图。"
+    "en": "In the linear-time labelled tree isomorphism model, if two finite k-labelled trees T and U satisfying TreeIsomorphismModel have equal unrooted canonical words, then their underlying graphs produce identical 1-WL colour-refinement histograms at every round.",
+    "zh": "在线性时间标记树同构模型中，若满足 TreeIsomorphismModel 的两棵有限 k-标记树 T 与 U 具有相同的无根规范词，则它们的底层图在每一轮 1-WL 颜色细化中产生完全相同的直方图。"
   },
   "ChemPaperLib.Structure.TreeIsomorphism.butane_isobutane_distinguished": {
     "en": "In the linear-time labelled tree isomorphism model, the carbon-skeleton trees of n-butane (4-vertex path) and isobutane (4-vertex star) have distinct unrooted canonical words and distinct stable 1-WL colour-refinement histograms.",

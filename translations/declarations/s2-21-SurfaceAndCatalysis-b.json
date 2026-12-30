@@ -239,7 +239,7 @@
     "en": "The parameter assumptions for the spherical metal dispersion and chemisorption model are mutually consistent and admit at least one valid realization.",
     "zh": "球形金属分散度与化学吸附模型的参数假设彼此相容，至少存在一组满足条件的有效参数。"
   },
-  "ChemPaperLib.SurfaceAndCatalysis.BETIsotherm.modelAssumptions_nonempty": {
+  "FormalChem.SurfaceAndCatalysis.BETIsotherm.betIsothermModel_nonempty": {
     "en": "The parameter assumptions for the BET multilayer adsorption model are mutually consistent and admit at least one valid realization.",
     "zh": "BET 多层吸附模型的参数假设彼此相容，至少存在一组满足条件的有效参数。"
   },

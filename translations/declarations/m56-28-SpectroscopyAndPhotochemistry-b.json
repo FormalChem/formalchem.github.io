@@ -376,8 +376,8 @@
     "zh": "在 E_R、k_B 与 T 均严格为正的德拜晶格穆斯堡尔模型中，当德拜温度 Θ_D 从右侧趋于 0 时，兰姆–穆斯堡尔无反冲分数趋于 0。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.naturalLinewidth_eq": {
-    "en": "In the Mössbauer natural-linewidth model under EinsteinCoefficients.ModelAssumptions, if two-level populations match the Planck radiation spectrum in EinsteinCoefficients.Equilibrium at two distinct positive temperatures T₁ ≠ T₂ with positive B₁₂, then the natural linewidth Γ = ħ A₂₁ equals ħ B₂₁ times the Planck prefactor.",
-    "zh": "在满足 EinsteinCoefficients.ModelAssumptions 的穆斯堡尔自然线宽模型中，若二能级布居数在两个互异正温度 T₁ ≠ T₂ 且 B₁₂ 为正的条件下均满足对应普朗克辐射谱的 EinsteinCoefficients.Equilibrium，则自然线宽 Γ = ħ A₂₁ 等于 ħ B₂₁ 乘以普朗克前置因子。"
+    "en": "In the Mössbauer natural-linewidth model under EinsteinCoefficients.EinsteinCoefficientSystem, if two-level populations match the Planck radiation spectrum in EinsteinCoefficients.Equilibrium at two distinct positive temperatures T₁ ≠ T₂ with positive B₁₂, then the natural linewidth Γ = ħ A₂₁ equals ħ B₂₁ times the Planck prefactor.",
+    "zh": "在满足 EinsteinCoefficients.EinsteinCoefficientSystem 的穆斯堡尔自然线宽模型中，若二能级布居数在两个互异正温度 T₁ ≠ T₂ 且 B₁₂ 为正的条件下均满足对应普朗克辐射谱的 EinsteinCoefficients.Equilibrium，则自然线宽 Γ = ħ A₂₁ 等于 ħ B₂₁ 乘以普朗克前置因子。"
   },
   "ChemPaperLib.SpectroscopyAndPhotochemistry.MoessbauerEffect.lorentzian_peak": {
     "en": "In the Mössbauer Lorentzian lineshape model with positive linewidth Γ, the peak-normalized Lorentzian line evaluated at its center E₀ equals 1.",

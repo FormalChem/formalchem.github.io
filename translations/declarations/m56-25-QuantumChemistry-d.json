@@ -96,15 +96,15 @@
     "zh": "在 Jahn-Teller 振电耦合模型中，不可约模式表示 Q 同时单射嵌入分子振动表示 vib 且允许向轨道表示 R 的对称平方作非零等变耦合，当且仅当 Q 与 vib 以及 Q 与 R 的对称平方的特征标内积实部均严格为正。"
   },
   "ChemPaperLib.QuantumChemistry.JahnTeller.jahn_teller_instability": {
-    "en": "Under the Jahn-Teller ModelAssumptions M for an active real distortion direction, the embedded vibrational distortion breaks at least one point-group symmetry, splits the Hermitian coupling eigenvalues into a strictly negative minimum slope s and a strictly positive maximum slope t, makes the s-branch lowest for all q ≥ 0, lowers the energy strictly below M.energy at arbitrarily small positive q, rules out a local minimum at q = 0, and achieves a unique global minimum along the ray at q = -s/M.stiffness with strictly positive stabilization energy s² / (2 M.stiffness).",
+    "en": "Under the Jahn-Teller JahnTellerModel M for an active real distortion direction, the embedded vibrational distortion breaks at least one point-group symmetry, splits the Hermitian coupling eigenvalues into a strictly negative minimum slope s and a strictly positive maximum slope t, makes the s-branch lowest for all q ≥ 0, lowers the energy strictly below M.energy at arbitrarily small positive q, rules out a local minimum at q = 0, and achieves a unique global minimum along the ray at q = -s/M.stiffness with strictly positive stabilization energy s² / (2 M.stiffness).",
     "zh": "在激活实畸变方向的 Jahn-Teller 模型假设 M 下，嵌入振动空间的畸变向量至少破坏一个点群对称操作，使厄米耦合矩阵分裂出严格为负的最小斜率 s 与严格为正的最大斜率 t，使 s 分支在所有 q ≥ 0 处居于最低并在任意小的正位移处严格低于 M.energy，排除 q = 0 为局部极小点，且在正位移 q = -s/M.stiffness 处达到全射线全局极小，获得严格为正的稳定化能 s² / (2 M.stiffness)。"
   },
   "ChemPaperLib.QuantumChemistry.JahnTeller.orbital_block_properties": {
-    "en": "Under the Jahn-Teller ModelAssumptions M, the real-orbital and orthogonality hypotheses imply that every orbital matrix M.orbital(g) is unitary, the traceless symmetric tensor space has complex dimension at least 2, and a symmetric tensor is invariant under all group elements if and only if it is a scalar multiple of the identity.",
+    "en": "Under the Jahn-Teller JahnTellerModel M, the real-orbital and orthogonality hypotheses imply that every orbital matrix M.orbital(g) is unitary, the traceless symmetric tensor space has complex dimension at least 2, and a symmetric tensor is invariant under all group elements if and only if it is a scalar multiple of the identity.",
     "zh": "在 Jahn-Teller 模型假设 M 下，实轨道与正交性条件推出每个轨道矩阵 M.orbital(g) 均为酉矩阵，无迹对称张量空间复维数至少为 2，且对称张量在全体群元下不变当且仅当其为单位矩阵的标量倍。"
   },
   "ChemPaperLib.QuantumChemistry.JahnTeller.real_displacement_ray": {
-    "en": "Under the Jahn-Teller ModelAssumptions M, for every point-group element g and every real amplitude t, scaling the symmetry-transformed physical distortion vector by t remains fixed under the antilinear conjugation M.conjugation.",
+    "en": "Under the Jahn-Teller JahnTellerModel M, for every point-group element g and every real amplitude t, scaling the symmetry-transformed physical distortion vector by t remains fixed under the antilinear conjugation M.conjugation.",
     "zh": "在 Jahn-Teller 模型假设 M 下，对任意点群操作 g 和任意实振幅 t，经对称变换后的物理畸变向量乘以实标量 t 仍在反线性共轭 M.conjugation 的不动实子空间内。"
   },
   "ChemPaperLib.QuantumChemistry.JahnTeller.doublet_covariance": {
@@ -391,53 +391,53 @@
     "en": "In the T_d tetrahedral Jahn-Teller model, for every g in T_d, the character of the real nine-dimensional internal vibrational representation equals the same A₁ + E + 2 T₂ decomposition as in the complex calculation.",
     "zh": "在 T_d 正四面体 Jahn-Teller 模型中，对任意群元 g，实九维内振动表示的特征标与复数计算一致，分解为 A₁ + E + 2 T₂。"
   },
-  "ChemPaperLib.QuantumChemistry.JahnTeller.modelAssumptions_nonempty": {
-    "en": "The Jahn-Teller ModelAssumptions structure is nonempty, witnessed concretely by the C₃ᵥ equilateral-triangle two-dimensional electronic doublet model.",
-    "zh": "Jahn-Teller 模型假设结构 ModelAssumptions 非空，由 C₃ᵥ 等边三角形二维电子双重态模型给出具体见证。"
+  "FormalChem.QuantumChemistry.JahnTeller.JahnTellerModel_nonempty": {
+    "en": "The Jahn-Teller JahnTellerModel structure is nonempty, witnessed concretely by the C₃ᵥ equilateral-triangle two-dimensional electronic doublet model.",
+    "zh": "Jahn-Teller 模型假设结构 JahnTellerModel 非空，由 C₃ᵥ 等边三角形二维电子双重态模型给出具体见证。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.nilpotent_cluster": {
-    "en": "Under the single-reference coupled-cluster ModelAssumptions M, the occupation-basis matrix coords(M.T) of the pure-excitation cluster operator is nilpotent of index at most the number of virtual spin-orbitals plus 1.",
+    "en": "Under the single-reference coupled-cluster CoupledClusterAmplitudeModel M, the occupation-basis matrix coords(M.T) of the pure-excitation cluster operator is nilpotent of index at most the number of virtual spin-orbitals plus 1.",
     "zh": "在单参考耦合簇模型假设 M 下，纯激发簇算符的占据表象矩阵 coords(M.T) 幂零，其幂零指数不超过虚自旋轨道数加 1。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.finite_exponential": {
-    "en": "Under the single-reference coupled-cluster ModelAssumptions M, the matrix exponential exp(coords(M.T)) truncates exactly to the finite Taylor polynomial of degree at most the number of virtual spin-orbitals.",
+    "en": "Under the single-reference coupled-cluster CoupledClusterAmplitudeModel M, the matrix exponential exp(coords(M.T)) truncates exactly to the finite Taylor polynomial of degree at most the number of virtual spin-orbitals.",
     "zh": "在单参考耦合簇模型假设 M 下，矩阵指数 exp(coords(M.T)) 精确截断为次数不超过虚自旋轨道数的有限泰勒多项式。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.exponential_inverse": {
-    "en": "Under the single-reference coupled-cluster ModelAssumptions M, exp(coords(M.T)) and exp(-coords(M.T)) are two-sided matrix inverses of each other.",
+    "en": "Under the single-reference coupled-cluster CoupledClusterAmplitudeModel M, exp(coords(M.T)) and exp(-coords(M.T)) are two-sided matrix inverses of each other.",
     "zh": "在单参考耦合簇模型假设 M 下，exp(coords(M.T)) 与 exp(-coords(M.T)) 互为双侧矩阵逆。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.adjoint_reference": {
-    "en": "Under the single-reference coupled-cluster ModelAssumptions M, the Hilbert-space adjoint of the pure-excitation cluster operator M.T annihilates the reference determinant ket(M.ref).",
+    "en": "Under the single-reference coupled-cluster CoupledClusterAmplitudeModel M, the Hilbert-space adjoint of the pure-excitation cluster operator M.T annihilates the reference determinant ket(M.ref).",
     "zh": "在单参考耦合簇模型假设 M 下，纯激发簇算符 M.T 的希尔伯特空间伴随算符将参考行列式态 ket(M.ref) 湮灭为零。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.intermediate_normalization": {
-    "en": "Under the single-reference coupled-cluster ModelAssumptions M, the exponential coupled-cluster wavefunction satisfies intermediate normalization, having real inner product exactly 1 with the reference determinant ket(M.ref).",
+    "en": "Under the single-reference coupled-cluster CoupledClusterAmplitudeModel M, the exponential coupled-cluster wavefunction satisfies intermediate normalization, having real inner product exactly 1 with the reference determinant ket(M.ref).",
     "zh": "在单参考耦合簇模型假设 M 下，指数耦合簇波函数满足中间归一化条件，其与参考行列式态 ket(M.ref) 的实内积恰好为 1。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.norm_strict": {
-    "en": "Under the single-reference coupled-cluster ModelAssumptions M, whenever M.T acts nontrivially on the reference determinant ket(M.ref), the squared Hilbert norm of the exponential coupled-cluster wavefunction is strictly greater than 1.",
+    "en": "Under the single-reference coupled-cluster CoupledClusterAmplitudeModel M, whenever M.T acts nontrivially on the reference determinant ket(M.ref), the squared Hilbert norm of the exponential coupled-cluster wavefunction is strictly greater than 1.",
     "zh": "在单参考耦合簇模型假设 M 下，只要簇算符 M.T 对参考行列式态 ket(M.ref) 的作用非零，指数耦合簇波函数的希尔伯特范数平方就严格大于 1。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.exact_bch": {
-    "en": "Under the single-reference coupled-cluster ModelAssumptions M, the similarity-transformed Hamiltonian exp(-T) H exp(T) equals the finite Baker-Campbell-Hausdorff nested-commutator expansion summed through order twice the number of virtual spin-orbitals.",
+    "en": "Under the single-reference coupled-cluster CoupledClusterAmplitudeModel M, the similarity-transformed Hamiltonian exp(-T) H exp(T) equals the finite Baker-Campbell-Hausdorff nested-commutator expansion summed through order twice the number of virtual spin-orbitals.",
     "zh": "在单参考耦合簇模型假设 M 下，相似变换哈密顿量 exp(-T) H exp(T) 精确等于嵌套对易子 Baker-Campbell-Hausdorff 展开求和至虚自旋轨道数两倍阶。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.eigenstate_iff_projected": {
-    "en": "Under the single-reference coupled-cluster ModelAssumptions M, the exponential coupled-cluster state is an eigenstate of M.H with eigenvalue E if and only if the projected coupled-cluster energy equals E and every excited-determinant column entry of the similarity-transformed Hamiltonian vanishes.",
+    "en": "Under the single-reference coupled-cluster CoupledClusterAmplitudeModel M, the exponential coupled-cluster state is an eigenstate of M.H with eigenvalue E if and only if the projected coupled-cluster energy equals E and every excited-determinant column entry of the similarity-transformed Hamiltonian vanishes.",
     "zh": "在单参考耦合簇模型假设 M 下，指数耦合簇态是 M.H 对应特征值 E 的本征态，当且仅当投影耦合簇能量等于 E 且相似变换哈密顿量在所有激发行列式上的参考列矩阵元均为零。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.eigenstate_energy": {
-    "en": "Under the single-reference coupled-cluster ModelAssumptions M, if the exponential coupled-cluster state is an eigenstate of M.H with eigenvalue E, then E equals both the projected coupled-cluster energy and the reference component of M.H acting on that state.",
+    "en": "Under the single-reference coupled-cluster CoupledClusterAmplitudeModel M, if the exponential coupled-cluster state is an eigenstate of M.H with eigenvalue E, then E equals both the projected coupled-cluster energy and the reference component of M.H acting on that state.",
     "zh": "在单参考耦合簇模型假设 M 下，若指数耦合簇态是 M.H 对应特征值 E 的本征态，则 E 同时等于投影耦合簇能量以及 M.H 作用于该态后的参考行列式分量。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.two_body_bch": {
-    "en": "Under the single-reference coupled-cluster ModelAssumptions M, whenever M.H is represented by a TwoBodyExpansion B of creation and annihilation words of length at most 4, the Baker-Campbell-Hausdorff expansion of the similarity-transformed Hamiltonian terminates exactly at fourth order and every nested commutator of order k ≥ 5 vanishes.",
+    "en": "Under the single-reference coupled-cluster CoupledClusterAmplitudeModel M, whenever M.H is represented by a TwoBodyExpansion B of creation and annihilation words of length at most 4, the Baker-Campbell-Hausdorff expansion of the similarity-transformed Hamiltonian terminates exactly at fourth order and every nested commutator of order k ≥ 5 vanishes.",
     "zh": "在单参考耦合簇模型假设 M 下，只要 M.H 可表为由长度不超过 4 的产生湮灭算符词构成的二体展开 TwoBodyExpansion B，相似变换哈密顿量的 Baker-Campbell-Hausdorff 展开便精确在四阶截断，且所有阶数 k ≥ 5 的嵌套对易子均为零。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.similarity_linear_coefficient": {
-    "en": "In the coupled-cluster Møller-Plesset perturbation model for MollerPlesset.ModelAssumptions P, any left and right operator power series L and R with constant term 1 and linear terms -U and U yield a first-order coefficient of L (F + λ V) R equal to linearResidual(P, U), independent of higher-order terms in L and R.",
-    "zh": "在 MollerPlesset.ModelAssumptions P 对应的耦合簇 Møller-Plesset 微扰模型中，任意常数项为 1、一次项分别为 -U 与 U 的左右算符幂级数 L 与 R，其乘积 L (F + λ V) R 的一阶系数等于 linearResidual(P, U)，与 L 和 R 的高阶项无关。"
+    "en": "In the coupled-cluster Møller-Plesset perturbation model for MollerPlesset.MollerPlessetReferenceModel P, any left and right operator power series L and R with constant term 1 and linear terms -U and U yield a first-order coefficient of L (F + λ V) R equal to linearResidual(P, U), independent of higher-order terms in L and R.",
+    "zh": "在 MollerPlesset.MollerPlessetReferenceModel P 对应的耦合簇 Møller-Plesset 微扰模型中，任意常数项为 1、一次项分别为 -U 与 U 的左右算符幂级数 L 与 R，其乘积 L (F + λ V) R 的一阶系数等于 linearResidual(P, U)，与 L 和 R 的高阶项无关。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.first_order_amplitudes": {
     "en": "In the coupled-cluster Møller-Plesset perturbation model with positive orbital gap PositiveGap(P.ε), the first-order residual linearResidual(P, U) vanishes on all excited determinants x if and only if each excited-reference amplitude U(x, 0) equals the fluctuation matrix element divided by the reference-minus-excited Fock energy difference.",
@@ -448,79 +448,79 @@
     "zh": "在具有正轨道能隙 PositiveGap(P.ε) 的耦合簇 Møller-Plesset 微扰模型中，只要一阶与二阶算符 U、Q 满足中间归一化（参考对角元为零）且 U 满足所有一阶激发残差方程，F Q + V U 的参考对角元即等于 MP2 关联能。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.formal_mp2": {
-    "en": "Under the coupled-cluster PerturbationModelAssumptions S, if the first-order similarity-transformed Hamiltonian coefficient vanishes on every excited determinant, then the second-order coefficient of H multiplied by S.rightSeries at the reference diagonal equals the MP2 correlation energy of S.model.",
-    "zh": "在耦合簇微扰模型假设 PerturbationModelAssumptions S 下，若相似变换哈密顿量的一阶系数在所有激发行列式上为零，则 H 乘以 S.rightSeries 的二阶系数在参考对角元处等于 S.model 的 MP2 关联能。"
+    "en": "Under the coupled-cluster CoupledClusterPerturbationModel S, if the first-order similarity-transformed Hamiltonian coefficient vanishes on every excited determinant, then the second-order coefficient of H multiplied by S.rightSeries at the reference diagonal equals the MP2 correlation energy of S.model.",
+    "zh": "在耦合簇微扰模型假设 CoupledClusterPerturbationModel S 下，若相似变换哈密顿量的一阶系数在所有激发行列式上为零，则 H 乘以 S.rightSeries 的二阶系数在参考对角元处等于 S.model 的 MP2 关联能。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.disjoint_commute": {
     "en": "In the non-interacting fragment coupled-cluster model, every local operator A on the first fragment tensored with the identity on the second commutes with the identity on the first tensored with any local operator B on the second.",
     "zh": "在无相互作用片段耦合簇模型中，第一片段上的任意局部算符 A 与第二片段单位算符的克罗内克积，与第一片段单位算符和第二片段任意局部算符 B 的克罗内克积相互对易。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.product_exponential": {
-    "en": "In the non-interacting fragment coupled-cluster model for ModelAssumptions M and N, the exponential of the additive cluster sum fragmentSum(T_M, T_N) factors as the matrix product of the two commuting fragment exponentials.",
+    "en": "In the non-interacting fragment coupled-cluster model for CoupledClusterAmplitudeModel M and N, the exponential of the additive cluster sum fragmentSum(T_M, T_N) factors as the matrix product of the two commuting fragment exponentials.",
     "zh": "在对应模型假设 M 与 N 的无相互作用片段耦合簇模型中，加和簇算符 fragmentSum(T_M, T_N) 的矩阵指数分解为两个对易片段算符矩阵指数的乘积。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.fragment_separation": {
-    "en": "In the non-interacting fragment coupled-cluster model for ModelAssumptions M and N, the combined cluster exponential equals the Kronecker product of the individual fragment exponentials and the similarity-transformed combined Hamiltonian separates into the additive fragment sum of the individual similarity-transformed Hamiltonians.",
+    "en": "In the non-interacting fragment coupled-cluster model for CoupledClusterAmplitudeModel M and N, the combined cluster exponential equals the Kronecker product of the individual fragment exponentials and the similarity-transformed combined Hamiltonian separates into the additive fragment sum of the individual similarity-transformed Hamiltonians.",
     "zh": "在对应模型假设 M 与 N 的无相互作用片段耦合簇模型中，复合簇指数等于两片段指数的克罗内克积，且复合相似变换哈密顿量分离为两片段各自相似变换哈密顿量的片段加和。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.fragment_truncation": {
-    "en": "In the non-interacting fragment coupled-cluster model for ModelAssumptions M and N, if each fragment cluster operator is truncated to excitation ranks between lower and 2, then their additive fragment sum is likewise truncated to combined excitation ranks between lower and 2.",
+    "en": "In the non-interacting fragment coupled-cluster model for CoupledClusterAmplitudeModel M and N, if each fragment cluster operator is truncated to excitation ranks between lower and 2, then their additive fragment sum is likewise truncated to combined excitation ranks between lower and 2.",
     "zh": "在对应模型假设 M 与 N 的无相互作用片段耦合簇模型中，若两片段的簇算符均截断在激发阶数 lower 至 2 之间，则其片段加和簇算符同样截断在组合激发阶数 lower 至 2 之间。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.fragment_projected_solution": {
-    "en": "In the non-interacting fragment coupled-cluster model for ModelAssumptions M and N with strictly positive lower rank bound, if each fragment cluster operator solves its particle-conserving projected coupled-cluster equations for ranks between lower and 2, then their fragment sum solves the combined projected coupled-cluster equations in the same rank window.",
+    "en": "In the non-interacting fragment coupled-cluster model for CoupledClusterAmplitudeModel M and N with strictly positive lower rank bound, if each fragment cluster operator solves its particle-conserving projected coupled-cluster equations for ranks between lower and 2, then their fragment sum solves the combined projected coupled-cluster equations in the same rank window.",
     "zh": "在最小激发阶数 lower 严格为正且满足模型假设 M 与 N 的无相互作用片段耦合簇模型中，若两片段簇算符各自求解粒子数守恒的 lower 至 2 阶投影耦合簇方程，则其片段加和同样求解复合体系同阶数窗口内的投影耦合簇方程。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.additive_correlation": {
-    "en": "In the non-interacting fragment coupled-cluster model for ModelAssumptions M and N, the correlation energy of the combined dimer equals the exact sum of the individual fragment correlation energies.",
+    "en": "In the non-interacting fragment coupled-cluster model for CoupledClusterAmplitudeModel M and N, the correlation energy of the combined dimer equals the exact sum of the individual fragment correlation energies.",
     "zh": "在对应模型假设 M 与 N 的无相互作用片段耦合簇模型中，复合二聚体的关联能精确等于两个独立片段关联能之和。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.size_extensivity": {
-    "en": "In the non-interacting fragment coupled-cluster model for ModelAssumptions M and N with lower equal to 1 (CCSD) or 2 (CCD) and FragmentSolutionAssumptions a and b, the combined fragment-sum cluster operator preserves the truncation rank window, solves the combined projected amplitude equations, and yields a total coupled-cluster energy equal to the sum of the two fragment energies.",
+    "en": "In the non-interacting fragment coupled-cluster model for CoupledClusterAmplitudeModel M and N with lower equal to 1 (CCSD) or 2 (CCD) and FragmentSolutionAssumptions a and b, the combined fragment-sum cluster operator preserves the truncation rank window, solves the combined projected amplitude equations, and yields a total coupled-cluster energy equal to the sum of the two fragment energies.",
     "zh": "在满足模型假设 M、N 及片段解假设 a、b 且 lower 为 1（CCSD）或 2（CCD）的无相互作用片段耦合簇模型中，片段加和簇算符保持截断阶数窗口、求解复合投影振幅方程，并给出等于两片段能量之和的总耦合簇能量（尺寸广延性）。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.pair_root_properties": {
-    "en": "In the pair-excitation coupled-cluster and CI model under PairModelAssumptions P, for every strictly positive integer k, the lower quadratic root pairRoot(k, P.gap, P.v) is strictly negative and satisfies E (E - P.gap) = k P.v².",
-    "zh": "在满足对激发模型假设 PairModelAssumptions P 的耦合簇与组态相互作用模型中，对任意正整数 k，下二次根 pairRoot(k, P.gap, P.v) 严格为负并满足 E (E - P.gap) = k P.v²。"
+    "en": "In the pair-excitation coupled-cluster and CI model under CoupledClusterPairModel P, for every strictly positive integer k, the lower quadratic root pairRoot(k, P.gap, P.v) is strictly negative and satisfies E (E - P.gap) = k P.v².",
+    "zh": "在满足对激发模型假设 CoupledClusterPairModel P 的耦合簇与组态相互作用模型中，对任意正整数 k，下二次根 pairRoot(k, P.gap, P.v) 严格为负并满足 E (E - P.gap) = k P.v²。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.pair_ci_ground": {
-    "en": "In the pair-excitation coupled-cluster and CI model under PairModelAssumptions P, for every strictly positive integer k, pairRoot(k, P.gap, P.v) is the lowest eigenvalue of the k-leaf pair-CI Hamiltonian matrix pairCI(k, P.gap, P.v).",
-    "zh": "在满足对激发模型假设 PairModelAssumptions P 的耦合簇与组态相互作用模型中，对任意正整数 k，pairRoot(k, P.gap, P.v) 是 k 叶对激发 CI 哈密顿矩阵 pairCI(k, P.gap, P.v) 的最低特征值。"
+    "en": "In the pair-excitation coupled-cluster and CI model under CoupledClusterPairModel P, for every strictly positive integer k, pairRoot(k, P.gap, P.v) is the lowest eigenvalue of the k-leaf pair-CI Hamiltonian matrix pairCI(k, P.gap, P.v).",
+    "zh": "在满足对激发模型假设 CoupledClusterPairModel P 的耦合簇与组态相互作用模型中，对任意正整数 k，pairRoot(k, P.gap, P.v) 是 k 叶对激发 CI 哈密顿矩阵 pairCI(k, P.gap, P.v) 的最低特征值。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.cid_is_compression": {
-    "en": "In the pair-excitation coupled-cluster and CI model under PairModelAssumptions P, restricting the non-interacting dimer Hamiltonian to the retained reference-plus-double-excitation basis produces the exact two-leaf CID matrix pairCI(2, P.gap, P.v).",
-    "zh": "在满足对激发模型假设 PairModelAssumptions P 的耦合簇与组态相互作用模型中，将无相互作用二聚体哈密顿量限制在保留参考态与双激发态子空间上，恰好得到二叶 CID 矩阵 pairCI(2, P.gap, P.v)。"
+    "en": "In the pair-excitation coupled-cluster and CI model under CoupledClusterPairModel P, restricting the non-interacting dimer Hamiltonian to the retained reference-plus-double-excitation basis produces the exact two-leaf CID matrix pairCI(2, P.gap, P.v).",
+    "zh": "在满足对激发模型假设 CoupledClusterPairModel P 的耦合簇与组态相互作用模型中，将无相互作用二聚体哈密顿量限制在保留参考态与双激发态子空间上，恰好得到二叶 CID 矩阵 pairCI(2, P.gap, P.v)。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.pair_cluster_restriction": {
     "en": "In the pair-excitation coupled-cluster and CI model, for every real amplitude t, scaling the two-electron occupied-to-virtual CAR transfer operator pairTransfer by t is a valid pure-excitation Cluster operator whose restriction to the two-state pair occupation basis equals the reduced CCD matrix pairCluster(t).",
     "zh": "在对激发耦合簇与组态相互作用模型中，对任意实振幅 t，将双电子占据到虚轨道的 CAR 转移算符 pairTransfer 缩放 t 倍构成合法纯激发簇算符，且其在两态对占据基上的限制恰好等于约化 CCD 矩阵 pairCluster(t)。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.pair_ccd_dimer": {
-    "en": "In the pair-excitation coupled-cluster and CI model under PairModelAssumptions P, the non-interacting dimer CCD state with monomer amplitude t = E / P.v generates the disconnected quadruple excitation coefficient t², satisfies the exact full-dimer Schrödinger equation at energy 2 E, and has projected CCD energy equal to 2 E.",
-    "zh": "在满足对激发模型假设 PairModelAssumptions P 的耦合簇与组态相互作用模型中，以单体振幅 t = E / P.v 构造的无相互作用二聚体 CCD 态自动生成非连通四激发系数 t²，以能量 2 E 精确满足完整二聚体薛定谔方程，且投影 CCD 能量等于 2 E。"
+    "en": "In the pair-excitation coupled-cluster and CI model under CoupledClusterPairModel P, the non-interacting dimer CCD state with monomer amplitude t = E / P.v generates the disconnected quadruple excitation coefficient t², satisfies the exact full-dimer Schrödinger equation at energy 2 E, and has projected CCD energy equal to 2 E.",
+    "zh": "在满足对激发模型假设 CoupledClusterPairModel P 的耦合簇与组态相互作用模型中，以单体振幅 t = E / P.v 构造的无相互作用二聚体 CCD 态自动生成非连通四激发系数 t²，以能量 2 E 精确满足完整二聚体薛定谔方程，且投影 CCD 能量等于 2 E。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.cid_strictly_above_ccd": {
-    "en": "In the pair-excitation coupled-cluster and CI model under PairModelAssumptions P, twice the exact monomer ground energy (the dimer CCD energy) is strictly lower than the dimer CID ground energy pairRoot(2, P.gap, P.v), demonstrating the size-consistency failure of CID.",
-    "zh": "在满足对激发模型假设 PairModelAssumptions P 的耦合簇与组态相互作用模型中，二倍单体精确基态能量（即二聚体 CCD 能量）严格低于二聚体 CID 基态能量 pairRoot(2, P.gap, P.v)，严格证明 CID 破坏尺寸一致性。"
+    "en": "In the pair-excitation coupled-cluster and CI model under CoupledClusterPairModel P, twice the exact monomer ground energy (the dimer CCD energy) is strictly lower than the dimer CID ground energy pairRoot(2, P.gap, P.v), demonstrating the size-consistency failure of CID.",
+    "zh": "在满足对激发模型假设 CoupledClusterPairModel P 的耦合簇与组态相互作用模型中，二倍单体精确基态能量（即二聚体 CCD 能量）严格低于二聚体 CID 基态能量 pairRoot(2, P.gap, P.v)，严格证明 CID 破坏尺寸一致性。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.pair_dimer_ground": {
-    "en": "In the pair-excitation coupled-cluster and CI model under PairModelAssumptions P, twice the monomer ground energy pairRoot(1, P.gap, P.v) is the exact lowest eigenvalue of the full tensor-product dimer Hamiltonian.",
-    "zh": "在满足对激发模型假设 PairModelAssumptions P 的耦合簇与组态相互作用模型中，二倍单体基态能量 pairRoot(1, P.gap, P.v) 是完整张量积二聚体哈密顿量的精确最低特征值。"
+    "en": "In the pair-excitation coupled-cluster and CI model under CoupledClusterPairModel P, twice the monomer ground energy pairRoot(1, P.gap, P.v) is the exact lowest eigenvalue of the full tensor-product dimer Hamiltonian.",
+    "zh": "在满足对激发模型假设 CoupledClusterPairModel P 的耦合簇与组态相互作用模型中，二倍单体基态能量 pairRoot(1, P.gap, P.v) 是完整张量积二聚体哈密顿量的精确最低特征值。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.pair_ccd_monomer": {
-    "en": "In the pair-excitation coupled-cluster and CI model under PairModelAssumptions P, the monomer ground energy E = pairRoot(1, P.gap, P.v) is the lowest eigenvalue of the monomer Hamiltonian, and the CCD state with amplitude E / P.v is its exact eigenvector, solves the projected CCD amplitude equation, and reproduces the exact energy E.",
-    "zh": "在满足对激发模型假设 PairModelAssumptions P 的耦合簇与组态相互作用模型中，单体基态能量 E = pairRoot(1, P.gap, P.v) 是单体哈密顿量的最低特征值，振幅为 E / P.v 的 CCD 态是其精确本征向量、满足投影 CCD 振幅方程并给出精确能量 E。"
+    "en": "In the pair-excitation coupled-cluster and CI model under CoupledClusterPairModel P, the monomer ground energy E = pairRoot(1, P.gap, P.v) is the lowest eigenvalue of the monomer Hamiltonian, and the CCD state with amplitude E / P.v is its exact eigenvector, solves the projected CCD amplitude equation, and reproduces the exact energy E.",
+    "zh": "在满足对激发模型假设 CoupledClusterPairModel P 的耦合簇与组态相互作用模型中，单体基态能量 E = pairRoot(1, P.gap, P.v) 是单体哈密顿量的最低特征值，振幅为 E / P.v 的 CCD 态是其精确本征向量、满足投影 CCD 振幅方程并给出精确能量 E。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.cisd_retained_space": {
     "en": "In the pair-excitation coupled-cluster and CI model with single excitations included, a dimer basis pair (i, j) lies in the image of the retained CISD indexing map if and only if the sum of its two monomer excitation ranks is at most 2.",
     "zh": "在包含单激发的对激发耦合簇与组态相互作用模型中，二聚体基态对 (i, j) 落在保留 CISD 指标映射的值域中，当且仅当两单体激发阶数之和不超过 2。"
   },
   "ChemPaperLib.QuantumChemistry.CoupledCluster.cisd_size_failure": {
-    "en": "In the pair-excitation coupled-cluster and CI model under PairModelAssumptions P with single excitations included, the monomer ground energy equals pairRoot(1, P.gap, P.v), the retained dimer CISD principal submatrix has lowest eigenvalue pairRoot(2, P.gap, P.v), and twice the monomer ground energy is strictly below the dimer CISD ground energy.",
-    "zh": "在满足对激发模型假设 PairModelAssumptions P 且包含单激发的耦合簇与组态相互作用模型中，单体基态能量等于 pairRoot(1, P.gap, P.v)，保留二聚体 CISD 主子矩阵的最低特征值为 pairRoot(2, P.gap, P.v)，且二倍单体基态能量严格低于二聚体 CISD 基态能量。"
+    "en": "In the pair-excitation coupled-cluster and CI model under CoupledClusterPairModel P with single excitations included, the monomer ground energy equals pairRoot(1, P.gap, P.v), the retained dimer CISD principal submatrix has lowest eigenvalue pairRoot(2, P.gap, P.v), and twice the monomer ground energy is strictly below the dimer CISD ground energy.",
+    "zh": "在满足对激发模型假设 CoupledClusterPairModel P 且包含单激发的耦合簇与组态相互作用模型中，单体基态能量等于 pairRoot(1, P.gap, P.v)，保留二聚体 CISD 主子矩阵的最低特征值为 pairRoot(2, P.gap, P.v)，且二倍单体基态能量严格低于二聚体 CISD 基态能量。"
   },
-  "ChemPaperLib.QuantumChemistry.CoupledCluster.modelAssumptions_nonempty": {
-    "en": "The single-reference coupled-cluster ModelAssumptions structure is nonempty for 2 spin-orbitals.",
-    "zh": "双自旋轨道的单参考耦合簇模型假设结构 ModelAssumptions 非空。"
+  "FormalChem.QuantumChemistry.CoupledCluster.CoupledClusterAmplitudeModel_nonempty": {
+    "en": "The single-reference coupled-cluster CoupledClusterAmplitudeModel structure is nonempty for 2 spin-orbitals.",
+    "zh": "双自旋轨道的单参考耦合簇模型假设结构 CoupledClusterAmplitudeModel 非空。"
   }
 }

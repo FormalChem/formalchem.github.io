@@ -45,7 +45,8 @@ const milestoneCommits = [
   "f12b0a5",
   "3c3e602",
   "1a355a9",
-  "7a218e6",
+  "a87b61a",
+  "3f19f87",
 ]
 
 const snapshotMilestones = milestoneCommits
@@ -209,8 +210,17 @@ const versionMilestones = [
     href: `${SITE.upstream_core.repo}/tree/v0.34.1`,
     title: zh ? "Lean v4.37.1 / Mathlib v4.37.1 锁步升级与分片语义审计台账" : "Lean v4.37.1 / Mathlib v4.37.1 lockstep upgrade and sharded semantic audit ledger",
     body: zh
-      ? "chemlib v0.34.1（3e221aaa）与 FormalChem v0.11.0（快照 7a218e6，a87b61af）同步升级至 Lean v4.37.1 与 Mathlib v4.37.1（`SA-MIGRATION-TOOLCHAIN-v1` 与 `SA-MIGRATION-DEPS-v14`，72 条独立等价搬运证明）。chemlib 将 3,515 条历史审计记录分片至 8 个带 SHA-256 清单校验的归档分片并删除遗留 `Chemlib/Megatheorems/` 目录。双仓共 685 个目录条目、14,951 条内核验证定理（14,978 条已审声明）、688 个专家复核单元与 222 个带见证前提结构，双盲审计 320 条 verified_faithful、365 条 verified_with_caveats、0 条 stale。"
-      : "chemlib v0.34.1 (3e221aaa) and FormalChem v0.11.0 (snapshot 7a218e6, a87b61af) upgraded in lockstep to Lean v4.37.1 and Mathlib v4.37.1 (`SA-MIGRATION-TOOLCHAIN-v1` and `SA-MIGRATION-DEPS-v14`, with 72 independent Lean transport equivalence proofs). chemlib sharded 3,515 historical audit records across 8 SHA-256-verified archive shards and deleted the legacy `Chemlib/Megatheorems/` directory. Combined totals stand at 685 catalog entries, 14,951 kernel-verified theorems (14,978 audited declarations), 688 expert-review units, and 222 witnessed premise structures, with 320 verified_faithful, 365 verified_with_caveats, and 0 stale.",
+      ? "chemlib v0.34.1（3e221aaa）与 FormalChem v0.11.0（快照 a87b61a，迁移提交 7a218e6e）同步升级至 Lean v4.37.1 与 Mathlib v4.37.1（`SA-MIGRATION-TOOLCHAIN-v1` 与 `SA-MIGRATION-DEPS-v14`，72 条独立等价搬运证明）。chemlib 将 3,515 条历史审计记录分片至 8 个带 SHA-256 清单校验的归档分片并删除遗留 `Chemlib/Megatheorems/` 目录。双仓共 685 个目录条目、14,951 条内核验证定理（14,978 条已审声明）、688 个专家复核单元与 222 个带见证前提结构，双盲审计 320 条 verified_faithful、365 条 verified_with_caveats、0 条 stale。"
+      : "chemlib v0.34.1 (3e221aaa) and FormalChem v0.11.0 (snapshot a87b61a, migration commit 7a218e6e) upgraded in lockstep to Lean v4.37.1 and Mathlib v4.37.1 (`SA-MIGRATION-TOOLCHAIN-v1` and `SA-MIGRATION-DEPS-v14`, with 72 independent Lean transport equivalence proofs). chemlib sharded 3,515 historical audit records across 8 SHA-256-verified archive shards and deleted the legacy `Chemlib/Megatheorems/` directory. Combined totals stand at 685 catalog entries, 14,951 kernel-verified theorems (14,978 audited declarations), 688 expert-review units, and 222 witnessed premise structures, with 320 verified_faithful, 365 verified_with_caveats, and 0 stale.",
+  },
+  {
+    version: "v0.35.0 / v0.12.0",
+    date: "2026-12-30",
+    href: `${SITE.upstream_core.repo}/tree/v0.35.0`,
+    title: zh ? "chemlib v0.35.0 增量 canonical_id 与 FormalChem v0.12.0 全量语义清理与分片台账" : "chemlib v0.35.0 additive canonical_id and FormalChem v0.12.0 semantic cleanup and sharded ledger",
+    body: zh
+      ? "chemlib v0.35.0（2ffd3133）为全部 419/419 个活跃条目落地增量 `canonical_id`（零 `.lean` 改动、零 API 漂移）并核验 Reservoir 4/4 收录标准。FormalChem v0.12.0（快照 3f19f87）将 81 个 `ModelAssumptions` 前提结构与 1 个 `abbrev` 重命名为领域语义结构（`docs/MIGRATION_v0120.json`），全部 306/306 模块统一 `## Physical Scope`，退场空命名空间 `Megatheorems`（22 → 21），将语义审计台账由 6.96 MB 分片归档至 1.23 MB（5 个 SHA-256 分片），为 `v14` 搬运回放补齐密码学差分承诺，并完成 266/266 活跃条目全新双盲复审（45 条 verified_faithful、221 条 verified_with_caveats、0 条 stale）。双仓维持 685 条目 / 14,951 定理、22 个活跃命名空间（21 科学域 + `Meta`），合计 313 条 verified_faithful、372 条 verified_with_caveats、0 条 stale。"
+      : "chemlib v0.35.0 (2ffd3133) added non-breaking `canonical_id` to all 419/419 active entries (zero `.lean` edits, zero API drift) and verified 4/4 Lean Reservoir inclusion criteria. FormalChem v0.12.0 (snapshot 3f19f87) renamed all 81 `ModelAssumptions` premise structures plus 1 `abbrev` to domain-semantic names (`docs/MIGRATION_v0120.json`), standardized `## Physical Scope` across all 306/306 modules, retired the empty `Megatheorems` namespace (22 → 21), sharded the semantic audit ledger from 6.96 MB to 1.23 MB across 5 SHA-256-verified archive files, hardened `v14` transport replay with cryptographic delta commitments, and completed 266/266 fresh dual-blind re-audits (45 verified_faithful, 221 verified_with_caveats, 0 stale). Combined totals hold 685 entries / 14,951 theorems across 22 active namespaces (21 scientific + `Meta`), with 313 verified_faithful, 372 verified_with_caveats, and 0 stale.",
   },
 ]
 

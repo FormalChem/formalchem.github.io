@@ -2401,8 +2401,7 @@
     "caveats_zh": [
       "该几何模型描述单个刚性的四位点四面体中心；多中心非对映异构体与内消旋化合物、键的弛豫以及完整的分子点群分类均不在范围内。",
       "meso_example 只是单中心非真对称（improper symmetry）的见证例，并非 IUPAC 意义上的多中心内消旋化合物；反射定理只假定 det S = -1 而不要求正交性；轨道-稳定子结果作用于抽象的 Fin 4 位点。",
-      "新增的四个 Chemlib 桥接定理（orientMat_eq_chemlib、orient_eq_chemlib、diffDet_eq_chemlib、achiral_of_duplicate_ligand_label_bridge）是定义性别名，或直接委托给 Chemlib.Structure.TetrahedralChirality，并不构造正交的非真空间对称。",
-      "移除全局属性 [simp] TetrahedralChirality.diffDet 会改变依赖 diffDet 隐式展开的外部导入方的化简器行为；仓库内所有调用方现已显式展开 TetrahedralChirality.diffDet。"
+      "新增的四个 Chemlib 桥接定理（orientMat_eq_chemlib、orient_eq_chemlib、diffDet_eq_chemlib、achiral_of_duplicate_ligand_label_bridge）是定义性别名，或直接委托给 Chemlib.Structure.TetrahedralChirality，并不构造正交的非真空间对称。"
     ],
     "expert_rationale_zh": null
   },
@@ -2748,7 +2747,7 @@
     "model_assumptions_zh": [
       "量纲与正性：电流（A）对时间（s）积分得到电荷（C）。从电荷到物质的量（mol）的换算需要正电子数 z 与正 Faraday 常数 F（C·mol⁻¹）。表观量带符号。由表观量反推电子数需要独立已知的正物质的量。",
       "效率：当待测物电荷介于零与总电荷之间时，待测物电荷与正总电荷之比为区间 [0, 1] 内的分数。反向电流可产生此区间之外的比值。",
-      "模型选择：动力学模型将 FirstOrderRateLaws.IsSolution（n′ = -k n）与待测物电流 I = -z F n′ 耦合。单独的反应进度公式使用 FaradayLaws.ModelAssumptions。偏差恒等式假设可积电流、待测物电荷 z F n 与任意带符号背景电荷。",
+      "模型选择：动力学模型将 FirstOrderRateLaws.IsSolution（n′ = -k n）与待测物电流 I = -z F n′ 耦合。单独的反应进度公式使用 FaradayLaws.FaradayLawsModel。偏差恒等式假设可积电流、待测物电荷 z F n 与任意带符号背景电荷。",
       "有效窗口：电流公式与有限时间平衡对任意实速率系数 k（s⁻¹）与有向区间都是恒等式。物理经过时间非负。完全电解极限假设正 z、F、n 0 与 k。",
       "失效模式：残留待测物使理想电荷减少 z F n(T)。零速率使初始量不变。正净背景电荷使表观量增加该电荷除以 z F。"
     ],
@@ -2898,7 +2897,7 @@
     "title_zh": "基组叠加误差与均衡校正",
     "doc_summary_zh": "基组叠加误差与 Boys-Bernardi 均衡校正：轨道标记由两个片段与二聚体共享。每个计算都有各自固定的 Hermitian 哈密顿量和变分拟设。扩大轨道基组会嵌入其试探态，对非线性拟设族亦然。鬼中心仅提供轨道标记。所有能量都使用非零态。",
     "model_assumptions_zh": [
-      "每个 Calculation 具有 Hermitian 哈密顿量和嵌套的状态集。Dimer 把两个片段计算与基组配对，并与复体计算配对。ModelAssumptions 要求试探态同时属于两个原生片段基组以及复体的组合基组。",
+      "每个 Calculation 具有 Hermitian 哈密顿量和嵌套的状态集。Dimer 把两个片段计算与基组配对，并与复体计算配对。BasisSetSuperpositionErrorModel 要求试探态同时属于两个原生片段基组以及复体的组合基组。",
       "在哈密顿量固定时，加入配对基函数会扩大片段的试探空间。",
       "试探态具有无量纲的范数一。比较不施加任何小的相对误差截断。",
       "随基组改变哈密顿量可能使变分能量排序失效。",
@@ -2972,7 +2971,7 @@
     "title_zh": "势能面优化与 Hessian 分类",
     "doc_summary_zh": "势能面上的几何优化：谱判据使用给定实数正交归一 Hessian 本征基下相对于驻点的位移。Morse 指数按重数计负本征值的个数。对于非奇异 Hessian，它是使二次型正定的子空间的最小余维数。它也是使能量具有局部极小的子空间的最小余维数。两个判据不必在每个单独子空间上一致。能量在原点的可微性及其导数在原点的可微性…",
     "model_assumptions_zh": [
-      "前提结构：ModelAssumptions 提供实对称 Hessian。",
+      "前提结构：GeometryOptimizationModel 提供实对称 Hessian。",
       "物理理想化：位移为无约束的笛卡尔坐标。",
       "有效范围：谱判据适用于有限维中的驻点。",
       "失效模式：零本征值使更高阶项无法判定。",
@@ -2980,7 +2979,7 @@
     ],
     "caveats_zh": [
       "谱判据假定二次型在给定的正交归一特征基下已经对角化，且驻点处的本征值非零；局部极小子空间刻画假定能量在零点附近可微、其导数可微且在零点为零。",
-      "BFGS 分析强制割线矩阵对称正定并采用 Wolfe 步，不含连续更新的递推或全局收敛定理；预先对角化的正性前提由 ModelAssumptions 满足。"
+      "BFGS 分析强制割线矩阵对称正定并采用 Wolfe 步，不含连续更新的递推或全局收敛定理；预先对角化的正性前提由 GeometryOptimizationModel 满足。"
     ],
     "expert_rationale_zh": null
   },
@@ -3011,7 +3010,7 @@
     "title_zh": "核回归与机器学习势能面",
     "doc_summary_zh": "实核回归与原子中心势：岭损失使用误差平方和。预测时，观测值与目标值按其已知均值中心化。二阶矩确定线性预测误差；联合高斯性使其等同于条件方差。",
     "model_assumptions_zh": [
-      "ModelAssumptions 指定中心化的平方可积观测值与目标、半正定核矩阵、正噪声方差、训练协方差 K + rI 以及目标互协方差 k。",
+      "KernelPotentialModel 指定中心化的平方可积观测值与目标、半正定核矩阵、正噪声方差、训练协方差 K + rI 以及目标互协方差 k。",
       "对角噪声项为每个训练观测分配相同的额外方差。",
       "当核与噪声采用相同的方差单位时，本征值与噪声之比从零向上取值。线性预测器不需要大信号极限。",
       "相关的测量误差会改变协方差。仅凭二阶矩无法建立高斯条件律。",
@@ -3052,7 +3051,7 @@
     "title_zh": "简正模、零点能与谐振热化学",
     "doc_summary_zh": "简正模与谐振热化学：笛卡尔力常数是驻点几何处的二次项系数。刚体平动与转动在该处恢复力为零。正曲率假设仅用于获得正频率和收敛的振子迹。能量采用 hbar = k_B = 1 的单位。平动、自由刚体转动和电子能作用于各自独立的状态标记；平动与转动谱可以是无限的。",
     "model_assumptions_zh": [
-      "前提结构：ModelAssumptions 指定热常数和模式频率。",
+      "前提结构：NormalModesThermochemistryModel 指定热常数和模式频率。",
       "物理理想化：独立的谐振模、刚体转动和理想平动。",
       "有效范围：正的角频率与可和的外部谱。",
       "失效模式：自由的内部转子不能计为零频模。",
@@ -3060,7 +3059,7 @@
     ],
     "caveats_zh": [
       "谐振 RRHO 理想气体分解；非线性几何排除线性分子（3N − 6 而非 3N − 5）。",
-      "热化学收敛性与可加性要求正频率与可和的扇区谱；量纲 ModelAssumptions 与 CanonicalEnsemble 层消除了 hbar = k_B = 1 的单位前提。"
+      "热化学收敛性与可加性要求正频率与可和的扇区谱；量纲 NormalModesThermochemistryModel 与 CanonicalEnsemble 层消除了 hbar = k_B = 1 的单位前提。"
     ],
     "expert_rationale_zh": null
   },
@@ -3121,7 +3120,7 @@
     "title_zh": "beta 衰变能量学及其与电子俘获的竞争",
     "doc_summary_zh": "beta 衰变与电子俘获：质量以静止能量表示（c = 1）。原子记账忽略电子结合能、空位能与核激发。中微子无质量。开放通道具有严格为正的可用动能。",
     "model_assumptions_zh": [
-      "前提结构：ModelAssumptions 在 SI 坐标中携带正的光速。",
+      "前提结构：BetaDecayEnergeticsModel 在 SI 坐标中携带正的光速。",
       "物理理想化：原子质量忽略结合修正，中微子无质量。",
       "有效范围：能量平衡使用静止质量与共同的惯性系。",
       "失效模式：光速为零会丢失质量亏损的符号。",
@@ -3170,7 +3169,7 @@
     "title_zh": "Karush-Kuhn-Tucker 条件与 Lagrange 对偶",
     "doc_summary_zh": "仿射约束与 Lagrange 对偶——齐次坐标向量的第一个分量是常数坐标。每个约束指定一个松弛量，要求非负或为零。对于全局凸实值目标函数（ConvexOn ℝ univ P.objective），将严格上图与可行水平集分离得到仿射下界，齐次 Farkas 证书用约束松弛量表达该下界，包括原问题下确界不可达的情形。",
     "model_assumptions_zh": [
-      "Program 存储目标函数、仿射行与等式索引。KKT 要求原可行性与对偶可行性、互补松弛性与平稳性。ModelAssumptions 要求全局凸可微目标函数与 Slater 可行性。",
+      "Program 存储目标函数、仿射行与等式索引。KKT 要求原可行性与对偶可行性、互补松弛性与平稳性。KKTDualityModel 要求全局凸可微目标函数与 Slater 可行性。",
       "有限规划以仿射等式与不等式精确表示约束。",
       "不引入物理尺度或无量纲截断。Slater 要求在不等式行上严格松弛同时满足等式。",
       "目标函数非凸时，平稳可行点可能无法最小化目标函数。",
@@ -3277,7 +3276,7 @@
     "title_zh": "弹性复合材料的沃伊特与罗伊斯界",
     "doc_summary_zh": "Voigt 与 Reuss 界：标量线弹性相按其条件体积概率取样。场可在每个相内变化。在单位宏观应变下，有效刚度为运动学相容场上两倍储存能的下确界。几何只通过该场类进入；对这里考虑的每个胞元，均匀应变都是相容的试探场。",
     "model_assumptions_zh": [
-      "Phases 存储一个分数和两个模量。ModelAssumptions 将分数限制在 [0, 1] 内并要求模量为正。UnitLoad 要求两相中的应变及应变平方可积，且体积平均应变为一。",
+      "Phases 存储一个分数和两个模量。VoigtReussBoundsModel 将分数限制在 [0, 1] 内并要求模量为正。UnitLoad 要求两相中的应变及应变平方可积，且体积平均应变为一。",
       "标量线弹性为每个相指定常数模量和二次能量。",
       "无量纲相分数包含两个纯相极限。允许任意正的模量比。",
       "模量为零会使柔度奇异。非线性弹性会改变能量比较。",
@@ -3336,7 +3335,7 @@
     "title_zh": "停堆后的衰变热与 Way-Wigner 近似",
     "doc_summary_zh": "停堆后的衰变热：时间以秒计。活度是每秒的衰变数。乘以每次衰变的沉积能量即得热功率。停堆后各通道相互独立，无产生、俘获或子体供给。",
     "model_assumptions_zh": [
-      "ModelAssumptions 的能量速率 N 组合了耗尽、rate_pos、energy_nonneg 和 initial_nonneg。字段 active 要求初始布居为正且至少一个共同通道的沉积能量为正。",
+      "DecayHeatModel 的能量速率 N 组合了耗尽、rate_pos、energy_nonneg 和 initial_nonneg。字段 active 要求初始布居为正且至少一个共同通道的沉积能量为正。",
       "每个通道以恒定速率独立衰变，每次衰变沉积固定能量。连续谱幂律还假定热权重具有无标度分布。",
       "冷却时间 t ≥ 0 给出无量纲速率 i * t ≥ 0，且无上限截断。连续积分要求冷却时间与指数严格为正。",
       "子体供给或持续产生会改变耗尽方程。固定的有限谱最终按指数衰减，因此连续谱幂律在晚期可能失效。",
@@ -3420,7 +3419,7 @@
     "title_zh": "由取代试验判定的立体异位关系与前手性",
     "doc_summary_zh": "立体异位配体与取代试验——四个位点构成刚性非退化四面体骨架。子群 G 记录周围骨架在位点坐标下的容许刚性操作。配体标记施加额外的对称限制。新引入的同位素标记保留原配体身份。K 描述构造重标；分类时它包含 G。这一区分将构造异构体排除在非对映异构类之外。",
     "model_assumptions_zh": [
-      "ModelAssumptions 要求母体在所选操作群下镜像可重叠，并在标记所选位点后标记是单射的。",
+      "ProchiralityModel 要求母体在所选操作群下镜像可重叠，并在标记所选位点后标记是单射的。",
       "位点置换编码允许的运动，一个不同的标记记录单次取代。",
       "这是离散对称判据，对近对称没有无量纲容差。",
       "取代后未解析的标记可能保留非真对称，从而阻止手性。",
@@ -3485,7 +3484,7 @@
     "title_zh": "Bethe-Weizsacker 半经验质量公式与 beta 稳定性",
     "doc_summary_zh": "Bethe–Weizsäcker 液滴质量公式：采用 Krane《Introductory Nuclear Physics》(1988) 第 3 章的球形全局参数化模型，能量单位取光速为一。我们选用 IsotopeAndStability 中使用的与 Z² 成正比的平滑 Coulomb 约定，配对项幅度正比于 1 / √A。壳层、形变与剩余中子–质子修正不在该模型范围内。",
     "model_assumptions_zh": [
-      "Coefficients 存储体积、表面、Coulomb、不对称与配对权重。ModelAssumptions 要求每个权重严格为正。",
+      "Coefficients 存储体积、表面、Coulomb、不对称与配对权重。BetheWeizsackerMassModel 要求每个权重严格为正。",
       "液滴的半径正比于质量数的立方根，并带有单独的宇称修正。",
       "对于物理原子核，A 为正，无量纲质子分数 Z/A 位于 [0, 1]。该公式没有设定经验精度的质量下限。",
       "壳层闭合会造成平滑项中不存在的局域结合能偏移。",
@@ -3510,7 +3509,7 @@
     "title_zh": "Gauss 基函数与解析积分求值",
     "doc_summary_zh": "笛卡尔 Gauss 积分：基元是三维 Lebesgue 空间上未归一化的笛卡尔 Gauss 函数。配方给出乘积中心以及一维重叠矩的乘积。对右矢施加笛卡尔 Laplacian 得到动能矩阵元。所有多项式矩由 Gamma 值的有限系数和求值。对于 Coulomb 积分，我们对核函数的半直线 Gauss 表示积分，使用 Fubini 定理，并作代换 t = u / √(p + u²)。在六维 ERI 中，剪切变换 (r,y) ↦ (r+y,y) 给出相对与电子…",
     "model_assumptions_zh": [
-      "前提结构：ModelAssumptions 固定指数和位移。",
+      "前提结构：GaussianIntegralModel 固定指数和位移。",
       "物理理想化：自由空间中的归一化笛卡尔 s 轨道。",
       "有效范围：正指数与分离的中心。",
       "失效模式：重合的原子核没有有限的倒易距离。",
@@ -3602,7 +3601,7 @@
     "title_zh": "多元酸的物种分布、电荷平衡与滴定曲线",
     "doc_summary_zh": "多元酸物种分布与恒体积滴定：指标 i 计数结合质子的数目，从裸阴离子到中性酸。K i 是从状态 i+1 到状态 i 的解离常数（即常规的 Ka_(n-i)）。活度为理想值，水的离子积为正，分析酸浓度保持固定。碱坐标是每体积的净强阳离子当量数，包含盐离子。",
     "model_assumptions_zh": [
-      "ModelAssumptions 要求至少一个解离步骤、所有步骤的常数为正、分析酸浓度为正以及水的离子积为正。",
+      "PolyproticSpeciationModel 要求至少一个解离步骤、所有步骤的常数为正、分析酸浓度为正以及水的离子积为正。",
       "连续的质量作用比描述与水平衡的单一酸族。",
       "对于正的氢离子浓度 h，每个无量纲比值 Kᵢ/h 在相邻布居相等处穿过一。不要求交叉点之间有最小间隔。",
       "竞争性配位会从该酸族中移走物种并改变质量平衡。",
@@ -3657,7 +3656,7 @@
     "title_zh": "BET 多层吸附与单层容量",
     "doc_summary_zh": "无限制层堆叠上的 BET 吸附——恰好携带 n+1 个分子的位点分数以 n 为索引。细致平衡将第一个占据比设为 C*x，此后每个占据比均为 x。归一化与几何级数的一阶矩给出以单层为单位的覆盖率。保持第一个比值不变而关闭进一步吸附即恢复 Langmuir 等温线。",
     "model_assumptions_zh": [
-      "ModelAssumptions 固定正的 BET 常数 c 与单层容量、相对压力 x、空位分数，以及恰好携带 n+1 个分子的占据分数。这些占据分数之和等于 1 减去空位分数。",
+      "BETIsothermModel 固定正的 BET 常数 c 与单层容量、相对压力 x、空位分数，以及恰好携带 n+1 个分子的占据分数。这些占据分数之和等于 1 减去空位分数。",
       "每个位点支持无限高的柱。第一个分子相对空位的占据比为 c * x；此后每个分子相对前一层高的占据比均为 x。",
       "吸附低于饱和时，该级数要求无量纲的 0 < x = p / p₀ < 1。对于低压拟合，应使用层比值能够描述样品的范围。模型未规定通用的拟合区间。吸附量与容量具有相同单位。",
       "在饱和时几何尾部不再衰减。单层封顶即使在饱和以下也可能破坏线性，正如单层反例所示。",
@@ -3736,7 +3735,7 @@
     "title_zh": "Irving-Williams 序列：满壳层 3d LFSE 双峰与 Mn-Zn 稳定性次序",
     "doc_summary_zh": "八面体交换模型中的 Irving-Williams 稳定性——指标为 d 电子数。配体在固定温度下取代水。能量项采用共同的 log K 单位，吸收了正的自由能换算因子。半径项采用反半径定律。模型假定配体减水的分裂差（增益）在 d5-d10 区间保持恒定。d9 项是相对于水合离子的净 Jahn-Teller 稳定化。",
     "model_assumptions_zh": [
-      "Parameters 提供半径、电荷因子、水与配体的分裂以及畸变。ModelAssumptions 要求收缩半径为正、吸引与水分裂为正、配体场更强、畸变以及 Ni 到 Cu 上升和 Cu 到 Zn 下降的余量均为正。",
+      "Parameters 提供半径、电荷因子、水与配体的分裂以及畸变。IrvingWilliamsModel 要求收缩半径为正、吸引与水分裂为正、配体场更强、畸变以及 Ni 到 Cu 上升和 Cu 到 Zn 下降的余量均为正。",
       "八面体交换加入反半径项、按占据数加权的共同场增益，以及 d9 处的额外稳定化。",
       "该序列涵盖固定温度下 d5 到 d10，采用无量纲的 log K 单位。",
       "较大的末段离子增量可以抵消场稳定化与畸变稳定化的损失。",
@@ -3774,7 +3773,7 @@
     "title_zh": "向列相转变的迈耶-索佩理论",
     "doc_summary_zh": "Maier-Saupe 自由能——均匀轴测度在 u = |cos(theta)| ∈ [0, 1] 上均匀。在热单位 x = U S / (k_B T), t = k_B T / U 下，势为 t x^2 / 2 - log Z(x)。要求 U 与热能均为正。有限正则系综在有限角度网格上恢复。序参量方程为 (3/2) * (mean(u^2) - 1/3)。在零耦合时物理自由能恒为零，因此目录中的相变陈述要求严格正的对齐相互作用。",
     "model_assumptions_zh": [
-      "前提结构：ModelAssumptions 提供 T、Boltzmann 常数与耦合 U。",
+      "前提结构：MaierSaupeNematicModel 提供 T、Boltzmann 常数与耦合 U。",
       "物理理想化：平均场耦合到二阶 Legendre 多项式。",
       "有效范围：正的 U 与绝对温度，采用均匀轴测度。",
       "失效模式：零耦合时物理势失去其孤立极小点。",
@@ -3825,8 +3824,8 @@
       "量纲与正性：继承自 ThermalState 与 FaradayConstant：温度 T（K，T_pos : 0 < T）、摩尔气体常数 R（J·mol⁻¹·K⁻¹，R_pos : 0 < R）与 Faraday 常数 F（C·mol⁻¹，F_pos : 0 < F）。局部场：电子数 n（无量纲，n_pos : 0 < n）、平面电极面积 A（m²，A_pos : 0 < A）、公共扩散系数 D（m²·s⁻¹，D_pos : 0 < D）与本体浓度 C（mol·m⁻³，C_pos : 0 < C）。电位扫描速率 v（V·s⁻¹）与单层表面过量 G（mol·m⁻²）独立进入定理签名。",
       "模型选择：半无限一维平面 Fick 扩散（stepResponse、planar_step_diffusion、planar_step_limits），对应氧化态与还原态扩散系数相等、总浓度恒定的 Nernst 型（无限快）氧化还原电对，在从 z → -∞ 出发的线性或三角电位扫描下（nernst_linear_ramp、abel_current_similarity、triangular_scan_extrema），并与可逆吸附单层（surfaceCharge、adsorption_peak_current）对照。排除准可逆或不可逆电子转移动力学、不等扩散系数、未补偿欧姆降、电容电流、迁移、对流以及非平面边缘扩散。",
       "有效窗口：由无量纲电位 z = (E0 - E) / (R T / (n F)) 与正扫描速率 v > 0 控制。正向波在窗口 W 上达到其全局 Randles–Ševčík 峰（randles_sevcik_peak_current、peak_current_scan_rate_ratio，标度为 n ^ (3 / 2) A √D C √v）当且仅当 W 包含 trace loading 的一个全局极大点（window_attains_peak_iff；而截断于 z ≤ -Real.log 10 的扫描保持在 1 / 10 < 0.4463 以下，且低于 trace loading 0，见 truncated_scan_counterexample）；对于 [a, s] 与 [s, e] 上的三角扫描，正向/回扫描峰电位及其间距随热电位 m = R T / (n F) 标度，对固定约化顶点 s 而言与 v > 0 无关（peak_potentials_scan_rate_independent）；比较两个正扫描速率可区分扩散（√(w / v)）与吸附（w / v）当且仅当 w ≠ v（scan_rate_discrimination）。",
-      "失效模式：违反 ModelAssumptions 中任一正性字段或取 v ≤ 0（或在 scan_rate_discrimination 中 G ≤ 0，该处另需 0 < G）会移除 abel_current_similarity、randles_sevcik_peak_current、peak_current_scan_rate_ratio、peak_potentials_scan_rate_independent、scan_rate_discrimination 与 modelAssumptions_bridge 的假设（在 v = 0 或热电位 m = 0 时，Lean 的 x / 0 = 0 会将 scanTime 与幅值塌缩为 0）；扫描窗口 W 不能达到全局峰当且仅当 W 不包含 trace loading 的全局极大点（window_attains_peak_iff——仅遗漏所选的 peakCoordinate 本身并不排除另一个全局极大点，而在 z ≤ -Real.log 10 处停止则由 truncated_scan_counterexample 严格低于峰值）；让约化切换电位 s 随扫描速率变化会破坏 peak_potentials_scan_rate_independent。在 ModelAssumptions 之外，nernst_coverage_bounds（对 0 < z）、universal_peak_exists、truncated_scan_counterexample（对 z ≤ -Real.log 10）与 triangular_scan_extrema（对 a ≤ s ≤ e）仅由无量纲 Nernst 占据与 Abel 核即成立，而 planar_step_diffusion（对 0 < D, 0 < t）与 planar_step_limits（对 0 < D）对任何半无限一维阶跃扩散问题独立于伏安法成立。",
-      "前提结构：ModelAssumptions（8 个局部字段；扩展 ThermalState、FaradayConstant）。"
+      "失效模式：违反 RandlesSevcikModel 中任一正性字段或取 v ≤ 0（或在 scan_rate_discrimination 中 G ≤ 0，该处另需 0 < G）会移除 abel_current_similarity、randles_sevcik_peak_current、peak_current_scan_rate_ratio、peak_potentials_scan_rate_independent、scan_rate_discrimination 与 RandlesSevcikModel_bridge 的假设（在 v = 0 或热电位 m = 0 时，Lean 的 x / 0 = 0 会将 scanTime 与幅值塌缩为 0）；扫描窗口 W 不能达到全局峰当且仅当 W 不包含 trace loading 的全局极大点（window_attains_peak_iff——仅遗漏所选的 peakCoordinate 本身并不排除另一个全局极大点，而在 z ≤ -Real.log 10 处停止则由 truncated_scan_counterexample 严格低于峰值）；让约化切换电位 s 随扫描速率变化会破坏 peak_potentials_scan_rate_independent。在 RandlesSevcikModel 之外，nernst_coverage_bounds（对 0 < z）、universal_peak_exists、truncated_scan_counterexample（对 z ≤ -Real.log 10）与 triangular_scan_extrema（对 a ≤ s ≤ e）仅由无量纲 Nernst 占据与 Abel 核即成立，而 planar_step_diffusion（对 0 < D, 0 < t）与 planar_step_limits（对 0 < D）对任何半无限一维阶跃扩散问题独立于伏安法成立。",
+      "前提结构：RandlesSevcikModel（8 个局部字段；扩展 ThermalState、FaradayConstant）。"
     ],
     "caveats_zh": [
       "伏安电流直接由已验证的单位阶跃 Fick 通量对 Nernst 表面负载的 Duhamel 卷积定义；本模块不求解完整含时 Nernst 边界扩散偏微分方程。",
@@ -4039,7 +4038,7 @@
     "title_zh": "伞形抽样、加权直方图分析与最优重加权",
     "doc_summary_zh": "伞形抽样与有限 WHAM 方程——在逆温度 β 下，硬窗口 S 限制正则分布，有限势 V 以 exp(-βV) 对其进行倾斜。下文 PMF 使用分箱概率。",
     "model_assumptions_zh": [
-      "ModelAssumptions 给出有限窗口与分箱上的非负偏置核和直方图。每个观测到的条目都具有正核权重，每一行和每一列都具有正计数。",
+      "UmbrellaSamplingModel 给出有限窗口与分箱上的非负偏置核和直方图。每个观测到的条目都具有正核权重，每一行和每一列都具有正计数。",
       "每个窗口用各自的核重新加权同一基础分布。",
       "Boltzmann 偏置能量以无量纲 βV 进入。不需要小偏置展开。",
       "不连通的窗口支撑可能使各分量的相对归一化无法确定。",
@@ -4125,7 +4124,7 @@
     "title_zh": "核壳模型与幻数",
     "doc_summary_zh": "单核子物种的球形核壳层：在 ℏ = 1 的单位下，球形振子有 N = 2r + ℓ。每个磁子态容纳一个所选同位旋的核子。我们利用共同本征态上 L·S 的 Casimir 恒等式来解析耦合多重态。",
     "model_assumptions_zh": [
-      "ModelAssumptions 固定正的能量尺度、任意原点和被两个尺度倍数夹住的解析度。",
+      "NuclearShellModel 固定正的能量尺度、任意原点和被两个尺度倍数夹住的解析度。",
       "独立核子填充固定的球形场，具有规定的轨道和自旋-轨道位移。",
       "对于振子壳层零到六，24 < resolution/scale ≤ 28 能分离两类间距，直到占据数 126。",
       "改变自旋-轨道耦合可以重排亚壳层。形变可以分裂多重态。",
@@ -4265,7 +4264,7 @@
     "title_zh": "胶体悬浮液的沉降平衡",
     "doc_summary_zh": "稀胶体悬浮液的沉降平衡：在沉降-扩散平衡时，粒子的向下漂移通量与向上的扩散通量平衡。漂移迁移率与扩散系数即 Chemlib.PolymerAndSoftMatter.StokesEinstein 中已形式化的 Stokes 球的值；Einstein 关系 D = mobility * k_B T 把零通量条件化为分布 ODE n' = -(Δm g / k_B T) n，其标高为 H = k_B T / (Δm g)。",
     "model_assumptions_zh": [
-      "前提结构：ModelAssumptions 固定热浴和两个密度尺度。",
+      "前提结构：SedimentationEquilibriumModel 固定热浴和两个密度尺度。",
       "物理理想化：理想稀粒子占据有限高度格点。",
       "有效范围：固定总质量下占据数非负，温度为正。",
       "失效模式：参考密度为零使对数比值失效。",
@@ -4701,7 +4700,7 @@
     "title_zh": "反应焓的 Kirchhoff 定律与 Hess 定律",
     "doc_summary_zh": "反应焓的 Hess 定律与 Kirchhoff 定律：物种的摩尔焓被视为温度的状态函数，由可逆加热路径定义：其在 T 处的值等于 T0 处的参考焓加上从 T0 到 T 对热容的积分。这是热力学第一定律表述 dH/dT = Cp(T) 的积分形式，因此导数定律由微积分基本定理给出，而不是被假定。",
     "model_assumptions_zh": [
-      "前提结构：ModelAssumptions 固定进料、被消耗的物种和转化率。",
+      "前提结构：ReactionEnthalpyModel 固定进料、被消耗的物种和转化率。",
       "物理理想化：单相反应在同一温度下进行，具有共同的反应进度。",
       "有效范围：参考进料为正，转化率介于零与一之间。",
       "失效模式：惰性参考物种无法确定反应进度。",
@@ -4709,7 +4708,7 @@
     ],
     "caveats_zh": [
       "单相标准态焓模型，不含潜热或压力贡献。",
-      "进料与分数转化率的归一化由带公开见证的 ModelAssumptions 完成。"
+      "进料与分数转化率的归一化由带公开见证的 ReactionEnthalpyModel 完成。"
     ],
     "expert_rationale_zh": null
   },
@@ -4765,7 +4764,7 @@
     "title_zh": "电导滴定与拐点识别",
     "doc_summary_zh": "一元酸的电导滴定：一元强碱每摩尔中和一当量酸。反应进度受较小试剂存量限制。电导率是实际溶液体积中独立离子贡献之和。两条外推直线指的是校正到初始体积的电导率。",
     "model_assumptions_zh": [
-      "所有实验运行共用的 ModelAssumptions 要求酸的摩尔数、初始体积和碱浓度为正。MolarConductivities 列出氢离子、阴离子、阳离子和氢氧根的贡献。",
+      "所有实验运行共用的 ConductometricTitrationModel 要求酸的摩尔数、初始体积和碱浓度为正。MolarConductivities 列出氢离子、阴离子、阳离子和氢氧根的贡献。",
       "一当量碱消耗一当量酸。在迁移率固定时离子电导率可加。",
       "加入碱与初始酸的摩尔比从零经过一（化学计量点）。两条直线分别适用于一的两侧。",
       "改变离子迁移率或显著的弱酸解离会使拟合线段弯曲。",
@@ -4803,17 +4802,17 @@
     "title_zh": "法拉第电解定律",
     "doc_summary_zh": "法拉第电解定律：把电极反应归一化为每摩尔沉积物。其化学计量列记录产物生成和电子消耗。电流沿沉积方向为正，按元电荷对这些电子计数。积分的速率与质量为带符号的净变化量。单路径模型忽略副反应与电容充电，并使用总电池电流。法拉第效率是反应电荷与正总电荷之比。",
     "model_assumptions_zh": [
-      "量纲与正性：ModelAssumptions z M I a b 以化学计量电子数 z : ℕ（无量纲，electronNumber_pos : 0 < z）、摩尔质量 M（kg·mol⁻¹ 或 g·mol⁻¹，molarMass_pos : 0 < M）、实测电流 I : ℝ → ℝ（A）和时间端点 a b : ℝ（s）为索引，并含摩尔产物速率与电子速率 productRate electronRate : ℝ → ℝ（mol·s⁻¹）的局部字段、可积性 rate_integrable : IntervalIntegrable productRate volume a b、化学计量隶属 stoich_balance 属于 stoichSubspace (castReal (electrodeColumn z))，以及连接 I t 与 elementaryCharge.value (avogadroConstant.value electronRate t) 的微观电荷平衡 current_balance（C·s⁻¹ = A，使用 Foundations.Units 中 2019 SI 的精确值）。",
+      "量纲与正性：FaradayLawsModel z M I a b 以化学计量电子数 z : ℕ（无量纲，electronNumber_pos : 0 < z）、摩尔质量 M（kg·mol⁻¹ 或 g·mol⁻¹，molarMass_pos : 0 < M）、实测电流 I : ℝ → ℝ（A）和时间端点 a b : ℝ（s）为索引，并含摩尔产物速率与电子速率 productRate electronRate : ℝ → ℝ（mol·s⁻¹）的局部字段、可积性 rate_integrable : IntervalIntegrable productRate volume a b、化学计量隶属 stoich_balance 属于 stoichSubspace (castReal (electrodeColumn z))，以及连接 I t 与 elementaryCharge.value (avogadroConstant.value electronRate t) 的微观电荷平衡 current_balance（C·s⁻¹ = A，使用 Foundations.Units 中 2019 SI 的精确值）。",
       "模型选择：单路径法拉第电解归一化为每 z mol 电子对应 1 mol 沉积物（electrodeColumn z），在 uIcc a b 上整个实测电池电流驱动这一唯一反应（current_eq_faraday_mul_rate、efficiency_singlePathway）。在每次运行内排除平行副反应、双电层电容充电、化学腐蚀/溶解以及非化学计量沉积。在平行模型中，每次运行描述自己的分支。实测总电流是所有分支电流与一个单独电容电流之和。",
-      "有效窗口：在任意有向时间区间 a..b 上精确成立，要求 productRate 可积且法拉第效率为 100%（当 0 < passedCharge I a b 时 faradaicEfficiency = 1）。在 faradayFirstLaw、depositedMass_scales_with_charge、depositedMass_lt_of_charge_lt、equalCharge_mass_cross_mul、series_electron_amount_eq 和 modelAssumptions_bridge 中允许带符号净电荷与沉积质量，而 faradaySecondLaw 与 efficiency_singlePathway 要求 passedCharge 严格为正。导数定律使用连续电流或连续产物速率。积分电荷守恒要求电容电流可积。在总电荷为正时，对于非负的净电容电荷，分支效率之和至多为一，且恰在该电荷消失时等于一。",
-      "失效模式：违反 electronNumber_pos（z = 0）会破坏 faradayFirstLaw、faradaySecondLaw、depositedMass_lt_of_charge_lt 和 modelAssumptions_bridge（在 uIcc a b 上强制 I = 0，而 Lean 中 x / 0 = 0 使 M Q / (0 F) 塌缩为 0）；违反 molarMass_pos（M ≤ 0）会破坏 depositedMass_lt_of_charge_lt 中的严格单调性以及 modelAssumptions_bridge 中的 0 < M / (z * faradayConstant.value)；不可积的 productRate 会破坏 charge_eq_faraday_mul_extent 和 faradayFirstLaw；若平行副电流或电容电流被计入唯一反应的实测电流，则违反 current_balance；零净电荷会从 faradaySecondLaw 中移除 hpos（此时 equalCharge_mass_cross_mul 仍适用）。在 ModelAssumptions 之外，electronRate_eq_stoich 对任意 z : ℕ 仅由化学计量守恒成立，passedCharge_constant 无条件成立，series_charge_eq 要求积分区间上电流相等（EqOn I J (uIcc a b)），passedCharge_add_adjacent 只需 IntervalIntegrable，efficiency_eq_one_iff 对任意实数反应与 0 < total 成立，efficiency_mem_unitInterval 对 0 < total 且 0 ≤ reaction ≤ total 成立（包括 faradaicEfficiency < 1 的多路径电池）。",
-      "先决结构：ModelAssumptions（7 个局部字段，以 z : ℕ、M : ℝ、I : ℝ → ℝ、a b : ℝ 为索引；无父级）。属于 stoichSubspace 固定电子消耗。current_balance 中的微观因子 e · N_A 将其换算为电流。对电流求和积分即得有限族此类运行之间的守恒。"
+      "有效窗口：在任意有向时间区间 a..b 上精确成立，要求 productRate 可积且法拉第效率为 100%（当 0 < passedCharge I a b 时 faradaicEfficiency = 1）。在 faradayFirstLaw、depositedMass_scales_with_charge、depositedMass_lt_of_charge_lt、equalCharge_mass_cross_mul、series_electron_amount_eq 和 FaradayLawsModel_bridge 中允许带符号净电荷与沉积质量，而 faradaySecondLaw 与 efficiency_singlePathway 要求 passedCharge 严格为正。导数定律使用连续电流或连续产物速率。积分电荷守恒要求电容电流可积。在总电荷为正时，对于非负的净电容电荷，分支效率之和至多为一，且恰在该电荷消失时等于一。",
+      "失效模式：违反 electronNumber_pos（z = 0）会破坏 faradayFirstLaw、faradaySecondLaw、depositedMass_lt_of_charge_lt 和 FaradayLawsModel_bridge（在 uIcc a b 上强制 I = 0，而 Lean 中 x / 0 = 0 使 M Q / (0 F) 塌缩为 0）；违反 molarMass_pos（M ≤ 0）会破坏 depositedMass_lt_of_charge_lt 中的严格单调性以及 FaradayLawsModel_bridge 中的 0 < M / (z * faradayConstant.value)；不可积的 productRate 会破坏 charge_eq_faraday_mul_extent 和 faradayFirstLaw；若平行副电流或电容电流被计入唯一反应的实测电流，则违反 current_balance；零净电荷会从 faradaySecondLaw 中移除 hpos（此时 equalCharge_mass_cross_mul 仍适用）。在 FaradayLawsModel 之外，electronRate_eq_stoich 对任意 z : ℕ 仅由化学计量守恒成立，passedCharge_constant 无条件成立，series_charge_eq 要求积分区间上电流相等（EqOn I J (uIcc a b)），passedCharge_add_adjacent 只需 IntervalIntegrable，efficiency_eq_one_iff 对任意实数反应与 0 < total 成立，efficiency_mem_unitInterval 对 0 < total 且 0 ≤ reaction ≤ total 成立（包括 faradaicEfficiency < 1 的多路径电池）。",
+      "先决结构：FaradayLawsModel（7 个局部字段，以 z : ℕ、M : ℝ、I : ℝ → ℝ、a b : ℝ 为索引；无父级）。属于 stoichSubspace 固定电子消耗。current_balance 中的微观因子 e · N_A 将其换算为电流。对电流求和积分即得有限族此类运行之间的守恒。"
     ],
     "caveats_zh": [
       "每个分支运行都是单路径化学计量电解，其整个分支电流驱动一个反应；平行路径仅表示为分支电流的显式有限和加上一个单独的可积电容电流，不含竞争动力学、双电层动力学、化学溶解或非化学计量沉积。",
       "积分反应进度、电荷与质量是有向区间上的带符号积分；法拉第效率要求总电荷为正且符号约定一致，而导数定律与多路径定律要求连续电流或产物速率以及可积的电容电流。",
       "多路径效率之和仅在净电容电荷非负时至多为一，且恰在该净电容电荷消失时等于一；分支效率是记账比值，而非机理选择性。",
-      "量纲桥验证了 M*Q/(z*F) = mass 的 SI 基本量纲一致性，除 ModelAssumptions 之外不添加单位换算或正性。"
+      "量纲桥验证了 M*Q/(z*F) = mass 的 SI 基本量纲一致性，除 FaradayLawsModel 之外不添加单位换算或正性。"
     ],
     "expert_rationale_zh": null
   },
@@ -4853,11 +4852,11 @@
     "title_zh": "蛋白质溶液的渗透维里展开",
     "doc_summary_zh": "稀蛋白质溶液的渗透维里展开——在固定溶剂化学势下，单位体积巨配分函数对数的连通对贡献是 Mayer 函数的积分，无序对带因子 1/2。其活度导数在该项中计出两个粒子。在溶剂化学势与粒子数之间消去活度，会使簇积分的符号反转。下文压力与密度的尾项是活度平方的小 o。",
     "model_assumptions_zh": [
-      "前提结构：ModelAssumptions（扩展 PositiveTemperature；继承 2 个字段 T [K]、T_pos : 0 < T，以及 20 个局部字段：溶质摩尔质量 M [kg·mol⁻¹，mass_pos]、溶剂偏摩尔体积 v [m³·mol⁻¹，volume_pos]、无量纲径向对权重 weight : ℝ → ℝ 且 integrable : IntegrableOn (shellDeficit weight) (Ioi 0)，以浓度指标化的函数 activity [m⁻³]、mu [J·mol⁻¹]、pressure [Pa]、pressureTail、countTail [m³]，以及以活度指标化的簇余项 tail [m⁻³，按 tail (activity c) 求值]，满足八条稀极限假设 activity_zero、pressureTail_zero、countTail_zero、tail_value、tail_deriv、solvent_balance、solvent_cluster 和 𝓝[>] 0 上的 particle_count；物理常数 boltzmannConstant.value、avogadroConstant.value 和 gasConstant.value 来自 Chemlib.Foundations.Units（给出以每粒子 m³ 计的第二维里系数 secondVirial，以及质量浓度 c 取 kg·m⁻³ 时以 mol·m³·kg⁻² 计的质量维里系数 massVirial）。",
+      "前提结构：OsmoticVirialEquationModel（扩展 PositiveTemperature；继承 2 个字段 T [K]、T_pos : 0 < T，以及 20 个局部字段：溶质摩尔质量 M [kg·mol⁻¹，mass_pos]、溶剂偏摩尔体积 v [m³·mol⁻¹，volume_pos]、无量纲径向对权重 weight : ℝ → ℝ 且 integrable : IntegrableOn (shellDeficit weight) (Ioi 0)，以浓度指标化的函数 activity [m⁻³]、mu [J·mol⁻¹]、pressure [Pa]、pressureTail、countTail [m³]，以及以活度指标化的簇余项 tail [m⁻³，按 tail (activity c) 求值]，满足八条稀极限假设 activity_zero、pressureTail_zero、countTail_zero、tail_value、tail_deriv、solvent_balance、solvent_cluster 和 𝓝[>] 0 上的 particle_count；物理常数 boltzmannConstant.value、avogadroConstant.value 和 gasConstant.value 来自 Chemlib.Foundations.Units（给出以每粒子 m³ 计的第二维里系数 secondVirial，以及质量浓度 c 取 kg·m⁻³ 时以 mol·m³·kg⁻² 计的质量维里系数 massVirial）。",
       "物理理想化：编码固定溶剂化学势下的 McMillan–Mayer 巨正则簇展开，至连通对相互作用（logGrand、pairCluster、secondVirial），针对不可压缩、偏摩尔体积 v 恒定的溶剂中未聚集的中性溶质，具有球对称可积的对亏格（shellDeficit、integrable）和 o(activity^2) 的高阶簇尾项；另行形式化理想的单价 Donnan 平衡（donnan_ion_excess、donnan_mass_coefficient），假定离子活度系数为 1 且储库盐摩尔浓度 s 为正。",
-      "适用范围：在稀极限 c → 0⁺（𝓝[>] 0，其中无量纲维里修正 |M massVirial M weight c| ≪ 1）下渐近成立，给出 osmoticPressure_from_solvent、osmoticPressure_expansion、reducedPressure_slope、reducedPressure_dilute 和 modelAssumptions_bridge，以及在吸引 m.weight < repulsion m.weight 下的 repulsive_pressure_excess 和排斥 m.weight < attraction m.weight 下的 attractive_pressure_deficit；对于截断的二次渗透压，A = massVirial M weight < 0，正渗透刚度 0 < deriv P c 成立当且仅当 c < (1 / M) / (-(2 A))（无量纲 -2 M A c < 1，在 quadratic_osmotic_stability 中证明，并不定位完整溶液的相变）。",
-      "失效情形：去掉 T_pos、mass_pos 或 volume_pos 会移除 osmoticPressure_from_solvent、reducedPressure_slope、reducedPressure_dilute、repulsive_pressure_excess、attractive_pressure_deficit、quadratic_osmotic_stability 和 modelAssumptions_bridge 的假设（例如 T ≤ 0 使压力过量与刚度符号反转或归零，而 v = 0 使 osmoticPressure_from_solvent 中无法消去 m.v）；违反 integrable（如未屏蔽的 1/r 势）会破坏 secondVirial_split、secondVirial_pos_iff、secondVirial_neg_iff、theta_iff 和 modelAssumptions_bridge；违反 o(activity^2) 尾项或活度极限会破坏 osmoticPressure_expansion 和 reducedPressure_slope；取 s ≤ 0 或 M ≤ 0 会破坏 donnan_mass_coefficient（在 s = 0 处全化极限表达式 0 与 z ≠ 0 时发散的 O(1/c) 过量不一致）。",
-      "与适用范围无关的结论：secondVirial_of_meanForce 对任意有限状态空间、0 < β 和任意径向能量 E 成立，无需可积性或 ModelAssumptions；secondVirial_split、secondVirial_pos_iff、secondVirial_neg_iff 和 theta_iff 仅需 IntegrableOn (shellDeficit g) (Ioi 0)；hardSphere_secondVirial 仅需 0 ≤ d；donnan_ion_excess 与 donnan_mass_coefficient 不依赖于 ModelAssumptions；quadratic_osmotic_stability 对所有 c ≥ 0 成立，仅用 m.mass_pos 和 m.T_pos（尽管 ModelAssumptions 打包了稀极限字段）。"
+      "适用范围：在稀极限 c → 0⁺（𝓝[>] 0，其中无量纲维里修正 |M massVirial M weight c| ≪ 1）下渐近成立，给出 osmoticPressure_from_solvent、osmoticPressure_expansion、reducedPressure_slope、reducedPressure_dilute 和 OsmoticVirialEquationModel_bridge，以及在吸引 m.weight < repulsion m.weight 下的 repulsive_pressure_excess 和排斥 m.weight < attraction m.weight 下的 attractive_pressure_deficit；对于截断的二次渗透压，A = massVirial M weight < 0，正渗透刚度 0 < deriv P c 成立当且仅当 c < (1 / M) / (-(2 A))（无量纲 -2 M A c < 1，在 quadratic_osmotic_stability 中证明，并不定位完整溶液的相变）。",
+      "失效情形：去掉 T_pos、mass_pos 或 volume_pos 会移除 osmoticPressure_from_solvent、reducedPressure_slope、reducedPressure_dilute、repulsive_pressure_excess、attractive_pressure_deficit、quadratic_osmotic_stability 和 OsmoticVirialEquationModel_bridge 的假设（例如 T ≤ 0 使压力过量与刚度符号反转或归零，而 v = 0 使 osmoticPressure_from_solvent 中无法消去 m.v）；违反 integrable（如未屏蔽的 1/r 势）会破坏 secondVirial_split、secondVirial_pos_iff、secondVirial_neg_iff、theta_iff 和 OsmoticVirialEquationModel_bridge；违反 o(activity^2) 尾项或活度极限会破坏 osmoticPressure_expansion 和 reducedPressure_slope；取 s ≤ 0 或 M ≤ 0 会破坏 donnan_mass_coefficient（在 s = 0 处全化极限表达式 0 与 z ≠ 0 时发散的 O(1/c) 过量不一致）。",
+      "与适用范围无关的结论：secondVirial_of_meanForce 对任意有限状态空间、0 < β 和任意径向能量 E 成立，无需可积性或 OsmoticVirialEquationModel；secondVirial_split、secondVirial_pos_iff、secondVirial_neg_iff 和 theta_iff 仅需 IntegrableOn (shellDeficit g) (Ioi 0)；hardSphere_secondVirial 仅需 0 ≤ d；donnan_ion_excess 与 donnan_mass_coefficient 不依赖于 OsmoticVirialEquationModel；quadratic_osmotic_stability 对所有 c ≥ 0 成立，仅用 m.mass_pos 和 m.T_pos（尽管 OsmoticVirialEquationModel 打包了稀极限字段）。"
     ],
     "caveats_zh": [
       "展开是稀极限：压力与密度尾项是活度平方的小 o，因此未表示更高阶维里项。",
@@ -4964,7 +4963,7 @@
     "title_zh": "辐射剂量量与屏蔽估计",
     "doc_summary_zh": "辐射剂量量与屏蔽估计——质量坐标参数化沉积能量。辐射权重在组织内施加，随后归一化的组织权重给出有效剂量。",
     "model_assumptions_zh": [
-      "前提结构：ModelAssumptions 结合 SphereBalance 与 HomogeneousRemoval，以及源强度、转换、两个半径、屏蔽厚度、散射份额与持续时间。DoseWeightingAssumptions 另固定沉积、质量与两组权重。其均匀沉积模型要求正质量与归一化组织权重。半值层与十分之一值层适用于具有正去除系数的主束。它们不必以相同因子衰减散射剂量。",
+      "前提结构：RadiationDoseModel 结合 SphereBalance 与 HomogeneousRemoval，以及源强度、转换、两个半径、屏蔽厚度、散射份额与持续时间。DoseWeightingAssumptions 另固定沉积、质量与两组权重。其均匀沉积模型要求正质量与归一化组织权重。半值层与十分之一值层适用于具有正去除系数的主束。它们不必以相同因子衰减散射剂量。",
       "物理理想化：各向同性点源照射均匀平板。散射相对于所选厚度处的透射主束指定。",
       "有效范围：两个半径均为正。去除、路径长度、散射与暴露时间非负，整个暴露期间几何固定。",
       "失效模式：在原点处平方反比律奇异。空间变化的衰减或随时间变化的输出需要不同的暴露积分。",
@@ -4977,7 +4976,7 @@
     "title_zh": "放化回收率、载体与比活度",
     "doc_summary_zh": "放化回收率、载体与比活度：经校准的计数率测量在测定时刻回收的活度分数。参考时刻与测定时刻相隔单母体指数衰变。在同一时刻，放射性质量与非放射性载体质量相加，而只有放射性原子贡献活度。混合是均匀的，化学回收对同位素不加区分。所有比活度均按单位质量计。",
     "model_assumptions_zh": [
-      "前提结构：ModelAssumptions 指定放射性质量与载体质量、摩尔质量、Avogadro 常数、衰变率、测定延迟、回收率与探测效率。IsotopeDilutionAssumptions 另加测得的半衰期与等分试样分数。",
+      "前提结构：RadiochemicalYieldModel 指定放射性质量与载体质量、摩尔质量、Avogadro 常数、衰变率、测定延迟、回收率与探测效率。IsotopeDilutionAssumptions 另加测得的半衰期与等分试样分数。",
       "物理理想化：初始活度仅来自放射性质量。探测器对单母体衰变后的回收活度线性响应。均匀等分试样的质量与校正后的活度对应混合时刻。",
       "有效范围：正的放射性质量与效率给出非零校准。回收率可以为零，载体质量也可以为零。稀释反演要求正的载体质量与半衰期，且回收率与等分试样分数均在 (0, 1] 内。",
       "失效模式：效率为零会丢失回收信号。子体活度或同位素选择性回收会使计数模型失效。回收率为零会妨碍由延迟计数推断初始质量。",
@@ -4996,7 +4995,7 @@
       "模型选择：正氧化态/还原态活度比下的理想可逆 Nernst 指示剂平衡，使用围绕比值 1 的建模经验视觉变色带 [1/10, 10]。理想活度把归一化氧化态活度等同于氧化态分数。",
       "有效窗口：对数电位定律在每个正活度比处成立。两个颜色阈值对应分数 1/11 和 10/11。斜率在形式电位处取峰，此时氧化态分数为二分之一。",
       "失效模式：当正活度比位于 [1/10, 10] 之外时，potential_in_band_iff 把指示剂电位置于变色带之外，而 potential_eq_log_ratio（以及单位比值处的 potential_at_equal_activities）仍然成立。不相等的活度系数可使活度分数与摩尔分数分离。",
-      "前提结构：ModelAssumptions 有一个局部字段 formalPotential，以及来自 ThermalState 和 FaradayConstant 的六个内置字段。平衡推导另行假定电化学平衡以及形式电对的 Gibbs 能。"
+      "前提结构：RedoxIndicatorTransitionModel 有一个局部字段 formalPotential，以及来自 ThermalState 和 FaradayConstant 的六个内置字段。平衡推导另行假定电化学平衡以及形式电对的 Gibbs 能。"
     ],
     "caveats_zh": [
       "电位与氧化态分数推导假定固定温度、介质以及由电对标准 Gibbs 能确定的形式电位下的理想可逆两态 Ox + n e <-> Red 指示剂；排除不相等的活度系数、中间体、动力学滞后与指示剂消耗。",
@@ -5083,7 +5082,7 @@
     "title_zh": "一阶催化剂失活与在线时间",
     "doc_summary_zh": "在流催化剂失活——时间从新鲜、单位活度开始。每一时刻充分混合的反应器处于准稳态物料平衡。在单独收率计算中反应物浓度保持固定，因此活度乘以新鲜一级生成速率。温度补偿在改变本征反应速率时保持失活常数不变。",
     "model_assumptions_zh": [
-      "ModelAssumptions 将初始活度设为 1，其前向导数为 −k 乘以活度。",
+      "DeactivationModel 将初始活度设为 1，其前向导数为 −k 乘以活度。",
       "恒定的分数损失速率描述没有再生的等价活性位。",
       "k 为正时无量纲暴露量 kt 从零向上取值。微分定律本身对 k 不施加符号限制。",
       "再生可恢复活度，多个位点群体可给出不同的衰减速率。",
@@ -5133,7 +5132,7 @@
     "title_zh": "价层电子对互斥：位阻数分类与孤对电子排序",
     "doc_summary_zh": "价层电子对互斥：Gillespie 与 Hargittai, The VSEPR Model of Molecular Geometry (1991)，第 2 章。电子域由单位球面上的不同方向表示。Coulomb 能量使用弦距。二、三、四位点的比较遍历整个球面。五位点时竞争者具有两个极点和一条赤道带；六位点时它们具有对跖对。离散 VSEPR 规则在每个理想母体几何内对位点占据排序。它按字典序处理 90 度接触。仅接触强度的排序并不能确定权衡…",
     "model_assumptions_zh": [
-      "ModelAssumptions bond lone 要求 bond_pos 和 bond_lt_lone。单独的谓词 Admissible 要求单位方向互不相同。",
+      "VSEPRGeometryModel bond lone 要求 bond_pos 和 bond_lt_lone。单独的谓词 Admissible 要求单位方向互不相同。",
       "对排斥与弦距成反比。在理想母体几何内，占据规则按字典序对直角接触排序。",
       "母体表覆盖位阻数二到六。AX3E 键角比较假定存在无量纲高度 0 ≤ z < 1 的局部能量极小值，且 lone / bond > 1。",
       "π 成键可以改变域间相互作用。五位点和六位点的比较分别排除赤道带族和对跖族之外的畸变。",
@@ -5663,7 +5662,7 @@
     "title_zh": "矿物溶解的过渡态理论",
     "doc_summary_zh": "矿物溶解的过渡态理论：对均匀表面上的单一可逆基元步骤 M(s) ⇌ M(aq)，纯固相活度为一，水相活度为反应商 Q。通量按单位表面积计。正向和逆向步骤共享同一鞍点。反应 Gibbs 能为 ΔGᵣ = RT log(Q/K)，溶解亲和势为 A = −ΔGᵣ。净通量为正时消耗固体。在亲和势响应中，u = RT 是摩尔热能。温度导数指明保持哪个量固定。",
     "model_assumptions_zh": [
-      "ModelAssumptions 要求正的正、逆速率常数以及正的 K，且 kf = kr K。",
+      "MineralDissolutionModel 要求正的正、逆速率常数以及正的 K，且 kf = kr K。",
       "单一可逆表面反应在均匀位点上消耗活度为一的固体。",
       "对正的 Q/K，一区分不饱和与过饱和。只有局部线性近似才需要小的 |A/(RT)|。",
       "输运限制或反应面积变化会掩盖本征通量响应。",
@@ -5761,8 +5760,7 @@
     "caveats_zh": [
       "在两个热源处热量均以流入工质为正号，第一定律把循环热量等同于输出的功。",
       "第二定律以热源熵变上的 Clausius 不等式进入，因此不假定任何物质本构律。",
-      "界针对高温热源热量为正的循环运行。",
-      "迁移后的陈述类型以 Chemlib.Thermodynamics.FirstLawCycle.ModelAssumptions -> Chemlib.Thermodynamics.FirstLawCycle.CyclicProcessLaw 替换已退役的 chemlib@v0.32.0 名称。每个被替换的结构均为逐字段重命名，且 FormalChemTest/MigrationV100Transport.lean 在两个端点证明锁定的声明类型：scripts/replay_transport.py 在两个固定提交处验证，传输左侧与迁移前声明类型的 AST 逐字节相同，右侧等于迁移后类型，仅使用 propext、Classical.choice 与 Quot.sound，且从证明项到迁移后结论不存在路径。上述声明的下游使用方必须采用新的拼写。"
+      "界针对高温热源热量为正的循环运行。"
     ],
     "expert_rationale_zh": null
   },
@@ -5952,7 +5950,7 @@
     "title_zh": "干沉降速度与污染物去除",
     "doc_summary_zh": "干沉降速度与污染物去除——参考 Seinfeld 与 Pandis, Atmospheric Chemistry and Physics, 3rd ed. (2016), 第19章。向下通量为正。具有零补偿浓度的单一表面通过三个稳态阻力吸收稀释污染物。对每一大气层积分一维稳态扩散方程，得其阻力为扩散系数倒数之积分。湍流扩散系数与分子扩散系数可随高度变化，且在界面处不必匹配。",
     "model_assumptions_zh": [
-      "FluxBalance 令三个阻力通量相等。DiffusiveLayer 对端点排序，并要求连续浓度、连续正扩散系数与 Fick 梯度。ModelAssumptions 另加正高度与阻力、非负光解、连续本体浓度、通量平衡与柱预算。",
+      "FluxBalance 令三个阻力通量相等。DiffusiveLayer 对端点排序，并要求连续浓度、连续正扩散系数与 Fick 梯度。DepositionVelocityModel 另加正高度与阻力、非负光解、连续本体浓度、通量平衡与柱预算。",
       "充分混合的柱向串联的三个稳态输运与吸收步骤供给。",
       "对于正向时间 t，无量纲暴露量 Jt 与 vt/H 非负，其中 v 为沉降速度。两者都不必很小。",
       "界面处的储存可使流入与流出通量不同。",
@@ -6095,8 +6093,7 @@
     "caveats_zh": [
       "仅考虑各向同性介质中电跃迁偶极与磁跃迁偶极之间的干涉，磁矩以电偶极单位表示。",
       "平均吸收仅保留电偶极强度，因此磁偶极强度按二阶小量处理。",
-      "实测不对称因子的界仅使用非负的偏振吸收。",
-      "迁移后的陈述类型以 Chemlib.SpectroscopyAndPhotochemistry.EinsteinCoefficients.ModelAssumptions -> Chemlib.SpectroscopyAndPhotochemistry.EinsteinCoefficients.EinsteinCoefficientSystem 替换已退役的 chemlib@v0.32.0 名称。每个被替换的结构均为逐字段重命名，且 FormalChemTest/MigrationV100Transport.lean 在两个端点证明锁定的声明类型：scripts/replay_transport.py 在两个固定提交处验证，传输左侧与迁移前声明类型的 AST 逐字节相同，右侧等于迁移后类型，仅使用 propext、Classical.choice 与 Quot.sound，且从证明项到迁移后结论不存在路径。上述声明的下游使用方必须采用新的拼写。"
+      "实测不对称因子的界仅使用非负的偏振吸收。"
     ],
     "expert_rationale_zh": null
   },
@@ -6114,8 +6111,7 @@
     "caveats_zh": [
       "半径为 R 的硬球胶体粒子，理想耗尽剂的中心被排除在厚度为 sigma 的壳层之外，因此只有间距 r 不小于 2R 时才具有物理意义。",
       "在恒压条件下，自由能变化等于负的渗透压乘以重叠体积，忽略耗尽剂之间的相互作用以及聚合物的柔性。",
-      "势阱深度的相关结论假定压力通过理想气体定律与耗尽剂数密度相联系。",
-      "迁移后的陈述类型以 Chemlib.PolymerAndSoftMatter.OsmoticVirial.ModelAssumptions -> Chemlib.PolymerAndSoftMatter.OsmoticVirial.OsmoticVirialModel, Chemlib.PolymerAndSoftMatter.StokesEinstein.ModelAssumptions -> Chemlib.PolymerAndSoftMatter.StokesEinstein.StokesEinsteinModel 替换已退役的 chemlib@v0.32.0 名称。每个被替换的结构均为逐字段重命名，且 FormalChemTest/MigrationV100Transport.lean 在两个端点证明锁定的声明类型：scripts/replay_transport.py 在两个固定提交处验证，传输左侧与迁移前声明类型的 AST 逐字节相同，右侧等于迁移后类型，仅使用 propext、Classical.choice 与 Quot.sound，且从证明项到迁移后结论不存在路径。上述声明的下游使用方必须采用新的拼写。"
+      "势阱深度的相关结论假定压力通过理想气体定律与耗尽剂数密度相联系。"
     ],
     "expert_rationale_zh": null
   },
@@ -6196,7 +6192,7 @@
     "title_zh": "Campbell 速率控制度与微观动力学灵敏度求和",
     "doc_summary_zh": "Campbell 速率控制度——独立动力学坐标为各步骤的正向常数。在固定平衡比下，逆向常数为正向常数除以该比值。因此对数坐标中的单位位移使正、逆速率常数改变相同的因子。下文所有对数灵敏度结论都针对正转化数、远离平衡的情形。",
     "model_assumptions_zh": [
-      "前提结构：ModelAssumptions 指定可逆表面步骤链、正的正向常数与平衡比、参考权重、约化活度以及共同的正转化数。",
+      "前提结构：SurfaceCatalysisModel 指定可逆表面步骤链、正的正向常数与平衡比、参考权重、约化活度以及共同的正转化数。",
       "物理理想化：每条边对位点布居遵循一级质量作用。势垒位移期间固定比值同时耦合两个速率常数。",
       "适用范围：正转化数选出对数控制的正向支。零通量判据在平衡处对正端点布居也适用。",
       "失效情形：在平衡处转化数的对数无定义。单个慢步骤是单独的极限。吸附示例需要准平衡吸附，并按其速率定律指定的表面反应或直接气相碰撞。",
@@ -6243,7 +6239,7 @@
     "title_zh": "绝热能量平衡与稳态多重性",
     "doc_summary_zh": "绝热一级 CSTR——Fogler，Elements of Chemical Reaction Engineering，第 5 版，第 12 章。流量和带符号的化学计量系数，均按完全转化时每摩尔被消耗的入口限制反应物归一化。理想釜式反应器具有恒定密度、恒定的各组分热容、零反应热容变化，且无轴功和热传递。稳定性指的是正热惯性下标量热平衡的斜率判据。",
     "model_assumptions_zh": [
-      "前提结构：ModelAssumptions 给出入口状态、动力学和热响应。",
+      "前提结构：AdiabaticReactorModel 给出入口状态、动力学和热响应。",
       "物理理想化：绝热的、充分混合的釜，各组分热容恒定。",
       "适用范围：停留时间与热惯性为正，转化过程放热。",
       "失效情形：标量瞬态不包含独立的浓度动力学。",
@@ -6251,7 +6247,7 @@
     ],
     "caveats_zh": [
       "密度恒定、热容恒定，无轴功和热传递；简化的平衡行还进一步令反应热容变化 ΔCp 为零。",
-      "稳定性是正热惯性下的标量斜率判据；该模型将各前提打包在 ModelAssumptions 中并附带公开见证，另外增加 perturbation_dynamics 处理线性化动力学。"
+      "稳定性是正热惯性下的标量斜率判据；该模型将各前提打包在 AdiabaticReactorModel 中并附带公开见证，另外增加 perturbation_dynamics 处理线性化动力学。"
     ],
     "expert_rationale_zh": null
   },
@@ -6278,16 +6274,15 @@
     "title_zh": "Joule-Thomson 膨胀与反转曲线",
     "doc_summary_zh": "固定组成下的 Joule–Thomson 节流——在单相 Gibbs 图中坐标为（温度，压力）。动能与势能变化可忽略的稳态绝热节流选择一条焓等值线。斜率公式适用于等压热容非零的正则分支。维里计算采用截断的摩尔体积作为状态方程。",
     "model_assumptions_zh": [
-      "前提结构：ModelAssumptions (G : Field) (θ : ℝ → ℝ) (lo hi H₀ : ℝ) : Prop（无父类；5 个局部字段：端点连续性 continuous : ContinuousOn θ (Icc lo hi)、恒定焓 enthalpy_eq : ∀ p ∈ Icc lo hi, gibbsEnthalpy G (θ p, p) = H₀、内部光滑性 smooth : ∀ p ∈ Ioo lo hi, ContDiffAt ℝ 2 G (θ p, p)、内部可微性 temperature_diff : ∀ p ∈ Ioo lo hi, DifferentiableAt ℝ θ p，以及内部等压热容非零 capacity_ne : ∀ p ∈ Ioo lo hi, heatCapacity G (θ p, p) ≠ 0；State = ℝ × ℝ 表示以 (K, Pa) 计的 (T, p)，G 与 gibbsEnthalpy 以 J 或 J·mol⁻¹ 计，heatCapacity 以 J·K⁻¹ 或 J·mol⁻¹·K⁻¹ 计，系数以 K·Pa⁻¹ 计）。",
-      "物理理想化：将单相、固定组成流体在动能与势能变化可忽略时的稳态绝热节流，建模为 (T, p) Gibbs 坐标中的正则等焓线 T = θ(p)（isenthalpic_slope、ModelAssumptions），利用 G 的 C² 光滑性调用 Maxwell 对称性（entropy_pressure_partial、enthalpy_pressure_partial）；具体流体的定理假定局域理想气体（idealGas_responses、idealGas_throttling）、截断第二维里（virial_responses、virial_vanDerWaals_inversion）或单支 van der Waals（vanDerWaals_inversion）状态方程，不含两相节流与相界。",
+      "前提结构：JouleThomsonModel (G : Field) (θ : ℝ → ℝ) (lo hi H₀ : ℝ) : Prop（无父类；5 个局部字段：端点连续性 continuous : ContinuousOn θ (Icc lo hi)、恒定焓 enthalpy_eq : ∀ p ∈ Icc lo hi, gibbsEnthalpy G (θ p, p) = H₀、内部光滑性 smooth : ∀ p ∈ Ioo lo hi, ContDiffAt ℝ 2 G (θ p, p)、内部可微性 temperature_diff : ∀ p ∈ Ioo lo hi, DifferentiableAt ℝ θ p，以及内部等压热容非零 capacity_ne : ∀ p ∈ Ioo lo hi, heatCapacity G (θ p, p) ≠ 0；State = ℝ × ℝ 表示以 (K, Pa) 计的 (T, p)，G 与 gibbsEnthalpy 以 J 或 J·mol⁻¹ 计，heatCapacity 以 J·K⁻¹ 或 J·mol⁻¹·K⁻¹ 计，系数以 K·Pa⁻¹ 计）。",
+      "物理理想化：将单相、固定组成流体在动能与势能变化可忽略时的稳态绝热节流，建模为 (T, p) Gibbs 坐标中的正则等焓线 T = θ(p)（isenthalpic_slope、JouleThomsonModel），利用 G 的 C² 光滑性调用 Maxwell 对称性（entropy_pressure_partial、enthalpy_pressure_partial）；具体流体的定理假定局域理想气体（idealGas_responses、idealGas_throttling）、截断第二维里（virial_responses、virial_vanDerWaals_inversion）或单支 van der Waals（vanDerWaals_inversion）状态方程，不含两相节流与相界。",
       "适用范围：适用于任意正则单相压力区间 [lo, hi]，且 heatCapacity ≠ 0；当 lo < hi 且 (lo, hi) 上 coefficient 为正时，降压严格降温（pressureDrop_cools）；当 lo < hi 且 (lo, hi) 上 coefficient 为负时，降压严格升温（pressureDrop_heats，而在 lo = hi 时开区间符号假设空洞成立且 θ lo = θ hi）；对 van der Waals 流体（Chemlib.Thermodynamics.VanDerWaals.VanDerWaalsParameters a b R），在物理支 b < V（无量纲 b / V ∈ (0, 1)）上，inversionPressure 在 V = 3 b、p = a / (3 b^2) 处取唯一极大值（inversionPressure_maximum）；若给定临界点证明 hc : Chemlib.Thermodynamics.VanDerWaals.IsCritical a b R Tc Vc，则达到 9 p_c 与 T = 3 T_c（inversionPeak_critical_ratios），而 inversionTemperature 严格低于其稀薄上限 2 a / (R b) = 2 * T_B（inversionTemperature_lt_dilute_limit、inversionTemperature_dilute_limit、virial_boyle_iff、virial_vanDerWaals_inversion）。",
       "失效情形：违反 capacity_ne（heatCapacity G z = 0）会因除以零的全化使 coefficient G z 坍缩为 0，于是 isenthalpic_slope、inversion_iff（当 z.1 * ∂V/∂T ≠ V 时失败）、virial_responses、virial_vanDerWaals_inversion、inversion_iff_pressure_partials、vanDerWaals_inversion、pressureDrop_cools 和 pressureDrop_heats 不再适用；在相变或临界奇点处失去 ContDiffAt ℝ 2 G 会使 entropy_pressure_partial、enthalpy_pressure_partial 和 isenthalpic_slope 失效；破坏 continuous、enthalpy_eq 或 temperature_diff 会移除 pressureDrop_cools、pressureDrop_heats 和 idealGas_throttling；违反 b < V 或 Chemlib.Thermodynamics.VanDerWaals.VanDerWaalsParameters 会破坏 vanDerWaals_inversion、inversionPressure_maximum、inversionPeak_critical_ratios 和 inversionTemperature_lt_dilute_limit。",
-      "与适用范围无关的结论：entropy_pressure_partial 与 enthalpy_pressure_partial 仅需局部 ContDiffAt ℝ 2 G z（而 gibbsChart_enthalpy_response 仅需 ContDiffAt ℝ 2 U x 与 ChartAt (tp U) q x）；inversion_iff 仅需 heatCapacity G z ≠ 0；isenthalpic_slope、idealGas_responses、idealGas_thermal_expansion、virial_responses、virial_vanDerWaals_inversion、inversion_iff_pressure_partials 和 vanDerWaals_inversion 是逐点结果，不依赖于区间记录 ModelAssumptions；此外 virial_boyle_iff 仅需 b ≠ 0、R ≠ 0、t ≠ 0，inversionTemperature_dilute_limit 对所有实数 a、b、R 无条件成立。"
+      "与适用范围无关的结论：entropy_pressure_partial 与 enthalpy_pressure_partial 仅需局部 ContDiffAt ℝ 2 G z（而 gibbsChart_enthalpy_response 仅需 ContDiffAt ℝ 2 U x 与 ChartAt (tp U) q x）；inversion_iff 仅需 heatCapacity G z ≠ 0；isenthalpic_slope、idealGas_responses、idealGas_thermal_expansion、virial_responses、virial_vanDerWaals_inversion、inversion_iff_pressure_partials 和 vanDerWaals_inversion 是逐点结果，不依赖于区间记录 JouleThomsonModel；此外 virial_boyle_iff 仅需 b ≠ 0、R ≠ 0、t ≠ 0，inversionTemperature_dilute_limit 对所有实数 a、b、R 无条件成立。"
     ],
     "caveats_zh": [
       "单相、固定组成流体的稳态绝热节流，动能与势能变化可忽略，位于正则 C^2 等焓线上且等压热容非零。",
-      "不含两相节流；具体流体结果使用截断第二维里或单支 van der Waals 状态方程。",
-      "迁移后的陈述类型以 Chemlib.Thermodynamics.VanDerWaals.ModelAssumptions -> Chemlib.Thermodynamics.VanDerWaals.VanDerWaalsParameters, Chemlib.Thermodynamics.EquationOfStateQuantity -> Chemlib.Thermodynamics.EquationOfStateClass 替换已退役的 chemlib@v0.32.0 名称。每个被替换的结构均为逐字段重命名，且 FormalChemTest/MigrationV100Transport.lean 在两个端点证明锁定的声明类型：scripts/replay_transport.py 在两个固定提交处验证，传输左侧与迁移前声明类型的 AST 逐字节相同，右侧等于迁移后类型，仅使用 propext、Classical.choice 与 Quot.sound，且从证明项到迁移后结论不存在路径。上述声明的下游使用方必须采用新的拼写。"
+      "不含两相节流；具体流体结果使用截断第二维里或单支 van der Waals 状态方程。"
     ],
     "expert_rationale_zh": null
   },
@@ -6298,8 +6293,8 @@
       "量纲与正性：继承 R（J·mol⁻¹·K⁻¹，R_pos : 0 < R）和 T（K，T_pos : 0 < T）；表面张力 γ（J·m⁻²，γ_pos）、水的摩尔质量 M（kg·mol⁻¹，M_pos）、水的密度 ρ（kg·m⁻³，ρ_pos）、van 't Hoff 因子 i（无量纲，i_pos）、溶质摩尔数 n（mol，n_pos）、液滴半径 r（m，r_pos）、压力跃变 dp（Pa）、waterMoles（mol），以及无量纲的 kelvinFactor、waterActivity、saturationRatio。五个本构命题（stationary、water_content、kelvin_law、dilute_raoult、equilibrium）将这些量联系起来。",
       "模型选择：液滴是仅由水的体积构成的球体（water_content），处于 Young–Laplace 力学平衡（stationary），γ 与 ρ 恒定，并结合指数形式的 Kelvin 定律（kelvin_law）与稀溶液的指数 Raoult 活度 exp(-(i * n / waterMoles))（dilute_raoult、equilibrium）。生长动力学（growthRate）采用恒定的正动力学前因子 G（m·s⁻¹）。",
       "适用窗口：溶质摩尔比 i * n / waterMoles ≪ 1（raoultLog_firstOrder）为稀溶液，且过饱和度小，|log S| ≪ 1（excessSaturation_firstOrder）；液滴活化由环境对数过饱和度相对于 criticalSupersaturation A B 控制，据此区分亚临界平衡（subcriticalEquilibria，0 < ambient < s_c）与超临界生长（supercriticalGrowth，ambient > s_c）。",
-      "失效情形：违反 dilute_raoult、water_content 或 stationary（例如浓溶液或表面张力可变）会使 kohlerCurve 失效；取 ambient ≤ criticalSupersaturation A B 会破坏 supercriticalGap 与 supercriticalGrowth。对任意正的 A 和 B，与 ModelAssumptions 无关，Köhler 曲线的解析性质（logSupersaturation_deriv、stationary_iff、strictBranches、criticalValue、strictGlobalMaximum、soluteScaling、dryRadiusScaling）以及 raoultLog_firstOrder 仍然成立。",
-      "前提结构：ModelAssumptions（22 个局部字段；扩展 ThermalState）。"
+      "失效情形：违反 dilute_raoult、water_content 或 stationary（例如浓溶液或表面张力可变）会使 kohlerCurve 失效；取 ambient ≤ criticalSupersaturation A B 会破坏 supercriticalGap 与 supercriticalGrowth。对任意正的 A 和 B，与 KohlerActivationModel 无关，Köhler 曲线的解析性质（logSupersaturation_deriv、stationary_iff、strictBranches、criticalValue、strictGlobalMaximum、soluteScaling、dryRadiusScaling）以及 raoultLog_firstOrder 仍然成立。",
+      "前提结构：KohlerActivationModel（22 个局部字段；扩展 ThermalState）。"
     ],
     "caveats_zh": [
       "稀的球形溶液滴，水充满体积，水活度的对数等于负的有效溶质与水摩尔比。",
@@ -6390,8 +6385,7 @@
     "model_assumptions_zh": [],
     "caveats_zh": [
       "摩尔密度位力级数，在 b 乘以 rho 小于一的收敛域内成立，硬核直径取分子半径的两倍。",
-      "微观 Mayer 积分是数密度系数，用于摩尔单位时需要换算单位；仅分析了截断阶数，方阱定律使用 beta = 1/(k T)。",
-      "迁移后的陈述类型以 Chemlib.Thermodynamics.VanDerWaals.ModelAssumptions -> Chemlib.Thermodynamics.VanDerWaals.VanDerWaalsParameters, Chemlib.Thermodynamics.EquationOfStateQuantity -> Chemlib.Thermodynamics.EquationOfStateClass 替换已退役的 chemlib@v0.32.0 名称。每个被替换的结构均为逐字段重命名，且 FormalChemTest/MigrationV100Transport.lean 在两个端点证明锁定的声明类型：scripts/replay_transport.py 在两个固定提交处验证，传输左侧与迁移前声明类型的 AST 逐字节相同，右侧等于迁移后类型，仅使用 propext、Classical.choice 与 Quot.sound，且从证明项到迁移后结论不存在路径。上述声明的下游使用方必须采用新的拼写。"
+      "微观 Mayer 积分是数密度系数，用于摩尔单位时需要换算单位；仅分析了截断阶数，方阱定律使用 beta = 1/(k T)。"
     ],
     "expert_rationale_zh": null
   },
@@ -6459,8 +6453,7 @@
     "caveats_zh": [
       "均匀展宽的二能级介质，受激截面与 B21 成正比。",
       "近轴准直光束，增益系数沿传播轴恒定。",
-      "阈值假定为反射率固定且存在内部损耗的双镜腔，增益饱和另行处理。",
-      "在 chemlib v0.33.1 重命名中，本地结构字段类型由 Chemlib.SpectroscopyAndPhotochemistry.EinsteinCoefficients.ModelAssumptions -> Chemlib.SpectroscopyAndPhotochemistry.EinsteinCoefficients.EinsteinCoefficientSystem 重命名；该结构逐字段完全相同，且没有任何声明指纹发生变化，因此无需传输条目。构造该结构的下游使用方必须采用新的字段类型拼写。"
+      "阈值假定为反射率固定且存在内部损耗的双镜腔，增益饱和另行处理。"
     ],
     "expert_rationale_zh": null
   },
@@ -6491,8 +6484,7 @@
     "caveats_zh": [
       "简谐 Debye 晶格，振动谱各向同性，核位移服从以原点为中心的高斯分布。",
       "不包括非简谐性、局域缺陷模、各向异性以及有限线宽尾部的重叠。",
-      "自由核反冲按非相对论处理并给出明确的误差界，同质异能位移假定核电荷为均匀球对称分布。",
-      "迁移后的陈述类型以 Chemlib.SpectroscopyAndPhotochemistry.EinsteinCoefficients.ModelAssumptions -> Chemlib.SpectroscopyAndPhotochemistry.EinsteinCoefficients.EinsteinCoefficientSystem 替换已退役的 chemlib@v0.32.0 名称。每个被替换的结构均为逐字段重命名，且 FormalChemTest/MigrationV100Transport.lean 在两个端点证明锁定的声明类型：scripts/replay_transport.py 在两个固定提交处验证，传输左侧与迁移前声明类型的 AST 逐字节相同，右侧等于迁移后类型，仅使用 propext、Classical.choice 与 Quot.sound，且从证明项到迁移后结论不存在路径。上述声明的下游使用方必须采用新的拼写。"
+      "自由核反冲按非相对论处理并给出明确的误差界，同质异能位移假定核电荷为均匀球对称分布。"
     ],
     "expert_rationale_zh": null
   },
@@ -6565,8 +6557,7 @@
     "caveats_zh": [
       "相对挥发度恒定、恒摩尔溢流的二元混合物。",
       "单一饱和液体进料，其操作线交点即最小回流时的平衡夹点。",
-      "图解递推把第一次平衡接触计为第一块塔板，只能分辨整数塔板。",
-      "迁移后的陈述类型以 Chemlib.ChemicalEngineering.BubbleDewPoint.ModelAssumptions -> Chemlib.ChemicalEngineering.BubbleDewPoint.BubbleDewSystem 替换已退役的 chemlib@v0.32.0 名称。每个被替换的结构均为逐字段重命名，且 FormalChemTest/MigrationV100Transport.lean 在两个端点证明锁定的声明类型：scripts/replay_transport.py 在两个固定提交处验证，传输左侧与迁移前声明类型的 AST 逐字节相同，右侧等于迁移后类型，仅使用 propext、Classical.choice 与 Quot.sound，且从证明项到迁移后结论不存在路径。上述声明的下游使用方必须采用新的拼写。"
+      "图解递推把第一次平衡接触计为第一块塔板，只能分辨整数塔板。"
     ],
     "expert_rationale_zh": null
   },
@@ -6700,7 +6691,7 @@
     "title_zh": "Møller-Plesset 二阶关联能",
     "doc_summary_zh": "有限正则自旋轨道基下的 Møller–Plesset 微扰理论——与 Brillouin 模块一致，行列式在取代时保留占据槽位。双取代把较低的占据指标替换为较低的虚轨道指标。更高阶激发由两个同样大的集合标记，并通过其元素之间固定的双射来选择相位。所有矩阵都使用这些行列式坐标。对实的限制性 HF 参考态，实的跃迁积分已足够。",
     "model_assumptions_zh": [
-      "ModelAssumptions 扩展了 Brillouin 参考数据，加入轨道能量、对角 Fock 表示、参考行的单槽与双槽贡献，以及双取代积分规则。",
+      "MollerPlessetReferenceModel 扩展了 Brillouin 参考数据，加入轨道能量、对角 Fock 表示、参考行的单槽与双槽贡献，以及双取代积分规则。",
       "驻定的单行列式定义了有限的正则轨道划分。",
       "展开是在无量纲耦合参数零点附近的局域展开。该处的解析性并不保证在耦合为 1 时收敛。",
       "近简并会放大修正，激发能隙趋于零会使除以能量差失效。",
@@ -6709,8 +6700,7 @@
     "caveats_zh": [
       "有限正则自旋轨道基，具有驻定的正则 Fock 参考态和 Slater-Condon 矩阵元。",
       "关联能是二阶 Rayleigh-Schrödinger 系数，因此省略了三重激发、轨道弛豫及更高阶项。",
-      "仅使用实的跃迁积分，适用于实的限制性参考态。",
-      "迁移后的陈述类型以 Chemlib.QuantumChemistry.BrillouinTheorem.ModelAssumptions -> Chemlib.QuantumChemistry.BrillouinTheorem.HartreeFockSystem, Chemlib.QuantumChemistry.PerturbationSeries.ModelAssumptions -> Chemlib.QuantumChemistry.PerturbationSeries.PerturbationModel, FormalChem.QuantumChemistry.MollerPlesset.ModelAssumptions.toModelAssumptions -> FormalChem.QuantumChemistry.MollerPlesset.ModelAssumptions.toHartreeFockSystem 替换已退役的 chemlib@v0.32.0 名称。每个被替换的结构均为逐字段重命名，且 FormalChemTest/MigrationV100Transport.lean 在两个端点证明锁定的声明类型：scripts/replay_transport.py 在两个固定提交处验证，传输左侧与迁移前声明类型的 AST 逐字节相同，右侧等于迁移后类型，仅使用 propext、Classical.choice 与 Quot.sound，且从证明项到迁移后结论不存在路径。上述声明的下游使用方必须采用新的拼写。"
+      "仅使用实的跃迁积分，适用于实的限制性参考态。"
     ],
     "expert_rationale_zh": null
   },
@@ -6723,8 +6713,7 @@
     ],
     "caveats_zh": [
       "弹性有效的高斯链段作仿射变形，体积守恒与拉伸比为正是明确的假设。",
-      "单轴加载假定横向拉伸比相等，不含缠结与有限可拉伸性。",
-      "迁移后的陈述类型以 Chemlib.PolymerAndSoftMatter.GaussianChainSpring.ModelAssumptions -> Chemlib.PolymerAndSoftMatter.GaussianChainSpring.GaussianChainModel, FormalChem.PolymerAndSoftMatter.RubberElasticity.ModelAssumptions.toGaussianChain -> FormalChem.PolymerAndSoftMatter.RubberElasticity.ModelAssumptions.toGaussianChainModel 替换已退役的 chemlib@v0.32.0 名称。每个被替换的结构均为逐字段重命名，且 FormalChemTest/MigrationV100Transport.lean 在两个端点证明锁定的声明类型：scripts/replay_transport.py 在两个固定提交处验证，传输左侧与迁移前声明类型的 AST 逐字节相同，右侧等于迁移后类型，仅使用 propext、Classical.choice 与 Quot.sound，且从证明项到迁移后结论不存在路径。上述声明的下游使用方必须采用新的拼写。"
+      "单轴加载假定横向拉伸比相等，不含缠结与有限可拉伸性。"
     ],
     "expert_rationale_zh": null
   },
@@ -6755,8 +6744,7 @@
     "caveats_zh": [
       "压缩标度 psi_a(x) = a^(d/2) psi(a x)，势为 k 次齐次函数，且标度导数处于驻定。",
       "对易子形式要求哈密顿量对称，且膨胀算符具有所述的伴随性质。",
-      "类氢示例采用原子单位和动能 Dirichlet 形式。",
-      "迁移后的陈述类型以 Chemlib.QuantumChemistry.PerturbationSeries.ModelAssumptions -> Chemlib.QuantumChemistry.PerturbationSeries.PerturbationModel 替换已退役的 chemlib@v0.32.0 名称。每个被替换的结构均为逐字段重命名，且 FormalChemTest/MigrationV100Transport.lean 在两个端点证明锁定的声明类型：scripts/replay_transport.py 在两个固定提交处验证，传输左侧与迁移前声明类型的 AST 逐字节相同，右侧等于迁移后类型，仅使用 propext、Classical.choice 与 Quot.sound，且从证明项到迁移后结论不存在路径。上述声明的下游使用方必须采用新的拼写。"
+      "类氢示例采用原子单位和动能 Dirichlet 形式。"
     ],
     "expert_rationale_zh": null
   },
@@ -6834,8 +6822,7 @@
     "caveats_zh": [
       "经典线性响应，采用推迟核和 Fourier 约定 exp(+i omega t)。",
       "涨落-耗散关系假定在逆温度 beta 下的平稳正则平衡关联。",
-      "Debye 与 Ornstein-Uhlenbeck 示例假定单指数弛豫核。",
-      "迁移后的陈述类型以 Chemlib.StatisticalMechanics.BrownianLangevin.ModelAssumptions -> Chemlib.StatisticalMechanics.BrownianLangevin.BrownianLangevinSystem 替换已退役的 chemlib@v0.32.0 名称。每个被替换的结构均为逐字段重命名，且 FormalChemTest/MigrationV100Transport.lean 在两个端点证明锁定的声明类型：scripts/replay_transport.py 在两个固定提交处验证，传输左侧与迁移前声明类型的 AST 逐字节相同，右侧等于迁移后类型，仅使用 propext、Classical.choice 与 Quot.sound，且从证明项到迁移后结论不存在路径。上述声明的下游使用方必须采用新的拼写。"
+      "Debye 与 Ornstein-Uhlenbeck 示例假定单指数弛豫核。"
     ],
     "expert_rationale_zh": null
   },
@@ -6913,8 +6900,7 @@
     "caveats_zh": [
       "一阶含时微扰理论，微扰在时间零点开启。",
       "连续谱速率要求谱权在初态能量处连续。",
-      "未分析精确振幅的长时间行为。",
-      "迁移后的陈述类型以 Chemlib.QuantumChemistry.PerturbationSeries.ModelAssumptions -> Chemlib.QuantumChemistry.PerturbationSeries.PerturbationModel 替换已退役的 chemlib@v0.32.0 名称。每个被替换的结构均为逐字段重命名，且 FormalChemTest/MigrationV100Transport.lean 在两个端点证明锁定的声明类型：scripts/replay_transport.py 在两个固定提交处验证，传输左侧与迁移前声明类型的 AST 逐字节相同，右侧等于迁移后类型，仅使用 propext、Classical.choice 与 Quot.sound，且从证明项到迁移后结论不存在路径。上述声明的下游使用方必须采用新的拼写。"
+      "未分析精确振幅的长时间行为。"
     ],
     "expert_rationale_zh": null
   },
@@ -6945,8 +6931,7 @@
     "caveats_zh": [
       "冻结轨道近似：单电子与双电子积分在三种占据间保持固定。",
       "电离与亲和能公式中的轨道能量在中性占据处求值。",
-      "常数核排斥能在差值中消去，且使用实自旋轨道。",
-      "迁移后的陈述类型以 Chemlib.QuantumChemistry.BrillouinTheorem.ModelAssumptions -> Chemlib.QuantumChemistry.BrillouinTheorem.HartreeFockSystem 替换已退役的 chemlib@v0.32.0 名称。每个被替换的结构均为逐字段重命名，且 FormalChemTest/MigrationV100Transport.lean 在两个端点证明锁定的声明类型：scripts/replay_transport.py 在两个固定提交处验证，传输左侧与迁移前声明类型的 AST 逐字节相同，右侧等于迁移后类型，仅使用 propext、Classical.choice 与 Quot.sound，且从证明项到迁移后结论不存在路径。上述声明的下游使用方必须采用新的拼写。"
+      "常数核排斥能在差值中消去，且使用实自旋轨道。"
     ],
     "expert_rationale_zh": null
   },
@@ -6987,8 +6972,7 @@
     ],
     "caveats_zh": [
       "有限线性无关原子轨道基中的实闭壳层 Roothaan-Hall 方程，双电子响应线性、对称且互易；一般 SCF 关系允许任意不变占据子空间而不要求 Aufbau 次序，brillouin_stationarity 依赖上游 BrillouinTheorem.HartreeFockSystem，两格点反例证明最小正交位点排斥的 Aufbau 更新会循环，而不保证一般 SCF 收敛。",
-      "KohnShamEnsemble 子模型假定实正交归一位点基、占据 0 <= Gamma <= 1 且迹为 N（存在性要求 N <= n）、对称核心，以及仅依赖位点布居（Gamma 的对角）的连续 Hxc 泛函；自洽性还要求方向导数形式的位点势，并建立线性化最优性与对易 F*Gamma = Gamma*F，不假定幂等性、Aufbau 次序或迭代 SCF 收敛。",
-      "迁移后的陈述类型以 Chemlib.QuantumChemistry.BrillouinTheorem.ModelAssumptions -> Chemlib.QuantumChemistry.BrillouinTheorem.HartreeFockSystem 替换已退役的 chemlib@v0.32.0 名称。每个被替换的结构均为逐字段重命名，且 FormalChemTest/MigrationV100Transport.lean 在两个端点证明锁定的声明类型：scripts/replay_transport.py 在两个固定提交处验证，传输左侧与迁移前声明类型的 AST 逐字节相同，右侧等于迁移后类型，仅使用 propext、Classical.choice 与 Quot.sound，且从证明项到迁移后结论不存在路径。上述声明的下游使用方必须采用新的拼写。"
+      "KohnShamEnsemble 子模型假定实正交归一位点基、占据 0 <= Gamma <= 1 且迹为 N（存在性要求 N <= n）、对称核心，以及仅依赖位点布居（Gamma 的对角）的连续 Hxc 泛函；自洽性还要求方向导数形式的位点势，并建立线性化最优性与对易 F*Gamma = Gamma*F，不假定幂等性、Aufbau 次序或迭代 SCF 收敛。"
     ],
     "expert_rationale_zh": null
   },
@@ -6997,7 +6981,7 @@
     "doc_summary_zh": "硅酸盐风化恒温器——Walker, Hays and Kasting (1981), JGR 86, 9776–9782。全球通量为欠饱和矿物溶解速率乘以径流与一个直接 CO₂ 因子。一般温度导数只需正的递增径流律且其导数正。对于完整平衡族，我们使用在固定温度处锚定的指数径流。当直接 CO₂ 指数为零时，其无界增长至关重要。对数气候律在绝对温度为零处给出正的下压力截断。径流锚点独立于气候……",
     "model_assumptions_zh": [],
     "caveats_zh": [
-      "在 chemlib v0.33.1 重命名中，本地结构字段类型由 Chemlib.EnvironmentalAndGeochemistry.RadiativeForcing.ModelAssumptions -> Chemlib.EnvironmentalAndGeochemistry.RadiativeForcing.RadiativeForcingModel 重命名；该结构逐字段完全相同，且没有任何声明指纹发生变化，因此无需传输条目。构造该结构的下游使用方必须采用新的字段类型拼写。"
+      "硅酸盐风化恒温器是一个单储库参数化模型：矿物溶解在固定饱和度比下服从 Arrhenius 定律，径流随温度呈指数变化并锚定于完整平衡族中的固定温度，温度线性响应于由 Chemlib RadiativeForcing 模型提供的对数 CO2 辐射强迫律；模型中不含海洋、生物圈或碳酸盐埋藏反馈，因此平衡、稳定性与全局收敛结果描述的是该约化恒温器而非完整碳循环。"
     ],
     "expert_rationale_zh": null
   },
@@ -7073,8 +7057,7 @@
     "caveats_zh": [
       "持续性结果适用于有限网络、速率常数严格为正、初始浓度严格为正的确定性质量作用常微分方程，沿有界全局前向轨道（在保守网络中由严格正的守恒律提供），给出依赖轨道的最终正性，而非跨初始条件的一致持久性。",
       "虹吸判据要求每个非空虹吸包含某个正守恒律的支撑（NoCriticalSiphons）；对可逆对 A <-> B 在所有正速率下证明了具体持续性，而一般弱可逆系统的持续性（不含临界虹吸排除）仍在范围之外。",
-      "新增的 `lasalle_forward_positive_domain` 引入了一类假设，而模块级的“轨迹持续性的建模假设”一节并未扩展以涵盖它们：时变速率（`TimeVaryingRates R`）、Carathéodory 积分形式解（`IsCaratheodoryForwardSolution`）而非模块其他地方使用的经典 `IsGlobalForwardSolution`、要求位于开正象限内的紧束缚集（`hK`）、仅假设在该开正象限上连续的前向映射 φ t，以及作为满足平移恒等式的未解释函数族而非由流导出的 φ。因此，其关于整个前向极限集严格为正且耗散为零的结论，是在这些假设下关于给定轨道的陈述，而不是推导出的半流定理。",
-      "迁移后的陈述类型用 Chemlib.Dynamics.LaSalle.FlowModel 替代已退役的 Chemlib.Dynamics.LaSalle.ModelAssumptions；两个结构具有相同的 flow 与 solves 字段，且 scripts/replay_transport.py 在两个固定提交上验证：迁移左侧与迁移前声明类型 AST 逐字节相同，右侧等于迁移后类型；仅使用 propext、Classical.choice 与 Quot.sound，且证明项到迁移结论之间没有路径。这些声明的下游使用者必须采用 FlowModel 写法。"
+      "新增的 `lasalle_forward_positive_domain` 引入了一类假设，而模块级的“轨迹持续性的建模假设”一节并未扩展以涵盖它们：时变速率（`TimeVaryingRates R`）、Carathéodory 积分形式解（`IsCaratheodoryForwardSolution`）而非模块其他地方使用的经典 `IsGlobalForwardSolution`、要求位于开正象限内的紧束缚集（`hK`）、仅假设在该开正象限上连续的前向映射 φ t，以及作为满足平移恒等式的未解释函数族而非由流导出的 φ。因此，其关于整个前向极限集严格为正且耗散为零的结论，是在这些假设下关于给定轨道的陈述，而不是推导出的半流定理。"
     ],
     "expert_rationale_zh": null
   },
@@ -7094,8 +7077,7 @@
     "caveats_zh": [
       "平面流，对时间与初态联合 C¹ 依赖，且轨道前向预紧。",
       "横截几何通过显式的平面 Jordan 分离谓词进入，而非固定的截面。",
-      "在离开之后立即、以及在可能的接触之前立即检验方向，因此排除了擦碰接触。",
-      "迁移后的陈述类型用 Chemlib.Dynamics.LaSalle.FlowModel 替代已退役的 Chemlib.Dynamics.LaSalle.ModelAssumptions；两个结构具有相同的 flow 与 solves 字段，且 scripts/replay_transport.py 在两个固定提交上验证：迁移左侧与迁移前声明类型 AST 逐字节相同，右侧等于迁移后类型；仅使用 propext、Classical.choice 与 Quot.sound，且证明项到迁移结论之间没有路径。这些声明的下游使用者必须采用 FlowModel 写法。"
+      "在离开之后立即、以及在可能的接触之前立即检验方向，因此排除了擦碰接触。"
     ],
     "expert_rationale_zh": null
   },
@@ -7170,8 +7152,7 @@
     "caveats_zh": [
       "固定组成的封闭系统，仅与环境温度换热，并在环境压力下交换位移功。",
       "基本定律为能量平衡与单热浴 Clausius 不等式，可逆性被等同于零总熵产。",
-      "功端口度量超出环境位移功的输出，因此外部有用功输入可以提高可用能。",
-      "迁移后的陈述类型以 Chemlib.Thermodynamics.FirstLawCycle.ModelAssumptions -> Chemlib.Thermodynamics.FirstLawCycle.CyclicProcessLaw 替换已退役的 chemlib@v0.32.0 名称。每个被替换的结构均为逐字段重命名，且 FormalChemTest/MigrationV100Transport.lean 在两个端点证明锁定的声明类型：scripts/replay_transport.py 在两个固定提交处验证，传输左侧与迁移前声明类型的 AST 逐字节相同，右侧等于迁移后类型，仅使用 propext、Classical.choice 与 Quot.sound，且从证明项到迁移后结论不存在路径。上述声明的下游使用方必须采用新的拼写。"
+      "功端口度量超出环境位移功的输出，因此外部有用功输入可以提高可用能。"
     ],
     "expert_rationale_zh": null
   },
@@ -7227,7 +7208,7 @@
     "title_zh": "两步催化循环的 Sabatier 最优",
     "doc_summary_zh": "两步催化循环的 Sabatier 最优——在单位位点负载下，两个不可逆正向步骤具有固定的正 Arrhenius 指前因子。描述符 E 是相对于反应物的中间体生成自由能。增大 E 会削弱结合、升高第一 BEP 势垒并降低第二势垒。斜率、R 与 T 均为正。仿射势垒模型在整个实描述符轴上外推以得到尾项极限。不含覆盖度相互作用与逆向通量。",
     "model_assumptions_zh": [
-      "ModelAssumptions 扩展了热状态，加入正的势垒斜率与指前因子、两个势垒偏移以及参考自由能与总自由能。",
+      "SabatierOptimumModel 扩展了热状态，加入正的势垒斜率与指前因子、两个势垒偏移以及参考自由能与总自由能。",
       "两个不可逆步骤共用一个位点，对结合具有相反的仿射势垒响应。",
       "势垒能量除以 RT 为无量纲。数学最优允许任意实描述符值，而物理使用要求两个仿射定律在该处成立。",
       "逆向通量或依赖覆盖度的势垒会使极大值移动。",
@@ -7370,7 +7351,7 @@
     "title_zh": "聚合物网络的弗洛里-雷纳溶胀平衡",
     "doc_summary_zh": "Flory–Rehner 溶胀平衡——均匀中性网络在纯溶剂中各向同性溶胀。溶剂与聚合物体积相加。吸收变量为以干网络体积为单位的溶剂量除以溶剂摩尔体积。因此体积比 J = 1 + n，聚合物体积分数为其倒数。自由能以 RT 乘以同一参考量为单位。干体积、溶剂摩尔体积与绝对温度为正。连通网络没有独立链的平动熵。弹性自由能包括仿射高斯……",
     "model_assumptions_zh": [
-      "前提结构：SwellingAssumptions 在 ModelAssumptions 中加入相互作用 χ。",
+      "前提结构：SwellingAssumptions 在 FloryRehnerModel 中加入相互作用 χ。",
       "物理理想化：网络与溶剂形成中性均匀相。",
       "有效范围：溶胀体积超过干体积。唯一性使用 χ ≤ 1/2。",
       "失效模式：干网络处于对数奇点。",
@@ -7378,8 +7359,7 @@
     ],
     "caveats_zh": [
       "均匀中性网络在纯溶剂中各向同性溶胀，聚合物与溶剂体积可加，排除离子/Donnan 与多分散性效应。",
-      "平衡溶胀的唯一性要求相互作用参数 χ ≤ 1/2；包含量纲化的 SwellingAssumptions 与 EquationOfState 渗透层。",
-      "迁移后的陈述类型以 重命名后的 chemlib 模型名称 替换已退役的 chemlib@v0.32.0 名称。每个被替换的结构均为逐字段重命名，且 FormalChemTest/MigrationV100Transport.lean 在两个端点证明锁定的声明类型：scripts/replay_transport.py 在两个固定提交处验证，传输左侧与迁移前声明类型的 AST 逐字节相同，右侧等于迁移后类型，仅使用 propext、Classical.choice 与 Quot.sound，且从证明项到迁移后结论不存在路径。上述声明的下游使用方必须采用新的拼写。"
+      "平衡溶胀的唯一性要求相互作用参数 χ ≤ 1/2；包含量纲化的 SwellingAssumptions 与 EquationOfState 渗透层。"
     ],
     "expert_rationale_zh": "结合混合与弹性自由能的交联聚合物网络溶胀平衡。"
   },
@@ -7406,8 +7386,7 @@
     ],
     "caveats_zh": [
       "模拟单分散高斯链在固定管中蠕动，摩擦可加、两端吸收；不含约束释放、管扩张和多分散性。",
-      "质心扩散系数把管更新视为一次三维随机行走步，其前因子取决于更新时间约定（第一 Dirichlet 模与均方穿越时间）；有限 Z 轮廓长度斜率适用于指定的唯象修正，且 Z > c^2。",
-      "迁移后的陈述类型以 Chemlib.PolymerAndSoftMatter.GaussianChainSpring.ModelAssumptions -> Chemlib.PolymerAndSoftMatter.GaussianChainSpring.GaussianChainModel 替换已退役的 chemlib@v0.32.0 名称。每个被替换的结构均为逐字段重命名，且 FormalChemTest/MigrationV100Transport.lean 在两个端点证明锁定的声明类型：scripts/replay_transport.py 在两个固定提交处验证，传输左侧与迁移前声明类型的 AST 逐字节相同，右侧等于迁移后类型，仅使用 propext、Classical.choice 与 Quot.sound，且从证明项到迁移后结论不存在路径。上述声明的下游使用方必须采用新的拼写。"
+      "质心扩散系数把管更新视为一次三维随机行走步，其前因子取决于更新时间约定（第一 Dirichlet 模与均方穿越时间）；有限 Z 轮廓长度斜率适用于指定的唯象修正，且 Z > c^2。"
     ],
     "expert_rationale_zh": null
   },
@@ -7456,8 +7435,7 @@
     ],
     "caveats_zh": [
       "使用预平均的各向同性 Oseen 迁移率和连续余弦模标度近似，而非有限流体力学矩阵与连接矩阵的精确同时对角化。",
-      "模拟单一的稀的、非缠结的链，其独立且等权的 Maxwell 应力模以两倍坐标速率衰减；Kirkwood 扩散系数是包含自摩擦的短时系数，无穷模积分结果要求 nu > 1/3。",
-      "迁移后的陈述类型以 Chemlib.PolymerAndSoftMatter.GaussianChainSpring.ModelAssumptions -> Chemlib.PolymerAndSoftMatter.GaussianChainSpring.GaussianChainModel 替换已退役的 chemlib@v0.32.0 名称。每个被替换的结构均为逐字段重命名，且 FormalChemTest/MigrationV100Transport.lean 在两个端点证明锁定的声明类型：scripts/replay_transport.py 在两个固定提交处验证，传输左侧与迁移前声明类型的 AST 逐字节相同，右侧等于迁移后类型，仅使用 propext、Classical.choice 与 Quot.sound，且从证明项到迁移后结论不存在路径。上述声明的下游使用方必须采用新的拼写。"
+      "模拟单一的稀的、非缠结的链，其独立且等权的 Maxwell 应力模以两倍坐标速率衰减；Kirkwood 扩散系数是包含自摩擦的短时系数，无穷模积分结果要求 nu > 1/3。"
     ],
     "expert_rationale_zh": null
   },
@@ -7575,8 +7553,7 @@
     ],
     "caveats_zh": [
       "线性简谐无自旋振动模型；jahn_teller_instability 假设存在非零的活性 Hermite 振动导数，因为对称性仅保证允许耦合空间非零。",
-      "一般自由轨道选择假设忠实非 Abel 点群、非共线几何与绝对不可约轨道块（AX4 单独处理）；线性分子 Renner-Teller 分裂以二次形式进入。",
-      "迁移后的陈述类型以 Chemlib.QuantumChemistry.PerturbationSeries.ModelAssumptions -> Chemlib.QuantumChemistry.PerturbationSeries.PerturbationModel 替换已退役的 chemlib@v0.32.0 名称。每个被替换的结构均为逐字段重命名，且 FormalChemTest/MigrationV100Transport.lean 在两个端点证明锁定的声明类型：scripts/replay_transport.py 在两个固定提交处验证，传输左侧与迁移前声明类型的 AST 逐字节相同，右侧等于迁移后类型，仅使用 propext、Classical.choice 与 Quot.sound，且从证明项到迁移后结论不存在路径。上述声明的下游使用方必须采用新的拼写。"
+      "一般自由轨道选择假设忠实非 Abel 点群、非共线几何与绝对不可约轨道块（AX4 单独处理）；线性分子 Renner-Teller 分裂以二次形式进入。"
     ],
     "expert_rationale_zh": "跨 E x e 与 T x t 模式的深层振动对称性破缺推导；旗舰级 L3 量子化学展示。"
   },
@@ -7584,8 +7561,8 @@
     "title_zh": "Jarzynski 等式、Crooks 定理与非平衡功关系",
     "doc_summary_zh": "非平衡功——孤立的经典方案由其端点相空间之间的 Liouville 映射表示。体积保持是动力学输入。逆向实验从末态正则系综出发，并在逆流的两个端点反转动量。能量供给系统时功为正。参考文献：C. Jarzynski，Phys. Rev. Lett. 78 (1997)，2690–2693；G. E. Crooks，Phys. Rev. E 60 (1999)，2721–2726。",
     "model_assumptions_zh": [
-      "ModelAssumptions 给出两端点的可测能量，以及在共同正逆温度 β 下的正配分积分。流与反转为保持同一体积的可测等价。反转是对合的且保持两种能量。",
-      "孤立方案将全部能量变化归于功。在 FiniteProtocol.ModelAssumptions 中，端点能量与正 β 伴随一个非负转移矩阵，其每行每列之和均为一。逆向核是其转置。",
+      "NonequilibriumWorkModel 给出两端点的可测能量，以及在共同正逆温度 β 下的正配分积分。流与反转为保持同一体积的可测等价。反转是对合的且保持两种能量。",
+      "孤立方案将全部能量变化归于功。在 FiniteProtocol.FiniteProtocolModel 中，端点能量与正 β 伴随一个非负转移矩阵，其每行每列之和均为一。逆向核是其转置。",
       "各恒等式不施加无量纲 β 乘功的任何小量界。平均功不等式要求功可积。平移阱示例允许任意位移，只要 β、质量与刚度为正。",
       "若没有体积保持，变量代换可能改变末态 Boltzmann 积分。在有限和中，非单位列和同样会重新加权末态。",
       "功的反对称性仅由反转、对合与端点对称性得出，既不需要慢速方案，也不需要高斯功分布。"
@@ -7601,7 +7578,7 @@
     "title_zh": "四面体与八面体立体异构体的枚举",
     "doc_summary_zh": "四面体与八面体立体异构体的枚举——位点是正四面体或正八面体的刚性顶点。颜色代表单齿配体类型。同类型配体可互换。旋转轨道同时计数一对对映体的两个成员。全对称轨道对每个非手性模式计数一次、对每对对映体计数一次。仅由非真陪集按旋转群阶归一化，计数非手性模式。对 A 个非手性模式与 E 对对映体，两种轨道计数分别为 A + 2E 与 A + E。",
     "model_assumptions_zh": [
-      "ModelAssumptions H 要求真运动子群 H 在全对称群中的指数为二。另一陪集由非真运动构成。",
+      "StereoisomerCountingModel H 要求真运动子群 H 在全对称群中的指数为二。另一陪集由非真运动构成。",
       "对刚性正四面体或正八面体，每个位点携带一个单齿配体。交换两个同色配体不改变标记。",
       "轨道计数使用有限构型集。Burnside 求和还要求有限的作用群。两个旋转群的阶分别为 12 与 24。",
       "没有指数条件时，一个全轨道未必分裂为一个或两个旋转轨道。畸变或配体交换也可能改变相应的位点作用。",
@@ -7618,7 +7595,7 @@
     "doc_summary_zh": "中心流形与有限阶稳定性——图变换作用于截断流的后向时间一映射。其法向块在后向时间中扩张。有界后向法向轨道刻画所选的全局图。对于稳定块与不稳定块，两种时间方向分别给出中心–不稳定图与中心–稳定图。它们的横截交定义局部中心图。向量场在球内一致将不变性转移到原解段上。局部不变图可以不同。",
     "model_assumptions_zh": [
       "DominatedModel 描述一个固定零点的完备截断流。其后向时间一映射分解为线性块与一个一阶消失的有界 C¹ 余项。Gap 中的两个不等式控制图变换及其导数。",
-      "ModelAssumptions 还要求中心块及其逆的次指数增长。特别地，每个正实中心乘子等于一。",
+      "CenterManifoldModel 还要求中心块及其逆的次指数增长。特别地，每个正实中心乘子等于一。",
       "ODEAssumptions 提供线性后向演化与强迫的 Lipschitz 界。其小性条件给出 exists_centerGraph 所用的时间一估计。",
       "RateAssumptions 要求能量中性的中心与以速率 α 的法向耗散，并对强迫 Lipschitz 界 L 满足 4 * L < α。这些估计给出指数吸引，且对有限维中心给出跟踪与稳定性约化。",
       "截断结论适用于一致区域内的原解段。局部图可以不同，而平坦的约化场即使所有零点处导数一致也可具有任一种稳定性行为。"
@@ -7626,8 +7603,7 @@
     "caveats_zh": [
       "图变换作用于截断流的后向时间一映射，其法向块在后向时间中扩张。",
       "局部不变图可以不同，因此所选图是后向法向轨道有界的那个。",
-      "Carr 估计在试验图导数较小的闭小球上成立。",
-      "迁移后的陈述类型用 Chemlib.Dynamics.LaSalle.FlowModel 替代已退役的 Chemlib.Dynamics.LaSalle.ModelAssumptions；两个结构具有相同的 flow 与 solves 字段，且 scripts/replay_transport.py 在两个固定提交上验证：迁移左侧与迁移前声明类型 AST 逐字节相同，右侧等于迁移后类型；仅使用 propext、Classical.choice 与 Quot.sound，且证明项到迁移结论之间没有路径。这些声明的下游使用者必须采用 FlowModel 写法。"
+      "Carr 估计在试验图导数较小的闭小球上成立。"
     ],
     "expert_rationale_zh": "支撑非线性化学动力学稳定性的基础不变流形约化定理。"
   },
@@ -7635,8 +7611,8 @@
     "title_zh": "耦合簇指数拟设与关联能",
     "doc_summary_zh": "占据坐标下的单参考耦合簇——簇代数由占据到虚轨道的取代生成。乘积给出多取代，符号由 CAR 的 Fock 表示提供。统计占据与虚轨道数对整个 Fock 空间分级。",
     "model_assumptions_zh": [
-      "ModelAssumptions 固定参考占据、实 Hermite 哈密顿量，以及由占据到虚轨道取代的和、乘积与实倍数生成的簇算符。允许为零。",
-      "有限轨道基与单参考定义激发阶数。PerturbationModelAssumptions 使用正则 Møller–Plesset 轨道、单体与二体参考耦合以及正的占据-虚轨道能隙，左、右形式级数从单位算符开始且右参考的线性/二次项为零。FragmentSolutionAssumptions 固定非相互作用碎片的 clusterDegrees 与振幅；PairModelAssumptions 固定最小两能级能隙、耦合 v、正能隙以及耦合非零的 v。",
+      "CoupledClusterAmplitudeModel 固定参考占据、实 Hermite 哈密顿量，以及由占据到虚轨道取代的和、乘积与实倍数生成的簇算符。允许为零。",
+      "有限轨道基与单参考定义激发阶数。CoupledClusterPerturbationModel 使用正则 Møller–Plesset 轨道、单体与二体参考耦合以及正的占据-虚轨道能隙，左、右形式级数从单位算符开始且右参考的线性/二次项为零。FragmentSolutionAssumptions 固定非相互作用碎片的 clusterDegrees 与振幅；CoupledClusterPairModel 固定最小两能级能隙、耦合 v、正能隙以及耦合非零的 v。",
       "哈密顿量矩阵元与轨道能量共用一个能量单位。簇振幅与形式微扰参数为无量纲。不假定收敛半径。",
       "能隙闭合可给出零激发分母。去激发可能撤销秩的增加，因此仅凭秩界不再能迫使指数终止。",
       "幂零性与有限指数仅由升秩得出，与轨道能隙或投影振幅方程的任何解无关。"
@@ -7662,7 +7638,7 @@
     "title_zh": "无根树的规范形与线性时间的带根 AHU 规范化",
     "doc_summary_zh": "有限带标记树的规范词——字母表含开括号记号 0、闭括号记号 1，以及每个顶点标记 a 对应的记号 a + 2。子节点构成有限的指标化族。其指标区分出现，包括重复分支。去掉根将有限图树分解为指向其邻居的分量。这些分量的大小给出 Jordan 质心判据，以及用于无根最小值的单元素或双元素根集。",
     "model_assumptions_zh": [
-      "ModelAssumptions V k 由 V 上的简单图、其为树的证明以及 Fin k 中的顶点标记组成。无根构造假定 V 有限。",
+      "TreeIsomorphismModel V k 由 V 上的简单图、其为树的证明以及 Fin k 中的顶点标记组成。无根构造假定 V 有限。",
       "删除根将其邻居分离为不交的分支。每个子节点贡献一个词，包括同构分支的重复副本。",
       "同构保持邻接与标记。子节点次序与顶点名称的选择没有化学意义。",
       "环可以在删除根之后连接两个邻居。在不连通图中，根可以遗漏整个分量。这两种情形都会使该递推失效。",
@@ -7679,7 +7655,7 @@
     "title_zh": "双光子吸收及其对强度的二次依赖",
     "doc_summary_zh": "双光子电偶极吸收——我们保留经典弱场的正频吸收支。对有限中间流形，时间排序给出能量分母之和与开启瞬态。在整个连续观测带上，投影偶极矩为常数，态密度可以变化，且排除外侧单光子共振。黄金规则极限关注的是微扰论中的系数，其中先对末态能量积分，再取长时间极限。",
     "model_assumptions_zh": [
-      "ModelAssumptions 提供能量、频率、偶极矩、正 ℏ 与非零一阶失谐。SecondColorAssumptions 按相反次序提供偶极矩与非零失谐。BandAssumptions 要求有界、非负、可测、可积且在中心连续的态密度，以及在其非零集上的正外侧能隙。TwoColorBandAssumptions 增加反向能隙。BeamAssumptions 给出正的速度与介电常数。ParityAssumptions 给出宇称标记与奇宇称偶极矩阵。ThreeLevelAssumptions 给出正 ℏ 与频率、失谐的中间能量以及两个非零偶极矩。",
+      "TwoPhotonAbsorptionModel 提供能量、频率、偶极矩、正 ℏ 与非零一阶失谐。SecondColorAssumptions 按相反次序提供偶极矩与非零失谐。BandAssumptions 要求有界、非负、可测、可积且在中心连续的态密度，以及在其非零集上的正外侧能隙。TwoColorBandAssumptions 增加反向能隙。BeamAssumptions 给出正的速度与介电常数。ParityAssumptions 给出宇称标记与奇宇称偶极矩阵。ThreeLevelAssumptions 给出正 ℏ 与频率、失谐的中间能量以及两个非零偶极矩。",
       "两个有序偶极相互作用经由虚能级连接初态与末态。",
       "在长时间频带极限中，时长与外侧频率能隙的无量纲乘积无界增长。未指定有限截断。",
       "共振中间态会使非共振分母失效。外侧能隙闭合则失去一致的瞬态控制。",
@@ -7719,9 +7695,8 @@
       "在下面使用的实旋转坐标中，第一 Lyapunov 系数是原始无量纲时间下的三次径向系数。精确平方根半径与全局径向吸引针对三次正规形。真实质量作用系统在起始点以上具有周期轨道，由其二穿越回归映射的不动点得到。在起始点附近，完整动力学轨道的横向乘子位于 (0, 1)。在固定线性旋转坐标中，其半径除以 √(B − Bc) 在充分小的正超出量下一致落在 1/√(−2ℓ₁) 周围的每个开区间内。"
     ],
     "caveats_zh": [
-      "六个陈述指纹发生变化，仅因为 IsPeriodicOrbit 现在解析为 Chemlib.Dynamics.BendixsonDulac.IsPeriodicOrbit，这是已退役局部结构的 1:1 上游提升；模块源 blob 未变。",
-      "迁移后的陈述类型用 Chemlib.Dynamics.LaSalle.FlowModel 替代已退役的 Chemlib.Dynamics.LaSalle.ModelAssumptions；两个结构具有相同的 flow 与 solves 字段，且 scripts/replay_transport.py 在两个固定提交上验证：迁移左侧与迁移前声明类型 AST 逐字节相同，右侧等于迁移后类型；仅使用 propext、Classical.choice 与 Quot.sound，且证明项到迁移结论之间没有路径。这些声明的下游使用者必须采用 FlowModel 写法。",
-      "迁移后的陈述类型以 Chemlib.Kinetics.Autocatalysis.ModelAssumptions -> Chemlib.Kinetics.Autocatalysis.AutocatalysisModel, Chemlib.Dynamics.Brusselator.ModelAssumptions -> Chemlib.Dynamics.Brusselator.BrusselatorParameters 替换已退役的 chemlib@v0.32.0 名称。每个被替换的结构均为逐字段重命名，且 FormalChemTest/MigrationV100Transport.lean 在两个端点证明锁定的声明类型：scripts/replay_transport.py 在两个固定提交处验证，传输左侧与迁移前声明类型的 AST 逐字节相同，右侧等于迁移后类型，仅使用 propext、Classical.choice 与 Quot.sound，且从证明项到迁移后结论不存在路径。上述声明的下游使用方必须采用新的拼写。"
+      "该模型是具有正定常进料与正速率常数的均匀充分混合 Brusselator；扩散模结果在等扩散系数下给出，仅表明扩散不会使稳定的均匀态失稳。",
+      "精确的平方根半径与全局径向吸引指立方范式；对真实质量作用系统，模块证明分岔点之上存在周期轨道（两次穿越返回映射的不动点），并在分岔点附近给出位于 (0, 1) 的横向乘子及轨道半径除以 sqrt(B - Bc) 渐近于 1/sqrt(-2 l1)，而非精确半径公式。"
     ],
     "expert_rationale_zh": "桥接化学计量与分岔理论的化学网络振荡不稳定性条件。"
   },
@@ -7729,11 +7704,11 @@
     "title_zh": "计时电位的 Sand 方程",
     "doc_summary_zh": "恒电流计时电位的 Sand 转变时间——单一物种在半直线上从均匀本体浓度开始扩散。施加的电流密度是 Faraday 消耗电流的正幅值。扩散系数恒定，无迁移、对流、充电或均相反应。表面浓度的第一个零点结束物理的单物种扩散区间。",
     "model_assumptions_zh": [
-      "量纲与正性：ModelAssumptions n F cb D j 约束电子数 n（无量纲，electrons_pos : 0 < n）、Faraday 常数 F（C·mol⁻¹，faraday_pos : 0 < F）、均匀初始本体浓度 cb（mol·m⁻³，bulk_pos : 0 < cb）、恒定扩散系数 D（m²·s⁻¹，diffusivity_pos : 0 < D），以及施加的 Faraday 电流密度幅值 j（A·m⁻²，current_pos : 0 < j）。",
+      "量纲与正性：SandEquationModel n F cb D j 约束电子数 n（无量纲，electrons_pos : 0 < n）、Faraday 常数 F（C·mol⁻¹，faraday_pos : 0 < F）、均匀初始本体浓度 cb（mol·m⁻³，bulk_pos : 0 < cb）、恒定扩散系数 D（m²·s⁻¹，diffusivity_pos : 0 < D），以及施加的 Faraday 电流密度幅值 j（A·m⁻²，current_pos : 0 < j）。",
       "模型选择：单一电活性物种从均匀初始浓度 cb 出发，在恒定内向表面通量 j / (n * F) 下作半无限一维平面 Fick 扩散（diffusion_equation、concentration_bulk、concentration_initial、surface_flux）。不含迁移、对流、双电层电容充电、耦合均相反应、有限区域约束，以及表面耗尽后的次级电极过程。",
       "适用窗口：物理单物种扩散在无量纲时间窗口 0 ≤ t / τ < 1（0 ≤ t < transitionTime n F cb D j）内成立，此时表面浓度严格递减（surface_strictAntiOn）、保持为正（surface_pos_before），并在 t = transitionTime n F cb D j 处唯一地降为零（surface_at_transition、surface_zero_iff）。对所有 j > 0，Sand 乘积 j √τ = n F cb √(π * D) / 2 与电流无关（sand_product、sand_total_current、sand_product_independent、identify_concentration_diffusivity），并与单位面积 Cottrell 乘积成精确比值 π / 2（sand_cottrell_ratio）。",
-      "失效情形：当 t > transitionTime n F cb D j 时，解析延拓给出负表面浓度（surface_neg_after），标志离开单物种恒通量区间。若 electrons_pos、faraday_pos、diffusivity_pos 或 current_pos 在 0 处失效，Lean 的 x / 0 = 0 会使浓度坍缩为 cb 或 transitionTime 变为 0（物理上 j = 0 永不耗尽），从而移除 concentration_surface、transitionTime_pos、sand_product、surface_strictAntiOn 和 surface_zero_iff 的假设；bulk_pos 在 cb = 0 处失效会使 transitionTime 归零（破坏 transitionTime_pos，并使 surface_pos_before 的耗尽前区间 0 ≤ t < transitionTime 为空），而 cb < 0 则离开物理正浓度区域，并移除 transitionTime_pos、sand_product 和 surface_pos_before 的 ModelAssumptions 假设，尽管由于 transitionTime 依赖于 cb ^ 2 它仍严格为正。在 ModelAssumptions 之外，concentration_time_zero 对所有实参数无条件成立；给定 0 < k，transitionTime_scaling 对任意实数 n、F、cb、D、j 成立；concentration_eq、concentration_bulk、concentration_hasDerivAt_space、gradient_eq_cottrell_depletion、surface_flux 和 diffusion_equation 仅需 0 < D 与 0 < t（即使 j ≤ 0、cb ≤ 0 或 t > τ 也成立）；concentration_initial 仅需 0 < D 与 0 ≤ x。",
-      "前提结构：ModelAssumptions（5 个局部字段，以 n F cb D j : ℝ 指标化的 Prop 值谓词；无父类）。"
+      "失效情形：当 t > transitionTime n F cb D j 时，解析延拓给出负表面浓度（surface_neg_after），标志离开单物种恒通量区间。若 electrons_pos、faraday_pos、diffusivity_pos 或 current_pos 在 0 处失效，Lean 的 x / 0 = 0 会使浓度坍缩为 cb 或 transitionTime 变为 0（物理上 j = 0 永不耗尽），从而移除 concentration_surface、transitionTime_pos、sand_product、surface_strictAntiOn 和 surface_zero_iff 的假设；bulk_pos 在 cb = 0 处失效会使 transitionTime 归零（破坏 transitionTime_pos，并使 surface_pos_before 的耗尽前区间 0 ≤ t < transitionTime 为空），而 cb < 0 则离开物理正浓度区域，并移除 transitionTime_pos、sand_product 和 surface_pos_before 的 SandEquationModel 假设，尽管由于 transitionTime 依赖于 cb ^ 2 它仍严格为正。在 SandEquationModel 之外，concentration_time_zero 对所有实参数无条件成立；给定 0 < k，transitionTime_scaling 对任意实数 n、F、cb、D、j 成立；concentration_eq、concentration_bulk、concentration_hasDerivAt_space、gradient_eq_cottrell_depletion、surface_flux 和 diffusion_equation 仅需 0 < D 与 0 < t（即使 j ≤ 0、cb ≤ 0 或 t > τ 也成立）；concentration_initial 仅需 0 < D 与 0 ≤ x。",
+      "前提结构：SandEquationModel（5 个局部字段，以 n F cb D j : ℝ 指标化的 Prop 值谓词；无父类）。"
     ],
     "caveats_zh": [
       "模拟恒电流计时电位，单一电活性物种以恒定扩散系数作半无限一维平面 Fick 扩散；不含迁移、对流、双电层充电、均相反应、有限区域约束和次级过程。",
@@ -7794,7 +7769,7 @@
     "title_zh": "单一虚特征值对的 Hopf 分岔定理",
     "doc_summary_zh": "平面 Hopf 分岔——下面的同调方程使用笛卡尔坐标，线性部分为 (−w y, w x)。坐标替换将正规坐标映射到原坐标。其共振径向系数使用物理时间。",
     "model_assumptions_zh": [
-      "ModelAssumptions 描述光滑平面速度族，对每个参数在零点有平衡点。在临界参数处，线性部分以正频率 w 旋转，实部以非零速度 d 穿越零。",
+      "HopfBifurcationModel 描述光滑平面速度族，对每个参数在零点有平衡点。在临界参数处，线性部分以正频率 w 旋转，实部以非零速度 d 穿越零。",
       "加权 jet 在参数 r²ν 与位置 r • z 处求场值。减去旋转与二次项后，除以 r³ 在 r 从上方趋于零时恢复三次项与参数变化。",
       "第一 Lyapunov 系数 a 非零。分支满足 μ/r² → -a/d。若 a = 0，三次项无法确定分支的侧向或稳定性。",
       "FlowAssumptions 提供固定零点的完备流并求解该族，在参数、时间与初始点上联合光滑。紧截断为局部论证构造此流，同时在原点附近保持场不变。",
@@ -7814,8 +7789,7 @@
     "caveats_zh": [
       "Arrhenius 到 Boltzmann 的 Langmuir 恒等式假设一级 Arrhenius 吸附与脱附、理想气体化学势关系 mu = mu0 + (R*T)*log(p/p0)，以及能量记账 mu0 - eps = Ed - Ea。",
       "通道细致平衡在复合物能量层面取：detailedBalance_of_stoichiometric_energies 直接假设通道平衡，detailedBalance_of_eyring_saddle 特化到共享鞍点能量的 Eyring 速率，detailedBalance_boltz_of_unitComplexes 要求单物种单位重数复合物。",
-      "Flory-Huggins 渗透压展开使用有限格点热力学极限（k -> infinity），osmoticPressure_taylor_remainder_bound 限制在 0 <= c 且 vBar * c < 1，Henry 常数标准态位移在无限稀释极限（phi -> 0+）成立。",
-      "迁移后的陈述类型以 Chemlib.PolymerAndSoftMatter.OsmoticVirial.ModelAssumptions -> Chemlib.PolymerAndSoftMatter.OsmoticVirial.OsmoticVirialModel 替换已退役的 chemlib@v0.32.0 名称。每个被替换的结构均为逐字段重命名，且 FormalChemTest/MigrationV100Transport.lean 在两个端点证明锁定的声明类型：scripts/replay_transport.py 在两个固定提交处验证，传输左侧与迁移前声明类型的 AST 逐字节相同，右侧等于迁移后类型，仅使用 propext、Classical.choice 与 Quot.sound，且从证明项到迁移后结论不存在路径。上述声明的下游使用方必须采用新的拼写。"
+      "Flory-Huggins 渗透压展开使用有限格点热力学极限（k -> infinity），osmoticPressure_taylor_remainder_bound 限制在 0 <= c 且 vBar * c < 1，Henry 常数标准态位移在无限稀释极限（phi -> 0+）成立。"
     ],
     "expert_rationale_zh": "跨尺度动力学到统计力学的桥（Langmuir Boltzmann、Eyring 鞍点、渗透压）。"
   },
@@ -7976,9 +7950,7 @@
     "model_assumptions_zh": [
       "胶体能量在稀沉降浴中公共表面间隙处相加。每个残基贡献一个固定轮廓增量。序列替换保持此增量与持续长度不变。棒估计与管更新律在相同链段数下比较。稀溶液极限使用 Zimm 谱。膜通过单一单价反离子，其自由浓度服从 Manning 凝聚。对于光子预算，被占据位点提供第一底物，速率指公共时间区间。"
     ],
-    "caveats_zh": [
-      "迁移后的陈述类型以 重命名后的 chemlib 模型名称 替换已退役的 chemlib@v0.32.0 名称。每个被替换的结构均为逐字段重命名，且 FormalChemTest/MigrationV100Transport.lean 在两个端点证明锁定的声明类型：scripts/replay_transport.py 在两个固定提交处验证，传输左侧与迁移前声明类型的 AST 逐字节相同，右侧等于迁移后类型，仅使用 propext、Classical.choice 与 Quot.sound，且从证明项到迁移后结论不存在路径。上述声明的下游使用方必须采用新的拼写。"
-    ],
+    "caveats_zh": [],
     "expert_rationale_zh": null
   },
   "M6-SpectralIndexBridges": {
@@ -8015,15 +7987,14 @@
     "title_zh": "扩散与可逆解离电子转移",
     "doc_summary_zh": "扩散与可逆解离电子转移——考虑电极上的 AB(g) + e⁻ ⇌ A(g) + B⁻。还原为正。两个停滞层向电极输送 AB。阴离子活度被缓冲并吸收进形式电位。气相活度采用相同的标准压力。",
     "model_assumptions_zh": [
-      "前提结构：ModelAssumptions 提供两个正的 Fick 层、正的交换电流密度以及介于零和一之间的传递系数。",
+      "前提结构：TransportStoichiometryModel 提供两个正的 Fick 层、正的交换电流密度以及介于零和一之间的传递系数。",
       "物理理想化：每次事件转移一个电子。界面 Butler–Volmer 定律使用平衡电压减去施加电压。两层采用同一浓度标度并承载相同的稳态摩尔通量。",
       "适用范围：气相商适用于正的界面压力。用逆摩尔体积代替压力要求等温且压缩因子为 1 的气体对。理想气体活度是单独的化学假设。",
       "失效情形：副反应电流会破坏反应进度换算。变化的阴离子活度或非理想逸度会改变反应商。物料衡算恒等式仅描述反应贡献，不含储库交换。",
       "与适用范围无关的结论：两个原子衡算与电荷守恒对任意带符号的反应进度成立，不依赖于动力学与输运定律。"
     ],
     "caveats_zh": [
-      "耦合单电子等温还原桥接将缓冲的阴离子活度吸收进形式电位，产物 A 仅通过其理想状态方程进入而不含产物侧输运层，所有气相活度均相对于共同的标准压力求值。",
-      "迁移后的陈述类型以 Chemlib.Thermodynamics.EquationOfStateQuantity -> Chemlib.Thermodynamics.EquationOfStateClass 替换已退役的 chemlib@v0.32.0 名称。每个被替换的结构均为逐字段重命名，且 FormalChemTest/MigrationV100Transport.lean 在两个端点证明锁定的声明类型：scripts/replay_transport.py 在两个固定提交处验证，传输左侧与迁移前声明类型的 AST 逐字节相同，右侧等于迁移后类型，仅使用 propext、Classical.choice 与 Quot.sound，且从证明项到迁移后结论不存在路径。上述声明的下游使用方必须采用新的拼写。"
+      "耦合单电子等温还原桥接将缓冲的阴离子活度吸收进形式电位，产物 A 仅通过其理想状态方程进入而不含产物侧输运层，所有气相活度均相对于共同的标准压力求值。"
     ],
     "expert_rationale_zh": null
   },

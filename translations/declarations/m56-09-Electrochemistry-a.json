@@ -271,9 +271,9 @@
     "en": "In the Donnan membrane equilibrium model, for any fixed R, T, F, and immobile charge q, the Donnan membrane potential tends to 0 as the reservoir salt concentration s tends to +∞.",
     "zh": "在 Donnan 膜平衡模型中，对任意给定的 R、T、F 与固定电荷 q，当外液盐浓度 s 趋于 +∞ 时 Donnan 膜电势趋于 0。"
   },
-  "ChemPaperLib.Electrochemistry.DonnanEquilibrium.modelAssumptions_nonempty": {
-    "en": "In the Donnan membrane equilibrium model, the ModelAssumptions record is inhabited by an explicit unit-parameter equilibrium state, showing consistency of the assumptions.",
-    "zh": "在 Donnan 膜平衡模型中，存在显式单位参数平衡态满足 ModelAssumptions，证明该模型前提相容非空。"
+  "FormalChem.Electrochemistry.DonnanEquilibrium.DonnanEquilibriumModel_nonempty": {
+    "en": "In the Donnan membrane equilibrium model, the DonnanEquilibriumModel record is inhabited by an explicit unit-parameter equilibrium state, showing consistency of the assumptions.",
+    "zh": "在 Donnan 膜平衡模型中，存在显式单位参数平衡态满足 DonnanEquilibriumModel，证明该模型前提相容非空。"
   },
   "ChemPaperLib.Electrochemistry.KohlrauschConductivity.conductivity_div_concentration": {
     "en": "In the Kohlrausch and Debye-Hückel-Onsager conductivity model, for any nonzero formula concentration c, dividing the ionic conductivity by c equals the stoichiometric molar conductivity sum ∑ ν_i·|z_i|·F·u_i.",
@@ -384,52 +384,52 @@
     "zh": "在半无限扩散 Warburg 阻抗模型中，对正扩散系数 D 与正角频率 ω，从表面浓度相量到表面通量相量的映射是双射。"
   },
   "ChemPaperLib.Electrochemistry.WarburgImpedance.nernst_linearization": {
-    "en": "In the semi-infinite Warburg impedance model under ModelAssumptions, the directional derivative at t = 0 of the ideal Nernst potential along bulk concentration perturbations (u, v) equals (R·T / (n·F))·(u / C_O − v / C_R).",
-    "zh": "在半无限扩散 Warburg 阻抗模型的 ModelAssumptions 下，理想 Nernst 电势沿体相浓度微扰 (u, v) 在 t = 0 处的方向导数等于 (R·T / (n·F))·(u / C_O − v / C_R)。"
+    "en": "In the semi-infinite Warburg impedance model under WarburgImpedanceModel, the directional derivative at t = 0 of the ideal Nernst potential along bulk concentration perturbations (u, v) equals (R·T / (n·F))·(u / C_O − v / C_R).",
+    "zh": "在半无限扩散 Warburg 阻抗模型的 WarburgImpedanceModel 下，理想 Nernst 电势沿体相浓度微扰 (u, v) 在 t = 0 处的方向导数等于 (R·T / (n·F))·(u / C_O − v / C_R)。"
   },
   "ChemPaperLib.Electrochemistry.WarburgImpedance.warburg_impedance": {
-    "en": "In the semi-infinite Warburg impedance model under ModelAssumptions, for positive angular frequency ω and any nonzero flux phasor j with surface fluxes j for O and −j for R, the ratio of linearized voltage phasor to Faradaic current phasor equals the Warburg impedance (σ / √ω)·(1 − i).",
-    "zh": "在半无限扩散 Warburg 阻抗模型的 ModelAssumptions 下，对正角频率 ω 及满足氧化态表面通量为 j、还原态表面通量为 −j 的任意非零通量相量 j，线性化电压相量与法拉第电流相量之比等于 Warburg 阻抗 (σ / √ω)·(1 − i)。"
+    "en": "In the semi-infinite Warburg impedance model under WarburgImpedanceModel, for positive angular frequency ω and any nonzero flux phasor j with surface fluxes j for O and −j for R, the ratio of linearized voltage phasor to Faradaic current phasor equals the Warburg impedance (σ / √ω)·(1 − i).",
+    "zh": "在半无限扩散 Warburg 阻抗模型的 WarburgImpedanceModel 下，对正角频率 ω 及满足氧化态表面通量为 j、还原态表面通量为 −j 的任意非零通量相量 j，线性化电压相量与法拉第电流相量之比等于 Warburg 阻抗 (σ / √ω)·(1 − i)。"
   },
   "ChemPaperLib.Electrochemistry.WarburgImpedance.impedance_components": {
-    "en": "In the semi-infinite Warburg impedance model under ModelAssumptions, the Warburg impedance at angular frequency ω has real part σ / √ω and imaginary part −σ / √ω.",
-    "zh": "在半无限扩散 Warburg 阻抗模型的 ModelAssumptions 下，角频率 ω 处的 Warburg 阻抗实部为 σ / √ω，虚部为 −σ / √ω。"
+    "en": "In the semi-infinite Warburg impedance model under WarburgImpedanceModel, the Warburg impedance at angular frequency ω has real part σ / √ω and imaginary part −σ / √ω.",
+    "zh": "在半无限扩散 Warburg 阻抗模型的 WarburgImpedanceModel 下，角频率 ω 处的 Warburg 阻抗实部为 σ / √ω，虚部为 −σ / √ω。"
   },
   "ChemPaperLib.Electrochemistry.WarburgImpedance.impedance_magnitudes": {
-    "en": "In the semi-infinite Warburg impedance model under ModelAssumptions, at every positive angular frequency ω, the Warburg impedance has strictly positive real part, strictly negative imaginary part, both of magnitude σ / √ω, and total modulus √2·σ / √ω.",
-    "zh": "在半无限扩散 Warburg 阻抗模型的 ModelAssumptions 下，对任意正角频率 ω，Warburg 阻抗的实部严格为正、虚部严格为负，二者绝对值均为 σ / √ω，总模长为 √2·σ / √ω。"
+    "en": "In the semi-infinite Warburg impedance model under WarburgImpedanceModel, at every positive angular frequency ω, the Warburg impedance has strictly positive real part, strictly negative imaginary part, both of magnitude σ / √ω, and total modulus √2·σ / √ω.",
+    "zh": "在半无限扩散 Warburg 阻抗模型的 WarburgImpedanceModel 下，对任意正角频率 ω，Warburg 阻抗的实部严格为正、虚部严格为负，二者绝对值均为 σ / √ω，总模长为 √2·σ / √ω。"
   },
   "ChemPaperLib.Electrochemistry.WarburgImpedance.impedance_arg": {
-    "en": "In the semi-infinite Warburg impedance model under ModelAssumptions, the phase angle (complex argument) of the Warburg impedance equals −π / 4 at every positive angular frequency ω.",
-    "zh": "在半无限扩散 Warburg 阻抗模型的 ModelAssumptions 下，对任意正角频率 ω，Warburg 阻抗的相位角（复辐角）恒等于 −π / 4。"
+    "en": "In the semi-infinite Warburg impedance model under WarburgImpedanceModel, the phase angle (complex argument) of the Warburg impedance equals −π / 4 at every positive angular frequency ω.",
+    "zh": "在半无限扩散 Warburg 阻抗模型的 WarburgImpedanceModel 下，对任意正角频率 ω，Warburg 阻抗的相位角（复辐角）恒等于 −π / 4。"
   },
   "ChemPaperLib.Electrochemistry.WarburgImpedance.components_strictAntiOn": {
-    "en": "In the semi-infinite Warburg impedance model under ModelAssumptions, both the real part Z' and the negated imaginary part −Z'' of the Warburg impedance are strictly decreasing functions of angular frequency ω on (0, +∞).",
-    "zh": "在半无限扩散 Warburg 阻抗模型的 ModelAssumptions 下，Warburg 阻抗的实部 Z' 与负虚部 −Z'' 在 (0, +∞) 上均关于角频率 ω 严格单调递减。"
+    "en": "In the semi-infinite Warburg impedance model under WarburgImpedanceModel, both the real part Z' and the negated imaginary part −Z'' of the Warburg impedance are strictly decreasing functions of angular frequency ω on (0, +∞).",
+    "zh": "在半无限扩散 Warburg 阻抗模型的 WarburgImpedanceModel 下，Warburg 阻抗的实部 Z' 与负虚部 −Z'' 在 (0, +∞) 上均关于角频率 ω 严格单调递减。"
   },
   "ChemPaperLib.Electrochemistry.WarburgImpedance.components_hasDerivAt": {
-    "en": "In the semi-infinite Warburg impedance model under ModelAssumptions, at every positive angular frequency ω, both Z' and −Z'' have the same strictly negative frequency derivative −σ / (2·ω·√ω).",
-    "zh": "在半无限扩散 Warburg 阻抗模型的 ModelAssumptions 下，对任意正角频率 ω，Z' 与 −Z'' 关于频率的导数相同且严格为负，等于 −σ / (2·ω·√ω)。"
+    "en": "In the semi-infinite Warburg impedance model under WarburgImpedanceModel, at every positive angular frequency ω, both Z' and −Z'' have the same strictly negative frequency derivative −σ / (2·ω·√ω).",
+    "zh": "在半无限扩散 Warburg 阻抗模型的 WarburgImpedanceModel 下，对任意正角频率 ω，Z' 与 −Z'' 关于频率的导数相同且严格为负，等于 −σ / (2·ω·√ω)。"
   },
   "ChemPaperLib.Electrochemistry.WarburgImpedance.components_frequency_limits": {
-    "en": "In the semi-infinite Warburg impedance model under ModelAssumptions, both Z' and −Z'' tend to 0 as ω tends to +∞ and diverge to +∞ as ω approaches 0 from above.",
-    "zh": "在半无限扩散 Warburg 阻抗模型的 ModelAssumptions 下，Z' 与 −Z'' 在 ω 趋于 +∞ 时均趋于 0，在 ω 从右侧趋于 0 时均发散至 +∞。"
+    "en": "In the semi-infinite Warburg impedance model under WarburgImpedanceModel, both Z' and −Z'' tend to 0 as ω tends to +∞ and diverge to +∞ as ω approaches 0 from above.",
+    "zh": "在半无限扩散 Warburg 阻抗模型的 WarburgImpedanceModel 下，Z' 与 −Z'' 在 ω 趋于 +∞ 时均趋于 0，在 ω 从右侧趋于 0 时均发散至 +∞。"
   },
   "ChemPaperLib.Electrochemistry.WarburgImpedance.nyquist_ray": {
-    "en": "In the semi-infinite Warburg impedance model under ModelAssumptions, a point (x, y) lies on the Nyquist curve (Z'(ω), −Z''(ω)) for some positive ω if and only if x is strictly positive and y = x.",
-    "zh": "在半无限扩散 Warburg 阻抗模型的 ModelAssumptions 下，点 (x, y) 位于正频率 Nyquist 曲线 (Z'(ω), −Z''(ω)) 上当且仅当 x 严格为正且 y = x。"
+    "en": "In the semi-infinite Warburg impedance model under WarburgImpedanceModel, a point (x, y) lies on the Nyquist curve (Z'(ω), −Z''(ω)) for some positive ω if and only if x is strictly positive and y = x.",
+    "zh": "在半无限扩散 Warburg 阻抗模型的 WarburgImpedanceModel 下，点 (x, y) 位于正频率 Nyquist 曲线 (Z'(ω), −Z''(ω)) 上当且仅当 x 严格为正且 y = x。"
   },
   "ChemPaperLib.Electrochemistry.WarburgImpedance.nyquist_slope": {
-    "en": "In the semi-infinite Warburg impedance model under ModelAssumptions, the ratio of the frequency derivative of −Z'' to that of Z' equals 1 at every positive angular frequency ω.",
-    "zh": "在半无限扩散 Warburg 阻抗模型的 ModelAssumptions 下，对任意正角频率 ω，−Z'' 与 Z' 关于频率的导数之比恒等于 1。"
+    "en": "In the semi-infinite Warburg impedance model under WarburgImpedanceModel, the ratio of the frequency derivative of −Z'' to that of Z' equals 1 at every positive angular frequency ω.",
+    "zh": "在半无限扩散 Warburg 阻抗模型的 WarburgImpedanceModel 下，对任意正角频率 ω，−Z'' 与 Z' 关于频率的导数之比恒等于 1。"
   },
   "ChemPaperLib.Electrochemistry.WarburgImpedance.randles_series_nyquist": {
-    "en": "In the semi-infinite Warburg impedance model under ModelAssumptions, adding real series resistances R_s and R_ct translates the Nyquist diffusion line so that Z.im = −(Z.re − R_s − R_ct) at every frequency ω.",
-    "zh": "在半无限扩散 Warburg 阻抗模型的 ModelAssumptions 下，串联实电阻 R_s 与 R_ct 会平移 Nyquist 扩散直线，使任意频率 ω 处满足 Z.im = −(Z.re − R_s − R_ct)。"
+    "en": "In the semi-infinite Warburg impedance model under WarburgImpedanceModel, adding real series resistances R_s and R_ct translates the Nyquist diffusion line so that Z.im = −(Z.re − R_s − R_ct) at every frequency ω.",
+    "zh": "在半无限扩散 Warburg 阻抗模型的 WarburgImpedanceModel 下，串联实电阻 R_s 与 R_ct 会平移 Nyquist 扩散直线，使任意频率 ω 处满足 Z.im = −(Z.re − R_s − R_ct)。"
   },
-  "ChemPaperLib.Electrochemistry.WarburgImpedance.modelAssumptions_nonempty": {
-    "en": "In the semi-infinite Warburg impedance model, the ModelAssumptions record is nonempty, confirming that positive oxidized and reduced diffusivities, bulk concentrations, and Randles-Sevcik parameters are jointly satisfiable.",
-    "zh": "在半无限扩散 Warburg 阻抗模型中，ModelAssumptions 前提记录非空，表明正的氧化态与还原态扩散系数、体相浓度以及 Randles-Sevcik 参数可以同时满足。"
+  "FormalChem.Electrochemistry.WarburgImpedance.WarburgImpedanceModel_nonempty": {
+    "en": "In the semi-infinite Warburg impedance model, the WarburgImpedanceModel record is nonempty, confirming that positive oxidized and reduced diffusivities, bulk concentrations, and Randles-Sevcik parameters are jointly satisfiable.",
+    "zh": "在半无限扩散 Warburg 阻抗模型中，WarburgImpedanceModel 前提记录非空，表明正的氧化态与还原态扩散系数、体相浓度以及 Randles-Sevcik 参数可以同时满足。"
   },
   "ChemPaperLib.Electrochemistry.LimitingCurrent.migration_vanishes": {
     "en": "In the planar diffusion-limited current model, at zero electric potential slope and zero convective velocity the Nernst-Planck flux reduces to the pure Fickian flux −D·g for every charge factor k.",

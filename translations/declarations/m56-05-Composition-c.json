@@ -64,16 +64,16 @@
     "zh": "在张量积端口布局下，开放马尔可夫过程 M 与 N 并联复合的黑箱关系等于信号流图中 M 与 N 各自黑箱关系的幺半张量积。"
   },
   "ChemPaperLib.Composition.MarkovComposition.serial_detailed_balance": {
-    "en": "If open Markov processes M and N each satisfy ModelAssumptions with reference weights w and v that agree on every shared interface port, then their serial composition satisfies ModelAssumptions with the glued reference weight.",
-    "zh": "若开放马尔可夫过程 M 与 N 分别在参考权重 w 与 v 下满足 ModelAssumptions，且两权重在每个共享界面端口上相等，则它们的串联复合在粘合参考权重下仍满足 ModelAssumptions。"
+    "en": "If open Markov processes M and N each satisfy MarkovCompositionModel with reference weights w and v that agree on every shared interface port, then their serial composition satisfies MarkovCompositionModel with the glued reference weight.",
+    "zh": "若开放马尔可夫过程 M 与 N 分别在参考权重 w 与 v 下满足 MarkovCompositionModel，且两权重在每个共享界面端口上相等，则它们的串联复合在粘合参考权重下仍满足 MarkovCompositionModel。"
   },
   "ChemPaperLib.Composition.MarkovComposition.blackBox_reciprocity": {
-    "en": "When an open Markov process M satisfies ModelAssumptions for a positive detailed-balanced weight w, the weighted boundary work pairing is symmetric (boundaryWork(u, v) = boundaryWork(v, u)) for all pairs u and v in its black-box relation.",
-    "zh": "当开放马尔可夫过程 M 对正的细致平衡权重 w 满足 ModelAssumptions 时，加权边界功配对在其黑箱关系的任意一对解 u 与 v 上满足对称互易性 boundaryWork(u, v) = boundaryWork(v, u)。"
+    "en": "When an open Markov process M satisfies MarkovCompositionModel for a positive detailed-balanced weight w, the weighted boundary work pairing is symmetric (boundaryWork(u, v) = boundaryWork(v, u)) for all pairs u and v in its black-box relation.",
+    "zh": "当开放马尔可夫过程 M 对正的细致平衡权重 w 满足 MarkovCompositionModel 时，加权边界功配对在其黑箱关系的任意一对解 u 与 v 上满足对称互易性 boundaryWork(u, v) = boundaryWork(v, u)。"
   },
   "ChemPaperLib.Composition.MarkovComposition.blackBox_dissipation": {
-    "en": "When an open Markov process M satisfies ModelAssumptions for a positive detailed-balanced weight w, every boundary trace u in its black-box relation has nonnegative self boundary work (0 ≤ boundaryWork(u, u)).",
-    "zh": "当开放马尔可夫过程 M 对正的细致平衡权重 w 满足 ModelAssumptions 时，其黑箱关系中的每个边界迹 u 都具有非负自边界功（0 ≤ boundaryWork(u, u)）。"
+    "en": "When an open Markov process M satisfies MarkovCompositionModel for a positive detailed-balanced weight w, every boundary trace u in its black-box relation has nonnegative self boundary work (0 ≤ boundaryWork(u, u)).",
+    "zh": "当开放马尔可夫过程 M 对正的细致平衡权重 w 满足 MarkovCompositionModel 时，其黑箱关系中的每个边界迹 u 都具有非负自边界功（0 ≤ boundaryWork(u, u)）。"
   },
   "ChemPaperLib.Composition.MarkovComposition.iso_matrix": {
     "en": "An isomorphism of open Markov processes M and N preserves every generator matrix entry under the apex state bijection, so M.Q(i, j) = N.Q(e(i), e(j)) for all states i and j.",
@@ -96,16 +96,16 @@
     "zh": "在任意固定的输入输出端口布局下，同构的开放马尔可夫过程 M 与 N 具有完全相同的黑箱关系。"
   },
   "ChemPaperLib.Composition.MarkovComposition.composite_boundary_laws": {
-    "en": "If open Markov processes M and N satisfy ModelAssumptions with weights agreeing at the shared interface, then every pair of traces in the composed black-box relation obeys both boundary work reciprocity and nonnegative dissipation under the glued weight.",
-    "zh": "若开放马尔可夫过程 M 与 N 在共享界面一致的权重下各自满足 ModelAssumptions，则复合黑箱关系中的任意边界迹对在粘合权重下同时满足边界功互易性与非负耗散性。"
+    "en": "If open Markov processes M and N satisfy MarkovCompositionModel with weights agreeing at the shared interface, then every pair of traces in the composed black-box relation obeys both boundary work reciprocity and nonnegative dissipation under the glued weight.",
+    "zh": "若开放马尔可夫过程 M 与 N 在共享界面一致的权重下各自满足 MarkovCompositionModel，则复合黑箱关系中的任意边界迹对在粘合权重下同时满足边界功互易性与非负耗散性。"
   },
   "ChemPaperLib.Composition.MarkovComposition.Example.edge_reversible": {
-    "en": "The two-state unit-rate open Markov process edge satisfies ModelAssumptions with the constant unit reference weight.",
-    "zh": "二态单位速率开放马尔可夫过程示例 edge 在常值 1 参考权重下满足 ModelAssumptions。"
+    "en": "The two-state unit-rate open Markov process edge satisfies MarkovCompositionModel with the constant unit reference weight.",
+    "zh": "二态单位速率开放马尔可夫过程示例 edge 在常值 1 参考权重下满足 MarkovCompositionModel。"
   },
   "ChemPaperLib.Composition.MarkovComposition.Example.chain_reversible": {
-    "en": "The three-state open Markov chain formed by serially composing two unit-rate edges satisfies ModelAssumptions with the constant unit reference weight.",
-    "zh": "由两个单位速率边串联复合而成的三态开放马尔可夫链示例 chain 在常值 1 参考权重下满足 ModelAssumptions。"
+    "en": "The three-state open Markov chain formed by serially composing two unit-rate edges satisfies MarkovCompositionModel with the constant unit reference weight.",
+    "zh": "由两个单位速率边串联复合而成的三态开放马尔可夫链示例 chain 在常值 1 参考权重下满足 MarkovCompositionModel。"
   },
   "ChemPaperLib.Composition.MarkovComposition.Example.chain_generator": {
     "en": "Under the three-state relabeling of the glued Markov chain example, its generator matrix equals the 3×3 tridiagonal Laplacian matrix with diagonal entries (-1, -2, -1) and adjacent off-diagonal entries 1.",

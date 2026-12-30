@@ -320,32 +320,32 @@
     "zh": "在重原子价态约束模型中，所有重原子的配位度之和等于 σ 键数的两倍。"
   },
   "ChemPaperLib.Structure.ValenceConstraints.carbon_maxDegree_le_four": {
-    "en": "Under ModelAssumptions with uniform valence 4, the maximum heavy-atom degree of a carbon skeleton graph is at most 4.",
-    "zh": "在统一价态为 4 的 ModelAssumptions 下，碳骨架图的最大重原子度不超过 4。"
+    "en": "Under ValenceConstraintModel with uniform valence 4, the maximum heavy-atom degree of a carbon skeleton graph is at most 4.",
+    "zh": "在统一价态为 4 的 ValenceConstraintModel 下，碳骨架图的最大重原子度不超过 4。"
   },
   "ChemPaperLib.Structure.ValenceConstraints.valence_balance": {
-    "en": "Under ModelAssumptions for any assigned vertex valence function, the number of implicit hydrogens plus twice the number of σ bonds equals the sum of all assigned valences.",
-    "zh": "在满足给定顶点价态函数的 ModelAssumptions 下，隐式氢原子数加上两倍 σ 键数等于所有顶点指定价态之和。"
+    "en": "Under ValenceConstraintModel for any assigned vertex valence function, the number of implicit hydrogens plus twice the number of σ bonds equals the sum of all assigned valences.",
+    "zh": "在满足给定顶点价态函数的 ValenceConstraintModel 下，隐式氢原子数加上两倍 σ 键数等于所有顶点指定价态之和。"
   },
   "ChemPaperLib.Structure.ValenceConstraints.implicitHydrogens_eq": {
-    "en": "Under ModelAssumptions for any assigned vertex valence function, the number of implicit hydrogens equals the total assigned valence minus twice the number of σ bonds.",
-    "zh": "在满足给定顶点价态函数的 ModelAssumptions 下，隐式氢原子数等于总指定价态减去两倍 σ 键数。"
+    "en": "Under ValenceConstraintModel for any assigned vertex valence function, the number of implicit hydrogens equals the total assigned valence minus twice the number of σ bonds.",
+    "zh": "在满足给定顶点价态函数的 ValenceConstraintModel 下，隐式氢原子数等于总指定价态减去两倍 σ 键数。"
   },
   "ChemPaperLib.Structure.ValenceConstraints.carbon_edge_bound": {
-    "en": "Under ModelAssumptions with uniform carbon valence 4, the number of σ bonds in a carbon skeleton is at most twice the number of carbon atoms.",
-    "zh": "在统一碳价态为 4 的 ModelAssumptions 下，碳骨架中的 σ 键数不超过碳原子数的两倍。"
+    "en": "Under ValenceConstraintModel with uniform carbon valence 4, the number of σ bonds in a carbon skeleton is at most twice the number of carbon atoms.",
+    "zh": "在统一碳价态为 4 的 ValenceConstraintModel 下，碳骨架中的 σ 键数不超过碳原子数的两倍。"
   },
   "ChemPaperLib.Structure.ValenceConstraints.carbon_hydrogens_even": {
-    "en": "Under ModelAssumptions with uniform carbon valence 4, the number of implicit hydrogens on any single-bonded carbon skeleton is even.",
-    "zh": "在统一碳价态为 4 的 ModelAssumptions 下，任意单键碳骨架上的隐式氢原子数必为偶数。"
+    "en": "Under ValenceConstraintModel with uniform carbon valence 4, the number of implicit hydrogens on any single-bonded carbon skeleton is even.",
+    "zh": "在统一碳价态为 4 的 ValenceConstraintModel 下，任意单键碳骨架上的隐式氢原子数必为偶数。"
   },
   "ChemPaperLib.Structure.ValenceConstraints.tree_edge_count": {
     "en": "If the heavy-atom skeleton graph in the valence-constraint model is a tree, then its edge count plus 1 equals its vertex count.",
     "zh": "在价态约束模型中，若重原子骨架图是树，则其边数加 1 等于顶点数。"
   },
   "ChemPaperLib.Structure.ValenceConstraints.alkane_formula": {
-    "en": "Under ModelAssumptions with uniform carbon valence 4, an acyclic connected (tree) carbon skeleton with n carbons has exactly 2n + 2 implicit hydrogens.",
-    "zh": "在统一碳价态为 4 的 ModelAssumptions 下，含 n 个碳的树状碳骨架恰好带有 2n + 2 个隐式氢原子。"
+    "en": "Under ValenceConstraintModel with uniform carbon valence 4, an acyclic connected (tree) carbon skeleton with n carbons has exactly 2n + 2 implicit hydrogens.",
+    "zh": "在统一碳价态为 4 的 ValenceConstraintModel 下，含 n 个碳的树状碳骨架恰好带有 2n + 2 个隐式氢原子。"
   },
   "ChemPaperLib.Structure.ValenceConstraints.connected_vertex_bound": {
     "en": "In the valence-constraint model, any connected heavy-atom skeleton graph satisfies |V| ≤ |E| + 1.",
@@ -360,32 +360,32 @@
     "zh": "连通重原子骨架图的 connectedCycleRank 等于 0，当且仅当该图是树。"
   },
   "ChemPaperLib.Structure.ValenceConstraints.carbon_hydrogens_add_twice_rank": {
-    "en": "Under ModelAssumptions with uniform carbon valence 4 on a connected skeleton of n carbons, the implicit hydrogen count plus twice the cycle rank equals 2n + 2.",
-    "zh": "在统一碳价态为 4 的 ModelAssumptions 下，含 n 个碳的连通骨架中，隐式氢数加上两倍环秩等于 2n + 2。"
+    "en": "Under ValenceConstraintModel with uniform carbon valence 4 on a connected skeleton of n carbons, the implicit hydrogen count plus twice the cycle rank equals 2n + 2.",
+    "zh": "在统一碳价态为 4 的 ValenceConstraintModel 下，含 n 个碳的连通骨架中，隐式氢数加上两倍环秩等于 2n + 2。"
   },
   "ChemPaperLib.Structure.ValenceConstraints.carbon_hydrogens_of_rank": {
-    "en": "Under ModelAssumptions with uniform carbon valence 4 on a connected skeleton of n carbons, the implicit hydrogen count equals 2n + 2 minus twice the cycle rank.",
-    "zh": "在统一碳价态为 4 的 ModelAssumptions 下，含 n 个碳的连通骨架的隐式氢数等于 2n + 2 减去两倍环秩。"
+    "en": "Under ValenceConstraintModel with uniform carbon valence 4 on a connected skeleton of n carbons, the implicit hydrogen count equals 2n + 2 minus twice the cycle rank.",
+    "zh": "在统一碳价态为 4 的 ValenceConstraintModel 下，含 n 个碳的连通骨架的隐式氢数等于 2n + 2 减去两倍环秩。"
   },
   "ChemPaperLib.Structure.ValenceConstraints.sum_incidentExcess": {
     "en": "In the organic valence model with multiple bonds, the sum of incident excess bond orders over all heavy atoms equals twice the sum of excess bond orders over all edges.",
     "zh": "在含多重键的有机价态模型中，所有重原子关联的超额键级之和等于所有边上超额键级之和的两倍。"
   },
   "ChemPaperLib.Structure.ValenceConstraints.organic_formula_balance": {
-    "en": "Under OrganicModelAssumptions on a connected C/N/O/X molecular graph, twice the degree of unsaturation plus the counts of hydrogens and halogens equals 2 C + 2 + N.",
-    "zh": "在连通 C/N/O/X 分子图满足 OrganicModelAssumptions 时，两倍不饱和度加上氢原子数与卤素原子数等于 2 C + 2 + N。"
+    "en": "Under OrganicValenceConstraintModel on a connected C/N/O/X molecular graph, twice the degree of unsaturation plus the counts of hydrogens and halogens equals 2 C + 2 + N.",
+    "zh": "在连通 C/N/O/X 分子图满足 OrganicValenceConstraintModel 时，两倍不饱和度加上氢原子数与卤素原子数等于 2 C + 2 + N。"
   },
   "ChemPaperLib.Structure.ValenceConstraints.twice_dbe_eq": {
-    "en": "Under OrganicModelAssumptions on a connected C/N/O/X molecular graph, twice the degree of unsaturation equals 2 C + 2 + N − H − X.",
-    "zh": "在连通 C/N/O/X 分子图满足 OrganicModelAssumptions 时，两倍不饱和度等于 2 C + 2 + N − H − X。"
+    "en": "Under OrganicValenceConstraintModel on a connected C/N/O/X molecular graph, twice the degree of unsaturation equals 2 C + 2 + N − H − X.",
+    "zh": "在连通 C/N/O/X 分子图满足 OrganicValenceConstraintModel 时，两倍不饱和度等于 2 C + 2 + N − H − X。"
   },
   "ChemPaperLib.Structure.ValenceConstraints.nitrogen_rule": {
-    "en": "Under OrganicModelAssumptions on a connected C/N/O/X molecular graph, the number of nitrogen atoms is odd if and only if the combined number of hydrogens and halogens is odd.",
-    "zh": "在连通 C/N/O/X 分子图满足 OrganicModelAssumptions 时，氮原子数为奇数当且仅当氢原子数与卤素原子数之和为奇数。"
+    "en": "Under OrganicValenceConstraintModel on a connected C/N/O/X molecular graph, the number of nitrogen atoms is odd if and only if the combined number of hydrogens and halogens is odd.",
+    "zh": "在连通 C/N/O/X 分子图满足 OrganicValenceConstraintModel 时，氮原子数为奇数当且仅当氢原子数与卤素原子数之和为奇数。"
   },
-  "ChemPaperLib.Structure.ValenceConstraints.modelAssumptions_nonempty": {
-    "en": "The valence-constraint ModelAssumptions record is nonempty, witnessed by the edgeless single-carbon graph with valence 4.",
-    "zh": "价态约束记录 ModelAssumptions 非空，可由价态为 4 的单碳无边图作为见证。"
+  "FormalChem.Structure.ValenceConstraints.ValenceConstraintModel_nonempty": {
+    "en": "The valence-constraint ValenceConstraintModel record is nonempty, witnessed by the edgeless single-carbon graph with valence 4.",
+    "zh": "价态约束记录 ValenceConstraintModel 非空，可由价态为 4 的单碳无边图作为见证。"
   },
   "ChemPaperLib.Structure.MolecularSpanningTrees.treeCount_pos_iff_connected": {
     "en": "In the Kirchhoff molecular spanning-tree model on a finite vertex set, the spanning-tree count is positive if and only if the molecular graph is connected.",
