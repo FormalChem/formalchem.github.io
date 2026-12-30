@@ -107,7 +107,7 @@ def write_pretty(path: Path, data: dict) -> int:
 
 
 _INDEX_FIELDS = (
-    "id", "title", "title_zh", "domain", "kind", "source_repo", "path", "status",
+    "id", "canonical_id", "title", "title_zh", "domain", "kind", "source_repo", "path", "status",
     "proved", "board", "theorems", "derivation_depth", "url", "notes", "notes_zh",
 )
 
@@ -123,7 +123,11 @@ def write_indexes(directory: Path, catalog: dict, texts: dict[str, dict]) -> Non
             for c in [*(entry.get("caveats") or []), *(audit.get("caveats") or [])]
             if isinstance(c, str) and c.strip()
         ))
-        row = {key: entry.get(key) for key in _INDEX_FIELDS}
+        row = {
+            key: entry.get(key)
+            for key in _INDEX_FIELDS
+            if key != "canonical_id" or entry.get(key) is not None
+        }
         row.update(
             audit_verdict=audit.get("verdict"),
             audit_caveats_count=len(caveats),

@@ -56,6 +56,7 @@ export type EntrySemanticAudit = {
 
 export type Entry = {
   id: string
+  canonical_id?: string
   title: string
   title_zh?: string
   domain: string

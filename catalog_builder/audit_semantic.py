@@ -181,13 +181,17 @@ def _load_audit_ledger_text(repo_src: Path) -> str:
         return ""
     text = path.read_text(encoding="utf-8")
     if _ARCHIVE_BEGIN not in text:
+        if _ARCHIVE_END in text:
+            raise RuntimeError(f"invalid archive markers in {path}")
         return text
     if text.count(_ARCHIVE_BEGIN) != 1 or text.count(_ARCHIVE_END) != 1:
         raise RuntimeError(f"invalid archive markers in {path}")
     before, rest = text.split(_ARCHIVE_BEGIN, 1)
     if _ARCHIVE_END not in rest:
         raise RuntimeError(f"invalid archive markers in {path}")
-    manifest, _after = rest.split(_ARCHIVE_END, 1)
+    manifest, after = rest.split(_ARCHIVE_END, 1)
+    if _YAML_FENCE_RE.search(after) or _ARCHIVE_YAML_BLOCK_RE.search(after):
+        raise RuntimeError(f"unexpected YAML code fence after archive end marker in {path}")
     archive_dir = repo_src / "docs" / "audit_archive"
     archive_root = archive_dir.resolve()
     rows: list[tuple[str, str]] = []
@@ -1563,7 +1567,7 @@ def parse_semantic_audit(
             raise RuntimeError(
                 f"Invalid or inconsistent docs/SEMANTIC_AUDIT.md in {src}"
             )
-        require_yaml = parsed["scope"] == "repository" or bool(_YAML_FENCE_RE.search(single_text))
+        require_yaml = parsed["scope"] == "repository" or bool(_YAML_FENCE_RE.search(single_full_text))
         if require_yaml:
             if single_yaml is None:
                 raise RuntimeError(
@@ -1582,6 +1586,8 @@ def parse_semantic_audit(
                     if upstream is None:
                         raise RuntimeError("Cannot verify current chemlib proved catalog")
                     chemlib_proved_ids = set(upstream)
+            # Pass raw single_text so non-compact research-split ledgers retain
+            # `## Coverage Summary` prose while single_yaml carries full sharded records.
             single_owned = _owned_audit_records(
                 src, single_text, single_yaml, parsed, platform_proved_ids, chemlib_proved_ids
             )
@@ -1687,6 +1693,8 @@ def parse_semantic_audit(
         )
     if not platform_yaml["compact"] and (src / "catalog/lineage.yaml").exists():
         _check_lineage(src)
+    # Pass raw platform_raw so `## Coverage Summary` prose is preserved for
+    # non-compact research-split ledgers; platform_yaml holds all sharded records.
     platform_owned_records = _owned_audit_records(
         src,
         platform_raw,

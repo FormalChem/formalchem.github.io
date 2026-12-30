@@ -111,6 +111,11 @@ const hasOverviewProse = Boolean(entry.rationale || entry.notes)
         <span class={entry.source_repo === "chemlib" ? "badge badge-accent" : "badge"}>
           {repoLabel(entry.source_repo)}
         </span>
+        {entry.canonical_id && (
+          <span class="badge" title={t(lang, "entry.canonicalId")}>
+            {t(lang, "entry.canonicalId")}: {entry.canonical_id}
+          </span>
+        )}
         <a class="badge" href={domainHref}>{domainLabel(lang, entry.domain)}</a>
         {entry.derivation_depth && (
           <Term
@@ -339,6 +344,12 @@ const hasOverviewProse = Boolean(entry.rationale || entry.notes)
         <dl class="meta-list">
           <dt>{t(lang, "entry.id")}</dt>
           <dd><code>{entry.id}</code></dd>
+          {entry.canonical_id && (
+            <>
+              <dt>{t(lang, "entry.canonicalId")}</dt>
+              <dd><code>{entry.canonical_id}</code></dd>
+            </>
+          )}
           <dt>{t(lang, "entry.domain")}</dt>
           <dd><a href={domainHref}>{domainLabel(lang, entry.domain)}</a></dd>
           <dt>{t(lang, "entry.repo")}</dt>

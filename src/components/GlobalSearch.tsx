@@ -46,6 +46,7 @@ interface Props {
 
 type IndexEntry = {
   id: string
+  canonical_id?: string | null
   title: string
   title_zh: string | null
   domain: string
@@ -449,6 +450,7 @@ export default function GlobalSearch({ lang, base, domains, conjectures }: Props
     for (const entry of entries) {
       const hay = [
         entry.id,
+        entry.canonical_id ?? "",
         entry.title,
         entry.title_zh ?? "",
         entry.domain,

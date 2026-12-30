@@ -40,6 +40,12 @@ const milestoneCommits = [
   "7f823f1",
   "7904d4e",
   "2f54e08",
+  "809c325",
+  "58f1f2d",
+  "f12b0a5",
+  "3c3e602",
+  "1a355a9",
+  "7a218e6",
 ]
 
 const snapshotMilestones = milestoneCommits
@@ -169,6 +175,42 @@ const versionMilestones = [
     body: zh
       ? "chemlib v0.20.0（commit ac0b7dfe，已发布 GitHub Release 并附 60.55 MB 预编译 `.olean` 缓存）以 182 个已证条目、3,542 条定理（另有 12 条 `Premises` 共享声明，共 3,554 条已审声明）和 215 个 `Chemlib/` 模块（含 21 个领域 `All.lean` 入口）另加根门面 `Chemlib.lean` 为稳定面，独立双盲语义审计记录 118 条 verified_faithful、64 条 verified_with_caveats、0 条 needs_revision、0 条 stale；97 个前提结构 100% 带非空见证，附 9 个可编译 `Examples/`、双语 `docs/API_MAP.md` 与 `lake exe chemlib-cache`；新增 `AdsorptionIsotherm`、`ActivatedRateLaw`、`EquationOfState`、`CanonicalEnsemble` 4 个核心类型类，`DimensionalLawsExt`、`FunProp`、`PositivityExt` 与 6 个核心模块物理定义域守卫，并将历史迁移包袱轻装归档（提交 52b80830，PR #24 / #25）。FormalChem 经 PR #159 轻装重置与 PR #160 升级后锁定于 main @ 809c325a：362 个已证条目、7,328 条定理、362 个模块，审计 141 条 verified_faithful、221 条 verified_with_caveats、0 条 needs_revision、0 条 stale，审计台账压缩为 `SA-BASELINE-COMPACT-v1`（历史永久归档于 588c7f89），4 个下游模块完成物理定义域假设传播并获全票 verified_faithful 复审（3 条由 caveats 升级）。FormalChem-Research 同步升级并锁定 chemlib@v0.20.0 与 mathlib@v4.36.0（PR #5，main @ 5c530e61），含 21 项自包含研究、444 页已编译论文、1,503 个根 `lean/` Lake 模块、9,014 个研究工作区与验证证据 Lean 4 文件及 19 份按字节锁定陈述文件。双仓核心栈合计 544 条已证条目、10,870 条内核验证定理（含 12 条 `Premises` 共 10,882 条已审声明），双盲语义审计 259 条 verified_faithful、285 条 verified_with_caveats、0 条 stale（数字锁定于 2026-12-22）。"
       : "chemlib v0.20.0 (commit ac0b7dfe, published as a GitHub Release with a 60.55 MB precompiled `.olean` cache) presents a stable surface of 182 proved entries, 3,542 theorems (plus 12 shared `Premises` declarations, 3,554 audited declarations in total), and 215 `Chemlib/` modules (including 21 domain `All.lean` entry points) plus the root facade `Chemlib.lean`; its independent dual-blind semantic audit records 118 verified_faithful, 64 verified_with_caveats, 0 needs_revision, and 0 stale, with all 97 premise structures carrying non-empty witnesses, 9 compilable `Examples/`, bilingual `docs/API_MAP.md`, and `lake exe chemlib-cache`. It adds four core type classes (`AdsorptionIsotherm`, `ActivatedRateLaw`, `EquationOfState`, `CanonicalEnsemble`), `DimensionalLawsExt`, `FunProp`, `PositivityExt`, and physical-domain guards for six core modules, and archives historical migration baggage in a travel-light reset (commit 52b80830, PR #24 / PR #25). After PR #159 (travel-light reset) and PR #160 (upgrade), FormalChem locks at main @ 809c325a with 362 proved entries, 7,328 theorems, and 362 modules; its audit records 141 verified_faithful, 221 verified_with_caveats, 0 needs_revision, and 0 stale, with the audit ledger compacted into `SA-BASELINE-COMPACT-v1` (history permanently archived at 588c7f89) and four downstream modules propagating physical-domain hypotheses and receiving unanimous verified_faithful re-audit (three upgraded from caveats). FormalChem-Research upgrades in step, pinning chemlib@v0.20.0 and mathlib@v4.36.0 (PR #5, main @ 5c530e61), with 21 self-contained studies, 444 compiled paper pages, 1,503 root `lean/` Lake modules, 9,014 research-workspace and verification-evidence Lean 4 files, and 19 byte-locked statement files. Across both repositories the core stack holds 544 proved entries and 10,870 kernel-verified theorems (10,882 audited declarations including the 12 `Premises` declarations), with dual-blind semantic audit recording 259 verified_faithful, 285 verified_with_caveats, and 0 stale (figures locked to 2026-12-22).",
+  },
+  {
+    version: "chemlib v0.21.0–v0.30.0",
+    date: "2026-12-23–26",
+    href: `${SITE.upstream_core.repo}/tree/v0.30.0`,
+    title: zh ? "批量模块晋升、Bridges 科学域生效与深度理论化学里程碑" : "Batch promotions, Bridges domain activation, and deep theoretical-chemistry milestones",
+    body: zh
+      ? "连续十个版本批量晋升跨领域核心模块并于 2026-12-24（快照 58f1f2d，583 条目 / 11,932 定理）激活第 21 个科学域 Bridges；v0.29.0–v0.30.0 落成 2D Ising Peierls 长程序、Feinberg–Horn–Jackson 零亏格存在性、无界自伴算子与 Kato–Rellich、Neumann Poincaré 与反应–扩散偏微分方程、核心类型类实例化与化学策略模块，chemlib 扩展至 425 个已证条目、8,825 条注册定理，双仓于 FormalChem v0.7.0（880ded0）达 691 条目 / 14,660 定理。"
+      : "Ten consecutive releases promoted shared core modules in batches and activated the 21st scientific domain Bridges on 2026-12-24 (snapshot 58f1f2d: 583 entries / 11,932 theorems). v0.29.0–v0.30.0 added 2D Ising Peierls long-range order, Feinberg–Horn–Jackson deficiency-zero existence, unbounded self-adjoint operators and Kato–Rellich, Neumann Poincaré and reaction–diffusion PDE results, core-class instances, and chemistry tactics; chemlib reached 425 proved entries and 8,825 registered theorems, with the combined stack reaching 691 entries / 14,660 theorems at FormalChem v0.7.0 (880ded0).",
+  },
+  {
+    version: "chemlib v0.31.0–v0.32.0",
+    date: "2026-12-27",
+    href: `${SITE.upstream_core.repo}/tree/v0.32.0`,
+    title: zh ? "类型签名索引、化学策略与 1.0 前架构清理（峰值 15,145 → 精简后 14,951 定理）" : "Declaration type index, chemistry tactics, and pre-1.0 architectural cleanup (15,145 peak → 14,951 streamlined theorems)",
+    body: zh
+      ? "chemlib v0.31.0 引入 `catalog/type_index.json.gz`（23,795 条声明）支持 Loogle 风格类型签名检索并新增 Kato 库仑自伴与 `TacticM` 决策策略，双仓于 FormalChem v0.8.0（f12b0a5）达到 15,145 条定理峰值（690 条目）。随后 chemlib v0.32.0 完成 1.0 前锁步架构清理，移除 13 个转发存根、134 组附加尾部声明与 22 条 `Foundations → 领域` 反向导入，收敛为 11 个内核核验核心类型类（420 条目 / 9,116 定理）；FormalChem v0.9.0（3c3e602）同步完成迁移，双仓为 686 条目 / 14,951 定理。"
+      : "chemlib v0.31.0 introduced `catalog/type_index.json.gz` (23,795 declarations) for Loogle-style type-signature search along with Kato Coulomb self-adjointness and `TacticM` chemistry tactics, reaching a combined peak of 15,145 theorems (690 entries) at FormalChem v0.8.0 (f12b0a5). chemlib v0.32.0 then executed a pre-1.0 lockstep architectural cleanup removing 13 forwarding stubs, 134 bolt-on tail groups, and 22 reverse `Foundations → domain` imports while retaining 11 kernel-admitted core classes (420 entries / 9,116 theorems); FormalChem v0.9.0 (3c3e602) migrated in step, holding 686 entries / 14,951 theorems combined.",
+  },
+  {
+    version: "chemlib v0.33.1",
+    date: "2026-12-28",
+    href: `${SITE.upstream_core.repo}/tree/v0.33.1`,
+    title: zh ? "零包袱语义清理与 SA-MIGRATION-DEPS-v13 独立搬运证明" : "Zero-baggage semantic cleanup and SA-MIGRATION-DEPS-v13 independent transport proofs",
+    body: zh
+      ? "chemlib v0.33.0 / v0.33.1（7bf6c287）全面消除 `Chemlib/` 中的 `ModelAssumptions` 命名层（46 + 1 个前提结构重命名为领域语义名称、统一 `## Physical Scope`、合并 `CORE-THERMO-06` 与扁平 `*Core`/`*Quantity`/`*Instances` 模块），以硬门禁 G1–G10 锁定 419 条目 / 9,114 定理。FormalChem v0.10.0（快照 1a355a9）同步升级并登记 `SA-MIGRATION-DEPS-v13`，以 69 条独立 Lean 等价证明背书全部受影响声明并完成 201 项双盲复审，双仓为 685 条目 / 14,949 定理。"
+      : "chemlib v0.33.0 / v0.33.1 (7bf6c287) eliminated the `ModelAssumptions` naming layer across `Chemlib/` (46 + 1 premise structures renamed to domain-semantic names, `## Physical Scope` standardized, `CORE-THERMO-06` merged, and flat `*Core`/`*Quantity`/`*Instances` modules removed), locking 419 entries / 9,114 theorems under gates G1–G10. FormalChem v0.10.0 (snapshot 1a355a9) migrated in lockstep under `SA-MIGRATION-DEPS-v13`, backing all 69 Group C changes with independent Lean equivalence proofs and 201 dual-blind re-audits (685 entries / 14,949 theorems combined).",
+  },
+  {
+    version: "chemlib v0.34.1",
+    date: "2026-12-29",
+    href: `${SITE.upstream_core.repo}/tree/v0.34.1`,
+    title: zh ? "Lean v4.37.1 / Mathlib v4.37.1 锁步升级与分片语义审计台账" : "Lean v4.37.1 / Mathlib v4.37.1 lockstep upgrade and sharded semantic audit ledger",
+    body: zh
+      ? "chemlib v0.34.1（3e221aaa）与 FormalChem v0.11.0（快照 7a218e6，a87b61af）同步升级至 Lean v4.37.1 与 Mathlib v4.37.1（`SA-MIGRATION-TOOLCHAIN-v1` 与 `SA-MIGRATION-DEPS-v14`，72 条独立等价搬运证明）。chemlib 将 3,515 条历史审计记录分片至 8 个带 SHA-256 清单校验的归档分片并删除遗留 `Chemlib/Megatheorems/` 目录。双仓共 685 个目录条目、14,951 条内核验证定理（14,978 条已审声明）、688 个专家复核单元与 222 个带见证前提结构，双盲审计 320 条 verified_faithful、365 条 verified_with_caveats、0 条 stale。"
+      : "chemlib v0.34.1 (3e221aaa) and FormalChem v0.11.0 (snapshot 7a218e6, a87b61af) upgraded in lockstep to Lean v4.37.1 and Mathlib v4.37.1 (`SA-MIGRATION-TOOLCHAIN-v1` and `SA-MIGRATION-DEPS-v14`, with 72 independent Lean transport equivalence proofs). chemlib sharded 3,515 historical audit records across 8 SHA-256-verified archive shards and deleted the legacy `Chemlib/Megatheorems/` directory. Combined totals stand at 685 catalog entries, 14,951 kernel-verified theorems (14,978 audited declarations), 688 expert-review units, and 222 witnessed premise structures, with 320 verified_faithful, 365 verified_with_caveats, and 0 stale.",
   },
 ]
 
