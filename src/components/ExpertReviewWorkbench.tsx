@@ -941,26 +941,10 @@ function downloadFile(filename: string, content: string, mime: string): void {
 }
 
 function copyText(text: string): Promise<void> {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
     return navigator.clipboard.writeText(text)
   }
-  return new Promise((resolve, reject) => {
-    try {
-      const area = document.createElement("textarea")
-      area.value = text
-      area.setAttribute("readonly", "")
-      area.style.position = "fixed"
-      area.style.opacity = "0"
-      document.body.appendChild(area)
-      area.select()
-      const ok = document.execCommand("copy")
-      area.remove()
-      if (ok) resolve()
-      else reject(new Error("copy failed"))
-    } catch (err) {
-      reject(err)
-    }
-  })
+  return Promise.reject(new Error("Clipboard API unavailable"))
 }
 
 function titleOf(unit: Unit, lang: Lang): string {

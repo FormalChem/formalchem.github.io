@@ -84,12 +84,12 @@ INFRASTRUCTURE = {"Megatheorems", "Meta"}
 # Curated showcase declarations rendered on the portal with verbatim Lean 4
 # type signatures extracted directly from dual-blind-audited core chemistry modules.
 FEATURED_EXAMPLE_FQNS: tuple[str, ...] = (
-    "ChemPaperLib.Thermodynamics.GibbsPhaseRule.gibbs_phase_rule_nonreactive",
-    "ChemPaperLib.StatisticalMechanics.Equipartition.equipartition_per_degree",
-    "ChemPaperLib.Electrochemistry.Marcus.marcusBarrier_from_parabolas",
-    "ChemPaperLib.Kinetics.ArrheniusLaw.log_arrhenius",
-    "ChemPaperLib.QuantumChemistry.SpinHalf.bloch_orthogonal_iff_antipodal",
-    "ChemPaperLib.Foundations.Stoichiometry.dotProduct_eq_zero_of_mem_conservationSubspace",
+    "Chemlib.Thermodynamics.GibbsPhaseRule.gibbs_phase_rule_nonreactive",
+    "Chemlib.StatisticalMechanics.Equipartition.equipartition_per_degree",
+    "Chemlib.Electrochemistry.Marcus.marcusBarrier_from_parabolas",
+    "Chemlib.Kinetics.ArrheniusLaw.log_arrhenius",
+    "Chemlib.QuantumChemistry.SpinHalf.bloch_orthogonal_iff_antipodal",
+    "Chemlib.Foundations.Stoichiometry.dotProduct_eq_zero_of_mem_conservationSubspace",
 )
 
 # Which board an entry lands on, keyed by its (kind, status). A proved entry is
