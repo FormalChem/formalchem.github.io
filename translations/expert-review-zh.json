@@ -5841,6 +5841,17 @@
     ],
     "expert_rationale_zh": null
   },
+  "M5-W22-FilmInterfacialResistance": {
+    "title_zh": "双膜传质中的有限界面阻力",
+    "doc_summary_zh": "双膜稳态传质与被动线性界面动力学——在两层膜的串联阻力上加入界面压力降，推导通量、界面坐标、零阻力极限、单调性、无限阻力极限与 Fick 平板桥接。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [
+      "稳态平面双膜模型，膜传导系数恒定，界面为被动线性动力学压降，且气相压力基准下的界面动力学阻力 R ≥ 0；不包含化学反应增强（Hatta 数或增强因子）、界面积累以及主动或非线性界面。",
+      "采用稀的单溶质基准下的线性 Henry 平衡（零动力学压降时 pi = m * ci），不含主体流动（Stefan）修正；R 是未从微观速率定律导出的现象学自由参数，Treybal 参考文献只覆盖无阻力的基础双膜模型。",
+      "resistiveFlux_zero_drive 未加入 kG、kL、m 与 R 的正性及非零假设，因此通过全定义除法（0 / 0 = 0）包含 resistiveTotal = 0 的退化情形；物理解释必须限于声明的有效范围（0 < kG、0 < kL、0 < m、0 ≤ R）。"
+    ],
+    "expert_rationale_zh": null
+  },
   "M5-W22-FilmTheory": {
     "title_zh": "双膜理论与总传质系数",
     "doc_summary_zh": "双膜理论与总传质系数：两层停滞平面膜携带相同的稳态扩散通量朝向液相。气相坐标以压力为基准表示，液相坐标以理想稀活度为基准表示。这些坐标与摩尔浓度之间的恒定换算因子被吸收到各自的传质参数中。每个扩散系数和膜厚均为正。界面处于局部 Henry 平衡，既无界面阻力也无反应。",
@@ -6093,6 +6104,18 @@
     "model_assumptions_zh": [],
     "caveats_zh": [
       "闭-闭 Danckwerts 边界条件，速度恒定且为一级衰减；定义开-开方差 2/Pe + 8/Pe^2 并证明其零 Pe 极限，但文件内未推导该方差公式。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "M5-W24-AxialDispersionOpenMoments": {
+    "title_zh": "开式轴向弥散的浓度矩与边界观测量",
+    "doc_summary_zh": "开-开轴向弥散中的守恒浓度矩——在两个无限半线上以点脉冲和增长模排除条件求解稳态层级，推导 openVariance、净通量出口矩及其与闭式出口观测量的严格比较。",
+    "model_assumptions_zh": [],
+    "caveats_zh": [
+      "求解的是无反应或 Damköhler 项的示踪剂开-开边值问题，定义在两个无限半线上，x = 0 处有点脉冲且具有恒定正 Peclet 数；得到 openVariance = 2/p + 8/p^2，不涵盖有限闭-闭（Danckwerts）问题或有限容器的开-开结果。",
+      "矩方程（m' = p * (m - j)，j' = source）、脉冲通量跳跃、上游通量衰减以及下游无增长模条件 exp(-p * x) * mRight x -> 0（该条件断言 mRight = o(exp(p * x))，弱于有界性）均作为 OpenMomentBalance 前提给出，而该前提本身不携带 p > 0；在反常时间积分下对含时脉冲 PDE 求导并舍弃边界项没有形式化。",
+      "x = 1 处的出口观测量是按单位零阶矩归一化的驻留浓度矩；闭式与开式比较具有不同均值（1 与 1 + 2/p），使用绝对方差而不是按均值归一化的方差；openVariance_gt_firstPassage 中的 2/p 是直接给定的基准，并非从首达边值问题推导。",
+      "openNetFlux_outlet_moments 计算的是带符号守恒净通量 j = c - c' / p 的矩，而 j 不是非负密度，因此 2/p + 5/p^2 是形式矩组合，不应解释为统计意义上的停留时间方差。"
     ],
     "expert_rationale_zh": null
   },

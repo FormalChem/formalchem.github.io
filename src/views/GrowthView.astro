@@ -27,7 +27,7 @@ function pointAt(commit: string): { point: GrowthPoint; index: number } | undefi
   return { point: series[index], index }
 }
 
-const milestoneCommits = [
+const snapshotCommits = [
   "160e86c",
   "af02972",
   "f49bb8e",
@@ -47,9 +47,10 @@ const milestoneCommits = [
   "1a355a9",
   "a87b61a",
   "3f19f87",
+  "f0443ac",
 ]
 
-const snapshotMilestones = milestoneCommits
+const snapshotPoints = snapshotCommits
   .map((commit) => pointAt(commit))
   .filter((item): item is { point: GrowthPoint; index: number } => Boolean(item))
   .map(({ point, index }) => {
@@ -63,7 +64,7 @@ const snapshotMilestones = milestoneCommits
     }
   })
 
-const versionMilestones = [
+const versionNotes = [
   {
     version: "chemlib v0.5.0",
     href: `${SITE.upstream_core.repo}/tree/v0.5.0`,
@@ -107,7 +108,7 @@ const versionMilestones = [
   {
     version: "chemlib v0.12.0",
     href: `${SITE.upstream_core.repo}/tree/v0.12.0`,
-    title: zh ? "下游去重首轮落地：FinsetEnsemble 与三项高扇入晋升" : "Deduplication Wave 1: FinsetEnsemble and three high-fan-in promotions",
+    title: zh ? "下游去重首轮落地：FinsetEnsemble 与三项高扇入晋升" : "Deduplication Round 1: FinsetEnsemble and three high-fan-in promotions",
     body: zh
       ? "chemlib v0.12.0 新增 FinsetEnsemble（28 条定理）并 1:1 晋升 LaSalle、HeatCapacityRelations 与 VanDerWaals（57 条定理），驱动 FormalChem 原地去重 5 个模块并退役 3 个已晋升模块，净删 1,287 行 Lean 代码（零定理丢失）；chemlib 共 3,007 条定理，双仓达 537 个已证条目、10,859 条已验算定理。"
       : "chemlib v0.12.0 adds FinsetEnsemble (28 theorems) and promotes LaSalle, HeatCapacityRelations, and VanDerWaals (57 theorems) 1:1, enabling FormalChem to deduplicate five modules in place and retire three promoted modules for a net reduction of 1,287 Lean lines with zero theorem loss; chemlib holds 3,007 theorems, and across both repositories there are 537 proved entries and 10,859 kernel-verified theorems.",
@@ -115,7 +116,7 @@ const versionMilestones = [
   {
     version: "chemlib v0.13.0",
     href: `${SITE.upstream_core.repo}/tree/v0.13.0`,
-    title: zh ? "下游去重第二轮落地：五项高扇入基础模块晋升与零新增谐振子系综复用" : "Deduplication Wave 2: five high-fan-in promotions and zero-addition harmonic oscillator reuse",
+    title: zh ? "下游去重第二轮落地：五项高扇入基础模块晋升与零新增谐振子系综复用" : "Deduplication Round 2: five high-fan-in promotions and zero-addition harmonic oscillator reuse",
     body: zh
       ? "chemlib v0.13.0 1:1 晋升 BrownianLangevin、NernstPlanck、ClausiusInequality、BendixsonDulac 与 LindemannFalloff（101 条定理），驱动 FormalChem 退役 5 个已晋升模块并切换 11 个下游消费方；同时在不新增 chemlib 代码的前提下，重构 EinsteinSolid、PlanckRadiation 与 MossbauerRecoilFreeFraction 直接复用既有 HarmonicOscillatorEnsemble，FormalChem 净删 1,564 行 Lean 代码（两轮累计净删 2,851 行，零定理丢失）。chemlib 共 3,108 条定理，双仓维持 537 个已证条目、10,859 条已验算定理。"
       : "chemlib v0.13.0 promotes BrownianLangevin, NernstPlanck, ClausiusInequality, BendixsonDulac, and LindemannFalloff (101 theorems) 1:1, enabling FormalChem to retire all five modules and migrate 11 downstream consumers; with zero new chemlib lines, EinsteinSolid, PlanckRadiation, and MossbauerRecoilFreeFraction are refactored in place to reuse HarmonicOscillatorEnsemble, removing a net 1,564 Lean lines from FormalChem (2,851 cumulative across two rounds, zero theorem loss). chemlib holds 3,108 theorems, and across both repositories there are 537 proved entries and 10,859 kernel-verified theorems.",
@@ -123,7 +124,7 @@ const versionMilestones = [
   {
     version: "chemlib v0.14.0",
     href: `${SITE.upstream_core.repo}/tree/v0.14.0`,
-    title: zh ? "下游去重第三轮落地：六项高扇入基础模块晋升与原地去重" : "Deduplication Wave 3: six high-fan-in promotions and in-place deduplication",
+    title: zh ? "下游去重第三轮落地：六项高扇入基础模块晋升与原地去重" : "Deduplication Round 3: six high-fan-in promotions and in-place deduplication",
     body: zh
       ? "chemlib v0.14.0 1:1 晋升 Equivariance、HagenPoiseuille、PolyaEnumeration、LimitingCurrent、GouyChapman 与 EntropyProduction（118 条定理），驱动 FormalChem 退役 6 个已晋升模块并切换 13 个下游文件；同时在不新增 chemlib 代码的前提下，原地精简 GibbsAdsorption（复用 LangmuirIsotherm）与 ChemicalEquilibriumStatMech，FormalChem 再净删 1,944 行 Lean 代码（三轮累计净删 4,795 行，零定理丢失）。chemlib 共 3,226 条定理，双仓维持 537 个已证条目、10,859 条已验算定理。"
       : "chemlib v0.14.0 promotes Equivariance, HagenPoiseuille, PolyaEnumeration, LimitingCurrent, GouyChapman, and EntropyProduction (118 theorems) 1:1, enabling FormalChem to retire all six modules and migrate 13 downstream files; with zero new chemlib lines, GibbsAdsorption (reusing LangmuirIsotherm) and ChemicalEquilibriumStatMech are deduplicated in place, removing a net 1,944 Lean lines from FormalChem (4,795 cumulative across three rounds, zero theorem loss). chemlib holds 3,226 theorems, and across both repositories there are 537 proved entries and 10,859 kernel-verified theorems.",
@@ -131,7 +132,7 @@ const versionMilestones = [
   {
     version: "chemlib v0.15.0",
     href: `${SITE.upstream_core.repo}/tree/v0.15.0`,
-    title: zh ? "下游去重第四轮落地：五项高扇入基础模块晋升与气粒分配原地去重" : "Deduplication Wave 4: five high-fan-in promotions and GasParticlePartitioning reuse",
+    title: zh ? "下游去重第四轮落地：五项高扇入基础模块晋升与气粒分配原地去重" : "Deduplication Round 4: five high-fan-in promotions and GasParticlePartitioning reuse",
     body: zh
       ? "chemlib v0.15.0 1:1 晋升 SignalFlowGraphs、MeanFieldMagnetization、RouseDynamics 及环境输运链 DarcyFlow / ContaminantTransport（142 条定理），驱动 FormalChem 退役 5 个已晋升模块并切换 10 个下游文件；同时在不新增 chemlib 代码的前提下，原地精简 GasParticlePartitioning（复用 LangmuirIsotherm），FormalChem 再净删 3,029 行 Lean 代码（四轮累计净删 7,824 行，零定理丢失）。chemlib 共 3,368 条定理，双仓维持 537 个已证条目、10,859 条已验算定理。"
       : "chemlib v0.15.0 promotes SignalFlowGraphs, MeanFieldMagnetization, RouseDynamics, and the environmental transport chain DarcyFlow / ContaminantTransport (142 theorems) 1:1, enabling FormalChem to retire all five modules and migrate 10 downstream files; with zero new chemlib lines, GasParticlePartitioning is deduplicated in place to reuse LangmuirIsotherm, removing a net 3,029 Lean lines from FormalChem (7,824 cumulative across four rounds, zero theorem loss). chemlib holds 3,368 theorems, and across both repositories there are 537 proved entries and 10,859 kernel-verified theorems.",
@@ -139,10 +140,10 @@ const versionMilestones = [
   {
     version: "chemlib v0.16.0",
     href: `${SITE.upstream_core.repo}/tree/v0.16.0`,
-    title: zh ? "下游去重第五轮收官：分子对称性链晋升，非包装高扇入基础模块清零" : "Deduplication Wave 5: molecular symmetry chain promotion completing high-fan-in consolidation",
+    title: zh ? "下游去重第五轮收官：分子对称性链晋升，非包装高扇入基础模块清零" : "Deduplication Round 5: molecular symmetry chain promotion completing high-fan-in consolidation",
     body: zh
       ? "chemlib v0.16.0 1:1 晋升结构对称性双模块链 AutomorphismActions 与 PointGroupOperations（42 条定理），驱动 FormalChem 退役最后 2 个非包装高扇入基础模块（−682 行）并切换 3 个直接下游文件；五轮累计净删 8,506 行 Lean 代码（零定理丢失），FormalChem 中 fanin ≥ 2 的非包装基础模块已清零，导入 chemlib 占比达 64.4%（233/362）。chemlib 共 3,410 条定理，双仓维持 537 个已证条目、10,859 条已验算定理，L0–L3 推导深度 537/537 全覆盖。"
-      : "chemlib v0.16.0 promotes the two-module molecular symmetry chain AutomorphismActions and PointGroupOperations (42 theorems) 1:1, enabling FormalChem to retire the last two non-wrapper high-fan-in foundational modules (−682 lines) and migrate three direct downstream files; across all five waves, a cumulative net 8,506 Lean lines are removed with zero theorem loss, zero non-wrapper fan-in ≥ 2 foundational modules remain in FormalChem, and chemlib adoption reaches 64.4% (233/362). chemlib holds 3,410 theorems, and across both repositories there are 537 proved entries and 10,859 kernel-verified theorems, with L0–L3 derivation depth covering all 537 entries.",
+      : "chemlib v0.16.0 promotes the two-module molecular symmetry chain AutomorphismActions and PointGroupOperations (42 theorems) 1:1, enabling FormalChem to retire the last two non-wrapper high-fan-in foundational modules (−682 lines) and migrate three direct downstream files; across all five rounds, a cumulative net 8,506 Lean lines are removed with zero theorem loss, zero non-wrapper fan-in ≥ 2 foundational modules remain in FormalChem, and chemlib adoption reaches 64.4% (233/362). chemlib holds 3,410 theorems, and across both repositories there are 537 proved entries and 10,859 kernel-verified theorems, with L0–L3 derivation depth covering all 537 entries.",
   },
   {
     version: "chemlib v0.17.0",
@@ -166,7 +167,7 @@ const versionMilestones = [
     title: zh ? "无消费样板 ModelAssumptions 外壳彻底退场，97 个前提结构全部带非空见证" : "All unconsumed boilerplate ModelAssumptions shells retired, leaving 97 premise structures each with a non-empty witness",
     body: zh
       ? `chemlib v0.19.0（193 个 Lean 模块 / 175 个条目 / 3,338 条定理 / 3,350 条已审声明，含 12 条 Foundations.Premises 共享声明）退场全部剩余 27 个未被消费的样板 ModelAssumptions 外壳（40 条包装声明，前提结构由 124 精简至 97 个），零科学定理损失。剩余 97 个前提结构体中，42 个为经 \`.ilean\` 核实由本地或跨仓真实消费的 ModelAssumptions，55 个为领域命名结构体，全部带显式非空见证，0 个无消费样板壳残留。50 个受影响条目完成跨模型双盲语义审计，chemlib 全部 175 个条目现记录 115 条 verified_faithful、60 条 verified_with_caveats、0 条 stale。FormalChem 通过哈希链发布台账零受影响条目平滑接入 chemlib@v0.19.0；随后经 PR #155 BET 饱和边界反例、PR #156 审计批处理提速与 PR #157 退场全部 78 个未消费 ModelAssumptions 样板外壳后锁定于 FormalChem main @ 9858c729，双仓共 537 条已证明条目、10,666 条内核验证定理（FormalChem 362 个条目 / 7,328 条定理，chemlib 175 个条目 / 3,338 条定理），独立双盲语义审计与 L0–L3 推导深度均为 537/537 全覆盖。`
-      : `chemlib v0.19.0 (193 Lean modules / 175 entries / 3,338 theorems / 3,350 audited declarations including 12 shared Chemlib.Foundations.Premises declarations) retires all remaining 27 unconsumed boilerplate ModelAssumptions shells (40 wrapper declarations; premise structures 124 → 97) with zero loss of scientific theorems. Of the 97 remaining premise structures, 42 are ModelAssumptions structures verified via \`.ilean\` as locally or cross-repository consumed and 55 are domain-named structures, all with explicit non-empty witnesses and 0 unconsumed boilerplate shells remaining. Fifty affected entries completed cross-model dual-blind semantic audit; across all 175 chemlib entries the ledger records 115 verified_faithful, 60 verified_with_caveats, and 0 stale. FormalChem adopts chemlib@v0.19.0 through its hash-chained release registry with zero affected entries; after PR #155 (BET saturation-boundary counterexample), PR #156 (audit batch-replay speedup), and PR #157 (retiring all 78 remaining unconsumed ModelAssumptions shells), the snapshot at FormalChem main @ 9858c729 holds 537 proved entries and 10,666 kernel-verified theorems across both repositories (FormalChem 362 entries / 7,328 theorems and chemlib 175 entries / 3,338 theorems), with independent dual-blind semantic audit and L0–L3 derivation depth covering all 537 entries.`,
+      : `chemlib v0.19.0 (193 Lean modules / 175 entries / 3,338 theorems / 3,350 audited declarations including 12 shared Chemlib.Foundations.Premises declarations) retires all remaining 27 unconsumed boilerplate ModelAssumptions shells (40 wrapper declarations; premise structures 124 → 97) with zero loss of scientific theorems. Of the 97 remaining premise structures, 42 are ModelAssumptions structures verified via \`.ilean\` as locally or cross-repository consumed and 55 are domain-named structures, all with explicit non-empty witnesses and 0 unconsumed boilerplate shells remaining. Fifty affected entries completed cross-model dual-blind semantic audit; across all 175 chemlib entries the ledger records 115 verified_faithful, 60 verified_with_caveats, and 0 stale. FormalChem adopts chemlib@v0.19.0 through its hash-chained release registry with zero affected entries; after PR #155 (BET saturation-boundary counterexample), PR #156 (audit grouped-replay speedup), and PR #157 (retiring all 78 remaining unconsumed ModelAssumptions shells), the snapshot at FormalChem main @ 9858c729 holds 537 proved entries and 10,666 kernel-verified theorems across both repositories (FormalChem 362 entries / 7,328 theorems and chemlib 175 entries / 3,338 theorems), with independent dual-blind semantic audit and L0–L3 derivation depth covering all 537 entries.`,
   },
   {
     version: "chemlib v0.20.0",
@@ -181,10 +182,10 @@ const versionMilestones = [
     version: "chemlib v0.21.0–v0.30.0",
     date: "2026-12-23–26",
     href: `${SITE.upstream_core.repo}/tree/v0.30.0`,
-    title: zh ? "批量模块晋升、Bridges 科学域生效与深度理论化学里程碑" : "Batch promotions, Bridges domain activation, and deep theoretical-chemistry milestones",
+    title: zh ? "成组模块晋升、Bridges 科学域生效与深度理论化学节点" : "Grouped promotions, Bridges domain activation, and deep theoretical-chemistry release points",
     body: zh
-      ? "连续十个版本批量晋升跨领域核心模块并于 2026-12-24（快照 58f1f2d，583 条目 / 11,932 定理）激活第 21 个科学域 Bridges；v0.29.0–v0.30.0 落成 2D Ising Peierls 长程序、Feinberg–Horn–Jackson 零亏格存在性、无界自伴算子与 Kato–Rellich、Neumann Poincaré 与反应–扩散偏微分方程、核心类型类实例化与化学策略模块，chemlib 扩展至 425 个已证条目、8,825 条注册定理，双仓于 FormalChem v0.7.0（880ded0）达 691 条目 / 14,660 定理。"
-      : "Ten consecutive releases promoted shared core modules in batches and activated the 21st scientific domain Bridges on 2026-12-24 (snapshot 58f1f2d: 583 entries / 11,932 theorems). v0.29.0–v0.30.0 added 2D Ising Peierls long-range order, Feinberg–Horn–Jackson deficiency-zero existence, unbounded self-adjoint operators and Kato–Rellich, Neumann Poincaré and reaction–diffusion PDE results, core-class instances, and chemistry tactics; chemlib reached 425 proved entries and 8,825 registered theorems, with the combined stack reaching 691 entries / 14,660 theorems at FormalChem v0.7.0 (880ded0).",
+      ? "连续十个版本成组晋升跨领域核心模块并于 2026-12-24（快照 58f1f2d，583 条目 / 11,932 定理）激活第 21 个科学域 Bridges；v0.29.0–v0.30.0 落成 2D Ising Peierls 长程序、Feinberg–Horn–Jackson 零亏格存在性、无界自伴算子与 Kato–Rellich、Neumann Poincaré 与反应–扩散偏微分方程、核心类型类实例化与化学策略模块，chemlib 扩展至 425 个已证条目、8,825 条注册定理，双仓于 FormalChem v0.7.0（880ded0）达 691 条目 / 14,660 定理。"
+      : "Ten consecutive releases promoted shared core modules in groups and activated the 21st scientific domain Bridges on 2026-12-24 (snapshot 58f1f2d: 583 entries / 11,932 theorems). v0.29.0–v0.30.0 added 2D Ising Peierls long-range order, Feinberg–Horn–Jackson deficiency-zero existence, unbounded self-adjoint operators and Kato–Rellich, Neumann Poincaré and reaction–diffusion PDE results, core-class instances, and chemistry tactics; chemlib reached 425 proved entries and 8,825 registered theorems, with the combined stack reaching 691 entries / 14,660 theorems at FormalChem v0.7.0 (880ded0).",
   },
   {
     version: "chemlib v0.31.0–v0.32.0",
@@ -215,12 +216,12 @@ const versionMilestones = [
   },
   {
     version: "v0.35.0 / v0.12.0",
-    date: "2026-12-30",
+    date: "2026-12-31",
     href: `${SITE.upstream_core.repo}/tree/v0.35.0`,
     title: zh ? "chemlib v0.35.0 增量 canonical_id 与 FormalChem v0.12.0 全量语义清理与分片台账" : "chemlib v0.35.0 additive canonical_id and FormalChem v0.12.0 semantic cleanup and sharded ledger",
     body: zh
-      ? "chemlib v0.35.0（2ffd3133）为全部 419/419 个活跃条目落地增量 `canonical_id`（零 `.lean` 改动、零 API 漂移）并核验 Reservoir 4/4 收录标准。FormalChem v0.12.0（快照 3f19f87）将 81 个 `ModelAssumptions` 前提结构与 1 个 `abbrev` 重命名为领域语义结构（`docs/MIGRATION_v0120.json`），全部 306/306 模块统一 `## Physical Scope`，退场空命名空间 `Megatheorems`（22 → 21），将语义审计台账由 6.96 MB 分片归档至 1.23 MB（5 个 SHA-256 分片），为 `v14` 搬运回放补齐密码学差分承诺，并完成 266/266 活跃条目全新双盲复审（45 条 verified_faithful、221 条 verified_with_caveats、0 条 stale）。双仓维持 685 条目 / 14,951 定理、22 个活跃命名空间（21 科学域 + `Meta`），合计 313 条 verified_faithful、372 条 verified_with_caveats、0 条 stale。"
-      : "chemlib v0.35.0 (2ffd3133) added non-breaking `canonical_id` to all 419/419 active entries (zero `.lean` edits, zero API drift) and verified 4/4 Lean Reservoir inclusion criteria. FormalChem v0.12.0 (snapshot 3f19f87) renamed all 81 `ModelAssumptions` premise structures plus 1 `abbrev` to domain-semantic names (`docs/MIGRATION_v0120.json`), standardized `## Physical Scope` across all 306/306 modules, retired the empty `Megatheorems` namespace (22 → 21), sharded the semantic audit ledger from 6.96 MB to 1.23 MB across 5 SHA-256-verified archive files, hardened `v14` transport replay with cryptographic delta commitments, and completed 266/266 fresh dual-blind re-audits (45 verified_faithful, 221 verified_with_caveats, 0 stale). Combined totals hold 685 entries / 14,951 theorems across 22 active namespaces (21 scientific + `Meta`), with 313 verified_faithful, 372 verified_with_caveats, and 0 stale.",
+      ? "chemlib v0.35.0（2ffd3133）为全部 419/419 个活跃条目落地增量 `canonical_id`（零 `.lean` 改动、零 API 漂移）并核验 Reservoir 4/4 收录标准。FormalChem v0.12.0（快照 f0443acc）将 81 个 `ModelAssumptions` 前提结构与 1 个 `abbrev` 重命名为领域语义结构（`docs/MIGRATION_v0120.json`），全部 306/306 模块统一 `## Physical Scope`，退场空命名空间 `Megatheorems`（22 → 21），将语义审计台账由 6.96 MB 分片归档至 1.23 MB（5 个 SHA-256 分片），为 `v14` 搬运回放补齐密码学差分承诺，并完成 268/268 活跃条目全新双盲复审，保护声明总数更新为 5,865。双仓现为 687 条目 / 14,981 定理、22 个活跃命名空间（21 个科学域 + `Meta`），690 个专家复核单元。"
+      : "chemlib v0.35.0 (2ffd3133) added non-breaking `canonical_id` to all 419/419 active entries (zero `.lean` edits, zero API drift) and verified 4/4 Lean Reservoir inclusion criteria. FormalChem v0.12.0 (snapshot f0443acc) renamed all 81 `ModelAssumptions` premise structures plus 1 `abbrev` to domain-semantic names (`docs/MIGRATION_v0120.json`), standardized `## Physical Scope` across all 306/306 modules, retired the empty `Megatheorems` namespace (22 → 21), sharded the semantic audit ledger from 6.96 MB to 1.23 MB across 5 SHA-256-verified archive files, hardened `v14` transport replay with cryptographic delta commitments, and completed 268/268 fresh dual-blind re-audits with 5,865 protected declarations. The combined stack now holds 687 entries / 14,981 theorems across 22 active namespaces (21 scientific + `Meta`), with 690 expert-review units.",
   },
 ]
 
@@ -294,10 +295,10 @@ function signed(value: number | null): string {
     </div>
   </section>
 
-  <section class="wrap section" id="milestones">
-    <p class="section-label">{zh ? "历史演进里程碑" : "HISTORICAL MILESTONES"}</p>
+  <section class="wrap section" id="snapshot-points">
+    <p class="section-label">{zh ? "历史演进节点" : "HISTORICAL SNAPSHOT POINTS"}</p>
     <div class="section-head">
-      <h2>{zh ? "数据快照里程碑" : "Snapshot milestones"}</h2>
+      <h2>{zh ? "数据快照节点" : "Snapshot release points"}</h2>
       <p>
         {zh
           ? "从真实 git 快照中选取的关键节点，增量相对上一快照计算。"
@@ -320,7 +321,7 @@ function signed(value: number | null): string {
         </thead>
         <tbody>
           {
-            snapshotMilestones.map((point) => (
+            snapshotPoints.map((point) => (
               <tr>
                 <td><code>{point.date}</code></td>
                 <td><code>{point.commit}</code></td>
@@ -337,7 +338,7 @@ function signed(value: number | null): string {
     </div>
 
     <div class="section-head">
-      <h2>{zh ? "版本与架构里程碑" : "Version and architecture milestones"}</h2>
+      <h2>{zh ? "版本与架构节点" : "Version and architecture release points"}</h2>
       <p>
         {zh
           ? "与数据快照互补的 chemlib 版本锚点。"
@@ -346,7 +347,7 @@ function signed(value: number | null): string {
     </div>
     <div class="roadmap-grid mb-3">
       {
-        versionMilestones.map((item) => (
+        versionNotes.map((item) => (
           <article class="roadmap-card">
             <div class="badge-row">
               <span class="badge badge-accent">{item.version}</span>

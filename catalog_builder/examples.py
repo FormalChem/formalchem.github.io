@@ -183,10 +183,12 @@ def extract_featured_examples(
                 fqn = cand
                 break
         if not hit:
-            continue
+            raise RuntimeError(
+                f"Featured example FQN did not resolve in the live catalog: {canonical_fqn}"
+            )
         entry, module = hit
         if not module:
-            continue
+            raise RuntimeError(f"Featured example {fqn} has no owning Lean module")
         if entry.get("source_repo") == "chemlib":
             if chemlib_src is None or not chemlib_repo_url or not chemlib_full_sha:
                 raise RuntimeError(
@@ -203,7 +205,7 @@ def extract_featured_examples(
         rel_file = module.replace(".", "/") + ".lean"
         lean_path = owner_src / rel_file
         if not lean_path.is_file():
-            continue
+            raise RuntimeError(f"Featured example {fqn} Lean file is missing: {lean_path}")
 
         cache_key = (owner_src, rel_file)
         lines = file_cache.get(cache_key)
@@ -222,11 +224,11 @@ def extract_featured_examples(
                 line_idx = idx
                 break
         if line_idx is None:
-            continue
+            raise RuntimeError(f"Featured example declaration is missing from {lean_path}: {fqn}")
 
         signature = _extract_lean_signature(lines, line_idx)
         if not signature:
-            continue
+            raise RuntimeError(f"Featured example declaration has an empty signature: {fqn}")
 
         line_no = line_idx + 1
         item: dict = {
