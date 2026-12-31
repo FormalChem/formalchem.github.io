@@ -6112,8 +6112,8 @@
     "doc_summary_zh": "开-开轴向弥散中的守恒浓度矩——在两个无限半线上以点脉冲和增长模排除条件求解稳态层级，推导 openVariance、净通量出口矩及其与闭式出口观测量的严格比较。",
     "model_assumptions_zh": [],
     "caveats_zh": [
-      "求解的是无反应或 Damköhler 项的示踪剂开-开边值问题，定义在两个无限半线上，x = 0 处有点脉冲且 Peclet 数为正数；得到 openVariance = 2/p + 8/p^2，不涵盖有限闭-闭（Danckwerts）问题或有限容器的开-开结果。",
-      "矩方程（m' = p * (m - j)，j' = source）、脉冲通量跳跃、上游通量衰减以及下游无增长模条件 exp(-p * x) * mRight x -> 0（该条件断言 mRight = o(exp(p * x))，弱于有界性）均作为 OpenMomentBalance 前提给出，而该前提本身不携带 p > 0；在不正规时间积分下对含时脉冲 PDE 求导并舍弃边界项没有形式化。",
+      "求解的是无反应或 Damköhler 项的示踪剂开-开边值问题，定义在两个无限半线上，x = 0 处有点脉冲且具有恒定正 Peclet 数；得到 openVariance = 2/p + 8/p^2，不涵盖有限闭-闭（Danckwerts）问题或有限容器的开-开结果。",
+      "矩方程（m' = p * (m - j)，j' = source）、脉冲通量跳跃、上游通量衰减以及下游无增长模条件 exp(-p * x) * mRight x -> 0（该条件断言 mRight = o(exp(p * x))，弱于有界性）均作为 OpenMomentBalance 前提给出，而该前提本身不携带 p > 0；在反常时间积分下对含时脉冲 PDE 求导并舍弃边界项没有形式化。",
       "x = 1 处的出口观测量是按单位零阶矩归一化的驻留浓度矩；闭式与开式比较具有不同均值（1 与 1 + 2/p），使用绝对方差而不是按均值归一化的方差；openVariance_gt_firstPassage 中的 2/p 是直接给定的基准，并非从首达边值问题推导。",
       "openNetFlux_outlet_moments 计算的是带符号守恒净通量 j = c - c' / p 的矩，而 j 不是非负密度，因此 2/p + 5/p^2 是形式矩组合，不应解释为统计意义上的停留时间方差。"
     ],
