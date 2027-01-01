@@ -56,7 +56,7 @@ together they contain **730** active entries and **15,241** registered theorems
   `renderRichMathText`); the KaTeX stylesheet and fonts are bundled locally in
   `dist/_astro/`.
 - **Chinese task titles** — `src/lib/taskTranslations.ts` provides natural
-  Chinese titles and one-line summaries for all 25 open tasks, used by the
+  Chinese titles and one-line summaries for the current open tasks (13 entries in `roadmap/open_tasks.yaml`), used by the
   Chinese home page, `/zh/tasks/`, and global search.
 - **On-demand declarations** — entry pages render declaration names statically
   and fetch `/data/declarations/<lang>/<domain>.json` only when the reader asks
@@ -132,7 +132,7 @@ The build publishes stable machine-readable JSON under `dist/data/`:
 
 - `library-summary.json` — library stats, domains, semantic and premise audits
 - `research-catalog.json` — FormalChem-Research archive (31 entries)
-- `open-tasks.json` — 25 open tasks with GitHub Issues and acceptance commands
+- `open-tasks.json` — 13 open tasks with GitHub Issues and acceptance commands
 - `growth.json` — historical snapshots replayed from git history (83 points)
 - `review-index.json` — 730 semantic-audit records with verdicts, caveats,
   audit metadata, and the 30-entry human expert review queue
