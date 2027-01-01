@@ -17,7 +17,7 @@ const zh = lang === "zh"
 const exploreLinks = [
   { label: zh ? "证明库检索" : "Proof library", href: withBase(localePath(lang, "library/"), base) },
   { label: zh ? "化学知识星图 Atlas" : "Chemistry Atlas", href: withBase(localePath(lang, "atlas/"), base) },
-  { label: zh ? "20 学科精选示例" : "Curated examples", href: withBase(localePath(lang, "examples/"), base) },
+  { label: zh ? "全学科精选示例" : "Curated examples", href: withBase(localePath(lang, "examples/"), base) },
   { label: zh ? "语义审计浏览" : "Semantic review", href: withBase(localePath(lang, "review/"), base) },
   { label: zh ? "伴随论文与推导" : "Companion papers", href: `${withBase(localePath(lang, "research/"), base)}#papers` },
   { label: zh ? "开放猜想" : "Open conjectures", href: `${withBase(localePath(lang, "research/"), base)}#conjectures` },
@@ -63,6 +63,7 @@ const exploreLinks = [
           <li><a href={SITE.upstream_core.repo} target="_blank" rel="noopener noreferrer">{t(lang, "footer.chemlib")} ({SITE.upstream_core.rev}) ↗</a></li>
           {research && <li><a href={research.repo_url} target="_blank" rel="noopener noreferrer">{t(lang, "footer.research")} ↗</a></li>}
           <li><a href="https://github.com/FormalChem/FormalChem-PDE" target="_blank" rel="noopener noreferrer">{t(lang, "footer.pde")} ↗</a></li>
+          <li><a href="https://github.com/FormalChem/chemlib-physlib-bridge" target="_blank" rel="noopener noreferrer">{t(lang, "footer.bridge")} ↗</a></li>
           <li><a href="https://github.com/FormalChem/formalchem.github.io" target="_blank" rel="noopener noreferrer">{t(lang, "footer.portal")} ↗</a></li>
         </ul>
       </div>

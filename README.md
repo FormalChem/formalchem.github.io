@@ -6,9 +6,19 @@ Static, bilingual research-community portal for the
 global search, the law showcase, the domain wall, the library explorer, the
 semantic review browser, the growth chart, and the Chemistry Atlas.
 
+Ecosystem repositories: [FormalChem/FormalChem](https://github.com/FormalChem/FormalChem),
+[FormalChem/chemlib](https://github.com/FormalChem/chemlib),
+[FormalChem/FormalChem-Research](https://github.com/FormalChem/FormalChem-Research),
+[FormalChem/FormalChem-PDE](https://github.com/FormalChem/FormalChem-PDE), and the
+seven-dimensional SI/ISQ interoperability bridge
+[FormalChem/chemlib-physlib-bridge](https://github.com/FormalChem/chemlib-physlib-bridge).
+The latest linked releases are FormalChem `v0.13.0` and `chemlib v0.38.0`;
+together they contain **730** active entries and **15,241** registered theorems
+(317 `verified_faithful`, 413 `verified_with_caveats`, 0 `stale`).
+
 ## Architecture
 
-- **Static pages** — home, 22 domain pages, 687 permanent entry pages (419 chemlib + 268 FormalChem; 14,981 theorems), research,
+- **Static pages** — home, 22 domain pages, 730 permanent entry pages (462 chemlib + 268 FormalChem; 15,241 theorems), research,
   tasks, verification, examples, review, growth, worker CLI, propose, news,
   atlas, and about pages, in English (`/…`) and Chinese (`/zh/…`).
   Interactive filtering on the research, task, and examples pages uses small
@@ -26,16 +36,16 @@ semantic review browser, the growth chart, and the Chemistry Atlas.
   `⌘K` / `Ctrl+K`, `/`, or start typing; `↑`/`↓` navigate and `Enter` opens.
 - **Interactive islands** — `LawShowcase` (`client:load`) on the home page
   compares five classical laws against their real Lean 4 statements;
-  `DomainWall` (`client:idle`) filters the 20 scientific domains; `/library/`
+  `DomainWall` (`client:idle`) filters the 21 scientific domains; `/library/`
   mounts `LibraryExplorer`, which lazy-loads `/data/entries-index.json` on
   mount and `/data/search-decls.json` on the first search input (filters sync
   with the URL query `?repo=&domain=&group=&depth=&audit=&q=`); `/review/`
-  mounts `ReviewBrowser`, which lazy-loads `/data/review-index.json` (687
+  mounts `ReviewBrowser`, which lazy-loads `/data/review-index.json` (730
   dual-blind audit records + 30-entry human expert queue) and supports verdict
   tabs, repository/domain filters, keyword search over titles, paths, and
   caveat text, inline caveat/metadata expansion, and prefilled expert-review
   issues; `/growth/` mounts `GrowthChart`, a dependency-free responsive SVG
-  chart that receives only the lightweight 59-point `SITE.growth` series and
+  chart that receives only the lightweight 83-point `SITE.growth` series and
   plots theorems, entries, or domains with hover/keyboard tooltips.
 - **Server-only data** — `src/data/site.json` is read only in `.astro`
   frontmatter and server modules (`src/lib/site.ts`). It is never imported by a
@@ -46,7 +56,7 @@ semantic review browser, the growth chart, and the Chemistry Atlas.
   `renderRichMathText`); the KaTeX stylesheet and fonts are bundled locally in
   `dist/_astro/`.
 - **Chinese task titles** — `src/lib/taskTranslations.ts` provides natural
-  Chinese titles and one-line summaries for all 25 open tasks, used by the
+  Chinese titles and one-line summaries for the current open tasks (13 entries in `roadmap/open_tasks.yaml`), used by the
   Chinese home page, `/zh/tasks/`, and global search.
 - **On-demand declarations** — entry pages render declaration names statically
   and fetch `/data/declarations/<lang>/<domain>.json` only when the reader asks
@@ -64,13 +74,13 @@ semantic review browser, the growth chart, and the Chemistry Atlas.
 | `/`, `/zh/` | Hero search, four plain-language metrics, interactive law ↔ Lean 4 showcase, filterable domain wall, featured conjectures and tasks, visitor paths |
 | `/library/`, `/zh/library/` | React island explorer with search, filters, pagination, URL sync |
 | `/library/<domain>/` | Static domain page with full entry table (22 domains × 2 languages) |
-| `/library/entry/<id>/` | Permanent static entry page: plain-language overview and caveats, on-demand declaration renderings, collapsible technical audit record, metadata and citation (687 entries × 2 languages) |
+| `/library/entry/<id>/` | Permanent static entry page: plain-language overview and caveats, on-demand declaration renderings, collapsible technical audit record, metadata and citation (730 entries × 2 languages) |
 | `/research/`, `/zh/research/` | Three hash-linked tabs: companion paper cards, KaTeX-rendered open conjectures with claim links, and a filterable 31-entry research archive |
 | `/tasks/`, `/zh/tasks/` | Searchable card board with category/difficulty/domain pills, expandable claim and acceptance steps, `tools/worker` quick start, AI agent prompt |
 | `/verification/`, `/zh/verification/` | Six rules, dual-blind semantic audit, assumption ledger, derivation depth, fingerprints |
-| `/examples/`, `/zh/examples/` | Six full Lean 4 + plain-language featured examples, plus one representative proved entry per each of the 20 scientific domains with group pills |
-| `/review/`, `/zh/review/` | 687/687 dual-blind audit summary, 30-entry human expert review queue, and the interactive `ReviewBrowser` island (lazy-loads `review-index.json`) |
-| `/growth/`, `/zh/growth/` | Interactive SVG growth chart over 59 real git snapshots (theorems / entries / domains), snapshot and version release point tables |
+| `/examples/`, `/zh/examples/` | Six full Lean 4 + plain-language featured examples, plus one representative proved entry per each of the 21 scientific domains with group pills |
+| `/review/`, `/zh/review/` | 730/730 dual-blind audit summary, 30-entry human expert review queue, and the interactive `ReviewBrowser` island (lazy-loads `review-index.json`) |
+| `/growth/`, `/zh/growth/` | Interactive SVG growth chart over 83 real git snapshots (theorems / entries / domains), snapshot and version release point tables |
 | `/contribute/worker/`, `/zh/contribute/worker/` | `tools/worker` install, six-subcommand quick reference, Issue claim marker format, trusted-baseline security boundary, end-to-end walkthrough, task ↔ Issue map |
 | `/contribute/propose/`, `/zh/contribute/propose/` | Three active roadmap topics (`roadmap/*/Suggested.lean`), templates and steps for new roadmap topics, and how to propose an open conjecture to FormalChem-Research |
 | `/news/`, `/zh/news/` | Release and architecture release points anchored to real versions, PRs, and data snapshots |
@@ -122,11 +132,11 @@ The build publishes stable machine-readable JSON under `dist/data/`:
 
 - `library-summary.json` — library stats, domains, semantic and premise audits
 - `research-catalog.json` — FormalChem-Research archive (31 entries)
-- `open-tasks.json` — 25 open tasks with GitHub Issues and acceptance commands
-- `growth.json` — historical snapshots replayed from git history (59 points)
-- `review-index.json` — 687 semantic-audit records with verdicts, caveats,
+- `open-tasks.json` — 13 open tasks with GitHub Issues and acceptance commands
+- `growth.json` — historical snapshots replayed from git history (83 points)
+- `review-index.json` — 730 semantic-audit records with verdicts, caveats,
   audit metadata, and the 30-entry human expert review queue
-- `atlas.json` — Chemistry Atlas graph: 687 entry nodes, 634 Lean dependency
+- `atlas.json` — Chemistry Atlas graph: 730 entry nodes, 2,261 Lean dependency
   edges, 22 domain galaxies, papers, conjectures, and tasks
 - `entries-index.json`, `search-decls.json` — lazy-loaded explorer indexes
 - `declarations/{en,zh}/<domain>.json` — per-domain declaration renderings
