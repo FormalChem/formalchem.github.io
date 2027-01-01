@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: FormalChem/FormalChem
-          ref: main
+          ref: fccae6351c19d110dd6ebb19529bfe7b84d2c1f5 # v0.13.0
           path: _library
           fetch-depth: 0
 
@@ -40,7 +40,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: FormalChem/FormalChem-Research
-          ref: main
+          ref: 58b99d625637ba12c3dc7477910df8cd2c153972 # immutable snapshot
           path: formalchem-research-src
           fetch-depth: 1
 
