@@ -150,7 +150,10 @@
     "model_assumptions_zh": [
       "所有读数均为正量值。Fick 通量采用线性浓度分布和恒定扩散系数。流动尺度对定常层流牛顿流省略了圆管因子 π/8。停留时间假设体积流量恒定。两个无量纲数采用相同的特征长度约定。"
     ],
-    "caveats_zh": [],
+    "caveats_zh": [
+      "`fickFluxGradient_hasQuantityDerivAt` 在固定 `D` 下对浓度梯度求导；`fickFluxGradient` 使用全函数化的乘法/类型转换，对 `D`（任意 `Quantity Diffusivity`）没有正性保护。",
+      "Fick 定律的符号约定 `−D·∇c` 与 Fick 第一定律一致；物理通量要求浓度梯度与扩散系数量纲相容。"
+    ],
     "expert_rationale_zh": null
   },
   "CORE-COMP-01": {
@@ -323,7 +326,10 @@
     "model_assumptions_zh": [
       "通篇使用正量值。Nernst 斜率乘以带正电子数的自然对数。集总欧姆电阻与恒定双电层电容描述电压降与储存电荷。功率采用无源符号约定。"
     ],
-    "caveats_zh": [],
+    "caveats_zh": [
+      "`nernstPotentialQuantity` 本身是全函数化的，对 `Q` 或 `n` 没有正性保护：`Quantity.log` 使用 `Real.log`，分母 `n·F` 使用全函数除法；物理 Nernst 电势要求 `Q > 0`、`n > 0`、`T > 0`（`nernst_log_derivative` 携带 `hT`、`hn`、`hQ`）。",
+      "`nernstPotentialQuantity_bridge` 是定义性的 `rfl` 桥接。"
+    ],
     "expert_rationale_zh": null
   },
   "CORE-ECHEM-02": {
@@ -368,7 +374,10 @@
       "失效模式：量纲匹配无法检出不一致的单位尺度、零分母或物理对数的非正自变量。其他温标的温度读数需先换算，才能构造热态。",
       "与适用范围无关的结果：在每个固定量纲下，量值保持加法、实数标量乘法与序。类型转换保持量值。在每个正温度下，Avogadro 因子都关联分子热能与摩尔热能。"
     ],
-    "caveats_zh": [],
+    "caveats_zh": [
+      "`inv`、`zpow`、`qpow` 与 `rpow` 通过 Lean 的 `Inv`/`zpow`/`Real.rpow` 全函数化：`0⁻¹ = 0`、`0^(−n) = 0`、`0^0 = 1`，负底数遵循 `Real.rpow` 的复分支约定 `exp(y log|x|) cos(π y)`；每条代数律都带保护条件（`qpow_add`、`rpow_add`、`qpow_pos`、`rpow_pos` 与对数律要求 `0 < x.value`；`qpow_mul`、`qpow_neg`、`rpow_mul` 要求 `0 ≤ x.value`；`mul_inv_cancel`、`inv_mul_cancel`、`zpow_add` 要求 `x.value ≠ 0`），因此物理解读要求底数为正。",
+      "`Quantity.log` 使用 `Real.log`，其全函数化为 `log 0 = 0`，且 `x < 0` 时 `log x = log|x|`；`log_mul`、`log_div`、`log_qpow`、`log_rpow` 与 `exp_log` 携带 `0 < x.value` 假设。"
+    ],
     "expert_rationale_zh": null
   },
   "CORE-FOUND-02": {
@@ -378,7 +387,11 @@
       "相干 SI 量表达理想气体与 van der Waals 状态方程、Henry 定律、一阶衰减、Arrhenius 与 Eyring 速率、Langmuir 吸附、Nernst 电势、Butler–Volmer 电流、平板扩散以及局部 van 't Hoff 斜率。电极电流为电流密度。正的平板通量从左指向右。"
     ],
     "caveats_zh": [
-      "若干定理（halfLife_eq、thermalVoltage_eq、osmoticPressure_eq、osmoticPressure_eq_idealGasPressure、criticalRadius_eq、coverage_eq_of_exposure、exposure_eq_odds、thermalPhotonRatio_eq）是跨独立命名 API 的定义等同，并通过全函数除法（Lean 中 x / 0 = 0）延拓到正参数范围之外；物理解读需要正的速率、温度、频率与非零分母。"
+      "`equilibriumFreeEnergyQ`、`chemicalPotentialQ` 与 `vantHoffSlopeQuantity` 使用全函数化的 `Quantity.log` 与全函数除法；物理解读要求 `K > 0`、`a > 0`、`R.value > 0`、`T.value > 0`（`equilibriumFreeEnergyQ_equilibriumConstant` 携带 `hRT : R.value * T.value ≠ 0`；`chemicalPotentialQ_mono_activity` 携带 `hR`、`hT`、`ha₁`）。",
+      "`meanField_quantity_closure` 与 `sommerfeldGas_quantity_closure` 携带未使用的正性假设（`_hT`、`_hTc`），这些假设对所述结论并不需要。",
+      "`chemicalPotentialQ_bridge` 与 `vantHoffSlopeQuantity_gasConstant` 是定义性的 `rfl` 桥接（分别真正连接到 `ChemicalPotential.chemicalPotential` 与 `DimensionalLaws.vantHoffSlopeQ`，并非空洞填充）；`gibbsHelmholtz_quantity_derivative` 将 Gibbs 分解 `G t = H t − t·S t` 与 `G' = −S` 作为显式假设（标准 Gibbs–Helmholtz 推导）。",
+      "若干跨 API 定理（`halfLife_eq`、`thermalVoltage_eq`、`osmoticPressure_eq`、`osmoticPressure_eq_idealGasPressure`、`criticalRadius_eq`、`coverage_eq_of_exposure`、`exposure_eq_odds`、`thermalPhotonRatio_eq`）是定义等同，并通过全函数除法延拓到正参数范围之外；物理解读要求正的速率、温度、频率与非零分母。",
+      "`vantHoff_log_derivative` 是 `Chemlib.Foundations.UnitSystems.hasQuantityDerivAt_log` 的薄重新导出（假设相同，结论至多差一个类型转换证明）；它不增加新的数学内容。"
     ],
     "expert_rationale_zh": null
   },
@@ -392,7 +405,10 @@
       "失效模式：乘性换算无法表示摄氏零点这类偏移。独立的符号常数需要校准，才能恢复 Avogadro 关系。",
       "与适用范围无关的结果：换算保持序与算术运算。导数按相应的输入和输出因子变换。同量纲的比值保持不变。Avogadro 因子按物质的量的倒数缩放。"
     ],
-    "caveats_zh": [],
+    "caveats_zh": [
+      "`reactionQuotient` 在无量纲活度上使用带实化学计量指数 `ν` 的 `Real.rpow`；该定义对非正活度全函数化，而 `reactionQuotient_pos` 要求 `∀ i, 0 < (a i).value`，因此物理反应商要求活度为正。",
+      "`UnitScale` 只建模纯乘性的相干基本单位变化，无法表示摄氏零点这类仿射偏移。"
+    ],
     "expert_rationale_zh": null
   },
   "CORE-FOUND-05": {
@@ -401,7 +417,10 @@
     "model_assumptions_zh": [
       "所有读数使用相干单位。SI 公式使用普通频率与动量大小。吸光度假定均匀稀样品与常用对数消光系数。酶定律描述单底物的初始速率。电解假定单位电流效率以及每个反应事件正电子数。迁移率将速度与所施加的力联系起来。球形阻力假定连续溶剂、无滑移和低 Reynolds 数。所有物理输入均严格为正。"
     ],
-    "caveats_zh": [],
+    "caveats_zh": [
+      "`michaelisMentenQuantity` 是既有 `michaelisMenten` 的定义性别名，而 `michaelisMenten` 本身使用全函数除法（物理解读要求 `Km + S ≠ 0`）。",
+      "导数定理仅在固定 `Vmax` 与 `Km` 下对底物 `S` 求导（不对 `Vmax` 或 `Km` 求导）。"
+    ],
     "expert_rationale_zh": null
   },
   "CORE-FOUND-06": {
@@ -411,7 +430,10 @@
       "每个标量通道具有固定系数。驱动推动量遵循相应通量定律的符号约定。Onsager 系统另加对称性与正定性。"
     ],
     "caveats_zh": [
-      "五个标量适配器与一个耦合 Onsager 适配器；标量 `x * J` 仅在共轭单位下才是物理功率，熵产生还要求正的绝对温度；无源耗散不蕴含互易性。"
+      "`totalDissipation` 汇总各通道独立的力–通量配对（带逐通道量纲 `d i`、`e i` 的 `heterogeneousFlux`）；跨通道 Onsager 耦合以及与 `LinearFluxLaw.response` / `EntropyProduction.sigma` 的直接联系不属于这些新定义（`LinearFluxLaw` 在同一文件中保留其原有的 `onsager_dissipation` 与 `onsager_nonneg` 定理）。",
+      "标量 `x * J` 仅在共轭单位下才是物理功率，熵产生还要求正的绝对温度；无源性不蕴含互易性。",
+      "`fickConductance`、`darcyConductance`、`poiseuilleConductance`、`filmConductance` 与 `migrationConductance` 在 `⟨LinearTransportLaw.L a⟩` 上以类型断言其通道量纲；相应的 `*_quantity_flux` 定理只令 `.value` 相等，因此量纲声明是建模断言，而非从物理模型推导出的结论。",
+      "`totalDissipation_nonneg` 将 `hc : ∀ i, 0 ≤ (conductance i).value` 作为显式假设，而非从类字段 `LinearTransportLaw.nonneg` 消去，因此弱于该类已提供的内容。"
     ],
     "expert_rationale_zh": null
   },
@@ -422,7 +444,9 @@
       "读数使用正的乘性基本尺度。绝对温度必须已采用以绝对零度为原点的温标。比值使用 Lean 的全函数除法，因此建模物理商的调用者必须另行论证分母非零。"
     ],
     "caveats_zh": [
-      "比值使用全函数除法（物理商要求分母非零），绝对温度读数要求温标以绝对零度为原点。"
+      "比值使用全函数除法（物理商要求分母非零），绝对温度读数要求温标以绝对零度为原点。",
+      "`dimScale_log` 中的 `Quantity.log` 是全函数化的（`log 0 = 0`，`x < 0` 时 `log x = log|x|`），因此物理对数要求自变量为正。",
+      "`Premises.*.toQuantity` 将符号化的正前提标量解释为相干 SI 量值；提供非 SI 读数的调用方必须通过 `Reading.si` 或 `ofUnits` 换算。"
     ],
     "expert_rationale_zh": null
   },
@@ -443,7 +467,10 @@
     "model_assumptions_zh": [
       "对标量推动量 x，数学功率 x J 非负。对以功率为单位的共轭变量，在绝对温度 T > 0 下，熵产生为 σ = (x J) / T。浓度推动量和压头推动量可能需要额外的物理换算因子。耦合定律将一个试探力与对偶空间中的通量配对。非负耗散不蕴含互易性。反对称响应（包括磁场中的 Hall 项）对对角配对没有贡献。"
     ],
-    "caveats_zh": [],
+    "caveats_zh": [
+      "`quantityFlux`（裸电导 * 力）仍接收任意量纲 `d` 与 `e`；物理功率/通量解释要求共轭单位（`e = energy − d`）。",
+      "`lawQuantityFlux` 将 `LinearTransportLaw.L` 作为无量纲电导提升，使通量与力共享量纲 `e`（配对 `force * flux` 的量纲为 `2e`，不一定是能量）；物理耗散要求共轭单位，熵产生还要求正的绝对温度。`LinearFluxLaw` 本身未在此桥接（其原有的 `dissipation_nonneg_of_posSemidef` 仍在）。"
+    ],
     "expert_rationale_zh": null
   },
   "CORE-FOUND-10": {
@@ -538,7 +565,10 @@
     "model_assumptions_zh": [
       "正速率常数描述不可逆一级衰减与二次速率定律。Eyring 频率不含透射因子。速度平方是单一笛卡尔方向的热方差。对于正摩尔活化能，Arrhenius 比值为指数的绝对值。质量与绝对温度为正。"
     ],
-    "caveats_zh": [],
+    "caveats_zh": [
+      "`thermalDesorptionRateQ` 将标量 `desorptionRate` 直接包装为 `⟨...⟩`（单位赋值由声明的 `Quantity Frequency` 类型完成，而非 `Quantity.cast`/`dim_eq` 证明）；`thermalDesorption_quantity_closure` 的第二个合取项与 `thermalDesorption_quantity_derivative` 的 `congr_deriv` 都是定义性的 `rfl`。",
+      "`Real.exp` 与除法在 `T`、`ν`、`R`、`T₀` 为正之外仍保持全函数化；`arrheniusQuantity` 在 `arrheniusRatio` 内使用 `gasConstant`（摩尔 `R`），与标量 `ArrheniusLaw.arrhenius` 在 `gasConstant.value` 处一致。"
+    ],
     "expert_rationale_zh": null
   },
   "CORE-KIN-04": {
@@ -940,13 +970,19 @@
   },
   "CORE-META-15": {
     "title_zh": "相干单位制中的精确化学读数",
-    "doc_summary_zh": "相干单位制中的精确化学读数——以精确换算因子表达单位尺度：电子伏特的读数为 1，每反厘米波数对应的光子能量等于普朗克常数乘光速 299792458 再乘 100，Hartree 标度下的倍数读数保持其系数。",
-    "model_assumptions_zh": [],
+    "doc_summary_zh": "相干单位制中的精确化学读数——前提结构：UnitConvertTactics 包含本仓库形式语法、属性、化简或策略接口的 Lean 元编程声明。",
+    "model_assumptions_zh": [
+      "前提结构：UnitConvertTactics 包含本仓库形式语法、属性、化简或策略接口的 Lean 元编程声明。",
+      "物理理想化：不引入物理模型；行为由 elaboration 器状态、已登记属性与显式策略假设决定。",
+      "有效范围：这些声明适用于导入的 Lean 环境，以及其类型和类型类实例所接受的已记录化学表达式。",
+      "失效模式：缺少导入、属性、实例或良类型假设会阻止相应的 elaboration、化简或策略结果。",
+      "与适用范围无关的结果：可靠性来自 Lean 内核对生成项的检查，以及每个策略使用的显式命题。"
+    ],
     "caveats_zh": [
-      "evScale、barScale、atmScale、angstromScale、kJPerMolScale、kcalPerMolScale 使用 SI 2019 精确常数（e = 1602176634/10^28 C，c = 299792458 m/s，bar = 100000 Pa，atm = 101325 Pa，热化学 kcal = 4184 J/mol）；wavenumberScale 使用精确 c 乘以符号化的 p.h。",
-      "`AtomicUnits`（`Chemlib/Meta/UnitConvertTactics.lean:65`）是一个以米和焦耳为单位、带有任意正 `bohr` 与 `hartree` 的符号结构，而非 CODATA 数值；只有 eV、bar、atm、Å、kJ/mol、kcal/mol 与 c = 299792458 m/s 锚定到 SI 2019 精确值，`bohrScale`（:74）与 `hartreeScale`（:77）继承了这一自由度，因此 `chemlib_convert` 不能对照 2019 SI 常数认证原子单位与 SI 之间的换算（文档字符串已说明）。",
-      "`chemlib_convert`/`chemlib_bound` 依赖 `simp`/`norm_num`/`field_simp`/`nlinarith`/`positivity`；它们都是生成证明的策略，不跳过内核检查。`chemlib_convert` 与 `chemlib_interval` 是 elab/TacticM 实现；`chemlib_bound` 仍是围绕 `simp`/`norm_num`/`chemlib_pos`/`nlinarith` 的 `macro_rules` 包装（不是 elab 策略，也不在 TACTICS 注册表中）。",
-      "当 `solveReading` 失败时，`chemlib_convert` 会回退到 `chemlib_units`；每个证明都经内核检查（无 `sorryAx`/`ofReduceBool`），但该回退扩大了策略可关闭的目标范围。负向测试确认它仍会拒绝非读数目标（`1 + 1 = 2`、`x + x = 2 * x`）以及错误的换算（缺少 Avogadro 因子、错误标度）。"
+      "`evScale`/`barScale`/`atmScale`/`angstromScale`/`kJPerMolScale`/`kcalPerMolScale` 使用 SI 2019 精确常数（`e = 1602176634/10^28 C`、`c = 299792458 m/s`、`bar = 100000 Pa`、`atm = 101325 Pa`、热化学 `kcal = 4184 J/mol`）；`wavenumberScale` 使用精确 `c` 乘以符号化的 `p.h`。",
+      "`AtomicUnits`（`Chemlib/Meta/UnitConvertTactics.lean:65`）是一个带有任意正 `bohr` 与 `hartree` 的符号结构，而非 CODATA 数值；`bohrScale`/`hartreeScale` 继承了这一自由度，因此 `chemlib_convert` 不能对照 2019 SI 常数认证 a.u. <-> SI 换算。",
+      "`chemlib_convert`/`chemlib_bound`/`dim_check`/`unit_convert` 依赖 `simp`/`norm_num`/`field_simp`/`nlinarith`/`positivity`/`ring1`；每个证明都经内核检查。`chemlib_convert` 与 `chemlib_interval` 是 `elab` 策略；`chemlib_bound`、`dim_check` 与 `unit_convert` 是 `macro_rules` 包装器。`unit_convert` 回退到 `chemlib_units`（要求 `isUnitEquality`），而不是无保护的 `simp`/`field_simp`/`ring1` 分支。",
+      "`unit_convert` 的外层回退与 `chemlib_convert` 自身的内部回退重复（`Chemlib/Meta/UnitConvertTactics.lean:149-150` 已经调用 `chemlib_units`），因此 `unit_convert` 在 `chemlib_convert` 之外并未增加独立的最后手段路径。"
     ],
     "expert_rationale_zh": null
   },
@@ -8078,6 +8114,551 @@
     "caveats_zh": [
       "公切平面的支撑性只在相对内部组成（所有摩尔分数严格为正）下证明；在边界接触处只能得到单侧法锥不等式，边界处切线平面距离判据的接触条件可能失效（相关反例见 ExcessGibbsPhaseEq）。",
       "接触性对所有最优分解中权重严格为正的相成立；接触集的大小不受界限制，相数上界只断言存在一个至多含组分数个相的最优表示。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-DYN-10": {
+    "title_zh": "C0 压缩半群与生成元估计",
+    "doc_summary_zh": "强连续压缩半群——本模块记录实赋范空间上的初等半群估计与生成元恒等式。唯一的解析假设是压缩性、强连续性以及所展示的单侧生成元极限。",
+    "model_assumptions_zh": [
+      "本模块记录实赋范空间上的初等半群估计与生成元恒等式。唯一的解析假设是压缩性、强连续性以及所展示的单侧生成元极限。"
+    ],
+    "caveats_zh": [
+      "`lumerPhillips_resolvent_bound` 证明的是耗散预解式先验界，而非完整的生成定理。",
+      "目录主定理是滤子非底集合中极限的唯一性，是该文件中最弱的结果；实质结果是 `dissipative_of_contraction`、`lumerPhillips_resolvent_bound` 与 `orbit_hasDerivWithinAt`。",
+      "目录主定理未被四个新测试文件中的任何一个引用，`semigroup_norm_le`、`hasGeneratorAt_semigroup` 与 `resolvent_identity` 也同样未被引用。",
+      "结构字段 `T : ℝ → E →L[ℝ] E` 定义在所有实数时间上，而半群律、压缩界与强连续性仅对非负时间断言，因此负 `t` 的 `T t` 不受约束。",
+      "`trotter_power_error_bound` 是两个算符幂的裂项差分估计，并未陈述任何收敛结果；其假设 `‖V‖ ≤ 1` 未被使用，且写作 `_hV`。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-DYN-11": {
+    "title_zh": "一维热核半群估计",
+    "doc_summary_zh": "一维热核——本模块给出归一化高斯核、其卷积律以及相关积分算符的基本二次估计。",
+    "model_assumptions_zh": [
+      "本模块给出归一化高斯核、其卷积律以及相关积分算符的基本二次估计。"
+    ],
+    "caveats_zh": [
+      "卷积恒等式是在两个核的层面证明的；诱导出的算符半群律 `heatOp1D s (heatOp1D t f) = heatOp1D (s + t) f` 未被证明。",
+      "`heatOp1D` 是裸函数而非有界算符，也未连接到 `Chemlib/Dynamics/Continuum/C0Semigroup.lean` 的 `C0ContractionSemigroup` 接口。",
+      "`heatOp1D_L2_contraction` 将 `heatOp1D t f` 的平方可积性作为假设，而不是从 `f` 的平方可积性推出；其表述使用显式可积性假设，未使用 `MemLp` 或 `Lp` 陈述。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "M7-W1-LegendreDuality": {
+    "title_zh": "Legendre 对偶与 Fenchel 界",
+    "doc_summary_zh": "Legendre 对偶与 Fenchel 不等式——本模块提供一个底层对偶配对接口。共轭势是仿射配对减去势函数的上确界。有限维应用使用连续线性映射作为对偶变量，而对偶配对的定义保持与坐标选择无关。",
+    "model_assumptions_zh": [
+      "前提结构：势函数是实赋范空间上的实值函数。",
+      "物理理想化：Fenchel 界在求值点处使用有限仿射上确界。",
+      "有效范围：凸性与下半连续性由调用方提供。",
+      "失效模式：无界的共轭势没有有限的物理解释。",
+      "与适用范围无关的结果：Young 不等式以及严格单调梯度的单射性是纯结构性陈述。"
+    ],
+    "caveats_zh": [
+      "`fenchel_biconjugate` 只陈述 `f x ≤ realBiconjugate f x`；反向不等式可由 `fenchel_young` 推出，但未包含在定理陈述中。",
+      "`legendre_deriv_inv` 捆绑了 `Set.InjOn g U` 与 `g x = deriv f x`；单射合取项由假设 `hmono : StrictMonoOn g U` 通过 `hmono.injOn` 直接给出，因此它是被假定而非推导出的，其余合取项才承载实质内容。",
+      "模块中唯一的实例是 `proper_const`；未实例化任何非退化势函数，例如二次势。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "M7-W2-ConjugatePotential": {
+    "title_zh": "共轭势与响应对称性",
+    "doc_summary_zh": "共轭势与响应对称性——光滑势的梯度给出共轭变量。Hessian 是线性响应映射，其对称性即 Maxwell 关系。标量响应引理记录由凸性给出的半正定二次型。",
+    "model_assumptions_zh": [
+      "前提结构：势是赋范状态空间上的可微实函数，`ConjugateVariables` 是其 Fréchet 导数。",
+      "物理理想化：状态变量是开区域上的局部坐标。",
+      "有效范围：Maxwell 对称性要求二阶 `ContDiffAt`。响应正性要求所展示的凸性与二阶导数假设。",
+      "失效模式：非光滑势没有对称的 Hessian 响应。",
+      "与适用范围无关的结果：混合偏导对称性是微积分定理。"
+    ],
+    "caveats_zh": [
+      "`response_posSemidef_of_convex` 限于一维标量状态空间与单个二次表达式，而不是赋范空间上的一般 Hessian 二次型；其假设 `hsecond : HasDerivAt (deriv Φ) (scalarResponse Φ x) x` 是关于 `deriv Φ` 的可微性断言，并通过缩写 `scalarResponse Φ x := deriv (deriv Φ) x` 表述。",
+      "`conjugateVariables_apply` 是 `ConjugateVariables` 的定义性 `rfl` 展开，因此三个登记声明之一不包含证明内容。",
+      "模块中没有具体势函数实例；`response_posSemidef_of_convex` 是对任意开凸区域上的标量势陈述的。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "M7-W3-ExtensiveHomogeneity": {
+    "title_zh": "广延齐次性与 Euler 恒等式",
+    "doc_summary_zh": "齐次性、Euler 定理与 Gibbs–Duhem 求和——开锥是广延坐标正缩放的区域级约定。k 次齐次性求导得到 Euler 恒等式。有限坐标求和形式用于组成与反应模型。",
+    "model_assumptions_zh": [
+      "前提结构：`OpenCone` 与 `HomogeneousOn` 携带区域和缩放数据。",
+      "物理理想化：正缩放因子保持广延状态区域。",
+      "有效范围：Euler 恒等式要求开锥上的 `DifferentiableOn`。",
+      "失效模式：非锥形区域或非齐次本构律会使缩放导数失效。",
+      "与适用范围无关的结果：定理对任意实赋范状态空间成立。"
+    ],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "M7-W4-LegendreMaxwellBridge": {
+    "title_zh": "Legendre 与 Maxwell 领域桥接",
+    "doc_summary_zh": "Legendre 与 Maxwell 领域桥接——该桥接将势对偶与响应抽象应用于实际热力学势。",
+    "model_assumptions_zh": [
+      "前提结构：有限共轭使用有界仿射支撑与局部光滑性。",
+      "有效范围：Maxwell 对称性要求所展示的二阶光滑性。",
+      "失效模式：去掉有界性、凸性或光滑性会分别移除相应的对偶或响应结论。",
+      "与适用范围无关的结果：标量 Fenchel–Young 不等式是纯解析的。"
+    ],
+    "caveats_zh": [
+      "`legendreStability_star_eq_realFenchelConjugate` 通过 `rfl` 关闭：`LegendreStability.legendreStar u Set.univ` 与 `realFenchelConjugate` 是定义上相同的上确界。",
+      "`vanDerWaals_response_nonneg` 将区间上 van der Waals Helmholtz 自由能的 `ConvexOn` 作为假设而非推导；等温线在两相区是非凸的。",
+      "`maxwell_response_symmetry` 是将一般 `maxwell_hessian_symm` 特化到 `MaxwellRelations.State`（`ℝ × ℝ` 的 `abbrev`）的两个固定方向 `(1,0)` 与 `(0,1)`；没有使用 `MaxwellRelations` 的任何引理，因此该定理除了命名状态类型外不增加领域特有内容。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "M7-W5-EulerGibbsDuhemBridge": {
+    "title_zh": "Euler 与 Gibbs–Duhem 领域桥接",
+    "doc_summary_zh": "Euler 与 Gibbs–Duhem 领域桥接——这些声明将齐次性接口应用于广延热力学势、组成分数与催化速率剖面。",
+    "model_assumptions_zh": [
+      "前提结构：每个定理接收对应物理模型所需的开区域、正则性与缩放数据。",
+      "有效范围：正缩放保持在所陈述的广延区域内。",
+      "失效模式：非广延势或边界组成会使结果失效。",
+      "与适用范围无关的结果：残差恒等式由一次齐次缩放律推出。"
+    ],
+    "caveats_zh": [
+      "`idealSolution_gibbs_euler` 以存在量词陈述其结论（`∃ G, fderiv ℝ G N N = G N`），对象是由 `IdealSolutionMixing.exists_extensive_idealGibbs` 产生的势，而不是对具名理想 Gibbs 势断言该恒等式。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "M7-W6-PotentialTactics": {
+    "title_zh": "势对偶与齐次性策略",
+    "doc_summary_zh": "势对偶与齐次性策略——这些策略将已登记的对偶化简与初等环运算和线性算术结合。它们刻意采用 opt-in 方式，以在次版本之间保持全局化简器稳定。",
+    "model_assumptions_zh": [
+      "前提结构：策略声明与两个局部化简集。",
+      "物理理想化：除目标所带的假设外没有额外理想化。",
+      "有效范围：目标必须显露出代数势或 Euler 残差。",
+      "失效模式：缺少结构假设会令目标保持未变。",
+      "与适用范围无关的结果：生成的证明项由内核检查。"
+    ],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "M7-W7-OnsagerResponse": {
+    "title_zh": "Onsager 响应算符与耗散",
+    "doc_summary_zh": "Onsager 响应算符——响应矩阵作用在有限族共轭力上。宇称矩阵记录哪些力在时间反演下变号。半正定性描述无源对称响应。并联电导相加，而电阻矩阵通过其和的逆组合。",
+    "model_assumptions_zh": [
+      "响应矩阵作用在有限族共轭力上。宇称矩阵记录哪些力在时间反演下变号。半正定性描述无源对称响应。并联电导相加，而电阻矩阵通过其和的逆组合。"
+    ],
+    "caveats_zh": [
+      "Onsager–Casimir 互易性是 `ResponseOperator` 的显式字段，因此 `onsager_casimir`（连同 `parity_square`、`parity_symmetric` 与 `response_dissipation_nonneg`）给出的是直接字段投影而非推导出的定理；数学内容在 `dissipation_transpose`、`dissipation_symmetricPart`、`even_parity_symmetric` 与电导定律中。",
+      "`IsPositiveSemidefinite` 定义为 `∀ x, 0 ≤ dissipation A x`，不要求对称性，因此它不同于同一变更集中其他声明所使用的 Mathlib `Matrix.PosSemidef` 谓词。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "M7-W8-ReversibleGenerator": {
+    "title_zh": "细致平衡生成元与谱弛豫",
+    "doc_summary_zh": "有限可逆生成元——生成元是有限状态连续时间模型。其不变权重严格为正，非对角速率为非负，细致平衡给出加权自伴算符及其 Dirichlet 型。谱隙数据控制中心子空间中的可微轨道。",
+    "model_assumptions_zh": [
+      "生成元是有限状态连续时间模型。其不变权重严格为正，非对角速率为非负，细致平衡给出加权自伴算符及其 Dirichlet 型。谱隙数据控制中心子空间中的可微轨道。"
+    ],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "M7-W9-ResponseSpectrumBridge": {
+    "title_zh": "跨领域响应与谱桥接",
+    "doc_summary_zh": "响应与谱桥接——以下声明将有限响应算符与可逆生成元实例化到现有输运、热力学、随机与动力学模型上。",
+    "model_assumptions_zh": [
+      "以下声明将有限响应算符与可逆生成元实例化到现有输运、热力学、随机与动力学模型上。"
+    ],
+    "caveats_zh": [
+      "`scalar_response_nonneg` 是 `Chemlib.Foundations.OnsagerResponse.scalar_positive` 的陈述层重复（在相同假设 `0 <= a` 下结论同为 `IsPositiveSemidefinite (scalarResponse a)`），且不接收领域对象，只接收裸实数 `a`；尽管如此，它仍是真正的非空归约引理，且是三个领域定理的共同目标。",
+      "模块文档字符串 `## Physical Scope` 仍称这些声明将抽象实例化到动力学模型上，尽管所有 `Chemlib.Kinetics` 导入都已被移除；剩余的动力学色彩内容是经由 `Chemlib.Thermodynamics.DeDonderAffinity` 抵达的 De Donder 反应通道。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "M7-W10-ResponseTactics": {
+    "title_zh": "耗散证明策略",
+    "doc_summary_zh": "耗散策略——该策略从显式非负系数关闭标量通量–力与二次响应不等式。它不会为未登记的本构律推断符号。",
+    "model_assumptions_zh": [
+      "该策略从显式非负系数关闭标量通量–力与二次响应不等式。它不会为未登记的本构律推断符号。"
+    ],
+    "caveats_zh": [
+      "`response_dissip` 就是 `hA x`，即 `IsPositiveSemidefinite` 的展开，因此除了让该定义可供策略使用之外不增加数学内容。",
+      "`chemlib_dissip` 策略会回退到 `positivity`，因此可以关闭三条已登记规则不涉及的目标；负向测试仅覆盖带有错误符号前提的目标。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "M7-W11-RitzVariational": {
+    "title_zh": "Rayleigh–Ritz 变分原理",
+    "doc_summary_zh": "Rayleigh–Ritz 变分原理——Rayleigh 商在有限实试探向量上求值。对称矩阵从 Courant–Fischer 基础继承谱界与驻点向量刻画。",
+    "model_assumptions_zh": [
+      "物理理想化：有限实对称矩阵表示 Hermitian 可观测量。",
+      "有效范围：试探向量非零，且试探子空间嵌套。",
+      "失效模式：商在零向量处无定义。",
+      "与适用范围无关的结果：缩放不变性与本征向量恒等式是代数的。"
+    ],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "M7-W12-EntropyVariational": {
+    "title_zh": "熵变分原理",
+    "doc_summary_zh": "熵变分原理——有限概率向量给出 Gibbs 相对熵恒等式与平衡自由能下界。Boltzmann 分布在任意有限非空状态空间上归一化，指数凸性估计提供微扰界。",
+    "model_assumptions_zh": [
+      "物理理想化：状态空间有限，概率无量纲。",
+      "有效范围：逆温度为正，参考权重严格为正。",
+      "失效模式：逆温度为零或向量未归一化会移除自由能解释。",
+      "与适用范围无关的结果：相对熵不等式是有限维的。"
+    ],
+    "caveats_zh": [
+      "模块中没有具体有限实例；两态相对熵见证位于 `ChemlibTest/AbstractionsVariational.lean`。",
+      "`jensen_free_energy_bound` 是已有 `JensenConvexity.jensen` 配合指数凸性实例的重新导出。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "M7-W13-VariationalBridge": {
+    "title_zh": "变分领域桥接",
+    "doc_summary_zh": "变分领域桥接——以下声明将有限维变分基础实例化到正交归一 Hamiltonian 试探框架、正则分布与有限微扰上。",
+    "model_assumptions_zh": [
+      "前提结构：Hermitian 性、概率归一化与正逆温度仍是显式输入。",
+      "有效范围：有限状态空间与试探空间是陈述所在的区域。",
+      "失效模式：移除归一化、正性或非零向量前提会使相应不等式失效。",
+      "与适用范围无关的结果：代数接口与单位无关。"
+    ],
+    "caveats_zh": [
+      "`quantumHamiltonian_subspace_nesting` 使用 `RitzVariational.rayleighQuotient_subspace_anti` 以及 `HylleraasUndheimMacDonald.TrialFrame` 与 `trialSpace` 证明该序关系；它没有调用 HUMP 定理 `ritz_monotone` 或 `hum_interlacing`，因此文档字符串的归因不够严谨。",
+      "`quantumHamiltonian_rayleigh_bound` 与 `quantumHamiltonian_minimizer` 是将一般 Ritz 定理应用于 `projectedHamiltonian P A`，其中 Hermitian 实例由 `Matrix.isHermitian_conjTranspose_mul_mul` 提供；`quantumHamiltonian_subspace_nesting` 承担了独立的证明工作。",
+      "`boltzmannDist_eq_boltz`、`freeEnergy_eq_equilibriumFreeEnergy` 与 `expectation_eq_boltzmann_sum` 是没有文档字符串的公开定理，提供独立定义 API 之间的定义展开等式桥接，而非不等式。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "M7-W14-DissipativeChannel": {
+    "title_zh": "单调耗散通道",
+    "doc_summary_zh": "单调耗散通道——标量通道将带符号的力映射为带符号的通量。严格单调性与零通量平衡蕴含非负功率并精确刻画平衡。De Donder 通道将相同的符号论证特化到正的正向与反向速率、气体常数与温度。",
+    "model_assumptions_zh": [
+      "标量通道将带符号的力映射为带符号的通量。严格单调性与零通量平衡蕴含非负功率并精确刻画平衡。De Donder 通道将相同的符号论证特化到正的正向与反向速率、气体常数与温度。"
+    ],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "M7-W15-FluxContinuity": {
+    "title_zh": "通量连续性与守恒收支",
+    "doc_summary_zh": "通量连续性与守恒收支——本模块形式化控制体积收支、一维稳态通量与左零空间守恒律。内部交换在对连通隔室求和后抵消。空间常源给出仿射通量剖面，而化学计量左零空间权重给出沿 ODE 轨道的守恒基团。",
+    "model_assumptions_zh": [
+      "本模块形式化控制体积收支、一维稳态通量与左零空间守恒律。内部交换在对连通隔室求和后抵消。空间常源给出仿射通量剖面，而化学计量左零空间权重给出沿 ODE 轨道的守恒基团。"
+    ],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "M7-W16-DissipativeChannelBridge": {
+    "title_zh": "耗散通道领域桥接",
+    "doc_summary_zh": "从领域通量定律到耗散通道的桥接——这些桥接复用现有电化学、扩散、线性输运与可逆反应热力学中的本构律。正性结论在所述物理假设下来自通道抽象。",
+    "model_assumptions_zh": [
+      "这些桥接复用现有电化学、扩散、线性输运与可逆反应热力学中的本构律。正性结论在所述物理假设下来自通道抽象。"
+    ],
+    "caveats_zh": [
+      "四个新桥接中的三个（`deDonderChannel_affinity_eq_domain`、`deDonderChannel_entropyRate_eq_networkProduction` 与 `deDonderChannel_dissipation_eq_networkProduction`）在退化 `Fin 1` 指标上，以化学计量 -1 与势等于 `C.affinity`，将领域函数实例化到通道自身的字段上。它们是 `Chemlib.Thermodynamics.DeDonderAffinity.affinity` 与 `.networkProduction` 的真正定义层展开，而不是对不透明项的环恒等式，但它们是在自指的单通道实例上把抽象与领域相一致，而非从独立物种数据推导；实质性领域内容 `affinity_mass_action`、`networkAffinity` 与 `activityPotential` 仍未使用。",
+      "`deDonderAffinity_channel_nonneg` 与 `deDonderAffinity_channel_eq_zero_iff` 保留了 `deDonderAffinity_` 名称前缀，却完全没有引用 `Chemlib.Thermodynamics.DeDonderAffinity`：它们是 `Chemlib.Foundations.DissipativeChannel` 中 `DeDonderChannel.deDonder_dissipation_nonneg` 与 `DeDonderChannel.deDonder_dissipation_eq_zero_iff` 的薄重新导出，因此名称夸大了领域关联；这一命名不一致早于该提交，本次只是简化了证明。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "M7-W17-FluxContinuityBridge": {
+    "title_zh": "通量连续性领域桥接",
+    "doc_summary_zh": "从化学收支到通量连续性的桥接——这些桥接将控制体积、空间与化学计量守恒原理实例化到现有反应器、闪蒸、扩散与化学计量系统模型上。",
+    "model_assumptions_zh": [
+      "这些桥接将控制体积、空间与化学计量守恒原理实例化到现有反应器、闪蒸、扩散与化学计量系统模型上。"
+    ],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "M7-W18-BalanceTactics": {
+    "title_zh": "收支化简与策略支持",
+    "doc_summary_zh": "收支与耗散策略——该策略使用 opt-in 的收支 simp 集，随后进行初等归一化。",
+    "model_assumptions_zh": [
+      "该策略只暴露已经证明的收支与耗散恒等式。它不能凭空制造缺失的正性、稳态或零空间前提。"
+    ],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "M7-W19-PositivityPremises": {
+    "title_zh": "前提与底层量正性自动化",
+    "doc_summary_zh": "原始前提与底层量的正性规则——本模块中的规则只依赖原始符号记录、单位量值以及核心正性求值器。",
+    "model_assumptions_zh": [
+      "前提结构：原始记录携带此处使用的严格符号。",
+      "有效范围：量幂要求数值底数为正。",
+      "失效模式：没有已认证符号的表达式保持未解决。",
+      "与适用范围无关的结果：返回的每个证明都由内核检查。"
+    ],
+    "caveats_zh": [
+      "唯一在目录登记的声明 `quantity_rpow_value_pos_of_value_pos` 是 `Quantity.rpow_pos` 的一行重述；实质性接口是十五个已登记的 `@[positivity]` 扩展，由 `ChemlibTest/AutomationDensity.lean:101-122` 中的 `by positivity` 测试检验。",
+      "这些扩展通过 `Chemlib.Meta.Basic` 登记，因此会影响每个下游模块中的 `positivity` 策略。",
+      "兼容性脚本报告的 `simp_added` 与 `simp_removed` 字段为空，因为存储的基线没有 `global_simp_declarations` 键，因此该检查在此比较中不生效；未新增全局化简属性是通过检查差异另行确认的。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "M7-W20-PositivityClasses": {
+    "title_zh": "已认证类投影正性自动化",
+    "doc_summary_zh": "已认证模型接口的正性规则——只有接口声明的符号才会暴露给正性。条件律还会向核心求值器请求其显式物理自变量的符号。",
+    "model_assumptions_zh": [
+      "前提结构：接口字段按其已认证符号使用。",
+      "有效范围：条件响应保留其自变量假设。",
+      "失效模式：缺失的类字段或符号前提会使目标保持未关闭。",
+      "与适用范围无关的结果：这些扩展只展开经过检查的证明。"
+    ],
+    "caveats_zh": [
+      "唯一在目录登记的声明 `canonical_partitionZ_pos` 重述了 `CanonicalEnsemble.partitionZ_pos`；实质性接口是十个已登记的 `@[positivity]` 扩展，由 `ChemlibTest/AutomationDensity.lean:124-138` 中的 `by positivity` 测试检验。",
+      "与其他新模块不同，该文件不带 `assert_not_exists` 或 `assert_not_imported` 防护。",
+      "`evalActivatedRate` 与 `evalCoverage` 对其显式物理自变量调用核心求值器，因此依赖其他已登记扩展的存在。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "M7-W21-GcongrClasses": {
+    "title_zh": "化学抽象的单调性自动化",
+    "doc_summary_zh": "化学抽象的单调性规则——这些声明将保序运算与已认证响应映射暴露为 opt-in 的 gcongr 规则。",
+    "model_assumptions_zh": [
+      "前提结构：每个符号条件都是显式参数。",
+      "有效范围：除法与分数幂保留其区域符号。",
+      "失效模式：缺少符号条件会阻止单调性。",
+      "与适用范围无关的结果：规则是普通的序定理。"
+    ],
+    "caveats_zh": [
+      "`public import Chemlib.Meta.SimpSets`（`Chemlib/Meta/GcongrClasses.lean:15`）未被文件中的任何声明引用。",
+      "恰好登记了二十条单调性规则，因此所要求的最低二十条刚好满足，没有余量。",
+      "`equilibriumFreeEnergy_partition` 是普通定理，未登记为规则。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "M7-W22-FunPropClasses": {
+    "title_zh": "化学抽象的函数性质自动化",
+    "doc_summary_zh": "化学抽象的函数性质规则——这些规则暴露底层量映射、有限正则和与已认证线性通道的连续性与可微性。",
+    "model_assumptions_zh": [
+      "前提结构：每条规则中的正则性假设都是显式的。",
+      "有效范围：有限和与单位尺度使用其陈述的区域。",
+      "失效模式：缺少分母或正则性假设会阻止该规则。",
+      "与适用范围无关的结果：规则是普通拓扑与微积分事实。"
+    ],
+    "caveats_zh": [
+      "`public import Chemlib.Meta.SimpSets`（`Chemlib/Meta/FunPropClasses.lean:12`）未被文件中的任何声明引用。",
+      "`ChemlibTest/AutomationDensity.lean:186-188` 中的 `fun_prop` 负向测试使用取反的 `Differentiable` 目标，检查的是不适用性而非缺少前提导致的失败。",
+      "`differentiable_real_exp_comp` 是 `Differentiable.exp`，即被重新登记为函数性质规则的 Mathlib 事实；没有测试断言该规则是必需的。",
+      "量构造子与值的连续性规则依赖通过 `Quantity.valueLinearEquiv` 诱导的拓扑。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-38": {
+    "title_zh": "闭半有界连续型形式",
+    "doc_summary_zh": "闭半有界形式——本模块提供连续介质量子化学的纯数学接口。",
+    "model_assumptions_zh": [
+      "本模块提供连续介质量子化学的纯数学接口。"
+    ],
+    "caveats_zh": [
+      "在 `Chemlib/QuantumChemistry/Continuum/ClosedSemiboundedForm.lean:688` 的文件级 `attribute [nolint defsWithUnderscore]` 抑制了对 `cLow` 与 `cHigh` 结构字段的命名 lint。",
+      "目录主定理仅在 `ChemlibTest/ContinuumManyBody.lean:59` 被 `#check`；没有正向示例应用它，`coulombHamiltonian_isSelfAdjoint` 也同样仅被 `#check`。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-22": {
+    "title_zh": "多体构型空间",
+    "doc_summary_zh": "多体构型空间——本模块提供连续介质量子化学的纯数学接口。",
+    "model_assumptions_zh": [
+      "本模块提供连续介质量子化学的纯数学接口。"
+    ],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-23": {
+    "title_zh": "多体一阶 Sobolev 空间",
+    "doc_summary_zh": "多体 Sobolev 空间 H1——本模块提供连续介质量子化学的纯数学接口。",
+    "model_assumptions_zh": [
+      "本模块提供连续介质量子化学的纯数学接口。"
+    ],
+    "caveats_zh": [
+      "目录主定理 `HasWeakPartialDeriv.unique` 仅在 `ChemlibTest/ContinuumManyBody.lean:60` 被 `#check`；没有正向示例应用它。",
+      "指定的主定理未能充分反映这个 681 行模块，其实质结果是密度定理 `dense_smoothCompactSupport_H1` 与 `dense_H1_in_L2`。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-24": {
+    "title_zh": "反对称多体子空间",
+    "doc_summary_zh": "反对称多体子空间——本模块提供连续介质量子化学的纯数学接口。",
+    "model_assumptions_zh": [
+      "本模块提供连续介质量子化学的纯数学接口。"
+    ],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-25": {
+    "title_zh": "多体 Sobolev 嵌入",
+    "doc_summary_zh": "多体 Sobolev 嵌入——本模块提供连续介质量子化学的纯数学接口。",
+    "model_assumptions_zh": [
+      "本模块提供连续介质量子化学的纯数学接口。"
+    ],
+    "caveats_zh": [
+      "`Chemlib/QuantumChemistry/Continuum/ManyBodySobolevL6.lean:22` 中的三维 Sobolev 常数 `sobolevConst3D` 定义为 Mathlib 嵌入常数加一，因此是刻意非尖锐的；消费它的定量形式界（包括 `manyBodyForm_shifted_le_Mk_4E1`）也继承了这种宽松性。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-26": {
+    "title_zh": "三维 Coulomb Hardy 界",
+    "doc_summary_zh": "三维 Coulomb Hardy 界——本模块提供连续介质量子化学的纯数学接口。",
+    "model_assumptions_zh": [
+      "本模块提供连续介质量子化学的纯数学接口。"
+    ],
+    "caveats_zh": [],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-27": {
+    "title_zh": "多体 Coulomb 二次型",
+    "doc_summary_zh": "多体 Coulomb 二次型——本模块提供连续介质量子化学的纯数学接口。",
+    "model_assumptions_zh": [
+      "本模块提供连续介质量子化学的纯数学接口。"
+    ],
+    "caveats_zh": [
+      "`Chemlib/QuantumChemistry/Continuum/ManyBodyQuadraticForm.lean:11` 中的 `public import Chemlib.QuantumChemistry.Continuum.ClosedSemiboundedForm` 在静态上未被引用：导入模块的 88 个声明或结构字段名均未出现在文件正文中，且导入模块未声明任何实例或记号。这只是静态检查，未通过 elaboration 确认。",
+      "目录主定理是定义展开引理；这个 624 行模块的实质内容是固定相对界势接口以及 `manyBodyFormOfFixedBound_lower` 与 `manyBodyFormOfFixedBound_upper`。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-28": {
+    "title_zh": "多体 Coulomb Hamiltonian",
+    "doc_summary_zh": "多体 Coulomb Hamiltonian——本模块提供连续介质量子化学的纯数学接口。",
+    "model_assumptions_zh": [
+      "本模块提供连续介质量子化学的纯数学接口。"
+    ],
+    "caveats_zh": [
+      "目录主定理未被四个新测试文件中的任何一个引用；同级的 `coulombHamiltonianOfFixedBound_isSelfAdjoint` 仅在 `ChemlibTest/ContinuumManyBody.lean:86` 被 `#check`。",
+      "`Chemlib/QuantumChemistry/Continuum/ManyBodyHamiltonian.lean:90` 的 `@[nolint defsWithUnderscore]` 抑制了对 `manyBodyForm_shifted_le_Mk_4E1` 的命名 lint。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-29": {
+    "title_zh": "奇异序列刻画本质谱",
+    "doc_summary_zh": "奇异序列刻画本质谱——本模块给出闭算符谱点的序列级接口。",
+    "model_assumptions_zh": [
+      "本模块给出闭算符谱点的序列级接口。"
+    ],
+    "caveats_zh": [
+      "本质谱由奇异 Weyl 序列定义；未建立其与 Fredholm/本质谱刻画的等价性，未建立从算符谱到本质谱的反包含，且紧扰动类 `IsWeaklyCompactOp` 是序列弱紧性条件，没有定理将其与 Mathlib 的紧性谓词联系起来。",
+      "`Chemlib/QuantumChemistry/Continuum/EssentialSpectrumWeyl.lean:42` 的 `pointSpectrum` 是公开定义，仓库中没有任何地方使用它。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-30": {
+    "title_zh": "无穷维 min-max 量",
+    "doc_summary_zh": "无穷维 min-max 量——本模块记录闭半有界形式的 Rayleigh 商与试探子空间界。",
+    "model_assumptions_zh": [
+      "本模块记录闭半有界形式的 Rayleigh 商与试探子空间界。"
+    ],
+    "caveats_zh": [
+      "在 `Chemlib/QuantumChemistry/Continuum/InfiniteMinMax.lean:151`，高于零层的 `minMaxLevel` 仅在层 `k₂` 取值集上的显式 `BddAbove` 假设下被证明单调；未对任何具体形式建立该上确界的有限性。与基态能量相关的零层恒等式是无条件的。",
+      "`Chemlib/QuantumChemistry/Continuum/InfiniteMinMax.lean:178` 的 `discrete_eigenspace_finite_below_ess` 只得出不存在无穷正交归一特征序列；从该结论到本征空间有限维的蕴含没有被形式化，因此定理名称夸大了陈述。",
+      "目录主定理未被四个新测试文件中的任何一个引用。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-31": {
+    "title_zh": "形式与算符谱桥接",
+    "doc_summary_zh": "从形式到算符谱的桥接——本模块将连续型形式接口与现有算符陈述连接起来。",
+    "model_assumptions_zh": [
+      "本模块将连续型形式接口与现有算符陈述连接起来。"
+    ],
+    "caveats_zh": [
+      "`Chemlib/QuantumChemistry/Continuum/OperatorSpectralBridge.lean:32` 的 `associatedOp_essentialSpectrum_real` 与第 61 行的 `coulombHamiltonian_essentialSpectrum_real` 都是对 `essentialSpectrum_real_of_symmetric` 的一行应用；它们各自为具体算符提供形式伴随见证，但不增加证明步骤。该文件包含四条定理、没有定义和包装器，且其四个导入均被使用。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-32": {
+    "title_zh": "抽象两态 Hohenberg–Kohn 稳定性",
+    "doc_summary_zh": "抽象定量两态 Hohenberg–Kohn 稳定性——势半范数度量两个 Riesz 代表到共同能量平移的实直线之间的距离。即使该半范数具有非平凡核，极化也通过该半范数界定密度差。",
+    "model_assumptions_zh": [
+      "本模块提供连续介质量子化学的纯数学接口。"
+    ],
+    "caveats_zh": [
+      "`Chemlib/QuantumChemistry/Continuum/AbstractTwoStateHK.lean:300-301` 的结构字段 `ground₁` 与 `ground₂` 已被声明并在唯一的构造位置被消去，但仓库中没有任何证明消费它们；稳定性估计仅由 `weak₁` 与 `weak₂` 推出。",
+      "目录主定理未被四个新测试文件中的任何一个引用。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-33": {
+    "title_zh": "连续型 Hohenberg–Kohn 稳定性",
+    "doc_summary_zh": "连续型 Hohenberg–Kohn 稳定性陈述——本模块包含核心稳定性定理及其商表述。",
+    "model_assumptions_zh": [
+      "本模块提供连续介质量子化学的纯数学接口。"
+    ],
+    "caveats_zh": [
+      "密度在几乎处处常数意义下的唯一性是 UCP 条件的，并将 `HasUniqueContinuation` 作为显式假设（模块文档字符串已说明）；连续型基态的唯一延拓性没有在这里推导。",
+      "目录主定理仅在 `ChemlibTest/ContinuumDFT.lean:137` 被 `#check`；两态稳定性包未被作为正向示例应用。",
+      "商半范数的定性与 `AddGroupNorm` 构造，即 `X12QuotientNorm_eq_zero_iff` 与 `X12QuotientAddGroupNorm`，未被四个新测试文件中的任何一个引用。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-34": {
+    "title_zh": "对偶配对 Fenchel 共轭",
+    "doc_summary_zh": "实双线性配对上的 Fenchel 共轭——共轭是有限实值上确界。每条定理都记录该上确界所需的有界性，因此不使用未定义的扩展实数减法。",
+    "model_assumptions_zh": [
+      "本模块提供连续介质量子化学的纯数学接口。"
+    ],
+    "caveats_zh": [
+      "共轭是有限实值上确界，且每条定理都接受显式 `BddAbove` 假设，因此当共轭为无穷时模块不作任何陈述。",
+      "Fenchel–Moreau 等式仅在提供支撑对偶点时在 `fenchel_moreau_eq_of_support` 中证明；未建立凸性与下半连续性下的完整 Fenchel–Moreau 定理。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-35": {
+    "title_zh": "Levy–Lieb 密度泛函",
+    "doc_summary_zh": "约束搜索密度泛函——定义使用归一化反对称形式域态以及由连续型多体接口提供的一体边际。",
+    "model_assumptions_zh": [
+      "本模块提供连续介质量子化学的纯数学接口。"
+    ],
+    "caveats_zh": [
+      "`groundEnergy_eq_inf_levyLieb` 要求归一化反对称形式域态的存在性（`hunit`）；Levy–Lieb 与 Lieb 泛函定义为形式域上的下确界/上确界，不声称可达。",
+      "Lieb 泛函的凸性与下半连续性在 `liebFunctional_convex` 与 `liebFunctional_weak_lsc` 中，仅在 Fenchel 值集上的未经检验有界性假设下陈述；模块未证明基态能量映射具有有限共轭。",
+      "`Chemlib/QuantumChemistry/Continuum/LevyLiebFunctional.lean:312` 的 `set_option linter.concreteInstances false in` 为 `liebFunctional_weak_lsc` 抑制了一个 linter。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-36": {
+    "title_zh": "费米子可表示性接口",
+    "doc_summary_zh": "有限与连续型可表示性接口——本模块记录 Pauli 占据数与显式连续型轨道族。",
+    "model_assumptions_zh": [
+      "本模块记录 Pauli 占据数与显式连续型轨道族。"
+    ],
+    "caveats_zh": [
+      "Coleman 可表示性是在有限轨道池 `M` 个轨道、`N ≤ M` 个电子下证明的；Harriman 构造是显式的一维区间族，相位增量为 `2π`，而非一般三维连续型定理。",
+      "目录主定理仅出现在 `ChemlibTest/ContinuumDFT.lean:132` 的一个负向 `fail_if_success` 测试中；没有正向示例应用它，尽管 `coleman_N2_M3_witness` 在 `ChemlibTest/ContinuumDFT.lean:48` 被正向应用。",
+      "归纳的基例在 `Chemlib/QuantumChemistry/Continuum/FermionicRepresentability.lean:262` 含有一个冗余的 `by_cases hNle : N ≤ M`，其位于第 264 行的 else 分支已由常设假设 `hNM` 消去，因此不可达。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-QUANT-37": {
+    "title_zh": "Hellmann–Feynman 与位力恒等式",
+    "doc_summary_zh": "Hellmann–Feynman 与伸缩恒等式——本模块记录仿射 Hamiltonian 微分与 Coulomb 位力恒等式。",
+    "model_assumptions_zh": [
+      "本模块记录仿射 Hamiltonian 微分与 Coulomb 位力恒等式。"
+    ],
+    "caveats_zh": [
+      "`hellmann_feynman` 针对线性映射 `H₀ V : H →ₗ[ℂ] H` 陈述，并将本征对曲线的可微性以及 `t ↦ H₀(ψ t)` 与 `t ↦ V(ψ t)` 的可微性作为显式 `HasDerivAt` 假设；它不覆盖无界算符族，且恒等式的解析核心是被假定而非证明的。",
+      "位力恒等式假设缩放曲线在单位尺度处驻定；`coulomb_virial_of_stationary` 是关于一个设定的缩放曲线的实代数陈述，而伸缩缩放恒等式是对有限维实欧氏空间上的标量场陈述的，未与反对称多体形式域或 `manyBodyForm` 建立联系。",
+      "`hydrogenic_virial_witness` 为设定的曲线 `(-Z^2)α + (Z^2/2)α^2` 验证位力关系；它没有从类氢本征函数推导该曲线。",
+      "缩放定理不携带可积性假设，因此当被积函数不可积时，其 Bochner 积分陈述也会空洞成立。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-DYN-12": {
+    "title_zh": "连续型与可逆动力学的谱隙收敛",
+    "doc_summary_zh": "谱隙收敛——本模块从 Hilbert 空间耗散不等式证明指数估计，并记录一个有限两态可逆轨道。",
+    "model_assumptions_zh": [
+      "本模块从 Hilbert 空间耗散不等式证明指数估计，并记录一个有限两态可逆轨道。"
+    ],
+    "caveats_zh": [
+      "指数衰减以显式给出的轨道导数与强耗散不等式为条件；谱隙不等式在 `exponential_norm_sq_decay`、`exponential_norm_decay`、`semigroup_spectral_gap_decay` 与 `reversibleGenerator_poincare_decay` 中是假设，且未对任何连续型算符证明 Poincaré 不等式，唯一被消去的是显式有限两态见证。",
+      "`semigroup_spectral_gap_decay` 接收任意映射 `A : H → H`，其导数假设假定半群轨道满足生成元方程；它既不使用 `Chemlib/Dynamics/Continuum/C0Semigroup.lean` 中的 `HasGeneratorAt`，也不使用 `hasGeneratorAt_semigroup`，因此这两个条目之间的桥接没有被形式化。"
+    ],
+    "expert_rationale_zh": null
+  },
+  "CORE-DYN-13": {
+    "title_zh": "Smoluchowski 熵与耗散估计",
+    "doc_summary_zh": "Smoluchowski 熵估计——本模块在区间上定义相对熵与 Fisher 信息，并证明其基本正性、分部积分耗散恒等式与对数 Sobolev 估计。",
+    "model_assumptions_zh": [
+      "本模块在区间上定义相对熵与 Fisher 信息，并证明其基本正性、分部积分耗散恒等式与对数 Sobolev 估计。"
+    ],
+    "caveats_zh": [
+      "`logSobolev_exponential_entropy_decay` 对抽象实函数假定对数 Sobolev 不等式 `2αH ≤ I`，并将微分不等式作为假设；没有证明任何对数 Sobolev 不等式，`H` 与 `I` 也未与 `relEntropy` 或 `fisherInformation` 建立联系。",
+      "`smoluchowski_ibp_dissipation` 在有限区间上、零边界通量下对满足 `J = ρ g'` 的一般通量 `J` 与一般函数 `g` 成立；它未特化到 `g = log(ρ/ρ_eq)`，因此耗散恒等式未与相对熵泛函联系起来。",
+      "目录主定理未被四个新测试文件中的任何一个直接引用；它仅通过 `cosine_density_relEntropy_witness` 被抵达。",
+      "`relEntropy` 与 `fisherInformation` 定义为闭区间上标量函数的区间积分，而不是测度空间上或整条直线上密度上的泛函。",
+      "局部熵产生在单一驱动力处对 `Chemlib.Foundations.DissipativeChannel` 的 `LinearChannel` 求值。"
     ],
     "expert_rationale_zh": null
   }
