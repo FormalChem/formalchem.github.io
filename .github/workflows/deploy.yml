@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: FormalChem/FormalChem
-          ref: fccae6351c19d110dd6ebb19529bfe7b84d2c1f5 # v0.13.0
+          ref: c4c43db347098cefd11b967979adfee0a8a1f181 # v0.14.0
           path: _library
           fetch-depth: 0
 

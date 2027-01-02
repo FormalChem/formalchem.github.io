@@ -312,7 +312,7 @@ const tasksIntro =
           }
         </div>
         <p class="mt-2">
-          <a class="btn" href={researchHref}>{t(lang, "home.conjectures.more")}</a>
+          <a class="btn" href={researchHref}>{t(lang, "home.conjectures.more", { conjectures: SITE.conjectures.length, papers: paperTotals.items })}</a>
         </p>
       </div>
 

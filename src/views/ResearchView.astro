@@ -50,7 +50,7 @@ const archiveCountTemplate = t(lang, "research.archive.count", {
   lang={lang}
   path={path}
   title={t(lang, "research.meta.title")}
-  description={t(lang, "research.meta.description")}
+  description={t(lang, "research.meta.description", { conjectures: SITE.conjectures.length })}
   activeNav="research"
 >
   <div class="page-head">
