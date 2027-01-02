@@ -501,7 +501,14 @@ def write_exports(
     write_search_types_index(
         catalog, source=source, chemlib=chemlib, public_data_dir=public_data_dir
     )
-    payload = dict(catalog, companion_repos=summary_export.get("companion_repos", {}))
+    payload = dict(
+        catalog,
+        companion_repos=summary_export.get("companion_repos", {}),
+        expert_review_workbench={
+            "total_units": pack["summary"]["total_units"],
+            "by_tier": pack["summary"]["by_tier"],
+        },
+    )
     if legacy:
         for lang, mapping in statements.items():
             write(out.parent / f"statements.{lang}.json", mapping)

@@ -1,5 +1,4 @@
 ---
-import fs from "node:fs"
 import BaseLayout from "../layouts/BaseLayout.astro"
 import Term from "../components/Term.astro"
 import ReviewBrowser from "../components/ReviewBrowser"
@@ -25,11 +24,9 @@ const chemlibAudit = audit.repos.chemlib
 const formalchemAudit = audit.repos.formalchem
 const schemaV2 = schemaV2Count()
 const expertReviewedPct = formatPercent(expert.reviewed, expert.total_targets, 0)
-const packSummary = JSON.parse(
-  fs.readFileSync(new URL("../../public/data/expert-review-pack.json", import.meta.url), "utf-8"),
-).summary as {
-  total_units: number
-  by_tier: Record<"T0" | "T1" | "T2" | "T3", number>
+const packSummary = SITE.expert_review_workbench ?? {
+  total_units: SITE.stats.entries + 3,
+  by_tier: { T0: 0, T1: 0, T2: 0, T3: 0 },
 }
 
 const reviewDomains = DOMAINS.map((d) => ({
