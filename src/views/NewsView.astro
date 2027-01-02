@@ -536,8 +536,12 @@ const items = [
             <dd>{formatNumber(SITE.stats.entries)} / {formatNumber(SITE.stats.theorems)}</dd>
             <dt>{zh ? "双盲审计" : "Dual-blind audit"}</dt>
             <dd>{audit.entries_passing}/{audit.catalog_total}</dd>
-            <dt>{zh ? "专家待审" : "Expert queue"}</dt>
-            <dd>{expert.reviewed}/{expert.total_targets}</dd>
+            <dt>{zh ? "专家已复核" : "Expert reviewed"}</dt>
+            <dd>
+              {zh
+                ? `${expert.reviewed}/${expert.total_targets}（待审 ${expert.total_targets - expert.reviewed}）`
+                : `${expert.reviewed}/${expert.total_targets} (${expert.total_targets - expert.reviewed} queued)`}
+            </dd>
           </dl>
         </div>
 

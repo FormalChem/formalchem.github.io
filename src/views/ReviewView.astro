@@ -1,4 +1,5 @@
 ---
+import fs from "node:fs"
 import BaseLayout from "../layouts/BaseLayout.astro"
 import Term from "../components/Term.astro"
 import ReviewBrowser from "../components/ReviewBrowser"
@@ -24,6 +25,12 @@ const chemlibAudit = audit.repos.chemlib
 const formalchemAudit = audit.repos.formalchem
 const schemaV2 = schemaV2Count()
 const expertReviewedPct = formatPercent(expert.reviewed, expert.total_targets, 0)
+const packSummary = JSON.parse(
+  fs.readFileSync(new URL("../../public/data/expert-review-pack.json", import.meta.url), "utf-8"),
+).summary as {
+  total_units: number
+  by_tier: Record<"T0" | "T1" | "T2" | "T3", number>
+}
 
 const reviewDomains = DOMAINS.map((d) => ({
   name: d.name,
@@ -84,8 +91,8 @@ const expertSteps = zh
       <p class="section-label">{zh ? "人类化学专家审稿" : "HUMAN CHEMISTRY EXPERT REVIEW"}</p>
       <h2>
         {zh
-          ? `面向人类化学教授的零遗漏审稿工作台：全部 ${formatNumber(SITE.stats.entries + 3)} 个单元`
-          : `A zero-omission review workbench for human chemistry professors: all ${formatNumber(SITE.stats.entries + 3)} units`}
+          ? `面向人类化学教授的零遗漏审稿工作台：全部 ${formatNumber(packSummary.total_units)} 个单元`
+          : `A zero-omission review workbench for human chemistry professors: all ${formatNumber(packSummary.total_units)} units`}
       </h2>
       <p>
         {zh
@@ -97,7 +104,9 @@ const expertSteps = zh
           {zh ? "打开人类专家审稿工作台 →" : "Open the human expert review workbench →"}
         </a>
         <span class="small muted">
-          {zh ? "T0 地基必审 105 · T1 核心全量 317 · T2 旗舰入核 74 · T3 拓展全量 192" : "T0 foundation 105 · T1 core 317 · T2 flagship 74 · T3 domain 192"}
+          {zh
+            ? `T0 地基必审 ${formatNumber(packSummary.by_tier.T0)} · T1 核心全量 ${formatNumber(packSummary.by_tier.T1)} · T2 旗舰入核 ${formatNumber(packSummary.by_tier.T2)} · T3 拓展全量 ${formatNumber(packSummary.by_tier.T3)}`
+            : `T0 foundation ${formatNumber(packSummary.by_tier.T0)} · T1 core ${formatNumber(packSummary.by_tier.T1)} · T2 flagship ${formatNumber(packSummary.by_tier.T2)} · T3 domain ${formatNumber(packSummary.by_tier.T3)}`}
         </span>
       </div>
     </div>

@@ -17,7 +17,7 @@ export const TASK_TRANSLATIONS: Record<string, TaskTranslation> = {
     summary_zh:
       "把分子动力学的全时能量界与正定影子哈密顿量从谐振模型推广到一般光滑势：在力 Jacobian 有界的凸邻域上构造每步变化 O(h³) 的修正哈密顿量，证明有限时间能量漂移界，并把谐振结果作为特例恢复。",
     summary_en:
-      "Extend the all-time energy bound and positive shadow Hamiltonian from the harmonic model to a general smooth potential with bounded force Jacobian, proving a finite-time O(h³) energy-drift bound.",
+      "Extend the all-time energy bound and positive shadow Hamiltonian from the harmonic model to a general smooth potential with bounded force Jacobian, constructing a modified Hamiltonian with O(h³) single-step variation and proving a finite-time energy-drift bound.",
   },
   "TASK-37": {
     title_zh: "GaussianIntegrals：归一化原始高斯函数与 T = 0 Boys 递推",

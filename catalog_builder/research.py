@@ -122,17 +122,11 @@ def parse_conjectures(
     return items
 
 
-_YAML_COMMENT_ARTIFACT_RE = re.compile(r"\s+#.*$")
-
-
 def _clean_scalar(value: object) -> str:
-    """Normalize a task-board scalar and strip stray YAML comment artifacts.
-
-    PyYAML already drops ` # ...` comments from plain scalars, but quoted or
-    otherwise malformed unquoted values can carry a trailing comment fragment
-    into the parsed string; strip it so titles, labels, and commands stay clean.
-    """
-    return _YAML_COMMENT_ARTIFACT_RE.sub("", str(value or "")).strip()
+    """Normalize a PyYAML-parsed task-board scalar without truncating `#` content."""
+    if value is None:
+        return ""
+    return str(value).strip()
 
 
 def load_open_tasks(src: Path, repo_url: str = REPO_URL) -> list[dict]:
