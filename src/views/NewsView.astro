@@ -539,8 +539,8 @@ const items = [
             <dt>{zh ? "专家已复核" : "Expert reviewed"}</dt>
             <dd>
               {zh
-                ? `${expert.reviewed}/${expert.total_targets}（待审 ${expert.total_targets - expert.reviewed}）`
-                : `${expert.reviewed}/${expert.total_targets} (${expert.total_targets - expert.reviewed} queued)`}
+                ? `${expert.reviewed}/${expert.total_targets}（待审 ${expert.queued}）`
+                : `${expert.reviewed}/${expert.total_targets} (${expert.queued} queued)`}
             </dd>
           </dl>
         </div>
