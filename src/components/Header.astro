@@ -25,6 +25,14 @@ const zh = lang === "zh"
 
 const currentHref = withBase(normalized, base)
 
+const taskIssueNumbers = SITE.open_tasks
+  .map((task) => task.issue_number)
+  .filter((n): n is number => typeof n === "number" && Number.isFinite(n))
+const taskIssueRange =
+  taskIssueNumbers.length > 0
+    ? `#${Math.min(...taskIssueNumbers)}–#${Math.max(...taskIssueNumbers)}`
+    : null
+
 const navGroups = [
   {
     key: "library",
@@ -115,8 +123,8 @@ const navGroups = [
       {
         label: zh ? `开放任务板（${SITE.open_tasks.length} 条）` : `Open task board (${SITE.open_tasks.length})`,
         desc: zh
-          ? `认领 GitHub Issues #${Math.min(...SITE.open_tasks.map((task) => task.issue_number ?? 102))}–#${Math.max(...SITE.open_tasks.map((task) => task.issue_number ?? 126))}`
-          : `Claim GitHub Issues #${Math.min(...SITE.open_tasks.map((task) => task.issue_number ?? 102))}–#${Math.max(...SITE.open_tasks.map((task) => task.issue_number ?? 126))}`,
+          ? (taskIssueRange ? `认领 GitHub Issues ${taskIssueRange}` : "边界明确的可认领任务与验收命令")
+          : (taskIssueRange ? `Claim GitHub Issues ${taskIssueRange}` : "Well-scoped claimable tasks with acceptance commands"),
         path: "tasks/",
         href: withBase(localePath(lang, "tasks/"), base),
       },

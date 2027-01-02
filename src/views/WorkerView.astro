@@ -23,8 +23,16 @@ const tasksHref = withBase(localePath(lang, "tasks/"), base)
 const tasks = SITE.open_tasks
   .slice()
   .sort((a, b) => (a.issue_number ?? 0) - (b.issue_number ?? 0))
-const firstIssue = Math.min(...tasks.map((task) => task.issue_number ?? 0))
-const lastIssue = Math.max(...tasks.map((task) => task.issue_number ?? 0))
+const firstTaskId = tasks[0]?.id ?? "TASK-36"
+const lastTaskId = tasks[tasks.length - 1]?.id ?? firstTaskId
+const issueNumbers = tasks
+  .map((task) => task.issue_number)
+  .filter((n): n is number => typeof n === "number" && Number.isFinite(n))
+const firstIssue = issueNumbers.length > 0 ? Math.min(...issueNumbers) : null
+const lastIssue = issueNumbers.length > 0 ? Math.max(...issueNumbers) : null
+const issueRange =
+  firstIssue !== null && lastIssue !== null ? `#${firstIssue}–#${lastIssue}` : null
+const exampleIssue = firstIssue !== null ? String(firstIssue) : null
 
 const copyLabel = t(lang, "tasks.task.copy")
 const copiedLabel = t(lang, "tasks.task.copied")
@@ -36,9 +44,12 @@ pip install -e tools/worker`
 const inspectCmd = `formalchem doctor
 formalchem status`
 
-const claimCmd = `formalchem claim acquire TASK-01
-# or claim by GitHub Issue number (quote '#${firstIssue}' or pass ${firstIssue}):
-formalchem claim acquire '#${firstIssue}' --note "finite-basis ensemble domain"`
+const claimCmd = exampleIssue !== null
+  ? `formalchem claim acquire ${firstTaskId}
+# or claim by GitHub Issue number (quote '#${exampleIssue}' or pass ${exampleIssue}):
+formalchem claim acquire '#${exampleIssue}' --note "shadow-energy error bound"`
+  : `formalchem claim acquire ${firstTaskId}
+# or open the task's GitHub Issue and post the claim marker comment directly`
 
 const proofCmd = `# after editing the Lean module and registering it in formalization.yaml
 bash scripts/build_all.sh
@@ -52,14 +63,16 @@ formalchem review 123
 # feed each rubric prompt to a reviewer command and post the signed scoreboard:
 formalchem review 123 --reviewer-command "my-reviewer --json" --post`
 
-const releaseCmd = `formalchem claim release TASK-01
-# or: formalchem claim release '#${firstIssue}'`
+const releaseCmd = exampleIssue !== null
+  ? `formalchem claim release ${firstTaskId}
+# or: formalchem claim release '#${exampleIssue}'`
+  : `formalchem claim release ${firstTaskId}`
 
-const workCmd = `formalchem work --target TASK-01 --worker-command "my-agent"
+const workCmd = `formalchem work --target ${firstTaskId} --worker-command "my-agent"
 # plan the claim and acceptance command without posting or executing:
-formalchem work --target TASK-01 --dry-run`
+formalchem work --target ${firstTaskId} --dry-run`
 
-const claimMarker = `<!--formalchem-claim:v1 {"action":"claim","target":"TASK-01","owner":"<worker-id>","note":"","timestamp":"2026-12-19T00:00:00+00:00"}-->`
+const claimMarker = `<!--formalchem-claim:v1 {"action":"claim","target":"${firstTaskId}","owner":"<worker-id>","note":"","timestamp":"2026-12-19T00:00:00+00:00"}-->`
 
 const subcommands = [
   {
@@ -77,8 +90,8 @@ const subcommands = [
   {
     cmd: "formalchem claim acquire TARGET [--repo PATH] [--repo-slug FormalChem/FormalChem] [--owner OWNER] [--note TEXT] [--force] [--json]",
     desc: zh
-      ? "在任务对应的 GitHub Issue 上发布结构化认领评论。TARGET 是 TASK-01 这类任务 ID 或 #102 / 102 这类 Issue 目标；任务 ID 通过本地 roadmap/open_tasks.yaml 的 issue_number 解析，或搜索标题含 [TASK-01] 的开放 claimable Issue。Issue 必须处于 open 状态；若已被其他 owner 认领，除非传入 --force 否则失败。--note TEXT 附加人类可读说明。"
-      : "Posts a structured claim comment on the task's GitHub Issue. TARGET is a task ID such as TASK-01 or an Issue target such as #102 / 102. A task ID is resolved through issue_number in the local roadmap/open_tasks.yaml or by searching open claimable Issues whose title contains [TASK-01]. The Issue must be open. If it is already claimed by another owner, the command fails unless --force is passed. --note TEXT adds a human-readable note to the comment.",
+      ? "在任务对应的 GitHub Issue 上发布结构化认领评论。TARGET 是 TASK-36 这类任务 ID 或 Issue 编号（#123 / 123）这类 Issue 目标；任务 ID 通过本地 roadmap/open_tasks.yaml 的 issue_number 解析，或搜索标题含 [TASK-36] 的开放 claimable Issue。Issue 必须处于 open 状态；若已被其他 owner 认领，除非传入 --force 否则失败。--note TEXT 附加人类可读说明。"
+      : "Posts a structured claim comment on the task's GitHub Issue. TARGET is a task ID such as TASK-36 or an Issue target such as #123 / 123. A task ID is resolved through issue_number in the local roadmap/open_tasks.yaml or by searching open claimable Issues whose title contains [TASK-36]. The Issue must be open. If it is already claimed by another owner, the command fails unless --force is passed. --note TEXT adds a human-readable note to the comment.",
   },
   {
     cmd: "formalchem claim release TARGET [--repo PATH] [--repo-slug FormalChem/FormalChem] [--owner OWNER] [--note TEXT] [--json]",
@@ -95,8 +108,8 @@ const subcommands = [
   {
     cmd: "formalchem work [--repo PATH] [--repo-slug FormalChem/FormalChem] [--target TASK-OR-ISSUE] [--worker-command CMD] [--owner OWNER] [--dry-run] [--json]",
     desc: zh
-      ? "认领一个任务，并可选地在释放前执行 worker 与验收检查。不带 --target 时选择第一个未认领的 claimable Issue（没有时返回 idle）；TARGET 接受 TASK-01 或 #102 / 102。发布认领评论并返回任务详情及记录的 acceptance_command。不带 --worker-command 时认领保持激活供手工工作，不执行任何本地命令。带 --worker-command CMD 时运行 CMD（认领详情 JSON 从 stdin 传入，并导出 FORMALCHEM_TARGET、FORMALCHEM_ISSUE 与 GH_REPO），按 && 拆分执行本地 roadmap/open_tasks.yaml 中的每条 acceptance_command；两者都成功时发布释放评论（任一失败则保留认领）。命令只来自本地任务板，绝不来自 Issue 文本。--dry-run 只报告计划中的认领与验收命令，不发布评论也不执行命令。"
-      : "Claims one task, and optionally executes a worker plus acceptance checks before releasing. With no --target, selects the first unclaimed claimable Issue (or reports idle when none is open). TARGET accepts TASK-01 or #102 / 102. Posts a claim comment and returns the task details together with its recorded acceptance_command. Without --worker-command, the claim remains active for manual work and no local commands are executed. When --worker-command CMD is given, runs CMD (claim details as JSON on stdin; FORMALCHEM_TARGET, FORMALCHEM_ISSUE, and GH_REPO exported), executes each acceptance_command from the local roadmap/open_tasks.yaml (split on &&), and posts a release comment when both succeed (retaining the claim if either fails). Commands come only from the local task board, never from Issue text. --dry-run reports the planned claim and acceptance command without posting comments or executing commands.",
+      ? "认领一个任务，并可选地在释放前执行 worker 与验收检查。不带 --target 时选择第一个未认领的 claimable Issue（没有时返回 idle）；TARGET 接受 TASK-36 或 Issue 编号（#123 / 123）。发布认领评论并返回任务详情及记录的 acceptance_command。不带 --worker-command 时认领保持激活供手工工作，不执行任何本地命令。带 --worker-command CMD 时运行 CMD（认领详情 JSON 从 stdin 传入，并导出 FORMALCHEM_TARGET、FORMALCHEM_ISSUE 与 GH_REPO），按 && 拆分执行本地 roadmap/open_tasks.yaml 中的每条 acceptance_command；两者都成功时发布释放评论（任一失败则保留认领）。命令只来自本地任务板，绝不来自 Issue 文本。--dry-run 只报告计划中的认领与验收命令，不发布评论也不执行命令。"
+      : "Claims one task, and optionally executes a worker plus acceptance checks before releasing. With no --target, selects the first unclaimed claimable Issue (or reports idle when none is open). TARGET accepts TASK-36 or an Issue number (#123 / 123). Posts a claim comment and returns the task details together with its recorded acceptance_command. Without --worker-command, the claim remains active for manual work and no local commands are executed. When --worker-command CMD is given, runs CMD (claim details as JSON on stdin; FORMALCHEM_TARGET, FORMALCHEM_ISSUE, and GH_REPO exported), executes each acceptance_command from the local roadmap/open_tasks.yaml (split on &&), and posts a release comment when both succeed (retaining the claim if either fails). Commands come only from the local task board, never from Issue text. --dry-run reports the planned claim and acceptance command without posting comments or executing commands.",
   },
 ]
 
@@ -130,8 +143,8 @@ const markerFields = [
   {
     field: "target",
     desc: zh
-      ? "传给 CLI 的任务 ID 或 Issue 目标（例如 \"TASK-01\" 或 \"#102\"）"
-      : 'Task ID or Issue target as given to the CLI (for example "TASK-01" or "#102")',
+      ? `传给 CLI 的任务 ID 或 Issue 目标（例如 "${firstTaskId}" 或 "#123"）`
+      : `Task ID or Issue target as given to the CLI (for example ${firstTaskId} or #123)`,
   },
   {
     field: "owner",
@@ -154,8 +167,8 @@ const markerFields = [
   title={zh ? "运行 Worker CLI — FormalChem" : "Worker CLI — FormalChem"}
   description={
     zh
-      ? "FormalChem 内置贡献者 CLI（tools/worker）：安装、六个子命令速查、GitHub Issue 认领格式、scripts/ 受信任基线安全边界，以及从认领 #102 到合入释放的完整流程。"
-      : "The in-repo contributor CLI (tools/worker): installation, a quick reference for all six subcommands, the GitHub Issue claim format, the scripts/ trusted-baseline security boundary, and an end-to-end walkthrough from claiming #102 to release."
+      ? "FormalChem 内置贡献者 CLI（tools/worker）：安装、六个子命令速查、GitHub Issue 认领格式、scripts/ 受信任基线安全边界，以及从认领任务到合入释放的完整流程。"
+      : "The in-repo contributor CLI (tools/worker): installation, a quick reference for all six subcommands, the GitHub Issue claim format, the scripts/ trusted-baseline security boundary, and an end-to-end walkthrough from claiming a task to release."
   }
   activeNav="tasks"
 >
@@ -274,13 +287,17 @@ const markerFields = [
     <div class="section-head">
       <h2>
         {zh
-          ? `从认领 #${firstIssue}–#${lastIssue} 到合入释放`
-          : `From claiming #${firstIssue}–#${lastIssue} to release after merge`}
+          ? (issueRange ? `从认领 ${issueRange} 到合入释放` : "从认领任务到合入释放")
+          : (issueRange ? `From claiming ${issueRange} to release after merge` : "From claiming a task to release after merge")}
       </h2>
       <p>
         {zh
-          ? `开放任务 TASK-01 至 TASK-${String(tasks.length).padStart(2, "0")} 对应 GitHub Issues #${firstIssue}–#${lastIssue}；下面以 TASK-01（#102）为例。`
-          : `Open tasks TASK-01 through TASK-${String(tasks.length).padStart(2, "0")} are tracked as GitHub Issues #${firstIssue}–#${lastIssue}; the walkthrough uses TASK-01 (#102).`}
+          ? (issueRange
+              ? `开放任务 ${firstTaskId} 至 ${lastTaskId} 对应 GitHub Issues ${issueRange}；下面以 ${firstTaskId} 为例。`
+              : `开放任务 ${firstTaskId} 至 ${lastTaskId} 的认领与验收流程如下，下面以 ${firstTaskId} 为例。`)
+          : (issueRange
+              ? `Open tasks ${firstTaskId} through ${lastTaskId} are tracked as GitHub Issues ${issueRange}; the walkthrough uses ${firstTaskId} as the example.`
+              : `Open tasks ${firstTaskId} through ${lastTaskId} are listed on the task board; the walkthrough uses ${firstTaskId} as the example.`)}
       </p>
     </div>
 
@@ -452,8 +469,12 @@ const markerFields = [
     <div class="section-head">
       <h2>
         {zh
-          ? `${tasks.length} 个开放任务对应 GitHub Issues #${firstIssue}–#${lastIssue}`
-          : `${tasks.length} open tasks map to GitHub Issues #${firstIssue}–#${lastIssue}`}
+          ? (issueRange
+              ? `${tasks.length} 个开放任务对应 GitHub Issues ${issueRange}`
+              : `${tasks.length} 个可认领开放任务`)
+          : (issueRange
+              ? `${tasks.length} open tasks map to GitHub Issues ${issueRange}`
+              : `${tasks.length} claimable open tasks`)}
       </h2>
       <p>
         {zh
@@ -477,12 +498,12 @@ const markerFields = [
               <tr>
                 <td class="id-cell"><a href={`${tasksHref}#${task.id}`}>{task.id}</a></td>
                 <td class="id-cell">
-                  {task.issue_url ? (
+                  {task.issue_url && task.issue_number ? (
                     <a href={task.issue_url} target="_blank" rel="noopener noreferrer">
                       #{task.issue_number} ↗
                     </a>
                   ) : (
-                    `#${task.issue_number}`
+                    "—"
                   )}
                 </td>
                 <td class="title-cell">

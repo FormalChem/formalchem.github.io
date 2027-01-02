@@ -8444,7 +8444,7 @@
     ],
     "caveats_zh": [
       "在 `Chemlib/QuantumChemistry/Continuum/ClosedSemiboundedForm.lean:688` 的文件级 `attribute [nolint defsWithUnderscore]` 抑制了对 `cLow` 与 `cHigh` 结构字段的命名 lint。",
-      "目录主定理仅在 `ChemlibTest/ContinuumManyBody.lean:59` 被 `#check`；没有正向示例应用它，`coulombHamiltonian_isSelfAdjoint` 也同样仅被 `#check`。"
+      "目录主定理仅在 `ChemlibTest/ContinuumManyBody.lean:78` 被 `#check`；没有正向示例应用它，`coulombHamiltonianOfFixedBound_isSelfAdjoint` 也同样仅在第 105 行被 `#check`。"
     ],
     "expert_rationale_zh": null
   },
@@ -8464,7 +8464,7 @@
       "本模块提供连续介质量子化学的纯数学接口。"
     ],
     "caveats_zh": [
-      "目录主定理 `HasWeakPartialDeriv.unique` 仅在 `ChemlibTest/ContinuumManyBody.lean:60` 被 `#check`；没有正向示例应用它。",
+      "目录主定理 `HasWeakPartialDeriv.unique` 仅在 `ChemlibTest/ContinuumManyBody.lean:79` 被 `#check`；没有正向示例应用它。",
       "指定的主定理未能充分反映这个 681 行模块，其实质结果是密度定理 `dense_smoothCompactSupport_H1` 与 `dense_H1_in_L2`。"
     ],
     "expert_rationale_zh": null
@@ -8505,8 +8505,7 @@
       "本模块提供连续介质量子化学的纯数学接口。"
     ],
     "caveats_zh": [
-      "`Chemlib/QuantumChemistry/Continuum/ManyBodyQuadraticForm.lean:11` 中的 `public import Chemlib.QuantumChemistry.Continuum.ClosedSemiboundedForm` 在静态上未被引用：导入模块的 88 个声明或结构字段名均未出现在文件正文中，且导入模块未声明任何实例或记号。这只是静态检查，未通过 elaboration 确认。",
-      "目录主定理是定义展开引理；这个 624 行模块的实质内容是固定相对界势接口以及 `manyBodyFormOfFixedBound_lower` 与 `manyBodyFormOfFixedBound_upper`。"
+      "目录主定理是定义展开引理；这个 341 行模块的实质内容是固定相对界势接口以及 `manyBodyFormOfFixedBound_lower` 与 `manyBodyFormOfFixedBound_upper`。"
     ],
     "expert_rationale_zh": null
   },
@@ -8517,7 +8516,7 @@
       "本模块提供连续介质量子化学的纯数学接口。"
     ],
     "caveats_zh": [
-      "目录主定理未被四个新测试文件中的任何一个引用；同级的 `coulombHamiltonianOfFixedBound_isSelfAdjoint` 仅在 `ChemlibTest/ContinuumManyBody.lean:86` 被 `#check`。",
+      "目录主定理未被四个新测试文件中的任何一个引用；同级的 `coulombHamiltonianOfFixedBound_isSelfAdjoint` 仅在 `ChemlibTest/ContinuumManyBody.lean:105` 被 `#check`。",
       "`Chemlib/QuantumChemistry/Continuum/ManyBodyHamiltonian.lean:90` 的 `@[nolint defsWithUnderscore]` 抑制了对 `manyBodyForm_shifted_le_Mk_4E1` 的命名 lint。"
     ],
     "expert_rationale_zh": null
@@ -8577,8 +8576,8 @@
       "本模块提供连续介质量子化学的纯数学接口。"
     ],
     "caveats_zh": [
-      "密度在几乎处处常数意义下的唯一性是 UCP 条件的，并将 `HasUniqueContinuation` 作为显式假设（模块文档字符串已说明）；连续型基态的唯一延拓性没有在这里推导。",
-      "目录主定理仅在 `ChemlibTest/ContinuumDFT.lean:137` 被 `#check`；两态稳定性包未被作为正向示例应用。",
+      "外势在几乎处处常数意义下的唯一性是 UCP 条件的，并将 `HasUniqueContinuation` 作为显式假设（模块文档字符串已说明）；连续型基态的唯一延拓性没有在这里推导。",
+      "目录主定理仅在 `ChemlibTest/ContinuumDFT.lean:147` 被 `#check`；两态稳定性包未被作为正向示例应用。",
       "商半范数的定性与 `AddGroupNorm` 构造，即 `X12QuotientNorm_eq_zero_iff` 与 `X12QuotientAddGroupNorm`，未被四个新测试文件中的任何一个引用。"
     ],
     "expert_rationale_zh": null
@@ -8602,9 +8601,9 @@
       "本模块提供连续介质量子化学的纯数学接口。"
     ],
     "caveats_zh": [
-      "`groundEnergy_eq_inf_levyLieb` 要求归一化反对称形式域态的存在性（`hunit`）；Levy–Lieb 与 Lieb 泛函定义为形式域上的下确界/上确界，不声称可达。",
-      "Lieb 泛函的凸性与下半连续性在 `liebFunctional_convex` 与 `liebFunctional_weak_lsc` 中，仅在 Fenchel 值集上的未经检验有界性假设下陈述；模块未证明基态能量映射具有有限共轭。",
-      "`Chemlib/QuantumChemistry/Continuum/LevyLiebFunctional.lean:312` 的 `set_option linter.concreteInstances false in` 为 `liebFunctional_weak_lsc` 抑制了一个 linter。"
+      "`groundEnergy_eq_inf_levyLieb` 要求 `hunit : ∃ ψ : H1As (n + 1) q, ‖H1As.toL2As ψ‖ = 1`；Levy–Lieb 与 Lieb 泛函定义为形式域上的下确界/上确界，不声称可达。",
+      "`liebFunctional_convex` 与 `liebFunctional_weak_lsc` 在凸的有效域 `liebEffectiveDomain n q` 上陈述，该域上的对偶 Fenchel 上确界有上界；`liebEffectiveDomain_convex` 证明该域是凸集，`densityPairingFunctional_mem_liebEffectiveDomain` 证明对每个可表示密度 `densityPairingFunctional ρ` 都属于该域，从而取代了此前的全局有界性假设。有效域之外不断言凸性与下半连续性。",
+      "`Chemlib/QuantumChemistry/Continuum/LevyLiebFunctional.lean:384` 的 `set_option linter.concreteInstances false in` 为 `liebFunctional_weak_lsc` 抑制了一个 linter。"
     ],
     "expert_rationale_zh": null
   },

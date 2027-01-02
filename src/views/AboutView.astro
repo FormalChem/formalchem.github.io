@@ -48,7 +48,7 @@ const repoRows = [
   {
     name: "chemlib-physlib-bridge",
     role: t(lang, "about.repo.bridge.role"),
-    state: t(lang, "about.repo.independent"),
+    state: t(lang, "about.repo.bridgeState"),
     url: "https://github.com/FormalChem/chemlib-physlib-bridge",
   },
   {
@@ -62,7 +62,7 @@ const repoRows = [
 const dataFiles = [
   { file: "library-summary.json", desc: t(lang, "about.data.library") },
   { file: "research-catalog.json", desc: t(lang, "about.data.research") },
-  { file: "open-tasks.json", desc: t(lang, "about.data.tasks") },
+  { file: "open-tasks.json", desc: t(lang, "about.data.tasks", { n: SITE.open_tasks.length }) },
   { file: "growth.json", desc: t(lang, "about.data.growth") },
 ]
 ---
@@ -116,6 +116,7 @@ const dataFiles = [
         </tbody>
       </table>
     </div>
+    <p class="small muted mt-2">{t(lang, "about.repos.summary")}</p>
   </section>
 
   <section class="wrap section" id="citation">

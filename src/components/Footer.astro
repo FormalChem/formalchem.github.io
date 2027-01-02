@@ -63,7 +63,7 @@ const exploreLinks = [
           <li><a href={SITE.upstream_core.repo} target="_blank" rel="noopener noreferrer">{t(lang, "footer.chemlib")} ({SITE.upstream_core.rev}) ↗</a></li>
           {research && <li><a href={research.repo_url} target="_blank" rel="noopener noreferrer">{t(lang, "footer.research")} ↗</a></li>}
           <li><a href="https://github.com/FormalChem/FormalChem-PDE" target="_blank" rel="noopener noreferrer">{t(lang, "footer.pde")} ↗</a></li>
-          <li><a href="https://github.com/FormalChem/chemlib-physlib-bridge" target="_blank" rel="noopener noreferrer">{t(lang, "footer.bridge")} ↗</a></li>
+          <li><a href="https://github.com/FormalChem/chemlib-physlib-bridge/tree/v0.1.1" target="_blank" rel="noopener noreferrer">{t(lang, "footer.bridge")} (v0.1.1) ↗</a></li>
           <li><a href="https://github.com/FormalChem/formalchem.github.io" target="_blank" rel="noopener noreferrer">{t(lang, "footer.portal")} ↗</a></li>
         </ul>
       </div>
@@ -89,6 +89,7 @@ const exploreLinks = [
       </div>
     </div>
     <div class="footer-fine">
+      <span>{t(lang, "footer.releases")}</span>
       <span>{t(lang, "footer.fine1", { commit: SITE.source_commit, generated: SITE.generated })}</span>
       <span>{t(lang, "footer.fine2")}</span>
     </div>

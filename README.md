@@ -12,9 +12,15 @@ Ecosystem repositories: [FormalChem/FormalChem](https://github.com/FormalChem/Fo
 [FormalChem/FormalChem-PDE](https://github.com/FormalChem/FormalChem-PDE), and the
 seven-dimensional SI/ISQ interoperability bridge
 [FormalChem/chemlib-physlib-bridge](https://github.com/FormalChem/chemlib-physlib-bridge).
-The latest linked releases are FormalChem `v0.13.0` and `chemlib v0.38.0`;
-together they contain **730** active entries and **15,241** registered theorems
-(317 `verified_faithful`, 413 `verified_with_caveats`, 0 `stale`).
+The latest linked releases are FormalChem `v0.14.0`, `chemlib v0.39.0`, and
+`chemlib-physlib-bridge v0.1.1` (pinned to `chemlib v0.39.0`); together the two
+core repositories contain **730** active entries and **15,241** registered
+theorems (**15,268** audited declarations; 317 `verified_faithful`,
+413 `verified_with_caveats`, 0 `stale`) across **814** compiled modules
+(812 library files + 2 roots). `chemlib v0.39.0` exposes **18,110** public API
+declarations and **146** public global `@[simp]` FQNs, and satisfies the
+**4/4** static Lean Reservoir inclusion-checklist criteria (live indexing is
+external to the repository).
 
 ## Architecture
 
@@ -41,7 +47,7 @@ together they contain **730** active entries and **15,241** registered theorems
   mount and `/data/search-decls.json` on the first search input (filters sync
   with the URL query `?repo=&domain=&group=&depth=&audit=&q=`); `/review/`
   mounts `ReviewBrowser`, which lazy-loads `/data/review-index.json` (730
-  dual-blind audit records + 30-entry human expert queue) and supports verdict
+  dual-blind audit records + 30-entry human expert queue, 0/30 reviewed) and supports verdict
   tabs, repository/domain filters, keyword search over titles, paths, and
   caveat text, inline caveat/metadata expansion, and prefilled expert-review
   issues; `/growth/` mounts `GrowthChart`, a dependency-free responsive SVG
@@ -56,7 +62,7 @@ together they contain **730** active entries and **15,241** registered theorems
   `renderRichMathText`); the KaTeX stylesheet and fonts are bundled locally in
   `dist/_astro/`.
 - **Chinese task titles** — `src/lib/taskTranslations.ts` provides natural
-  Chinese titles and one-line summaries for the current open tasks (13 entries in `roadmap/open_tasks.yaml`), used by the
+  Chinese titles and one-line summaries for the current open tasks (11 claimable entries, `TASK-36`–`TASK-47` excluding completed `TASK-42` and `TASK-43a`, in `roadmap/open_tasks.yaml`, which tracks 13 tasks including 2 completed), used by the
   Chinese home page, `/zh/tasks/`, and global search.
 - **On-demand declarations** — entry pages render declaration names statically
   and fetch `/data/declarations/<lang>/<domain>.json` only when the reader asks
@@ -79,7 +85,7 @@ together they contain **730** active entries and **15,241** registered theorems
 | `/tasks/`, `/zh/tasks/` | Searchable card board with category/difficulty/domain pills, expandable claim and acceptance steps, `tools/worker` quick start, AI agent prompt |
 | `/verification/`, `/zh/verification/` | Six rules, dual-blind semantic audit, assumption ledger, derivation depth, fingerprints |
 | `/examples/`, `/zh/examples/` | Six full Lean 4 + plain-language featured examples, plus one representative proved entry per each of the 21 scientific domains with group pills |
-| `/review/`, `/zh/review/` | 730/730 dual-blind audit summary, 30-entry human expert review queue, and the interactive `ReviewBrowser` island (lazy-loads `review-index.json`) |
+| `/review/`, `/zh/review/` | 730/730 dual-blind audit summary, 30-entry human expert review queue (0/30 reviewed), and the interactive `ReviewBrowser` island (lazy-loads `review-index.json`) |
 | `/growth/`, `/zh/growth/` | Interactive SVG growth chart over 83 real git snapshots (theorems / entries / domains), snapshot and version release point tables |
 | `/contribute/worker/`, `/zh/contribute/worker/` | `tools/worker` install, six-subcommand quick reference, Issue claim marker format, trusted-baseline security boundary, end-to-end walkthrough, task ↔ Issue map |
 | `/contribute/propose/`, `/zh/contribute/propose/` | Three active roadmap topics (`roadmap/*/Suggested.lean`), templates and steps for new roadmap topics, and how to propose an open conjecture to FormalChem-Research |
@@ -132,7 +138,7 @@ The build publishes stable machine-readable JSON under `dist/data/`:
 
 - `library-summary.json` — library stats, domains, semantic and premise audits
 - `research-catalog.json` — FormalChem-Research archive (31 entries)
-- `open-tasks.json` — 13 open tasks with GitHub Issues and acceptance commands
+- `open-tasks.json` — 11 claimable open tasks (13 tracked in `roadmap/open_tasks.yaml`, including 2 completed) with acceptance commands
 - `growth.json` — historical snapshots replayed from git history (83 points)
 - `review-index.json` — 730 semantic-audit records with verdicts, caveats,
   audit metadata, and the 30-entry human expert review queue

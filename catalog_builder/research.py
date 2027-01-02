@@ -122,8 +122,20 @@ def parse_conjectures(
     return items
 
 
+def _clean_scalar(value: object) -> str:
+    """Normalize a PyYAML-parsed task-board scalar without truncating `#` content."""
+    if value is None:
+        return ""
+    return str(value).strip()
+
+
 def load_open_tasks(src: Path, repo_url: str = REPO_URL) -> list[dict]:
-    """Read FormalChem/roadmap/open_tasks.yaml; return [] when the file is absent."""
+    """Read FormalChem/roadmap/open_tasks.yaml; return claimable open tasks.
+
+    Each task's `status` is preserved (defaulting to "open" when omitted), and
+    tasks marked `completed` are excluded from the returned claimable list.
+    Returns [] when the file is absent.
+    """
     path = src / "roadmap" / "open_tasks.yaml"
     if not path.is_file():
         return []
@@ -157,10 +169,13 @@ def load_open_tasks(src: Path, repo_url: str = REPO_URL) -> list[dict]:
         domain = raw.get("domain")
         if not _nonempty(tid) or not _nonempty(title) or not _nonempty(domain):
             raise RuntimeError(f"{path}: task requires non-empty id, title, and domain")
-        tid = tid.strip()
+        tid = _clean_scalar(tid)
+        if not tid:
+            raise RuntimeError(f"{path}: task requires non-empty id, title, and domain")
         if tid in seen_ids:
             raise RuntimeError(f"{path}: duplicate open task id {tid!r}")
         seen_ids.add(tid)
+        status = _clean_scalar(raw.get("status")).lower() or "open"
         issue_number = raw.get("issue_number")
         if issue_number is not None:
             if type(issue_number) is not int or issue_number <= 0:
@@ -177,17 +192,20 @@ def load_open_tasks(src: Path, repo_url: str = REPO_URL) -> list[dict]:
             raise RuntimeError(f"{path}: invalid target_files for task {tid!r}")
         if not isinstance(labels, list) or not all(isinstance(x, str) and x.strip() for x in labels):
             raise RuntimeError(f"{path}: invalid labels for task {tid!r}")
+        if status == "completed":
+            continue
         for key in ("difficulty", "acceptance_command", "suggested_body"):
             if key in raw and raw[key] is not None and not isinstance(raw[key], str):
                 raise RuntimeError(f"{path}: {key} must be a string for task {tid!r}")
         task = {
             "id": tid,
-            "title": title.strip(),
-            "domain": domain.strip(),
-            "difficulty": str(raw.get("difficulty") or "").strip(),
-            "target_files": [x.strip() for x in target_files],
-            "acceptance_command": str(raw.get("acceptance_command") or "").strip(),
-            "labels": [x.strip() for x in labels],
+            "title": _clean_scalar(title),
+            "domain": _clean_scalar(domain),
+            "status": status,
+            "difficulty": _clean_scalar(raw.get("difficulty")),
+            "target_files": [_clean_scalar(x) for x in target_files if _clean_scalar(x)],
+            "acceptance_command": _clean_scalar(raw.get("acceptance_command")),
+            "labels": [_clean_scalar(x) for x in labels if _clean_scalar(x)],
             "suggested_body": str(raw.get("suggested_body") or "").strip(),
         }
         if issue_number is not None:

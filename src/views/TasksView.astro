@@ -43,14 +43,14 @@ const copyLabel = t(lang, "tasks.task.copy")
   lang={lang}
   path={path}
   title={t(lang, "tasks.meta.title")}
-  description={t(lang, "tasks.meta.description")}
+  description={t(lang, "tasks.meta.description", { n: tasks.length })}
   activeNav="tasks"
 >
   <div class="page-head">
     <div class="wrap">
       <p class="section-label">{t(lang, "tasks.kicker")}</p>
       <h1>{t(lang, "tasks.h1")}</h1>
-      <p class="lede">{t(lang, "tasks.lede")}</p>
+      <p class="lede">{t(lang, "tasks.lede", { n: tasks.length })}</p>
     </div>
   </div>
 

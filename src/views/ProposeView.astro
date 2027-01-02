@@ -33,7 +33,6 @@ const roadmaps = [
     domainBadge: zh ? "量子化学" : "Quantum Chemistry",
     layer: "Layer 2–3",
     issue: 102,
-    taskId: "TASK-01",
     id: "kohn-sham-self-consistency",
     title: zh
       ? "有限基 Kohn–Sham 自洽性与可表示性边界"
@@ -60,7 +59,6 @@ const roadmaps = [
     domainBadge: zh ? "化学反应网络 · 动力学" : "Chemical Reaction Networks · Kinetics",
     layer: "Layer 4",
     issue: 103,
-    taskId: "TASK-02",
     id: "persistence-and-global-attractor",
     title: zh
       ? "化学反应网络的持久性与全局吸引子扩展"
@@ -87,7 +85,6 @@ const roadmaps = [
     domainBadge: zh ? "热力学" : "Thermodynamics",
     layer: "Layer 1–2",
     issue: 104,
-    taskId: "TASK-03",
     id: "onsager-microscopic-derivation",
     title: zh
       ? "Onsager–Casimir 互易关系的微观推导"
@@ -234,8 +231,8 @@ const conjectureSteps = zh
       </h2>
       <p>
         {zh
-          ? "每个专题位于 roadmap/<Domain>/<Topic>/，包含 README.md、metadata.toml 与非编译的 Suggested.lean，并对应一个开放任务与 GitHub Issue。"
-          : "Each topic lives under roadmap/<Domain>/<Topic>/ with README.md, metadata.toml, and a non-compiled Suggested.lean, and maps to one open task and GitHub Issue."}
+          ? "每个专题位于 roadmap/<Domain>/<Topic>/，包含 README.md、metadata.toml 与非编译的 Suggested.lean，并关联对应的路线图跟踪 Issue（区别于当前任务板上的可认领开放任务）。"
+          : "Each topic lives under roadmap/<Domain>/<Topic>/ with README.md, metadata.toml, and a non-compiled Suggested.lean, and links to a roadmap tracking Issue (distinct from the current claimable tasks on the task board)."}
       </p>
     </div>
 
@@ -278,7 +275,7 @@ const conjectureSteps = zh
               <a href={topic.suggestedUrl} target="_blank" rel="noopener noreferrer">Suggested.lean ↗</a>
               <a href={topic.metadataUrl} target="_blank" rel="noopener noreferrer">metadata.toml ↗</a>
               <a href={topic.issueUrl} target="_blank" rel="noopener noreferrer">Issue #{topic.issue} ↗</a>
-              <a href={`${tasksHref}#${topic.taskId}`}>{topic.taskId} →</a>
+              <a href={tasksHref}>{zh ? "开放任务板 →" : "Task board →"}</a>
             </div>
           </article>
         ))

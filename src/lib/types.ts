@@ -329,6 +329,10 @@ export type SiteData = {
   derivation_depth_counts: Record<string, number>
   statement_fingerprints: { format: string; count: number }
   expert_review: { total_targets: number; queued: number; assigned: number; reviewed: number }
+  expert_review_workbench?: {
+    total_units: number
+    by_tier: Record<"T0" | "T1" | "T2" | "T3", number>
+  }
   examples: FeaturedExample[]
   growth: GrowthPoint[]
   source_commit: string
