@@ -141,10 +141,12 @@ const pickedConjectures = featuredConjectureTitles
   .filter((c): c is NonNullable<typeof c> => Boolean(c))
 const featuredConjectures = pickedConjectures.length === 3 ? pickedConjectures : SITE.conjectures.slice(0, 3)
 
-const featuredTaskIds = ["TASK-04", "TASK-10", "TASK-01"]
-const featuredTasks = featuredTaskIds
+const featuredTaskIds = ["TASK-36", "TASK-37", "TASK-38"]
+const pickedTasks = featuredTaskIds
   .map((id) => SITE.open_tasks.find((task) => task.id === id))
   .filter((task): task is NonNullable<typeof task> => Boolean(task))
+const remainingTasks = SITE.open_tasks.filter((task) => !pickedTasks.includes(task))
+const featuredTasks = [...pickedTasks, ...remainingTasks].slice(0, 3)
 
 const visitorPaths = [
   {
@@ -170,10 +172,15 @@ const visitorPaths = [
   },
 ]
 
-const firstIssue = Math.min(
-  ...SITE.open_tasks.map((task) => task.issue_number ?? Number.POSITIVE_INFINITY),
-)
-const lastIssue = Math.max(...SITE.open_tasks.map((task) => task.issue_number ?? 0))
+const issueNumbers = SITE.open_tasks
+  .map((task) => task.issue_number)
+  .filter((n): n is number => typeof n === "number" && Number.isFinite(n))
+const firstIssue = issueNumbers.length > 0 ? Math.min(...issueNumbers) : null
+const lastIssue = issueNumbers.length > 0 ? Math.max(...issueNumbers) : null
+const tasksIntro =
+  firstIssue !== null && lastIssue !== null
+    ? t(lang, "home.tasks.p", { first: firstIssue, last: lastIssue })
+    : t(lang, "home.tasks.pNoIssues")
 ---
 
 <BaseLayout
@@ -312,7 +319,7 @@ const lastIssue = Math.max(...SITE.open_tasks.map((task) => task.issue_number ??
       <div>
         <div class="section-head">
           <h2>{t(lang, "home.tasks.h2", { n: SITE.open_tasks.length })}</h2>
-          <p>{t(lang, "home.tasks.p", { first: firstIssue, last: lastIssue })}</p>
+          <p>{tasksIntro}</p>
         </div>
         <div class="stack-sm">
           {
@@ -342,7 +349,7 @@ const lastIssue = Math.max(...SITE.open_tasks.map((task) => task.issue_number ??
           }
         </div>
         <p class="mt-2">
-          <a class="btn" href={tasksHref}>{t(lang, "home.tasks.more")}</a>
+          <a class="btn" href={tasksHref}>{t(lang, "home.tasks.more", { n: SITE.open_tasks.length })}</a>
         </p>
       </div>
     </div>

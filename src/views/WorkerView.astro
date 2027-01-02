@@ -23,8 +23,16 @@ const tasksHref = withBase(localePath(lang, "tasks/"), base)
 const tasks = SITE.open_tasks
   .slice()
   .sort((a, b) => (a.issue_number ?? 0) - (b.issue_number ?? 0))
-const firstIssue = Math.min(...tasks.map((task) => task.issue_number ?? 0))
-const lastIssue = Math.max(...tasks.map((task) => task.issue_number ?? 0))
+const firstTaskId = tasks[0]?.id ?? "TASK-01"
+const lastTaskId = tasks[tasks.length - 1]?.id ?? firstTaskId
+const issueNumbers = tasks
+  .map((task) => task.issue_number)
+  .filter((n): n is number => typeof n === "number" && Number.isFinite(n))
+const firstIssue = issueNumbers.length > 0 ? Math.min(...issueNumbers) : null
+const lastIssue = issueNumbers.length > 0 ? Math.max(...issueNumbers) : null
+const issueRange =
+  firstIssue !== null && lastIssue !== null ? `#${firstIssue}–#${lastIssue}` : null
+const exampleIssue = firstIssue !== null ? String(firstIssue) : "102"
 
 const copyLabel = t(lang, "tasks.task.copy")
 const copiedLabel = t(lang, "tasks.task.copied")
@@ -37,8 +45,8 @@ const inspectCmd = `formalchem doctor
 formalchem status`
 
 const claimCmd = `formalchem claim acquire TASK-01
-# or claim by GitHub Issue number (quote '#${firstIssue}' or pass ${firstIssue}):
-formalchem claim acquire '#${firstIssue}' --note "finite-basis ensemble domain"`
+# or claim by GitHub Issue number (quote '#${exampleIssue}' or pass ${exampleIssue}):
+formalchem claim acquire '#${exampleIssue}' --note "finite-basis ensemble domain"`
 
 const proofCmd = `# after editing the Lean module and registering it in formalization.yaml
 bash scripts/build_all.sh
@@ -53,7 +61,7 @@ formalchem review 123
 formalchem review 123 --reviewer-command "my-reviewer --json" --post`
 
 const releaseCmd = `formalchem claim release TASK-01
-# or: formalchem claim release '#${firstIssue}'`
+# or: formalchem claim release '#${exampleIssue}'`
 
 const workCmd = `formalchem work --target TASK-01 --worker-command "my-agent"
 # plan the claim and acceptance command without posting or executing:
@@ -274,13 +282,17 @@ const markerFields = [
     <div class="section-head">
       <h2>
         {zh
-          ? `从认领 #${firstIssue}–#${lastIssue} 到合入释放`
-          : `From claiming #${firstIssue}–#${lastIssue} to release after merge`}
+          ? (issueRange ? `从认领 ${issueRange} 到合入释放` : "从认领任务到合入释放")
+          : (issueRange ? `From claiming ${issueRange} to release after merge` : "From claiming a task to release after merge")}
       </h2>
       <p>
         {zh
-          ? `开放任务 TASK-01 至 TASK-${String(tasks.length).padStart(2, "0")} 对应 GitHub Issues #${firstIssue}–#${lastIssue}；下面以 TASK-01（#102）为例。`
-          : `Open tasks TASK-01 through TASK-${String(tasks.length).padStart(2, "0")} are tracked as GitHub Issues #${firstIssue}–#${lastIssue}; the walkthrough uses TASK-01 (#102).`}
+          ? (issueRange
+              ? `开放任务 ${firstTaskId} 至 ${lastTaskId} 对应 GitHub Issues ${issueRange}；下面以 ${firstTaskId} 为例。`
+              : `开放任务 ${firstTaskId} 至 ${lastTaskId} 的认领与验收流程如下，下面以 ${firstTaskId} 为例。`)
+          : (issueRange
+              ? `Open tasks ${firstTaskId} through ${lastTaskId} are tracked as GitHub Issues ${issueRange}; the walkthrough uses ${firstTaskId} as the example.`
+              : `Open tasks ${firstTaskId} through ${lastTaskId} are listed on the task board; the walkthrough uses ${firstTaskId} as the example.`)}
       </p>
     </div>
 
@@ -452,8 +464,12 @@ const markerFields = [
     <div class="section-head">
       <h2>
         {zh
-          ? `${tasks.length} 个开放任务对应 GitHub Issues #${firstIssue}–#${lastIssue}`
-          : `${tasks.length} open tasks map to GitHub Issues #${firstIssue}–#${lastIssue}`}
+          ? (issueRange
+              ? `${tasks.length} 个开放任务对应 GitHub Issues ${issueRange}`
+              : `${tasks.length} 个可认领开放任务`)
+          : (issueRange
+              ? `${tasks.length} open tasks map to GitHub Issues ${issueRange}`
+              : `${tasks.length} claimable open tasks`)}
       </h2>
       <p>
         {zh
@@ -477,12 +493,12 @@ const markerFields = [
               <tr>
                 <td class="id-cell"><a href={`${tasksHref}#${task.id}`}>{task.id}</a></td>
                 <td class="id-cell">
-                  {task.issue_url ? (
+                  {task.issue_url && task.issue_number ? (
                     <a href={task.issue_url} target="_blank" rel="noopener noreferrer">
                       #{task.issue_number} ↗
                     </a>
                   ) : (
-                    `#${task.issue_number}`
+                    "—"
                   )}
                 </td>
                 <td class="title-cell">

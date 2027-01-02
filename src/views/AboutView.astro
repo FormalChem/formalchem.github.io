@@ -62,7 +62,7 @@ const repoRows = [
 const dataFiles = [
   { file: "library-summary.json", desc: t(lang, "about.data.library") },
   { file: "research-catalog.json", desc: t(lang, "about.data.research") },
-  { file: "open-tasks.json", desc: t(lang, "about.data.tasks") },
+  { file: "open-tasks.json", desc: t(lang, "about.data.tasks", { n: SITE.open_tasks.length }) },
   { file: "growth.json", desc: t(lang, "about.data.growth") },
 ]
 ---
